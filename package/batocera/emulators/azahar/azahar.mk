@@ -3,8 +3,8 @@
 # azahar
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-AZAHAR_VERSION = 2127.0
+# Version: Commits on Nov 24, 2026
+AZAHAR_VERSION = 2127.0.1
 AZAHAR_SITE = https://github.com/azahar-emu/azahar.git
 AZAHAR_SITE_METHOD = git
 AZAHAR_GIT_SUBMODULES = YES
