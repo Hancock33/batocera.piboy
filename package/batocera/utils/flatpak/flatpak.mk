@@ -3,8 +3,8 @@
 # flatpak
 #
 ################################################################################
-# Version: Commits on Sept 28, 2026
-FLATPAK_VERSION = 1.19.2
+# Version: Commits on Nov 24, 2026
+FLATPAK_VERSION = 1.19.4
 FLATPAK_SOURCE = flatpak-$(FLATPAK_VERSION).tar.xz
 FLATPAK_SITE = https://github.com/flatpak/flatpak/releases/download/$(FLATPAK_VERSION)
 FLATPAK_LICENSE = LGPL-2.1+
