@@ -1,0 +1,65 @@
+Fix the build at 76d3ea0: close the BATOCERA include guard in main.cpp and
+load glBlendFuncSeparate through glext on desktop GL 2.1
+
+diff --git a/es-app/src/main.cpp b/es-app/src/main.cpp
+index 4e040e9..62ed69d 100644
+--- a/es-app/src/main.cpp
++++ b/es-app/src/main.cpp
+@@ -6,6 +6,7 @@
+ #include "romm/RommMediaCache.h"
+ #ifdef BATOCERA
+ #include "controlcenter/ControlCenterApp.h"
++#endif
+ #include "services/HttpServerThread.h"
+ #include "guis/GuiDetectDevice.h"
+ #include "guis/GuiMsgBox.h"
+diff --git a/es-core/src/renderers/GlExtensions.cpp b/es-core/src/renderers/GlExtensions.cpp
+index 6be3f6a..42378b4 100644
+--- a/es-core/src/renderers/GlExtensions.cpp
++++ b/es-core/src/renderers/GlExtensions.cpp
+@@ -41,6 +41,7 @@ namespace glext
+ 	PFNGLDELETEFRAMEBUFFERSPROC glDeleteFramebuffers = nullptr;
+ 
+ 	PFNGLGETACTIVEUNIFORMPROC glGetActiveUniform = nullptr;
++	PFNGLBLENDFUNCSEPARATEPROC glBlendFuncSeparate = nullptr;
+ 
+ 	void* _glProcAddress(const char *proc)
+ 	{
+@@ -113,6 +114,7 @@ namespace glext
+ 		glDeleteFramebuffers = (PFNGLDELETEFRAMEBUFFERSPROC)_glProcAddress("glDeleteFramebuffers");		
+ 
+ 		glGetActiveUniform = (PFNGLGETACTIVEUNIFORMPROC)_glProcAddress("glGetActiveUniform");
++		glBlendFuncSeparate = (PFNGLBLENDFUNCSEPARATEPROC)_glProcAddress("glBlendFuncSeparate");
+ 
+ 		return 
+ 			glCreateShader != nullptr && glCompileShader != nullptr && glCreateProgram != nullptr && glGenBuffers != nullptr && 
+diff --git a/es-core/src/renderers/GlExtensions.h b/es-core/src/renderers/GlExtensions.h
+index 5722525..d6d3992 100644
+--- a/es-core/src/renderers/GlExtensions.h
++++ b/es-core/src/renderers/GlExtensions.h
+@@ -50,6 +50,8 @@ namespace glext
+ 	extern PFNGLDELETEFRAMEBUFFERSPROC glDeleteFramebuffers;		
+ 
+ 	extern PFNGLGETACTIVEUNIFORMPROC glGetActiveUniform;
++
++	extern PFNGLBLENDFUNCSEPARATEPROC glBlendFuncSeparate;
+ };
+ 
+ using namespace glext;
+diff --git a/es-core/src/renderers/Renderer_GLES20.cpp b/es-core/src/renderers/Renderer_GLES20.cpp
+index c332e07..85b0298 100644
+--- a/es-core/src/renderers/Renderer_GLES20.cpp
++++ b/es-core/src/renderers/Renderer_GLES20.cpp
+@@ -396,7 +396,12 @@ namespace Renderer
+ 	static void blendFunc(GLenum src, GLenum dst)
+ 	{
+ #ifdef BATOCERA
++#if OPENGL_EXTENSIONS
++		// desktop GL: entry point is loaded at runtime and may be missing
++		if (isTransparentWindow() && glBlendFuncSeparate != nullptr)
++#else
+ 		if (isTransparentWindow())
++#endif
+ 		{
+ 			glBlendFuncSeparate(src, dst, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+ 			return;
