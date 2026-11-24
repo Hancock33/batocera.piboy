@@ -40,6 +40,7 @@ BATOCERA_SCRIPTS_BIN = \
 	batocera-padsinfo \
 	batocera-part \
 	batocera-planemode \
+	batocera-resources \
 	batocera-save-overlay \
 	batocera-services \
 	batocera-shutdown \
