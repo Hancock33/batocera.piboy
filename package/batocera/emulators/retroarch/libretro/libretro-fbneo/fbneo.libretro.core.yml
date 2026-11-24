@@ -77,3 +77,32 @@ systems:
           Shared: shared
           Per-game: per-game
   - fbneo
+  - astrocade
+  - atari2600
+  - channelf
+  - colecovision
+  - fds
+  - gamegear
+  - gba
+  - mastersystem
+  - megadrive
+  - msx1
+  - name: neogeocd
+    file_extensions:
+      add:
+        - chd
+        - cue
+  - nes
+  - ngp
+  - pcengine
+  - name: pcenginecd
+    file_extensions:
+      add:
+        - chd
+        - cue
+  - sega32x
+  - sg1000
+  - snes
+  - supergrafx
+  - tg16
+  - zxspectrum
