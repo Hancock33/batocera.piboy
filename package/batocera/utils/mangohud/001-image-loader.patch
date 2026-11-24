@@ -1,8 +1,8 @@
 diff --git a/README.md b/README.md
-index 660dc9d..b4d3c61 100644
+index 901e0ea..8fbc8ee 100644
 --- a/README.md
 +++ b/README.md
-@@ -337,6 +337,7 @@ Parameters that are enabled by default have to be explicitly disabled. These (cu
+@@ -345,6 +345,7 @@ Parameters that are enabled by default have to be explicitly disabled. These (cu
  | `arch`                             | Show if the application is 32- or 64-bit                                              |
  | `autostart_log=`                   | Starts the log after X seconds from mangohud init                                     |
  | `background_alpha`                 | Set the opacity of the background `0.0`-`1.0`                                         |
@@ -10,7 +10,7 @@ index 660dc9d..b4d3c61 100644
  | `battery_color`                    | Change the battery text color                                                         |
  | `battery_icon`                     | Display battery icon instead of percent                                               |
  | `battery_watt`                     | Display wattage for the battery option                                                |
-@@ -419,6 +420,8 @@ Parameters that are enabled by default have to be explicitly disabled. These (cu
+@@ -429,6 +430,8 @@ Parameters that are enabled by default have to be explicitly disabled. These (cu
  | `horizontal_stretch`               | Stretches the background to the screens width in `horizontal` mode                    |
  | `hud_compact`                      | Display compact version of MangoHud                                                   |
  | `hud_no_margin`                    | Remove margins around MangoHud                                                        |
@@ -20,10 +20,10 @@ index 660dc9d..b4d3c61 100644
  | `log_duration`                     | Set amount of time the logging will run for (in seconds)                              |
  | `log_interval`                     | Change the default log interval in milliseconds. Default is `0`                       |
 diff --git a/data/MangoHud.conf b/data/MangoHud.conf
-index 276c697..ffb02d3 100644
+index b505044..f321bde 100644
 --- a/data/MangoHud.conf
 +++ b/data/MangoHud.conf
-@@ -237,6 +237,13 @@ frame_timing
+@@ -241,6 +241,13 @@ frame_timing
  ### Display output of Bash command in next column
  # exec=
  
@@ -38,10 +38,10 @@ index 276c697..ffb02d3 100644
  # media_player
  ## for example spotify
 diff --git a/meson.build b/meson.build
-index 294a8ab..9c0aed7 100644
+index 8680c59..77651ee 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -170,6 +170,7 @@ else
+@@ -181,6 +181,7 @@ else
    dep_rt = null_dep
  endif
  
@@ -49,7 +49,7 @@ index 294a8ab..9c0aed7 100644
  # Commented code can be used if mangohud start using latest SDK Vulkan-Headers
  # Allowing user to build mangohud using system Vulkan-Headers
  # if not dependency('VulkanHeaders').found()
-@@ -195,7 +196,11 @@ vk_enum_to_str = custom_target(
+@@ -211,7 +212,11 @@ vk_enum_to_str = custom_target(
      '--out-d', '@OUTPUT2@',
      '--beta', 'false'
    ],
@@ -63,7 +63,7 @@ index 294a8ab..9c0aed7 100644
  vk_dispatch_table = custom_target(
    'vk_dispatch_table',
 diff --git a/meson_options.txt b/meson_options.txt
-index 2bdaed1..7d65538 100644
+index e4ca1df..84de192 100644
 --- a/meson_options.txt
 +++ b/meson_options.txt
 @@ -6,6 +6,7 @@ option('with_nvml', type : 'combo', value : 'enabled', choices: ['enabled', 'sys
@@ -133,10 +133,10 @@ index 08111f1..3504db9 100644
  
      SPDLOG_DEBUG("glsl_version: {}", glsl_version);
 diff --git a/src/gl/inject_egl.cpp b/src/gl/inject_egl.cpp
-index 619b5fd..94676d9 100644
+index 095632c..c13c1cb 100644
 --- a/src/gl/inject_egl.cpp
 +++ b/src/gl/inject_egl.cpp
-@@ -6,6 +6,7 @@
+@@ -9,6 +9,7 @@
  #include <chrono>
  #include <iomanip>
  #include <spdlog/spdlog.h>
@@ -145,7 +145,7 @@ index 619b5fd..94676d9 100644
  #include "mesa/util/macros.h"
  #include "mesa/util/os_time.h"
 diff --git a/src/hud_elements.cpp b/src/hud_elements.cpp
-index 8083591..8da1a36 100644
+index 3c6c942..7ac9337 100644
 --- a/src/hud_elements.cpp
 +++ b/src/hud_elements.cpp
 @@ -27,6 +27,7 @@
@@ -156,7 +156,7 @@ index 8083591..8da1a36 100644
  #include "winesync.h"
  #include "fps_limiter.h"
  
-@@ -907,6 +908,7 @@ void HudElements::engine_version(){
+@@ -837,6 +838,7 @@ void HudElements::engine_version(){
          ImguiNextColumnFirstItem();
          ImGui::PushFont(HUDElements.sw_stats->font_secondary);
          if (HUDElements.is_vulkan) {
@@ -164,7 +164,7 @@ index 8083591..8da1a36 100644
              if ((HUDElements.sw_stats->engine == EngineTypes::DXVK || HUDElements.sw_stats->engine == EngineTypes::VKD3D)){
                  HUDElements.TextColored(HUDElements.colors.engine,
                      "%s/%d.%d.%d", HUDElements.sw_stats->engineVersion.c_str(),
-@@ -920,6 +922,7 @@ void HudElements::engine_version(){
+@@ -850,6 +852,7 @@ void HudElements::engine_version(){
                      HUDElements.sw_stats->version_vk.minor,
                      HUDElements.sw_stats->version_vk.patch);
              }
@@ -172,7 +172,7 @@ index 8083591..8da1a36 100644
          } else {
              HUDElements.TextColored(HUDElements.colors.engine,
                  "%d.%d%s", HUDElements.sw_stats->version_gl.major, HUDElements.sw_stats->version_gl.minor,
-@@ -1165,6 +1168,80 @@ void HudElements::custom_text_center(){
+@@ -1095,6 +1098,80 @@ void HudElements::custom_text_center(){
      }
  }
  
@@ -253,7 +253,7 @@ index 8083591..8da1a36 100644
  void HudElements::custom_text(){
      ImguiNextColumnFirstItem();
      ImGui::PushFont(HUDElements.sw_stats->font_secondary);
-@@ -1993,6 +2070,8 @@ void HudElements::sort_elements(const std::pair<std::string, std::string>& optio
+@@ -1939,6 +2016,8 @@ void HudElements::sort_elements(const std::pair<std::string, std::string>& optio
          {"winesync", {winesync}},
          {"present_mode", {present_mode}},
          {"network", {network}},
@@ -263,7 +263,7 @@ index 8083591..8da1a36 100644
          {"fex_stats", {fex_stats}},
          {"ftrace", {ftrace}},
 diff --git a/src/hud_elements.h b/src/hud_elements.h
-index 405e0ba..98646c4 100644
+index 1a53242..084a37e 100644
 --- a/src/hud_elements.h
 +++ b/src/hud_elements.h
 @@ -20,8 +20,27 @@ struct Function {
@@ -294,7 +294,7 @@ index 405e0ba..98646c4 100644
          struct swapchain_stats *sw_stats;
          std::shared_ptr<overlay_params> params;
          struct exec_entry {
-@@ -95,6 +114,8 @@ class HudElements{
+@@ -101,6 +120,8 @@ class HudElements{
          static void show_fps_limit();
          static void custom_text_center();
          static void custom_text();
@@ -384,10 +384,10 @@ index 0000000..c12ca07
 +
 +bool GL_LoadTextureFromFile(const char* filename, GLuint* out_texture, int* out_width, int* out_height, int maxwidth);
 diff --git a/src/meson.build b/src/meson.build
-index 9534a18..cf2a5cd 100644
+index 77f9b95..ef6ef18 100644
 --- a/src/meson.build
 +++ b/src/meson.build
-@@ -109,6 +109,7 @@ if is_unixy
+@@ -104,6 +104,7 @@ if is_unixy
      'gl/gl_renderer.cpp',
      'gl/gl_hud.cpp',
      'gl/inject_egl.cpp',
@@ -395,7 +395,7 @@ index 9534a18..cf2a5cd 100644
    )
  
    nvml_h_found = get_option('with_nvml') == 'enabled'
-@@ -180,6 +181,7 @@ link_args = cc.get_supported_link_arguments(['-Wl,-Bsymbolic-functions', '-Wl,-z
+@@ -175,6 +176,7 @@ link_args = cc.get_supported_link_arguments(['-Wl,-Bsymbolic-functions', '-Wl,-z
  # meson fails to check version-script so just force add
  link_args += '-Wl,--version-script,@0@'.format(join_paths(meson.current_source_dir(), 'mangohud.version'))
  
@@ -403,7 +403,7 @@ index 9534a18..cf2a5cd 100644
  mangohud_static_lib = static_library(
    'MangoHud',
    mangohud_version,
-@@ -192,11 +194,13 @@ mangohud_static_lib = static_library(
+@@ -187,11 +189,13 @@ mangohud_static_lib = static_library(
    overlay_spv,
    c_args : [
      pre_args,
@@ -419,7 +419,7 @@ index 9534a18..cf2a5cd 100644
      ],
    gnu_symbol_visibility : 'hidden',
    dependencies : [
-@@ -217,6 +221,7 @@ mangohud_static_lib = static_library(
+@@ -214,6 +218,7 @@ mangohud_static_lib = static_library(
    install_dir : libdir_mangohud,
    install : false
  )
@@ -428,21 +428,24 @@ index 9534a18..cf2a5cd 100644
  mangohud_shared_lib = shared_library(
    'MangoHud',
 diff --git a/src/overlay.frag b/src/overlay.frag
-index dc6bb00..313a888 100644
+index 6a61ea4..b3ba1c8 100644
 --- a/src/overlay.frag
 +++ b/src/overlay.frag
-@@ -10,5 +10,5 @@ layout(location = 0) in struct{
+@@ -16,6 +16,7 @@ layout(location = 0) in struct{
  
  void main()
  {
--    fColor = In.Color * vec4(1, 1, 1, texture(sTexture, In.UV.st).r);
-+    fColor = In.Color * texture(sTexture, In.UV.st);
+-    fColor = vec4(convert_color(In.Color.rgb, pc.transfer_function),
+-                  In.Color.a * texture(sTexture, In.UV.st).r);
++    vec4 tex = texture(sTexture, In.UV.st);
++    fColor = vec4(convert_color(In.Color.rgb * tex.rgb, pc.transfer_function),
++                  In.Color.a * tex.a);
  }
 diff --git a/src/overlay.h b/src/overlay.h
-index a5993aa..403a828 100644
+index 684e7c0..d848524 100644
 --- a/src/overlay.h
 +++ b/src/overlay.h
-@@ -169,6 +169,7 @@ extern void control_client_check(int control, int& control_client, const std::st
+@@ -171,6 +171,7 @@ extern void control_client_check(int control, int& control_client, const std::st
  extern void process_control_socket(int& control_client, overlay_params &params);
  extern void control_send(int control_client, const char *cmd, unsigned cmdlen, const char *param, unsigned paramlen);
  extern int global_control_client;
@@ -451,10 +454,10 @@ index a5993aa..403a828 100644
  void render_mpris_metadata(const overlay_params& params, mutexed_metadata& meta, uint64_t frame_timing);
  #endif
 diff --git a/src/overlay_params.cpp b/src/overlay_params.cpp
-index b10a0ce..0d1471f 100644
+index 65bc4e8..904794f 100644
 --- a/src/overlay_params.cpp
 +++ b/src/overlay_params.cpp
-@@ -634,6 +634,9 @@ parse_ftrace(const char *str) {
+@@ -636,6 +636,9 @@ parse_ftrace(const char *str) {
  #define parse_blacklist(s) parse_str_tokenize(s)
  #define parse_custom_text_center(s) parse_str(s)
  #define parse_custom_text(s) parse_str(s)
@@ -464,7 +467,7 @@ index b10a0ce..0d1471f 100644
  #define parse_fps_value(s) parse_load_value(s)
  #define parse_fps_color(s) parse_load_color(s)
  #define parse_battery_color(s) parse_color(s)
-@@ -931,6 +934,7 @@ static void set_param_defaults(struct overlay_params *params){
+@@ -935,6 +938,7 @@ static void set_param_defaults(struct overlay_params *params){
     params->table_columns = 3;
     params->text_outline_color = 0x000000;
     params->text_outline_thickness = 1.5;
@@ -473,10 +476,10 @@ index b10a0ce..0d1471f 100644
  
  static std::string verify_pci_dev(std::string pci_dev) {
 diff --git a/src/overlay_params.h b/src/overlay_params.h
-index 0ff802c..ef6c027 100644
+index d638c1c..1404030 100644
 --- a/src/overlay_params.h
 +++ b/src/overlay_params.h
-@@ -87,6 +87,9 @@ struct Tracepoint;
+@@ -90,6 +90,9 @@ struct Tracepoint;
     OVERLAY_PARAM_BOOL(fps_color_change)              \
     OVERLAY_PARAM_BOOL(custom_text_center)            \
     OVERLAY_PARAM_BOOL(custom_text)                   \
@@ -486,7 +489,7 @@ index 0ff802c..ef6c027 100644
     OVERLAY_PARAM_BOOL(exec)                          \
     OVERLAY_PARAM_BOOL(vkbasalt)                      \
     OVERLAY_PARAM_BOOL(gamemode)                      \
-@@ -350,6 +353,9 @@ struct overlay_params {
+@@ -343,6 +346,9 @@ struct overlay_params {
     uint32_t font_glyph_ranges;
     std::string custom_text_center;
     std::string custom_text;
@@ -18863,10 +18866,10 @@ index 0000000..f48c509
 +------------------------------------------------------------------------------
 +*/
 diff --git a/src/vulkan.cpp b/src/vulkan.cpp
-index 7030d29..0918caa 100644
+index 81cc01a..554f78b 100644
 --- a/src/vulkan.cpp
 +++ b/src/vulkan.cpp
-@@ -65,6 +65,11 @@
+@@ -66,6 +66,11 @@
  #include "imgui_utils.h"
  #include "fps_limiter.h"
  
@@ -18878,7 +18881,7 @@ index 7030d29..0918caa 100644
  using namespace std;
  
  float offset_x, offset_y, hudSpacing;
-@@ -77,6 +82,22 @@ namespace MangoHud { namespace GL {
+@@ -78,6 +83,22 @@ namespace MangoHud { namespace GL {
  }}
  #endif
  
@@ -18901,7 +18904,7 @@ index 7030d29..0918caa 100644
  /* Mapped from VkInstace/VkPhysicalDevice */
  struct instance_data {
     struct vk_instance_dispatch_table vtable;
-@@ -174,12 +195,17 @@ struct swapchain_data {
+@@ -185,12 +206,17 @@ struct swapchain_data {
     std::vector<overlay_draw *> draws; /* vector of struct overlay_draw */
  
     bool font_uploaded;
@@ -18922,15 +18925,15 @@ index 7030d29..0918caa 100644
     struct imgui_contexts imgui_contexts;
  
     ImFontAtlas* font_atlas;
-@@ -245,6 +271,7 @@ vk_find_next_struct(void **chain, VkStructureType type) {
+@@ -257,6 +283,7 @@ vk_find_next_struct(void **chain, VkStructureType type) {
  /**/
  
  static void shutdown_swapchain_font(struct swapchain_data*);
 +ImTextureID add_texture(swapchain_stats* stats, const std::string& filename, int* width, int* height, int maxwidth);
+ static void update_swapchain_colors(struct swapchain_data* data);
  
  static VkLayerInstanceCreateInfo *get_instance_chain_info(const VkInstanceCreateInfo *pCreateInfo,
-                                                           VkLayerFunction func)
-@@ -660,12 +687,13 @@ static void create_image(struct swapchain_data *data,
+@@ -715,12 +742,13 @@ static void create_image(struct swapchain_data *data,
                          uint32_t width,
                          uint32_t height,
                          VkFormat format,
@@ -18947,7 +18950,7 @@ index 7030d29..0918caa 100644
     VkImageCreateInfo image_info = {};
     image_info.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
     image_info.imageType = VK_IMAGE_TYPE_2D;
-@@ -681,10 +709,10 @@ static void create_image(struct swapchain_data *data,
+@@ -736,10 +764,10 @@ static void create_image(struct swapchain_data *data,
     image_info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
     image_info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
     VK_CHECK(device_data->vtable.CreateImage(device_data->device, &image_info,
@@ -18960,7 +18963,7 @@ index 7030d29..0918caa 100644
     VkMemoryAllocateInfo image_alloc_info = {};
     image_alloc_info.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
     image_alloc_info.allocationSize = font_image_req.size;
-@@ -692,33 +720,31 @@ static void create_image(struct swapchain_data *data,
+@@ -747,33 +775,31 @@ static void create_image(struct swapchain_data *data,
                                                       VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
                                                       font_image_req.memoryTypeBits);
     VK_CHECK(device_data->vtable.AllocateMemory(device_data->device, &image_alloc_info,
@@ -19001,7 +19004,7 @@ index 7030d29..0918caa 100644
  {
     struct device_data *device_data = data->device;
  
-@@ -733,10 +759,71 @@ static VkDescriptorSet create_image_with_desc(struct swapchain_data *data,
+@@ -788,10 +814,71 @@ static VkDescriptorSet create_image_with_desc(struct swapchain_data *data,
                                                         &alloc_info,
                                                         &descriptor_set));
  
@@ -19055,7 +19058,7 @@ index 7030d29..0918caa 100644
 +   submit_info.pCommandBuffers = &cmd_buffer;
 +
 +   VkResult r;
-+   VK_CHECK(r = device_data->vtable.QueueSubmit(device_data->graphic_queue->queue, 1, &submit_info, fence));
++   VK_CHECK(r = submit_queue(device_data->graphic_queue, 1, &submit_info, fence));
 +
 +   if (r == VK_SUCCESS)
 +      VK_CHECK(device_data->vtable.WaitForFences(device_data->device, 1, &fence, VK_TRUE, UINT64_MAX));
@@ -19074,15 +19077,16 @@ index 7030d29..0918caa 100644
  static void check_fonts(struct swapchain_data* data)
  {
     struct device_data *device_data = data->device;
-@@ -750,16 +837,16 @@ static void check_fonts(struct swapchain_data* data)
+@@ -805,7 +892,7 @@ static void check_fonts(struct swapchain_data* data)
        create_fonts(data->font_atlas, instance_data->params, data->sw_stats.font_small, data->sw_stats.font_text, data->sw_stats.font_secondary);
        unsigned char* pixels;
        int width, height;
 -      data->font_atlas->GetTexDataAsAlpha8(&pixels, &width, &height);
 +      data->font_atlas->GetTexDataAsRGBA32(&pixels, &width, &height);
  
-       // wait for rendering to complete, if any
-       device_data->vtable.DeviceWaitIdle(device_data->device);
+       /* Font uploads and draws only use the overlay queue. */
+       if (data->font_uploaded) {
+@@ -815,9 +902,9 @@ static void check_fonts(struct swapchain_data* data)
        shutdown_swapchain_font(data);
  
        if (desc_set)
@@ -19094,7 +19098,7 @@ index 7030d29..0918caa 100644
  
        data->font_atlas->SetTexID((ImTextureID)desc_set);
        data->font_uploaded = false;
-@@ -781,9 +868,38 @@ static void ensure_swapchain_fonts(struct swapchain_data *data,
+@@ -839,9 +926,38 @@ static void ensure_swapchain_fonts(struct swapchain_data *data,
     data->font_uploaded = true;
     unsigned char* pixels;
     int width, height;
@@ -19136,7 +19140,7 @@ index 7030d29..0918caa 100644
  }
  
  static void CreateOrResizeBuffer(struct device_data *data,
-@@ -859,6 +975,36 @@ static struct overlay_draw *render_swapchain_display(struct swapchain_data *data
+@@ -917,6 +1033,36 @@ static struct overlay_draw *render_swapchain_display(struct swapchain_data *data
  
     ensure_swapchain_fonts(data, draw->command_buffer);
  
@@ -19173,7 +19177,7 @@ index 7030d29..0918caa 100644
     /* Bounce the image to display back to color attachment layout for
      * rendering on top of it.
      */
-@@ -935,7 +1081,7 @@ static struct overlay_draw *render_swapchain_display(struct swapchain_data *data
+@@ -993,7 +1139,7 @@ static struct overlay_draw *render_swapchain_display(struct swapchain_data *data
     /* Bind pipeline and descriptor sets */
     device_data->vtable.CmdBindPipeline(draw->command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, data->pipeline);
  
@@ -19182,7 +19186,7 @@ index 7030d29..0918caa 100644
     VkDescriptorSet desc_set[1] = {
        //data->descriptor_set
        reinterpret_cast<VkDescriptorSet>(data->font_atlas->TexID)
-@@ -998,7 +1144,7 @@ static struct overlay_draw *render_swapchain_display(struct swapchain_data *data
+@@ -1060,7 +1206,7 @@ static struct overlay_draw *render_swapchain_display(struct swapchain_data *data
           scissor.extent.width = (uint32_t)(pcmd->ClipRect.z - pcmd->ClipRect.x);
           scissor.extent.height = (uint32_t)(pcmd->ClipRect.w - pcmd->ClipRect.y + 1); // FIXME: Why +1 here?
           device_data->vtable.CmdSetScissor(draw->command_buffer, 0, 1, &scissor);
@@ -19191,7 +19195,7 @@ index 7030d29..0918caa 100644
           VkDescriptorSet desc_set[1] = { (VkDescriptorSet)pcmd->TextureId };
           device_data->vtable.CmdBindDescriptorSets(draw->command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
                                                     data->pipeline_layout, 0, 1, desc_set, 0, NULL);
-@@ -1135,12 +1281,13 @@ static void setup_swapchain_data_pipeline(struct swapchain_data *data)
+@@ -1197,12 +1343,13 @@ static void setup_swapchain_data_pipeline(struct swapchain_data *data)
     /* Descriptor pool */
     VkDescriptorPoolSize sampler_pool_size = {};
     sampler_pool_size.type = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
@@ -19207,7 +19211,7 @@ index 7030d29..0918caa 100644
     VK_CHECK(device_data->vtable.CreateDescriptorPool(device_data->device,
                                                       &desc_pool_info,
                                                       NULL, &data->descriptor_pool));
-@@ -1484,18 +1631,37 @@ static void setup_swapchain_data(struct swapchain_data *data,
+@@ -1504,18 +1651,37 @@ static void setup_swapchain_data(struct swapchain_data *data,
     make_imgui_contexts_current(saved_imgui_contexts);
  }
  
@@ -19250,7 +19254,7 @@ index 7030d29..0918caa 100644
  static void shutdown_swapchain_data(struct swapchain_data *data)
  {
     struct device_data *device_data = data->device;
-@@ -1518,6 +1684,9 @@ static void shutdown_swapchain_data(struct swapchain_data *data)
+@@ -1541,6 +1707,9 @@ static void shutdown_swapchain_data(struct swapchain_data *data)
        device_data->vtable.DestroyFramebuffer(device_data->device, data->framebuffers[i], NULL);
     }
  
@@ -19260,7 +19264,7 @@ index 7030d29..0918caa 100644
     device_data->vtable.DestroyRenderPass(device_data->device, data->render_pass, NULL);
  
     device_data->vtable.DestroyCommandPool(device_data->device, data->command_pool, NULL);
-@@ -1531,7 +1700,6 @@ static void shutdown_swapchain_data(struct swapchain_data *data)
+@@ -1554,7 +1723,6 @@ static void shutdown_swapchain_data(struct swapchain_data *data)
                                                    data->descriptor_layout, NULL);
  
     device_data->vtable.DestroySampler(device_data->device, data->font_sampler, NULL);

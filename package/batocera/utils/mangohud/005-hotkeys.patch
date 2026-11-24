@@ -1,8 +1,8 @@
 diff --git a/src/overlay_params.cpp b/src/overlay_params.cpp
-index 0d1471f..b45f460 100644
+index 904794f..15a4f1a 100644
 --- a/src/overlay_params.cpp
 +++ b/src/overlay_params.cpp
-@@ -977,15 +977,15 @@ parse_overlay_config(struct overlay_params *params,
+@@ -979,15 +979,15 @@ parse_overlay_config(struct overlay_params *params,
     }
  
  #if defined(HAVE_X11) || defined(HAVE_WAYLAND)
