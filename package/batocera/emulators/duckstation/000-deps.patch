@@ -1,8 +1,8 @@
 diff --git a/CMakeModules/DuckStationDependencies.cmake b/CMakeModules/DuckStationDependencies.cmake
-index f5f49ef..27cf093 100644
+index 8c11e5d..b458f31 100644
 --- a/CMakeModules/DuckStationDependencies.cmake
 +++ b/CMakeModules/DuckStationDependencies.cmake
-@@ -4,34 +4,7 @@
+@@ -4,32 +4,7 @@
  # NOTE: In addition to the terms of CC-BY-NC-ND-4.0, you may not use this file to create
  # packages or build recipes without explicit permission from the copyright holder.
  
@@ -22,8 +22,6 @@ index f5f49ef..27cf093 100644
 -    set(DEPS_PATH "${CMAKE_SOURCE_DIR}/dep/prebuilt/linux${DEPS_CROSS_PREFIX}-armhf")
 -  elseif(CPU_ARCH_ARM64)
 -    set(DEPS_PATH "${CMAKE_SOURCE_DIR}/dep/prebuilt/linux${DEPS_CROSS_PREFIX}-arm64")
--  elseif(CPU_ARCH_LOONGARCH64)
--    set(DEPS_PATH "${CMAKE_SOURCE_DIR}/dep/prebuilt/linux${DEPS_CROSS_PREFIX}-loongarch64")
 -  else()
 -    message(FATAL_ERROR "Unsupported architecture")
 -  endif()
@@ -38,7 +36,7 @@ index f5f49ef..27cf093 100644
  
  # Enable threads everywhere.
  set(THREADS_PREFER_PTHREAD_FLAG ON)
-@@ -43,67 +16,33 @@ if(NOT APPLE)
+@@ -41,67 +16,33 @@ if(NOT APPLE)
    find_package(Libbacktrace REQUIRED)
  endif()
  
@@ -49,7 +47,7 @@ index f5f49ef..27cf093 100644
 -  find_package(ZLIB 1.3.1 REQUIRED
 -               NO_DEFAULT_PATH PATHS "${DEPS_PATH}/lib/cmake/ZLIB")
 +find_package(ZLIB REQUIRED)
-+find_package(zstd 1.5.7 REQUIRED)
++find_package(zstd 1.6.0 REQUIRED)
 +find_package(WebP 1.6.0 REQUIRED)
 +find_package(PNG 1.6.59 REQUIRED)
 +find_package(JPEG REQUIRED)
@@ -63,7 +61,7 @@ index f5f49ef..27cf093 100644
  endif()
 -
 -# Enforce use of bundled dependencies to avoid conflicts with system libraries.
--find_package(zstd 1.5.7 REQUIRED
+-find_package(zstd 1.6.0 REQUIRED
 -             NO_DEFAULT_PATH PATHS "${DEPS_PATH}/lib/cmake/zstd")
 -find_package(WebP 1.6.0 REQUIRED
 -             NO_DEFAULT_PATH PATHS "${DEPS_PATH}/share/WebP/cmake")
@@ -102,15 +100,15 @@ index f5f49ef..27cf093 100644
  # All our builds include Qt, so this is not a problem.
  set(QT_NO_PRIVATE_MODULE_WARNING ON)
  if(LINUX)
--  find_package(Qt6 6.12.0 REQUIRED
+-  find_package(Qt6 6.12.1 REQUIRED
 -                NO_DEFAULT_PATH PATHS "${DEPS_PATH}/lib/cmake/Qt6"
 -                COMPONENTS Core Gui GuiPrivate Widgets LinguistTools DBus)
-+  find_package(Qt6 6.12.0 REQUIRED COMPONENTS Core Gui GuiPrivate Widgets LinguistTools DBus)
++  find_package(Qt6 6.12.1 REQUIRED COMPONENTS Core Gui GuiPrivate Widgets LinguistTools DBus)
  else()
--  find_package(Qt6 6.12.0 REQUIRED
+-  find_package(Qt6 6.12.1 REQUIRED
 -                NO_DEFAULT_PATH PATHS "${DEPS_PATH}/lib/cmake/Qt6"
 -                COMPONENTS Core Gui GuiPrivate Widgets LinguistTools)
-+  find_package(Qt6 6.12.0 REQUIRED COMPONENTS Core Gui GuiPrivate Widgets LinguistTools)
++  find_package(Qt6 6.12.1 REQUIRED COMPONENTS Core Gui GuiPrivate Widgets LinguistTools)
  endif()
  
 -# Verify dependency paths.
@@ -165,10 +163,10 @@ index 66e5c5f..6d0a66a 100644
  )
  target_include_directories(imgui INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
-index 92c6103..5df8715 100644
+index 8cf60d4..631f4a7 100644
 --- a/src/core/CMakeLists.txt
 +++ b/src/core/CMakeLists.txt
-@@ -239,7 +239,8 @@ function(add_core_resources target)
+@@ -229,7 +229,8 @@ function(add_core_resources target)
    add_util_resources(${target})
  
    add_resources(${target} "resources" ${CMAKE_SOURCE_DIR}/data/resources)
@@ -181,7 +179,7 @@ index 92c6103..5df8715 100644
 +  endif()
  endfunction()
 diff --git a/src/util/CMakeLists.txt b/src/util/CMakeLists.txt
-index 68a3d28..5ed8f44 100644
+index c7aea05..9ecb1cb 100644
 --- a/src/util/CMakeLists.txt
 +++ b/src/util/CMakeLists.txt
 @@ -111,8 +111,8 @@ add_library(util
@@ -195,7 +193,7 @@ index 68a3d28..5ed8f44 100644
  get_target_property(WEBP_INCLUDE_DIRS WebP::webp INTERFACE_INCLUDE_DIRECTORIES)
  get_target_property(LIBZIP_INCLUDE_DIRS libzip::zip INTERFACE_INCLUDE_DIRECTORIES)
  target_include_directories(util PRIVATE ${JPEG_INCLUDE_DIRS} ${PNG_INCLUDE_DIRS} ${WEBP_INCLUDE_DIRS} ${LIBZIP_INCLUDE_DIRS})
-@@ -209,13 +209,15 @@ if(ENABLE_VULKAN)
+@@ -194,13 +194,15 @@ if(ENABLE_VULKAN)
  endif()
  
  # freetype/plutosvg/shaderc/spirv-cross/ffmpeg is loaded dynamically to reduce module loads on startup.
@@ -212,7 +210,7 @@ index 68a3d28..5ed8f44 100644
    ${SHADERC_INCLUDE_DIR}
    ${SPIRV_CROSS_INCLUDE_DIR}
    ${FFMPEG_INCLUDE_DIRS}
-@@ -273,7 +275,7 @@ function(add_util_resources target)
+@@ -258,7 +260,7 @@ function(add_util_resources target)
    endif()
  
    # Copy dynamically-loaded libraries into the bundle.
