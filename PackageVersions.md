@@ -319,7 +319,7 @@ Engines|[sockpp](http://github.com/fpagliughi/sockpp)|v1.0.0|Dec 17, 2023
 Engines|[solarus-engine](http://gitlab.com/solarus-games/solarus)|v2.1.4|Sept 08, 2026
 Engines|[thextech](https://github.com/TheXTech/TheXTech)|v1.7.4.2-hotfix|Oct 25, 2026
 Engines|[tic80](https://github.com/nesbox/TIC-80.git)|276e8f09a4e42c981add1523266a5fabf38a9d6f|Nov 24, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|a13d7625aa37fce7589808ae35432ff06d8e8dab|Nov 24, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|54f60d293558231b9c8e8a6205d60e86f04866cd|Nov 25, 2026
 Firmwares|[alllinuxfirmwares](https://www.kernel.org/pub/linux/kernel/firmware)|20261124|Nov 24, 2026
 Firmwares|[amlogic-common-drivers](http://)|$(or|Apr 27, 2026
 Firmwares|[broadcom-bt-firmware](https://github.com/winterheart/broadcom-bt-firmware.git)|v12.0.1.1105_p5|Jul 29, 2026

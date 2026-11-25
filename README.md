@@ -50,6 +50,7 @@ Ports|[taradino](http://github.com/fabiangreffrath/taradino)|fcc17b16341a2c2bb2d
 Controllers|[logi-wheel](http://github.com/mescon/logitech-trueforce-linux-driver)|v0.43.3|Nov 25, 2026
 Controllers|[logitech-trueforce](http://github.com/mescon/logitech-trueforce-linux-driver)|v0.43.3|Nov 25, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|7d431d5fba528515df64eeea8e788e552b6099b9|Nov 25, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|54f60d293558231b9c8e8a6205d60e86f04866cd|Nov 25, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|0854149475cd51b314bc8962c9f7c13e543cd714|Nov 25, 2026
 Emulators|[libretro-armsx2](https://github.com/ARMSX2/ARMSX2.git)|iOSv2.6.1|Nov 25, 2026
 Emulators|[libretro-blastem](http://github.com/libretro/blastem)|1935a96634f89ff43ee43bcdbeb1d7257c70afdb|Nov 25, 2026
@@ -80,7 +81,6 @@ Python|[python-adafruit-blinka](https://files.pythonhosted.org/packages/26/4b/c8
 Utils|[flatpak](https://github.com/flatpak/flatpak/releases)|1.19.4|Nov 24, 2026
 Controllers|[sdl2-gamecontrollerdb](http://github.com/mdqinc/SDL_GameControllerDB)|f510b74438d08d7dd55ed06673f473bd1cc28b85|Nov 24, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|353f89358fc3b453eb0bb533eccfbee3dfca59fe|Nov 24, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|a13d7625aa37fce7589808ae35432ff06d8e8dab|Nov 24, 2026
 Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|064c4864483d633a0530b3a9676cb0ede65579ef|Nov 24, 2026
 Ports|[xash3d-fwgs](https://github.com/FWGS/xash3d-fwgs.git)|bc1b4515e1f61ebdb76465b498aec1bedde12217|Nov 24, 2026
 Emulators|[libretro-anybor](http://github.com/retrodiv/AnyBOR-libretro)|cdc732dff5b3dacf2a0c6ec5d41221817766c344|Nov 24, 2026
