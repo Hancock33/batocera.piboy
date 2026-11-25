@@ -39,9 +39,11 @@ BATOCERA_SCRIPTS_BIN = \
 	batocera-overclock \
 	batocera-padsinfo \
 	batocera-part \
+	batocera-perf \
 	batocera-planemode \
 	batocera-resources \
 	batocera-save-overlay \
+	batocera-savestate \
 	batocera-services \
 	batocera-shutdown \
 	batocera-spinner-calibrator \

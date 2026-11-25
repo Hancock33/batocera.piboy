@@ -14,8 +14,10 @@
 
 	<feature name="shortcuts_tabs" display="Quick Access">
 		<tab display="Game" target="Game" align="right" if="${curl http://127.0.0.1:1234/runningGame | jq -r '.systemName' | sed 's/^null$//'}" />
+		<tab display="Save States" target="SaveStates" if="${curl -s http://127.0.0.1:1234/runningGame/savestates | jq -e 'length &gt; 0' &gt;/dev/null &amp;&amp; echo 1}" />
 		<tab display="Gun" target="Gun" if="${curl -s http://127.0.0.1:1234/runningGame | jq -r '.name' | grep -qE '^null$' || ls /var/run/batocera-overlays/gun_help.png}" />
 		<tab display="System" target="System" align="right" />
+		<tab display="Performance" target="Performance" if="${ls /sys/devices/system/cpu/cpufreq/policy0/scaling_governor}" />
 		<tab display="Monitor" target="Monitor" />
 		<tab display="Outputs" target="Outputs" />
 		<tab display="Record" target="Record" />
@@ -101,6 +103,18 @@
 			<img display="${curl http://127.0.0.1:1234/runningGame | jq -r '.systemName' | sed 's:\(.*\):/usr/share/batocera/controller-overlays/\1.png:'}" height="25%" refresh="5" align="center" />
 		</vgroup>
 	</hgroup>
+	<!-- the running game's save states, newest first; picking one loads it -->
+	<hgroup name="SaveStates" display="Save States">
+		<feature>
+			<button display="Save new state" action="hotkeygen --send save_state" afterclick="bcc_close" if='${hotkeygen --list | sed "/^#/q" | grep -q "^  save_state-" &amp;&amp; echo 1}' />
+		</feature>
+		<feature>
+			<gallery display="${curl -s http://127.0.0.1:1234/runningGame/savestates}" refresh="5"
+				action="batocera-savestate load {id}"
+				confirm="Load this state? Progress since it was saved is lost." afterclick="bcc_close" />
+		</feature>
+	</hgroup>
+
         <hgroup name="Gun" display="Gun">
           <img display='${echo /var/run/batocera-overlays/gun_help.png}' height="50%" refresh="5" align="center" />
         </hgroup>
@@ -142,15 +156,6 @@
 			<button_confirm display="Kill it!" action="curl http://127.0.0.1:1234/emukill" align="left" afterclick="bcc_close"
 			enabled='${curl -s http://127.0.0.1:1234/runningGame | jq -e .name &gt;/dev/null &amp;&amp; echo 1}' disabled_display="No game running" />
 		</feature>
-		<feature name="PowerMode" display="Power Mode">
-			<choice display="Default"      action="batocera-power-mode default" />
-			<choice display="AC"           action="batocera-power-mode ac" />
-			<choice display="Battery"      action="batocera-power-mode battery" />
-			<choice display="High Perf"    action="batocera-power-mode highperformance" />
-			<choice display="Balanced"     action="batocera-power-mode balanced" />
-			<choice display="Saver"        action="batocera-power-mode Powersaver" />
-			<text display="${cat /sys/devices/system/cpu/cpufreq/policy0/scaling_governor}" refresh="1" />
-		</feature>
 		<feature name="Screen" display="Control center screen" if='${[ "$(batocera-resolution listOutputs | wc -l)" -gt 1 ] &amp;&amp; echo 1}'>
 			<choice display="Secondary" action="batocera-settings-set controlcenter.screen secondary" afterclick="bcc_rescreen" />
 			<choice display="Primary"   action="batocera-settings-set controlcenter.screen primary" afterclick="bcc_rescreen" />
@@ -165,6 +170,68 @@
 		  </feature>
 		</vgroup>
 
+	</hgroup>
+
+	<hgroup name="Performance" display="Performance">
+		<feature display="Performance">
+			<text display="${batocera-perf status}" refresh="2" />
+		</feature>
+
+		<!-- outside a game: the global settings -->
+		<feature display="On charger" if='${[ -z &quot;$(batocera-perf ingame)&quot; ] &amp;&amp; batocera-perf has battery}' refresh="5">
+			<choice display="Default" action="batocera-perf set acmode default" afterclick="bcc_refresh" />
+			<choice display="High Perf" action="batocera-perf set acmode highperformance" afterclick="bcc_refresh" />
+			<choice display="Balanced" action="batocera-perf set acmode balanced" afterclick="bcc_refresh" />
+			<choice display="Saver" action="batocera-perf set acmode powersaver" afterclick="bcc_refresh" />
+			<text display="${batocera-perf show acmode}" refresh="2" />
+		</feature>
+		<feature display="On battery" if='${[ -z &quot;$(batocera-perf ingame)&quot; ] &amp;&amp; batocera-perf has battery}' refresh="5">
+			<choice display="Default" action="batocera-perf set batterymode default" afterclick="bcc_refresh" />
+			<choice display="High Perf" action="batocera-perf set batterymode highperformance" afterclick="bcc_refresh" />
+			<choice display="Balanced" action="batocera-perf set batterymode balanced" afterclick="bcc_refresh" />
+			<choice display="Saver" action="batocera-perf set batterymode powersaver" afterclick="bcc_refresh" />
+			<text display="${batocera-perf show batterymode}" refresh="2" />
+		</feature>
+		<feature display="Power Mode" if='${[ -z &quot;$(batocera-perf ingame)&quot; ] &amp;&amp; [ -z &quot;$(batocera-perf has battery)&quot; ] &amp;&amp; echo 1}' refresh="5">
+			<choice display="Default" action="batocera-perf set acmode default" afterclick="bcc_refresh" />
+			<choice display="High Perf" action="batocera-perf set acmode highperformance" afterclick="bcc_refresh" />
+			<choice display="Balanced" action="batocera-perf set acmode balanced" afterclick="bcc_refresh" />
+			<choice display="Saver" action="batocera-perf set acmode powersaver" afterclick="bcc_refresh" />
+			<text display="${batocera-perf show acmode}" refresh="2" />
+		</feature>
+
+		<!-- in a game: changes apply now and last until the game ends, unless saved -->
+		<feature display="Power Mode" if='${batocera-perf ingame}' refresh="5">
+			<choice display="Default" action="batocera-perf set mode default" afterclick="bcc_refresh" />
+			<choice display="High Perf" action="batocera-perf set mode highperformance" afterclick="bcc_refresh" />
+			<choice display="Balanced" action="batocera-perf set mode balanced" afterclick="bcc_refresh" />
+			<choice display="Saver" action="batocera-perf set mode powersaver" afterclick="bcc_refresh" />
+			<text display="${batocera-perf show mode}" refresh="2" />
+		</feature>
+
+		<feature display="TDP" if='${batocera-perf has tdp}'>
+			<button display="TDP -" action="batocera-perf set tdp -5" updateids="perftdp" />
+			<progressbar id="perftdp" display="${batocera-perf get tdp}" min="10" max="120" refresh="2" action_set="batocera-perf set tdp {value}" />
+			<button display="TDP +" action="batocera-perf set tdp +5" updateids="perftdp" />
+		</feature>
+		<feature display="Platform Profile" if='${batocera-perf has profile}'>
+			<choice_cmd display="${batocera-platform-profile list | tr ' ' '\n'}"
+				action="batocera-perf set profile"
+				action_arg="${batocera-platform-profile list | tr ' ' '\n'}"
+				cache="30" />
+			<text display="${batocera-perf show profile}" refresh="2" />
+		</feature>
+
+		<feature display="Fan" if='${batocera-perf has fan}'>
+			<button display="Fan -" action="batocera-perf set fanlevel -1" updateids="perffan" />
+			<progressbar id="perffan" display="${batocera-perf get fanlevel}" min="0" max="3" labels="Quiet|Balanced|Performance|Max" refresh="2" action_set="batocera-perf set fanlevel {value}" />
+			<button display="Fan +" action="batocera-perf set fanlevel +1" updateids="perffan" />
+		</feature>
+
+		<feature if='${batocera-perf ingame}' refresh="5">
+			<button display="Save for this game" action="batocera-perf save game" />
+			<button display="Save for system" action="batocera-perf save system" />
+		</feature>
 	</hgroup>
 
 	<hgroup name="Monitor" display="Monitor">
@@ -194,6 +261,41 @@
 	</hgroup>
 
 	<hgroup name="Outputs" display="Outputs">
+	  <feature display="Gamescope" if="${batocera-gamescope status}" refresh="5">
+	    <text display="${batocera-gamescope status}" refresh="5" />
+	  </feature>
+	  <feature display="Upscale Filter" if="${batocera-gamescope status}" refresh="5">
+	    <choice display="Linear"  action="batocera-gamescope set filter linear"  afterclick="bcc_refresh" />
+	    <choice display="Nearest" action="batocera-gamescope set filter nearest" afterclick="bcc_refresh" />
+	    <choice display="FSR"     action="batocera-gamescope set filter fsr"     afterclick="bcc_refresh" />
+	    <choice display="NIS"     action="batocera-gamescope set filter nis"     afterclick="bcc_refresh" />
+	    <choice display="SGSR"    action="batocera-gamescope set filter sgsr"    afterclick="bcc_refresh" />
+	    <choice display="Pixel"   action="batocera-gamescope set filter pixel"   afterclick="bcc_refresh" />
+	    <text display="${batocera-gamescope show filter}" refresh="2" />
+	  </feature>
+	  <feature display="Sharpness" if='${batocera-gamescope get filter | grep -xE "fsr|nis|sgsr"}' refresh="2">
+	    <button display="Sharpness -" action="batocera-gamescope set sharpness -1" updateids="gamescopesharpness" />
+	    <progressbar id="gamescopesharpness" display="${batocera-gamescope get sharpness}" min="0" max="20" unit="" refresh="2" action_set="batocera-gamescope set sharpness {value}" />
+	    <button display="Sharpness +" action="batocera-gamescope set sharpness +1" updateids="gamescopesharpness" />
+	  </feature>
+	  <feature display="Scaling" if="${batocera-gamescope status}" refresh="5">
+	    <choice display="Fit"     action="batocera-gamescope set scaler fit"     afterclick="bcc_refresh" />
+	    <choice display="Integer" action="batocera-gamescope set scaler integer" afterclick="bcc_refresh" />
+	    <choice display="Fill"    action="batocera-gamescope set scaler fill"    afterclick="bcc_refresh" />
+	    <choice display="Stretch" action="batocera-gamescope set scaler stretch" afterclick="bcc_refresh" />
+	    <text display="${batocera-gamescope show scaler}" refresh="2" />
+	  </feature>
+	  <feature display="Frame Rate Limit" if="${batocera-gamescope status}" refresh="5">
+	    <choice_cmd display="${batocera-gamescope fps-limits | cut -f 2}"
+			action="batocera-gamescope set fps_limit"
+			action_arg="${batocera-gamescope fps-limits | cut -f 1}"
+			cache="10" />
+	    <text display="${batocera-gamescope show fps_limit}" refresh="2" />
+	  </feature>
+	  <feature if="${batocera-gamescope status}" refresh="5">
+	    <button display="Save for this game" action="batocera-gamescope save game" />
+	    <button display="Save for system" action="batocera-gamescope save system" />
+	  </feature>
 	  <feature display="Audio Output">
 	    <choice_cmd display="${batocera-audio list | grep -vE '^auto' | cut -f 2}"
 			action="batocera-audio set"
