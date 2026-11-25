@@ -3,8 +3,8 @@
 # batocera-emulationstation
 #
 ################################################################################
-# Version: Commits on Nov 24, 2026
-BATOCERA_EMULATIONSTATION_VERSION = 178e71f7dab15ccd27ae8210c1fa0a69d70aeb01
+# Version: Commits on Nov 25, 2026
+BATOCERA_EMULATIONSTATION_VERSION = 331e99cbfa72b51f8dd2354b29bc1a46b9b310f2
 BATOCERA_EMULATIONSTATION_SITE = https://github.com/batocera-linux/batocera-emulationstation
 BATOCERA_EMULATIONSTATION_SITE_METHOD = git
 BATOCERA_EMULATIONSTATION_GIT_SUBMODULES = YES
@@ -18,6 +18,7 @@ ifeq ($(BR2_ENABLE_DEBUG),y)
 BATOCERA_EMULATIONSTATION_INSTALL_STAGING = YES
 BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_BUILD_TYPE=Debug
 endif
+
 
 # use gcc to build
 BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
@@ -128,6 +129,9 @@ define BATOCERA_EMULATIONSTATION_RESOURCES
 
 	# hooks
 	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/batocera-preupdate-gamelists-hook
+
+	# RomM install scripts
+	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/romm/batocera-romm-ps3-install
 endef
 
 ### S31emulationstation
