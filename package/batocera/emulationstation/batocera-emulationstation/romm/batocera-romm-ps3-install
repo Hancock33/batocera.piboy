@@ -93,7 +93,7 @@ sfo_get() {
 }
 
 # Disc games. At its first boot RPCS3 installs the packages a disc carries (PS3_GAME/INSDIR/*.PKG,
-# PS3_GAME/PKGDIR/PKG*/INSTALL.PKG, PS3_EXTRA/D*/DATA000.PKG), unless dev_hdd0/game/＄locks/<title id>_v<disc
+# PS3_GAME/PKGDIR/PKG*/INSTALL.PKG, PS3_EXTRA/D*/DATA000.PKG), unless dev_hdd0/game/$locks/<title id>_v<disc
 # APP_VER> exists, and refuses to boot when one of them is older than the update already installed. So
 # they are installed here with the downloaded packages (same order, same skipping), then that lock is
 # written. Updates not newer than the disc itself are skipped: the disc already has them.
@@ -128,7 +128,7 @@ disc_prepare() {
   DISC_VER=$(sfo_get "$sfo" APP_VER)
   [[ "$DISC_TID" =~ ^[A-Z]{4}[0-9]{5}$ ]] || { DISC_TID="" DISC_VER=""; return; }
 
-  locks="$HDD0/game/＄locks"
+  locks="$HDD0/game/$locks"
   [ -e "$locks/${DISC_TID}_v$DISC_VER" ] || [ -e "$HDD0/game/.locks/$DISC_TID" ] && return
   shopt -s nullglob
   for p in "$DISC_DIR"/PS3_GAME/INSDIR/*.PKG "$DISC_DIR"/PS3_GAME/PKGDIR/PKG*/INSTALL.PKG "$DISC_DIR"/PS3_EXTRA/D*/DATA000.PKG; do
