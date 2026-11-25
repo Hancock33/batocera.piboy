@@ -3,8 +3,8 @@
 # dsperate
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-DSPERATE_VERSION = v4.0.1
+# Version: Commits on Nov 25, 2026
+DSPERATE_VERSION = v4.0.2
 DSPERATE_SITE = $(call github,beebono,DSperate,$(DSPERATE_VERSION))
 DSPERATE_LICENSE = GPL-3.0+
 DSPERATE_LICENSE_FILES = LICENSE

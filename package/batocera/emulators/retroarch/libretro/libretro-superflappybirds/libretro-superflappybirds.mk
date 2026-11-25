@@ -3,8 +3,8 @@
 # libretro-superflappybirds
 #
 ################################################################################
-# Version: Commits on Jun 12, 2026
-LIBRETRO_SUPERFLAPPYBIRDS_VERSION = c7dfa3508b0a33ba574b0b40334f66b9cf8cc478
+# Version: Commits on Nov 25, 2026
+LIBRETRO_SUPERFLAPPYBIRDS_VERSION = cff823c8ac5c5da4efd2302412b7d4ad8fa9ede5
 LIBRETRO_SUPERFLAPPYBIRDS_SITE = $(call github,IgniparousTempest,libretro-superflappybirds,$(LIBRETRO_SUPERFLAPPYBIRDS_VERSION))
 LIBRETRO_SUPERFLAPPYBIRDS_SUPPORTS_IN_SOURCE_BUILD = NO
 LIBRETRO_SUPERFLAPPYBIRDS_LICENSE = GPL-3.0

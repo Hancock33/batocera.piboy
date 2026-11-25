@@ -3,8 +3,8 @@
 # libretro-bluemsx
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-LIBRETRO_BLUEMSX_VERSION = 0bad14dc81ba9317eead19b72e5c425fc136528e
+# Version: Commits on Nov 25, 2026
+LIBRETRO_BLUEMSX_VERSION = 75de53a3c851e1e951f09add6b59314cdf06b46b
 LIBRETRO_BLUEMSX_SITE = $(call github,libretro,blueMSX-libretro,$(LIBRETRO_BLUEMSX_VERSION))
 LIBRETRO_BLUEMSX_LICENSE = GPL-2.0
 LIBRETRO_BLUEMSX_DEPENDENCIES += retroarch

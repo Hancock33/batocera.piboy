@@ -3,8 +3,8 @@
 # libretro-armsx2
 #
 ################################################################################
-# Version: Commits on Nov 24, 2026
-LIBRETRO_ARMSX2_VERSION = 2.9.6
+# Version: Commits on Nov 25, 2026
+LIBRETRO_ARMSX2_VERSION = iOSv2.6.1
 LIBRETRO_ARMSX2_SITE = https://github.com/ARMSX2/ARMSX2.git
 LIBRETRO_ARMSX2_SITE_METHOD = git
 LIBRETRO_ARMSX2_GIT_SUBMODULES = YES
