@@ -187,6 +187,27 @@ def apply_update(pkg, rel, license_hashes):
     pkg.hash_path.write_text("\n".join(out), encoding="utf-8")
 
 
+def update_package(pkg, rel, no_license_hash=False):
+    """Download the new sdist (when hashes need it), verify it and rewrite the .mk/.hash files.
+
+    Raises urllib.error.URLError, RuntimeError, tarfile.TarError or zipfile.BadZipFile.
+    """
+    license_hashes = {}
+    need_license = pkg.hash_path.exists() and pkg.license_files and not no_license_hash
+    if pkg.hash_path.exists():
+        blob = fetch(rel["url"], timeout=120)
+        if sha256_of(blob) != rel["sha256"]:
+            raise RuntimeError("sha256 of downloaded sdist does not match PyPI")
+        if need_license:
+            for lf in pkg.license_files:
+                data = read_member(blob, rel["filename"], lf)
+                if data is None:
+                    print(f"         warning: {pkg.name}: {lf} not found in new sdist; keeping old hash")
+                else:
+                    license_hashes[lf] = sha256_of(data)
+    apply_update(pkg, rel, license_hashes)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("packages", nargs="*", help="package names (.mk file names without .mk); default: all PyPI packages")
@@ -229,20 +250,7 @@ def main():
         if not args.update:
             continue
         try:
-            license_hashes = {}
-            need_download = p.hash_path.exists() and p.license_files and not args.no_license_hash
-            if need_download or p.hash_path.exists():
-                blob = fetch(rel["url"], timeout=120)
-                if sha256_of(blob) != rel["sha256"]:
-                    raise RuntimeError("sha256 of downloaded sdist does not match PyPI")
-                if need_download:
-                    for lf in p.license_files:
-                        data = read_member(blob, rel["filename"], lf)
-                        if data is None:
-                            print(f"         warning: {lf} not found in new sdist; keeping old hash")
-                        else:
-                            license_hashes[lf] = sha256_of(data)
-            apply_update(p, rel, license_hashes)
+            update_package(p, rel, args.no_license_hash)
             updated += 1
         except (urllib.error.URLError, RuntimeError, tarfile.TarError, zipfile.BadZipFile) as e:
             failures += 1

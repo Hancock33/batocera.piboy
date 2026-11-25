@@ -11,6 +11,10 @@ update_libretro_cores.py over *all* package .mk files, so one command covers:
     ones to the highest tag of the same shape
   * eduke32, whose source is on voidpoint.io (self-hosted GitLab archive):
     handled by update_eduke32.py, counted as a git package
+  * kodi-resource-language-* (zips on mirrors.kodi.tv): newest version in the
+    mirror listing, handled by update_kodi_languages.py, kind "kodi"
+  * eden and ryujinx (Forgejo git): newest commit, plus ryujinx's .NET SDK
+    from its global.json, handled by update_switch_emulators.py, kind "switch"
   * source packages on other hosts (git on any forge, sourcehut / self-hosted
     GitLab tag archives, busybox / u-boot / ... release tarballs, with .hash
     files recomputed): handled by update_other_packages.py, kind "other"
@@ -33,7 +37,7 @@ Usage:
     update_all_packages.py                          # update everything, write cleanup.sh
     update_all_packages.py --check -v               # only report, and list ok/skipped ones
     update_all_packages.py --path emulators/retroarch/libretro
-    update_all_packages.py --only pypi              # or --only git / other
+    update_all_packages.py --only pypi              # or --only git / other / kodi / switch
     update_all_packages.py pcsx2 libretro-fbneo     # update only these
     update_all_packages.py --exclude linux,wine-custom
     update_all_packages.py --log old.sh             # cleanup commands to old.sh (--no-log: none)
@@ -52,6 +56,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import update_eduke32 as eduke32  # noqa: E402
+import update_kodi_languages as kodi  # noqa: E402
+import update_switch_emulators as switch  # noqa: E402
 import update_libretro_cores as gitpkg  # noqa: E402
 import update_other_packages as other  # noqa: E402
 import update_pypi_packages as pypi  # noqa: E402
@@ -63,7 +69,11 @@ DEFAULT_EXCLUDE = {"jstest2"} | other.DEFAULT_EXCLUDE  # jstest2, pacman
 
 
 def classify(mk):
-    """Return ('pypi', Package) | ('git', Core) | ('other', other.Pkg) | ('skip', reason)."""
+    """Return ('pypi', Package) | ('git', Core) | ('kodi', kodi.Pkg) | ('switch', switch.Pkg) | ('other', other.Pkg) | ('skip', reason)."""
+    if kodi.is_kodi_language(mk):
+        return "kodi", kodi.Pkg(mk)
+    if switch.is_switch_emulator(mk):
+        return "switch", switch.Pkg(mk)
     kind, obj = classify_main(mk)
     if kind == "skip":
         pkg = other.Pkg(mk)
@@ -105,6 +115,10 @@ def check_item(item, index):
         return ("update" if pypi.is_newer(rel["version"], obj.version) else "ok"), rel["version"], rel
     if kind == "other":
         return other.check(obj)
+    if kind == "kodi":
+        return kodi.check(obj)
+    if kind == "switch":
+        return switch.check(obj)
     if obj.name == "eduke32":
         return eduke32.check(obj.version, obj.var("BRANCH"))
     status, new, detail = gitpkg.check(obj)
@@ -120,6 +134,10 @@ def apply_item(item, new, detail, no_license_hash):
         return ""
     if kind == "other":
         day, note = other.apply(obj, new, detail)
+    elif kind == "kodi":
+        day, note = kodi.apply(obj, new, detail)
+    elif kind == "switch":
+        day, note = switch.apply(obj, new, detail)
     elif obj.name == "eduke32":
         day, note = eduke32.apply(obj.path, new, detail)
     else:
@@ -150,7 +168,7 @@ def run_parallel(fn, items, names, jobs, verb, progress):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("packages", nargs="*", help="package names (.mk file names without .mk); default: all")
-    ap.add_argument("--only", choices=("pypi", "git", "other"), help="only this kind of package")
+    ap.add_argument("--only", choices=("pypi", "git", "other", "kodi", "switch"), help="only this kind of package")
     ap.add_argument("--path", default="", help="only .mk files below package/batocera/<PATH>")
     ap.add_argument("--exclude", default="",
                     help=f"comma-separated package names to leave alone (always: {', '.join(sorted(DEFAULT_EXCLUDE))})")
