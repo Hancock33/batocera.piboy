@@ -3,8 +3,8 @@
 # rpi-utils
 #
 ################################################################################
-# Version: Commits on Nov 25, 2026
-RPI_UTILS_VERSION = d9ff6a9784e61efa33ccc111c14fd753c34d15dd
+# Version: Commits on Nov 26, 2026
+RPI_UTILS_VERSION = cf42db188fda72ecf2bd46b9acd5c114b6cc6fb9
 RPI_UTILS_SITE = $(call github,raspberrypi,utils,$(RPI_UTILS_VERSION))
 RPI_UTILS_LICENSE = BSD-3-Clause
 RPI_UTILS_LICENSE_FILES = LICENCE

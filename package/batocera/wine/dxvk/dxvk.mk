@@ -3,8 +3,8 @@
 # dxvk
 #
 ################################################################################
-# Version: Commits on Sept 15, 2026
-DXVK_VERSION = v3.1.1
+# Version: Commits on Nov 26, 2026
+DXVK_VERSION = v3.2
 DXVK_SOURCE = dxvk-$(patsubst v%,%,$(DXVK_VERSION)).tar.gz
 DXVK_SITE = https://github.com/doitsujin/dxvk/releases/download/$(DXVK_VERSION)
 DXVK_LICENSE = Zlib

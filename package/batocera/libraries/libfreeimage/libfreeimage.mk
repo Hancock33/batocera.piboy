@@ -3,8 +3,8 @@
 # libfreeimage
 #
 ################################################################################
-# Version: Commits on Nov 10, 2026
-LIBFREEIMAGE_VERSION = d29c96999deb331181c44264e5338ec16d393c79
+# Version: Commits on Nov 26, 2026
+LIBFREEIMAGE_VERSION = ef35850f9a0beab7dfa3b7d5e68e2592988a7be7
 LIBFREEIMAGE_SITE = $(call github,toxieainc,freeimage,$(LIBFREEIMAGE_VERSION))
 LIBFREEIMAGE_LICENSE = GPL-2.0 or GPL-3.0 or FreeImage Public License
 LIBFREEIMAGE_LICENSE_FILES = license-gplv2.txt license-gplv3.txt license-fi.txt

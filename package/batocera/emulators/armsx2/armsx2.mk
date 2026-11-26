@@ -3,8 +3,8 @@
 # armsx2
 #
 ################################################################################
-# Version: Commits on Nov 25, 2026
-ARMSX2_VERSION = iOSv2.6.1
+# Version: Commits on Nov 26, 2026
+ARMSX2_VERSION = 2.9.7
 ARMSX2_SITE = https://github.com/ARMSX2/ARMSX2.git
 ARMSX2_SITE_METHOD = git
 ARMSX2_GIT_SUBMODULES = YES
