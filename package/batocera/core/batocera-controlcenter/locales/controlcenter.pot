@@ -16,9 +16,6 @@ msgstr ""
 msgid "5 sec"
 msgstr ""
 
-msgid "AC"
-msgstr ""
-
 msgid "Audio Output"
 msgstr ""
 
@@ -70,6 +67,27 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
+msgstr ""
+
 msgid "Free data storage:"
 msgstr ""
 
@@ -77,6 +95,9 @@ msgid "GPU"
 msgstr ""
 
 msgid "Game"
+msgstr ""
+
+msgid "Gamescope"
 msgstr ""
 
 msgid "Gun"
@@ -91,10 +112,16 @@ msgstr ""
 msgid "Immediately (with Control Center)"
 msgstr ""
 
+msgid "Integer"
+msgstr ""
+
 msgid "Kill emulator?"
 msgstr ""
 
 msgid "Kill it!"
+msgstr ""
+
+msgid "Linear"
 msgstr ""
 
 msgid "Load state"
@@ -127,6 +154,12 @@ msgstr ""
 msgid "Mute Sound"
 msgstr ""
 
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
 msgid "Network"
 msgstr ""
 
@@ -148,16 +181,31 @@ msgstr ""
 msgid "ON"
 msgstr ""
 
+msgid "On battery"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
 msgid "Outputs"
 msgstr ""
 
 msgid "Pause game"
 msgstr ""
 
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
+msgstr ""
+
 msgid "Plane Mode"
 msgstr ""
 
 msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
 msgstr ""
 
 msgid "Power Mode"
@@ -193,10 +241,28 @@ msgstr ""
 msgid "Resolution:"
 msgstr ""
 
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
 msgid "Save state"
 msgstr ""
 
 msgid "Saver"
+msgstr ""
+
+msgid "Scaling"
 msgstr ""
 
 msgid "Screenshot"
@@ -208,10 +274,31 @@ msgstr ""
 msgid "Select"
 msgstr ""
 
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
+
 msgid "System"
 msgstr ""
 
 msgid "System (Default)"
+msgstr ""
+
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
 msgstr ""
 
 msgid "Take screenshot"
@@ -227,6 +314,9 @@ msgid "Touch keyboard"
 msgstr ""
 
 msgid "Ultra (60fps)"
+msgstr ""
+
+msgid "Upscale Filter"
 msgstr ""
 
 msgid "Vol +"

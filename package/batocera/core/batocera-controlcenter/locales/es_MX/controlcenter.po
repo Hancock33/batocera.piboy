@@ -17,9 +17,6 @@ msgstr "2 s"
 msgid "5 sec"
 msgstr "5 s"
 
-msgid "AC"
-msgstr "A/C"
-
 msgid "Audio Output"
 msgstr "Salida de audio"
 
@@ -71,6 +68,27 @@ msgstr ""
 msgid "Default"
 msgstr "Predeterminado"
 
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
+msgstr ""
+
 msgid "Free data storage:"
 msgstr "Espacio de almacenamiento disponible:"
 
@@ -79,6 +97,9 @@ msgstr ""
 
 msgid "Game"
 msgstr "Juego"
+
+msgid "Gamescope"
+msgstr ""
 
 msgid "Gun"
 msgstr "Pistola"
@@ -92,11 +113,17 @@ msgstr "Alto rendimiento"
 msgid "Immediately (with Control Center)"
 msgstr "Inmediatamente (con el Centro de control)"
 
+msgid "Integer"
+msgstr ""
+
 msgid "Kill emulator?"
 msgstr ""
 
 msgid "Kill it!"
 msgstr "¡Forzar cierre!"
+
+msgid "Linear"
+msgstr ""
 
 msgid "Load state"
 msgstr ""
@@ -128,6 +155,12 @@ msgstr ""
 msgid "Mute Sound"
 msgstr "Silenciar sonido"
 
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
 msgid "Network"
 msgstr ""
 
@@ -149,16 +182,31 @@ msgstr "DESACTIVADO"
 msgid "ON"
 msgstr "ACTIVADO"
 
+msgid "On battery"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
 msgid "Outputs"
 msgstr "Salidas"
 
 msgid "Pause game"
 msgstr ""
 
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
+msgstr ""
+
 msgid "Plane Mode"
 msgstr "Modo avión"
 
 msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
 msgstr ""
 
 msgid "Power Mode"
@@ -194,11 +242,29 @@ msgstr ""
 msgid "Resolution:"
 msgstr "Resolución:"
 
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
 msgid "Save state"
 msgstr ""
 
 msgid "Saver"
 msgstr "Ahorro de energía"
+
+msgid "Scaling"
+msgstr ""
 
 msgid "Screenshot"
 msgstr "Captura de pantalla"
@@ -209,11 +275,32 @@ msgstr ""
 msgid "Select"
 msgstr "Seleccionar"
 
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
+
 msgid "System"
 msgstr "Sistema"
 
 msgid "System (Default)"
 msgstr "Sistema (predeterminado)"
+
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
+msgstr ""
 
 msgid "Take screenshot"
 msgstr "Tomar captura de pantalla"
@@ -230,6 +317,9 @@ msgstr "Teclado táctil"
 msgid "Ultra (60fps)"
 msgstr "Ultra (60 fps)"
 
+msgid "Upscale Filter"
+msgstr ""
+
 msgid "Vol +"
 msgstr "Subir volumen"
 
@@ -238,6 +328,9 @@ msgstr "Bajar volumen"
 
 msgid "Wi-Fi"
 msgstr ""
+
+#~ msgid "AC"
+#~ msgstr "A/C"
 
 #~ msgid "Auto"
 #~ msgstr "Automático"
