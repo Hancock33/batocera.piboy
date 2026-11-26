@@ -3,8 +3,8 @@
 # batocera-emulationstation
 #
 ################################################################################
-# Version: Commits on Nov 25, 2026
-BATOCERA_EMULATIONSTATION_VERSION = 8f282696993b476fa6da7df75eda752c768e7de2
+# Version: Commits on Nov 26, 2026
+BATOCERA_EMULATIONSTATION_VERSION = 472c63ad3578ba0bf98c243bb6703bf09b9bd75a
 BATOCERA_EMULATIONSTATION_SITE = https://github.com/batocera-linux/batocera-emulationstation
 BATOCERA_EMULATIONSTATION_SITE_METHOD = git
 BATOCERA_EMULATIONSTATION_GIT_SUBMODULES = YES
@@ -121,11 +121,12 @@ define BATOCERA_EMULATIONSTATION_RESOURCES
 	$(INSTALL) -m 0644 -D $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/core/batocera-splash/images/logo.png \
 		$(BATOCERA_EMULATIONSTATION_SHARE)/resources/logo.png
 
+	# ID3v2 lib
+	$(INSTALL) -m 0644 -D $(@D)/libid3v2lib.so $(TARGET_DIR)/usr/lib/libid3v2lib.so
+
 	# default configs
 	$(INSTALL) -m 0755 -d $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/emulationstation
-	$(INSTALL) -m 0644 -D -t $(BATOCERA_EMULATIONSTATION_SHARE) \
-		$(BATOCERA_EMULATIONSTATION_PKGDIR)/controllers/es_input.cfg \
-		$(BATOCERA_EMULATIONSTATION_PKGDIR)/es_savestates.cfg
+	$(INSTALL) -m 0644 -D $(BATOCERA_EMULATIONSTATION_PKGDIR)/controllers/es_input.cfg $(BATOCERA_EMULATIONSTATION_SHARE)/es_input.cfg
 
 	# hooks
 	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/batocera-preupdate-gamelists-hook
