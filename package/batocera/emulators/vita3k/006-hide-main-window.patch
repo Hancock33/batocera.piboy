@@ -1,5 +1,5 @@
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
-index 714fd83a..96410027 100644
+index 43cdc6e0..a5abd17e 100644
 --- a/vita3k/gui-qt/src/main_window.cpp
 +++ b/vita3k/gui-qt/src/main_window.cpp
 @@ -261,6 +261,7 @@ void MainWindow::closeEvent(QCloseEvent *event) {
