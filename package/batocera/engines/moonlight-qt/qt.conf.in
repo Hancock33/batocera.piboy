@@ -1,6 +1,9 @@
 [Paths]
 Prefix=/usr
 HostPrefix=@@HOST_DIR@@
+HostBinaries=bin
+HostLibraries=lib
+HostLibraryExecutables=libexec
 HostData=@@STAGING_DIR@@/usr/lib/qt6
 Sysroot=@@STAGING_DIR@@
 SysrootifyPrefix=true
