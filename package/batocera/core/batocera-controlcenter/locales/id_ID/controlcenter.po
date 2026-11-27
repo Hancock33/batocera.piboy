@@ -16,9 +16,6 @@ msgstr "2 detik"
 msgid "5 sec"
 msgstr "5 detik"
 
-msgid "AC"
-msgstr "AC"
-
 msgid "Audio Output"
 msgstr "Audio Output / Keluaran Suara"
 
@@ -70,6 +67,27 @@ msgstr ""
 msgid "Default"
 msgstr "Bawaan / Default"
 
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
+msgstr ""
+
 msgid "Free data storage:"
 msgstr "Penyimpanan data gratis"
 
@@ -78,6 +96,9 @@ msgstr ""
 
 msgid "Game"
 msgstr "Permainan"
+
+msgid "Gamescope"
+msgstr ""
 
 msgid "Gun"
 msgstr "Senjata"
@@ -91,11 +112,17 @@ msgstr "Performa Tinggi"
 msgid "Immediately (with Control Center)"
 msgstr "74 Segera (dengan Pusat Kontrol)"
 
+msgid "Integer"
+msgstr ""
+
 msgid "Kill emulator?"
 msgstr ""
 
 msgid "Kill it!"
 msgstr "Hancurkan"
+
+msgid "Linear"
+msgstr ""
 
 msgid "Load state"
 msgstr ""
@@ -127,6 +154,12 @@ msgstr ""
 msgid "Mute Sound"
 msgstr "Matikan Suara"
 
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
 msgid "Network"
 msgstr ""
 
@@ -148,16 +181,31 @@ msgstr "Mati"
 msgid "ON"
 msgstr "Hidup"
 
+msgid "On battery"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
 msgid "Outputs"
 msgstr ""
 
 msgid "Pause game"
 msgstr ""
 
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
+msgstr ""
+
 msgid "Plane Mode"
 msgstr "Mode Pesawat"
 
 msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
 msgstr ""
 
 msgid "Power Mode"
@@ -193,11 +241,29 @@ msgstr ""
 msgid "Resolution:"
 msgstr "Resolusi"
 
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
 msgid "Save state"
 msgstr ""
 
 msgid "Saver"
 msgstr "Penghemat"
+
+msgid "Scaling"
+msgstr ""
 
 msgid "Screenshot"
 msgstr "Tangkapan layar"
@@ -208,11 +274,32 @@ msgstr ""
 msgid "Select"
 msgstr "Pilih"
 
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
+
 msgid "System"
 msgstr "Sistem"
 
 msgid "System (Default)"
 msgstr "Sistem (Bawaan / Default)"
+
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
+msgstr ""
 
 msgid "Take screenshot"
 msgstr "Ambil tangkapan layar"
@@ -229,6 +316,9 @@ msgstr "Papan Ketik Sentuh"
 msgid "Ultra (60fps)"
 msgstr "Ultra (60fps)"
 
+msgid "Upscale Filter"
+msgstr ""
+
 msgid "Vol +"
 msgstr "Vol +"
 
@@ -237,6 +327,9 @@ msgstr "Vol -"
 
 msgid "Wi-Fi"
 msgstr ""
+
+#~ msgid "AC"
+#~ msgstr "AC"
 
 #~ msgid "Stuck emulator?"
 #~ msgstr "Emulator macet / Stuck"
