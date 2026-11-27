@@ -3,8 +3,8 @@
 # spirv-cross
 #
 ################################################################################
-# Version: Commits on Nov 19, 2026
-SPIRV_CROSS_VERSION = d72d059caef49e306ba5cadfee40cd29e2401f08
+# Version: Commits on Nov 27, 2026
+SPIRV_CROSS_VERSION = 78b75e2d99ccf038fd525ba1effad3ebe7b6aeb4
 SPIRV_CROSS_SITE = $(call github,KhronosGroup,SPIRV-Cross,$(SPIRV_CROSS_VERSION))
 SPIRV_CROSS_LICENSE = Apache-2.0
 SPIRV_CROSS_LICENSE_FILES = LICENSE

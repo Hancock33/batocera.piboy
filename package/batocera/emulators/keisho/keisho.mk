@@ -3,8 +3,8 @@
 # keisho
 #
 ################################################################################
-# Version: Commits on Nov 15, 2026
-KEISHO_VERSION = v0.9.63
+# Version: Commits on Nov 27, 2026
+KEISHO_VERSION = v0.9.64
 KEISHO_SITE = https://github.com/Keisho-Emu/Keisho.git
 KEISHO_SITE_METHOD = git
 KEISHO_GIT_SUBMODULES = YES

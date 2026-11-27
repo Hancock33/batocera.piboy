@@ -3,8 +3,8 @@
 # alephone
 #
 ################################################################################
-# Version: Commits on Nov 14, 2026
-ALEPHONE_VERSION = 7768e9aa16a652db44177ab7936ce7796d306dce
+# Version: Commits on Nov 26, 2026
+ALEPHONE_VERSION = 728bc217f1c74b26804a0a9e7d6fcd4f89628bad
 ALEPHONE_SITE = $(call github,Aleph-One-Marathon,alephone,$(ALEPHONE_VERSION))
 ALEPHONE_EMULATOR_INFO = alephone.emulator.yml
 ALEPHONE_DEPENDENCIES = asio boost sdl2 sdl2_image sdl2_ttf

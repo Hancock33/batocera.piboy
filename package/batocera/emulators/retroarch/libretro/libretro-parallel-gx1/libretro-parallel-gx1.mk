@@ -3,8 +3,8 @@
 # libretro-parallel-gx1
 #
 ################################################################################
-# Version: Commits on Nov 26, 2026
-LIBRETRO_PARALLEL_GX1_VERSION = c77b55d5cc21ac5672bbf3a26a76b947c1c4017f
+# Version: Commits on Nov 27, 2026
+LIBRETRO_PARALLEL_GX1_VERSION = 24f3c9bf206f484c6866917d6b924b2d56d317cf
 LIBRETRO_PARALLEL_GX1_SITE = https://github.com/libretro/parallel-gx1.git
 LIBRETRO_PARALLEL_GX1_SITE_METHOD = git
 LIBRETRO_PARALLEL_GX1_GIT_SUBMODULES = YES
