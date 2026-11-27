@@ -16,6 +16,7 @@ BATOCERA_SCRIPTS_BIN = \
 	batocera-amd-tdp \
 	batocera-architecture-compatibility \
 	batocera-autologin \
+	batocera-battery-charge \
 	batocera-brightness \
 	batocera-config \
 	batocera-cores \
