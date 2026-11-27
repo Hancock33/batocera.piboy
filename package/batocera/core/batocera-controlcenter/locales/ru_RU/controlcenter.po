@@ -29,9 +29,6 @@ msgstr ""
 msgid "Audio Source"
 msgstr "Источник звука"
 
-msgid "Balanced"
-msgstr "Сбалансированный"
-
 msgid "Batocera"
 msgstr "Batocera"
 
@@ -46,6 +43,9 @@ msgstr "Яркость +"
 
 msgid "Bright -"
 msgstr "Яркость -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr ""
@@ -67,9 +67,6 @@ msgstr "Подтвердить"
 
 msgid "Control center screen"
 msgstr ""
-
-msgid "Default"
-msgstr "По умолчанию"
 
 msgid "FSR"
 msgstr ""
@@ -109,9 +106,6 @@ msgstr "Пистолет"
 
 msgid "High (60fps)"
 msgstr "Высокое (60fps)"
-
-msgid "High Perf"
-msgstr "Высокая производит."
 
 msgid "Immediately (with Control Center)"
 msgstr "Сразу (с Центром управления)"
@@ -188,7 +182,19 @@ msgstr "ВКЛ"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -214,6 +220,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "Режим питания"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "Назад"
@@ -262,9 +274,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr ""
-
-msgid "Saver"
-msgstr "Энергосбережение"
 
 msgid "Scaling"
 msgstr ""
@@ -329,8 +338,23 @@ msgstr "Громкость +"
 msgid "Vol -"
 msgstr "Громкость -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "Сбалансированный"
+
+#~ msgid "Default"
+#~ msgstr "По умолчанию"
+
+#~ msgid "High Perf"
+#~ msgstr "Высокая производит."
+
+#~ msgid "Saver"
+#~ msgstr "Энергосбережение"
 
 #~ msgid "AC"
 #~ msgstr "AC"

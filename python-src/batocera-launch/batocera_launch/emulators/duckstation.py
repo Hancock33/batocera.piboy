@@ -499,7 +499,14 @@ class Duckstation(Emulator):
 
         self._write_settings()
 
-        args: list[str | Path] = ['/usr/bin/duckstation/duckstation-qt', '-batch', '-nogui', *state_manager(self.config).boot_args, '--', rom]
+        args: list[str | Path] = [
+            '/usr/bin/duckstation/duckstation-qt',
+            '-batch',
+            '-nogui',
+            *state_manager(self.config).boot_args,
+            '--',
+            rom,
+        ]
 
         env: dict[str, str | Path] = {
             'LD_LIBRARY_PATH': '/usr/lib/stenzek-shaderc:/lib:/usr/lib',

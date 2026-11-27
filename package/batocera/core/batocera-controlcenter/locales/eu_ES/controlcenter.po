@@ -28,9 +28,6 @@ msgstr "Audio-profila"
 msgid "Audio Source"
 msgstr "Audio-iturria"
 
-msgid "Balanced"
-msgstr "Orekatua"
-
 msgid "Batocera"
 msgstr "Batocera"
 
@@ -45,6 +42,9 @@ msgstr "Distira +"
 
 msgid "Bright -"
 msgstr "Distira -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr ""
@@ -66,9 +66,6 @@ msgstr "Berretsi"
 
 msgid "Control center screen"
 msgstr ""
-
-msgid "Default"
-msgstr "Lehenetsia"
 
 msgid "FSR"
 msgstr ""
@@ -108,9 +105,6 @@ msgstr "Pistola"
 
 msgid "High (60fps)"
 msgstr "Altua (60fps)"
-
-msgid "High Perf"
-msgstr "Errendimendu handia"
 
 msgid "Immediately (with Control Center)"
 msgstr "Berehala (Control Center-ekin)"
@@ -187,7 +181,19 @@ msgstr "Piztuta"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -213,6 +219,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "Energia modua"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "Aurrekoa"
@@ -261,9 +273,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr ""
-
-msgid "Saver"
-msgstr "Aurrezlea"
 
 msgid "Scaling"
 msgstr ""
@@ -328,8 +337,23 @@ msgstr "Bol +"
 msgid "Vol -"
 msgstr "Bol -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "Orekatua"
+
+#~ msgid "Default"
+#~ msgstr "Lehenetsia"
+
+#~ msgid "High Perf"
+#~ msgstr "Errendimendu handia"
+
+#~ msgid "Saver"
+#~ msgstr "Aurrezlea"
 
 #~ msgid "AC"
 #~ msgstr "AC"

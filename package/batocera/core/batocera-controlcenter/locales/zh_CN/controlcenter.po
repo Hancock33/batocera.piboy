@@ -30,9 +30,6 @@ msgstr "音频配置文件"
 msgid "Audio Source"
 msgstr "音频源"
 
-msgid "Balanced"
-msgstr "平衡"
-
 msgid "Batocera"
 msgstr "Batocera"
 
@@ -47,6 +44,9 @@ msgstr "明暗 +"
 
 msgid "Bright -"
 msgstr "明暗 -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr ""
@@ -68,9 +68,6 @@ msgstr "确认"
 
 msgid "Control center screen"
 msgstr ""
-
-msgid "Default"
-msgstr "默认"
 
 msgid "FSR"
 msgstr ""
@@ -110,9 +107,6 @@ msgstr "光枪"
 
 msgid "High (60fps)"
 msgstr "高 (60fps)"
-
-msgid "High Perf"
-msgstr "高性能"
 
 msgid "Immediately (with Control Center)"
 msgstr "立即（通过控制中心）"
@@ -189,7 +183,19 @@ msgstr "开启"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -215,6 +221,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "电源模式"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "上一个"
@@ -263,9 +275,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr ""
-
-msgid "Saver"
-msgstr "保存器"
 
 msgid "Scaling"
 msgstr ""
@@ -330,8 +339,23 @@ msgstr "音量 +"
 msgid "Vol -"
 msgstr "音量 -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "平衡"
+
+#~ msgid "Default"
+#~ msgstr "默认"
+
+#~ msgid "High Perf"
+#~ msgstr "高性能"
+
+#~ msgid "Saver"
+#~ msgstr "保存器"
 
 #~ msgid "AC"
 #~ msgstr "AC"

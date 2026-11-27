@@ -25,9 +25,6 @@ msgstr "Profile Audio / Profile Suara"
 msgid "Audio Source"
 msgstr "Sumber Audio"
 
-msgid "Balanced"
-msgstr "Seimbang"
-
 msgid "Batocera"
 msgstr "Batocera"
 
@@ -42,6 +39,9 @@ msgstr "Terang +"
 
 msgid "Bright -"
 msgstr "Terang -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr ""
@@ -63,9 +63,6 @@ msgstr "Konfirmasi"
 
 msgid "Control center screen"
 msgstr ""
-
-msgid "Default"
-msgstr "Bawaan / Default"
 
 msgid "FSR"
 msgstr ""
@@ -105,9 +102,6 @@ msgstr "Senjata"
 
 msgid "High (60fps)"
 msgstr "Tinggi (60fps)"
-
-msgid "High Perf"
-msgstr "Performa Tinggi"
 
 msgid "Immediately (with Control Center)"
 msgstr "74 Segera (dengan Pusat Kontrol)"
@@ -184,7 +178,19 @@ msgstr "Hidup"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -210,6 +216,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "Mode Daya"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "Sebelumnya"
@@ -258,9 +270,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr ""
-
-msgid "Saver"
-msgstr "Penghemat"
 
 msgid "Scaling"
 msgstr ""
@@ -325,8 +334,23 @@ msgstr "Vol +"
 msgid "Vol -"
 msgstr "Vol -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "Seimbang"
+
+#~ msgid "Default"
+#~ msgstr "Bawaan / Default"
+
+#~ msgid "High Perf"
+#~ msgstr "Performa Tinggi"
+
+#~ msgid "Saver"
+#~ msgstr "Penghemat"
 
 #~ msgid "AC"
 #~ msgstr "AC"

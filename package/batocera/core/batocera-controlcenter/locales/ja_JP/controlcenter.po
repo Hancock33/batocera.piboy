@@ -30,9 +30,6 @@ msgstr "音声プロファイル"
 msgid "Audio Source"
 msgstr "音声ソース"
 
-msgid "Balanced"
-msgstr "バランス"
-
 msgid "Batocera"
 msgstr "Batocera"
 
@@ -47,6 +44,9 @@ msgstr "輝度 +"
 
 msgid "Bright -"
 msgstr "輝度 -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr "CPU"
@@ -68,9 +68,6 @@ msgstr "実行"
 
 msgid "Control center screen"
 msgstr "コントロールセンター画面"
-
-msgid "Default"
-msgstr "標準"
 
 msgid "FSR"
 msgstr ""
@@ -110,9 +107,6 @@ msgstr "ガンコン"
 
 msgid "High (60fps)"
 msgstr "高 (60fps)"
-
-msgid "High Perf"
-msgstr "高パフォーマンス"
 
 msgid "Immediately (with Control Center)"
 msgstr "すぐに（コントロールセンターを使用）"
@@ -189,7 +183,19 @@ msgstr "有効"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -215,6 +221,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "電源モード"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "前"
@@ -263,9 +275,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr "ステートセーブ"
-
-msgid "Saver"
-msgstr "セーバー"
 
 msgid "Scaling"
 msgstr ""
@@ -330,8 +339,23 @@ msgstr "音量 +"
 msgid "Vol -"
 msgstr "音量 -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
+
+#~ msgid "Balanced"
+#~ msgstr "バランス"
+
+#~ msgid "Default"
+#~ msgstr "標準"
+
+#~ msgid "High Perf"
+#~ msgstr "高パフォーマンス"
+
+#~ msgid "Saver"
+#~ msgstr "セーバー"
 
 #~ msgid "AC"
 #~ msgstr "AC"
