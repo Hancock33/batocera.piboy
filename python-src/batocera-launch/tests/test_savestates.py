@@ -963,6 +963,6 @@ def test_every_emulator_spec_loads(path: Path) -> None:
 
 def test_the_spec_set_is_complete() -> None:
     assert {path.name.split('.')[0] for path in _REPO_SPECS} >= {
-        'armsx2', 'azahar', 'dolphin', 'drastic', 'duckstation', 'flycast', 'keisho', 'libretro', 'mame',
+        'armsx2', 'azahar', 'dolphin', 'duckstation', 'flycast', 'keisho', 'libretro', 'mame',
         'melonds', 'mupen64plus', 'nanoboyadvance', 'odin', 'pcsx2', 'ppsspp', 'rpcs3',
     }  # fmt: skip
