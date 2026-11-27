@@ -1,7 +1,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: controlcenter 261107\n"
+"Project-Id-Version: controlcenter 261125\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
@@ -40,7 +40,7 @@ msgid "Battery"
 msgstr "バッテリー"
 
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 msgid "Bright +"
 msgstr "輝度 +"
@@ -49,7 +49,7 @@ msgid "Bright -"
 msgstr "輝度 -"
 
 msgid "CPU"
-msgstr ""
+msgstr "CPU"
 
 msgid "CPU Temp:"
 msgstr "CPU温度："
@@ -67,7 +67,7 @@ msgid "Confirm"
 msgstr "実行"
 
 msgid "Control center screen"
-msgstr ""
+msgstr "コントロールセンター画面"
 
 msgid "Default"
 msgstr "標準"
@@ -97,7 +97,7 @@ msgid "Free data storage:"
 msgstr "データストレージ空容量:"
 
 msgid "GPU"
-msgstr ""
+msgstr "GPU"
 
 msgid "Game"
 msgstr "ゲーム"
@@ -121,7 +121,7 @@ msgid "Integer"
 msgstr ""
 
 msgid "Kill emulator?"
-msgstr ""
+msgstr "強制終了しますか？"
 
 msgid "Kill it!"
 msgstr "強制終了!"
@@ -130,7 +130,7 @@ msgid "Linear"
 msgstr ""
 
 msgid "Load state"
-msgstr ""
+msgstr "ステート読込み"
 
 msgid "Low (30fps)"
 msgstr "低 (30fps)"
@@ -142,7 +142,7 @@ msgid "Map"
 msgstr "マップ"
 
 msgid "Memory"
-msgstr ""
+msgstr "メモリー"
 
 msgid "Microphone"
 msgstr "マイクロフォン"
@@ -151,7 +151,7 @@ msgid "Mid (30fps)"
 msgstr "中 (30fps)"
 
 msgid "Monitor"
-msgstr ""
+msgstr "モニター"
 
 msgid "Mouse Pointer"
 msgstr "マウスポインタ"
@@ -166,7 +166,7 @@ msgid "Nearest"
 msgstr ""
 
 msgid "Network"
-msgstr ""
+msgstr "ネットワーク"
 
 msgid "Network IP address:"
 msgstr "ネットワークIPアドレス:"
@@ -178,7 +178,7 @@ msgid "No Audio"
 msgstr "音声なし"
 
 msgid "No game running"
-msgstr ""
+msgstr "ゲームは実行されていません"
 
 msgid "OFF"
 msgstr "無効"
@@ -196,7 +196,7 @@ msgid "Outputs"
 msgstr "出力"
 
 msgid "Pause game"
-msgstr ""
+msgstr "一時停止"
 
 msgid "Performance"
 msgstr ""
@@ -208,7 +208,7 @@ msgid "Plane Mode"
 msgstr "機内モード"
 
 msgid "Plane mode"
-msgstr ""
+msgstr "機内モード"
 
 msgid "Platform Profile"
 msgstr ""
@@ -220,7 +220,7 @@ msgid "Previous"
 msgstr "前"
 
 msgid "Primary"
-msgstr ""
+msgstr "メイン"
 
 msgid "Quality"
 msgstr "品質"
@@ -241,7 +241,7 @@ msgid "Recording in progress"
 msgstr "録画実行中"
 
 msgid "Reset game"
-msgstr ""
+msgstr "ゲームをリセット"
 
 msgid "Resolution:"
 msgstr "解像度:"
@@ -262,7 +262,7 @@ msgid "Save new state"
 msgstr ""
 
 msgid "Save state"
-msgstr ""
+msgstr "ステートセーブ"
 
 msgid "Saver"
 msgstr "セーバー"
@@ -274,7 +274,7 @@ msgid "Screenshot"
 msgstr "スクリーンショット"
 
 msgid "Secondary"
-msgstr ""
+msgstr "サブ"
 
 msgid "Select"
 msgstr "選択"
@@ -310,7 +310,7 @@ msgid "Take screenshot"
 msgstr "スクリーンショット取得"
 
 msgid "Temperature"
-msgstr ""
+msgstr "温度"
 
 msgid "Toggle"
 msgstr "切替"
@@ -331,7 +331,7 @@ msgid "Vol -"
 msgstr "音量 -"
 
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #~ msgid "AC"
 #~ msgstr "AC"
