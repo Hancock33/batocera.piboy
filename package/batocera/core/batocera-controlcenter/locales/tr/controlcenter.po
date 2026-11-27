@@ -30,9 +30,6 @@ msgstr "Ses Profili"
 msgid "Audio Source"
 msgstr "Ses Kaynağı"
 
-msgid "Balanced"
-msgstr "Dengeli"
-
 msgid "Batocera"
 msgstr "Batocera"
 
@@ -47,6 +44,9 @@ msgstr "Parlaklık +"
 
 msgid "Bright -"
 msgstr "Parlaklık -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr "CPU"
@@ -68,9 +68,6 @@ msgstr "Onayla"
 
 msgid "Control center screen"
 msgstr "Kontrol merkezi ekranı"
-
-msgid "Default"
-msgstr "Varsayılan"
 
 msgid "FSR"
 msgstr ""
@@ -110,9 +107,6 @@ msgstr "Silah"
 
 msgid "High (60fps)"
 msgstr "Yüksek (60fps)"
-
-msgid "High Perf"
-msgstr "Yüksek Performans"
 
 msgid "Immediately (with Control Center)"
 msgstr "Hemen (Kontrol Merkezi ile)"
@@ -189,7 +183,19 @@ msgstr "AÇIK"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -215,6 +221,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "Güç Modu"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "Önceki"
@@ -263,9 +275,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr "Durumu kaydet"
-
-msgid "Saver"
-msgstr "Tasarruf"
 
 msgid "Scaling"
 msgstr ""
@@ -330,8 +339,23 @@ msgstr "Ses +"
 msgid "Vol -"
 msgstr "Ses -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
+
+#~ msgid "Balanced"
+#~ msgstr "Dengeli"
+
+#~ msgid "Default"
+#~ msgstr "Varsayılan"
+
+#~ msgid "High Perf"
+#~ msgstr "Yüksek Performans"
+
+#~ msgid "Saver"
+#~ msgstr "Tasarruf"
 
 #~ msgid "AC"
 #~ msgstr "AC"

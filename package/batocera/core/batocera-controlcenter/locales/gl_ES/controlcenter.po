@@ -29,9 +29,6 @@ msgstr "Perfil de audio"
 msgid "Audio Source"
 msgstr "Fonte de audio"
 
-msgid "Balanced"
-msgstr "Equilibrado"
-
 msgid "Batocera"
 msgstr "Batocera"
 
@@ -46,6 +43,9 @@ msgstr "Brillo +"
 
 msgid "Bright -"
 msgstr "Brillo -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr ""
@@ -67,9 +67,6 @@ msgstr "Confirmar"
 
 msgid "Control center screen"
 msgstr ""
-
-msgid "Default"
-msgstr "Predeterminado"
 
 msgid "FSR"
 msgstr ""
@@ -109,9 +106,6 @@ msgstr "Pistola"
 
 msgid "High (60fps)"
 msgstr "Alta (60 fps)"
-
-msgid "High Perf"
-msgstr "Alto rendemento"
 
 msgid "Immediately (with Control Center)"
 msgstr "Inmediatamente (co Centro de Control)"
@@ -188,7 +182,19 @@ msgstr "ACESO"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -214,6 +220,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "Modo de Enerxía"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "Anterior"
@@ -262,9 +274,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr ""
-
-msgid "Saver"
-msgstr "Protector de pantalla"
 
 msgid "Scaling"
 msgstr ""
@@ -329,8 +338,23 @@ msgstr "Vol +"
 msgid "Vol -"
 msgstr "Vol -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "Equilibrado"
+
+#~ msgid "Default"
+#~ msgstr "Predeterminado"
+
+#~ msgid "High Perf"
+#~ msgstr "Alto rendemento"
+
+#~ msgid "Saver"
+#~ msgstr "Protector de pantalla"
 
 #~ msgid "AC"
 #~ msgstr "CA"

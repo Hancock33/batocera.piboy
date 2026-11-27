@@ -35,9 +35,6 @@ msgstr "ملف تعريف الصوت"
 msgid "Audio Source"
 msgstr "مصدر الصوت"
 
-msgid "Balanced"
-msgstr "متوازن"
-
 msgid "Batocera"
 msgstr "باتوسيرا"
 
@@ -52,6 +49,9 @@ msgstr "سطوع +"
 
 msgid "Bright -"
 msgstr "سطوع -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr ""
@@ -73,9 +73,6 @@ msgstr "تأكيد"
 
 msgid "Control center screen"
 msgstr ""
-
-msgid "Default"
-msgstr "الافتراضي"
 
 msgid "FSR"
 msgstr ""
@@ -115,9 +112,6 @@ msgstr "مسدس"
 
 msgid "High (60fps)"
 msgstr "مرتفع (60 إطارًا في الثانية)"
-
-msgid "High Perf"
-msgstr "أداء عالٍ"
 
 msgid "Immediately (with Control Center)"
 msgstr "فورًا (مع مركز التحكم)"
@@ -194,7 +188,19 @@ msgstr "تشغيل"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -220,6 +226,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "وضع الطاقة"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "السابق"
@@ -268,9 +280,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr ""
-
-msgid "Saver"
-msgstr "موفر الطاقة"
 
 msgid "Scaling"
 msgstr ""
@@ -335,8 +344,23 @@ msgstr "رفع الصوت +"
 msgid "Vol -"
 msgstr "خفض الصوت -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "متوازن"
+
+#~ msgid "Default"
+#~ msgstr "الافتراضي"
+
+#~ msgid "High Perf"
+#~ msgstr "أداء عالٍ"
+
+#~ msgid "Saver"
+#~ msgstr "موفر الطاقة"
 
 #~ msgid "AC"
 #~ msgstr "تيار متردد"

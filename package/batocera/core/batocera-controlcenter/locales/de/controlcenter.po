@@ -7,13 +7,13 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Loco-Source-Locale: de_DE\n"
 "X-Loco-Parser: loco_parse_po\n"
-"X-Generator: Loco https://localise.biz/"
+"X-Generator: Loco https://localise.biz/\n"
 
 msgid "10 sec"
 msgstr "10 Sek."
@@ -33,9 +33,6 @@ msgstr "Audioprofil"
 msgid "Audio Source"
 msgstr "Audioquelle"
 
-msgid "Balanced"
-msgstr "Ausgeglichen"
-
 msgid "Batocera"
 msgstr "Batocera"
 
@@ -50,6 +47,9 @@ msgstr "Helligkeit +"
 
 msgid "Bright -"
 msgstr "Helligkeit -"
+
+msgid "Brightness"
+msgstr ""
 
 msgid "CPU"
 msgstr "CPU"
@@ -71,9 +71,6 @@ msgstr "Bestätigen"
 
 msgid "Control center screen"
 msgstr "Control-Center-Bildschirm"
-
-msgid "Default"
-msgstr "Standard"
 
 msgid "FSR"
 msgstr ""
@@ -113,9 +110,6 @@ msgstr "Pistole"
 
 msgid "High (60fps)"
 msgstr "Hoch (60fps)"
-
-msgid "High Perf"
-msgstr "Hohe Leistung"
 
 msgid "Immediately (with Control Center)"
 msgstr "Sofort (mit Control Center)"
@@ -192,7 +186,19 @@ msgstr "AN"
 msgid "On battery"
 msgstr ""
 
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
 msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
 msgstr ""
 
 msgid "Outputs"
@@ -218,6 +224,12 @@ msgstr ""
 
 msgid "Power Mode"
 msgstr "Strom-Modus"
+
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
 
 msgid "Previous"
 msgstr "Zurück"
@@ -266,9 +278,6 @@ msgstr ""
 
 msgid "Save state"
 msgstr "Speicherstand speichern"
-
-msgid "Saver"
-msgstr "Sparmodus"
 
 msgid "Scaling"
 msgstr ""
@@ -333,8 +342,23 @@ msgstr "Vol +"
 msgid "Vol -"
 msgstr "Vol -"
 
+msgid "Volume"
+msgstr ""
+
 msgid "Wi-Fi"
 msgstr "WLAN"
+
+#~ msgid "Balanced"
+#~ msgstr "Ausgeglichen"
+
+#~ msgid "Default"
+#~ msgstr "Standard"
+
+#~ msgid "High Perf"
+#~ msgstr "Hohe Leistung"
+
+#~ msgid "Saver"
+#~ msgstr "Sparmodus"
 
 #~ msgid "AC"
 #~ msgstr "AC"
