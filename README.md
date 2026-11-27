@@ -47,10 +47,11 @@ Ports|[jazz2-native](http://github.com/deathkiller/jazz2-native)|ad2a9c6b653ae1c
 Ports|[supertux2](https://github.com/SuperTux/supertux.git)|48b00f16bd8c9fee002732921360b4ae13ce8004|Nov 27, 2026
 Ports|[taradino](http://github.com/fabiangreffrath/taradino)|064685c4592db3179cf839d4a46d44df81745166|Nov 27, 2026
 Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|8dd0700ad41d66a45aba35b3b0bf59a44bd9c83b|Nov 27, 2026
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261127|Nov 27, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|01d2e06abbf427fbf6cb56d7148a6167e6bdff55|Nov 27, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|62edca4474846a9cc4d26e8894600d6e8d733008|Nov 27, 2026
-Engines|[libdof](http://github.com/jsm174/libdof)|d0712f32b54b5c2c8d2c75f9336e8b869f3a39f8|Nov 27, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|5e5b1e5bd4359aedd591310d732f1207b49d0c1d|Nov 27, 2026
+Engines|[libdof](http://github.com/jsm174/libdof)|f2a80bf4570ee4476eab36dff46607d92c1c1aa9|Nov 27, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|9f8255c012cbf6c611de416ba56424aa9fe8eb19|Nov 27, 2026
 Gpu|[spirv-cross](http://github.com/KhronosGroup/SPIRV-Cross)|78b75e2d99ccf038fd525ba1effad3ebe7b6aeb4|Nov 27, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|ab091684b4f926f931fb7979ef0391c7069e1275|Nov 27, 2026
 Emulators|[libretro-anybor](http://github.com/retrodiv/AnyBOR-libretro)|4e93b1e9f41af3c433e5f3db72b5d679bf6e8cac|Nov 27, 2026
@@ -142,7 +143,6 @@ Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|
 Emulators|[melonds](http://github.com/melonDS-emu/melonDS)|ff972523f8a70e877dd054439876c3c8c6b79197|Nov 22, 2026
 Libraries|[tomlplusplus](http://github.com/marzer/tomlplusplus)|v3.5.1|Nov 22, 2026
 Ports|[catacombgl](http://github.com/ArnoAnsems/CatacombGL)|d00d480f65edaaf75f087e6bcf55b0e0737f24c6|Nov 22, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261122|Nov 22, 2026
 Controllers|[hid-tmff2](http://github.com/Kimplul/hid-tmff2)|de19c2c3a18e9d1d3dc4e89eae13d8413e3353d2|Nov 22, 2026
 Engines|[easyrpg-player](http://github.com/EasyRPG/Player)|a99ca834b8560f6a39a4df5de2d3972523ba2f30|Nov 22, 2026
 Emulators|[libretro-beetle-pce](http://github.com/libretro/beetle-pce-libretro)|974fe085a9842be2069afc95beaf469a90e9ae44|Nov 22, 2026
