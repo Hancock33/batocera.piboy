@@ -1,13 +1,8 @@
-hid-lenovo-go-s: read the active RGB profile at setup
-
-rgb_profile stayed 0 until userspace read the profile attribute, so the
-RGB stores wrote their profile to index 2 (LIGHT_PROFILE_SEL) and the MCU
-rejected them with -EIO, leaving the joystick rings dark after boot.
-
 diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index 9ad466416a22..892a0848626d 100644
 --- a/drivers/hid/hid-lenovo-go-s.c
 +++ b/drivers/hid/hid-lenovo-go-s.c
-@@ -1704,6 +1704,13 @@
+@@ -1704,6 +1704,13 @@ static void cfg_setup(struct work_struct *work)
  		return;
  	}
  
