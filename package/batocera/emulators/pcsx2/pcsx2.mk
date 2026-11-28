@@ -3,9 +3,9 @@
 # pcsx2
 #
 ################################################################################
-# Version: Commits on Nov 26, 2026
-PCSX2_VERSION = v2.9.198
-PCSX2_HASH = 51e3036bdb7cad7ae7e25ad8caa438b06f538c4e
+# Version: Commits on Nov 28, 2026
+PCSX2_VERSION = v2.9.200
+PCSX2_HASH = 739764030e1850fbc8822f5fefcb163f1a68a7b8
 PCSX2_SITE = https://github.com/pcsx2/pcsx2.git
 PCSX2_SITE_METHOD = git
 PCSX2_GIT_SUBMODULES = YES
