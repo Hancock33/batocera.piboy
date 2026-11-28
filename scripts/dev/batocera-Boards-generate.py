@@ -1,26 +1,32 @@
 #!/usr/bin/env python3
 
+import json
 from pathlib import Path
 
 import yaml
 
 
-def images_info_to_board_line(filepath: Path) -> None:
+def images_info_to_boards(filepath: Path) -> list[dict[str, str]]:
     data = yaml.safe_load(filepath.read_text(encoding='utf-8'))
 
     if not data['images']:
         raise Exception('no image found for infos file')
 
     board_path = filepath.relative_to('board/batocera').parent
+    boards = []
     for image in data['images']:
         if not image['hardwares']:
             raise Exception('no hardware found for board')
         for hardware in image['hardwares']:
-            print(
-                f'  ["arch"=> "{image["name"]}", "path" => "{board_path}", '
-                f'"family" => "{image["family"]}", "name" => "{hardware["name"]}", '
-                f'"vendor" => "{hardware["vendor"]}", "type" => "{hardware["type"]}"],'
-            )
+            boards.append({
+                'arch': f'{image["name"]}',
+                'path': f'{board_path}',
+                'family': f'{image["family"]}',
+                'name': f'{hardware["name"]}',
+                'vendor': f'{hardware["vendor"]}',
+                'type': f'{hardware["type"]}',
+            })
+    return boards
 
 
 images_infos = list(Path('board').rglob('image.infos'))
@@ -35,9 +41,11 @@ for path in sorted(images_infos_dirs - genimages_dirs):
 for path in sorted(genimages_dirs - images_infos_dirs):
     print(f'genimage.cfg without image.infos ({path})')
 
-print('<?php')
-print('$boards = [')
+boards = []
 for images_info in images_infos:
-    images_info_to_board_line(images_info)
-print('];')
-print('?>')
+    boards.extend(images_info_to_boards(images_info))
+
+for board_id, board in enumerate(boards, start=1):
+    board['id'] = board_id
+
+print(json.dumps({'boards': boards}, indent=2))
