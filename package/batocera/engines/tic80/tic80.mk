@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Nov 29, 2026
-TIC80_VERSION = 86eac72ea44b29910d90655fa689b66ad68d460d
+TIC80_VERSION = ec86b0908d003068ccdf09a227e1adca5b42f1fa
 TIC80_SITE = https://github.com/nesbox/TIC-80.git
 TIC80_SITE_METHOD = git
 TIC80_GIT_SUBMODULES = YES
