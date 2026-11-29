@@ -41,7 +41,7 @@ msgid "Battery"
 msgstr "Bateria"
 
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 msgid "Bright +"
 msgstr "Jasność +"
@@ -53,7 +53,7 @@ msgid "Brightness"
 msgstr ""
 
 msgid "CPU"
-msgstr ""
+msgstr "CPU"
 
 msgid "CPU Temp:"
 msgstr "CPU Temp:"
@@ -71,7 +71,7 @@ msgid "Confirm"
 msgstr "Potwierdź"
 
 msgid "Control center screen"
-msgstr ""
+msgstr "Ekran centrum sterowania"
 
 msgid "FSR"
 msgstr ""
@@ -98,7 +98,7 @@ msgid "Free data storage:"
 msgstr "Wolne miejsce:"
 
 msgid "GPU"
-msgstr ""
+msgstr "GPU"
 
 msgid "Game"
 msgstr "Gra"
@@ -119,7 +119,7 @@ msgid "Integer"
 msgstr ""
 
 msgid "Kill emulator?"
-msgstr ""
+msgstr "Zamknąć emulator?"
 
 msgid "Kill it!"
 msgstr "Zakończ to!"
@@ -128,7 +128,7 @@ msgid "Linear"
 msgstr ""
 
 msgid "Load state"
-msgstr ""
+msgstr "Wczytaj stan"
 
 msgid "Low (30fps)"
 msgstr "Niska (30 kl./s)"
@@ -140,7 +140,7 @@ msgid "Map"
 msgstr "Mapa"
 
 msgid "Memory"
-msgstr ""
+msgstr "Pamięć"
 
 msgid "Microphone"
 msgstr "Mikrofon"
@@ -149,7 +149,7 @@ msgid "Mid (30fps)"
 msgstr "Średnia (30 kl./s)"
 
 msgid "Monitor"
-msgstr ""
+msgstr "Monitor"
 
 msgid "Mouse Pointer"
 msgstr "Wskaźnik myszy"
@@ -164,7 +164,7 @@ msgid "Nearest"
 msgstr ""
 
 msgid "Network"
-msgstr ""
+msgstr "Sieć"
 
 msgid "Network IP address:"
 msgstr "Adres IP sieci:"
@@ -176,7 +176,7 @@ msgid "No Audio"
 msgstr "Brak dźwięku"
 
 msgid "No game running"
-msgstr ""
+msgstr "Brak uruchomionej gry"
 
 msgid "OFF"
 msgstr "WYŁ"
@@ -206,7 +206,7 @@ msgid "Outputs"
 msgstr "Wyjścia"
 
 msgid "Pause game"
-msgstr ""
+msgstr "Wstrzymaj grę"
 
 msgid "Performance"
 msgstr ""
@@ -218,7 +218,7 @@ msgid "Plane Mode"
 msgstr "Tryb samolotu"
 
 msgid "Plane mode"
-msgstr ""
+msgstr "Tryb samolotowy"
 
 msgid "Platform Profile"
 msgstr ""
@@ -236,6 +236,9 @@ msgid "Previous"
 msgstr "Poprzedni"
 
 msgid "Primary"
+msgstr "Główny"
+
+msgid "Progress"
 msgstr ""
 
 msgid "Progress"
@@ -260,7 +263,7 @@ msgid "Recording in progress"
 msgstr "Nagrywanie w toku"
 
 msgid "Reset game"
-msgstr ""
+msgstr "Zresetuj grę"
 
 msgid "Resolution:"
 msgstr "Rozdzielczość:"
@@ -281,7 +284,7 @@ msgid "Save new state"
 msgstr ""
 
 msgid "Save state"
-msgstr ""
+msgstr "Zapisz stan"
 
 msgid "Scaling"
 msgstr ""
@@ -290,7 +293,7 @@ msgid "Screenshot"
 msgstr "Zrzut ekranu"
 
 msgid "Secondary"
-msgstr ""
+msgstr "Drugi"
 
 msgid "Select"
 msgstr "Wybierz"
@@ -326,7 +329,7 @@ msgid "Take screenshot"
 msgstr "Zrób zrzut ekranu"
 
 msgid "Temperature"
-msgstr ""
+msgstr "Temperatura"
 
 msgid "Toggle"
 msgstr "Przełącz"
@@ -350,7 +353,7 @@ msgid "Volume"
 msgstr ""
 
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #~ msgid "Balanced"
 #~ msgstr "Zrównoważony"
