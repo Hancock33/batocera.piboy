@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Nov 29, 2026
-DUCKSTATION_VERSION = b58258af9c7a0fbca5bf728a0edfcfacaa882c73
+DUCKSTATION_VERSION = 5030894c9c7a66b75ecc921f64f44a4d22ee1277
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
 DUCKSTATION_LICENSE = GPL-2.0
 DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
