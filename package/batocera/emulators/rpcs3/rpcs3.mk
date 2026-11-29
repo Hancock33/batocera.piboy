@@ -3,8 +3,8 @@
 # rpcs3
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-RPCS3_VERSION = 0ba0a70b549ff1377f1a93a22c8703a129d123b8
+# Version: Commits on Nov 29, 2026
+RPCS3_VERSION = 37ef930888784724fbf59a77efe4139c2ef523af
 RPCS3_SITE = https://github.com/RPCS3/rpcs3.git
 RPCS3_SITE_METHOD = git
 RPCS3_GIT_SUBMODULES = YES

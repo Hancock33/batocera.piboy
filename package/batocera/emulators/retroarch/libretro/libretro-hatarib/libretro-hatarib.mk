@@ -3,8 +3,8 @@
 # libretro-hatarib
 #
 ################################################################################
-# Version: Commits on Oct 22, 2026
-LIBRETRO_HATARIB_VERSION = 5f05733fc21903dce7d978bd0d7aae445ffe1185
+# Version: Commits on Nov 24, 2026
+LIBRETRO_HATARIB_VERSION = 793b4e009125c2549a27b6c63ef43d0d929b6494
 LIBRETRO_HATARIB_SITE = https://github.com/bbbradsmith/hatariB
 LIBRETRO_HATARIB_SITE_METHOD = git
 LIBRETRO_HATARIB_LICENSE = GPL-2.0

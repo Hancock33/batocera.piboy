@@ -3,8 +3,8 @@
 # uwe5622
 #
 ################################################################################
-# Version: Commits on Nov 21, 2026
-UWE5622_VERSION = ef4ac088ae4cfb468843199e64d57589aacf22d0
+# Version: Commits on Nov 29, 2026
+UWE5622_VERSION = 5c07ece40fdb6868fc6e013afb24c9fd02a3fb46
 UWE5622_SITE = $(call github,armbian,uwe5622,$(UWE5622_VERSION))
 UWE5622_LICENSE = GPL-2.0
 

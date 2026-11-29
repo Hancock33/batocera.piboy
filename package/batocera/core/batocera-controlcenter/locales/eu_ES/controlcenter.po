@@ -19,8 +19,8 @@ msgstr "2 seg"
 msgid "5 sec"
 msgstr "5 seg"
 
-msgid "AC"
-msgstr "AC"
+msgid "Achievements"
+msgstr ""
 
 msgid "Audio Output"
 msgstr "Audio-irteera"
@@ -31,26 +31,26 @@ msgstr "Audio-profila"
 msgid "Audio Source"
 msgstr "Audio-iturria"
 
-msgid "Auto"
-msgstr "Auto"
-
-msgid "BCC screen"
-msgstr "BCC pantaila"
-
-msgid "Balanced"
-msgstr "Orekatua"
-
 msgid "Batocera"
 msgstr "Batocera"
 
 msgid "Battery"
 msgstr "Bateria"
 
+msgid "Bluetooth"
+msgstr ""
+
 msgid "Bright +"
 msgstr "Distira +"
 
 msgid "Bright -"
 msgstr "Distira -"
+
+msgid "Brightness"
+msgstr ""
+
+msgid "CPU"
+msgstr ""
 
 msgid "CPU Temp:"
 msgstr "PUZ tenp.:"
@@ -67,14 +67,41 @@ msgstr "Itxi"
 msgid "Confirm"
 msgstr "Berretsi"
 
-msgid "Default"
-msgstr "Lehenetsia"
+msgid "Control center screen"
+msgstr ""
+
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
+msgstr ""
 
 msgid "Free data storage:"
 msgstr "Biltegiratze librea:"
 
+msgid "GPU"
+msgstr ""
+
 msgid "Game"
 msgstr "Jokoa"
+
+msgid "Gamescope"
+msgstr ""
 
 msgid "Gun"
 msgstr "Pistola"
@@ -82,14 +109,23 @@ msgstr "Pistola"
 msgid "High (60fps)"
 msgstr "Altua (60fps)"
 
-msgid "High Perf"
-msgstr "Errendimendu handia"
-
 msgid "Immediately (with Control Center)"
 msgstr "Berehala (Control Center-ekin)"
 
+msgid "Integer"
+msgstr ""
+
+msgid "Kill emulator?"
+msgstr ""
+
 msgid "Kill it!"
 msgstr "Behartu ixtea!"
+
+msgid "Linear"
+msgstr ""
+
+msgid "Load state"
+msgstr ""
 
 msgid "Low (30fps)"
 msgstr "Baxua (30fps)"
@@ -100,17 +136,32 @@ msgstr "Eskuzkoa"
 msgid "Map"
 msgstr "Mapa"
 
+msgid "Memory"
+msgstr ""
+
 msgid "Microphone"
 msgstr "Mikrofonoa"
 
 msgid "Mid (30fps)"
 msgstr "Ertaina (30fps)"
 
+msgid "Monitor"
+msgstr ""
+
 msgid "Mouse Pointer"
 msgstr "Sagu-erakuslea"
 
 msgid "Mute Sound"
 msgstr "Isilarazi"
+
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
+msgid "Network"
+msgstr ""
 
 msgid "Network IP address:"
 msgstr "IP helbidea:"
@@ -121,23 +172,71 @@ msgstr "Hurrengoa"
 msgid "No Audio"
 msgstr "Audiorik ez"
 
+msgid "No game running"
+msgstr ""
+
 msgid "OFF"
 msgstr "Itzalita"
 
 msgid "ON"
 msgstr "Piztuta"
 
+msgid "On battery"
+msgstr ""
+
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
+msgstr ""
+
 msgid "Outputs"
 msgstr "Irteerak"
+
+msgid "Pause game"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
+msgstr ""
 
 msgid "Plane Mode"
 msgstr "Hegaldi modua"
 
+msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Energia modua"
 
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
+
 msgid "Previous"
 msgstr "Aurrekoa"
+
+msgid "Primary"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
 
 msgid "Quality"
 msgstr "Kalitatea"
@@ -157,20 +256,53 @@ msgstr "Grabatu pantaila guztiak"
 msgid "Recording in progress"
 msgstr "Grabatzen…"
 
+msgid "Reset game"
+msgstr ""
+
 msgid "Resolution:"
 msgstr "Bereizmena:"
 
-msgid "Saver"
-msgstr "Aurrezlea"
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
+msgid "Save state"
+msgstr ""
+
+msgid "Scaling"
+msgstr ""
 
 msgid "Screenshot"
 msgstr "Pantaila-argazkia"
 
+msgid "Secondary"
+msgstr ""
+
 msgid "Select"
 msgstr "Hautatu"
 
-msgid "Stuck emulator?"
-msgstr "Emuladorea blokeatuta?"
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
 
 msgid "System"
 msgstr "Sistema"
@@ -178,8 +310,20 @@ msgstr "Sistema"
 msgid "System (Default)"
 msgstr "Sistema (lehenetsia)"
 
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
+msgstr ""
+
 msgid "Take screenshot"
 msgstr "Atera pantaila-argazkia"
+
+msgid "Temperature"
+msgstr ""
 
 msgid "Toggle"
 msgstr "Aldatu"
@@ -190,11 +334,44 @@ msgstr "Ukipen-teklatua"
 msgid "Ultra (60fps)"
 msgstr "Ultra (60fps)"
 
-msgid "Video Output"
-msgstr "Bideo-irteera"
+msgid "Upscale Filter"
+msgstr ""
 
 msgid "Vol +"
 msgstr "Bol +"
 
 msgid "Vol -"
 msgstr "Bol -"
+
+msgid "Volume"
+msgstr ""
+
+msgid "Wi-Fi"
+msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "Orekatua"
+
+#~ msgid "Default"
+#~ msgstr "Lehenetsia"
+
+#~ msgid "High Perf"
+#~ msgstr "Errendimendu handia"
+
+#~ msgid "Saver"
+#~ msgstr "Aurrezlea"
+
+#~ msgid "AC"
+#~ msgstr "AC"
+
+#~ msgid "Auto"
+#~ msgstr "Auto"
+
+#~ msgid "BCC screen"
+#~ msgstr "BCC pantaila"
+
+#~ msgid "Stuck emulator?"
+#~ msgstr "Emuladorea blokeatuta?"
+
+#~ msgid "Video Output"
+#~ msgstr "Bideo-irteera"

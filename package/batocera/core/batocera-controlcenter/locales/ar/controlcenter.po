@@ -26,8 +26,8 @@ msgstr "ثانيتان"
 msgid "5 sec"
 msgstr "5 ثوان"
 
-msgid "AC"
-msgstr "تيار متردد"
+msgid "Achievements"
+msgstr ""
 
 msgid "Audio Output"
 msgstr "مخرج الصوت"
@@ -38,26 +38,26 @@ msgstr "ملف تعريف الصوت"
 msgid "Audio Source"
 msgstr "مصدر الصوت"
 
-msgid "Auto"
-msgstr "آلي"
-
-msgid "BCC screen"
-msgstr "(BCC) شاشة"
-
-msgid "Balanced"
-msgstr "متوازن"
-
 msgid "Batocera"
 msgstr "باتوسيرا"
 
 msgid "Battery"
 msgstr "البطارية"
 
+msgid "Bluetooth"
+msgstr ""
+
 msgid "Bright +"
 msgstr "سطوع +"
 
 msgid "Bright -"
 msgstr "سطوع -"
+
+msgid "Brightness"
+msgstr ""
+
+msgid "CPU"
+msgstr ""
 
 msgid "CPU Temp:"
 msgstr "حرارة المعالج:"
@@ -74,14 +74,41 @@ msgstr "إغلاق"
 msgid "Confirm"
 msgstr "تأكيد"
 
-msgid "Default"
-msgstr "الافتراضي"
+msgid "Control center screen"
+msgstr ""
+
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
+msgstr ""
 
 msgid "Free data storage:"
 msgstr "مساحة التخزين الحرة:"
 
+msgid "GPU"
+msgstr ""
+
 msgid "Game"
 msgstr "لعبة"
+
+msgid "Gamescope"
+msgstr ""
 
 msgid "Gun"
 msgstr "مسدس"
@@ -89,14 +116,23 @@ msgstr "مسدس"
 msgid "High (60fps)"
 msgstr "مرتفع (60 إطارًا في الثانية)"
 
-msgid "High Perf"
-msgstr "أداء عالٍ"
-
 msgid "Immediately (with Control Center)"
 msgstr "فورًا (مع مركز التحكم)"
 
+msgid "Integer"
+msgstr ""
+
+msgid "Kill emulator?"
+msgstr ""
+
 msgid "Kill it!"
 msgstr "أغلقه!"
+
+msgid "Linear"
+msgstr ""
+
+msgid "Load state"
+msgstr ""
 
 msgid "Low (30fps)"
 msgstr "منخفض (30 إطارًا في الثانية)"
@@ -107,17 +143,32 @@ msgstr "يدوي"
 msgid "Map"
 msgstr "خريطة"
 
+msgid "Memory"
+msgstr ""
+
 msgid "Microphone"
 msgstr "ميكروفون"
 
 msgid "Mid (30fps)"
 msgstr "متوسط (30 إطارًا في الثانية)"
 
+msgid "Monitor"
+msgstr ""
+
 msgid "Mouse Pointer"
 msgstr ""
 
 msgid "Mute Sound"
 msgstr "كتم الصوت"
+
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
+msgid "Network"
+msgstr ""
 
 msgid "Network IP address:"
 msgstr "عنوان IP للشبكة:"
@@ -128,23 +179,71 @@ msgstr "التالي"
 msgid "No Audio"
 msgstr "لا يوجد صوت"
 
+msgid "No game running"
+msgstr ""
+
 msgid "OFF"
 msgstr "إيقاف"
 
 msgid "ON"
 msgstr "تشغيل"
 
+msgid "On battery"
+msgstr ""
+
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
+msgstr ""
+
 msgid "Outputs"
 msgstr "المخرجات"
+
+msgid "Pause game"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
+msgstr ""
 
 msgid "Plane Mode"
 msgstr "وضع الطائرة"
 
+msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "وضع الطاقة"
 
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
+
 msgid "Previous"
 msgstr "السابق"
+
+msgid "Primary"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
 
 msgid "Quality"
 msgstr "الجودة"
@@ -164,20 +263,53 @@ msgstr "تسجيل جميع الشاشات"
 msgid "Recording in progress"
 msgstr "جاري التسجيل"
 
+msgid "Reset game"
+msgstr ""
+
 msgid "Resolution:"
 msgstr "الدقة:"
 
-msgid "Saver"
-msgstr "موفر الطاقة"
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
+msgid "Save state"
+msgstr ""
+
+msgid "Scaling"
+msgstr ""
 
 msgid "Screenshot"
 msgstr "لقطة شاشة"
 
+msgid "Secondary"
+msgstr ""
+
 msgid "Select"
 msgstr "اختيار"
 
-msgid "Stuck emulator?"
-msgstr "هل المحاكي عالق؟"
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
 
 msgid "System"
 msgstr "النظام"
@@ -185,8 +317,20 @@ msgstr "النظام"
 msgid "System (Default)"
 msgstr "النظام (الافتراضي)"
 
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
+msgstr ""
+
 msgid "Take screenshot"
 msgstr "التقاط لقطة شاشة"
+
+msgid "Temperature"
+msgstr ""
 
 msgid "Toggle"
 msgstr "تبديل"
@@ -197,11 +341,44 @@ msgstr "لوحة المفاتيح اللمسية"
 msgid "Ultra (60fps)"
 msgstr "فائق (60 إطارًا في الثانية)"
 
-msgid "Video Output"
-msgstr "إخراج الفيديو"
+msgid "Upscale Filter"
+msgstr ""
 
 msgid "Vol +"
 msgstr "رفع الصوت +"
 
 msgid "Vol -"
 msgstr "خفض الصوت -"
+
+msgid "Volume"
+msgstr ""
+
+msgid "Wi-Fi"
+msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "متوازن"
+
+#~ msgid "Default"
+#~ msgstr "الافتراضي"
+
+#~ msgid "High Perf"
+#~ msgstr "أداء عالٍ"
+
+#~ msgid "Saver"
+#~ msgstr "موفر الطاقة"
+
+#~ msgid "AC"
+#~ msgstr "تيار متردد"
+
+#~ msgid "Auto"
+#~ msgstr "آلي"
+
+#~ msgid "BCC screen"
+#~ msgstr "(BCC) شاشة"
+
+#~ msgid "Stuck emulator?"
+#~ msgstr "هل المحاكي عالق؟"
+
+#~ msgid "Video Output"
+#~ msgstr "إخراج الفيديو"

@@ -3,8 +3,8 @@
 # vita3k
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-VITA3K_VERSION = a631dd35d46747fdb27d7715a0524ea67b0b1a89
+# Version: Commits on Nov 29, 2026
+VITA3K_VERSION = 6ad7e814f7cbb418590f526fc4fbdfd4b8ba598b
 VITA3K_SITE = https://github.com/vita3k/vita3k
 VITA3K_SITE_METHOD = git
 VITA3K_GIT_SUBMODULES = YES
@@ -23,6 +23,7 @@ endif
 VITA3K_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 VITA3K_CONF_OPTS += -DUSE_DISCORD_RICH_PRESENCE=OFF
 VITA3K_CONF_OPTS += -DVITA3K_FORCE_SYSTEM_BOOST=ON
+VITA3K_CONF_OPTS += -DVITA3K_USE_SYSTEM_SDL=ON
 
 ifeq ($(BR2_X86_CPU_HAS_AVX2),y)
     VITA3K_CONF_OPTS += -DXXH_X86DISPATCH_ALLOW_AVX=ON

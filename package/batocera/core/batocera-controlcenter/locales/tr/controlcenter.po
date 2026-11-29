@@ -21,8 +21,8 @@ msgstr "2 sn"
 msgid "5 sec"
 msgstr "5 sn"
 
-msgid "AC"
-msgstr "AC"
+msgid "Achievements"
+msgstr "Başarılar"
 
 msgid "Audio Output"
 msgstr "Ses Çıkışı"
@@ -33,26 +33,26 @@ msgstr "Ses Profili"
 msgid "Audio Source"
 msgstr "Ses Kaynağı"
 
-msgid "Auto"
-msgstr "Otomatik"
-
-msgid "BCC screen"
-msgstr "BCC ekranı"
-
-msgid "Balanced"
-msgstr "Dengeli"
-
 msgid "Batocera"
 msgstr "Batocera"
 
 msgid "Battery"
 msgstr "Pil"
 
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
 msgid "Bright +"
 msgstr "Parlaklık +"
 
 msgid "Bright -"
 msgstr "Parlaklık -"
+
+msgid "Brightness"
+msgstr "Parlaklık"
+
+msgid "CPU"
+msgstr "CPU"
 
 msgid "CPU Temp:"
 msgstr "CPU Sıcaklığı:"
@@ -69,14 +69,41 @@ msgstr "Kapat"
 msgid "Confirm"
 msgstr "Onayla"
 
-msgid "Default"
-msgstr "Varsayılan"
+msgid "Control center screen"
+msgstr "Kontrol merkezi ekranı"
+
+msgid "FSR"
+msgstr "FSR"
+
+msgid "Fan"
+msgstr "Fan"
+
+msgid "Fan +"
+msgstr "Fan +"
+
+msgid "Fan -"
+msgstr "Fan -"
+
+msgid "Fill"
+msgstr "Doldur"
+
+msgid "Fit"
+msgstr "Sığdır"
+
+msgid "Frame Rate Limit"
+msgstr "Kare Hızı Sınırı"
 
 msgid "Free data storage:"
 msgstr "Kalan veri depolama:"
 
+msgid "GPU"
+msgstr "GPU"
+
 msgid "Game"
 msgstr "Oyun"
+
+msgid "Gamescope"
+msgstr "Gamescope"
 
 msgid "Gun"
 msgstr "Silah"
@@ -84,14 +111,23 @@ msgstr "Silah"
 msgid "High (60fps)"
 msgstr "Yüksek (60fps)"
 
-msgid "High Perf"
-msgstr "Yüksek Performans"
-
 msgid "Immediately (with Control Center)"
 msgstr "Hemen (Kontrol Merkezi ile)"
 
+msgid "Integer"
+msgstr "Tamsayı"
+
+msgid "Kill emulator?"
+msgstr "Emülatörü sonlandır?"
+
 msgid "Kill it!"
 msgstr "Sonlandır!"
+
+msgid "Linear"
+msgstr "Doğrusal"
+
+msgid "Load state"
+msgstr "Durumu yükle"
 
 msgid "Low (30fps)"
 msgstr "Düşük (30fps)"
@@ -102,17 +138,32 @@ msgstr "Kılavuz"
 msgid "Map"
 msgstr "Harita"
 
+msgid "Memory"
+msgstr "Hafıza"
+
 msgid "Microphone"
 msgstr "Mikrofon"
 
 msgid "Mid (30fps)"
 msgstr "Orta (30fps)"
 
+msgid "Monitor"
+msgstr "Monitör"
+
 msgid "Mouse Pointer"
 msgstr "Fare İmleci"
 
 msgid "Mute Sound"
 msgstr "Sesi Kapat"
+
+msgid "NIS"
+msgstr "NIS"
+
+msgid "Nearest"
+msgstr "En yakın"
+
+msgid "Network"
+msgstr "Ağ"
 
 msgid "Network IP address:"
 msgstr "Ağ IP adresi:"
@@ -123,23 +174,71 @@ msgstr "Sonraki"
 msgid "No Audio"
 msgstr "Ses Yok"
 
+msgid "No game running"
+msgstr "Çalışan oyun yok"
+
 msgid "OFF"
 msgstr "KAPALI"
 
 msgid "ON"
 msgstr "AÇIK"
 
+msgid "On battery"
+msgstr "Pilde"
+
+msgid "On battery +"
+msgstr "Pilde +"
+
+msgid "On battery -"
+msgstr "Pilde -"
+
+msgid "On charger"
+msgstr "Şarjda"
+
+msgid "On charger +"
+msgstr "Şarjda +"
+
+msgid "On charger -"
+msgstr "Şarjda -"
+
 msgid "Outputs"
 msgstr "Çıkışlar"
+
+msgid "Pause game"
+msgstr "Oyunu duraklat"
+
+msgid "Performance"
+msgstr "Performans"
+
+msgid "Pixel"
+msgstr "Pixel"
 
 msgid "Plane Mode"
 msgstr "Uçak Modu"
 
+msgid "Plane mode"
+msgstr "Uçak modu"
+
+msgid "Platform Profile"
+msgstr "Platform Profili"
+
 msgid "Power Mode"
 msgstr "Güç Modu"
 
+msgid "Power Mode +"
+msgstr "Güç Modu +"
+
+msgid "Power Mode -"
+msgstr "Güç Modu -"
+
 msgid "Previous"
 msgstr "Önceki"
+
+msgid "Primary"
+msgstr "Birincil"
+
+msgid "Progress"
+msgstr "İlerleme"
 
 msgid "Quality"
 msgstr "Kalite"
@@ -159,20 +258,53 @@ msgstr "Tüm Ekranları Kaydet"
 msgid "Recording in progress"
 msgstr "Kayıt devam ediyor"
 
+msgid "Reset game"
+msgstr "Oyunu sıfırla"
+
 msgid "Resolution:"
 msgstr "Çözünürlük:"
 
-msgid "Saver"
-msgstr "Tasarruf"
+msgid "SGSR"
+msgstr "SGSR"
+
+msgid "Save States"
+msgstr "Durumları Kaydet"
+
+msgid "Save for system"
+msgstr "Sistem için kaydet"
+
+msgid "Save for this game"
+msgstr "Bu oyun için kaydet"
+
+msgid "Save new state"
+msgstr "Yeni durumu kaydet"
+
+msgid "Save state"
+msgstr "Durumu kaydet"
+
+msgid "Scaling"
+msgstr "Ölçeklendirme"
 
 msgid "Screenshot"
 msgstr "Ekran görüntüsü"
 
+msgid "Secondary"
+msgstr "İkincil"
+
 msgid "Select"
 msgstr "Seç"
 
-msgid "Stuck emulator?"
-msgstr "Emülatör takıldı mı?"
+msgid "Sharpness"
+msgstr "Keskinlik"
+
+msgid "Sharpness +"
+msgstr "Keskinlik +"
+
+msgid "Sharpness -"
+msgstr "Keskinlik -"
+
+msgid "Stretch"
+msgstr "Uzat"
 
 msgid "System"
 msgstr "Sistem"
@@ -180,8 +312,20 @@ msgstr "Sistem"
 msgid "System (Default)"
 msgstr "Sistem (Varsayılan)"
 
+msgid "TDP"
+msgstr "TDP"
+
+msgid "TDP +"
+msgstr "TDP +"
+
+msgid "TDP -"
+msgstr "TDP -"
+
 msgid "Take screenshot"
 msgstr "Ekran görüntüsü al"
+
+msgid "Temperature"
+msgstr "Sıcaklık"
 
 msgid "Toggle"
 msgstr "Geçiş yap"
@@ -192,14 +336,47 @@ msgstr "Dokunmatik klavye"
 msgid "Ultra (60fps)"
 msgstr "Ultra (60fps)"
 
-msgid "Video Output"
-msgstr "Video Çıkışı"
+msgid "Upscale Filter"
+msgstr "Ölçekleme Filtresi"
 
 msgid "Vol +"
 msgstr "Ses +"
 
 msgid "Vol -"
 msgstr "Ses -"
+
+msgid "Volume"
+msgstr "Ses Düzeyi"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#~ msgid "Balanced"
+#~ msgstr "Dengeli"
+
+#~ msgid "Default"
+#~ msgstr "Varsayılan"
+
+#~ msgid "High Perf"
+#~ msgstr "Yüksek Performans"
+
+#~ msgid "Saver"
+#~ msgstr "Tasarruf"
+
+#~ msgid "AC"
+#~ msgstr "AC"
+
+#~ msgid "Auto"
+#~ msgstr "Otomatik"
+
+#~ msgid "BCC screen"
+#~ msgstr "BCC ekranı"
+
+#~ msgid "Stuck emulator?"
+#~ msgstr "Emülatör takıldı mı?"
+
+#~ msgid "Video Output"
+#~ msgstr "Video Çıkışı"
 
 #~ msgid "Temp:"
 #~ msgstr "Sıcaklık:"

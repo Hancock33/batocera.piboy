@@ -18,9 +18,7 @@ msgstr ""
 
 #. TRANSLATION: shared
 msgctxt "game_options"
-msgid ""
-"Adjust the CPU power frequency profile whilst in-game. Some systems will "
-"benefit from improved voltage handling."
+msgid "CPU speed, from Power Saver (slowest) to High Performance (full speed)."
 msgstr ""
 
 #. TRANSLATION: shared
@@ -35,7 +33,12 @@ msgstr ""
 
 #. TRANSLATION: shared
 msgctxt "game_options"
-msgid "High Performance"
+msgid "Power Saver"
+msgstr ""
+
+#. TRANSLATION: libretro/genesisplusgx-wide, shared
+msgctxt "game_options"
+msgid "Conservative"
 msgstr ""
 
 #. TRANSLATION: shared
@@ -45,7 +48,7 @@ msgstr ""
 
 #. TRANSLATION: shared
 msgctxt "game_options"
-msgid "Power Saver"
+msgid "High Performance"
 msgstr ""
 
 #. TRANSLATION: shared
@@ -77,9 +80,7 @@ msgstr ""
 
 #. TRANSLATION: shared
 msgctxt "game_options"
-msgid ""
-"CPU power profile whilst on battery, replacing the global Power Mode. A "
-"system or game Power Mode still takes priority."
+msgid "Power Mode on battery."
 msgstr ""
 
 #. TRANSLATION: shared
@@ -1279,7 +1280,7 @@ msgctxt "game_options"
 msgid "FMV movie deinterlacing."
 msgstr ""
 
-#. TRANSLATION: armsx2, pcsx2, pcsx2x6
+#. TRANSLATION: armsx2, opencdi, pcsx2, pcsx2x6
 msgctxt "game_options"
 msgid "DEINTERLACING"
 msgstr ""
@@ -8654,6 +8655,68 @@ msgctxt "game_options"
 msgid "No Bass Speaker"
 msgstr ""
 
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "Click PLAY CD-I in the console menu once it is ready."
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "AUTO START DISC"
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid ""
+"Fit the DVC for FMV titles. Needs vmpega.rom (or impega.rom for the CD-i "
+"490)."
+msgstr ""
+
+#. TRANSLATION: libretro/zcdi, opencdi
+msgctxt "game_options"
+msgid "DIGITAL VIDEO CARTRIDGE"
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "Smooth interlaced FMV and still images."
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "The CD-i 490 is experimental and needs cdi490a.zip."
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "CONSOLE"
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "CD-i 220 (Default)"
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "CD-i 490"
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "Raise it if the sound crackles."
+msgstr ""
+
+#. TRANSLATION: libretro, opencdi
+msgctxt "game_options"
+msgid "AUDIO LATENCY"
+msgstr ""
+
+#. TRANSLATION: libretro/freej2me, opencdi
+msgctxt "game_options"
+msgid "Safe"
+msgstr ""
+
 #. TRANSLATION: openmsx
 msgctxt "game_options"
 msgid "This can be convenient if you're using laserdiscs."
@@ -14810,11 +14873,6 @@ msgstr ""
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
-msgid "Safe"
-msgstr ""
-
-#. TRANSLATION: libretro/freej2me
-msgctxt "game_options"
 msgid "Extended"
 msgstr ""
 
@@ -16698,11 +16756,6 @@ msgstr ""
 #. TRANSLATION: libretro/genesisplusgx-wide
 msgctxt "game_options"
 msgid "FM VOICE RECOVERY"
-msgstr ""
-
-#. TRANSLATION: libretro/genesisplusgx-wide
-msgctxt "game_options"
-msgid "Conservative"
 msgstr ""
 
 #. TRANSLATION: libretro/genesisplusgx-wide, libretro/zc210, libretro/zc250x
@@ -24495,11 +24548,6 @@ msgstr ""
 
 #. TRANSLATION: libretro/zcdi
 msgctxt "game_options"
-msgid "DIGITAL VIDEO CARTRIDGE"
-msgstr ""
-
-#. TRANSLATION: libretro/zcdi
-msgctxt "game_options"
 msgid "Click PLAY CD-I on the boot menu automatically."
 msgstr ""
 
@@ -24790,11 +24838,6 @@ msgstr ""
 #. TRANSLATION: libretro
 msgctxt "game_options"
 msgid "In milliseconds. Can reduce crackling/cutting out."
-msgstr ""
-
-#. TRANSLATION: libretro
-msgctxt "game_options"
-msgid "AUDIO LATENCY"
 msgstr ""
 
 #. TRANSLATION: libretro

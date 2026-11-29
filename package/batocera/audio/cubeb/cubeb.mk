@@ -3,8 +3,8 @@
 # cubeb
 #
 ################################################################################
-# Version: Commits on Nov 22, 2026
-CUBEB_VERSION = 131b2a057b999b64198a5761e4724da571706cd2
+# Version: Commits on Nov 24, 2026
+CUBEB_VERSION = b98ab8959f8906e0facb717dc7eb55c9244075d8
 CUBEB_SITE = $(call github,mozilla,cubeb,$(CUBEB_VERSION))
 
 CUBEB_LICENSE = ISC

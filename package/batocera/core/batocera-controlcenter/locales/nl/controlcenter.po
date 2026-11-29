@@ -24,8 +24,8 @@ msgstr "2 seconden"
 msgid "5 sec"
 msgstr "5 seconden"
 
-msgid "AC"
-msgstr "AC"
+msgid "Achievements"
+msgstr ""
 
 msgid "Audio Output"
 msgstr "Audio-uitvoer"
@@ -36,26 +36,26 @@ msgstr "Audio profiel"
 msgid "Audio Source"
 msgstr "Audiobron"
 
-msgid "Auto"
-msgstr ""
-
-msgid "BCC screen"
-msgstr ""
-
-msgid "Balanced"
-msgstr "Gebalanceerd"
-
 msgid "Batocera"
 msgstr "Batocera"
 
 msgid "Battery"
 msgstr "Accu"
 
+msgid "Bluetooth"
+msgstr ""
+
 msgid "Bright +"
 msgstr "Helderheid +"
 
 msgid "Bright -"
 msgstr "Helderheid -"
+
+msgid "Brightness"
+msgstr ""
+
+msgid "CPU"
+msgstr ""
 
 msgid "CPU Temp:"
 msgstr "CPU Temperatuur:"
@@ -72,14 +72,41 @@ msgstr "Sluiten"
 msgid "Confirm"
 msgstr "Bevestig"
 
-msgid "Default"
-msgstr "Standaard"
+msgid "Control center screen"
+msgstr ""
+
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
+msgstr ""
 
 msgid "Free data storage:"
 msgstr "Gratis dataopslag:"
 
+msgid "GPU"
+msgstr ""
+
 msgid "Game"
 msgstr "Spel"
+
+msgid "Gamescope"
+msgstr ""
 
 msgid "Gun"
 msgstr "Pistool"
@@ -87,14 +114,23 @@ msgstr "Pistool"
 msgid "High (60fps)"
 msgstr "Hoog (60 fps)"
 
-msgid "High Perf"
-msgstr "Hoge prestaties"
-
 msgid "Immediately (with Control Center)"
 msgstr "Direct (via Control Center)"
 
+msgid "Integer"
+msgstr ""
+
+msgid "Kill emulator?"
+msgstr ""
+
 msgid "Kill it!"
 msgstr "Maak er een einde aan!"
+
+msgid "Linear"
+msgstr ""
+
+msgid "Load state"
+msgstr ""
 
 msgid "Low (30fps)"
 msgstr "Laag (30fps)"
@@ -105,17 +141,32 @@ msgstr "Handmatig"
 msgid "Map"
 msgstr "Kaart"
 
+msgid "Memory"
+msgstr ""
+
 msgid "Microphone"
 msgstr "Microfoon"
 
 msgid "Mid (30fps)"
 msgstr "Gemiddeld (30 fps)"
 
+msgid "Monitor"
+msgstr ""
+
 msgid "Mouse Pointer"
 msgstr ""
 
 msgid "Mute Sound"
 msgstr "Geluid dempen"
+
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
+msgid "Network"
+msgstr ""
 
 msgid "Network IP address:"
 msgstr "Netwerk IP adres:"
@@ -126,23 +177,71 @@ msgstr "Volgende"
 msgid "No Audio"
 msgstr "Geen Geluid"
 
+msgid "No game running"
+msgstr ""
+
 msgid "OFF"
 msgstr "UIT"
 
 msgid "ON"
 msgstr "AAN"
 
+msgid "On battery"
+msgstr ""
+
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
+msgstr ""
+
 msgid "Outputs"
 msgstr "Uitgangen"
+
+msgid "Pause game"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
+msgstr ""
 
 msgid "Plane Mode"
 msgstr "Vliegtuigmodus"
 
+msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Energiemodus"
 
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
+
 msgid "Previous"
 msgstr "Vorige"
+
+msgid "Primary"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
 
 msgid "Quality"
 msgstr "Kwaliteit"
@@ -162,20 +261,53 @@ msgstr "Neem alle schermen op"
 msgid "Recording in progress"
 msgstr "Opname bezig"
 
+msgid "Reset game"
+msgstr ""
+
 msgid "Resolution:"
 msgstr "Resolutie:"
 
-msgid "Saver"
-msgstr "Saver"
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
+msgid "Save state"
+msgstr ""
+
+msgid "Scaling"
+msgstr ""
 
 msgid "Screenshot"
 msgstr "Schermafbeelding"
 
+msgid "Secondary"
+msgstr ""
+
 msgid "Select"
 msgstr "Selecteer"
 
-msgid "Stuck emulator?"
-msgstr "Is de emulator vastgelopen?"
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
 
 msgid "System"
 msgstr "Systeem"
@@ -183,8 +315,20 @@ msgstr "Systeem"
 msgid "System (Default)"
 msgstr "Systeem (Standaard)"
 
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
+msgstr ""
+
 msgid "Take screenshot"
 msgstr "Maak een schermafbeelding"
+
+msgid "Temperature"
+msgstr ""
 
 msgid "Toggle"
 msgstr "Schakelaar"
@@ -195,11 +339,38 @@ msgstr "Touch-toetsenbord"
 msgid "Ultra (60fps)"
 msgstr "Ultra (60fps)"
 
-msgid "Video Output"
-msgstr "Video-uitvoer"
+msgid "Upscale Filter"
+msgstr ""
 
 msgid "Vol +"
 msgstr "Volume +"
 
 msgid "Vol -"
 msgstr "Volume -"
+
+msgid "Volume"
+msgstr ""
+
+msgid "Wi-Fi"
+msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "Gebalanceerd"
+
+#~ msgid "Default"
+#~ msgstr "Standaard"
+
+#~ msgid "High Perf"
+#~ msgstr "Hoge prestaties"
+
+#~ msgid "Saver"
+#~ msgstr "Saver"
+
+#~ msgid "AC"
+#~ msgstr "AC"
+
+#~ msgid "Stuck emulator?"
+#~ msgstr "Is de emulator vastgelopen?"
+
+#~ msgid "Video Output"
+#~ msgstr "Video-uitvoer"

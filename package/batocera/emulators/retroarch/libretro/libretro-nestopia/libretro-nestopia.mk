@@ -3,8 +3,8 @@
 # libretro-nestopia
 #
 ################################################################################
-# Version: Commits on Nov 20, 2026
-LIBRETRO_NESTOPIA_VERSION = 39e4b456cea6f5e962ce3e65bcdcd7313711a905
+# Version: Commits on Nov 27, 2026
+LIBRETRO_NESTOPIA_VERSION = 349bc90ce4963b73120104590b3d6d893c9df8ce
 LIBRETRO_NESTOPIA_SITE = $(call github,libretro,nestopia,$(LIBRETRO_NESTOPIA_VERSION))
 LIBRETRO_NESTOPIA_LICENSE = GPL-2.0
 LIBRETRO_NESTOPIA_DEPENDENCIES += retroarch

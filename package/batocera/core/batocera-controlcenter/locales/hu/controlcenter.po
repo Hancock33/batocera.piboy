@@ -21,8 +21,8 @@ msgstr ""
 msgid "5 sec"
 msgstr ""
 
-msgid "AC"
-msgstr "AC"
+msgid "Achievements"
+msgstr ""
 
 msgid "Audio Output"
 msgstr ""
@@ -33,26 +33,26 @@ msgstr ""
 msgid "Audio Source"
 msgstr "Hangforrás"
 
-msgid "Auto"
-msgstr ""
-
-msgid "BCC screen"
-msgstr ""
-
-msgid "Balanced"
-msgstr "Kiegyensúlyozott"
-
 msgid "Batocera"
 msgstr "Batocera"
 
 msgid "Battery"
 msgstr "Akkumulátor"
 
+msgid "Bluetooth"
+msgstr ""
+
 msgid "Bright +"
 msgstr "Fényerő +"
 
 msgid "Bright -"
 msgstr "Fényerő -"
+
+msgid "Brightness"
+msgstr ""
+
+msgid "CPU"
+msgstr ""
 
 msgid "CPU Temp:"
 msgstr ""
@@ -69,14 +69,41 @@ msgstr "Bezár"
 msgid "Confirm"
 msgstr "Megerősítés"
 
-msgid "Default"
-msgstr "Alapértelmezett"
+msgid "Control center screen"
+msgstr ""
+
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
+msgstr ""
 
 msgid "Free data storage:"
 msgstr "Ingyenes adattároló:"
 
+msgid "GPU"
+msgstr ""
+
 msgid "Game"
 msgstr "Játék"
+
+msgid "Gamescope"
+msgstr ""
 
 msgid "Gun"
 msgstr "Fegyver"
@@ -84,14 +111,23 @@ msgstr "Fegyver"
 msgid "High (60fps)"
 msgstr "Magas (60 képkocka/másodperc)"
 
-msgid "High Perf"
-msgstr "Nagy teljesítmény"
-
 msgid "Immediately (with Control Center)"
+msgstr ""
+
+msgid "Integer"
+msgstr ""
+
+msgid "Kill emulator?"
 msgstr ""
 
 msgid "Kill it!"
 msgstr "Kilövés!"
+
+msgid "Linear"
+msgstr ""
+
+msgid "Load state"
+msgstr ""
 
 msgid "Low (30fps)"
 msgstr "Alacsony (30 képkocka/másodperc)"
@@ -102,17 +138,32 @@ msgstr "Kézikönyv"
 msgid "Map"
 msgstr "Térkép"
 
+msgid "Memory"
+msgstr ""
+
 msgid "Microphone"
 msgstr "Mikrofon"
 
 msgid "Mid (30fps)"
 msgstr "Közepes (30 képkocka/másodperc)"
 
+msgid "Monitor"
+msgstr ""
+
 msgid "Mouse Pointer"
 msgstr ""
 
 msgid "Mute Sound"
 msgstr "Hang némítása"
+
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
+msgid "Network"
+msgstr ""
 
 msgid "Network IP address:"
 msgstr "Hálózati IP cím:"
@@ -123,23 +174,71 @@ msgstr "Következő"
 msgid "No Audio"
 msgstr "Nincs hang"
 
+msgid "No game running"
+msgstr ""
+
 msgid "OFF"
 msgstr "KI"
 
 msgid "ON"
 msgstr "BE"
 
+msgid "On battery"
+msgstr ""
+
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
+msgstr ""
+
 msgid "Outputs"
+msgstr ""
+
+msgid "Pause game"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
 msgstr ""
 
 msgid "Plane Mode"
 msgstr "Repülő mód"
 
+msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Energiagazdálkodási mód"
 
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
+
 msgid "Previous"
 msgstr "Előző"
+
+msgid "Primary"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
 
 msgid "Quality"
 msgstr "Minőség"
@@ -159,20 +258,53 @@ msgstr "Minden képernyő rögzítése"
 msgid "Recording in progress"
 msgstr ""
 
+msgid "Reset game"
+msgstr ""
+
 msgid "Resolution:"
 msgstr "Felbontás:"
 
-msgid "Saver"
-msgstr "Lementés"
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
+msgid "Save state"
+msgstr ""
+
+msgid "Scaling"
+msgstr ""
 
 msgid "Screenshot"
+msgstr ""
+
+msgid "Secondary"
 msgstr ""
 
 msgid "Select"
 msgstr "Kiválaszt"
 
-msgid "Stuck emulator?"
-msgstr "Elakadt emulátor?"
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
 
 msgid "System"
 msgstr "Rendszer"
@@ -180,7 +312,19 @@ msgstr "Rendszer"
 msgid "System (Default)"
 msgstr "Rendszer (alapértelmezett)"
 
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
+msgstr ""
+
 msgid "Take screenshot"
+msgstr ""
+
+msgid "Temperature"
 msgstr ""
 
 msgid "Toggle"
@@ -192,7 +336,7 @@ msgstr "Érintő billentyűzet"
 msgid "Ultra (60fps)"
 msgstr "Ultra (60fps)"
 
-msgid "Video Output"
+msgid "Upscale Filter"
 msgstr ""
 
 msgid "Vol +"
@@ -200,6 +344,30 @@ msgstr "Hang +"
 
 msgid "Vol -"
 msgstr "Hang -"
+
+msgid "Volume"
+msgstr ""
+
+msgid "Wi-Fi"
+msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "Kiegyensúlyozott"
+
+#~ msgid "Default"
+#~ msgstr "Alapértelmezett"
+
+#~ msgid "High Perf"
+#~ msgstr "Nagy teljesítmény"
+
+#~ msgid "Saver"
+#~ msgstr "Lementés"
+
+#~ msgid "AC"
+#~ msgstr "AC"
+
+#~ msgid "Stuck emulator?"
+#~ msgstr "Elakadt emulátor?"
 
 #~ msgid "Temp:"
 #~ msgstr "Hőmérséklet:"

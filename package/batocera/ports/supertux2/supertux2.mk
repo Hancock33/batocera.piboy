@@ -3,8 +3,8 @@
 # supertux2
 #
 ################################################################################
-# Version: Commits on Nov 22, 2026
-SUPERTUX2_VERSION = 7005f4f9b340b86b261ff8bad904f0409d46fec5
+# Version: Commits on Nov 28, 2026
+SUPERTUX2_VERSION = f92b5d2f5c1af804f4021d22f996509e661fac80
 SUPERTUX2_SITE = https://github.com/SuperTux/supertux.git
 SUPERTUX2_SITE_METHOD=git
 SUPERTUX2_GIT_SUBMODULES=YES

@@ -1,8 +1,8 @@
 diff --git a/src/cpu.cpp b/src/cpu.cpp
-index f46faba..2e97710 100644
+index 3a5bd48..4b270b1 100644
 --- a/src/cpu.cpp
 +++ b/src/cpu.cpp
-@@ -615,6 +615,10 @@ bool CPUStats::GetCpuFile() {
+@@ -723,6 +723,10 @@ bool CPUStats::GetCpuFile() {
          } else if (name == "apm_xgene") {
              find_input(path, "temp", input, "SoC Temperature");
              break;

@@ -3,8 +3,8 @@
 # flatpak
 #
 ################################################################################
-# Version: Commits on Sept 28, 2026
-FLATPAK_VERSION = 1.19.2
+# Version: Commits on Nov 24, 2026
+FLATPAK_VERSION = 1.19.4
 FLATPAK_SOURCE = flatpak-$(FLATPAK_VERSION).tar.xz
 FLATPAK_SITE = https://github.com/flatpak/flatpak/releases/download/$(FLATPAK_VERSION)
 FLATPAK_LICENSE = LGPL-2.1+
@@ -25,7 +25,7 @@ FLATPAK_CONF_OPTS += -Dsystem_dbus_proxy=/usr/bin/xdg-dbus-proxy
 FLATPAK_CONF_OPTS += -Dsystem_fusermount=/usr/bin/fusermount3
 FLATPAK_CONF_OPTS += -Dselinux_module=disabled -Dsystemd=disabled
 FLATPAK_CONF_OPTS += -Dmalcontent=disabled -Ddconf=disabled
-FLATPAK_CONF_OPTS += -Dgir=disabled -Dgtkdoc=disabled -Ddocbook_docs=disabled -Dman=disabled
+FLATPAK_CONF_OPTS += -Dgir=disabled -Dapi_docs=disabled -Ddocbook_docs=disabled -Dman=disabled
 FLATPAK_CONF_OPTS += -Dtests=false -Dinstalled_tests=false
 
 # polkit's ITS rules for the .policy translations are only in staging

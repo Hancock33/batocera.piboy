@@ -1,5 +1,5 @@
 diff --git a/vita3k/app/src/app_init.cpp b/vita3k/app/src/app_init.cpp
-index ad44ecdf..b1a3b768 100644
+index 81e930c2..8328ca19 100644
 --- a/vita3k/app/src/app_init.cpp
 +++ b/vita3k/app/src/app_init.cpp
 @@ -297,11 +297,7 @@ bool init_paths(Root &root_paths) {
@@ -15,7 +15,7 @@ index ad44ecdf..b1a3b768 100644
  
  #if defined(__APPLE__)
          // Store other data in the user-wide path. Otherwise we may end up dumping
-@@ -395,12 +391,12 @@ bool init_paths(Root &root_paths) {
+@@ -398,12 +394,12 @@ bool init_paths(Root &root_paths) {
  
          // shared path
          if (XDG_DATA_HOME != nullptr)

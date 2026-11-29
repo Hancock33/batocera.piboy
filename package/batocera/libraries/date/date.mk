@@ -3,8 +3,8 @@
 # date
 #
 ################################################################################
-# Version: Commits on Jul 23, 2026
-DATE_VERSION = v3.0.5
+# Version: Commits on Nov 27, 2026
+DATE_VERSION = v3.0.6
 DATE_SITE = $(call github,HowardHinnant,date,$(DATE_VERSION))
 DATE_LICENSE = MIT
 DATE_LICENSE_FILES = LICENSE.txt

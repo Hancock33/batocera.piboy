@@ -35,9 +35,34 @@ if TYPE_CHECKING:
 class Fbneo(RACore):
     gun_mapping: ClassVar = {'default': {'device': 4, 'p1': 0, 'p2': 1}}
 
+    # Batocera system -> FBNeo libretro subsystem identifier
+    subsystems: ClassVar = {
+        'astrocade': 'astro',
+        'atari2600': 'a26',
+        'channelf': 'chf',
+        'colecovision': 'cv',
+        'fds': 'fds',
+        'gamegear': 'gg',
+        'gba': 'gba',
+        'mastersystem': 'sms',
+        'megadrive': 'md',
+        'msx1': 'msx',
+        'neogeocd': 'neocd',
+        'nes': 'nes',
+        'ngp': 'ngp',
+        'pcengine': 'pce',
+        'pcenginecd': 'pcecd',
+        'sega32x': 's32x',
+        'sg1000': 'sg1k',
+        'snes': 'snes',
+        'supergrafx': 'sgx',
+        'tg16': 'tg16',
+        'zxspectrum': 'spec',
+    }
+
     def get_command_arguments(self) -> list[str | Path] | None:
-        if self.system == 'neogeocd':
-            return ['--subsystem', 'neocd']
+        if subsystem := self.subsystems.get(self.system):
+            return ['--subsystem', subsystem]
 
         return None
 

@@ -3,8 +3,8 @@
 # libretro-gearcoleco
 #
 ################################################################################
-# Version: Commits on Nov 22, 2026
-LIBRETRO_GEARCOLECO_VERSION = e8d9ed7ab1fc7f8003b3c9ae0e5bfe7c782cf761
+# Version: Commits on Nov 27, 2026
+LIBRETRO_GEARCOLECO_VERSION = e1b903873523e79ed75659fe8e1a2b36500602ef
 LIBRETRO_GEARCOLECO_SITE = $(call github,drhelius,Gearcoleco,$(LIBRETRO_GEARCOLECO_VERSION))
 LIBRETRO_GEARCOLECO_LICENSE = GPL-3.0
 LIBRETRO_GEARCOLECO_EMULATOR_INFO = gearcoleco.libretro.core.yml

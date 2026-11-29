@@ -1538,7 +1538,7 @@ index 703d0617df6d..35378d2de414 100644
  	if (IS_ERR(dm->backlight_dev[aconnector->bl_idx])) {
  		drm_err(drm, "DM: Backlight registration failed!\n");
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 08d1275c11de..66b17d0fd8a7 100644
+index 841d8f2be2a6..f89d7f2b85d1 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 @@ -3167,7 +3167,7 @@ static int amdgpu_dm_connector_get_modes(struct drm_connector *connector)
@@ -1610,7 +1610,7 @@ index 446c81a6560f..1b8601e0dc95 100644
  	/*
  	 * Add the logic to extract BOTH power up and power down sequences
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
-index e0b3ba747422..ece3741b7ef3 100644
+index e0b3ba747422..73d597c0276f 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
 @@ -510,10 +510,9 @@ bool dcn32_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,

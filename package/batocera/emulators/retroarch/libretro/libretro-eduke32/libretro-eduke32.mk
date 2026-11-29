@@ -3,8 +3,8 @@
 # libretro-eduke32
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-LIBRETRO_EDUKE32_VERSION = a04e3366ab8b35e2d347c6613ff70dda03def6b9
+# Version: Commits on Nov 24, 2026
+LIBRETRO_EDUKE32_VERSION = b7ee8b3285b7f5125214a4b1fefa3d86b093b5f2
 LIBRETRO_EDUKE32_SITE = https://github.com/cscd98/eduke32-libretro.git
 LIBRETRO_EDUKE32_SITE_METHOD = git
 LIBRETRO_EDUKE32_GIT_SUBMODULES = YES

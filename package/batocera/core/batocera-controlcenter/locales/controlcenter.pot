@@ -16,7 +16,7 @@ msgstr ""
 msgid "5 sec"
 msgstr ""
 
-msgid "AC"
+msgid "Achievements"
 msgstr ""
 
 msgid "Audio Output"
@@ -28,25 +28,25 @@ msgstr ""
 msgid "Audio Source"
 msgstr ""
 
-msgid "Auto"
-msgstr ""
-
-msgid "BCC screen"
-msgstr ""
-
-msgid "Balanced"
-msgstr ""
-
 msgid "Batocera"
 msgstr ""
 
 msgid "Battery"
 msgstr ""
 
+msgid "Bluetooth"
+msgstr ""
+
 msgid "Bright +"
 msgstr ""
 
 msgid "Bright -"
+msgstr ""
+
+msgid "Brightness"
+msgstr ""
+
+msgid "CPU"
 msgstr ""
 
 msgid "CPU Temp:"
@@ -58,37 +58,79 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+msgid "Capture"
+msgstr ""
+
 msgid "Close"
 msgstr ""
 
 msgid "Confirm"
 msgstr ""
 
-msgid "Default"
+msgid "Control center screen"
+msgstr ""
+
+msgid "Duration"
+msgstr ""
+
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
 msgstr ""
 
 msgid "Free data storage:"
 msgstr ""
 
+msgid "GPU"
+msgstr ""
+
 msgid "Game"
+msgstr ""
+
+msgid "Gamescope"
 msgstr ""
 
 msgid "Gun"
 msgstr ""
 
-msgid "High (60fps)"
-msgstr ""
-
-msgid "High Perf"
-msgstr ""
-
 msgid "Immediately (with Control Center)"
+msgstr ""
+
+msgid "Integer"
+msgstr ""
+
+msgid "Kill emulator?"
 msgstr ""
 
 msgid "Kill it!"
 msgstr ""
 
-msgid "Low (30fps)"
+msgid "Last clip"
+msgstr ""
+
+msgid "Last shot"
+msgstr ""
+
+msgid "Linear"
+msgstr ""
+
+msgid "Load state"
 msgstr ""
 
 msgid "Manual"
@@ -97,16 +139,28 @@ msgstr ""
 msgid "Map"
 msgstr ""
 
+msgid "Memory"
+msgstr ""
+
 msgid "Microphone"
 msgstr ""
 
-msgid "Mid (30fps)"
+msgid "Monitor"
 msgstr ""
 
 msgid "Mouse Pointer"
 msgstr ""
 
 msgid "Mute Sound"
+msgstr ""
+
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
+msgid "Network"
 msgstr ""
 
 msgid "Network IP address:"
@@ -118,22 +172,70 @@ msgstr ""
 msgid "No Audio"
 msgstr ""
 
+msgid "No game running"
+msgstr ""
+
 msgid "OFF"
 msgstr ""
 
 msgid "ON"
 msgstr ""
 
+msgid "On battery"
+msgstr ""
+
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
+msgstr ""
+
 msgid "Outputs"
+msgstr ""
+
+msgid "Pause game"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
 msgstr ""
 
 msgid "Plane Mode"
 msgstr ""
 
+msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
+msgstr ""
+
 msgid "Power Mode"
 msgstr ""
 
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
+
 msgid "Previous"
+msgstr ""
+
+msgid "Primary"
+msgstr ""
+
+msgid "Progress"
 msgstr ""
 
 msgid "Quality"
@@ -145,28 +247,61 @@ msgstr ""
 msgid "Quit game"
 msgstr ""
 
-msgid "Record"
-msgstr ""
-
 msgid "Record All Screens"
 msgstr ""
 
-msgid "Recording in progress"
+msgid "Recording"
+msgstr ""
+
+msgid "Reset game"
 msgstr ""
 
 msgid "Resolution:"
 msgstr ""
 
-msgid "Saver"
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
+msgid "Save state"
+msgstr ""
+
+msgid "Scaling"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
+msgid "Secondary"
+msgstr ""
+
 msgid "Select"
 msgstr ""
 
-msgid "Stuck emulator?"
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Stretch"
 msgstr ""
 
 msgid "System"
@@ -175,7 +310,22 @@ msgstr ""
 msgid "System (Default)"
 msgstr ""
 
+msgid "System + Mic"
+msgstr ""
+
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
+msgstr ""
+
 msgid "Take screenshot"
+msgstr ""
+
+msgid "Temperature"
 msgstr ""
 
 msgid "Toggle"
@@ -184,15 +334,18 @@ msgstr ""
 msgid "Touch keyboard"
 msgstr ""
 
-msgid "Ultra (60fps)"
-msgstr ""
-
-msgid "Video Output"
+msgid "Upscale Filter"
 msgstr ""
 
 msgid "Vol +"
 msgstr ""
 
 msgid "Vol -"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Wi-Fi"
 msgstr ""
 

@@ -3,8 +3,8 @@
 # batocera-emulationstation
 #
 ################################################################################
-# Version: Commits on Nov 21, 2026
-BATOCERA_EMULATIONSTATION_VERSION = de9933037e407c0bae502c3267edeb2848c43201
+# Version: Commits on Nov 29, 2026
+BATOCERA_EMULATIONSTATION_VERSION = 1348cdc1bb0040c1019b7974dd70153bf6c86954
 BATOCERA_EMULATIONSTATION_SITE = https://github.com/batocera-linux/batocera-emulationstation
 BATOCERA_EMULATIONSTATION_SITE_METHOD = git
 BATOCERA_EMULATIONSTATION_GIT_SUBMODULES = YES
@@ -18,6 +18,7 @@ ifeq ($(BR2_ENABLE_DEBUG),y)
 BATOCERA_EMULATIONSTATION_INSTALL_STAGING = YES
 BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_BUILD_TYPE=Debug
 endif
+
 
 # use gcc to build
 BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
@@ -120,14 +121,18 @@ define BATOCERA_EMULATIONSTATION_RESOURCES
 	$(INSTALL) -m 0644 -D $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/core/batocera-splash/images/logo.png \
 		$(BATOCERA_EMULATIONSTATION_SHARE)/resources/logo.png
 
+	# ID3v2 lib
+	$(INSTALL) -m 0644 -D $(@D)/libid3v2lib.so $(TARGET_DIR)/usr/lib/libid3v2lib.so
+
 	# default configs
 	$(INSTALL) -m 0755 -d $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/emulationstation
-	$(INSTALL) -m 0644 -D -t $(BATOCERA_EMULATIONSTATION_SHARE) \
-		$(BATOCERA_EMULATIONSTATION_PKGDIR)/controllers/es_input.cfg \
-		$(BATOCERA_EMULATIONSTATION_PKGDIR)/es_savestates.cfg
+	$(INSTALL) -m 0644 -D $(BATOCERA_EMULATIONSTATION_PKGDIR)/controllers/es_input.cfg $(BATOCERA_EMULATIONSTATION_SHARE)/es_input.cfg
 
 	# hooks
 	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/batocera-preupdate-gamelists-hook
+
+	# RomM install scripts
+	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/romm/batocera-romm-ps3-install
 endef
 
 ### S31emulationstation

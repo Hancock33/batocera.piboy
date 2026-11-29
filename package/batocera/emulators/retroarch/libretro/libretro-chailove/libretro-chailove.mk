@@ -3,8 +3,8 @@
 # libretro-chailove
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-LIBRETRO_CHAILOVE_VERSION = e388ddc312e73ea922b47b23b0d9c01772eb74b1
+# Version: Commits on Nov 29, 2026
+LIBRETRO_CHAILOVE_VERSION = 16b533f1af5b19a9c03ef7c492587018d69d4a6f
 LIBRETRO_CHAILOVE_SITE = https://github.com/libretro/libretro-chailove.git
 LIBRETRO_CHAILOVE_SITE_METHOD=git
 LIBRETRO_CHAILOVE_GIT_SUBMODULES=YES

@@ -3,8 +3,8 @@
 # libretro-opera
 #
 ################################################################################
-# Version: Commits on Nov 17, 2026
-LIBRETRO_OPERA_VERSION = e01f1dc83e325596b2d09e7f286b0219459433e6
+# Version: Commits on Nov 28, 2026
+LIBRETRO_OPERA_VERSION = 36c43d8a288efbba6e783cbb3f73602ea91839ea
 LIBRETRO_OPERA_SITE = $(call github,libretro,opera-libretro,$(LIBRETRO_OPERA_VERSION))
 LIBRETRO_OPERA_LICENSE = LGPL/Non-commercial
 LIBRETRO_OPERA_DEPENDENCIES += retroarch

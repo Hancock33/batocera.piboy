@@ -3,8 +3,8 @@
 # libretro-beetle-pce-fast
 #
 ################################################################################
-# Version: Commits on Nov 20, 2026
-LIBRETRO_BEETLE_PCE_FAST_VERSION = 4cf066e22533186d0cfad85a0fec2aced93e4e29
+# Version: Commits on Nov 27, 2026
+LIBRETRO_BEETLE_PCE_FAST_VERSION = 2e08e70fdb558ad865b738d48ffab5b03c4716e7
 LIBRETRO_BEETLE_PCE_FAST_SITE = $(call github,libretro,beetle-pce-fast-libretro,$(LIBRETRO_BEETLE_PCE_FAST_VERSION))
 LIBRETRO_BEETLE_PCE_FAST_LICENSE = GPL-2.0
 LIBRETRO_BEETLE_PCE_FAST_DEPENDENCIES += retroarch

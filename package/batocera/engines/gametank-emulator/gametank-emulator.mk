@@ -3,8 +3,8 @@
 # gametank-emulator
 #
 ################################################################################
-# Version: Commits on Nov 19, 2026
-GAMETANK_EMULATOR_VERSION = 69bd00313fc0c7957502bad007bfed8022e2f6f2
+# Version: Commits on Nov 28, 2026
+GAMETANK_EMULATOR_VERSION = 3bfdc11075e87b0b2e438f9f7ee20c31dea7b5c7
 GAMETANK_EMULATOR_SITE = https://github.com/clydeshaffer/GameTankEmulator
 GAMETANK_EMULATOR_SITE_METHOD = git
 GAMETANK_EMULATOR_GIT_SUBMODULES = YES

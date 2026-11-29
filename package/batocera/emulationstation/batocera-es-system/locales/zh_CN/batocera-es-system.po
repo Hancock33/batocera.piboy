@@ -4977,7 +4977,7 @@ msgctxt "game_options"
 msgid "AUDIO INTERPOLATION"
 msgstr ""
 
-#. TRANSLATION: libretro
+#. TRANSLATION: libretro, opencdi
 msgctxt "game_options"
 msgid "AUDIO LATENCY"
 msgstr "音频等待时间"
@@ -5106,6 +5106,11 @@ msgstr "游戏退出时保存保存"
 msgctxt "game_options"
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "游戏启动时自动保存/加载"
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "AUTO START DISC"
+msgstr ""
 
 #. TRANSLATION: openjkdf2
 msgctxt "game_options"
@@ -5445,13 +5450,6 @@ msgstr "调整屏幕线条绘制模式。"
 msgctxt "game_options"
 msgid "Adjust starting and checkpoint time limits."
 msgstr ""
-
-#. TRANSLATION: shared
-msgctxt "game_options"
-msgid ""
-"Adjust the CPU power frequency profile whilst in-game. Some systems will "
-"benefit from improved voltage handling."
-msgstr "在游戏中调整CPU电源频率配置文件. 一些系统将受益于改进的电压处理."
 
 #. TRANSLATION: cannonball
 msgctxt "game_options"
@@ -7769,6 +7767,16 @@ msgctxt "game_options"
 msgid "CD-ROM VOLUME"
 msgstr ""
 
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "CD-i 220 (Default)"
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "CD-i 490"
+msgstr ""
+
 #. TRANSLATION: libretro/uae4arm
 msgctxt "game_options"
 msgid "CD32"
@@ -8007,6 +8015,11 @@ msgstr ""
 #. TRANSLATION: yabasanshiro
 msgctxt "game_options"
 msgid "COMPUTE SHADER"
+msgstr ""
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "CONSOLE"
 msgstr ""
 
 #. TRANSLATION: xenia-edge
@@ -8361,9 +8374,7 @@ msgstr "模拟中使用的CPU类型"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
-msgid ""
-"CPU power profile whilst on battery, replacing the global Power Mode. A "
-"system or game Power Mode still takes priority."
+msgid "CPU speed, from Power Saver (slowest) to High Performance (full speed)."
 msgstr ""
 
 #. TRANSLATION: ppsspp
@@ -9498,6 +9509,11 @@ msgctxt "game_options"
 msgid "Clear the screen in a single frame."
 msgstr ""
 
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "Click PLAY CD-I in the console menu once it is ready."
+msgstr ""
+
 #. TRANSLATION: libretro/zcdi
 msgctxt "game_options"
 msgid "Click PLAY CD-I on the boot menu automatically."
@@ -9681,7 +9697,7 @@ msgid ""
 "games requiring motion/shake."
 msgstr ""
 
-#. TRANSLATION: libretro/genesisplusgx-wide
+#. TRANSLATION: libretro/genesisplusgx-wide, shared
 msgctxt "game_options"
 msgid "Conservative"
 msgstr ""
@@ -10145,7 +10161,7 @@ msgctxt "game_options"
 msgid "DEINTERLACER"
 msgstr ""
 
-#. TRANSLATION: armsx2, pcsx2, pcsx2x6
+#. TRANSLATION: armsx2, opencdi, pcsx2, pcsx2x6
 msgctxt "game_options"
 msgid "DEINTERLACING"
 msgstr "去隔行扫描"
@@ -10215,7 +10231,7 @@ msgctxt "game_options"
 msgid "DIGITAL STEER SPEED"
 msgstr ""
 
-#. TRANSLATION: libretro/zcdi
+#. TRANSLATION: libretro/zcdi, opencdi
 msgctxt "game_options"
 msgid "DIGITAL VIDEO CARTRIDGE"
 msgstr ""
@@ -13833,6 +13849,13 @@ msgstr ""
 msgctxt "game_options"
 msgid "Fit resolution scale"
 msgstr "适合分辨率比例"
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid ""
+"Fit the DVC for FMV titles. Needs vmpega.rom (or impega.rom for the CD-i "
+"490)."
+msgstr ""
 
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
@@ -23046,6 +23069,11 @@ msgstr "橘黄-琥珀色-马铃薯"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
+msgid "Power Mode on battery."
+msgstr ""
+
+#. TRANSLATION: shared
+msgctxt "game_options"
 msgid "Power Saver"
 msgstr "节能优化"
 
@@ -23837,6 +23865,11 @@ msgstr "提前运行帧数"
 msgctxt "game_options"
 msgid "RYZEN THERMAL DESIGN POWER"
 msgstr "RYZEN热设计功率"
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "Raise it if the sound crackles."
+msgstr ""
 
 #. TRANSLATION: libretro/blastem, libretro/hatari
 msgctxt "game_options"
@@ -25738,7 +25771,7 @@ msgctxt "game_options"
 msgid "SYoung"
 msgstr ""
 
-#. TRANSLATION: libretro/freej2me
+#. TRANSLATION: libretro/freej2me, opencdi
 msgctxt "game_options"
 msgid "Safe"
 msgstr ""
@@ -27216,6 +27249,11 @@ msgstr "平滑 4"
 msgctxt "game_options"
 msgid "Smooth V2 FBX"
 msgstr "Smooth V2 FBX"
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "Smooth interlaced FMV and still images."
+msgstr ""
 
 #. TRANSLATION: dxx-rebirth, eden, libretro/mupen64plus-next, libretro/parallel_n64, ppsspp, ...
 msgctxt "game_options"
@@ -28819,6 +28857,11 @@ msgstr "泰语"
 msgctxt "game_options"
 msgid "Thailand"
 msgstr "泰国"
+
+#. TRANSLATION: opencdi
+msgctxt "game_options"
+msgid "The CD-i 490 is experimental and needs cdi490a.zip."
+msgstr ""
 
 #. TRANSLATION: libretro/zesarpcw
 msgctxt "game_options"
@@ -32329,6 +32372,12 @@ msgstr "黄色/蓝色"
 #~ msgctxt "game_options"
 #~ msgid "Add debug logging to help troubleshoot issues."
 #~ msgstr "添加调试日志以帮助解决问题。"
+
+#~ msgctxt "game_options"
+#~ msgid ""
+#~ "Adjust the CPU power frequency profile whilst in-game. Some systems will "
+#~ "benefit from improved voltage handling."
+#~ msgstr "在游戏中调整CPU电源频率配置文件. 一些系统将受益于改进的电压处理."
 
 #~ msgctxt "game_options"
 #~ msgid "Adjust the CPU power profile while in-game."

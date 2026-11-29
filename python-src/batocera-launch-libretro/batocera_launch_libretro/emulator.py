@@ -57,6 +57,8 @@ from batocera_launch.paths import (
 from .load import load_core
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from .core import Core
 
 _logger = logging.getLogger(__name__)
@@ -72,6 +74,9 @@ def _slang_only_shader(shader: str, /) -> bool:
 _RETROARCH_BIN: Final = Path('/usr/bin/retroarch')
 _RETROARCH_SHARE_DIR: Final = Path('/usr/share/libretro')
 _RETROARCH_INFO_DIR: Final = _RETROARCH_SHARE_DIR / 'info'
+
+# RetroArch reads commands such as LOAD_STATE_SLOT from it while it runs, see batocera-savestate
+RETROARCH_COMMANDS: Final = Path('/var/run/retroarch-commands')
 
 # Warning the values in the array must be exactly at the same index than
 # https://github.com/libretro/RetroArch/blob/master/gfx/video_driver.c#L188
@@ -163,23 +168,25 @@ class Libretro(SpecialDecorationsMixin, Emulator):
 
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
-        return {
-            'name': 'retroarch',
-            'keys': {
-                'exit': ['KEY_LEFTSHIFT', 'KEY_ESC'],
-                'menu': ['KEY_LEFTSHIFT', 'KEY_F1'],
-                'pause': ['KEY_LEFTSHIFT', 'KEY_P'],
-                'coin': 'KEY_5',
+        keys: dict[str, Sequence[str]] = {
+            'exit': ['KEY_LEFTSHIFT', 'KEY_ESC'],
+            'menu': ['KEY_LEFTSHIFT', 'KEY_F1'],
+            'pause': ['KEY_LEFTSHIFT', 'KEY_P'],
+            'coin': 'KEY_5',
+            'rewind': ['KEY_LEFTSHIFT', 'KEY_F11'],
+            'fastforward': ['KEY_LEFTSHIFT', 'KEY_F12'],
+            'reset': ['KEY_LEFTSHIFT', 'KEY_F10'],
+            'translation': ['KEY_LEFTSHIFT', 'KEY_F9'],
+        }
+        # the control center offers saving only where a save_state key is registered
+        if self.lr_core.can_save_state:
+            keys |= {
                 'save_state': ['KEY_LEFTSHIFT', 'KEY_F3'],
                 'restore_state': ['KEY_LEFTSHIFT', 'KEY_F4'],
                 'previous_slot': ['KEY_LEFTSHIFT', 'KEY_F5'],
                 'next_slot': ['KEY_LEFTSHIFT', 'KEY_F6'],
-                'rewind': ['KEY_LEFTSHIFT', 'KEY_F11'],
-                'fastforward': ['KEY_LEFTSHIFT', 'KEY_F12'],
-                'reset': ['KEY_LEFTSHIFT', 'KEY_F10'],
-                'translation': ['KEY_LEFTSHIFT', 'KEY_F9'],
-            },
-        }
+            }
+        return {'name': 'retroarch', 'keys': keys}
 
     @cached_property
     def bezel(self) -> str | None:
@@ -218,6 +225,11 @@ class Libretro(SpecialDecorationsMixin, Emulator):
     @property
     def handles_bezels(self) -> bool:
         return True
+
+    @property
+    def supports_gamescope(self) -> bool:
+        # built without X11 on labwc images, and gamescope's Wayland mis-sizes it until RetroArch is bumped
+        return False
 
     @cached_property
     def config_dir(self) -> Path:
@@ -375,7 +387,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             # a link would work, but on fat32, we need to copy
             args.extend(['-e', state_slot])
 
-        return Command(args, {'XDG_CONFIG_HOME': CONFIGS})
+        return Command(args, {'XDG_CONFIG_HOME': CONFIGS}, stdin_pipe=RETROARCH_COMMANDS)
 
     async def get_gfx_backend(self, game_shader: str | None = None) -> str:
         # Start with the selected option
@@ -520,6 +532,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         custom_config.set('input_state_slot_increase', 'f6')
         custom_config.set('input_ai_service', 'f9')
         custom_config.set('input_reset', 'f10')
+        custom_config.set('stdin_cmd_enable', 'true')
         custom_config.set('input_rewind', 'f11')
 
         # See if FF is toggle or hold

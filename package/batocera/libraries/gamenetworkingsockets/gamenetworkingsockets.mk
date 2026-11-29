@@ -3,8 +3,8 @@
 # gamenetworkingsockets
 #
 ################################################################################
-# Version: Commits on Oct 02, 2026
-GAMENETWORKINGSOCKETS_VERSION = d534c19aa760df3fb75fd20db13ba1932b8a5463
+# Version: Commits on Nov 25, 2026
+GAMENETWORKINGSOCKETS_VERSION = fb56c96a24aaf389cd712fbdcae6a3b7e5279987
 GAMENETWORKINGSOCKETS_SITE = https://github.com/ValveSoftware/GameNetworkingSockets
 GAMENETWORKINGSOCKETS_SITE_METHOD = git
 GAMENETWORKINGSOCKETS_GIT_SUBMODULES = YES

@@ -20,8 +20,8 @@ msgstr "2 segons"
 msgid "5 sec"
 msgstr "5 segons"
 
-msgid "AC"
-msgstr "Connectat a corrent"
+msgid "Achievements"
+msgstr ""
 
 msgid "Audio Output"
 msgstr "Sortida d'àudio"
@@ -32,26 +32,26 @@ msgstr "Perfil d'àudio"
 msgid "Audio Source"
 msgstr "Font d’àudio"
 
-msgid "Auto"
-msgstr "AUTOMÀTIC"
-
-msgid "BCC screen"
-msgstr "Pantalla BCC"
-
-msgid "Balanced"
-msgstr "Balancejat"
-
 msgid "Batocera"
 msgstr "Batocera"
 
 msgid "Battery"
 msgstr "Bateria"
 
+msgid "Bluetooth"
+msgstr ""
+
 msgid "Bright +"
 msgstr "Brillantor +"
 
 msgid "Bright -"
 msgstr "Brillantor -"
+
+msgid "Brightness"
+msgstr ""
+
+msgid "CPU"
+msgstr ""
 
 msgid "CPU Temp:"
 msgstr "Temperatura de CPU:"
@@ -68,14 +68,41 @@ msgstr "Tancar"
 msgid "Confirm"
 msgstr "Confirmar"
 
-msgid "Default"
-msgstr "Per defecte"
+msgid "Control center screen"
+msgstr ""
+
+msgid "FSR"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan +"
+msgstr ""
+
+msgid "Fan -"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Frame Rate Limit"
+msgstr ""
 
 msgid "Free data storage:"
 msgstr "Espai d’emmagatzematge disponible:"
 
+msgid "GPU"
+msgstr ""
+
 msgid "Game"
 msgstr "Joc"
+
+msgid "Gamescope"
+msgstr ""
 
 msgid "Gun"
 msgstr "Pistola"
@@ -83,14 +110,23 @@ msgstr "Pistola"
 msgid "High (60fps)"
 msgstr "Alta (60fps)"
 
-msgid "High Perf"
-msgstr "Rendiment màxim"
-
 msgid "Immediately (with Control Center)"
 msgstr "Immediatament (amb Centre de Control)"
 
+msgid "Integer"
+msgstr ""
+
+msgid "Kill emulator?"
+msgstr ""
+
 msgid "Kill it!"
 msgstr "Mata’l!"
+
+msgid "Linear"
+msgstr ""
+
+msgid "Load state"
+msgstr ""
 
 msgid "Low (30fps)"
 msgstr "Baixa (30fps)"
@@ -101,17 +137,32 @@ msgstr "Manual"
 msgid "Map"
 msgstr "Mapa"
 
+msgid "Memory"
+msgstr ""
+
 msgid "Microphone"
 msgstr "Micròfon"
 
 msgid "Mid (30fps)"
 msgstr "Mitjana (30fps)"
 
+msgid "Monitor"
+msgstr ""
+
 msgid "Mouse Pointer"
 msgstr "Punter del ratolí"
 
 msgid "Mute Sound"
 msgstr "Silenciar"
+
+msgid "NIS"
+msgstr ""
+
+msgid "Nearest"
+msgstr ""
+
+msgid "Network"
+msgstr ""
 
 msgid "Network IP address:"
 msgstr "Adreça IP de xarxa:"
@@ -122,23 +173,71 @@ msgstr "Següent"
 msgid "No Audio"
 msgstr "Sense so"
 
+msgid "No game running"
+msgstr ""
+
 msgid "OFF"
 msgstr "Desactiva"
 
 msgid "ON"
 msgstr "Activa"
 
+msgid "On battery"
+msgstr ""
+
+msgid "On battery +"
+msgstr ""
+
+msgid "On battery -"
+msgstr ""
+
+msgid "On charger"
+msgstr ""
+
+msgid "On charger +"
+msgstr ""
+
+msgid "On charger -"
+msgstr ""
+
 msgid "Outputs"
 msgstr "Sortides"
+
+msgid "Pause game"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Pixel"
+msgstr ""
 
 msgid "Plane Mode"
 msgstr "Mode avió"
 
+msgid "Plane mode"
+msgstr ""
+
+msgid "Platform Profile"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Mode energètic"
 
+msgid "Power Mode +"
+msgstr ""
+
+msgid "Power Mode -"
+msgstr ""
+
 msgid "Previous"
 msgstr "Anterior"
+
+msgid "Primary"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
 
 msgid "Quality"
 msgstr "Qualitat"
@@ -158,20 +257,53 @@ msgstr "Gravar totes les pantalles"
 msgid "Recording in progress"
 msgstr "Gravació en curs"
 
+msgid "Reset game"
+msgstr ""
+
 msgid "Resolution:"
 msgstr "Resolució:"
 
-msgid "Saver"
-msgstr "Estalvi"
+msgid "SGSR"
+msgstr ""
+
+msgid "Save States"
+msgstr ""
+
+msgid "Save for system"
+msgstr ""
+
+msgid "Save for this game"
+msgstr ""
+
+msgid "Save new state"
+msgstr ""
+
+msgid "Save state"
+msgstr ""
+
+msgid "Scaling"
+msgstr ""
 
 msgid "Screenshot"
 msgstr "Captura de pantalla"
 
+msgid "Secondary"
+msgstr ""
+
 msgid "Select"
 msgstr "Seleccionar"
 
-msgid "Stuck emulator?"
-msgstr "Emulador penjat?"
+msgid "Sharpness"
+msgstr ""
+
+msgid "Sharpness +"
+msgstr ""
+
+msgid "Sharpness -"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
 
 msgid "System"
 msgstr "Sistema"
@@ -179,8 +311,20 @@ msgstr "Sistema"
 msgid "System (Default)"
 msgstr "Sistema (per defecte)"
 
+msgid "TDP"
+msgstr ""
+
+msgid "TDP +"
+msgstr ""
+
+msgid "TDP -"
+msgstr ""
+
 msgid "Take screenshot"
 msgstr "Fer una captura de pantalla"
+
+msgid "Temperature"
+msgstr ""
 
 msgid "Toggle"
 msgstr "Alternar"
@@ -191,14 +335,47 @@ msgstr "Teclat tàctil"
 msgid "Ultra (60fps)"
 msgstr "Ultra (60fps)"
 
-msgid "Video Output"
-msgstr "Sortida de vídeo"
+msgid "Upscale Filter"
+msgstr ""
 
 msgid "Vol +"
 msgstr "Volum +"
 
 msgid "Vol -"
 msgstr "Volum -"
+
+msgid "Volume"
+msgstr ""
+
+msgid "Wi-Fi"
+msgstr ""
+
+#~ msgid "Balanced"
+#~ msgstr "Balancejat"
+
+#~ msgid "Default"
+#~ msgstr "Per defecte"
+
+#~ msgid "High Perf"
+#~ msgstr "Rendiment màxim"
+
+#~ msgid "Saver"
+#~ msgstr "Estalvi"
+
+#~ msgid "AC"
+#~ msgstr "Connectat a corrent"
+
+#~ msgid "Auto"
+#~ msgstr "AUTOMÀTIC"
+
+#~ msgid "BCC screen"
+#~ msgstr "Pantalla BCC"
+
+#~ msgid "Stuck emulator?"
+#~ msgstr "Emulador penjat?"
+
+#~ msgid "Video Output"
+#~ msgstr "Sortida de vídeo"
 
 #~ msgid "Temp:"
 #~ msgstr "Temperatura:"

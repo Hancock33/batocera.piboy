@@ -48,6 +48,7 @@ ngtcp2.mk
 ntfs-plus.mk
 odin-bezels.mk
 openabl.mk
+opencdi.mk
 openmohaa.mk
 openxr-sdk.mk
 ossp.mk

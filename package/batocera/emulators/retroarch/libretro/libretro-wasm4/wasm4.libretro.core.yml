@@ -33,5 +33,6 @@ custom_features:
       Normal: normal
 file_extensions:
   - wasm
+  - zip
 systems:
   - wasm4

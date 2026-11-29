@@ -1,0 +1,22 @@
+include batocera-x86_64.board
+
+# Lightweight x86_64 image: EmulationStation + RetroArch with only FBNeo.
+# Same hardware, kernel and toolchain as x86_64; later lines override it.
+
+# No emulator bundles, experimental cores, Kodi or Steam
+BR2_PACKAGE_BATOCERA_ALL_SYSTEMS=n
+BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL=n
+BR2_PACKAGE_BATOCERA_EXTRAS=n
+BR2_PACKAGE_BATOCERA_KODI=n
+
+# Leave the optional services and desktop apps out of the base system
+BR2_PACKAGE_BATOCERA_LITE=y
+
+# Static splash image instead of the mpv video splash
+BR2_PACKAGE_BATOCERA_SPLASH_MPV=n
+BR2_PACKAGE_BATOCERA_SPLASH_IMAGE=y
+
+# RetroArch with FBNeo as the only core
+BR2_PACKAGE_BATOCERA_RETROARCH=y
+BR2_PACKAGE_BATOCERA_RETROACHIEVEMENTS_SOUNDS=y
+BR2_PACKAGE_LIBRETRO_FBNEO=y

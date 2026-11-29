@@ -169,6 +169,15 @@ config BR2_PACKAGE_BATOCERA_SBC_XORG
 config BR2_PACKAGE_BATOCERA_LIB32
     bool "32bit libraries"
 
+# Fork-only: see FORK.md
+config BR2_PACKAGE_BATOCERA_LITE
+    bool "lightweight image (leave out optional services and desktop apps)"
+    help
+        Leaves the optional services (flatpak, syncthing, rclone, pacman,
+        torrent upgrades, openvpn, ledspicer, light guns, wheels) and the
+        Xorg desktop applications (pcmanfm, l3afpad, gtk3) out of
+        batocera.linux minimal. Used by the x86_64-lite board.
+
 config BR2_PACKAGE_BATOCERA_BCM27XX
     bool "RPI4/5 shared apps / emulators / games / libraries "
 
@@ -271,7 +280,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_HOTKEYGEN
     select BR2_PACKAGE_INNOEXTRACT                          # Extract InnoSetup files (useful for Wine and GOG games)
     select BR2_PACKAGE_IW                                   # wireless country config for regulatoryDB
-    select BR2_PACKAGE_LEDSPICER
+    select BR2_PACKAGE_LEDSPICER                            if !BR2_PACKAGE_BATOCERA_LITE
     select BR2_PACKAGE_MERGERFS                             # Use FUSE to merge multiple directories into a single one
     select BR2_PACKAGE_NTFS_3G                              # ntfs
     select BR2_PACKAGE_NTFS_3G_NTFSPROGS                    # ntfs
@@ -279,7 +288,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_NTFS_PLUS_NTFSPROGS                  # ntfs
     select BR2_PACKAGE_NUMACTL                              # simple NUMA policy support
     select BR2_PACKAGE_OPENRESOLV                           # DNS resolver
-    select BR2_PACKAGE_OPENVPN                              # OpenVPN support
+    select BR2_PACKAGE_OPENVPN                              if !BR2_PACKAGE_BATOCERA_LITE # OpenVPN support
     select BR2_PACKAGE_PM_UTILS                             # suspend
     select BR2_PACKAGE_PYTHON_HIDAPI                        # Communication with USB HID devices via Python
     select BR2_PACKAGE_QTSIXA_SHANWAN                       # ps3 pad
@@ -364,12 +373,12 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_GPTFDISK_SGDISK                      # fs resize
     select BR2_PACKAGE_E2FSPROGS                            # fs resize
     select BR2_PACKAGE_E2FSPROGS_RESIZE2FS                  # fs resize
-    select BR2_PACKAGE_PACMAN                               # pacman package manager
-    select BR2_PACKAGE_FLATPAK                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY     # flatpak app packaging system
+    select BR2_PACKAGE_PACMAN                               if !BR2_PACKAGE_BATOCERA_LITE # pacman package manager
+    select BR2_PACKAGE_FLATPAK                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY && !BR2_PACKAGE_BATOCERA_LITE # flatpak app packaging system
     select BR2_PACKAGE_RYZENADJ                             if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY     # ryzen apu configuration
     select BR2_PACKAGE_RYZEN_SMU                            if  BR2_PACKAGE_RYZENADJ                       # ryzen smu kernel module
-    select BR2_PACKAGE_SYNCTHING                            # sync files across multiple batocera systems
-    select BR2_PACKAGE_RCLONE                               if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY     # sync files in the cloud (require x86_64)
+    select BR2_PACKAGE_SYNCTHING                            if !BR2_PACKAGE_BATOCERA_LITE # sync files across multiple batocera systems
+    select BR2_PACKAGE_RCLONE                               if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY && !BR2_PACKAGE_BATOCERA_LITE # sync files in the cloud (require x86_64)
     select BR2_PACKAGE_BTOP                                 # htop alternative
     select BR2_PACKAGE_MOKUTIL                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY     # mokutil machine owner key utility
     select BR2_PACKAGE_CRYPTSETUP                           # LUKS encrypted volume userland support
@@ -384,8 +393,8 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_WIIMOTES_RULES                                                                      # wiimotes
     select BR2_PACKAGE_WIIMOTE_3RDPARTY                                                                    # some non official wiimotes
     select BR2_PACKAGE_XWIIMOTE                                                                            # a tool to analyse wiimote events (mainly to debug, but helps and is funny)
-    select BR2_PACKAGE_BATOCERA_GUNS
-    select BR2_PACKAGE_BATOCERA_WHEEL_CALIBRATOR
+    select BR2_PACKAGE_BATOCERA_GUNS                        if !BR2_PACKAGE_BATOCERA_LITE
+    select BR2_PACKAGE_BATOCERA_WHEEL_CALIBRATOR            if !BR2_PACKAGE_BATOCERA_LITE
     select BR2_PACKAGE_JOYCOND                              if  BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_7         # nintendo switch joycon daemon (requires hid-nx or hid-nintendo in kernel 6.7 or later)
     select BR2_PACKAGE_NEW_LG4FF                            if !BR2_PACKAGE_BATOCERA_TARGET_RK3326         && !BR2_PACKAGE_BATOCERA_TARGET_XU4    && \
                                                                !BR2_PACKAGE_BATOCERA_TARGET_RK3128         && !BR2_PACKAGE_BATOCERA_TARGET_SM8250 && \
@@ -570,7 +579,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_FUN_R1_GAMEPAD                       if  BR2_PACKAGE_BATOCERA_TARGET_S905
 
     # upgrade via torrent
-    select BR2_PACKAGE_BATOCERA_TORRENT
+    select BR2_PACKAGE_BATOCERA_TORRENT                     if !BR2_PACKAGE_BATOCERA_LITE
 
     # required gcc flags
     # required for different emulators, i suggest to enable it always to not have different behaviour depending on boards
@@ -636,7 +645,7 @@ config BR2_TARGET_BATOCERA_IMAGES
     default "allwinner/h5/tritium-h5 allwinner/h5/orangepi-pc2"                                                                                                                                if  BR2_PACKAGE_BATOCERA_TARGET_H5
     default "allwinner/h6/orangepi-3-lts allwinner/h6/orangepi-3 allwinner/h6/orangepi-one-plus"                                                                                               if  BR2_PACKAGE_BATOCERA_TARGET_H6
     default "allwinner/h616/orangepi-zero2 allwinner/h616/orangepi-zero3 allwinner/h616/x96-mate"                                                                                              if  BR2_PACKAGE_BATOCERA_TARGET_H616
-    default "allwinner/h700/anbernic-rg-sp allwinner/h700/anbernic-rgcubexx allwinner/h700/anbernic-rgcubexx-ddr3 allwinner/h700/anbernic-rg34xx-sp-v2-panel allwinner/h700/anbernic-rg34xx-sp-v2-panel-ddr3 allwinner/h700/anbernic-rg40xx-h allwinner/h700/anbernic-rg40xx-h-ddr3 allwinner/h700/anbernic-rg35xx-h allwinner/h700/anbernic-rg35xx-h-ddr3 allwinner/h700/anbernic-rg35xx-plus allwinner/h700/anbernic-rg35xx-plus-ddr3 allwinner/h700/anbernic-rg28xx allwinner/h700/anbernic-rg28xx-ddr3 allwinner/h700/anbernic-rg34xx allwinner/h700/anbernic-rg34xx-ddr3 allwinner/h700/anbernic-rg34xx-sp allwinner/h700/anbernic-rg34xx-sp-ddr3 allwinner/h700/anbernic-rg35xx-2024 allwinner/h700/anbernic-rg35xx-2024-ddr3 allwinner/h700/anbernic-rg35xx-2024-rev6-panel allwinner/h700/anbernic-rg35xx-2024-rev6-panel-ddr3 allwinner/h700/anbernic-rg35xx-h-rev6-panel allwinner/h700/anbernic-rg35xx-h-rev6-panel-ddr3 allwinner/h700/anbernic-rg35xx-plus-rev6-panel allwinner/h700/anbernic-rg35xx-plus-rev6-panel-ddr3 allwinner/h700/anbernic-rg35xx-pro allwinner/h700/anbernic-rg35xx-pro-ddr3 allwinner/h700/anbernic-rg35xx-sp allwinner/h700/anbernic-rg35xx-sp-ddr3 allwinner/h700/anbernic-rg35xx-sp-v2-panel allwinner/h700/anbernic-rg35xx-sp-v2-panel-ddr3 allwinner/h700/anbernic-rg40xx-v allwinner/h700/anbernic-rg40xx-v-ddr3 allwinner/h700/anbernic-rg40xx-h-v2-panel allwinner/h700/anbernic-rg40xx-h-v2-panel-ddr3 allwinner/h700/anbernic-rg40xx-v-v2-panel allwinner/h700/anbernic-rg40xx-v-v2-panel-ddr3" if  BR2_PACKAGE_BATOCERA_TARGET_H700
+    default "allwinner/h700/anbernic-h700 allwinner/h700/anbernic-h700-ddr3"                                                                                                                   if  BR2_PACKAGE_BATOCERA_TARGET_H700
     default "amlogic/s812"                                                                                                                                                                     if  BR2_PACKAGE_BATOCERA_TARGET_S812
     default "samsung/exynos5422/odroidxu4"                                                                                                                                                     if  BR2_PACKAGE_BATOCERA_TARGET_XU4
     default "x86"                                                                                                                                                                              if  BR2_PACKAGE_BATOCERA_TARGET_X86
@@ -1650,6 +1659,9 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
     # Intellivision
     select BR2_PACKAGE_LIBRETRO_FREEINTV                    # ALL
 
+    # Philips CD-i
+    select BR2_PACKAGE_OPENCDI                              if  BR2_x86_64 || BR2_aarch64
+
     # Nintendo NES / Famicom
     select BR2_PACKAGE_LIBRETRO_FCEUMM                      # ALL
     select BR2_PACKAGE_LIBRETRO_NESTOPIA                    # ALL
@@ -2187,10 +2199,10 @@ config BR2_PACKAGE_BATOCERA_XWAYLAND
     select BR2_PACKAGE_XAPP_XINPUT_CALIBRATOR
 
     # Xorg apps
-    select BR2_PACKAGE_BATOCERA_DESKTOPAPPS                 if !BR2_PACKAGE_BATOCERA_LIB32             # batocera applications config and scripts
-    select BR2_PACKAGE_LIBGTK3                              if !BR2_PACKAGE_BATOCERA_LIB32             # gtk3 library
-    select BR2_PACKAGE_L3AFPAD                              if !BR2_PACKAGE_BATOCERA_LIB32             # gtk3 text editor
-    select BR2_PACKAGE_PCMANFM                              if !BR2_PACKAGE_BATOCERA_LIB32             # file manager
+    select BR2_PACKAGE_BATOCERA_DESKTOPAPPS                 if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # batocera applications config and scripts
+    select BR2_PACKAGE_LIBGTK3                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # gtk3 library
+    select BR2_PACKAGE_L3AFPAD                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # gtk3 text editor
+    select BR2_PACKAGE_PCMANFM                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # file manager
     select BR2_PACKAGE_GVFS                                 if !BR2_PACKAGE_BATOCERA_LIB32             # file systems (trash, smb, ... in pcmanfm)
     select BR2_PACKAGE_ADWAITA_ICON_THEME_LIGHT             if !BR2_PACKAGE_BATOCERA_LIB32             # theme for file manager
     select BR2_PACKAGE_XTERM                                if !BR2_PACKAGE_BATOCERA_LIB32             # terminal
@@ -2228,10 +2240,10 @@ config BR2_PACKAGE_BATOCERA_XORG
     select BR2_PACKAGE_XAPP_XSET                            if !BR2_PACKAGE_BATOCERA_LIB32              # X11 Xset command
     select BR2_PACKAGE_XAPP_XBACKLIGHT                      if !BR2_PACKAGE_BATOCERA_LIB32              # set the backlight
 
-    select BR2_PACKAGE_BATOCERA_DESKTOPAPPS                 if !BR2_PACKAGE_BATOCERA_LIB32              # batocera applications config and scripts
-    select BR2_PACKAGE_LIBGTK3                              if !BR2_PACKAGE_BATOCERA_LIB32              # gtk3 library
-    select BR2_PACKAGE_L3AFPAD                              if !BR2_PACKAGE_BATOCERA_LIB32              # gtk3 text editor
-    select BR2_PACKAGE_PCMANFM                              if !BR2_PACKAGE_BATOCERA_LIB32              # file manager
+    select BR2_PACKAGE_BATOCERA_DESKTOPAPPS                 if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # batocera applications config and scripts
+    select BR2_PACKAGE_LIBGTK3                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # gtk3 library
+    select BR2_PACKAGE_L3AFPAD                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # gtk3 text editor
+    select BR2_PACKAGE_PCMANFM                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # file manager
     select BR2_PACKAGE_GVFS                                 if  BR2_PACKAGE_PCMANFM                     # file systems (trash, smb, ... in pcmanfm)
     select BR2_PACKAGE_ADWAITA_ICON_THEME_LIGHT             if  BR2_PACKAGE_PCMANFM                     # theme for file manager
     select BR2_PACKAGE_XTERM                                if !BR2_PACKAGE_BATOCERA_LIB32              # terminal
