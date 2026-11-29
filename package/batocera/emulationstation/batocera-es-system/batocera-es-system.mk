@@ -80,6 +80,11 @@ define BATOCERA_ES_SYSTEM_INSTALL_TARGET_CMDS
 	mkdir -p $(@D)/roms  # in case there is no rom
 	cp -pr $(@D)/roms $(TARGET_DIR)/usr/share/batocera/datainit/
 	cp -pr $(BATOCERA_ES_SYSTEM_PKGDIR)/bios $(TARGET_DIR)/usr/share/batocera/datainit/
+endef
+
+ifeq ($(BR2_PACKAGE_BATOCERA_LITE),)
+define BATOCERA_ES_SYSTEM_EXTRAS
+	# create port folders
 	cp -pr $(BATOCERA_ES_SYSTEM_PKGDIR)/roms/ports $(TARGET_DIR)/usr/share/batocera/datainit/roms
 	# create saves dirs
 	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/saves/dreamcast/flycast
@@ -87,6 +92,9 @@ define BATOCERA_ES_SYSTEM_INSTALL_TARGET_CMDS
 	# create configdirs
 	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/xash3d_fwgs
 endef
+
+BATOCERA_ES_SYSTEM_POST_INSTALL_TARGET_HOOKS += BATOCERA_ES_SYSTEM_EXTRAS
+endif
 
 $(eval $(generic-package))
 $(eval $(host-python-package))
