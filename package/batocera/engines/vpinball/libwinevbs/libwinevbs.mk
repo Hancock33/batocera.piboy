@@ -3,8 +3,8 @@
 # libwinevbs
 #
 ################################################################################
-# Version: Commits on Nov 27, 2026
-LIBWINEVBS_VERSION = 3b73e5a68c25f31225d33123576060a53f5c2796
+# Version: Commits on Nov 28, 2026
+LIBWINEVBS_VERSION = 47d6341ecb9e6e78ee0a8bdfa22b253a111a4345
 LIBWINEVBS_SITE = $(call github,vpinball,libwinevbs,$(LIBWINEVBS_VERSION))
 LIBWINEVBS_LICENSE = LGPL-2.1
 LIBWINEVBS_LICENSE_FILES = LICENSE

@@ -3,8 +3,8 @@
 # libretro-px68k
 #
 ################################################################################
-# Version: Commits on Nov 27, 2026
-LIBRETRO_PX68K_VERSION = e94595f2bdd63da2b9fafef96f53f151746b1544
+# Version: Commits on Nov 29, 2026
+LIBRETRO_PX68K_VERSION = b954459f5d61d402635ac15d4e4fad03ddedb513
 LIBRETRO_PX68K_SITE = $(call github,libretro,px68k-libretro,$(LIBRETRO_PX68K_VERSION))
 LIBRETRO_PX68K_LICENSE = Unknown
 LIBRETRO_PX68K_DEPENDENCIES += retroarch

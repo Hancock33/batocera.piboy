@@ -3,8 +3,8 @@
 # vice
 #
 ################################################################################
-# Version: Commits on Nov 27, 2026
-VICE_VERSION = r46449
+# Version: Commits on Nov 28, 2026
+VICE_VERSION = r46460
 VICE_SITE = $(call github,VICE-Team,svn-mirror,$(VICE_VERSION))
 VICE_SUBDIR = vice
 VICE_LICENSE = GPL-2.0+

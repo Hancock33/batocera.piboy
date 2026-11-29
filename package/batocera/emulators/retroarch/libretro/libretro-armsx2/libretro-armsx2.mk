@@ -3,8 +3,8 @@
 # libretro-armsx2
 #
 ################################################################################
-# Version: Commits on Nov 26, 2026
-LIBRETRO_ARMSX2_VERSION = nightly-20261126
+# Version: Commits on Nov 28, 2026
+LIBRETRO_ARMSX2_VERSION = nightly-20261128
 LIBRETRO_ARMSX2_SITE = https://github.com/ARMSX2/ARMSX2.git
 LIBRETRO_ARMSX2_SITE_METHOD = git
 LIBRETRO_ARMSX2_GIT_SUBMODULES = YES

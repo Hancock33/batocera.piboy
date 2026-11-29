@@ -3,8 +3,8 @@
 # amiberry-lite
 #
 ################################################################################
-# Version: Commits on Oct 27, 2026
-AMIBERRY_LITE_VERSION = v5.9.6
+# Version: Commits on Nov 28, 2026
+AMIBERRY_LITE_VERSION = v5.9.7
 AMIBERRY_LITE_SITE = $(call github,BlitterStudio,amiberry-lite,$(AMIBERRY_LITE_VERSION))
 AMIBERRY_LITE_LICENSE = GPL-3.0
 AMIBERRY_LITE_SUPPORTS_IN_SOURCE_BUILD = NO

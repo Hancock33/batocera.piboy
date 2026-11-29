@@ -3,8 +3,8 @@
 # libretro-anygm
 #
 ################################################################################
-# Version: Commits on Nov 27, 2026
-LIBRETRO_ANYGM_VERSION = f8ab98876020a197009bd85db8ed4df833352ec1
+# Version: Commits on Nov 28, 2026
+LIBRETRO_ANYGM_VERSION = 959649bd1849c39c3641c5d04da9272629785818
 LIBRETRO_ANYGM_SITE =  $(call github,retrodiv,AnyGM-libretro,$(LIBRETRO_ANYGM_VERSION))
 LIBRETRO_ANYGM_LICENSE = MIT
 LIBRETRO_ANYGM_EMULATOR_INFO = anygm.libretro.core.yml

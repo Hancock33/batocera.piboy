@@ -3,8 +3,8 @@
 # libretro-geolith
 #
 ################################################################################
-# Version: Commits on Nov 25, 2026
-LIBRETRO_GEOLITH_VERSION = f91bfdee1e821c4078cea68187f72d7ee0f59d1b
+# Version: Commits on Nov 29, 2026
+LIBRETRO_GEOLITH_VERSION = 77184f53ce6d09406420c4bdec8b41bc557faa6d
 LIBRETRO_GEOLITH_SITE = $(call github,libretro,geolith-libretro,$(LIBRETRO_GEOLITH_VERSION))
 LIBRETRO_GEOLITH_LICENSE = GPL-3.0
 LIBRETRO_GEOLITH_EMULATOR_INFO = geolith.libretro.core.yml

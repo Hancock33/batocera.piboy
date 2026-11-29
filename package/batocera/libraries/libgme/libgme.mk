@@ -3,8 +3,8 @@
 # libgme
 #
 ################################################################################
-# Version: Commits on Apr 20, 2026
-LIBGME_VERSION = 0.6.5
+# Version: Commits on Nov 28, 2026
+LIBGME_VERSION = 0.6.6
 LIBGME_SITE = $(call github,libgme,game-music-emu,$(LIBGME_VERSION))
 LIBGME_LICENSE = LGPL-2.1+
 LIBGME_LICENSE_FILES = license.txt
