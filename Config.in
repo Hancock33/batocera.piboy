@@ -335,6 +335,7 @@ menu "batocera.linux"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/emulators/amiberry/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/emulators/amiberry-lite/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/emulators/applewin/Config.in"
+      source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/emulators/arcadeduck/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/emulators/armsx2/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/emulators/azahar/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/emulators/bigpemu/Config.in"
@@ -730,6 +731,7 @@ endmenu
 
 # Include hidden batocera-launch packages
 source "$BR2_EXTERNAL_BATOCERA_PATH/python-src/batocera-launch/Config.in"
+source "$BR2_EXTERNAL_BATOCERA_PATH/python-src/batocera-launch-arcadeduck/Config.in"
 source "$BR2_EXTERNAL_BATOCERA_PATH/python-src/batocera-launch-cdogs/Config.in"
 source "$BR2_EXTERNAL_BATOCERA_PATH/python-src/batocera-launch-cgenius/Config.in"
 source "$BR2_EXTERNAL_BATOCERA_PATH/python-src/batocera-launch-dolphin/Config.in"

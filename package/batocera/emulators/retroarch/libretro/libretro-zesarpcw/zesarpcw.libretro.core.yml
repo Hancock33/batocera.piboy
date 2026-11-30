@@ -1,3 +1,5 @@
+features:
+  - padtokeyboard
 shared_features:
   - rewind
   - autosave
@@ -96,6 +98,14 @@ custom_features:
     choices:
       Select (Default): Select
       Start: Start
+      D-Pad Up: D-Pad Up
+      D-Pad Down: D-Pad Down
+      D-Pad Left: D-Pad Left
+      D-Pad Right: D-Pad Right
+      B: B
+      A: A
+      Y: Y
+      X: X
       L: L
       R: R
       L2: L2
@@ -125,6 +135,13 @@ custom_features:
       300 ms: 300 ms
       500 ms: 500 ms
       1000 ms: 1000 ms
+  zesarpcw_keyboard_mapping:
+    group: CONTROLS
+    prompt: PHYSICAL KEYBOARD MAPPING
+    description: Default mapping, or custom key assignments set in RetroArch.
+    choices:
+      Default (Default): Default
+      Custom: Custom
 file_extensions:
   - dsk
   - m3u

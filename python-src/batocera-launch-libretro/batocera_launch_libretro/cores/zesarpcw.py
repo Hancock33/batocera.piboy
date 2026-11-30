@@ -54,3 +54,4 @@ class Zesarpcw(RACore):
         core_options.set_from_config('zesarpcw_osk_layout', default='UK')
         core_options.set_from_config('zesarpcw_osk_transparent', default='Solid - Full')
         core_options.set_from_config('zesarpcw_osk_release', default='60 ms')
+        core_options.set_from_config('zesarpcw_keyboard_mapping', default='Default')
