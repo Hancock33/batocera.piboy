@@ -40,7 +40,7 @@ else
 endif
 
 # the tarball has no git history for gen_scmversion.sh
-ARCADEDUCK_MAKE_ENV += ARCADEDUCK_CI_BUILD=173
+ARCADEDUCK_BUILD_ENV += ARCADEDUCK_CI_BUILD=173
 
 define ARCADEDUCK_RESOURCES_DIR
     mkdir -p $(@D)/buildroot-build/bin/resources
