@@ -3,8 +3,8 @@
 # libretro-eka2l1
 #
 ################################################################################
-# Version: Commits on Nov 15, 2026
-LIBRETRO_EKA2L1_VERSION = c3b2fc7d856f770b5307f643d8786e2e0eab1436
+# Version: Commits on Nov 30, 2026
+LIBRETRO_EKA2L1_VERSION = 62806f739d9346556e9af3ffa80894d8b14eb049
 LIBRETRO_EKA2L1_SITE = https://github.com/WizzardSK/eka2l1-libretro.git
 LIBRETRO_EKA2L1_SITE_METHOD = git
 LIBRETRO_EKA2L1_GIT_SUBMODULES = YES
