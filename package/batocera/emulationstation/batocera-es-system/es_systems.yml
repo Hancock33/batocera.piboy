@@ -4371,6 +4371,26 @@ gaelco:
 
                         With both Odin and MAME you should be able to play a good collection of games.
 
+                        --------------------------------------------
+                        Gaelco Loader (PC-based games, x86_64 only)
+                        --------------------------------------------
+
+                        Tokyo Cop, Ring Riders and Championship Tuning Race ran on Gaelco PC
+                        hardware and are not emulated - Gaelco Loader runs the original Linux
+                        game directly from its MAME hard-disk (CHD) image, so these three only
+                        work on x86_64 systems.
+
+                        Put the game's CHD in the gaelco folder and choose Gaelco Loader as its
+                        emulator:
+
+                          rriders.chd  - Ring Riders
+                          tokyocop.chd - Tokyo Cop
+                          tuningrc.chd - Championship Tuning Race
+
+                        High scores and settings are kept in saves/gaelco/<game>.
+
+                        The games run fullscreen by default.
+
                         Enjoy Gaelco games under Linux!
 
 gamegear:

@@ -1,0 +1,42 @@
+shared_features:
+  - powermode
+  - cpucluster
+  - tdp
+  - platformprofile
+  - videomode
+  - bezel
+  - bezel_stretch
+  - hud
+  - hud_corner
+file_extensions:
+  - chd
+systems:
+  - name: gaelco
+    custom_features:
+      gaelco_fullscreen:
+        prompt: FULLSCREEN
+        description: Scale the game to the desktop resolution, letterboxed to keep its aspect ratio. Off runs at the game's native size.
+        choices:
+          'Off': 0
+          On (Default): 1
+      gaelco_keep_aspect:
+        prompt: KEEP ASPECT RATIO
+        description: Pillarbox to preserve the original 4:3 ratio instead of stretching to fill the screen.
+        choices:
+          'Off': 0
+          On (Default): 1
+      gaelco_integer_scale:
+        prompt: INTEGER SCALING
+        description: Only scale by whole-number factors for crisp pixels.
+        choices:
+          Off (Default): 0
+          'On': 1
+      gaelco_force_feedback:
+        prompt: FORCE FEEDBACK
+        description: Feel the cabinet's motors - the steering-wheel motor in Tokyo Cop and Championship Tuning Race, the handlebar motor and vibrator in Ring Riders - as force feedback on a wheel, or rumble on other controllers.
+        choices:
+          'Off': 0
+          25%: 25
+          50%: 50
+          75%: 75
+          100% (Default): 100

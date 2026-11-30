@@ -8,6 +8,7 @@
 - Anbernic H700 handhelds now have just two images, one per memory type (LPDDR4 and LPDDR3)
   You will have to manually set the device type if not upgrading from a previous version
 ### Hardware
+- Initial support for the AYN Odin 3 Portal
 - Initial support for the Avaota A1
 - Initial support for the Radxa Cubie A5E
 ### Added
@@ -24,6 +25,7 @@
     - Visible in-game with the Output tab
     - Windows games run inside gamescope use WINE Proton unless a runner is chosen
 - FightBox R10-PRO controller configuration
+- Gaelco Loader for the PC-based Gaelco arcade games (Tokyo Cop, Ring Riders and Championship Tuning Race) on x86_64, run straight from their MAME CHD images, with force feedback
 - Half-Life 1: Counter-Strike 1.6 support
 - Handheld LED battery mode: the joystick LEDs show the battery level, with levels, colours and effects set in EmulationStation, and LED colour presets
 - Keisho Model 3 emulation, with surround sound and cabinet outputs options
@@ -54,6 +56,7 @@
 - Kodi black screen on 10-bit videos, with hardware decoding now used on Raspberry Pi, Allwinner H700, Rockchip mainline and Amlogic devices
 - Lenovo Legion Go S controller LEDs stayed dark after boot until the controller settings were opened
 - Libretro-Gambatte could not load older save states (e.g. from RomM / EmulatorJS)
+- Namco System 246/256 fighting games such as Soul Calibur and Tekken triggered a second action button along with Guard
 - PPSSPP exit hotkey did nothing when no controller was connected
 - Qualcomm devices crashed recording 720p video with the hardware encoder
 - Restarting EmulationStation from its init script failed on Wayland (labwc)
@@ -82,6 +85,7 @@
 - Windows: new WINE Proton prefixes asked to download WINE Mono
 - Windows: the FPS limiter option had no effect on DXVK games
 - wiringOP (wiringpi Python) could not identify the board on Orange Pi images
+- Xemu with Vulkan crashed at start on systems with little graphics memory (e.g. 8 GB AMD APUs)
 - Xenia Canary / Edge signed in a profile for every player slot, not just the connected pads
 - YCbCr 4:2:0-only modes (such as some 4K 60 Hz modes) were missing from the resolution list
 ### Changed / Improved
@@ -118,7 +122,7 @@
 - OpenMSX to Release 22
 - PCSX2 to 2.9.185
 - Python Pyxel to v3.0.3
-- RPCS3 to Nov 19, 2026 build
+- RPCS3 to Nov 29, 2026 build
 - ScummVM to v2026.4.0
 - ShadPS4 to v.0.21.0
 - Snes9x to Sep 24, 2026 build
@@ -136,6 +140,7 @@
 - D7VK to v2.4
 - DXVK-NVAPI to v0.9.3
 - Linux Firmware to 20261124
+- libchdr (Nov 28, 2026), for reading CHD disk images
 - Mesa3D to 26.3.1
 - Nvidia 580 Legacy driver to 580.196.07
 - Nvidia Open Production driver to 620.73.04

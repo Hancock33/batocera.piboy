@@ -14,6 +14,7 @@ members = [
     "batocera-launch-dolphin",
     "batocera-launch-fallout",
     "batocera-launch-flycast",
+    "batocera-launch-gaelco",
     "batocera-launch-kodi",
     "batocera-launch-libretro",
     "batocera-launch-libretro-mame",
@@ -341,6 +342,21 @@ requires-dist = [
 name = "batocera-launch-flycast"
 version = "44.0"
 source = { editable = "python-src/batocera-launch-flycast" }
+dependencies = [
+    { name = "batocera-common" },
+    { name = "batocera-launch" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "batocera-common", editable = "python-src/python-batocera-common" },
+    { name = "batocera-launch", editable = "python-src/batocera-launch" },
+]
+
+[[package]]
+name = "batocera-launch-gaelco"
+version = "44.0"
+source = { editable = "python-src/batocera-launch-gaelco" }
 dependencies = [
     { name = "batocera-common" },
     { name = "batocera-launch" },
