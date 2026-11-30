@@ -26,7 +26,7 @@ from typing import Final
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import BatoceraException, Command, Emulator, HotkeysContext
 
-_LOADER_DIR: Final = Path('/usr/bin/gaelco-loader')
+_LOADER_DIR: Final = Path('/usr/bin32/gaelco-loader')
 
 
 @cached_dataclass
