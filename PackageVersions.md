@@ -78,7 +78,7 @@ Emulators|[bigpemu](https://www.richwhitehouse.com/jaguar/builds)|v1221|May 10, 
 Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|097020d7b8093b976306d65f36e5fb0a1f6d9bdc|Nov 30, 2026
 Emulators|[clk](https://github.com/TomHarte/CLK)|2026-11-29|Nov 29, 2026
 Emulators|[common-shaders](http://github.com/libretro/common-shaders)|9c0d839a19651dffc9898da7673574a20fb39415|Apr 11, 2026
-Emulators|[demul]()|demul_251220|N/A
+Emulators|[demul]()|demul_251220|Dec 11, 2025 (v0.7 BUILD 251220)
 Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|c241bf33a3fcb8d675e05b45fca3cf0293fe373a|Nov 29, 2026
 Emulators|[dosbox-staging](http://github.com/dosbox-staging/dosbox-staging)|v0.83.1|Oct 31, 2026
 Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.10.01-osfree|Oct 02, 2026
