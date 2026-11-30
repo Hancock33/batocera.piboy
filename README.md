@@ -35,6 +35,7 @@ Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|097020d7b8093b976306d
 Emulators|[dsperate](http://github.com/beebono/DSperate)|v4.2.0|Nov 30, 2026
 Emulators|[duckstation](http://github.com/stenzek/duckstation)|bb34ef3dac7611c7ba206c0eba28e27086819af2|Nov 30, 2026
 Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|f18b1cb739f406e6f28e2669295df2e048837a72|Nov 30, 2026
+Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|9424a7e48a2b5f743b2e5ab742775d8fa4684eae|Nov 30, 2026
 Emulators|[hatari](http://github.com/hatari/hatari)|44fe93314df943877768bfe0a766957d3e4e7916|Nov 30, 2026
 Emulators|[lichii](https://github.com/zortos293/Lichii.git)|58dc53efd42e4b59e0c62261a8728c2952213f74|Nov 30, 2026
 Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.206|Nov 30, 2026
@@ -632,4 +633,3 @@ Utils|[evmapy](http://github.com/kempniu/evmapy)|bd65338c236cd30b4f2d7835733ea5d
 Python|[python-proxy-tools](https://files.pythonhosted.org/packages/f2/cf/77d3e19b7fabd03895caca7857ef51e4c409e0ca6b37ee6e9f7daa50b642)|0.1.0|May 06, 2014
 Utils|[pm-utils](https://pm-utils.freedesktop.org/releases)|1.4.1|Jul 04, 2010
 Emulators|[demul]()|demul_251220|N/A
-Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|9424a7e48a2b5f743b2e5ab742775d8fa4684eae|N/A

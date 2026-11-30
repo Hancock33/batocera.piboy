@@ -3,7 +3,7 @@
 # gaelco-loader
 #
 ################################################################################
-
+# Version: Commits on Nov 30, 2026
 GAELCO_LOADER_VERSION = 9424a7e48a2b5f743b2e5ab742775d8fa4684eae
 GAELCO_LOADER_SITE = $(call github,bobbydilley,gaelco-loader,$(GAELCO_LOADER_VERSION))
 GAELCO_LOADER_LICENSE = CC-BY-NC-SA-4.0

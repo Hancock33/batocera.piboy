@@ -89,7 +89,7 @@ Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|f18b1cb739f406e6f28e266
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|c1d921acc0f290ec66619485efa32bed46980e9f|Nov 27, 2026
 Emulators|[flycast](https://github.com/flyinghead/flycast.git)|12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5|Nov 23, 2026
 Emulators|[fsuae](http://github.com/FrodeSolheim/fs-uae)|v5.0.7|Sept 05, 2025
-Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|9424a7e48a2b5f743b2e5ab742775d8fa4684eae|N/A
+Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|9424a7e48a2b5f743b2e5ab742775d8fa4684eae|Nov 30, 2026
 Emulators|[glsl-shaders](http://github.com/libretro/glsl-shaders)|a35069864b4bf30f8c8e740d57206543fb7e745e|Nov 12, 2026
 Emulators|[gsplus](http://github.com/applemu/gsplus)|dc1835d62bb485f69faf3fd50a2550629393ee38|Jan 14, 2021
 Emulators|[hatari](http://github.com/hatari/hatari)|44fe93314df943877768bfe0a766957d3e4e7916|Nov 30, 2026
