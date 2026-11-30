@@ -1,10 +1,10 @@
 Restore HLTB, ProtonDB, PCGamingWiki, SteamGridDB, local and mixed scrapers
 
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
-index caaf9c6..6acb1bc 100644
+index 2a00b6267..26f9c4f97 100644
 --- a/es-app/CMakeLists.txt
 +++ b/es-app/CMakeLists.txt
-@@ -112,6 +112,12 @@ set(ES_HEADERS
+@@ -133,6 +133,12 @@ set(ES_HEADERS
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ArcadeDBJSONScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/HfsDBScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/IGDBScraper.h
@@ -17,7 +17,7 @@ index caaf9c6..6acb1bc 100644
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.h    
  
      # Views
-@@ -217,6 +223,12 @@ set(ES_SOURCES
+@@ -260,6 +266,12 @@ set(ES_SOURCES
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ArcadeDBJSONScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/HfsDBScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/IGDBScraper.cpp
@@ -31,10 +31,10 @@ index caaf9c6..6acb1bc 100644
  
      # Views
 diff --git a/es-app/src/FileData.cpp b/es-app/src/FileData.cpp
-index a660db3..351dbf1 100644
+index d9d67a3aa..9abc495ad 100644
 --- a/es-app/src/FileData.cpp
 +++ b/es-app/src/FileData.cpp
-@@ -38,6 +38,99 @@
+@@ -46,6 +46,99 @@
  
  using namespace Utils::Platform;
  
@@ -134,8 +134,8 @@ index a660db3..351dbf1 100644
  static std::map<std::string, std::function<BindableProperty(FileData*)>> properties =
  {
  	{ "name",				[](FileData* file) { return file->getName(); } },
-@@ -58,6 +151,21 @@ static std::map<std::string, std::function<BindableProperty(FileData*)>> propert
- 	{ "cheevos",			[](FileData* file) { return file->hasCheevos(); } },
+@@ -67,6 +160,21 @@ static std::map<std::string, std::function<BindableProperty(FileData*)>> propert
+ 	{ "remote",				[](FileData* file) { return file->isRemote(); } },
  	{ "genre",			    [](FileData* file) { return file->getGenre(); } },
  	{ "hasKeyboardMapping", [](FileData* file) { return file->hasKeyboardMapping(); } },	
 +	{ "gameTime",			[](FileData* file) { return formatSeconds(file->getMetadata(MetaDataId::GameTime)); } },
@@ -157,7 +157,7 @@ index a660db3..351dbf1 100644
  	{ "fullName",			[](FileData* file) { return GameNameFormatter(file->getSystem()).getDisplayName(file); } },
  	{ "fullNameNoFavorite",	[](FileData* file) { return GameNameFormatter(file->getSystem()).getDisplayName(file, false, false); } },
 diff --git a/es-app/src/MetaData.cpp b/es-app/src/MetaData.cpp
-index 67c06e6..1b0cdca 100644
+index 67c06e654..1b0cdca71 100644
 --- a/es-app/src/MetaData.cpp
 +++ b/es-app/src/MetaData.cpp
 @@ -22,7 +22,12 @@ static std::map<std::string, int> KnowScrapersIds =
@@ -246,7 +246,7 @@ index 67c06e6..1b0cdca 100644
  			continue;		
  
 diff --git a/es-app/src/MetaData.h b/es-app/src/MetaData.h
-index 056f827..1200f82 100644
+index 056f827c9..1200f8260 100644
 --- a/es-app/src/MetaData.h
 +++ b/es-app/src/MetaData.h
 @@ -78,6 +78,36 @@ enum MetaDataId
@@ -287,7 +287,7 @@ index 056f827..1200f82 100644
  	// Important : Control value
  	MetaDataIdCount
 diff --git a/es-app/src/components/ScraperSearchComponent.cpp b/es-app/src/components/ScraperSearchComponent.cpp
-index fcb7428..b781812 100644
+index fcb742853..b781812ac 100644
 --- a/es-app/src/components/ScraperSearchComponent.cpp
 +++ b/es-app/src/components/ScraperSearchComponent.cpp
 @@ -18,6 +18,14 @@
@@ -334,7 +334,7 @@ index fcb7428..b781812 100644
  
  		mResultThumbnail->setImage("");
 diff --git a/es-app/src/guis/GuiScraperStart.cpp b/es-app/src/guis/GuiScraperStart.cpp
-index 161fc86..2ed3db1 100644
+index 2419050a1..a66de8fb8 100644
 --- a/es-app/src/guis/GuiScraperStart.cpp
 +++ b/es-app/src/guis/GuiScraperStart.cpp
 @@ -84,8 +84,9 @@ void GuiScraperStart::loadScrapPage()
@@ -381,7 +381,7 @@ index 161fc86..2ed3db1 100644
  void GuiScraperStart::pressedStart()
 diff --git a/es-app/src/scrapers/HowLongToBeatScraper.cpp b/es-app/src/scrapers/HowLongToBeatScraper.cpp
 new file mode 100644
-index 0000000..3e99d9d
+index 000000000..3e99d9d29
 --- /dev/null
 +++ b/es-app/src/scrapers/HowLongToBeatScraper.cpp
 @@ -0,0 +1,279 @@
@@ -666,7 +666,7 @@ index 0000000..3e99d9d
 +}
 diff --git a/es-app/src/scrapers/HowLongToBeatScraper.h b/es-app/src/scrapers/HowLongToBeatScraper.h
 new file mode 100644
-index 0000000..b71304f
+index 000000000..b71304fe2
 --- /dev/null
 +++ b/es-app/src/scrapers/HowLongToBeatScraper.h
 @@ -0,0 +1,49 @@
@@ -721,7 +721,7 @@ index 0000000..b71304f
 +#endif // ES_APP_SCRAPERS_HOW_LONG_TO_BEAT_SCRAPER_H
 diff --git a/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp b/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp
 new file mode 100644
-index 0000000..aec9560
+index 000000000..aec9560a0
 --- /dev/null
 +++ b/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp
 @@ -0,0 +1,398 @@
@@ -1125,7 +1125,7 @@ index 0000000..aec9560
 +}
 diff --git a/es-app/src/scrapers/LocalLauncherMetadataScraper.h b/es-app/src/scrapers/LocalLauncherMetadataScraper.h
 new file mode 100644
-index 0000000..50535c8
+index 000000000..50535c816
 --- /dev/null
 +++ b/es-app/src/scrapers/LocalLauncherMetadataScraper.h
 @@ -0,0 +1,28 @@
@@ -1159,7 +1159,7 @@ index 0000000..50535c8
 +#endif // ES_APP_SCRAPERS_LOCAL_LAUNCHER_METADATA_SCRAPER_H
 diff --git a/es-app/src/scrapers/MixedScraper.cpp b/es-app/src/scrapers/MixedScraper.cpp
 new file mode 100644
-index 0000000..beffad5
+index 000000000..beffad518
 --- /dev/null
 +++ b/es-app/src/scrapers/MixedScraper.cpp
 @@ -0,0 +1,328 @@
@@ -1493,7 +1493,7 @@ index 0000000..beffad5
 +}
 diff --git a/es-app/src/scrapers/MixedScraper.h b/es-app/src/scrapers/MixedScraper.h
 new file mode 100644
-index 0000000..a255a00
+index 000000000..a255a0055
 --- /dev/null
 +++ b/es-app/src/scrapers/MixedScraper.h
 @@ -0,0 +1,46 @@
@@ -1545,7 +1545,7 @@ index 0000000..a255a00
 +#endif // ES_APP_SCRAPERS_MIXED_SCRAPER_H
 diff --git a/es-app/src/scrapers/PCGamingWikiScraper.cpp b/es-app/src/scrapers/PCGamingWikiScraper.cpp
 new file mode 100644
-index 0000000..a6b0709
+index 000000000..a6b070958
 --- /dev/null
 +++ b/es-app/src/scrapers/PCGamingWikiScraper.cpp
 @@ -0,0 +1,247 @@
@@ -1798,7 +1798,7 @@ index 0000000..a6b0709
 +}
 diff --git a/es-app/src/scrapers/PCGamingWikiScraper.h b/es-app/src/scrapers/PCGamingWikiScraper.h
 new file mode 100644
-index 0000000..f62bde9
+index 000000000..f62bde9af
 --- /dev/null
 +++ b/es-app/src/scrapers/PCGamingWikiScraper.h
 @@ -0,0 +1,49 @@
@@ -1853,7 +1853,7 @@ index 0000000..f62bde9
 +#endif // ES_APP_SCRAPERS_PC_GAMING_WIKI_SCRAPER_H
 diff --git a/es-app/src/scrapers/ProtonDBScraper.cpp b/es-app/src/scrapers/ProtonDBScraper.cpp
 new file mode 100644
-index 0000000..091ea60
+index 000000000..091ea609d
 --- /dev/null
 +++ b/es-app/src/scrapers/ProtonDBScraper.cpp
 @@ -0,0 +1,137 @@
@@ -1996,7 +1996,7 @@ index 0000000..091ea60
 +}
 diff --git a/es-app/src/scrapers/ProtonDBScraper.h b/es-app/src/scrapers/ProtonDBScraper.h
 new file mode 100644
-index 0000000..50980f5
+index 000000000..50980f569
 --- /dev/null
 +++ b/es-app/src/scrapers/ProtonDBScraper.h
 @@ -0,0 +1,41 @@
@@ -2042,7 +2042,7 @@ index 0000000..50980f5
 +
 +#endif // ES_APP_SCRAPERS_PROTON_DB_SCRAPER_H
 diff --git a/es-app/src/scrapers/Scraper.cpp b/es-app/src/scrapers/Scraper.cpp
-index 8c21b77..d834e85 100644
+index 8c21b7745..d834e85bb 100644
 --- a/es-app/src/scrapers/Scraper.cpp
 +++ b/es-app/src/scrapers/Scraper.cpp
 @@ -4,6 +4,12 @@
@@ -2136,7 +2136,7 @@ index 8c21b77..d834e85 100644
  	return list;
  }
 diff --git a/es-app/src/scrapers/Scraper.h b/es-app/src/scrapers/Scraper.h
-index b08a8ab..26a4014 100644
+index b08a8ab23..26a4014c1 100644
 --- a/es-app/src/scrapers/Scraper.h
 +++ b/es-app/src/scrapers/Scraper.h
 @@ -56,6 +56,7 @@ struct ScraperSearchResult
@@ -2158,7 +2158,7 @@ index b08a8ab..26a4014 100644
  	//About the same as "~/.emulationstation/downloaded_images/[system_name]/[game_name].[url's extension]".
 diff --git a/es-app/src/scrapers/SteamGridDBScraper.cpp b/es-app/src/scrapers/SteamGridDBScraper.cpp
 new file mode 100644
-index 0000000..187d8bc
+index 000000000..187d8bc55
 --- /dev/null
 +++ b/es-app/src/scrapers/SteamGridDBScraper.cpp
 @@ -0,0 +1,363 @@
@@ -2527,7 +2527,7 @@ index 0000000..187d8bc
 +}
 diff --git a/es-app/src/scrapers/SteamGridDBScraper.h b/es-app/src/scrapers/SteamGridDBScraper.h
 new file mode 100644
-index 0000000..edc5207
+index 000000000..edc52075d
 --- /dev/null
 +++ b/es-app/src/scrapers/SteamGridDBScraper.h
 @@ -0,0 +1,61 @@
@@ -2593,12 +2593,12 @@ index 0000000..edc5207
 +
 +#endif // ES_APP_SCRAPERS_STEAM_GRID_DB_SCRAPER_H
 diff --git a/es-app/src/views/gamelist/DetailedContainer.cpp b/es-app/src/views/gamelist/DetailedContainer.cpp
-index ee719d5..071b18f 100644
+index 76ba6b27a..9c262b777 100644
 --- a/es-app/src/views/gamelist/DetailedContainer.cpp
 +++ b/es-app/src/views/gamelist/DetailedContainer.cpp
-@@ -19,6 +19,79 @@
- #endif
- #include "components/VideoVlcComponent.h"
+@@ -23,6 +23,79 @@
+ #include "components/VideoComponent.h"
+ #include "utils/FileSystemUtil.h"
  
 +static std::string secondsToDisplay(const std::string& value)
 +{
@@ -2676,7 +2676,7 @@ index ee719d5..071b18f 100644
  DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent* list, Window* window, DetailedContainerType viewType) :
  	mParent(parent), mList(list), mWindow(window), mViewType(viewType),
  	mDescription(window),
-@@ -38,10 +111,14 @@ DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent*
+@@ -42,10 +115,14 @@ DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent*
  
  	mLblRating(window), mLblReleaseDate(window), mLblDeveloper(window), mLblPublisher(window),
  	mLblGenre(window), mLblPlayers(window), mLblLastPlayed(window), mLblPlayCount(window), mLblGameTime(window), mLblFavorite(window),
@@ -2692,7 +2692,7 @@ index ee719d5..071b18f 100644
  {
  	std::vector<MdImage> mdl = 
  	{ 
-@@ -85,9 +162,23 @@ DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent*
+@@ -89,9 +166,23 @@ DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent*
  		mLblPlayers.setVisible(false);
  		mLblLastPlayed.setVisible(false);
  		mLblPlayCount.setVisible(false);
@@ -2716,7 +2716,7 @@ index ee719d5..071b18f 100644
  		mPlayers.setVisible(false);
  		mGenre.setVisible(false);
  		mPublisher.setVisible(false);
-@@ -100,6 +191,20 @@ DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent*
+@@ -104,6 +195,20 @@ DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent*
  	// metadata labels + values
  	mLblGameTime.setVisible(false);
  	mGameTime.setVisible(false);
@@ -2737,7 +2737,7 @@ index ee719d5..071b18f 100644
  	mLblFavorite.setVisible(false);
  	mTextFavorite.setVisible(false);
  
-@@ -135,6 +240,27 @@ DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent*
+@@ -139,6 +244,27 @@ DetailedContainer::DetailedContainer(ISimpleGameListView* parent, GuiComponent*
  	mLblGameTime.setText(_("Game time") + ": ");
  	addChild(&mLblGameTime);
  	addChild(&mGameTime);
@@ -2765,7 +2765,7 @@ index ee719d5..071b18f 100644
  	mLblFavorite.setText(_("Favorite") + ": ");
  	addChild(&mLblFavorite);
  	addChild(&mTextFavorite);
-@@ -269,11 +395,26 @@ std::vector<MdComponent> DetailedContainer::getMetaComponents()
+@@ -273,11 +399,26 @@ std::vector<MdComponent> DetailedContainer::getMetaComponents()
  		{ "datetime", "md_lastplayed",  &mLastPlayed,   "md_lbl_lastplayed",  &mLblLastPlayed },
  		{ "text",     "md_playcount",   &mPlayCount,    "md_lbl_playcount",   &mLblPlayCount },
  		{ "text",     "md_gametime",    &mGameTime,     "md_lbl_gametime",    &mLblGameTime },
@@ -2792,7 +2792,7 @@ index ee719d5..071b18f 100644
  
  void DetailedContainer::createImageComponent(ImageComponent** pImage, bool forceLoad, bool allowFading)
  {
-@@ -770,6 +911,16 @@ void DetailedContainer::updateDetailsForFolder(FolderData* folder)
+@@ -774,6 +915,16 @@ void DetailedContainer::updateDetailsForFolder(FolderData* folder)
  	mLastPlayed.setValue("");
  	mPlayCount.setValue("");
  	mGameTime.setValue("");
@@ -2809,7 +2809,7 @@ index ee719d5..071b18f 100644
  }
  
  void DetailedContainer::resetThemedExtras()
-@@ -1094,6 +1245,22 @@ void DetailedContainer::updateControls(FileData* file, bool isClearing, int move
+@@ -1102,6 +1253,22 @@ void DetailedContainer::updateControls(FileData* file, bool isClearing, int move
  			mLastPlayed.setValue(file->getMetadata(MetaDataId::LastPlayed));
  			mPlayCount.setValue(file->getMetadata(MetaDataId::PlayCount));
  			mGameTime.setValue(Utils::Time::secondsToString(atol(file->getMetadata(MetaDataId::GameTime).c_str())));
@@ -2833,10 +2833,10 @@ index ee719d5..071b18f 100644
  		else if (file->getType() == FOLDER)
  			updateDetailsForFolder((FolderData*)file);
 diff --git a/es-app/src/views/gamelist/DetailedContainer.h b/es-app/src/views/gamelist/DetailedContainer.h
-index 0ce5a20..5676ba0 100644
+index 2bc648659..b21695168 100644
 --- a/es-app/src/views/gamelist/DetailedContainer.h
 +++ b/es-app/src/views/gamelist/DetailedContainer.h
-@@ -58,6 +58,7 @@ public:
+@@ -60,6 +60,7 @@ public:
  protected:
  	void	initMDLabels();
  	void	initMDValues();
@@ -2844,7 +2844,7 @@ index 0ce5a20..5676ba0 100644
  
  	std::vector<GuiComponent*>  getComponents();
  	std::vector<MdComponent>  getMetaComponents();
-@@ -139,7 +140,11 @@ protected:
+@@ -141,7 +142,11 @@ protected:
  	ImageComponent* mNotSpinnerGame;
  
  	TextComponent mLblRating, mLblReleaseDate, mLblDeveloper, mLblPublisher, mLblGenre, mLblPlayers, mLblLastPlayed, mLblPlayCount, mLblGameTime, mLblFavorite;

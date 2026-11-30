@@ -1,15 +1,15 @@
 Support file comes from the saves folder, not system
 
 diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
-index 3c4407c..6f9902c 100644
+index abd313854..af8c70bca 100644
 --- a/es-app/src/guis/GuiMenu.cpp
 +++ b/es-app/src/guis/GuiMenu.cpp
-@@ -839,7 +839,7 @@ void GuiMenu::openDeveloperSettings()
- 		// support
- 		s->addEntry(_("CREATE A SUPPORT FILE"), true, [window]
- 		{
--			window->pushGui(new GuiMsgBox(window, _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."), _("YES"),
-+			window->pushGui(new GuiMsgBox(window, _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SAVES FOLDER."), _("YES"),
- 				[window]
- 				{
- 					if (ApiSystem::getInstance()->generateSupportFile())
+@@ -849,7 +849,7 @@ void GuiMenu::openDeveloperSettings()
+ #if WIN32
+ 			std::string question = _("CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM INFORMATION (PASSWORDS ARE MASKED).");
+ #else
+-			std::string question = _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER.");
++			std::string question = _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SAVES FOLDER.");
+ #endif
+ 			window->pushGui(new GuiMsgBox(window, question, _("YES"),
+ 			[window]
