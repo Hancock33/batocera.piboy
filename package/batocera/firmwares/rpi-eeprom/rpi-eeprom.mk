@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Nov 29, 2026
-RPI_EEPROM_VERSION = e198faea460fc72f5ef215b777abd4ff8bd83310
+RPI_EEPROM_VERSION = 79d67dbda53280d7370602315860ce987c5211e7
 RPI_EEPROM_SITE = $(call github,raspberrypi,rpi-eeprom,$(RPI_EEPROM_VERSION))
 RPI_EEPROM_DEPENDENCIES = rpi-utils
 

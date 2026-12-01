@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 01, 2026
-ODIN_VERSION = 20dbc10e2774f129469b22e4d577c574577c2981
+ODIN_VERSION = 4c6ff361d7c24f19003749e32075ad119cfea7dc
 ODIN_SITE = $(call github,Tovarichtch,Odin,$(ODIN_VERSION))
 ODIN_LICENSE = GPL-3.0+
 ODIN_LICENSE_FILES = LICENSE

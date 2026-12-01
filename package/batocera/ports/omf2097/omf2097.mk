@@ -3,8 +3,8 @@
 # omf2097
 #
 ################################################################################
-# Version: Commits on Nov 29, 2026
-OMF2097_VERSION = 877f81529a6738681b20a8960c8586667fc0b6cf
+# Version: Commits on Dec 01, 2026
+OMF2097_VERSION = 48223ec3af96f4c9f0306dbbbb2f5722f3874834
 OMF2097_SITE = $(call github,omf2097,openomf,$(OMF2097_VERSION))
 OMF2097_EMULATOR_INFO = omf2097.emulator.yml
 OMF2097_DEPENDENCIES = enet host-omf2097 libconfuse libminiupnpc sdl2 sdl2_mixer
