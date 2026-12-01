@@ -30,12 +30,13 @@ Built with ![love](https://raw.githubusercontent.com/Hancock33/batocera.piboy/ma
 
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
+Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|538038f4c754bffc00789de6421c50917a6308d4|Dec 01, 2026
+Emulators|[odin](http://github.com/Tovarichtch/Odin)|20dbc10e2774f129469b22e4d577c574577c2981|Dec 01, 2026
 Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|f6450ff109f4801aa6f5266476eb2cd67c9cd526|Nov 30, 2026
 Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|097020d7b8093b976306d65f36e5fb0a1f6d9bdc|Nov 30, 2026
 Emulators|[dsperate](http://github.com/beebono/DSperate)|v4.2.0|Nov 30, 2026
 Emulators|[duckstation](http://github.com/stenzek/duckstation)|bb34ef3dac7611c7ba206c0eba28e27086819af2|Nov 30, 2026
 Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|f18b1cb739f406e6f28e2669295df2e048837a72|Nov 30, 2026
-Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|9424a7e48a2b5f743b2e5ab742775d8fa4684eae|Nov 30, 2026
 Emulators|[hatari](http://github.com/hatari/hatari)|44fe93314df943877768bfe0a766957d3e4e7916|Nov 30, 2026
 Emulators|[lichii](https://github.com/zortos293/Lichii.git)|58dc53efd42e4b59e0c62261a8728c2952213f74|Nov 30, 2026
 Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.206|Nov 30, 2026
@@ -153,7 +154,6 @@ Utils|[flatpak](https://github.com/flatpak/flatpak/releases)|1.19.4|Nov 24, 2026
 Emulators|[libretro-eduke32](https://github.com/cscd98/eduke32-libretro.git)|b7ee8b3285b7f5125214a4b1fefa3d86b093b5f2|Nov 24, 2026
 Emulators|[libretro-hatarib](https://github.com/bbbradsmith/hatariB)|793b4e009125c2549a27b6c63ef43d0d929b6494|Nov 24, 2026
 Emulators|[flycast](https://github.com/flyinghead/flycast.git)|12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5|Nov 23, 2026
-Emulators|[odin](http://github.com/Tovarichtch/Odin)|571e6f2accd992979eaf22e1892df70a79eb899b|Nov 23, 2026
 Ports|[stalker](https://github.com/OpenXRay/xray-16.git)|e973013044fd9afcfa4eb214a811988d14b71a0d|Nov 23, 2026
 Python|[python-adafruit-platformdetect](https://files.pythonhosted.org/packages/0b/59/6270fb41aed9aa4b0dcee3304c00db940922ceca48c9c59c7904eed73495)|3.91.0|Nov 23, 2026
 Python|[python-adafruit-pureio](https://files.pythonhosted.org/packages/d5/b5/d3cc91096a0a292e25f440b44cd8cf3810318591166290e70222729cd2d6)|1.1.13|Nov 23, 2026
@@ -213,7 +213,7 @@ Kodi|[kodi_resource_language_sv_se](https://mirrors.kodi.tv/addons/piers/resourc
 Kodi|[kodi_resource_language_tr_tr](https://mirrors.kodi.tv/addons/piers/resource.language.tr_tr)|11.0.98|Nov 14, 2026
 Kodi|[kodi_resource_language_zh_cn](https://mirrors.kodi.tv/addons/piers/resource.language.zh_cn)|11.0.105|Nov 14, 2026
 Ports|[freedroid](http://github.com/ReinhardPrix/FreedroidClassic)|d031e4ed4c8a7d50c8d86ef07a1c303811c902f1|Nov 14, 2026
-Gpu|[nvidia-open-driver](https://us.download.nvidia.com/XFree86/Linux-x86)|620.73.04|Nov 14, 2026
+Gpu|[nvidia-open-driver](https://us.download.nvidia.com/XFree86/Linux-x86)|620.85.02|Nov 14, 2026
 Firmwares|[firmware-radxa](http://github.com/radxa-pkg/radxa-firmware)|0.2.44|Nov 13, 2026
 Network|[swt6621s](http://github.com/Novice-PG/swt6621s)|e49829a8919391af5d564245b3292544480bbb16|Nov 12, 2026
 Python|[wiringop-python](https://github.com/orangepi-xunlong/wiringOP-Python.git)|d5486a94063a2033c6bf0b2a61e7f12602541da4|Nov 12, 2026
