@@ -32,6 +32,7 @@ Built with ![love](https://raw.githubusercontent.com/Hancock33/batocera.piboy/ma
 -----|:-----:|:-----:|:-----:
 Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|538038f4c754bffc00789de6421c50917a6308d4|Dec 01, 2026
 Emulators|[odin](http://github.com/Tovarichtch/Odin)|20dbc10e2774f129469b22e4d577c574577c2981|Dec 01, 2026
+Wine|[wine-proton](http://github.com/CachyOS/wine-cachyos)|cachyos-11.0-20261201-proton-dev|Dec 01, 2026
 Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|f6450ff109f4801aa6f5266476eb2cd67c9cd526|Nov 30, 2026
 Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|097020d7b8093b976306d65f36e5fb0a1f6d9bdc|Nov 30, 2026
 Emulators|[dsperate](http://github.com/beebono/DSperate)|v4.2.0|Nov 30, 2026
@@ -141,7 +142,6 @@ Emulators|[libretro-pcsx](http://github.com/libretro/pcsx_rearmed)|69dbebafa1bd7
 Emulators|[libretro-superflappybirds](http://github.com/IgniparousTempest/libretro-superflappybirds)|a104153aa1fef9751d0acd68a81c09988c44832b|Nov 26, 2026
 Libraries|[gamenetworkingsockets](https://github.com/ValveSoftware/GameNetworkingSockets)|fb56c96a24aaf389cd712fbdcae6a3b7e5279987|Nov 25, 2026
 Ports|[nblood](http://github.com/NBlood/NBlood)|r14389|Nov 25, 2026
-Wine|[wine-proton](http://github.com/CachyOS/wine-cachyos)|cachyos-11.0-20261125-proton-dev|Nov 25, 2026
 Emulators|[libretro-blastem](http://github.com/libretro/blastem)|1935a96634f89ff43ee43bcdbeb1d7257c70afdb|Nov 25, 2026
 Emulators|[libretro-bluemsx](http://github.com/libretro/blueMSX-libretro)|75de53a3c851e1e951f09add6b59314cdf06b46b|Nov 25, 2026
 Emulators|[libretro-bsnes](http://github.com/libretro/bsnes-libretro)|f9344df74b3a6de49996cd4841038443ef595502|Nov 25, 2026

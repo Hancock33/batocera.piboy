@@ -89,7 +89,7 @@ Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|f18b1cb739f406e6f28e266
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|c1d921acc0f290ec66619485efa32bed46980e9f|Nov 27, 2026
 Emulators|[flycast](https://github.com/flyinghead/flycast.git)|12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5|Nov 23, 2026
 Emulators|[fsuae](http://github.com/FrodeSolheim/fs-uae)|v5.0.7|Sept 05, 2025
-Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|9424a7e48a2b5f743b2e5ab742775d8fa4684eae|Nov 30, 2026
+Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|538038f4c754bffc00789de6421c50917a6308d4|Dec 01, 2026
 Emulators|[glsl-shaders](http://github.com/libretro/glsl-shaders)|a35069864b4bf30f8c8e740d57206543fb7e745e|Nov 12, 2026
 Emulators|[gsplus](http://github.com/applemu/gsplus)|dc1835d62bb485f69faf3fd50a2550629393ee38|Jan 14, 2021
 Emulators|[hatari](http://github.com/hatari/hatari)|44fe93314df943877768bfe0a766957d3e4e7916|Nov 30, 2026
@@ -264,7 +264,7 @@ Emulators|[mupen64plus-ui-console](http://github.com/mupen64plus/mupen64plus-ui-
 Emulators|[mupen64plus-video-glide64mk2](http://github.com/mupen64plus/mupen64plus-video-glide64mk2)|3d323245282e146c488fba2ecbabb4b89a060c26|Nov 06, 2026
 Emulators|[mupen64plus-video-rice](http://github.com/mupen64plus/mupen64plus-video-rice)|8a2b10d72d4968c7b44eca65944f2e47c1f367b1|Nov 21, 2026
 Emulators|[nanoboyadvance](https://github.com/nba-emu/NanoBoyAdvance.git)|v1.8.3|May 10, 2026
-Emulators|[odin](http://github.com/Tovarichtch/Odin)|571e6f2accd992979eaf22e1892df70a79eb899b|Nov 23, 2026
+Emulators|[odin](http://github.com/Tovarichtch/Odin)|20dbc10e2774f129469b22e4d577c574577c2981|Dec 01, 2026
 Emulators|[opencdi](http://github.com/sigsantilio/opencdi)|v0.4.3|Nov 28, 2026
 Emulators|[openmsx](http://github.com/openMSX/openMSX)|RELEASE_22_0|Oct 28, 2026
 Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.206|Nov 30, 2026
@@ -346,7 +346,7 @@ Gpu|[mali-G610](http://github.com/JeffyCN/mirrors)|e7a4fc70448ca2f66b3df50cabe52
 Gpu|[mali-mp400-gbm](http://github.com/caesar-github/libmali)|8f46cc7b9777975f40323b0971f3483fa2aefcd3|Aug 16, 2022
 Gpu|[mali-mp400-wayland](http://github.com/caesar-github/libmali)|8f46cc7b9777975f40323b0971f3483fa2aefcd3|Aug 16, 2022
 Gpu|[nv-codec-headers](https://github.com/FFmpeg/nv-codec-headers)|n13.1.15.0|Jul 14, 2026
-Gpu|[nvidia-open-driver](https://us.download.nvidia.com/XFree86/Linux-x86)|620.73.04|Nov 14, 2026
+Gpu|[nvidia-open-driver](https://us.download.nvidia.com/XFree86/Linux-x86)|620.85.02|Nov 14, 2026
 Gpu|[nvidia580-legacy-driver](https://download.nvidia.com/XFree86/Linux-x86)|580.196.07|Oct 07, 2026
 Gpu|[rockchip-mpp](http://github.com/rockchip-linux/mpp)|1.1.0|Aug 11, 2026
 Gpu|[rockchip-rga](http://github.com/JeffyCN/mirrors)|57a1067a246c71fa6c9a355d1668884fda155dd5|Dec 23, 2025
@@ -601,6 +601,6 @@ Wine|[rtkit](https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/)|v0.14|Dec
 Wine|[vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton/releases)|v3.1|Oct 28, 2026
 Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|11.23|Nov 28, 2026
 Wine|[wine-mono](https://github.com/wine-mono/wine-mono/releases)|wine-mono-11.3.0|Aug 13, 2026
-Wine|[wine-proton](http://github.com/CachyOS/wine-cachyos)|cachyos-11.0-20261125-proton-dev|Nov 25, 2026
+Wine|[wine-proton](http://github.com/CachyOS/wine-cachyos)|cachyos-11.0-20261201-proton-dev|Dec 01, 2026
 Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261130|Nov 30, 2026
 Wine|[winetricks](http://github.com/Winetricks/winetricks)|f3890f670867b5ffbc3938726db45c0f7d16c8ba|Aug 10, 2026
