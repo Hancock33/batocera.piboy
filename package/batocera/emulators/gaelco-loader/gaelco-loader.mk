@@ -30,8 +30,8 @@ GAELCO_LOADER_DEPENDENCIES = libchdr sdl2 xlib_libX11 xlib_libXxf86vm
 
 # find_program() ignores the sysroot, so point CMake at the target sdl2-config
 GAELCO_LOADER_CONF_OPTS = -DSDL2_CONFIG=$(STAGING_DIR)/usr/bin/sdl2-config
-# The preload hooks define both open() and open64(); with _FILE_OFFSET_BITS=64
-# glibc renames open to open64 and the two definitions collide
+
+# The preload wraps both open and open64, which 64-bit off_t would turn into one symbol
 GAELCO_LOADER_CONF_OPTS += -DCMAKE_C_FLAGS="$(filter-out -D_FILE_OFFSET_BITS=64,$(TARGET_CFLAGS))"
 
 define GAELCO_LOADER_INSTALL_TARGET_CMDS
