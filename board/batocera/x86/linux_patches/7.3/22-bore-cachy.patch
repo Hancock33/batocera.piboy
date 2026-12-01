@@ -1,5 +1,5 @@
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 09d90f5edd2b..122b209f00cf 100644
+index bdfd662e2c37..6678bfa03f9e 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -832,6 +832,32 @@ struct task_ipi_mask {
@@ -35,7 +35,7 @@ index 09d90f5edd2b..122b209f00cf 100644
  struct task_struct {
  #ifdef CONFIG_THREAD_INFO_IN_TASK
  	/*
-@@ -893,6 +919,9 @@ struct task_struct {
+@@ -895,6 +921,9 @@ struct task_struct {
  #ifdef CONFIG_SCHED_CLASS_EXT
  	struct sched_ext_entity		scx;
  #endif
@@ -814,7 +814,7 @@ index e2cf3b08d4e9..aad22593027a 100644
  
  #ifdef CONFIG_CGROUP_CPUACCT
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 4d080af107b4..b299ad40ceb7 100644
+index c2e5490ed6b5..43c1679b6b2e 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -99,6 +99,10 @@
@@ -840,7 +840,7 @@ index 4d080af107b4..b299ad40ceb7 100644
  	struct load_weight lw;
  
  	if (task_has_idle_policy(p)) {
-@@ -9007,6 +9015,10 @@ void __init sched_init(void)
+@@ -9011,6 +9019,10 @@ void __init sched_init(void)
  	BUG_ON(!sched_class_above(&ext_sched_class, &idle_sched_class));
  #endif
  
@@ -958,7 +958,7 @@ index 72236db67983..d11bef5b3ddc 100644
  	P(se.avg.runnable_sum);
  	P(se.avg.util_sum);
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 7b5ef13d0355..59e0d067fc7b 100644
+index 50886276d812..37c3ff9cc467 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
 @@ -61,6 +61,10 @@
@@ -1349,7 +1349,7 @@ index 7b5ef13d0355..59e0d067fc7b 100644
  	/*
  	 * Tell update_rq_clock() that we've just updated,
  	 * so we don't do microscopic update in schedule()
-@@ -15551,6 +15707,9 @@ static void switched_to_fair(struct rq *rq, struct task_struct *p)
+@@ -15558,6 +15714,9 @@ static void switched_to_fair(struct rq *rq, struct task_struct *p)
  	WARN_ON_ONCE(p->se.sched_delayed);
  
  	attach_task_cfs_rq(p);
@@ -1360,10 +1360,10 @@ index 7b5ef13d0355..59e0d067fc7b 100644
  	set_task_max_allowed_capacity(p);
  
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 9fd7e1bc6463..b9937d00979f 100644
+index f277bb1bd783..724d32fedec6 100644
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2303,7 +2303,11 @@ extern int group_balance_cpu(struct sched_group *sg);
+@@ -2322,7 +2322,11 @@ extern int group_balance_cpu(struct sched_group *sg);
  extern void update_sched_domain_debugfs(void);
  extern void dirty_sched_domain_sysctl(int cpu);
  
@@ -1375,7 +1375,7 @@ index 9fd7e1bc6463..b9937d00979f 100644
  
  static inline const struct cpumask *task_user_cpus(struct task_struct *p)
  {
-@@ -3157,7 +3161,12 @@ static inline void attach_one_task(struct rq *rq, struct task_struct *p)
+@@ -3171,7 +3175,12 @@ static inline void attach_one_task(struct rq *rq, struct task_struct *p)
  extern __read_mostly unsigned int sysctl_sched_nr_migrate;
  extern __read_mostly unsigned int sysctl_sched_migration_cost;
  

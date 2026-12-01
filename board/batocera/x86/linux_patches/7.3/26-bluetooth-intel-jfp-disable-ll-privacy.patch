@@ -1,5 +1,5 @@
 diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index ec1e18e765b1..4b9019a79336 100644
+index 6b49e662a98b..940dc0fa090f 100644
 --- a/drivers/bluetooth/btusb_main.c
 +++ b/drivers/bluetooth/btusb_main.c
 @@ -68,6 +68,7 @@ static struct usb_driver btusb_driver;
@@ -20,7 +20,7 @@ index ec1e18e765b1..4b9019a79336 100644
  
  	/* Other Intel Bluetooth devices */
  	{ USB_VENDOR_AND_INTERFACE_INFO(0x8087, 0xe0, 0x01, 0x01),
-@@ -4383,6 +4385,9 @@ static int btusb_probe(struct usb_interface *intf,
+@@ -4387,6 +4389,9 @@ static int btusb_probe(struct usb_interface *intf,
  			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
  	}
  
@@ -52,10 +52,10 @@ index 508f743e28b4..0241dba0f494 100644
  };
  
 diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index bfc64d24c8b7..909c15221d03 100644
+index d2811f3e90b7..41554f66de1f 100644
 --- a/include/net/bluetooth/hci_core.h
 +++ b/include/net/bluetooth/hci_core.h
-@@ -2013,7 +2013,9 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
+@@ -2015,7 +2015,9 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
  #define scan_coded(dev) (((dev)->le_tx_def_phys & HCI_LE_SET_PHY_CODED) || \
  			 ((dev)->le_rx_def_phys & HCI_LE_SET_PHY_CODED))
  
