@@ -3,8 +3,8 @@
 # libretro-puae
 #
 ################################################################################
-# Version: Commits on Nov 09, 2026
-LIBRETRO_PUAE_VERSION = d366f77c60e5a5f059f129cc3773d3048306083b
+# Version: Commits on Dec 02, 2026
+LIBRETRO_PUAE_VERSION = f239f06419b39829881cd3b4d4511ea4a54df4a3
 LIBRETRO_PUAE_SITE = $(call github,sonninnos,libretro-uae,$(LIBRETRO_PUAE_VERSION))
 LIBRETRO_PUAE_LICENSE = GPL-2.0
 LIBRETRO_PUAE_DEPENDENCIES += retroarch
