@@ -40,10 +40,12 @@
 - Trackball and spinner support in MAME and libretro MAME 2003-Plus, used for games flagged as trackball or spinner games
 - RomM support: libraries can be synced, with roms and metadata transparently downloaded to Batocera. Saves for libretro cores are supported but require at least RomM 5.5 as they're following the channels/snapshots model.
 ### Fixed
+- AMD laptops and PCs with an AMD integrated and discrete GPU used the integrated GPU for PRIME
 - AIC8800 USB Wi-Fi adapters showed up as a USB drive instead of Wi-Fi
 - Automatic partition resize failed when the share partition already filled the disk
 - AYN Odin could reboot instead of powering off
 - Azahar could not load newly created save states
+- Black screen on X11 with NVIDIA Optimus and other PRIME setups, the compositor ran on the offload GPU
 - Cemu game profiles, Wii U system fonts and UI translations were not loaded
 - Chronic Concepts Insert Coin Cube was sometimes not configured after being plugged in
 - Collective Minds PS4 Chat Boost keyboard input was ignored and the device was seen as a joystick
@@ -58,6 +60,9 @@
 - Kodi black screen on 10-bit videos, with hardware decoding now used on Raspberry Pi, Allwinner H700, Rockchip mainline and Amlogic devices
 - Lenovo Legion Go S controller LEDs stayed dark after boot until the controller settings were opened
 - Libretro-Gambatte could not load older save states (e.g. from RomM / EmulatorJS)
+- Multi-GPU PCs on Wayland with screens on both an NVIDIA GPU and another card left the other card's screens black
+- Multi-GPU PCs on Wayland booted with only an NVIDIA screen left a screen plugged into the other card black
+- Multi-GPU PCs on X11 ignored a screen plugged into or unplugged from the NVIDIA GPU after boot
 - Namco System 246/256 fighting games such as Soul Calibur and Tekken triggered a second action button along with Guard
 - PPSSPP exit hotkey did nothing when no controller was connected
 - Qualcomm devices crashed recording 720p video with the hardware encoder
@@ -83,6 +88,7 @@
 - Wayland (labwc): the resolution limit was lost when a screen dropped and came back
 - Wayland (labwc): with several screens, EmulationStation and the Visual Pinball windows were offset or shrunk on their screen when the mouse pointer was on another smaller screen
 - Windows: .NET 5+ games (such as Celeste64) closed at start with WINE Proton and WINE TKG
+- X11: EmulationStation did not start on NVIDIA PRIME setups with a screen on each GPU
 - Windows: 32-bit games did not start on Wayland builds with the virtual desktop off
 - Windows: new WINE Proton prefixes asked to download WINE Mono
 - Windows: the FPS limiter option had no effect on DXVK games
@@ -100,11 +106,14 @@
 - Handheld LED chroma mode cycles through the colours more slowly
 - KICKPI K3B boot splash video uses hardware decoding
 - KICKPI K3B thermal monitoring, memory frequency scaling, watchdog and hardware JPEG / video decoding
+- Mesa3D Vulkan device-select layer on x86, so DRI_PRIME also picks the Vulkan GPU
+- Multi-GPU PCs on Wayland render EmulationStation and games on the dedicated GPU like on X11
 - Power modes default to Balanced on the charger and Conservative on battery, and switch when the charger is plugged in or out
 - SDLPoP exits faster under gamescope
 - Steam exit hotkey closes the game through batocera-steam-exit
 - Support file gathers more information for a wider array of devices
 - The menu entry to unlock the UI is hidden when kiosk or kid mode is forced from the command line
+- There is now a Graphics Card frontend developer option to choose the GPU for rendering
 - WASM4 supports .zip roms
 ### Updated
 - Amiberry to v8.5.0
