@@ -3,8 +3,8 @@
 # libretro-ppsspp
 #
 ################################################################################
-# Version: Commits on Dec 01, 2026
-LIBRETRO_PPSSPP_VERSION = fcf66a89cd6ffb9c7eca68c1de71525f64bb4146
+# Version: Commits on Dec 02, 2026
+LIBRETRO_PPSSPP_VERSION = a21c3f379f22b94b5e6e5d500607fdc05635604f
 LIBRETRO_PPSSPP_SITE = https://github.com/hrydgard/ppsspp.git
 LIBRETRO_PPSSPP_SOURCE = ppsspp-$(LIBRETRO_PPSSPP_VERSION)-git4.tar.gz
 LIBRETRO_PPSSPP_SITE_METHOD=git

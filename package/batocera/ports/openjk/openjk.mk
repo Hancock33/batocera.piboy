@@ -3,8 +3,8 @@
 # openjk
 #
 ################################################################################
-# Version: Commits on Sept 29, 2026
-OPENJK_VERSION = 260c59c2907187af555a676fe0cc798893bf7757
+# Version: Commits on Dec 01, 2026
+OPENJK_VERSION = e0d2d8ed1901bd274dfff43bfd8ec293e069714b
 OPENJK_SITE = $(call github,JACoders,OpenJK,$(OPENJK_VERSION))
 OPENJK_DEPENDENCIES += jpeg libpng openal sdl2 zlib
 OPENJK_LICENSE = GPL-2.0

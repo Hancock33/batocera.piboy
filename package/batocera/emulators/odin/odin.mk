@@ -3,8 +3,8 @@
 # odin
 #
 ################################################################################
-# Version: Commits on Dec 01, 2026
-ODIN_VERSION = 4c6ff361d7c24f19003749e32075ad119cfea7dc
+# Version: Commits on Dec 02, 2026
+ODIN_VERSION = 997eab2cb2f05608410dddd3a9655170008d15d1
 ODIN_SITE = $(call github,Tovarichtch,Odin,$(ODIN_VERSION))
 ODIN_LICENSE = GPL-3.0+
 ODIN_LICENSE_FILES = LICENSE

@@ -50,6 +50,7 @@ odin-bezels.mk
 openabl.mk
 opencdi.mk
 openmohaa.mk
+openraven.mk
 openxr-sdk.mk
 ossp.mk
 pigpio-rpi.mk

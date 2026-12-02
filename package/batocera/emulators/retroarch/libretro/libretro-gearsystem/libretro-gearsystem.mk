@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 01, 2026
-LIBRETRO_GEARSYSTEM_VERSION = 1749c03c87db34855c87f3ecc7f262ece730d8e4
+LIBRETRO_GEARSYSTEM_VERSION = ffe0b1c1de340eb80de1b32da7fd492eae19a4e3
 LIBRETRO_GEARSYSTEM_SITE = $(call github,drhelius,Gearsystem,$(LIBRETRO_GEARSYSTEM_VERSION))
 LIBRETRO_GEARSYSTEM_LICENSE = GPL-3.0
 LIBRETRO_GEARSYSTEM_DEPENDENCIES += retroarch
