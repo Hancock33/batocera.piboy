@@ -1,0 +1,17 @@
+qt: include <QFile> in DetailsDialog.cc
+
+DetailsDialog.cc calls QFile::exists() but relies on <QFile> being
+pulled in transitively. Newer Qt 6 headers only forward-declare QFile
+(qevent.h), so the build fails with "incomplete type 'QFile'".
+
+diff --git a/qt/DetailsDialog.cc b/qt/DetailsDialog.cc
+--- a/qt/DetailsDialog.cc
++++ b/qt/DetailsDialog.cc
+@@ -13,6 +13,7 @@
+ #include <QDateTime>
+ #include <QDesktopServices>
+ #include <QEvent>
++#include <QFile>
+ #include <QFont>
+ #include <QFontMetrics>
+ #include <QHeaderView>
