@@ -3,17 +3,20 @@
 # uzdoom
 #
 ################################################################################
-# Version: Commits on Sept 26, 2026
+# Version: Commits on Dec 01, 2026
 UZDOOM_VERSION = x-preview
 UZDOOM_SITE = https://github.com/UZDoom/UZDoom.git
 UZDOOM_SITE_METHOD = git
 UZDOOM_LICENSE = GPL-3.0
 UZDOOM_DEPENDENCIES = host-uzdoom sdl2 bzip2 fluidsynth openal zmusic libvpx webp
 UZDOOM_SUPPORTS_IN_SOURCE_BUILD = NO
-UZDOOM_EMULATOR_INFO = uzdoom.emulator.yml
+$(eval $(call register,uzdoom.emulator.yml))
+$(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,x86.uzdoom.emulator.yml))
+# Vulkan without x86
+$(eval $(call register-ifeq,$(BR2_PACKAGE_BATOCERA_VULKAN)$(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y,vulkan.uzdoom.emulator.yml))
 
 # We need the tools from the host package to build the target package
-HOST_UZDOOM_DEPENDENCIES = bzip2 host-webp host-miniz zlib
+HOST_UZDOOM_DEPENDENCIES = bzip2 host-webp zlib
 HOST_UZDOOM_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 HOST_UZDOOM_CONF_OPTS += -DSKIP_INSTALL_ALL=ON
 HOST_UZDOOM_CONF_OPTS += -DTOOLS_ONLY=ON
@@ -48,11 +51,9 @@ else
     UZDOOM_CONF_OPTS += -DHAVE_VULKAN=OFF
 endif
 
-ifneq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
-    UZDOOM_CONF_OPTS += -DHAVE_GLES2=ON
-    UZDOOM_DEPENDENCIES += libgles
-else
-    UZDOOM_CONF_OPTS += -DHAVE_GLES2=OFF
+UZDOOM_CONF_OPTS += -DHAVE_GLES2=ON
+UZDOOM_DEPENDENCIES += libgles
+ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
     UZDOOM_DEPENDENCIES += libgl
 endif
 

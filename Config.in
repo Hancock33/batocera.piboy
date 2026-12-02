@@ -26,6 +26,7 @@ menu "batocera.linux"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/batocera-syslinux-efi/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/openabl/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/rockpro64-blobs/Config.in"
+      source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-amlogic-s4t7/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-anbernic-h700/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-evb-rk3399/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-firefly-station-m2/Config.in"
@@ -47,7 +48,6 @@ menu "batocera.linux"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-rk356x/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-rk3576/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-rk3588/Config.in"
-      source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-vim4/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/boot/uboot-visionfive2/Config.in"
     endmenu
     menu "Firmwares"
@@ -72,6 +72,10 @@ menu "batocera.linux"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/gpu/vulkan/stenzek-shaderc/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/gpu/vulkan/vulkan-utility-libraries/Config.in"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/gpu/vulkan/vulkan-validationlayers/Config.in"
+    endmenu
+    menu "Toolchain"
+      source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/toolchain/toolchain-optional-linaro-aarch64-elf/Config.in"
+      source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/toolchain/toolchain-optional-xpack-riscv-none-embed/Config.in"
     endmenu
   endmenu
 
