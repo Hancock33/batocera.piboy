@@ -3,8 +3,8 @@
 # hatari
 #
 ################################################################################
-# Version: Commits on Nov 30, 2026
-HATARI_VERSION = 44fe93314df943877768bfe0a766957d3e4e7916
+# Version: Commits on Dec 02, 2026
+HATARI_VERSION = a03cd7c3f5aa52447f2b2be9743fe4bfab1a9ea0
 HATARI_SITE = $(call github,hatari,hatari,$(HATARI_VERSION))
 HATARI_LICENSE = GPL-3.0
 HATARI_DEPENDENCIES = sdl2 zlib libpng libcapsimage
