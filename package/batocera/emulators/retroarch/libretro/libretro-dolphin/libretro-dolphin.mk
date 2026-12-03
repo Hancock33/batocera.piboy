@@ -3,8 +3,8 @@
 # libretro-dolphin
 #
 ################################################################################
-# Version: Commits on Nov 30, 2026
-LIBRETRO_DOLPHIN_VERSION = 09b3ef04d08adc0b57ddc8a52e6366f95cf9de06
+# Version: Commits on Dec 03, 2026
+LIBRETRO_DOLPHIN_VERSION = ef51acdf9160f57da0222c2f9a705b685b5690a5
 LIBRETRO_DOLPHIN_SITE = https://github.com/libretro/dolphin.git
 LIBRETRO_DOLPHIN_SITE_METHOD = git
 LIBRETRO_DOLPHIN_GIT_SUBMODULES = YES

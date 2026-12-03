@@ -3,8 +3,8 @@
 # libretro-beetle-vb
 #
 ################################################################################
-# Version: Commits on Dec 02, 2026
-LIBRETRO_BEETLE_VB_VERSION = b4d9fcf9fd44945c406e600762ab235b09882938
+# Version: Commits on Dec 03, 2026
+LIBRETRO_BEETLE_VB_VERSION = 3d8052cfee21bf3987545edc684c37f150155d4f
 LIBRETRO_BEETLE_VB_SITE = $(call github,libretro,beetle-vb-libretro,$(LIBRETRO_BEETLE_VB_VERSION))
 LIBRETRO_BEETLE_VB_LICENSE = GPL-2.0
 LIBRETRO_BEETLE_VB_DEPENDENCIES += retroarch

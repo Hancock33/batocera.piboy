@@ -3,8 +3,8 @@
 # shaderc
 #
 ################################################################################
-# Version: Commits on Sept 11, 2026
-SHADERC_VERSION = v2026.4
+# Version: Commits on Dec 03, 2026
+SHADERC_VERSION = v2026.5
 SHADERC_SITE = $(call github,google,shaderc,$(SHADERC_VERSION))
 SHADERC_LICENSE = Apache-2.0
 SHADERC_LICENSE_FILES = LICENSE

@@ -3,8 +3,8 @@
 # libretro-geargrafx
 #
 ################################################################################
-# Version: Commits on Dec 02, 2026
-LIBRETRO_GEARGRAFX_VERSION = 0fb754d6b26a7cb0fc603939c27d51ff129cbcfc
+# Version: Commits on Dec 03, 2026
+LIBRETRO_GEARGRAFX_VERSION = be7673f5b127b5252e2bb06ef08b503e3405a380
 LIBRETRO_GEARGRAFX_SITE = $(call github,drhelius,Geargrafx,$(LIBRETRO_GEARGRAFX_VERSION))
 LIBRETRO_GEARGRAFX_LICENSE = GPL-3.0
 LIBRETRO_GEARGRAFX_EMULATOR_INFO = geargrafx.libretro.core.yml

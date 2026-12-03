@@ -3,8 +3,8 @@
 # libretro-vba-m
 #
 ################################################################################
-# Version: Commits on Dec 01, 2026
-LIBRETRO_VBA_M_VERSION = 7977d155e3c394fae248f426afe04e06cf66c3ff
+# Version: Commits on Dec 03, 2026
+LIBRETRO_VBA_M_VERSION = ecafd1bab73913185da143f28f676c4b32b5c3ae
 LIBRETRO_VBA_M_SITE = $(call github,visualboyadvance-m,visualboyadvance-m,$(LIBRETRO_VBA_M_VERSION))
 LIBRETRO_VBA_M_LICENSE = GPL-2.0
 LIBRETRO_VBA_M_DEPENDENCIES += retroarch host-zip

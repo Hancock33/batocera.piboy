@@ -3,8 +3,8 @@
 # pcsx2x6
 #
 ################################################################################
-# Version: Commits on Aug 18, 2026
-PCSX2X6_VERSION = v0.2.22
+# Version: Commits on Nov 30, 2026
+PCSX2X6_VERSION = v0.2.24
 PCSX2X6_HASH = 64f063a6351549b0de9c97971636b23360dbcdab
 PCSX2X6_SITE = https://github.com/PS2Homebrew-arcade/pcsx2x6.git
 PCSX2X6_SITE_METHOD = git

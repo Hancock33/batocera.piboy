@@ -3,8 +3,8 @@
 # eden
 #
 ################################################################################
-# Version: Commits on Dec 02, 2026
-EDEN_VERSION = 33bd5c78d6f4d97e7c7d6167096e798b82da2c54
+# Version: Commits on Dec 03, 2026
+EDEN_VERSION = 4ddefde5e1735304c7143d27d87f715709b88aa7
 EDEN_SITE = https://git.eden-emu.dev/eden-emu/eden
 EDEN_SITE_METHOD = git
 EDEN_LICENSE = GPL-3.0+

@@ -3,16 +3,14 @@
 # libretro-colortvgame
 #
 ################################################################################
-# Version: 0.2.2 Commits on Nov 29, 2026
-LIBRETRO_COLORTVGAME_VERSION = v0.2.2
+# Version: Commits on Dec 03, 2026
+LIBRETRO_COLORTVGAME_VERSION = 4720d2ae8f4dc381a2bd4d6ce0402c68873058fc
 LIBRETRO_COLORTVGAME_SITE = $(call github,d-cglt,color-tv-game-simulator,$(LIBRETRO_COLORTVGAME_VERSION))
 LIBRETRO_COLORTVGAME_LICENSE = MIT
 LIBRETRO_COLORTVGAME_LICENSE_FILES = LICENSE
 LIBRETRO_COLORTVGAME_SUPPORTS_IN_SOURCE_BUILD = NO
 LIBRETRO_COLORTVGAME_DEPENDENCIES = retroarch
 LIBRETRO_COLORTVGAME_EMULATOR_INFO = colortvgame.libretro.core.yml
-
-LIBRETRO_COLORTVGAME_CONF_OPTS = -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
 
 define LIBRETRO_COLORTVGAME_BUILD_CMDS
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/buildroot-build colortvgame_libretro

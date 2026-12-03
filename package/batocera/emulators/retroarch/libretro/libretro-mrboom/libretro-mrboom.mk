@@ -3,8 +3,8 @@
 # libretro-mrboom
 #
 ################################################################################
-# Version: Commits on Jun 25, 2026
-LIBRETRO_MRBOOM_VERSION = 40ac32020b540c4bb418c7d798a990932a65da04
+# Version: Commits on Dec 03, 2026
+LIBRETRO_MRBOOM_VERSION = 92d4edc59cfb2ee184c34bc7ebbe97eb3dbbefd2
 LIBRETRO_MRBOOM_SITE = https://github.com/Javanaise/mrboom-libretro.git
 LIBRETRO_MRBOOM_SITE_METHOD=git
 LIBRETRO_MRBOOM_GIT_SUBMODULES=YES
