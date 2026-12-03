@@ -71,7 +71,6 @@ syncthing.mk
 thextech.mk
 touchegg.mk
 unclutter.mk
-uzdoom.mk
 vcmi.mk
 vkd3d-proton.mk
 wf-recorder.mk
