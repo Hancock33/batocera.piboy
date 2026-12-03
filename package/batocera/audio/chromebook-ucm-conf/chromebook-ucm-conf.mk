@@ -3,9 +3,8 @@
 # chromebook-ucm-conf
 #
 ################################################################################
-# Version: Commits on Nov 13, 2025
-CHROMEBOOK_UCM_CONF_VERSION = 0.8
-CHROMEBOOK_UCM_CONF_BRANCH = standalone
+# Version: Commits on Sep 24, 2026 (standalone branch)
+CHROMEBOOK_UCM_CONF_VERSION = 109a49349d5a9cd1a3a3e42c88da67453bc35ce9
 CHROMEBOOK_UCM_CONF_SITE = $(call github,WeirdTreeThing,alsa-ucm-conf-cros,$(CHROMEBOOK_UCM_CONF_VERSION))
 CHROMEBOOK_UCM_CONF_LICENSE = BSD-3-Clause
 CHROMEBOOK_UCM_CONF_LICENSE_FILES = LICENSE

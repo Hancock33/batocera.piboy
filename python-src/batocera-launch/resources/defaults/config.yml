@@ -224,6 +224,9 @@ coco:
 colecovision:
   emulator: libretro
   core:     bluemsx
+colortvgame:
+  emulator: libretro
+  core:     colortvgame
 comad:
   emulator: libretro
   core:     mame078plus

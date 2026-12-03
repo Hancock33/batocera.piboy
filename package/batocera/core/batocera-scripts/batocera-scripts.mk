@@ -45,6 +45,7 @@ BATOCERA_SCRIPTS_BIN = \
 	batocera-resources \
 	batocera-save-overlay \
 	batocera-savestate \
+	batocera-secondary-screen \
 	batocera-services \
 	batocera-shutdown \
 	batocera-spinner-calibrator \
