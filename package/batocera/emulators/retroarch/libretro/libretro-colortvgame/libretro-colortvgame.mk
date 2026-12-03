@@ -12,10 +12,6 @@ LIBRETRO_COLORTVGAME_SUPPORTS_IN_SOURCE_BUILD = NO
 LIBRETRO_COLORTVGAME_DEPENDENCIES = retroarch
 LIBRETRO_COLORTVGAME_EMULATOR_INFO = colortvgame.libretro.core.yml
 
-define LIBRETRO_COLORTVGAME_BUILD_CMDS
-	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D)/buildroot-build colortvgame_libretro
-endef
-
 define LIBRETRO_COLORTVGAME_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/buildroot-build/colortvgame_libretro.so $(TARGET_DIR)/usr/lib/libretro/colortvgame_libretro.so
 	$(INSTALL) -D -m 0644 $(@D)/colortvgame_libretro.info $(TARGET_DIR)/usr/share/libretro/info/colortvgame_libretro.info
