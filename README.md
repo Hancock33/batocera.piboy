@@ -37,7 +37,7 @@ Emulators|[hatari](http://github.com/hatari/hatari)|f2ebf6c4f7ef128d47b7503b28bc
 Emulators|[lichii](https://github.com/zortos293/Lichii.git)|a679c03b38adf58d0537061472533f0ad4ba16c2|Dec 04, 2026
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|ce444b79af1a4602618ea9954e38baeadb3980d0|Dec 04, 2026
 Emulators|[xemu](https://github.com/xemu-project/xemu.git)|04ff7fb4a750496e311498550bfb8ce5f54b7534|Dec 04, 2026
-Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|391d22528f22bb370118d7b26aa294c7b22fee85|Dec 04, 2026
+Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|dc137beaef89f68f3a97db5ec846792c25c07118|Dec 04, 2026
 Engines|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|141ac1a289c8d42d009eac23a48ae877c3d3ed34|Dec 04, 2026
 Engines|[python-pyxel](http://github.com/kitao/pyxel)|v3.0.6|Dec 04, 2026
 Ports|[omf2097](http://github.com/omf2097/openomf)|72ae64e0e870ebbe5fad9cc58a684ae5f43d6a90|Dec 04, 2026
@@ -60,7 +60,7 @@ Emulators|[libretro-parallel-n64](http://github.com/libretro/parallel-n64)|3418e
 Emulators|[libretro-ppsspp](https://github.com/hrydgard/ppsspp.git)|ce444b79af1a4602618ea9954e38baeadb3980d0|Dec 04, 2026
 Emulators|[libretro-ps2](https://github.com/libretro/parallel-ps2.git)|6d4a0339c0347e74715bf51e7a6f351a394d4577|Dec 04, 2026
 Emulators|[libretro-px68k](http://github.com/libretro/px68k-libretro)|1eb9c3f469b85f7d3560bf5aa8c65f7ebcc25084|Dec 04, 2026
-Emulators|[libretro-stella](http://github.com/stella-emu/stella)|a6714226877adb2907fa5f7ccad6dc69d9b0b167|Dec 04, 2026
+Emulators|[libretro-stella](http://github.com/stella-emu/stella)|35fd4cc37dcc5a5c464756d529d3b9e8921b21e1|Dec 04, 2026
 Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|4c5222995fad6198d34305513d2217a5abdc7ad6|Dec 04, 2026
 Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|45f31003f6ab0e207d2b7671478c0192321c3388|Dec 03, 2026
 Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|a2c58d6c5950b9aab2c6593baa23bab1ceb90aa9|Dec 03, 2026

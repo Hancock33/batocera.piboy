@@ -221,7 +221,7 @@ Emulators|[libretro-skyemu](http://github.com/skylersaleh/SkyEmu)|e339dc73ef72f2
 Emulators|[libretro-smsplus-gx](http://github.com/libretro/smsplus-gx)|ebb3fe198834b655162aed6a58cba270ff3de508|Nov 23, 2026
 Emulators|[libretro-snes9x-next](http://github.com/libretro/snes9x2010)|82904a95e9bab2c3e63395e4b9ece8fdca8b785d|Nov 17, 2026
 Emulators|[libretro-snes9x](http://github.com/libretro/snes9x)|204ea1c0b851f960cbf223075eb1c25641cb483c|Nov 17, 2026
-Emulators|[libretro-stella](http://github.com/stella-emu/stella)|a6714226877adb2907fa5f7ccad6dc69d9b0b167|Dec 04, 2026
+Emulators|[libretro-stella](http://github.com/stella-emu/stella)|35fd4cc37dcc5a5c464756d529d3b9e8921b21e1|Dec 04, 2026
 Emulators|[libretro-supafaust](http://github.com/libretro/supafaust)|642d1d1b6684aa7e306a02a89885f3f5456a5157|Aug 23, 2026
 Emulators|[libretro-superbroswar](https://github.com/libretro/superbroswar-libretro.git)|7f94e03163e1641ecd2a5703eb9ca7e1312b5e8d|Sept 01, 2026
 Emulators|[libretro-superflappybirds](http://github.com/IgniparousTempest/libretro-superflappybirds)|a104153aa1fef9751d0acd68a81c09988c44832b|Nov 26, 2026
@@ -291,7 +291,7 @@ Emulators|[vita3k](https://github.com/vita3k/vita3k)|efeb645df09ba3e28b8292c5a99
 Emulators|[x16emu](http://github.com/X16Community/x16-emulator)|r49|Nov 19, 2025
 Emulators|[xemu-chihiro](https://github.com/Tovarichtch/xemu.git)|e66fe47cdaa781966ffd9a7112200ade04c1a531|Oct 03, 2026
 Emulators|[xemu](https://github.com/xemu-project/xemu.git)|04ff7fb4a750496e311498550bfb8ce5f54b7534|Dec 04, 2026
-Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|391d22528f22bb370118d7b26aa294c7b22fee85|Dec 04, 2026
+Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|dc137beaef89f68f3a97db5ec846792c25c07118|Dec 04, 2026
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
 Emulators|[yabasanshiro](https://github.com/Hancock33/yabause.git)|bdbede9fca8ca77693f2e1c51c61d3511282585f|May 21, 2024
 Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.1|Oct 18, 2026
