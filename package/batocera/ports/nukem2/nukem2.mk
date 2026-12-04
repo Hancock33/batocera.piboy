@@ -6,8 +6,8 @@
 # Version: Commits on Sept 28, 2026
 NUKEM2_VERSION = 30afeff8f0b105eac77ee0a2fbd54b06e1a49b60
 NUKEM2_SITE = https://github.com/lethal-guitar/RigelEngine.git
-NUKEM2_SITE_METHOD=git
-NUKEM2_GIT_SUBMODULES=YES
+NUKEM2_SITE_METHOD = git
+NUKEM2_GIT_SUBMODULES = YES
 NUKEM2_EMULATOR_INFO = nukem2.emulator.yml
 NUKEM2_DEPENDENCIES = sdl2 sdl2_mixer
 NUKEM2_LICENSE = GPL-2.0

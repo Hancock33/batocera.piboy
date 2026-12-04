@@ -1,8 +1,9 @@
 config BR2_PACKAGE_LIBCHDR
-    bool "libchdr"
-    select BR2_PACKAGE_ZLIB
-    select BR2_PACKAGE_ZSTD
-    help
-      Standalone library for reading MAME's CHD disk images.
+	bool "libchdr"
+	select BR2_PACKAGE_ZLIB
+	select BR2_PACKAGE_ZSTD
 
-      https://github.com/rtissera/libchdr
+	help
+	  Standalone library for reading MAME's CHD disk images.
+
+	  https://github.com/rtissera/libchdr

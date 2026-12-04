@@ -5,9 +5,9 @@
 ################################################################################
 # Version: Commits on Apr 20, 2026
 LIBRETRO_FREECHAF_VERSION = 76c7a84f1f7e80f3e6f2bba96fe100cb24e99124
-LIBRETRO_FREECHAF_SITE=https://github.com/libretro/FreeChaF.git
-LIBRETRO_FREECHAF_SITE_METHOD=git
-LIBRETRO_FREECHAF_GIT_SUBMODULES=YES
+LIBRETRO_FREECHAF_SITE = https://github.com/libretro/FreeChaF.git
+LIBRETRO_FREECHAF_SITE_METHOD = git
+LIBRETRO_FREECHAF_GIT_SUBMODULES = YES
 LIBRETRO_FREECHAF_LICENSE = GPL-3.0
 LIBRETRO_FREECHAF_DEPENDENCIES += retroarch
 LIBRETRO_FREECHAF_EMULATOR_INFO = freechaf.libretro.core.yml

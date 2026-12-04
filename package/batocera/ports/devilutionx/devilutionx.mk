@@ -6,7 +6,7 @@
 # Version: Commits on Dec 01, 2026
 DEVILUTIONX_VERSION = 40fd32de0a578b15ace991456ae5acc6eddbb3b0
 DEVILUTIONX_SITE = https://github.com/diasurgical/devilutionX.git
-DEVILUTIONX_SITE_METHOD=git
+DEVILUTIONX_SITE_METHOD = git
 DEVILUTIONX_LICENSE = Sustainable Use License
 DEVILUTIONX_LICENSE_FILES = LICENSE.md
 DEVILUTIONX_EMULATOR_INFO = devilutionx.emulator.yml

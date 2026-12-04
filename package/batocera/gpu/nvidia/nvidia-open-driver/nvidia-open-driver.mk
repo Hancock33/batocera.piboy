@@ -269,11 +269,11 @@ define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 		$(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc
 
 	$(INSTALL) -D -m 0644 $(@D)/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \
-	 	$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION)
+		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION)
 	ln -sf libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \
-	 	$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so
+		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so
 	ln -sf libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \
-	 	$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.1
+		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.1
 
 # firmware
 	mkdir -p $(TARGET_DIR)/lib/firmware/nvidia/$(NVIDIA_OPEN_DRIVER_VERSION)
@@ -300,7 +300,6 @@ endif
 ifeq ($(BR2_i686),y)
 NVIDIA_OPEN_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA_OPEN_DRIVER_VULKANJSON_X86
 endif
-
 
 # keep a copy of the production driver for legacy -> production migrations
 define NVIDIA_OPEN_DRIVER_RENAME_KERNEL_MODULES
