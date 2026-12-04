@@ -31,3 +31,6 @@ BR2_STRIP_EXCLUDE_FILES="abuse dmdserver ecwolf greenlight Ryujinx"
 BR2_TARGET_ROOTFS_TAR=n
 BR2_CCACHE=y
 BR2_CCACHE_INITIAL_SETUP="--max-size=20G"
+
+# Experimental, build cmake packages with clang
+BR2_CMAKE_USE_CLANG=y
