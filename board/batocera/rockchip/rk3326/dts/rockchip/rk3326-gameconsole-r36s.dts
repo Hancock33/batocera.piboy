@@ -17,11 +17,11 @@
 
 	joypad: odroidgo3-joypad {
                 compatible = "rocknix-singleadc-joypad";
-                pwms = <&pwm0 0 200000000 0>;		 
+                pwms = <&pwm0 0 200000000 0>;
                 pwm-names = "enable";
                 rumble-boost-weak = <0x0000>;
                 rumble-boost-strong = <0x0000>;
-		 
+
                 joypad-name = "r36s_Gamepad";
                 joypad-vendor = <0x0001>;
                 joypad-product = <0x1188>;
@@ -82,7 +82,7 @@
 		/* required for RG36S */
 		invert-absx;
 		invert-absy;
-		
+
 		/* gpio button auto repeat set value : default disable */
 		/*
 			autorepeat;
@@ -203,7 +203,7 @@
 					<3 RK_PB7 RK_FUNC_GPIO &pcfg_pull_up>;
 
 		};
-		
+
 	};
 };
 

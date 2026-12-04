@@ -20,7 +20,7 @@ case "$1" in
         enabled="$(/usr/bin/batocera-settings-get controllers.bluetooth.enabled)"
         ps3_enabled="$(/usr/bin/batocera-settings-get controllers.ps3.enabled)"
         if [ "$enabled" = "1" ] && [ "$ps3_enabled" = "1" ]
-        then 
+        then
             /usr/bin/batocera-settings-set -f /etc/bluetooth/input.conf ClassicBondedOnly false
         else
             /usr/bin/batocera-settings-set -f /etc/bluetooth/input.conf ClassicBondedOnly true
@@ -107,7 +107,7 @@ case "$1" in
         fi
 
         if [ "$ps3_enabled" != "1" ]
-        then 
+        then
             BLUETOOTHD_ARGS="--noplugin=sixaxis,sixaxispair"
         fi
 

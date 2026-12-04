@@ -373,7 +373,7 @@ static int modeset_prepare(int fd, int do_current)
 			   (conn->modes[j].type & DRM_MODE_TYPE_PREFERRED) == 0 ? "" : "*");
 		  }
 		}
-		
+
 
 		/* free connector data and link device into global list */
 		drmModeFreeConnector(conn);

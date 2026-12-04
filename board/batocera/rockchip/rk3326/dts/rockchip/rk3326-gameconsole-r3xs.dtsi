@@ -533,7 +533,7 @@
 			rockchip,pins = <2 RK_PC6 RK_FUNC_GPIO &pcfg_pull_down>;
 		};
 	};
-		
+
 	pmic {
 		dc_det: dc-det {
 			rockchip,pins = <0 RK_PB3 RK_FUNC_GPIO &pcfg_pull_none>;

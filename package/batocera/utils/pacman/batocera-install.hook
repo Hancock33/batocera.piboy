@@ -1,7 +1,7 @@
 [Trigger]
 Operation = Install
 Operation = Upgrade
-Type = Path 
+Type = Path
 Target = userdata/system/pacman/batoexec/*
 
 [Action]

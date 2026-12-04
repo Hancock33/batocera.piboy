@@ -446,7 +446,7 @@ void print_all_calibration_rules(SDL_Rect* displays, int num_displays, DisplayCa
 
         const char* display_touch_name = (udev_found && strlen(props.name) > 0) ? props.name : cal_results[i].touch_name;
 
-        printf("# Calibration for Display %d (%s) using Touch Device '%s':\n", 
+        printf("# Calibration for Display %d (%s) using Touch Device '%s':\n",
                i, clean_disp, display_touch_name);
 
         if (udev_found) {
@@ -637,8 +637,8 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // Under Wayland, connected displays (outputs) are registered asynchronously as the client 
-    // event loop processes registry global events. We must pump events for a brief period 
+    // Under Wayland, connected displays (outputs) are registered asynchronously as the client
+    // event loop processes registry global events. We must pump events for a brief period
     // to guarantee all outputs are fully bound and reported by SDL before querying display bounds.
     for (int i = 0; i < 20; i++) {
         SDL_PumpEvents();
@@ -713,8 +713,8 @@ int main(int argc, char* argv[]) {
     init_hardware_touch_devices();
 
     // Restored Single Window across entire combined physical bounds (KM/DRM Framebuffer compliant)
-    SDL_Window* window = SDL_CreateWindow("Agnostic SDL Touch Test", 
-                                          0, 0, total_w, total_h, 
+    SDL_Window* window = SDL_CreateWindow("Agnostic SDL Touch Test",
+                                          0, 0, total_w, total_h,
                                           SDL_WINDOW_BORDERLESS | SDL_WINDOW_SHOWN);
     if (!window) {
         printf("[SDL2_TOUCH_TEST] ERROR: Failed to create window: %s\n", SDL_GetError());
@@ -975,7 +975,7 @@ int main(int argc, char* argv[]) {
                             // Update active finger coordinates
                             for (int i = 0; i < MAX_FINGERS; i++) {
                                 if (active_fingers[i].active && !active_fingers[i].released &&
-                                    active_fingers[i].id == event.tfinger.fingerId && 
+                                    active_fingers[i].id == event.tfinger.fingerId &&
                                     active_fingers[i].touch_id == event.tfinger.touchId) {
                                     active_fingers[i].x = rx;
                                     active_fingers[i].y = ry;
@@ -986,7 +986,7 @@ int main(int argc, char* argv[]) {
                             // Free active finger slot with a decay delay
                             for (int i = 0; i < MAX_FINGERS; i++) {
                                 if (active_fingers[i].active && !active_fingers[i].released &&
-                                    active_fingers[i].id == event.tfinger.fingerId && 
+                                    active_fingers[i].id == event.tfinger.fingerId &&
                                     active_fingers[i].touch_id == event.tfinger.touchId) {
                                     active_fingers[i].released = true;
                                     active_fingers[i].release_time = SDL_GetTicks();
@@ -1016,7 +1016,7 @@ int main(int argc, char* argv[]) {
                             double cal_y = smart_round(cal_results[mapped_idx].D) * rx +
                                            smart_round(cal_results[mapped_idx].E) * ry +
                                            smart_round(cal_results[mapped_idx].F);
-                            
+
                             last_cal_x = (int)(cal_x * total_w);
                             last_cal_y = (int)(cal_y * total_h);
                         } else {
@@ -1116,7 +1116,7 @@ int main(int argc, char* argv[]) {
                             hw_pts = touch_caps[dev_idx].max_points;
                             dev_name = touch_caps[dev_idx].name;
                         }
-                        snprintf(hud_buf, sizeof(hud_buf), "Hardware Capability: %s (%d-Point MT) | Active Fingers: %d", 
+                        snprintf(hud_buf, sizeof(hud_buf), "Hardware Capability: %s (%d-Point MT) | Active Fingers: %d",
                                  dev_name, hw_pts, active_counts[d]);
                         draw_label(renderer, font, hud_buf, displays[d].x + displays[d].w / 2, displays[d].y + 70, text_color, true);
 
@@ -1156,7 +1156,7 @@ int main(int argc, char* argv[]) {
                             double cal_y = smart_round(cal_results[matched_d].D) * active_fingers[i].x +
                                            smart_round(cal_results[matched_d].E) * active_fingers[i].y +
                                            smart_round(cal_results[matched_d].F);
-                            
+
                             px = (int)(cal_x * total_w);
                             py = (int)(cal_y * total_h);
 
@@ -1211,7 +1211,7 @@ int main(int argc, char* argv[]) {
             }
         } else if (app_state == STATE_CALIBRATING) {
             SDL_Rect current_bounds = displays[current_cal_display];
-            
+
             // Highlight target screen with a solid flashing frame border
             bool is_flash_on = (SDL_GetTicks() / 250) % 2 == 0;
             SDL_Color border_col = is_flash_on ? (SDL_Color){255, 255, 0, 255} : (SDL_Color){255, 255, 255, 255};
@@ -1239,7 +1239,7 @@ int main(int argc, char* argv[]) {
             draw_label(renderer, font, step_lbl, tx, ty - radius - 15, text_color, true);
         } else if (app_state == STATE_VERIFYING) {
             SDL_Rect current_bounds = displays[current_cal_display];
-            
+
             // Highlight target screen verification frame
             SDL_Color verify_col = {50, 255, 50, 255};
             draw_thick_border(renderer, current_bounds, 6, verify_col);

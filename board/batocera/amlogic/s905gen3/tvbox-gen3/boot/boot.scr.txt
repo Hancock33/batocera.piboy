@@ -4,7 +4,7 @@ setenv l_mmc "0 1 2 3"
 for devtype in "usb mmc" ; do
 	if test "${devtype}" = "mmc"; then
 		setenv l_mmc "1"
-	fi 
+	fi
 	for devnum in ${l_mmc} ; do
 		if test -e ${devtype} ${devnum} uEnv.txt; then
 			load ${devtype} ${devnum} ${loadaddr} uEnv.txt

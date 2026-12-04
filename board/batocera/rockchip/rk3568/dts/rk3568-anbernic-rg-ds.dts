@@ -92,17 +92,17 @@
 		sw2 {
 	        gpios = <&gpio2 RK_PD5 GPIO_ACTIVE_LOW>;
 	        label = "GPIO DPAD-DOWN";
-			linux,code = <BTN_DPAD_DOWN>;				
+			linux,code = <BTN_DPAD_DOWN>;
 		};
 		sw3 {
 	        gpios = <&gpio2 RK_PD7 GPIO_ACTIVE_LOW>;
 	        label = "GPIO DPAD-LEFT";
-			linux,code = <BTN_DPAD_LEFT>;					
+			linux,code = <BTN_DPAD_LEFT>;
 		};
 		sw4 {
 	        gpios = <&gpio2 RK_PD6 GPIO_ACTIVE_LOW>;
 	        label = "GPIO DPAD-RIGHT";
-			linux,code = <BTN_DPAD_RIGHT>;					
+			linux,code = <BTN_DPAD_RIGHT>;
 		};
 		sw5 {
 		    gpios = <&gpio3 RK_PC0 GPIO_ACTIVE_LOW>;
@@ -138,7 +138,7 @@
 		    gpios = <&gpio2 RK_PD1 GPIO_ACTIVE_LOW>;
 			label = "GPIO BTN-F";
 		    linux,code = <BTN_MODE>;
-		};	
+		};
 		sw12 {
 		    gpios = <&gpio3 RK_PA3 GPIO_ACTIVE_LOW>;
 		    label = "GPIO BTN-TL";

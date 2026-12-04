@@ -109,7 +109,7 @@ function getPixelState(intX, intY)
 	else
 		pixelState = pixelUnknown
 	end
-	
+
 	return pixelState
 
 end
@@ -122,22 +122,22 @@ function onInputPressed(intWhat)
 
 	-- They fired!
 	if (intWhat == SWITCH_BUTTON3) then
-	
+
 		if (currentState == stateTitle) then
-		
+
 			discSearch(lengthIntro  + lengthGame + 2)
 			discPlay()
 			currentState = stateMenu
-		
+
 		elseif (currentState == stateMenu) then
-		
+
 			if (mouseX < halfWidth) then
 				gameMode = gameStandard
 			else
 				ammoLeft = ammoCount
 				gameMode = gameLimited
 			end
-		
+
 			shotsFired = 0
 			shotsGood  = 0
 			shotsBad   = 0
@@ -155,16 +155,16 @@ function onInputPressed(intWhat)
 
 			-- We want to sample across two frames
  			triggerPulled = 2
-			
+
 			shotsFired = shotsFired + 1
-			
+
 			-- No matter what, we subtract ammo.  On good hits, we add it back to make it look like nothing changed.
 			if (gameMode == gameLimited) then
 				ammoLeft = ammoLeft - 1
 			end
-			
+
 		end
-		
+
 	end
 
 end
@@ -176,7 +176,7 @@ end
 function onInputReleased(intWhat)
 
 	--[[ We don't use this.  All this is debug stuff.
-	
+
 	if (intWhat == SWITCH_BUTTON1) then
 		if (currentState == statePlaying) then
 			discSearch(lengthIntro + lengthGame - 60)
@@ -211,7 +211,7 @@ function onInputReleased(intWhat)
 	end
 
 	--]]
-	
+
 end
 
 
@@ -246,20 +246,20 @@ function onOverlayUpdate()
 	end
 
 	if (currentState == stateStartup) then
-	
+
 		-- We run this state to cause the overlay to update once before we use the dimensions to build the menu
 		overlayClear()
 		currentState = stateSetup
-	
+
 	elseif (currentState == stateSetup) then
-	
+
 		-- We do all the math to draw the menu here, one time.
 		halfWidth = (overlayGetWidth() / 2)
-		
+
 		logoTop    = 5
 		logoLeft   = halfWidth - (spriteGetWidth(sprActionMax) / 2)
 		logoHeight = logoTop + spriteGetHeight(sprActionMax)
-		
+
 		pullToStartHeight = spriteGetHeight(sprPullToStart)
 		pullToStartTop    = overlayGetHeight() - pullToStartHeight
 		pullToStartLeft   = halfWidth - (spriteGetWidth(sprPullToStart) / 2)
@@ -267,46 +267,46 @@ function onOverlayUpdate()
 		getReadyHeight = spriteGetHeight(sprGetReady)
 		getReadyTop    = overlayGetHeight() - getReadyHeight
 		getReadyLeft   = halfWidth - (spriteGetWidth(sprGetReady) / 2)
-		
+
 		boxLeft = (halfWidth / 2) - spriteGetWidth(sprBoxArt) / 2 + halfWidth
 		boxTop  = (overlayGetHeight() - (logoHeight + pullToStartHeight)) / 2 - spriteGetHeight(sprBoxArt) / 2 + logoHeight
 
 		lastGameLeft = (halfWidth / 2) - spriteGetWidth(sprLastGame) / 2
 		lastGameTop  = logoHeight + logoTop
-		
+
 		scoreHeight = 13   -- Point size + 1 instead of spriteGetHeight(sprLastGame)
 		scoreTop    = lastGameTop + scoreHeight + 10
 		scoreLeft   = lastGameLeft
-		
+
 		lightLeft = overlayGetWidth() - spriteGetWidth(sprLightOff)
 		lightTop  = overlayGetHeight() - spriteGetHeight(sprLightOff)
-		
+
 		bulletWidth = spriteGetWidth(sprBullet)
 
 		selectGameTypeLeft = halfWidth - spriteGetWidth(sprSelectGameType) / 2 + 04
 		selectGameTypeTop  = 25
-		
+
 		standard1Left = halfWidth / 2 - spriteGetWidth(sprStandard1) / 2 + 8
 		standard2Left = halfWidth / 2 - spriteGetWidth(sprStandard2) / 2 + 8
 
 		limited1Left = halfWidth + (halfWidth / 2) - spriteGetWidth(sprLimited1) / 2 + 4
 		limited2Left = halfWidth + (halfWidth / 2) - spriteGetWidth(sprLimited2) / 2 + 4
-		
+
 		standardLimited1Top = (overlayGetHeight() / 2) - spriteGetHeight(sprStandard1) + 2
 		standardLimited2Top = (overlayGetHeight() / 2) + 2
 
 		gameOverLeft = halfWidth - spriteGetWidth(sprGameOver) / 2
 		gameOverTop  = (overlayGetHeight() / 2) - spriteGetHeight(sprGameOver)
-		
+
 		colorForeground(200, 200, 200)
 		fontSelect(fntChemRea16)
-		
+
 		hndActionMaxSound = soundPlay(sndActionMax)
-		
+
 		currentState = stateTitle
 
 	elseif (currentState == stateTitle) then
-	
+
 		spriteDraw(logoLeft, logoTop, sprActionMax)
 		spriteDraw(boxLeft, boxTop, sprBoxArt)
 		spriteDraw(lastGameLeft, lastGameTop, sprLastGame)
@@ -328,26 +328,26 @@ function onOverlayUpdate()
 		if (heartbeat) then
 			spriteDraw(pullToStartLeft, pullToStartTop, sprPullToStart)
 		end
-		
+
 	elseif (currentState == stateMenu) then
-	
+
 		spriteDraw(selectGameTypeLeft, selectGameTypeTop, sprSelectGameType)
 		spriteDraw(standard1Left, standardLimited1Top, sprStandard1)
 		spriteDraw(standard2Left, standardLimited2Top, sprStandard2)
 		spriteDraw(limited1Left, standardLimited1Top, sprLimited1)
 		spriteDraw(limited2Left, standardLimited2Top, sprLimited2)
-		
+
 		if (currentFrame == lengthIntro + lengthGame + lengthMenu) then
 			discSearch(lengthIntro  + lengthGame + 2)
 			discPlay()
 		end
-		
+
 	elseif (currentState == stateIntro) then
 
 		if (heartbeat) then
 			spriteDraw(getReadyLeft, getReadyTop, sprGetReady)
 		end
-		
+
 		-- Skip into game video when the intro is over.
 		if (currentFrame == lengthIntro) then
 			discSearch(lengthIntro + 1)
@@ -356,7 +356,7 @@ function onOverlayUpdate()
 		end
 
 	elseif (currentState == statePlaying) then
-	
+
 		-- Read Sucton Cup Sensor.
 		sensorLastState = sensorState
 		sensorState = getPixelState(sensorX, sensorY)
@@ -406,7 +406,7 @@ function onOverlayUpdate()
 				triggerPulled = triggerPulled - 1
 			end
 		end
-		
+
 		-- When the game is over, return to the menu.
 		if (currentFrame == lengthIntro + lengthGame) then
 			discPause()
@@ -415,19 +415,19 @@ function onOverlayUpdate()
 			fontSelect(fntChemRea16)
 			currentState = stateTitle
 		end
-		
+
 		-- Do we need to show the score?
 		if (scoreDisplay > 0) then
 			fontPrint(5, 5, "SCORE:  " .. (shotsGood - shotsBad))
 		end
-		
+
 		-- Do we need to light the light?
 		if (lightDisplay > 0) then
 			spriteDraw(lightLeft, lightTop, sprLightOn)
 		else
 			spriteDraw(lightLeft, lightTop, sprLightOff)
 		end
-		
+
 		-- Do we need to draw the ammo display?
 		if (gameMode == gameLimited) then
 			-- Are they out of ammo?
@@ -447,9 +447,9 @@ function onOverlayUpdate()
 		end
 
 	elseif (currentState == stateGameOver) then
-	
+
 		spriteDraw(gameOverLeft, gameOverTop, sprGameOver)
-		
+
 		if (currentFrame == lengthIntro + lengthGame + lengthMenu) then
 			discPause()
 			discSearch(backgroundFrame)
@@ -457,23 +457,23 @@ function onOverlayUpdate()
 			fontSelect(fntChemRea16)
 			currentState = stateTitle
 		end
-		
+
 	end
-	
+
 	-- Draw gun crosshair (This must be the last thing we draw so it's on top.)
 	if (singeWantsCrosshairs == nil or singeWantsCrosshairs()) then
 		spriteDraw(mouseX - crosshairCenterX, mouseY - crosshairCenterY, sprCrosshair)
 	end
-	
+
 	return(OVERLAY_UPDATED)
-	
+
 end
 
 
 function onShutdown()
-	
+
 	discStop()
-	
+
 end
 
 

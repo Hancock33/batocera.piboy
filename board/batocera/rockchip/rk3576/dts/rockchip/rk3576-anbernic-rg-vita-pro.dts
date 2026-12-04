@@ -83,7 +83,7 @@
 			press-threshold-microvolt = <1750>;
 		};
 	};
-	
+
 	hp_amp: audio-amplifier {
 		compatible = "simple-audio-amplifier";
 		enable-gpios = <&gpio0 RK_PC3 GPIO_ACTIVE_HIGH>;
@@ -1169,7 +1169,7 @@
 		lcd_enable: lcd-enable {
 			rockchip,pins = <0 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
-		
+
 		lcd_rst: lcd-rst {
 			rockchip,pins = <0 RK_PB5 RK_FUNC_GPIO &pcfg_pull_down>;
 		};
@@ -1223,7 +1223,7 @@
 		touch_int: touch-int {
 			rockchip,pins = <0 RK_PC5 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
-		
+
 		touch_rst: touch-rst {
 			rockchip,pins = <0 RK_PD0 RK_FUNC_GPIO &pcfg_pull_up>;
 		};

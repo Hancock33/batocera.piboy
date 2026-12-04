@@ -539,12 +539,12 @@ int main(int argc, char *argv[]) {
 				refresh();
 				endwin();
 				for(i=0; i<N_TFT_FILES; i++) {
-					(void)sprintf(cmdline, 
+					(void)sprintf(cmdline,
 					  "sed -i 's/%s=90/Fo0BaR/;"
 						  "s/%s=0/%s=90/;"
 						  "s/Fo0BaR/%s=0/' %s",
-					  tftCfg[i].keyword, tftCfg[i].keyword, 
-					  tftCfg[i].keyword, tftCfg[i].keyword, 
+					  tftCfg[i].keyword, tftCfg[i].keyword,
+					  tftCfg[i].keyword, tftCfg[i].keyword,
 					  tftCfg[i].filename);
 					(void)system(cmdline);
 				}

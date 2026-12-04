@@ -60,7 +60,7 @@
 		compatible = "odroidgo2-v11-joypad";
 
 		/* Added PWM for rumble support with this driver */
-		pwms = <&pwm0 0 200000000 0>;		 
+		pwms = <&pwm0 0 200000000 0>;
 		pwm-names = "enable";
 
 		/*

@@ -137,13 +137,13 @@ std::string getJsonValue(const std::string& json, const std::string& key) {
     std::string search_key = "\"" + key + "\"";
     size_t pos = json.find(search_key);
     if (pos == std::string::npos) return "";
-    
+
     size_t colon = json.find(":", pos + search_key.length());
     if (colon == std::string::npos) return "";
-    
+
     size_t open_quote = json.find("\"", colon);
     if (open_quote == std::string::npos) return "";
-    
+
     size_t close_quote = open_quote + 1;
     while (close_quote < json.length()) {
         if (json[close_quote] == '\\' && close_quote + 1 < json.length()) {
@@ -156,9 +156,9 @@ std::string getJsonValue(const std::string& json, const std::string& key) {
         close_quote++;
     }
     if (close_quote >= json.length()) return "";
-    
+
     std::string val = json.substr(open_quote + 1, close_quote - open_quote - 1);
-    
+
     std::string clean_val = "";
     for (size_t i = 0; i < val.length(); ++i) {
         if (val[i] == '\\' && i + 1 < val.length()) {
@@ -185,7 +185,7 @@ std::vector<std::string> resolveAsset(const std::string& system, const std::stri
       if (FILE* f = fopen(local_path.c_str(), "r")) {
 	fclose(f);
 	paths.push_back(local_path);
-      }	
+      }
     }
     // the same with _[0-9]+
     if (fs::exists(custom_dir_path) && fs::is_directory(custom_dir_path)) {
@@ -198,12 +198,12 @@ std::vector<std::string> resolveAsset(const std::string& system, const std::stri
 	}
       }
     }
-    
+
     // returns if some custom images are found
     if(paths.size() > 0) {
       return paths;
     }
-    
+
     if (!es_val.empty()) {
         if (es_val.rfind("/userdata/", 0) == 0) {
             if (FILE* f = fopen(es_val.c_str(), "r")) {
@@ -262,7 +262,7 @@ std::vector<std::string> resolveSystemLogo(const std::string& system, const std:
 	}
       }
     }
-    
+
     // returns if some custom images are found
     if(paths.size() > 0) {
       return paths;
@@ -978,7 +978,7 @@ int main(int argc, char* argv[]) {
 
             if (!sys_fullname.empty()) tex_sys_fullname = createTextTexture(renderer, font_header, sys_fullname, whiteColor, (int)(winW * 0.9f), font_header_fallback);
             if (!game_name.empty()) tex_game_name = createTextTexture(renderer, font_header, game_name, whiteColor, (int)(winW * 0.9f), font_header_fallback);
-            
+
             int desc_wrap_width = (winW >= winH) ? (int)(winW * 0.4f * 0.90f) : (int)(winW * 0.80f);
             if (!game_desc.empty()) tex_game_desc = createTextTexture(renderer, font_desc, game_desc, whiteColor, desc_wrap_width, font_desc_fallback);
         }
@@ -1002,7 +1002,7 @@ int main(int argc, char* argv[]) {
                 SDL_Rect boundary = {0, 0, winW, winH};
                 renderHeaderText(renderer, tex_sys_fullname, boundary);
             }
-        } 
+        }
         else {
             if (g_current_theme == "backglass-boxart") {
                 if (!tex_game_thumbnail.frames.empty()) {
@@ -1013,7 +1013,7 @@ int main(int argc, char* argv[]) {
                     SDL_Rect boundary = {0, 0, winW, (int)(winH * 0.25f)};
                     renderHeaderText(renderer, tex_game_name, boundary);
                 }
-            } 
+            }
             else if (g_current_theme == "backglass-fanart") {
                 if (!tex_game_fanart.frames.empty()) {
                     SDL_Rect boundary = {0, 0, winW, winH};
@@ -1023,7 +1023,7 @@ int main(int argc, char* argv[]) {
                     SDL_Rect boundary = {0, 0, winW, (int)(winH * 0.25f)};
                     renderHeaderText(renderer, tex_game_name, boundary);
                 }
-            } 
+            }
             else if (g_current_theme == "backglass-image") {
                 if (!tex_game_image.frames.empty()) {
                     SDL_Rect boundary = {0, 0, winW, winH};
@@ -1033,7 +1033,7 @@ int main(int argc, char* argv[]) {
                     SDL_Rect boundary = {0, 0, winW, (int)(winH * 0.25f)};
                     renderHeaderText(renderer, tex_game_name, boundary);
                 }
-            } 
+            }
             else if (g_current_theme == "backglass-marquee") {
 	      if (!tex_game_marquee.frames.empty()) {
                     SDL_Rect boundary = {0, 0, winW, winH};
@@ -1043,7 +1043,7 @@ int main(int argc, char* argv[]) {
                     SDL_Rect boundary = {0, 0, winW, (int)(winH * 0.25f)};
                     renderHeaderText(renderer, tex_game_name, boundary);
                 }
-            } 
+            }
             else {
                 SDL_Rect topRect = {0, 0, winW, (int)(winH * 0.25f)};
                 if (!tex_game_marquee.frames.empty()) {
@@ -1071,7 +1071,7 @@ int main(int argc, char* argv[]) {
 
                         renderDescriptionText(renderer, tex_game_desc, descRect, elapsed_seconds);
                     }
-                } 
+                }
                 else {
                     SDL_Rect imgRect = {0, (int)(winH * 0.25f), winW, (int)(winH * 0.55f)};
                     if (!tex_game_image.frames.empty()) {

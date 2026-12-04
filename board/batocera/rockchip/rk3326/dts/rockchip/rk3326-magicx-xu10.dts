@@ -15,7 +15,7 @@
 / {
     model = "MagicX XU10";
     compatible = "magicx,xu10", "rockchip,rk3326";
-     
+
     aliases {
         mmc0 = &sdio;
         mmc1 = &sdmmc;
@@ -144,7 +144,7 @@
         /* required for XU10 */
         invert-absx;
         invert-absy;
-        
+
         /* gpio button auto repeat set value : default disable */
         /*
         autorepeat;
@@ -276,7 +276,7 @@
         voltage-min-design-microvolt = <3300000>;
 
         ocv-capacity-celsius = <20>;
-        ocv-capacity-table-0 =  
+        ocv-capacity-table-0 =
             <4046950 100>, <4001920 95>, <3967900 90>, <3940000 85>,
             <3910000 80>, <3870000 75>, <3830000 70>, <3790000 65>,
             <3750000 60>, <3720000 55>, <3690000 50>, <3650000 45>,
@@ -379,7 +379,7 @@
 			regulator-off-in-suspend;
 		};
 	};
-    
+
     vcc_host: vcc_host {
         compatible = "regulator-fixed";
         regulator-name = "vcc_host";
