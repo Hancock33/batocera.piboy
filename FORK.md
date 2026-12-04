@@ -52,7 +52,7 @@ Compared with upstream `bd14837d3e` (2026-12-03). The fork has 669 packages and 
 
 Built here: piboy4, x86_64, x86_64-lite, x86_wow64.
 
-Upstream boards with no config at the top level here: a3gen2, bcm2711, bcm2712, bcm2835, bcm2836, bcm2837, h3, h5, h6, h616, h700, jh7110, odroidxu4, qcs6490, rk3128, rk3288, rk3326, rk3328, rk3399, rk3562, rk3568, rk3576, rk3588-mainline, s812, s905, s905gen2, s905gen3, s922x, s9gen4, sdm845, sm4450, sm6115, sm8250, sm8550, sm8650, sm8750, t527, zen3.
+Upstream boards with no config at the top level here: a3gen2, bcm2711, bcm2712, bcm2835, bcm2836, bcm2837, h3, h5, h6, h616, h700, jh7110, odroidxu4, qcs6490, rk3128, rk3288, rk3326, rk3328, rk3399, rk3562, rk3568, rk3576, s812, s905, s905gen2, s905gen3, s922x, s9gen4, sdm845, sm4450, sm6115, sm8250, sm8550, sm8650, sm8750, t527, zen3.
 
 ## Packages only in this fork (95)
 

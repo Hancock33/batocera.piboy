@@ -167,12 +167,14 @@
 - Nvidia 580 Legacy driver to 580.196.07
 - Nvidia Open Production driver to 620.85.02
 - Picom to v13
-- Qualcomm QCS6490 device kernel updated to 7.3.5
-- Qualcomm SM4450 device kernel updated to 7.3.5
-- Qualcomm SM6115 device kernel updated to 7.3.5
-- Qualcomm SM8250 device kernel updated to 7.3.5
-- Qualcomm SM8550 device kernel updated to 7.3.5
-- Qualcomm SM8750 device kernel updated to 7.3.5
+- Qualcomm QCS6490 device kernel updated to 7.3.7
+- Qualcomm SDM845 device kernel updated to 7.3.7
+- Qualcomm SM4450 device kernel updated to 7.3.7
+- Qualcomm SM6115 device kernel updated to 7.3.7
+- Qualcomm SM8250 device kernel updated to 7.3.7
+- Qualcomm SM8550 device kernel updated to 7.3.7
+- Qualcomm SM8650 device kernel updated to 7.3.7
+- Qualcomm SM8750 device kernel updated to 7.3.7
 - Rockchip RK3562 device kernel updated to 7.3.5
 - Rockchip RK3588 mainline kernel updated to 7.3.5
 - Sound Open Firmware to 2026.09.2
