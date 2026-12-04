@@ -3,8 +3,8 @@
 # libretro-parallel-n64
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-LIBRETRO_PARALLEL_N64_VERSION = 6aab8d0827589e9aeca641e5bde257eb9b649ed1
+# Version: Commits on Dec 04, 2026
+LIBRETRO_PARALLEL_N64_VERSION = 3418e123ab265712d8009cd25b00ddeb252bb30e
 LIBRETRO_PARALLEL_N64_SITE = $(call github,libretro,parallel-n64,$(LIBRETRO_PARALLEL_N64_VERSION))
 LIBRETRO_PARALLEL_N64_LICENSE = GPL-2.0
 LIBRETRO_PARALLEL_N64_DEPENDENCIES += retroarch

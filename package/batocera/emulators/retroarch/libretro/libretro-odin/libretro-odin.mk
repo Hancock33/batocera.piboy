@@ -3,8 +3,8 @@
 # libretro-odin
 #
 ################################################################################
-# Version: Commits on Nov 26, 2026
-LIBRETRO_ODIN_VERSION = b7ab1f3469a5032ea22650039f37fcca697d62bf
+# Version: Commits on Dec 04, 2026
+LIBRETRO_ODIN_VERSION = 83729470a129ee775a9dd3d60dce916879467a06
 LIBRETRO_ODIN_SITE = https://github.com/WizzardSK/odin-libretro.git
 LIBRETRO_ODIN_SITE_METHOD = git
 LIBRETRO_ODIN_GIT_SUBMODULES = YES

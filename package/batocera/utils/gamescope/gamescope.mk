@@ -3,8 +3,8 @@
 # gamescope
 #
 ################################################################################
-# Version: Commits on Oct 23, 2026
-GAMESCOPE_VERSION = 3.17.0
+# Version: Commits on Dec 03, 2026
+GAMESCOPE_VERSION = 3.17.1
 GAMESCOPE_SITE = https://github.com/ValveSoftware/gamescope
 GAMESCOPE_SITE_METHOD = git
 GAMESCOPE_GIT_SUBMODULES = YES

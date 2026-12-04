@@ -3,8 +3,8 @@
 # libretro-dosbox-pure
 #
 ################################################################################
-# Version: Commits on Nov 07, 2026
-LIBRETRO_DOSBOX_PURE_VERSION = 9cccfa21cb117edf94fbcd1a26b2dee8b12db598
+# Version: Commits on Dec 04, 2026
+LIBRETRO_DOSBOX_PURE_VERSION = 50152c7aca3e70b5e891b3ebe036aaa925556a3e
 LIBRETRO_DOSBOX_PURE_SITE = https://codeberg.org/schelling/dosbox-pure.git
 LIBRETRO_DOSBOX_PURE_SITE_METHOD=git
 LIBRETRO_DOSBOX_PURE_LICENSE = GPL-2.0
