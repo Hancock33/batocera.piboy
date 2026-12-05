@@ -3,7 +3,7 @@
 # chromebook-ucm-conf
 #
 ################################################################################
-# Version: Commits on Sep 24, 2026
+# Version: Commits on Sept 24, 2026
 CHROMEBOOK_UCM_CONF_VERSION = 0.9
 CHROMEBOOK_UCM_CONF_BRANCH = standalone
 CHROMEBOOK_UCM_CONF_SITE = $(call github,WeirdTreeThing,alsa-ucm-conf-cros,$(CHROMEBOOK_UCM_CONF_VERSION))

@@ -3,8 +3,8 @@
 # libretro-tic80
 #
 ################################################################################
-# Version: Commits on Nov 29, 2026
-LIBRETRO_TIC80_VERSION = 9ebada57ed7556c1f49727ead56149981a4de5bd
+# Version: Commits on Dec 05, 2026
+LIBRETRO_TIC80_VERSION = 2427638db043fc5aac0f546741c2850d0d541f35
 LIBRETRO_TIC80_SITE = https://github.com/nesbox/TIC-80.git
 LIBRETRO_TIC80_SITE_METHOD = git
 LIBRETRO_TIC80_GIT_SUBMODULES = YES

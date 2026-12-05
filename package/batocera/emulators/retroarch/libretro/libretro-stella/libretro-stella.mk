@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 04, 2026
-LIBRETRO_STELLA_VERSION = 35fd4cc37dcc5a5c464756d529d3b9e8921b21e1
+LIBRETRO_STELLA_VERSION = 81d362f371bbb3300bf546e0013ba844b54a8492
 LIBRETRO_STELLA_SITE = $(call github,stella-emu,stella,$(LIBRETRO_STELLA_VERSION))
 LIBRETRO_STELLA_LICENSE = GPL-2.0
 LIBRETRO_STELLA_DEPENDENCIES += retroarch

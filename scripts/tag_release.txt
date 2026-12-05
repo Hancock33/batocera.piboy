@@ -13,6 +13,7 @@ box64.mk
 bstone.mk
 cabextract.mk
 cbindgen.mk
+chromebook-ucm-conf.mk
 corsixth.mk
 cxxopts.mk
 date.mk
@@ -54,6 +55,7 @@ openmohaa.mk
 openraven.mk
 openxr-sdk.mk
 ossp.mk
+pcsx2x6.mk
 pigpio-rpi.mk
 pironman5.mk
 plutosvg.mk

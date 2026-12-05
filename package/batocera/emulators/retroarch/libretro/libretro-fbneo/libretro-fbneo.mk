@@ -3,8 +3,8 @@
 # libretro-fbneo
 #
 ################################################################################
-# Version: Commits on Dec 04, 2026
-LIBRETRO_FBNEO_VERSION = 9792e0b0f10e985299278fd772f3b4425b9ed8dd
+# Version: Commits on Dec 05, 2026
+LIBRETRO_FBNEO_VERSION = 20b552525a5f7993d5257f36d55e55f3f09a5dde
 LIBRETRO_FBNEO_SITE = $(call github,libretro,FBNeo,$(LIBRETRO_FBNEO_VERSION))
 LIBRETRO_FBNEO_LICENSE = Non-commercial
 LIBRETRO_FBNEO_DEPENDENCIES += retroarch

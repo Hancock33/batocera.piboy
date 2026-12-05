@@ -7,7 +7,6 @@ broadcom-bt-firmware.mk
 btop.mk
 cargs.mk
 cdogs.mk
-chromebook-ucm-conf.mk
 clk.mk
 cpp-ipc.mk
 d7vk.mk
@@ -47,7 +46,6 @@ nv-codec-headers.mk
 opengoal.mk
 openmsx.mk
 pcsx2.mk
-pcsx2x6.mk
 picom.mk
 pysdl2.mk
 pysdl3.mk
