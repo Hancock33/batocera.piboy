@@ -52,6 +52,9 @@ Emulators|[retroarch](http://github.com/libretro/RetroArch)|ab21aa828c2c326e2dc2
 Engines|[libaltsound](http://github.com/vpinball/libaltsound)|602c0a71e25ec73f738a6de9558ab0e17651e647|Dec 05, 2026
 Engines|[libpinmame](http://github.com/vpinball/pinmame)|7c4eca0a7ef75487db2ab1e5339e9ad863fb396d|Dec 05, 2026
 Engines|[vpinball](http://github.com/vpinball/vpinball)|b05e6401450b7a01c782bcf6949f322d3a4f5b27|Dec 05, 2026
+Gpu|[glslang](http://github.com/KhronosGroup/glslang)|N/A|Dec 05, 2026
+Gpu|[vulkan-utility-libraries](https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git)|N/A|Dec 05, 2026
+Gpu|[vulkan-validationlayers](https://github.com/KhronosGroup/Vulkan-ValidationLayers.git)|N/A|Dec 05, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|605f0d717472fd124fae9f8ee22f69541ac6865f|Dec 05, 2026
 Ports|[cs16-client](https://github.com/FWGS/cs16-client.git)|1f261dc26bcb87d2bd7b5a952fe717b9b918621c|Dec 05, 2026
 Emulators|[libretro-armsx2](https://github.com/ARMSX2/ARMSX2.git)|3.0.2|Dec 05, 2026
@@ -210,7 +213,6 @@ Emulators|[libretro-virtualjaguar](http://github.com/libretro/virtualjaguar-libr
 Boot|[batocera-rkbin](https://github.com/batocera-linux/batocera-rkbin.git)|290e719c708f17f36b5a13a4c620e7cda0f1ac46|Nov 18, 2026
 Network|[bcmdhd](http://github.com/armbian/bcmdhd-dkms)|3b12c096d0fc2e6363920e80ec6ba71618e7cd29|Nov 18, 2026
 Utils|[clevis](http://github.com/latchset/clevis)|dcabb67e3d8ce3d09980005af541d844b32bd84b|Nov 18, 2026
-Gpu|[vulkan-validationlayers](https://github.com/KhronosGroup/Vulkan-ValidationLayers.git)|b909e01359469b1bf26ba8b538900dd420c57c93|Nov 18, 2026
 Libraries|[batocera-luajit](http://github.com/openresty/luajit2)|v2.1-20261117|Nov 17, 2026
 Ports|[stuntcar](http://github.com/ptitSeb/stuntcarremake)|c56327db5685c2ae63ea3c73d64ef100183b9359|Nov 17, 2026
 Emulators|[libretro-beetle-saturn](http://github.com/libretro/beetle-saturn-libretro)|7126d65b83b65b4316736434ecca2f5ff4f1a3dd|Nov 17, 2026
@@ -256,7 +258,6 @@ Controllers|[xpad-noone](http://github.com/forkymcforkface/xpad-noone)|bc5faaaa7
 Network|[aic8800](http://github.com/radxa-pkg/aic8800)|5.0+git20260123.5f7be68d-11|Nov 09, 2026
 Ports|[avp](http://github.com/atsb/NakedAVP)|3492a6823b5889c29bd769ba45d82008d6593a18|Nov 09, 2026
 Emulators|[retroarch-assets](http://github.com/libretro/retroarch-assets)|8c918e2872482139273374ef4cc6c7aff34d7585|Nov 09, 2026
-Gpu|[glslang](http://github.com/KhronosGroup/glslang)|b411a8fb8aa0f6ee727df17f3f8eafb3eb85ba9e|Nov 09, 2026
 Emulators|[libretro-panda3ds](https://github.com/wheremyfoodat/Panda3DS.git)|b18e6586a56b4d35ac0953be6359beed93586dfe|Nov 09, 2026
 Emulators|[libretro-vice](http://github.com/sonninnos/libretro-vice)|76cde0b2cc4e52106618f2cc5d9d1112d9205c89|Nov 09, 2026
 Audio|[munt](http://github.com/munt/munt)|libmt32emu_2_8_6|Nov 08, 2026
@@ -275,7 +276,6 @@ Emulators|[mupen64plus-audio-sdl](http://github.com/mupen64plus/mupen64plus-audi
 Emulators|[mupen64plus-video-glide64mk2](http://github.com/mupen64plus/mupen64plus-video-glide64mk2)|3d323245282e146c488fba2ecbabb4b89a060c26|Nov 06, 2026
 Engines|[libframeutil](http://github.com/ppuc/libframeutil)|aa2a26dc8e852cff710e398d50cd8574460e6c5f|Nov 06, 2026
 Engines|[libvni](http://github.com/PPUC/libvni)|c878f7dbfd9e9cec33bcbf0e896f1188a01933b8|Nov 06, 2026
-Gpu|[vulkan-utility-libraries](https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git)|5a873d3b75d38ef6a0833589ce3603d63f3f6a9c|Nov 06, 2026
 Emulators|[libretro-gp32emu](http://github.com/gameblabla/gp32emu)|6e5091f115fb1976f128a9696f59b2e421eb62b0|Nov 04, 2026
 Ports|[theforceengine](http://github.com/TheForceEngine/TheForceEngine)|v.1.30.000|Nov 03, 2026
 Libraries|[nghttp3](https://github.com/ngtcp2/nghttp3.git)|v1.19.0|Nov 02, 2026

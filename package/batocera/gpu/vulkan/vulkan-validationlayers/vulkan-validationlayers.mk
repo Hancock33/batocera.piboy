@@ -3,9 +3,8 @@
 # vulkan-validationlayers
 #
 ################################################################################
-# Version: Commits on Nov 18, 2026
-VULKAN_VALIDATIONLAYERS_VERSION = b909e01359469b1bf26ba8b538900dd420c57c93
-VULKAN_VALIDATIONLAYERS_BRANCH = vulkan-tmp-1.4.368
+# Version: Commits on Dec 05, 2026
+VULKAN_VALIDATIONLAYERS_VERSION = v1.4.370
 VULKAN_VALIDATIONLAYERS_SITE = https://github.com/KhronosGroup/Vulkan-ValidationLayers.git
 VULKAN_VALIDATIONLAYERS_SITE_METHOD = git
 VULKAN_VALIDATIONLAYERS_LICENSE = Apache-2.0
