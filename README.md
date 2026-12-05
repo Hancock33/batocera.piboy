@@ -48,6 +48,7 @@ Engines|[tic80](https://github.com/nesbox/TIC-80.git)|2427638db043fc5aac0f546741
 Libraries|[gamenetworkingsockets](https://github.com/ValveSoftware/GameNetworkingSockets)|27706bd740db333167f4c6b7f7bf7723479f8aaa|Dec 05, 2026
 Ports|[omf2097](http://github.com/omf2097/openomf)|1bb6c021ed287a012522e144eb5a9ba53f98a68e|Dec 05, 2026
 Ports|[supertux2](https://github.com/SuperTux/supertux.git)|4b5a83a7b55bcd161451b29004296ca1352bcfb6|Dec 05, 2026
+Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|12.0rc1|Dec 05, 2026
 Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261205|Dec 05, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|cfad81cb6b5afbef8388b2b382440fac528b1204|Dec 05, 2026
 Engines|[libaltsound](http://github.com/vpinball/libaltsound)|602c0a71e25ec73f738a6de9558ab0e17651e647|Dec 05, 2026
@@ -157,7 +158,6 @@ Emulators|[opencdi](http://github.com/sigsantilio/opencdi)|v0.4.3|Nov 28, 2026
 Libraries|[libchdr](http://github.com/rtissera/libchdr)|72db197125ab29f1ef3bec4066884ec0e10851c8|Nov 28, 2026
 Libraries|[libgme](http://github.com/libgme/game-music-emu)|0.6.6|Nov 28, 2026
 Utils|[fastfetch](http://github.com/fastfetch-cli/fastfetch)|2.72.0|Nov 28, 2026
-Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|11.23|Nov 28, 2026
 Engines|[easyrpg-player](http://github.com/EasyRPG/Player)|f7dc476f919752f01b6e80424e09d012e8ea844b|Nov 28, 2026
 Engines|[libwinevbs](http://github.com/vpinball/libwinevbs)|47d6341ecb9e6e78ee0a8bdfa22b253a111a4345|Nov 28, 2026
 Emulators|[libretro-anygm](http://github.com/retrodiv/AnyGM-libretro)|959649bd1849c39c3641c5d04da9272629785818|Nov 28, 2026
