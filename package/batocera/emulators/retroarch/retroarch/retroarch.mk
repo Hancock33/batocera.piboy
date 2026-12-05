@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 05, 2026
-RETROARCH_VERSION = cfad81cb6b5afbef8388b2b382440fac528b1204
+RETROARCH_VERSION = db91ddd2305ce1d8fa4600816365c55ca7a8e022
 RETROARCH_SITE = $(call github,libretro,RetroArch,$(RETROARCH_VERSION))
 RETROARCH_LICENSE = GPL-3.0+
 RETROARCH_DEPENDENCIES = host-pkgconf dejavu retroarch-assets flac noto-cjk-fonts \
