@@ -95,6 +95,7 @@ Looks|[odin-bezels](https://github.com/Tovarichtch/Odin/releases)|v0.1.2|Dec 03,
 Ports|[box64](http://github.com/ptitseb/box64)|v0.4.5-2|Dec 03, 2026
 Ports|[etlegacy](https://github.com/etlegacy/etlegacy.git)|3d04da06a2dafe9865073f6302afb6180f6d2e60|Dec 03, 2026
 Utils|[gamescope](https://github.com/ValveSoftware/gamescope)|3.17.1|Dec 03, 2026
+Wine|[wine-proton](http://github.com/CachyOS/wine-cachyos)|cachyos-11.0-20261203-proton-dev|Dec 03, 2026
 Controllers|[sdl2-gamecontrollerdb](http://github.com/mdqinc/SDL_GameControllerDB)|7593c5fe37f730b9a0dba7f60e1cb2d22ee6e4de|Dec 03, 2026
 Emulators|[mupen64plus-core](http://github.com/mupen64plus/mupen64plus-core)|f215da56a150683005813e6795ed473a4d45bf2f|Dec 03, 2026
 Engines|[bgfx](https://github.com/bkaradzic/bgfx.cmake.git)|v1.173.9671-623|Dec 03, 2026
@@ -129,7 +130,6 @@ Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46467|Dec 01, 2026
 Ports|[openjk](http://github.com/JACoders/OpenJK)|e0d2d8ed1901bd274dfff43bfd8ec293e069714b|Dec 01, 2026
 Ports|[openjkdf2](https://github.com/shinyquagsire23/OpenJKDF2.git)|81a6de8995cadee99e9be2239bc099c83798ea18|Dec 01, 2026
 Ports|[taradino](http://github.com/fabiangreffrath/taradino)|f549423e1337d8aa0eb98f6dd7c065f68d6195c1|Dec 01, 2026
-Wine|[wine-proton](http://github.com/CachyOS/wine-cachyos)|cachyos-11.0-20261201-proton-dev|Dec 01, 2026
 Emulators|[libretro-geolith](http://github.com/libretro/geolith-libretro)|b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43|Dec 01, 2026
 Emulators|[libretro-nuance](https://github.com/andkrau/NuanceResurrection.git)|7879c6bb2fa9e6a956cdb54802d18d8859c6cb3e|Dec 01, 2026
 Emulators|[libretro-pcsx](http://github.com/libretro/pcsx_rearmed)|921faa093e588c892d702b96419af2196f3d08dc|Dec 01, 2026
