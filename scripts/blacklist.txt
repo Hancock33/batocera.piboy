@@ -6,6 +6,7 @@ firmware-orangepi.mk
 firmware-radxa-rkwifibt.mk
 firmware-rk3588.mk
 gamescope.mk
+glslang.mk
 jstest2.mk
 kodi-audiodecoder-openmpt.mk
 libaltsound.mk
@@ -25,5 +26,7 @@ openxr-sdk.mk
 shader-slang.mk
 sockpp.mk
 vpinball.mk
+vulkan-utility-libraries.mk
+vulkan-validationlayers.mk
 wine-proton.mk
 wine-x86.mk

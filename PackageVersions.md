@@ -207,7 +207,7 @@ Emulators|[libretro-pokemini](http://github.com/libretro/PokeMini)|132111b763435
 Emulators|[libretro-ppsspp](https://github.com/hrydgard/ppsspp.git)|ad7d2994573f1778f20d14fb0f503e4a87c9015d|Dec 05, 2026
 Emulators|[libretro-prboom](http://github.com/libretro/libretro-prboom)|ab781e69a8bdb1e8b086df960b09a786f69850f1|Nov 22, 2026
 Emulators|[libretro-prosystem](http://github.com/libretro/prosystem-libretro)|8a88014287c7a01cd568067e5a557d0a2b2a051f|Aug 22, 2026
-Emulators|[libretro-ps2](https://github.com/libretro/parallel-ps2.git)|868307a28ae615b64cf451f9f3550919c88bc235|Dec 05, 2026
+Emulators|[libretro-ps2](https://github.com/libretro/parallel-ps2.git)|e4f4c7beecb29a570e06428a87f7b47c6b11bfd2|Dec 05, 2026
 Emulators|[libretro-puae](http://github.com/sonninnos/libretro-uae)|f239f06419b39829881cd3b4d4511ea4a54df4a3|Dec 02, 2026
 Emulators|[libretro-puae2021](http://github.com/sonninnos/libretro-uae)|80a612b323d55d68fac818a5e147606585ea942a|Dec 02, 2026
 Emulators|[libretro-px68k](http://github.com/libretro/px68k-libretro)|1eb9c3f469b85f7d3560bf5aa8c65f7ebcc25084|Dec 04, 2026
@@ -275,7 +275,7 @@ Emulators|[pcsx2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6.git)|v0.2.24|D
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|ad7d2994573f1778f20d14fb0f503e4a87c9015d|Dec 05, 2026
 Emulators|[redream](https://redream.io/download)|1.5.0-1240-gc41f7f2|Aug 31, 2026
 Emulators|[retroarch-assets](http://github.com/libretro/retroarch-assets)|8c918e2872482139273374ef4cc6c7aff34d7585|Nov 09, 2026
-Emulators|[retroarch](http://github.com/libretro/RetroArch)|ab21aa828c2c326e2dc25aef7ee4efb93dbc7812|Dec 05, 2026
+Emulators|[retroarch](http://github.com/libretro/RetroArch)|cfad81cb6b5afbef8388b2b382440fac528b1204|Dec 05, 2026
 Emulators|[retrocrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC/releases)|20260927|Sept 27, 2026
 Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|ee50b804ac62483b452daa1e6df80ffed1e72c99|Dec 05, 2026
 Emulators|[ryujinx](https://git.ryujinx.app/projects/Kenji-NX.git)|a6a641ada215837297e7170c91c6b4e8275574c6|Nov 20, 2026
@@ -287,11 +287,11 @@ Emulators|[sugarbox](https://github.com/Tom1975/SugarboxV2.git)|8a33ff7602b87d0f
 Emulators|[touchhle](https://github.com/touchHLE/touchHLE.git)|ca1de89c578e79746f33c1332e28efd106c334ba|Oct 13, 2026
 Emulators|[tsugaru](http://github.com/captainys/TOWNSEMU)|1ca4ec4f05cc55458e0d4a7a661559af9b068529|Oct 31, 2026
 Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46467|Dec 01, 2026
-Emulators|[vita3k](https://github.com/vita3k/vita3k)|6f2f591b0f452f3c785b881b0fc3cc3ecb2d28e3|Dec 01, 2026
+Emulators|[vita3k](https://github.com/vita3k/vita3k)|0e4b129abeadba4d18445ce30dd420e2ffdcf25b|Dec 02, 2026
 Emulators|[x16emu](http://github.com/X16Community/x16-emulator)|r49|Nov 19, 2025
 Emulators|[xemu-chihiro](https://github.com/Tovarichtch/xemu.git)|e66fe47cdaa781966ffd9a7112200ade04c1a531|Oct 03, 2026
 Emulators|[xemu](https://github.com/xemu-project/xemu.git)|04ff7fb4a750496e311498550bfb8ce5f54b7534|Dec 04, 2026
-Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|dc137beaef89f68f3a97db5ec846792c25c07118|Dec 04, 2026
+Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|5f9aa80c56af81cd2764ee219b0dff2fcd6ed26d|Dec 05, 2026
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
 Emulators|[yabasanshiro](https://github.com/Hancock33/yabause.git)|bdbede9fca8ca77693f2e1c51c61d3511282585f|May 21, 2024
 Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.1|Oct 18, 2026
@@ -325,7 +325,7 @@ Engines|[sockpp](http://github.com/fpagliughi/sockpp)|v1.0.0|Dec 17, 2023
 Engines|[solarus-engine](http://gitlab.com/solarus-games/solarus)|v2.1.4|Sept 08, 2026
 Engines|[thextech](https://github.com/TheXTech/TheXTech)|v1.7.4.2-hotfix|Oct 25, 2026
 Engines|[tic80](https://github.com/nesbox/TIC-80.git)|2427638db043fc5aac0f546741c2850d0d541f35|Dec 05, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|b05e6401450b7a01c782bcf6949f322d3a4f5b27|Dec 05, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|0d58394d606bcd26a41e48ee159c260cffe60997|Dec 05, 2026
 Firmwares|[alllinuxfirmwares](https://www.kernel.org/pub/linux/kernel/firmware)|20261124|Nov 24, 2026
 Firmwares|[broadcom-bt-firmware](https://github.com/winterheart/broadcom-bt-firmware.git)|v12.0.1.1105_p5|Jul 29, 2026
 Firmwares|[extralinuxfirmwares](http://github.com/batocera-linux/extralinuxfirmwares)|e9c1d95f2d707ddd7bb0ef9e4711914de3cb60c2|May 10, 2024
@@ -340,7 +340,7 @@ Firmwares|[rpi-utils](http://github.com/raspberrypi/utils)|5c4dd6550911b84b9c585
 Firmwares|[sound-open-firmware](https://github.com/thesofproject/sof-bin/releases)|v2026.09.2|Oct 07, 2026
 Firmwares|[wave511-firmware](https://github.com/starfive-tech/buildroot/raw/)|7dd07bb55ed4f4f1507b4f2d0b1e95d39d94c0f2|Feb 17, 2022
 Gpu|[gl4es](http://github.com/ptitSeb/gl4es)|8b1a3da5d2331d0f88b70be25963182d46eed857|Nov 11, 2026
-Gpu|[glslang](http://github.com/KhronosGroup/glslang)|N/A|Dec 05, 2026
+Gpu|[glslang](http://github.com/KhronosGroup/glslang)|16.7.0|Dec 05, 2026
 Gpu|[gtk-layer-shell](http://github.com/wmww/gtk-layer-shell)|v0.10.1|Apr 04, 2026
 Gpu|[mali-g31-gbm](https://github.com/batocera-linux/rockchip-packages/releases)|329dbf63042ad9c736997348a46db5b5b2f799e5|Mar 03, 2022
 Gpu|[mali-G52](http://github.com/rtissera/a311d2-mali-g52)|6ab9d7ce7a991f997460697013fc54029fcac681|Aug 13, 2023
@@ -355,8 +355,8 @@ Gpu|[rockchip-rga](http://github.com/JeffyCN/mirrors)|57a1067a246c71fa6c9a355d16
 Gpu|[shaderc](http://github.com/google/shaderc)|v2026.5|Dec 03, 2026
 Gpu|[spirv-cross](http://github.com/KhronosGroup/SPIRV-Cross)|41c2648c7d1d45b9c97922af2f6ad75e26802c29|Dec 04, 2026
 Gpu|[stenzek-shaderc](http://github.com/stenzek/shaderc)|4984f691acbbb22d5b11b786330c4b6e6c4a9820|Oct 09, 2026
-Gpu|[vulkan-utility-libraries](https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git)|N/A|Dec 05, 2026
-Gpu|[vulkan-validationlayers](https://github.com/KhronosGroup/Vulkan-ValidationLayers.git)|N/A|Dec 05, 2026
+Gpu|[vulkan-utility-libraries](https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git)|v1.4.370|Dec 05, 2026
+Gpu|[vulkan-validationlayers](https://github.com/KhronosGroup/Vulkan-ValidationLayers.git)|v1.4.370|Dec 05, 2026
 Hardware|[ayaneo-platform](http://github.com/ShadowBlip/ayaneo-platform)|v0.3.5|Feb 09, 2026
 Hardware|[ayn-platform](http://github.com/ShadowBlip/ayn-platform)|9813128ddac097f8e11a92d64b33de7b70154989|Sept 16, 2024
 Hardware|[deskpipro-case](http://github.com/DeskPi-Team/deskpi)|1bdde078c395478f75737775104babe542f44e7d|Jun 30, 2026
