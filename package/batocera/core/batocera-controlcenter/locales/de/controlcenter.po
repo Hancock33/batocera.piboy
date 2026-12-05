@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: controlcenter\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-02 21:32+0000\n"
-"PO-Revision-Date: 2026-11-26 13:07+0000\n"
+"PO-Revision-Date: 2026-11-30 20:43+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -25,7 +25,7 @@ msgid "5 sec"
 msgstr "5 Sek."
 
 msgid "Achievements"
-msgstr ""
+msgstr "Errungenschaften"
 
 msgid "Audio Output"
 msgstr "Audioausgabe"
@@ -52,7 +52,7 @@ msgid "Bright -"
 msgstr "Helligkeit -"
 
 msgid "Brightness"
-msgstr ""
+msgstr "Helligkeit"
 
 msgid "CPU"
 msgstr "CPU"
@@ -67,7 +67,7 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 msgid "Capture"
-msgstr ""
+msgstr "Aufnahme"
 
 msgid "Close"
 msgstr "Schließen"
@@ -79,28 +79,28 @@ msgid "Control center screen"
 msgstr "Control-Center-Bildschirm"
 
 msgid "Duration"
-msgstr ""
+msgstr "Dauer"
 
 msgid "FSR"
-msgstr ""
+msgstr "FSR"
 
 msgid "Fan"
-msgstr ""
+msgstr "Lüfter"
 
 msgid "Fan +"
-msgstr ""
+msgstr "Lüfter +"
 
 msgid "Fan -"
-msgstr ""
+msgstr "Lüfter -"
 
 msgid "Fill"
-msgstr ""
+msgstr "Ausfüllen"
 
 msgid "Fit"
-msgstr ""
+msgstr "Einpassen"
 
 msgid "Frame Rate Limit"
-msgstr ""
+msgstr "Bildratenlimit"
 
 msgid "Free data storage:"
 msgstr "Freier Speicherplatz:"
@@ -112,7 +112,7 @@ msgid "Game"
 msgstr "Spiel"
 
 msgid "Gamescope"
-msgstr ""
+msgstr "Gamescope"
 
 msgid "Gun"
 msgstr "Pistole"
@@ -120,7 +120,16 @@ msgstr "Pistole"
 msgid "Immediately (with Control Center)"
 msgstr "Sofort (mit Control Center)"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
+msgstr "Ganzzahlig"
+
+msgid "Keep Playing In Games"
 msgstr ""
 
 msgid "Kill emulator?"
@@ -130,13 +139,13 @@ msgid "Kill it!"
 msgstr "Beenden!"
 
 msgid "Last clip"
-msgstr ""
+msgstr "Letzter Videoclip"
 
 msgid "Last shot"
-msgstr ""
+msgstr "Letzter Screenshot"
 
 msgid "Linear"
-msgstr ""
+msgstr "Linear"
 
 msgid "Load state"
 msgstr "Speicherstand laden"
@@ -159,14 +168,29 @@ msgstr "Bildschirm"
 msgid "Mouse Pointer"
 msgstr "Mauszeiger"
 
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
+msgstr ""
+
 msgid "Mute Sound"
 msgstr "Ton stummschalten"
 
 msgid "NIS"
-msgstr ""
+msgstr "NIS"
 
 msgid "Nearest"
-msgstr ""
+msgstr "Nächster Pixel"
 
 msgid "Network"
 msgstr "Netzwerk"
@@ -190,22 +214,22 @@ msgid "ON"
 msgstr "AN"
 
 msgid "On battery"
-msgstr ""
+msgstr "Akkubetrieb"
 
 msgid "On battery +"
-msgstr ""
+msgstr "Akkubetrieb +"
 
 msgid "On battery -"
-msgstr ""
+msgstr "Akkubetrieb -"
 
 msgid "On charger"
-msgstr ""
+msgstr "Netzbetrieb"
 
 msgid "On charger +"
-msgstr ""
+msgstr "Netzbetrieb +"
 
 msgid "On charger -"
-msgstr ""
+msgstr "Netzbetrieb -"
 
 msgid "Outputs"
 msgstr "Ausgänge"
@@ -214,10 +238,10 @@ msgid "Pause game"
 msgstr "Spiel pausieren"
 
 msgid "Performance"
-msgstr ""
+msgstr "Leistung"
 
 msgid "Pixel"
-msgstr ""
+msgstr "Pixel"
 
 msgid "Plane Mode"
 msgstr "Flugmodus"
@@ -226,16 +250,19 @@ msgid "Plane mode"
 msgstr "Flugmodus"
 
 msgid "Platform Profile"
+msgstr "Plattformprofil"
+
+msgid "Playlist"
 msgstr ""
 
 msgid "Power Mode"
 msgstr "Strom-Modus"
 
 msgid "Power Mode +"
-msgstr ""
+msgstr "Energiemodus +"
 
 msgid "Power Mode -"
-msgstr ""
+msgstr "Energiemodus -"
 
 msgid "Previous"
 msgstr "Zurück"
@@ -244,7 +271,7 @@ msgid "Primary"
 msgstr "Primär"
 
 msgid "Progress"
-msgstr ""
+msgstr "Fortschritt"
 
 msgid "Quality"
 msgstr "Qualität"
@@ -259,7 +286,7 @@ msgid "Record All Screens"
 msgstr "Alle Bildschirme aufnehmen"
 
 msgid "Recording"
-msgstr ""
+msgstr "Aufnahme"
 
 msgid "Reset game"
 msgstr "Spiel zurücksetzen"
@@ -268,25 +295,25 @@ msgid "Resolution:"
 msgstr "Auflösung:"
 
 msgid "SGSR"
-msgstr ""
+msgstr "SGSR"
 
 msgid "Save States"
-msgstr ""
+msgstr "Speicherstände"
 
 msgid "Save for system"
-msgstr ""
+msgstr "Für dieses System speichern"
 
 msgid "Save for this game"
-msgstr ""
+msgstr "Für dieses Spiel speichern"
 
 msgid "Save new state"
-msgstr ""
+msgstr "Neuen Speicherstand erstellen"
 
 msgid "Save state"
 msgstr "Speicherstand speichern"
 
 msgid "Scaling"
-msgstr ""
+msgstr "Skalierung"
 
 msgid "Screenshot"
 msgstr "Screenshot"
@@ -298,19 +325,22 @@ msgid "Select"
 msgstr "Auswählen"
 
 msgid "Sharpness"
-msgstr ""
+msgstr "Schärfe"
 
 msgid "Sharpness +"
-msgstr ""
+msgstr "Schärfe +"
 
 msgid "Sharpness -"
+msgstr "Schärfe -"
+
+msgid "Source"
 msgstr ""
 
 msgid "Storage"
-msgstr ""
+msgstr "Speicherplatz"
 
 msgid "Stretch"
-msgstr ""
+msgstr "Strecken"
 
 msgid "System"
 msgstr "System"
@@ -319,16 +349,16 @@ msgid "System (Default)"
 msgstr "System (Standard)"
 
 msgid "System + Mic"
-msgstr ""
+msgstr "System + Mikrofon"
 
 msgid "TDP"
-msgstr ""
+msgstr "TDP"
 
 msgid "TDP +"
-msgstr ""
+msgstr "TDP +"
 
 msgid "TDP -"
-msgstr ""
+msgstr "TDP -"
 
 msgid "Take screenshot"
 msgstr "Screenshot aufnehmen"
@@ -342,8 +372,11 @@ msgstr "Umschalten"
 msgid "Touch keyboard"
 msgstr "Bildschirmtastatur"
 
-msgid "Upscale Filter"
+msgid "Up Next"
 msgstr ""
+
+msgid "Upscale Filter"
+msgstr "Hochskalierungsfilter"
 
 msgid "Vol +"
 msgstr "Vol +"
@@ -352,34 +385,7 @@ msgid "Vol -"
 msgstr "Vol -"
 
 msgid "Volume"
-msgstr ""
+msgstr "Lautstärke"
 
 msgid "Wi-Fi"
 msgstr "WLAN"
-
-#~ msgid "Balanced"
-#~ msgstr "Ausgeglichen"
-
-#~ msgid "Default"
-#~ msgstr "Standard"
-
-#~ msgid "High Perf"
-#~ msgstr "Hohe Leistung"
-
-#~ msgid "Saver"
-#~ msgstr "Sparmodus"
-
-#~ msgid "AC"
-#~ msgstr "AC"
-
-#~ msgid "Auto"
-#~ msgstr "Automatisch"
-
-#~ msgid "BCC screen"
-#~ msgstr "BCC-Bildschirm"
-
-#~ msgid "Stuck emulator?"
-#~ msgstr "Emulator hängt?"
-
-#~ msgid "Video Output"
-#~ msgstr "Videoausgabe"

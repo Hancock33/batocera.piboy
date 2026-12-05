@@ -3,14 +3,13 @@ msgstr ""
 "Project-Id-Version: controlcenter\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
-"Last-Translator: Real Ceday <realceday@hotmail.com>\n"
+"Last-Translator: RealCeday <realceday@hotmail.com>\n"
 "Language-Team: \n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.6\n"
 
 msgid "10 sec"
 msgstr "10 sn"
@@ -64,7 +63,7 @@ msgid "Cancel"
 msgstr "İptal"
 
 msgid "Capture"
-msgstr ""
+msgstr "Ekranı yakala"
 
 msgid "Close"
 msgstr "Kapat"
@@ -76,7 +75,7 @@ msgid "Control center screen"
 msgstr "Kontrol merkezi ekranı"
 
 msgid "Duration"
-msgstr ""
+msgstr "Süre"
 
 msgid "FSR"
 msgstr "FSR"
@@ -117,8 +116,17 @@ msgstr "Silah"
 msgid "Immediately (with Control Center)"
 msgstr "Hemen (Kontrol Merkezi ile)"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
 msgstr "Tamsayı"
+
+msgid "Keep Playing In Games"
+msgstr ""
 
 msgid "Kill emulator?"
 msgstr "Emülatörü sonlandır?"
@@ -127,10 +135,10 @@ msgid "Kill it!"
 msgstr "Sonlandır!"
 
 msgid "Last clip"
-msgstr ""
+msgstr "Son klip"
 
 msgid "Last shot"
-msgstr ""
+msgstr "Son atış"
 
 msgid "Linear"
 msgstr "Doğrusal"
@@ -155,6 +163,21 @@ msgstr "Monitör"
 
 msgid "Mouse Pointer"
 msgstr "Fare İmleci"
+
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
+msgstr ""
 
 msgid "Mute Sound"
 msgstr "Sesi Kapat"
@@ -225,6 +248,9 @@ msgstr "Uçak modu"
 msgid "Platform Profile"
 msgstr "Platform Profili"
 
+msgid "Playlist"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Güç Modu"
 
@@ -256,7 +282,7 @@ msgid "Record All Screens"
 msgstr "Tüm Ekranları Kaydet"
 
 msgid "Recording"
-msgstr ""
+msgstr "Kayıt yapılıyor"
 
 msgid "Reset game"
 msgstr "Oyunu sıfırla"
@@ -303,8 +329,11 @@ msgstr "Keskinlik +"
 msgid "Sharpness -"
 msgstr "Keskinlik -"
 
-msgid "Storage"
+msgid "Source"
 msgstr ""
+
+msgid "Storage"
+msgstr "Depolama"
 
 msgid "Stretch"
 msgstr "Uzat"
@@ -316,7 +345,7 @@ msgid "System (Default)"
 msgstr "Sistem (Varsayılan)"
 
 msgid "System + Mic"
-msgstr ""
+msgstr "Sistem + Mikrofon"
 
 msgid "TDP"
 msgstr "TDP"
@@ -339,6 +368,9 @@ msgstr "Geçiş yap"
 msgid "Touch keyboard"
 msgstr "Dokunmatik klavye"
 
+msgid "Up Next"
+msgstr ""
+
 msgid "Upscale Filter"
 msgstr "Ölçekleme Filtresi"
 
@@ -353,39 +385,3 @@ msgstr "Ses Düzeyi"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
-
-#~ msgid "Balanced"
-#~ msgstr "Dengeli"
-
-#~ msgid "Default"
-#~ msgstr "Varsayılan"
-
-#~ msgid "High Perf"
-#~ msgstr "Yüksek Performans"
-
-#~ msgid "Saver"
-#~ msgstr "Tasarruf"
-
-#~ msgid "AC"
-#~ msgstr "AC"
-
-#~ msgid "Auto"
-#~ msgstr "Otomatik"
-
-#~ msgid "BCC screen"
-#~ msgstr "BCC ekranı"
-
-#~ msgid "Stuck emulator?"
-#~ msgstr "Emülatör takıldı mı?"
-
-#~ msgid "Video Output"
-#~ msgstr "Video Çıkışı"
-
-#~ msgid "Temp:"
-#~ msgstr "Sıcaklık:"
-
-#~ msgid "Sound & Power"
-#~ msgstr "Ses & Güç"
-
-#~ msgid "RetroAchievements"
-#~ msgstr "RetroBaşarılar"

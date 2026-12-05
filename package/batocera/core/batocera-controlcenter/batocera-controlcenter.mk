@@ -18,6 +18,7 @@ define BATOCERA_CONTROLCENTER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/controlcenter $(BATOCERA_CONTROLCENTER_PKGDIR)/images/bato-record.gif $(BATOCERA_CONTROLCENTER_PKGDIR)/controlcenter.xml
 	$(INSTALL) -D -m 0755 $(BATOCERA_CONTROLCENTER_PKGDIR)/batocera-controlcenter-toogle.sh $(TARGET_DIR)/usr/bin/batocera-controlcenter
 	$(INSTALL) -D -m 0755 $(BATOCERA_CONTROLCENTER_PKGDIR)/batocera-controlcenter-play-time.sh $(TARGET_DIR)/usr/bin/batocera-controlcenter-play-time
+	$(INSTALL) -D -m 0755 $(BATOCERA_CONTROLCENTER_PKGDIR)/batocera-controlcenter-music.sh $(TARGET_DIR)/usr/bin/batocera-music
 	$(INSTALL) -D -m 0644 $(BATOCERA_CONTROLCENTER_PKGDIR)/ra-icon.png $(TARGET_DIR)/usr/share/batocera/controlcenter/resources/ra-icon.png
 	# install translations
 	$(BATOCERA_CONTROLCENTER_PKGDIR)/updatepo.sh build $(BATOCERA_CONTROLCENTER_PKGDIR)/locales $(TARGET_DIR)/usr/share/locale

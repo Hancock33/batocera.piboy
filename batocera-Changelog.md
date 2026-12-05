@@ -25,6 +25,7 @@
   - Achievements tab with RetroAchievements progress for the running game, save states are hidden in hardcore mode
   - Monitor tab for performance analysis
   - Capture tab with a recording timer
+  - Music tab with the playing track, playback controls, music source, playlist and the next tracks
   - Hold the BCC button to turn off the bottom screen on dual-screen devices
   - Gamescope option for games on Wayland images with Vulkan:
     - Game resolution, scaling, upscale filter (FSR, NIS, SGSR), sharpness and frame rate limit options
@@ -35,6 +36,7 @@
 - Half-Life 1: Counter-Strike 1.6 support
 - Handheld LED battery mode: the joystick LEDs show the battery level, with levels, colours and effects set in EmulationStation, and LED colour presets
 - Install Batocera to the internal Android storage from the install menu
+- Internet radio and Plex as EmulationStation music sources, with the option to keep the music playing in games at its own volume
 - Keisho Model 3 emulation, with surround sound and cabinet outputs options
 - KICKPI K3B Wi-Fi and Bluetooth
 - Libretro-ColorTVGame for the new Nintendo Color TV-Game system, games built in so no ROMs are needed
@@ -46,6 +48,7 @@
 - RomM PS3 games and DLC install
 - Save state manager for standalone emulators: states are saved, listed and loaded from EmulationStation and the BCC, loading live in game where the emulator allows it (e.g. PCSX2, PPSSPP and Mupen64Plus)
 - Trackball and spinner support in MAME and libretro MAME 2003-Plus, used for games flagged as trackball or spinner games
+- Xenia Edge 2x and 3x vertical resolution choices (1280x1440 and 1280x2160), lighter upscales than 2x for mid-range GPUs
 - RomM support: libraries can be synced, with roms and metadata transparently downloaded to Batocera. Saves for libretro cores are supported but require at least RomM 5.5 as they're following the channels/snapshots model.
 ### Fixed
 - AMD laptops and PCs with an AMD integrated and discrete GPU used the integrated GPU for PRIME
@@ -55,6 +58,7 @@
 - Automatic partition resize failed when the share partition already filled the disk
 - AYN Odin could reboot instead of powering off
 - Azahar could not load newly created save states
+- Backglass showed a different system to EmulationStation after waking from the screensaver on the system view
 - Black screen on X11 with NVIDIA Optimus and other PRIME setups, the compositor ran on the offload GPU
 - Cemu game profiles, Wii U system fonts and UI translations were not loaded
 - Chronic Concepts Insert Coin Cube was sometimes not configured after being plugged in
@@ -98,6 +102,7 @@
 - RPCS3 data move copied symlinked dev_hdd0 folders (e.g. games on another drive) in full, and failed when dev_hdd0 itself was a link
 - Screenshots and batocera-resolution failed on Wayland without a login environment (e.g. over SSH)
 - SDLPoP was stretched to 16:10 behind its 4:3 bezel
+- Single game scrapes were not saved to the gamelist until EmulationStation exited
 - SM8550 devices: speakers came back at full volume after suspend, and USB on the AYANEO Pocket DS stopped working after resume
 - Some Anbernic H700 devices stopped charging short of a full battery and never showed it as full
 - Sound card setup commands in UCM profiles failed, breaking audio on cards such as the Steam Deck OLED
@@ -150,31 +155,50 @@
 - AppleWin to Nov 8, 2026 build
 - Armsx2 to 2.9.5
 - Azahar to 2126.2
+- CatacombGL to Nov 29, 2026 build
+- CDogs to 2.5.0
 - Cemu to Nov 13, 2026 build
+- Commander Genius to v3.6.4
+- CorsixTH to v0.70.3
 - Dolphin-Emu to Nov 19, 2026 build
 - DOSBox Staging to v0.83.1
 - DOSBox-X to 2026.10.01
 - DXX-Rebirth (Descent 1 & 2) to Nov 24, 2026 build
+- ECWolf to Nov 8, 2026 build
+- EDuke32 / Fury to Nov 26, 2026 build
+- ETLegacy to v2.86.2
 - GameTankEmulator to Nov 19, 2026 build
+- IOQuake3 to Nov 4, 2026 build
+- Jazz2 to 3.9.0
 - Keisho (formerly SM2-Emu) to v0.9.63
 - Lightspark to 0.10.0
 - LinuxLoader to v3.0.15
+- Moonlight-QT to Dec 3, 2026 build
 - Odin to v0.1.2, adding the Gaelco 3D games
+- OpenGOAL to v0.3.9
+- OpenJK to Dec 1, 2026 build
 - OpenMSX to Release 22
+- OpenTyrian to v2.1.20260913
 - PCSX2 to 2.9.185
 - Python Pyxel to v3.0.3
-- RPCS3 to Nov 29, 2026 build
+- Raze to Nov 1, 2026 build
+- RPCS3 to v0.0.44
 - ScummVM to v2026.4.0
 - ShadPS4 to v.0.21.0
 - Snes9x to Sep 24, 2026 build
+- Taradino to 20261129
 - TIC-80 to v1.4.1
-- UZDoom to Nov 30, 2026 build, with OpenGL ES on x86
+- TRX to 1.12
+- Ur-Quan Masters to Oct 4, 2026 build
+- UZDoom to Dec 3, 2026 build, with OpenGL ES on x86
 - Visual Pinball to Nov 25, 2026 build
 - Vita3k to Nov 19, 2026 build
-- Xash3D-FWGS (Half-Life engine) HLSDK mobile_hacks to Nov 7, 2026 build
+- VKQuake to 1.37.0
+- vkQuake2 to 1.5.10
+- Xash3D-FWGS (Half-Life engine + Counter-Strike 1.6 client + HLSDK mobile_hacks/dmc/opfor) to Dec 3, 2026 build
 - Xemu to v0.8.139
 - Xenia Canary to Nov 19, 2026 build
-- Xenia Edge to Nov 20, 2026 build
+- Xenia Edge to 20261204.4
 - Ymir to v0.4.1
 ### System
 - Allwinner H700 device kernel updated to 7.3.5
