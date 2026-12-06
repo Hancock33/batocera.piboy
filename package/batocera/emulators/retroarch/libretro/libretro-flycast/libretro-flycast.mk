@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 05, 2026
-LIBRETRO_FLYCAST_VERSION = 9f4baa92a4fb9c9390e0e04f786a4a46284847aa
+LIBRETRO_FLYCAST_VERSION = a6d31a465173d3b787ad806bd44ffa8a05aa0847
 LIBRETRO_FLYCAST_SOURCE = flycast-$(LIBRETRO_FLYCAST_VERSION)-git4.tar.gz
 LIBRETRO_FLYCAST_SITE = https://github.com/flyinghead/flycast.git
 LIBRETRO_FLYCAST_SITE_METHOD = git
