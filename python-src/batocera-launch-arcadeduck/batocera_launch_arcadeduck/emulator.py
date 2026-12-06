@@ -20,12 +20,13 @@
 
 from __future__ import annotations
 
+from io import StringIO
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import BIOS, CACHE, CHEATS, CONFIGS, SCREENSHOTS
+from batocera_common.paths import BIOS, CACHE, CHEATS, CONFIGS, ROMS, SCREENSHOTS
 from batocera_launch import Command, Emulator, HotkeysContext, state_manager
 
 if TYPE_CHECKING:
@@ -99,6 +100,18 @@ _HOTKEYS: Final = {
     'Screenshot': 'Keyboard/F10',
 }
 
+_GAMELIST_SYSTEMS: Final = (
+    'konamigq',
+    'konamigv',
+    'namco11',
+    'namco12',
+    'taitofx1',
+    'taitognet',
+    'tecmotps',
+    'zn1',
+    'zn2',
+)
+
 # the save state manager's keys for each slot
 _STATE_SLOTS: Final = range(1, 11)
 
@@ -140,7 +153,17 @@ class ArcadeDuck(Emulator):
         if settings_path.exists():
             settings.read(settings_path)
 
-        for section in ('Main', 'AutoUpdater', 'BIOS', 'GPU', 'Display', 'InputSources', 'Folders', 'Hotkeys'):
+        for section in (
+            'Main',
+            'AutoUpdater',
+            'BIOS',
+            'GPU',
+            'Display',
+            'InputSources',
+            'GameList',
+            'Folders',
+            'Hotkeys',
+        ):
             if not settings.has_section(section):
                 settings.add_section(section)
 
@@ -178,6 +201,14 @@ class ArcadeDuck(Emulator):
         settings.set('InputSources', 'SDL', 'true')
         settings.set('InputSources', 'SDLControllerEnhancedMode', 'false')
 
+        ## [GameList]
+        # one RecursivePaths key per folder, written as _add_binding does
+        settings.set(
+            'GameList',
+            'RecursivePaths',
+            '\nRecursivePaths = '.join(str(ROMS / system) for system in _GAMELIST_SYSTEMS),
+        )
+
         ## [Folders]
         # paths are relative to the config directory; ArcadeDuck doesn't create their parents
         saves_dir = self.saves_dir / 'arcadeduck'
@@ -208,8 +239,10 @@ class ArcadeDuck(Emulator):
         self._write_controls(settings)
 
         settings_path.parent.mkdir(parents=True, exist_ok=True)
-        with settings_path.open('w') as config_file:
-            settings.write(config_file)
+        # configparser indents the repeated keys as continuation lines
+        content = StringIO()
+        settings.write(content)
+        settings_path.write_text(content.getvalue().replace('\n\t', '\n'))
 
     def _write_controls(self, settings: CaseSensitiveConfigParser, /) -> None:
         for section in ('ArcadeOperator', *(f'ArcadeControllerPort{port}' for port in range(1, _PORTS + 1))):
