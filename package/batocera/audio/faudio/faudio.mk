@@ -3,8 +3,8 @@
 # faudio
 #
 ################################################################################
-# Version: Commits on Nov 01, 2026
-FAUDIO_VERSION = 26.11
+# Version: Commits on Dec 01, 2026
+FAUDIO_VERSION = 26.12
 FAUDIO_SITE = $(call github,FNA-XNA,FAudio,$(FAUDIO_VERSION))
 FAUDIO_LICENSE = Zlib
 FAUDIO_LICENSE_FILES = LICENSE

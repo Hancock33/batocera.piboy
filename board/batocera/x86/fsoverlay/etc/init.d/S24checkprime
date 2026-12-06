@@ -4,6 +4,7 @@ mkdir -p "/var/log"
 mkdir -p "/userdata/system/logs"
 
 display_log="/userdata/system/logs/display.log"
+xorg_nvidia_conf="/etc/X11/xorg.conf.d/30-nvidia-prime.conf"
 nvidia_log="/var/log/nvidia.log"
 amd_log="/var/log/amd.log"
 intel_log="/var/log/intel.log"
@@ -39,8 +40,22 @@ find_connected_gpu() {
     return 1
 }
 
+# PCI slots of the GPUs Vulkan reports as discrete for a vendor, an APU is integrated
+find_discrete_gpus() {
+    local vendor="$1" dev
+
+    for dev in $(vulkaninfo --summary 2>/dev/null | awk -v v="0x$vendor" '
+        /vendorID/ { vid = $3 }
+        /deviceID/ { did = $3 }
+        /deviceType/ && $3 == "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU" && vid == v { print substr(did, 3) }'); do
+        lspci -d "${vendor}:${dev}" | awk '{ print $1 }'
+    done
+}
+
 case "$1" in
   start)
+    rm -f "$xorg_nvidia_conf"
+
     # Check if there are two (or more) GPUs in the system
     gpu_count=$(lspci -nn | grep -E "(VGA|3D|Display controller)" | wc -l)
 
@@ -73,6 +88,29 @@ case "$1" in
                 echo "Using $gpu_name as the primary GPU" >> "$nvidia_log"
                 echo "$gpu_name is the primary GPU" >> "$display_log"
                 nvidia_conditions_met=true
+                # X dies with NVIDIA unless we make it the X primary GPU when it drives a screen, else leave it unbound
+                if [ -d /sys/module/nvidia_drm ]; then
+                    if [ -n "$(find_connected_gpu "$gpu_name")" ]; then
+                        printf 'Section "OutputClass"\n    Identifier "nvidia-prime"\n    MatchDriver "nvidia-drm"\n    Driver "nvidia"\n    Option "PrimaryGPU" "yes"\n    Option "AllowEmptyInitialConfiguration" "yes"\nEndSection\n' > "$xorg_nvidia_conf"
+                        echo "X11: NVIDIA drives a screen, using it as the primary GPU" >> "$nvidia_log"
+                    else
+                        printf 'Section "ServerFlags"\n    Option "AutoBindGPU" "false"\nEndSection\n' > "$xorg_nvidia_conf"
+                        echo "X11: no screen on NVIDIA, leaving its outputs unbound" >> "$nvidia_log"
+                        # nothing probes an unbound card, so a screen plugged into it raises no event for the screen checker
+                        nvidia_pci=$(echo "$gpu_name" | awk '{print $1}')
+                        [ -x /usr/bin/Xorg ] && (
+                            while grep -q "AutoBindGPU" "$xorg_nvidia_conf" 2>/dev/null; do
+                                for status in /sys/class/drm/card*-*/status; do
+                                    card=${status#/sys/class/drm/}
+                                    readlink -f "/sys/class/drm/${card%%-*}/device" | grep -q "$nvidia_pci" || continue
+                                    echo detect > "$status"
+                                    grep -q "^connected" "$status" && /usr/bin/batocera-switch-screen-checker
+                                done
+                                sleep 2
+                            done
+                        ) </dev/null >/dev/null 2>&1 &
+                    fi
+                fi
             elif [ "$nvidia_prime" = "true" ]; then
                 # Warning fallback if the setting was forced but no hardware was matched
                 echo "Warning: 'nvidia-prime=true' is set, but no NVIDIA GPU was found." >> "$nvidia_log"
@@ -95,9 +133,13 @@ case "$1" in
                     gpu_name="${all_amd_gpus[0]}"
                     echo "Found a single AMD/ATI GPU: $gpu_name" >> "$amd_log"
                 elif [ "$amd_count" -ge 2 ]; then
+                    mapfile -t discrete_amd_gpus < <(find_discrete_gpus 1002 | sort -u)
                     connected_pci_id=$(find_connected_gpu "${all_amd_gpus[@]}")
 
-                    if [ -n "$connected_pci_id" ]; then
+                    if [ "${#discrete_amd_gpus[@]}" -eq 1 ]; then
+                        gpu_name=$(printf "%s\n" "${all_amd_gpus[@]}" | grep -m1 "^${discrete_amd_gpus[0]} ")
+                        echo "Found $amd_count AMD/ATI GPUs. Selecting discrete GPU: $gpu_name" >> "$amd_log"
+                    elif [ -n "$connected_pci_id" ]; then
                         gpu_entry_index=0
                         for i in "${!all_amd_gpus[@]}"; do
                             if echo "${all_amd_gpus[$i]}" | grep -q "$connected_pci_id"; then
@@ -182,6 +224,7 @@ case "$1" in
     rm -f /var/tmp/nvidia.prime
     rm -f /var/tmp/amd.prime
     rm -f /var/tmp/intel.prime
+    rm -f "$xorg_nvidia_conf"
     ;;
   *)
     echo "Usage: $0 {start|stop}"

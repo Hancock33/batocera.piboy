@@ -3,8 +3,8 @@
 # es-theme-carbon
 #
 ################################################################################
-# Version: Commits on Nov 22, 2026
-ES_THEME_CARBON_VERSION = bc057ca8963e878d5b33450b82a45df8887431c8
+# Version: Commits on Dec 06, 2026
+ES_THEME_CARBON_VERSION = 673423b024d3efb75dc6d338bb8f72b5a726389b
 ES_THEME_CARBON_SITE = $(call github,hancock33,es-theme-carbon,$(ES_THEME_CARBON_VERSION))
 
 define ES_THEME_CARBON_INSTALL_TARGET_CMDS

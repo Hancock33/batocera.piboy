@@ -6,8 +6,8 @@
 #define COMPAT_ATTRIBUTE in
 #define COMPAT_TEXTURE texture
 #else
-#define COMPAT_VARYING varying 
-#define COMPAT_ATTRIBUTE attribute 
+#define COMPAT_VARYING varying
+#define COMPAT_ATTRIBUTE attribute
 #define COMPAT_TEXTURE texture2D
 #endif
 
@@ -49,7 +49,7 @@ COMPAT_VARYING vec4 TEX1;
 COMPAT_VARYING vec4 TEX2;
 COMPAT_VARYING vec4 TEX3;
 COMPAT_VARYING vec4 TEX4;
- 
+
 uniform mat4 MVPMatrix;
 uniform int FrameDirection;
 uniform int FrameCount;
@@ -113,7 +113,7 @@ void main()
     TEX2 = _ret_0._t2;
     TEX3 = _ret_0._t3;
     TEX4 = _ret_0._t4;
-} 
+}
 #elif defined(FRAGMENT)
 
 #if __VERSION__ >= 130
@@ -228,7 +228,7 @@ COMPAT_VARYING vec4 TEX1;
 COMPAT_VARYING vec4 TEX2;
 COMPAT_VARYING vec4 TEX3;
 COMPAT_VARYING vec4 TEX4;
- 
+
 uniform int FrameDirection;
 uniform int FrameCount;
 uniform COMPAT_PRECISION vec2 OutputSize;
@@ -376,5 +376,5 @@ void main()
     _ret_0 = vec4(_TMP43.x, _TMP43.y, _TMP43.z, 1.00000000E+00);
     FragColor = vec4(float(_ret_0.x), float(_ret_0.y), float(_ret_0.z), float(_ret_0.w));
     return;
-} 
+}
 #endif

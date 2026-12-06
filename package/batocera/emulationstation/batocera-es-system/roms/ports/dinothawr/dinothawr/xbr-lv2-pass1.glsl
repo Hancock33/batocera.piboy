@@ -6,8 +6,8 @@
 #define COMPAT_ATTRIBUTE in
 #define COMPAT_TEXTURE texture
 #else
-#define COMPAT_VARYING varying 
-#define COMPAT_ATTRIBUTE attribute 
+#define COMPAT_VARYING varying
+#define COMPAT_ATTRIBUTE attribute
 #define COMPAT_TEXTURE texture2D
 #endif
 
@@ -55,7 +55,7 @@ COMPAT_ATTRIBUTE vec4 COLOR;
 COMPAT_ATTRIBUTE vec4 TexCoord;
 COMPAT_VARYING vec4 COL0;
 COMPAT_VARYING vec4 TEX0;
- 
+
 uniform mat4 MVPMatrix;
 uniform int FrameDirection;
 uniform int FrameCount;
@@ -81,7 +81,7 @@ void main()
     gl_Position = _r0008;
     COL0 = COLOR;
     TEX0.xy = TexCoord.xy;
-} 
+}
 #elif defined(FRAGMENT)
 
 #if __VERSION__ >= 130
@@ -221,7 +221,7 @@ vec4 _r0242;
 vec4 _TMP251;
 vec4 _a0254;
 COMPAT_VARYING vec4 TEX0;
- 
+
 uniform sampler2D OrigTexture;
 uniform int FrameDirection;
 uniform int FrameCount;
@@ -276,111 +276,111 @@ void main()
     _x0098 = _TMP16 + 5.00000000E-01;
     _TMP95 = floor(_x0098);
     _x0102 = _TMP95.x/2.00000000E+00;
-    if (_x0102 < 0.00000000E+00) { 
+    if (_x0102 < 0.00000000E+00) {
         _x0106 = -_x0102;
         _TMP22 = floor(_x0106);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0102);
-    } 
+    }
     _TMP17 = _x0102 - _TMP21;
     _x0112 = _TMP17 + 5.00000000E-01;
     _TMP109 = floor(_x0112);
     _info0100.w = _TMP109;
     _x0114 = _TMP21/2.00000000E+00;
-    if (_x0114 < 0.00000000E+00) { 
+    if (_x0114 < 0.00000000E+00) {
         _x0118 = -_x0114;
         _TMP22 = floor(_x0118);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0114);
-    } 
+    }
     _TMP18 = _x0114 - _TMP21;
     _x0124 = _TMP18 + 5.00000000E-01;
     _TMP121 = floor(_x0124);
     _info0100.z = _TMP121;
     _x0126 = _TMP21/2.00000000E+00;
-    if (_x0126 < 0.00000000E+00) { 
+    if (_x0126 < 0.00000000E+00) {
         _x0130 = -_x0126;
         _TMP22 = floor(_x0130);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0126);
-    } 
+    }
     _TMP19 = _x0126 - _TMP21;
     _x0136 = _TMP19 + 5.00000000E-01;
     _TMP133 = floor(_x0136);
     _info0100.y = _TMP133;
     _info0100.x = _TMP21;
     _x0140 = _TMP95.y/2.00000000E+00;
-    if (_x0140 < 0.00000000E+00) { 
+    if (_x0140 < 0.00000000E+00) {
         _x0144 = -_x0140;
         _TMP22 = floor(_x0144);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0140);
-    } 
+    }
     _TMP17 = _x0140 - _TMP21;
     _x0150 = _TMP17 + 5.00000000E-01;
     _TMP147 = floor(_x0150);
     _info0138.w = _TMP147;
     _x0152 = _TMP21/2.00000000E+00;
-    if (_x0152 < 0.00000000E+00) { 
+    if (_x0152 < 0.00000000E+00) {
         _x0156 = -_x0152;
         _TMP22 = floor(_x0156);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0152);
-    } 
+    }
     _TMP18 = _x0152 - _TMP21;
     _x0162 = _TMP18 + 5.00000000E-01;
     _TMP159 = floor(_x0162);
     _info0138.z = _TMP159;
     _x0164 = _TMP21/2.00000000E+00;
-    if (_x0164 < 0.00000000E+00) { 
+    if (_x0164 < 0.00000000E+00) {
         _x0168 = -_x0164;
         _TMP22 = floor(_x0168);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0164);
-    } 
+    }
     _TMP19 = _x0164 - _TMP21;
     _x0174 = _TMP19 + 5.00000000E-01;
     _TMP171 = floor(_x0174);
     _info0138.y = _TMP171;
     _info0138.x = _TMP21;
     _x0178 = _TMP95.z/2.00000000E+00;
-    if (_x0178 < 0.00000000E+00) { 
+    if (_x0178 < 0.00000000E+00) {
         _x0182 = -_x0178;
         _TMP22 = floor(_x0182);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0178);
-    } 
+    }
     _TMP17 = _x0178 - _TMP21;
     _x0188 = _TMP17 + 5.00000000E-01;
     _TMP185 = floor(_x0188);
     _info0176.w = _TMP185;
     _x0190 = _TMP21/2.00000000E+00;
-    if (_x0190 < 0.00000000E+00) { 
+    if (_x0190 < 0.00000000E+00) {
         _x0194 = -_x0190;
         _TMP22 = floor(_x0194);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0190);
-    } 
+    }
     _TMP18 = _x0190 - _TMP21;
     _x0200 = _TMP18 + 5.00000000E-01;
     _TMP197 = floor(_x0200);
     _info0176.z = _TMP197;
     _x0202 = _TMP21/2.00000000E+00;
-    if (_x0202 < 0.00000000E+00) { 
+    if (_x0202 < 0.00000000E+00) {
         _x0206 = -_x0202;
         _TMP22 = floor(_x0206);
         _TMP21 = -_TMP22;
     } else {
         _TMP21 = floor(_x0202);
-    } 
+    }
     _TMP19 = _x0202 - _TMP21;
     _x0212 = _TMP19 + 5.00000000E-01;
     _TMP209 = floor(_x0212);
@@ -416,19 +416,19 @@ void main()
     _TMP251 = abs(_a0254);
     _res = _TMP9;
     _mx = _TMP251.x;
-    if (_TMP251.y > _TMP251.x) { 
+    if (_TMP251.y > _TMP251.x) {
         _res = _TMP11;
         _mx = _TMP251.y;
-    } 
-    if (_TMP251.z > _mx) { 
+    }
+    if (_TMP251.z > _mx) {
         _res = _TMP13;
         _mx = _TMP251.z;
-    } 
-    if (_TMP251.w > _mx) { 
+    }
+    if (_TMP251.w > _mx) {
         _res = _TMP15;
-    } 
+    }
     _ret_0 = vec4(_res.x, _res.y, _res.z, 1.00000000E+00);
     FragColor = _ret_0;
     return;
-} 
+}
 #endif

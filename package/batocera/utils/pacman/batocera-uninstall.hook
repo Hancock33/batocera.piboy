@@ -1,6 +1,6 @@
 [Trigger]
 Operation = Remove
-Type = Path 
+Type = Path
 Target = userdata/system/pacman/batoexec/*
 
 [Action]

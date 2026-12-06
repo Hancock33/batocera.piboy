@@ -58,6 +58,9 @@ msgstr "CPU"
 msgid "Cancel"
 msgstr "Batal"
 
+msgid "Capture"
+msgstr ""
+
 msgid "Close"
 msgstr "Tutup"
 
@@ -65,6 +68,9 @@ msgid "Confirm"
 msgstr "Konfirmasi"
 
 msgid "Control center screen"
+msgstr ""
+
+msgid "Duration"
 msgstr ""
 
 msgid "FSR"
@@ -103,13 +109,19 @@ msgstr ""
 msgid "Gun"
 msgstr "Senjata"
 
-msgid "High (60fps)"
-msgstr "Tinggi (60fps)"
-
 msgid "Immediately (with Control Center)"
 msgstr "74 Segera (dengan Pusat Kontrol)"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
+msgstr ""
+
+msgid "Keep Playing In Games"
 msgstr ""
 
 msgid "Kill emulator?"
@@ -118,14 +130,17 @@ msgstr ""
 msgid "Kill it!"
 msgstr "Hancurkan"
 
+msgid "Last clip"
+msgstr ""
+
+msgid "Last shot"
+msgstr ""
+
 msgid "Linear"
 msgstr ""
 
 msgid "Load state"
 msgstr ""
-
-msgid "Low (30fps)"
-msgstr "Lamban (30fps)"
 
 msgid "Manual"
 msgstr "Manual"
@@ -139,13 +154,25 @@ msgstr ""
 msgid "Microphone"
 msgstr "Microphone"
 
-msgid "Mid (30fps)"
-msgstr "Middle / Medium"
-
 msgid "Monitor"
 msgstr ""
 
 msgid "Mouse Pointer"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
 msgstr ""
 
 msgid "Mute Sound"
@@ -217,6 +244,9 @@ msgstr ""
 msgid "Platform Profile"
 msgstr ""
 
+msgid "Playlist"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Mode Daya"
 
@@ -244,14 +274,11 @@ msgstr "Akses Cepat"
 msgid "Quit game"
 msgstr "Keluar Game"
 
-msgid "Record"
-msgstr "Rekam"
-
 msgid "Record All Screens"
 msgstr "Rekam Semua Layar"
 
-msgid "Recording in progress"
-msgstr "Perekaman dalam Proses"
+msgid "Recording"
+msgstr ""
 
 msgid "Reset game"
 msgstr ""
@@ -298,6 +325,12 @@ msgstr ""
 msgid "Sharpness -"
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
 msgid "Stretch"
 msgstr ""
 
@@ -306,6 +339,9 @@ msgstr "Sistem"
 
 msgid "System (Default)"
 msgstr "Sistem (Bawaan / Default)"
+
+msgid "System + Mic"
+msgstr ""
 
 msgid "TDP"
 msgstr ""
@@ -328,8 +364,8 @@ msgstr "Tombol Alih (Saklar)"
 msgid "Touch keyboard"
 msgstr "Papan Ketik Sentuh"
 
-msgid "Ultra (60fps)"
-msgstr "Ultra (60fps)"
+msgid "Up Next"
+msgstr ""
 
 msgid "Upscale Filter"
 msgstr ""

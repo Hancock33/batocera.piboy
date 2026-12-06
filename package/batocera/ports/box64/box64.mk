@@ -3,8 +3,8 @@
 # box64
 #
 ################################################################################
-# Version: Commits on Aug 07, 2026
-BOX64_VERSION = v0.4.5-1
+# Version: Commits on Dec 03, 2026
+BOX64_VERSION = v0.4.5-2
 BOX64_SITE = $(call github,ptitseb,box64,$(BOX64_VERSION))
 BOX64_SUPPORTS_IN_SOURCE_BUILD = NO
 BOX64_LICENSE = MIT
@@ -34,7 +34,7 @@ else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3326),y)
     BOX64_CONF_OPTS += -DRK3326=1
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3399),y)
     BOX64_CONF_OPTS += -DRK3399=1
-else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3588_MAINLINE),y)
+else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3588),y)
     BOX64_CONF_OPTS += -DRK3588=1
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_S922X)$(BR2_PACKAGE_BATOCERA_TARGET_A3GEN2),y)
     BOX64_CONF_OPTS += -DODROIDN2=1

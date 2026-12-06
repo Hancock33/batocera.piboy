@@ -63,6 +63,9 @@ msgstr "CPU:"
 msgid "Cancel"
 msgstr "キャンセル"
 
+msgid "Capture"
+msgstr "キャプチャー"
+
 msgid "Close"
 msgstr "閉じる"
 
@@ -71,6 +74,9 @@ msgstr "実行"
 
 msgid "Control center screen"
 msgstr "コントロールセンター画面"
+
+msgid "Duration"
+msgstr "間隔"
 
 msgid "FSR"
 msgstr "FSR"
@@ -108,14 +114,20 @@ msgstr "ゲームスコープ"
 msgid "Gun"
 msgstr "ガンコン"
 
-msgid "High (60fps)"
-msgstr "高 (60fps)"
-
 msgid "Immediately (with Control Center)"
 msgstr "すぐに（コントロールセンターを使用）"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
 msgstr "整数"
+
+msgid "Keep Playing In Games"
+msgstr ""
 
 msgid "Kill emulator?"
 msgstr "強制終了しますか？"
@@ -123,14 +135,17 @@ msgstr "強制終了しますか？"
 msgid "Kill it!"
 msgstr "強制終了!"
 
+msgid "Last clip"
+msgstr "最終保存映像"
+
+msgid "Last shot"
+msgstr "最終保存画像"
+
 msgid "Linear"
 msgstr "リニア"
 
 msgid "Load state"
 msgstr "ステート読込み"
-
-msgid "Low (30fps)"
-msgstr "低 (30fps)"
 
 msgid "Manual"
 msgstr "マニュアル"
@@ -144,14 +159,26 @@ msgstr "メモリー"
 msgid "Microphone"
 msgstr "マイクロフォン"
 
-msgid "Mid (30fps)"
-msgstr "中 (30fps)"
-
 msgid "Monitor"
 msgstr "モニター"
 
 msgid "Mouse Pointer"
 msgstr "マウスポインタ"
+
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
+msgstr ""
 
 msgid "Mute Sound"
 msgstr "音声ミュート"
@@ -222,6 +249,9 @@ msgstr "機内モード"
 msgid "Platform Profile"
 msgstr "プラットフォームプロファイル"
 
+msgid "Playlist"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "電源モード"
 
@@ -249,14 +279,11 @@ msgstr "クイックアクセス"
 msgid "Quit game"
 msgstr "ゲーム終了"
 
-msgid "Record"
-msgstr "録画"
-
 msgid "Record All Screens"
 msgstr "すべての画面を録画"
 
-msgid "Recording in progress"
-msgstr "録画実行中"
+msgid "Recording"
+msgstr "記録"
 
 msgid "Reset game"
 msgstr "ゲームをリセット"
@@ -303,6 +330,12 @@ msgstr "シャープネス +"
 msgid "Sharpness -"
 msgstr "シャープネス -"
 
+msgid "Source"
+msgstr ""
+
+msgid "Storage"
+msgstr "ストレージ"
+
 msgid "Stretch"
 msgstr "引き伸ばし"
 
@@ -311,6 +344,9 @@ msgstr "システム"
 
 msgid "System (Default)"
 msgstr "システム [標準]"
+
+msgid "System + Mic"
+msgstr "システム + マイク"
 
 msgid "TDP"
 msgstr "TDP"
@@ -333,8 +369,8 @@ msgstr "切替"
 msgid "Touch keyboard"
 msgstr "タッチキーボード"
 
-msgid "Ultra (60fps)"
-msgstr "ウルトラ (60fps)"
+msgid "Up Next"
+msgstr ""
 
 msgid "Upscale Filter"
 msgstr "アップスケール フィルター"
@@ -351,24 +387,20 @@ msgstr "音量"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+#~ msgid "High (60fps)"
+#~ msgstr "高 (60fps)"
 
-msgid "Capture"
-msgstr "キャプチャー"
+#~ msgid "Low (30fps)"
+#~ msgstr "低 (30fps)"
 
-msgid "Duration"
-msgstr "間隔"
+#~ msgid "Mid (30fps)"
+#~ msgstr "中 (30fps)"
 
-msgid "Last clip"
-msgstr "最終保存映像"
+#~ msgid "Record"
+#~ msgstr "録画"
 
-msgid "Last shot"
-msgstr "最終保存画像"
+#~ msgid "Recording in progress"
+#~ msgstr "録画実行中"
 
-msgid "Recording"
-msgstr "記録"
-
-msgid "Storage"
-msgstr "ストレージ"
-
-msgid "System + Mic"
-msgstr "システム + マイク"
+#~ msgid "Ultra (60fps)"
+#~ msgstr "ウルトラ (60fps)"

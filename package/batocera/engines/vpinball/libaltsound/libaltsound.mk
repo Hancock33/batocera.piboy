@@ -3,8 +3,8 @@
 # libaltsound
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-LIBALTSOUND_VERSION = d1af7d8f83dbd22885f9ca548413b65ffb5dad3d
+# Version: Commits on Dec 05, 2026
+LIBALTSOUND_VERSION = 602c0a71e25ec73f738a6de9558ab0e17651e647
 LIBALTSOUND_SITE = $(call github,vpinball,libaltsound,$(LIBALTSOUND_VERSION))
 LIBALTSOUND_LICENSE = BSD-3-Clause
 LIBALTSOUND_LICENSE_FILES = LICENSE

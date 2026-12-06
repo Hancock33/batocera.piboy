@@ -1,0 +1,15 @@
+Under make -j, "make -C jfbuild bin2c" and "make -C jfbuild libengine.a" can
+run at the same time and race on bin2c, leaving a truncated shader source.
+
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -159,6 +159,8 @@ $(ENGINEROOT)/%:
+ 		USE_ASM=$(USE_ASM) \
+ 		RELEASE=$(RELEASE) $(@F)
+
++$(ENGINEROOT)/$(ENGINELIB): | $(ENGINEROOT)/bin2c$(EXESUFFIX)
++
+ $(AUDIOLIBROOT)/%:
+ 	$(MAKE) -C $(@D) \
+ 		RELEASE=$(RELEASE) $(@F)

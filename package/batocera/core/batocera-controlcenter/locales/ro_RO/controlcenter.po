@@ -62,6 +62,9 @@ msgstr "CPU:"
 msgid "Cancel"
 msgstr "Anulează"
 
+msgid "Capture"
+msgstr ""
+
 msgid "Close"
 msgstr "Închide"
 
@@ -69,6 +72,9 @@ msgid "Confirm"
 msgstr "Confirmă"
 
 msgid "Control center screen"
+msgstr ""
+
+msgid "Duration"
 msgstr ""
 
 msgid "FSR"
@@ -107,13 +113,19 @@ msgstr ""
 msgid "Gun"
 msgstr "Pușcă"
 
-msgid "High (60fps)"
-msgstr "Ridicată (60fps)"
-
 msgid "Immediately (with Control Center)"
 msgstr "Imediat (cu Centrul de Control)"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
+msgstr ""
+
+msgid "Keep Playing In Games"
 msgstr ""
 
 msgid "Kill emulator?"
@@ -122,14 +134,17 @@ msgstr ""
 msgid "Kill it!"
 msgstr "Omoară-l!"
 
+msgid "Last clip"
+msgstr ""
+
+msgid "Last shot"
+msgstr ""
+
 msgid "Linear"
 msgstr ""
 
 msgid "Load state"
 msgstr ""
-
-msgid "Low (30fps)"
-msgstr "Scăzută (30fps)"
 
 msgid "Manual"
 msgstr "Manual"
@@ -143,14 +158,26 @@ msgstr ""
 msgid "Microphone"
 msgstr "Microfon"
 
-msgid "Mid (30fps)"
-msgstr "Medie (30fps)"
-
 msgid "Monitor"
 msgstr ""
 
 msgid "Mouse Pointer"
 msgstr "Cursor maus"
+
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
+msgstr ""
 
 msgid "Mute Sound"
 msgstr "Oprește sunetul"
@@ -221,6 +248,9 @@ msgstr ""
 msgid "Platform Profile"
 msgstr ""
 
+msgid "Playlist"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Mod alimentare"
 
@@ -248,14 +278,11 @@ msgstr "Acces rapid"
 msgid "Quit game"
 msgstr "Închide jocul"
 
-msgid "Record"
-msgstr "Înregistrează"
-
 msgid "Record All Screens"
 msgstr "Înregistrează toate ecranele"
 
-msgid "Recording in progress"
-msgstr "Înregistrare în curs"
+msgid "Recording"
+msgstr ""
 
 msgid "Reset game"
 msgstr ""
@@ -302,6 +329,12 @@ msgstr ""
 msgid "Sharpness -"
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
 msgid "Stretch"
 msgstr ""
 
@@ -310,6 +343,9 @@ msgstr "Sistem"
 
 msgid "System (Default)"
 msgstr "Sistem (implicit)"
+
+msgid "System + Mic"
+msgstr ""
 
 msgid "TDP"
 msgstr ""
@@ -332,8 +368,8 @@ msgstr "Comută"
 msgid "Touch keyboard"
 msgstr "Tastatură software"
 
-msgid "Ultra (60fps)"
-msgstr "Ultra (60fps)"
+msgid "Up Next"
+msgstr ""
 
 msgid "Upscale Filter"
 msgstr ""

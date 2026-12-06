@@ -27,7 +27,7 @@
 		status = "okay";
 		amux-count = <0>;
 		/* poll device interval (ms), adc read interval */
-		poll-interval = <10>;	
+		poll-interval = <10>;
 		pwms = <&pwm0 0 1000000000 0>;
 		pwm-names = "enable";
 		rumble-boost-weak = <0x0000>;
@@ -124,6 +124,6 @@
 						<3 RK_PB4 RK_FUNC_GPIO &pcfg_pull_up>,
 						<3 RK_PB7 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
-		
+
 	};
 };

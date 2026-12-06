@@ -3,11 +3,11 @@
 # supertux2
 #
 ################################################################################
-# Version: Commits on Nov 28, 2026
-SUPERTUX2_VERSION = f92b5d2f5c1af804f4021d22f996509e661fac80
+# Version: Commits on Dec 05, 2026
+SUPERTUX2_VERSION = 4b5a83a7b55bcd161451b29004296ca1352bcfb6
 SUPERTUX2_SITE = https://github.com/SuperTux/supertux.git
-SUPERTUX2_SITE_METHOD=git
-SUPERTUX2_GIT_SUBMODULES=YES
+SUPERTUX2_SITE_METHOD = git
+SUPERTUX2_GIT_SUBMODULES = YES
 SUPERTUX2_SUPPORTS_IN_SOURCE_BUILD = NO
 
 # Supertux itself is GPL-3.0+, but it bundles a few libraries with different

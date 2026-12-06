@@ -66,6 +66,9 @@ msgstr "CPU:"
 msgid "Cancel"
 msgstr "Annuleren"
 
+msgid "Capture"
+msgstr ""
+
 msgid "Close"
 msgstr "Sluiten"
 
@@ -73,6 +76,9 @@ msgid "Confirm"
 msgstr "Bevestig"
 
 msgid "Control center screen"
+msgstr ""
+
+msgid "Duration"
 msgstr ""
 
 msgid "FSR"
@@ -111,13 +117,19 @@ msgstr ""
 msgid "Gun"
 msgstr "Pistool"
 
-msgid "High (60fps)"
-msgstr "Hoog (60 fps)"
-
 msgid "Immediately (with Control Center)"
 msgstr "Direct (via Control Center)"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
+msgstr ""
+
+msgid "Keep Playing In Games"
 msgstr ""
 
 msgid "Kill emulator?"
@@ -126,14 +138,17 @@ msgstr ""
 msgid "Kill it!"
 msgstr "Maak er een einde aan!"
 
+msgid "Last clip"
+msgstr ""
+
+msgid "Last shot"
+msgstr ""
+
 msgid "Linear"
 msgstr ""
 
 msgid "Load state"
 msgstr ""
-
-msgid "Low (30fps)"
-msgstr "Laag (30fps)"
 
 msgid "Manual"
 msgstr "Handmatig"
@@ -147,13 +162,25 @@ msgstr ""
 msgid "Microphone"
 msgstr "Microfoon"
 
-msgid "Mid (30fps)"
-msgstr "Gemiddeld (30 fps)"
-
 msgid "Monitor"
 msgstr ""
 
 msgid "Mouse Pointer"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
 msgstr ""
 
 msgid "Mute Sound"
@@ -225,6 +252,9 @@ msgstr ""
 msgid "Platform Profile"
 msgstr ""
 
+msgid "Playlist"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Energiemodus"
 
@@ -252,14 +282,11 @@ msgstr "Snelle Toegang"
 msgid "Quit game"
 msgstr "Stop het spel"
 
-msgid "Record"
-msgstr "Opnemen"
-
 msgid "Record All Screens"
 msgstr "Neem alle schermen op"
 
-msgid "Recording in progress"
-msgstr "Opname bezig"
+msgid "Recording"
+msgstr ""
 
 msgid "Reset game"
 msgstr ""
@@ -306,6 +333,12 @@ msgstr ""
 msgid "Sharpness -"
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
 msgid "Stretch"
 msgstr ""
 
@@ -314,6 +347,9 @@ msgstr "Systeem"
 
 msgid "System (Default)"
 msgstr "Systeem (Standaard)"
+
+msgid "System + Mic"
+msgstr ""
 
 msgid "TDP"
 msgstr ""
@@ -336,8 +372,8 @@ msgstr "Schakelaar"
 msgid "Touch keyboard"
 msgstr "Touch-toetsenbord"
 
-msgid "Ultra (60fps)"
-msgstr "Ultra (60fps)"
+msgid "Up Next"
+msgstr ""
 
 msgid "Upscale Filter"
 msgstr ""

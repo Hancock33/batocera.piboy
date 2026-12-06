@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
+<datafile>
+	<header>
+		<name>ArcadeDuck - konamigq</name>
+		<description>ArcadeDuck - konamigq (75227ca)</description>
+		<version>2026-12-06</version>
+		<author>generated from data/resources/arcadedb.yaml</author>
+		<clrmamepro forcenodump="ignore"/>
+	</header>
+	<game name="cryptklr">
+		<description>Crypt Killer (USA, rev UAA)</description>
+		<year>1995</year>
+		<manufacturer>Konami</manufacturer>
+		<rom name="420a01.2g" size="524288" crc="84fc2613" sha1="e06f4284614d33c76529eb43b168d095200a9eac"/>
+		<rom name="420a02.3m" size="524288" crc="2169c3c4" sha1="6d525f10385791e19eb1897d18f0bab319640162"/>
+		<rom name="420b03.27p" size="524288" crc="aab391b1" sha1="bf9dc7c0c8168c22a4be266fe6a66d3738df916b"/>
+		<disk name="420uaa04" sha1="67cb1418fc0de2a89fc61847dc9efb9f1bebb347"/>
+	</game>
+</datafile>

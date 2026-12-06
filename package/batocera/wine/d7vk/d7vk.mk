@@ -3,8 +3,8 @@
 # d7vk
 #
 ################################################################################
-# Version: Commits on Oct 28, 2026
-D7VK_VERSION = v2.4
+# Version: Commits on Dec 05, 2026
+D7VK_VERSION = v2.5
 D7VK_SOURCE = d7vk-$(D7VK_VERSION).zip
 D7VK_SITE = https://github.com/WinterSnowfall/d7vk/releases/download/$(D7VK_VERSION)
 D7VK_LICENSE = Zlib

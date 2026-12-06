@@ -1,8 +1,8 @@
 diff --git a/Makefile b/Makefile
-index 937e5eed..61a2583b 100644
+index 2950071c..99c74277 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -66,6 +66,8 @@ else ifneq (,$(findstring rockpro64,$(platform)))
+@@ -68,6 +68,8 @@ else ifneq (,$(findstring rockpro64,$(platform)))
     override platform += unix
  else ifneq (,$(findstring rk3588,$(platform)))
     override platform += unix
@@ -11,7 +11,7 @@ index 937e5eed..61a2583b 100644
  else ifneq (,$(findstring n2,$(platform)))
     override platform += unix
     else ifneq (,$(findstring h5,$(platform)))
-@@ -227,6 +229,16 @@ ifneq (,$(findstring unix,$(platform)))
+@@ -270,6 +272,16 @@ else ifneq (,$(findstring unix,$(platform)))
        WITH_DYNAREC=aarch64
        CPUFLAGS += -D__NEON_OPT -march=armv8-a+crc -mcpu=cortex-a53 -mtune=cortex-a53
     endif

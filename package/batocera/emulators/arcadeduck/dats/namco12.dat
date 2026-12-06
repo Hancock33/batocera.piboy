@@ -1,0 +1,953 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
+<datafile>
+	<header>
+		<name>ArcadeDuck - namco12</name>
+		<description>ArcadeDuck - namco12 (75227ca)</description>
+		<version>2026-12-06</version>
+		<author>generated from data/resources/arcadedb.yaml</author>
+		<clrmamepro forcenodump="ignore"/>
+	</header>
+	<game name="aplarail">
+		<description>Attack Pla Rail (Japan, rev AP1/VER.A)</description>
+		<year>1998</year>
+		<manufacturer>Namco / Tomy</manufacturer>
+		<rom name="ap1vera.2e" size="2097152" crc="386ffe26" sha1="27b4bb0f0b178b4236e18d7ef9d810d1afc99798"/>
+		<rom name="ap1vera.2j" size="2097152" crc="cab954e1" sha1="3d3b8cfbb8160bb0c421af88137b9de7f8ea22bf"/>
+		<rom name="ap1rom0.ic9" size="8388608" crc="c8042aad" sha1="48d4205535fd20ffc99a0caab6c5f9c66b7f64ed"/>
+		<rom name="ap1rom1.ic10" size="8388608" crc="0f3210ec" sha1="d3e0782f01e952a27d4fbe2470159e92ba57a57a"/>
+		<rom name="ap1rom2.ic11" size="8388608" crc="9ef8382d" sha1="bb1e56a4911bfc9c4f763f35885da74a1c1e96c5"/>
+		<rom name="ap1fl3l.ic7" size="2097152" crc="b52c2df6" sha1="9d07b546395486e7cae86d24c8a352d9e48d00d4"/>
+		<rom name="ap1fl3h.ic8" size="2097152" crc="050af45d" sha1="4cd93222b9a2fbfad5c93b60cdb7ccd4d58678d5"/>
+		<rom name="ap1fl4l.ic5" size="2097152" crc="9a4109e5" sha1="ba59caac5f5a80fc52c507d8a47f322a380aa9a1"/>
+		<rom name="ap1fl4h.ic6" size="2097152" crc="9a4109e5" sha1="ba59caac5f5a80fc52c507d8a47f322a380aa9a1"/>
+		<rom name="ap1vera.11s" size="524288" crc="126aaebc" sha1="3f5a709c38ca38753d7a93d81e59a7ed48515b92"/>
+		<rom name="ap1wave0.ic2" size="8388608" crc="003abebb" sha1="edd70a0cc2f8648d3cbd3457ee36aa3772f97d2e"/>
+	</game>
+	<game name="aquarush">
+		<description>Aqua Rush (Japan, rev AQ1/VER.A1)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="aq1vera.2l" size="2097152" crc="91eb9258" sha1="30e225eb551bfe1bed6b342dd6d597345d64b677"/>
+		<rom name="aq1vera.2p" size="2097152" crc="a92f21aa" sha1="bde33f1f66aaa55031c6b2972b042eef87047cce"/>
+		<rom name="aq1rom0.7" size="8388608" crc="3e64dd33" sha1="dce3bb84c3069bc202d04f24d7702158dd3194d4"/>
+		<rom name="aq1rom1.8" size="8388608" crc="e4d415cf" sha1="bbd244adaf704d7daf7341ff3b0a92162927a59b"/>
+		<rom name="aq1vera.11s" size="524288" crc="78277e02" sha1="577ebb6d7ab5e304fb1dc1e7fd5649762e0d1786"/>
+		<rom name="aq1wave0.2" size="8388608" crc="0cf7278d" sha1="aee31e4d9b3522f42325071768803c542aa6de09"/>
+	</game>
+	<game name="ehrgeiz">
+		<description>Ehrgeiz (World, rev EG2/VER.A)</description>
+		<year>1998</year>
+		<manufacturer>Square / Namco</manufacturer>
+		<rom name="eg2vera.2e" size="2097152" crc="9174ec90" sha1="273bb9c9f0a7eb48470601a0eadf450908ac4d92"/>
+		<rom name="eg2vera.2j" size="2097152" crc="a8388248" sha1="89eeb6095cc8c7ad6cdc8480cff6f688f07f64d7"/>
+		<rom name="eg1rom0l.12" size="8388608" crc="fe11a48e" sha1="bdb2af5949bb4a324dab01489e9488aa5b9bd129"/>
+		<rom name="eg1rom0u.11" size="8388608" crc="7cb90c25" sha1="0ff6f7bf8b7eb2e0706bd235fcb9a95ea639fae6"/>
+		<rom name="eg1fl1l.9" size="2097152" crc="dd4cac2b" sha1="f49d0055303b3d8639e94f93bce6bf160cc99913"/>
+		<rom name="eg1fl1u.10" size="2097152" crc="e3348407" sha1="829bf1be0f74fd385e325d774f1449e28aba1e4d"/>
+		<rom name="eg1fl2l.7" size="2097152" crc="34493262" sha1="9dd5b1b25e7232460bf5ee5b339d9f536ec26979"/>
+		<rom name="eg1fl2u.8" size="2097152" crc="4fb84f1d" sha1="714e0ef56871d7b4568bc6dda08bbb1c01dbba37"/>
+		<rom name="eg1fl3l.5" size="2097152" crc="f9441f87" sha1="70944160620ba2fc80b4fc3a7b61c33622298a8b"/>
+		<rom name="eg1fl3u.6" size="2097152" crc="cea397de" sha1="3791dbadb5699c805c27930e59c61af4d62f77f7"/>
+		<rom name="eg1vera.11s" size="524288" crc="9e44645e" sha1="374eb4a4c09d6b5b7af5ff0efec16b4d2aacbe2b"/>
+		<rom name="eg1wave0.2" size="8388608" crc="961fe69f" sha1="0189a061959a8d94b9d2db627911264faf9f28fd"/>
+	</game>
+	<game name="ehrgeizja" cloneof="ehrgeiz" romof="ehrgeiz">
+		<description>Ehrgeiz (Japan, rev EG1/VER.A)</description>
+		<year>1998</year>
+		<manufacturer>Square / Namco</manufacturer>
+		<rom name="eg1vera.2l" size="2097152" crc="302d62cf" sha1="e2de280ae4475829398a6770aed8eab0ed35b1ce"/>
+		<rom name="eg1vera.2p" size="2097152" crc="1d7fb3a1" sha1="dc038a639f89d7c8daaf987b728fde175fe4dbec"/>
+		<rom name="eg1rom0l.12" size="8388608" crc="fe11a48e" sha1="bdb2af5949bb4a324dab01489e9488aa5b9bd129"/>
+		<rom name="eg1rom0u.11" size="8388608" crc="7cb90c25" sha1="0ff6f7bf8b7eb2e0706bd235fcb9a95ea639fae6"/>
+		<rom name="eg1fl1l.9" size="2097152" crc="dd4cac2b" sha1="f49d0055303b3d8639e94f93bce6bf160cc99913"/>
+		<rom name="eg1fl1u.10" size="2097152" crc="e3348407" sha1="829bf1be0f74fd385e325d774f1449e28aba1e4d"/>
+		<rom name="eg1fl2l.7" size="2097152" crc="34493262" sha1="9dd5b1b25e7232460bf5ee5b339d9f536ec26979"/>
+		<rom name="eg1fl2u.8" size="2097152" crc="4fb84f1d" sha1="714e0ef56871d7b4568bc6dda08bbb1c01dbba37"/>
+		<rom name="eg1fl3l.5" size="2097152" crc="f9441f87" sha1="70944160620ba2fc80b4fc3a7b61c33622298a8b"/>
+		<rom name="eg1fl3u.6" size="2097152" crc="cea397de" sha1="3791dbadb5699c805c27930e59c61af4d62f77f7"/>
+		<rom name="eg1vera.11s" size="524288" crc="9e44645e" sha1="374eb4a4c09d6b5b7af5ff0efec16b4d2aacbe2b"/>
+		<rom name="eg1wave0.2" size="8388608" crc="961fe69f" sha1="0189a061959a8d94b9d2db627911264faf9f28fd"/>
+	</game>
+	<game name="ehrgeizua" cloneof="ehrgeiz" romof="ehrgeiz">
+		<description>Ehrgeiz (US, rev EG3/VER.A)</description>
+		<year>1998</year>
+		<manufacturer>Square / Namco</manufacturer>
+		<rom name="eg3vera.2l" size="2097152" crc="64c00ff0" sha1="fc7980bc8d98c810aed2eb6b3265d150784dfc15"/>
+		<rom name="eg3vera.2p" size="2097152" crc="e722c030" sha1="4669a7861c14d97048728989708a0fa3733f83a8"/>
+		<rom name="eg1rom0l.12" size="8388608" crc="fe11a48e" sha1="bdb2af5949bb4a324dab01489e9488aa5b9bd129"/>
+		<rom name="eg1rom0u.11" size="8388608" crc="7cb90c25" sha1="0ff6f7bf8b7eb2e0706bd235fcb9a95ea639fae6"/>
+		<rom name="eg1fl1l.9" size="2097152" crc="dd4cac2b" sha1="f49d0055303b3d8639e94f93bce6bf160cc99913"/>
+		<rom name="eg1fl1u.10" size="2097152" crc="e3348407" sha1="829bf1be0f74fd385e325d774f1449e28aba1e4d"/>
+		<rom name="eg1fl2l.7" size="2097152" crc="34493262" sha1="9dd5b1b25e7232460bf5ee5b339d9f536ec26979"/>
+		<rom name="eg1fl2u.8" size="2097152" crc="4fb84f1d" sha1="714e0ef56871d7b4568bc6dda08bbb1c01dbba37"/>
+		<rom name="eg1fl3l.5" size="2097152" crc="f9441f87" sha1="70944160620ba2fc80b4fc3a7b61c33622298a8b"/>
+		<rom name="eg1fl3u.6" size="2097152" crc="cea397de" sha1="3791dbadb5699c805c27930e59c61af4d62f77f7"/>
+		<rom name="eg1vera.11s" size="524288" crc="9e44645e" sha1="374eb4a4c09d6b5b7af5ff0efec16b4d2aacbe2b"/>
+		<rom name="eg1wave0.2" size="8388608" crc="961fe69f" sha1="0189a061959a8d94b9d2db627911264faf9f28fd"/>
+	</game>
+	<game name="fgtlayer">
+		<description>Fighting Layer (Asia, rev FTL3/VER.A)</description>
+		<year>1998</year>
+		<manufacturer>Arika / Namco</manufacturer>
+		<rom name="ftl3vera.2e" size="2097152" crc="17c23471" sha1="22b5a25569c085f059c1c846cf628a1f140035e9"/>
+		<rom name="ftl3vera.2j" size="2097152" crc="1626465d" sha1="941e7f8fbbaa232aab10a52aba1c462b4c91bb71"/>
+		<rom name="ftl1rom0.9" size="8388608" crc="e33ce365" sha1="f7e5b98d2e8e5f233265909477c84331f016ebfb"/>
+		<rom name="ftl1rom1.10" size="8388608" crc="a1ec7d08" sha1="e693a0b16235c44d4165b2f53dc25d5288297c27"/>
+		<rom name="ftl1rom2.11" size="8388608" crc="204be858" sha1="95b22b678b7d11b0ec907698c18cebd84437c656"/>
+		<rom name="ftl1fl3l.7" size="2097152" crc="e4fb01e1" sha1="c7883e86afb58412281a317bfdf62a21488421be"/>
+		<rom name="ftl1fl3h.8" size="2097152" crc="67a5c56f" sha1="6f0a4f93b4975b24efb26c3dd47b791c92c55fbf"/>
+		<rom name="ftl1fl4l.5" size="2097152" crc="8039242c" sha1="9c3f9637d7cd0c004c0c39aee815eed228ebad20"/>
+		<rom name="ftl1fl4h.6" size="2097152" crc="5ad59726" sha1="b3a68f7ba2052b99407a5423223202001f2a4f67"/>
+		<rom name="ftl1vera.11s" size="524288" crc="e3f957cd" sha1="1c7f2033025fb9c40654cff26d78697baf697c59"/>
+		<rom name="ftl1wave0.2" size="8388608" crc="ee009a2b" sha1="c332bf59917b2673d7acb864bf92d25d74a350b6"/>
+		<rom name="ftl1wave1.1" size="8388608" crc="a54a89cd" sha1="543b47c6442f7a78e26992b041235a91d719bb89"/>
+	</game>
+	<game name="fgtlayerja" cloneof="fgtlayer" romof="fgtlayer">
+		<description>Fighting Layer (Japan, rev FTL0/VER.A)</description>
+		<year>1998</year>
+		<manufacturer>Arika / Namco</manufacturer>
+		<rom name="ftl0vera.2e" size="2097152" crc="f4156e79" sha1="cedb917940be8c74fa4ddb48213ce6917444e306"/>
+		<rom name="ftl0vera.2j" size="2097152" crc="c65b57c0" sha1="0051aa46d09fbe9d896ae5f534e21955373f1d46"/>
+		<rom name="ftl1rom0.9" size="8388608" crc="e33ce365" sha1="f7e5b98d2e8e5f233265909477c84331f016ebfb"/>
+		<rom name="ftl1rom1.10" size="8388608" crc="a1ec7d08" sha1="e693a0b16235c44d4165b2f53dc25d5288297c27"/>
+		<rom name="ftl1rom2.11" size="8388608" crc="204be858" sha1="95b22b678b7d11b0ec907698c18cebd84437c656"/>
+		<rom name="ftl1fl3l.7" size="2097152" crc="e4fb01e1" sha1="c7883e86afb58412281a317bfdf62a21488421be"/>
+		<rom name="ftl1fl3h.8" size="2097152" crc="67a5c56f" sha1="6f0a4f93b4975b24efb26c3dd47b791c92c55fbf"/>
+		<rom name="ftl1fl4l.5" size="2097152" crc="8039242c" sha1="9c3f9637d7cd0c004c0c39aee815eed228ebad20"/>
+		<rom name="ftl1fl4h.6" size="2097152" crc="5ad59726" sha1="b3a68f7ba2052b99407a5423223202001f2a4f67"/>
+		<rom name="ftl1vera.11s" size="524288" crc="e3f957cd" sha1="1c7f2033025fb9c40654cff26d78697baf697c59"/>
+		<rom name="ftl1wave0.2" size="8388608" crc="ee009a2b" sha1="c332bf59917b2673d7acb864bf92d25d74a350b6"/>
+		<rom name="ftl1wave1.1" size="8388608" crc="a54a89cd" sha1="543b47c6442f7a78e26992b041235a91d719bb89"/>
+	</game>
+	<game name="g13knd">
+		<description>Golgo 13 Kiseki no Dandou (Japan, rev GLS1/VER.A)</description>
+		<year>2000</year>
+		<manufacturer>Eighting / Raizing / Namco</manufacturer>
+		<rom name="gls1vera.2e" size="2097152" crc="904c39a7" sha1="e62a518657b639d31e390b8d1a36eee8a46ab179"/>
+		<rom name="gls1vera.2j" size="2097152" crc="f8f9d6d2" sha1="ec02192f3874fea289d123fd6d828148c77fbf6d"/>
+		<rom name="gls1rom0l.ic10" size="8388608" crc="91e04e7e" sha1="70603ec5c17d9074f7176e7214f7507a3e408578"/>
+		<rom name="gls1rom0u.ic14" size="8388608" crc="29f67094" sha1="d17baa723bca5cadb483cd777d0ef25c29367426"/>
+		<rom name="gls1rom1l.ic11" size="8388608" crc="fc69578f" sha1="20bcd687aeb3741893588b492f93531e58405c3e"/>
+		<rom name="gls1rom1u.ic15" size="8388608" crc="db46d626" sha1="a623097fd17e99ee31c22ed62cb88aa9dc25721c"/>
+		<rom name="gls1rom2l.ic12" size="8388608" crc="707cec76" sha1="59257acc0b5a7f86a895873fc679ea184d2c0a50"/>
+		<rom name="gls1rom2u.ic16" size="8388608" crc="970abad0" sha1="fb41c379d28df2115baee967cc9645da869d2e2d"/>
+		<rom name="gls1fl3l.ic4" size="2097152" crc="3a0ffd17" sha1="03c704012040b9b9c24453baa8dbfbb3aec82854"/>
+		<rom name="gls1fl3u.ic5" size="2097152" crc="565567ff" sha1="36a26ed8fbba95dccbde6300363acb45d9c029b3"/>
+		<rom name="gls1fl4l.ic6" size="2097152" crc="b4591cc0" sha1="8da1defb74957bd02324d5b2d3af406dc1f7061b"/>
+		<rom name="gls1fl4u.ic7" size="2097152" crc="679d545c" sha1="b0e04cb123b4a15d935d773856e9cc954e81ba21"/>
+		<rom name="gls1fl5l.ic8" size="2097152" crc="a5581533" sha1="58721d3acc1a740e616b721b400c6912f21d516f"/>
+		<rom name="gls1fl5u.ic9" size="2097152" crc="a8b6832a" sha1="c0e392b7aa51dfcfce602fb0a46ccbc18074385c"/>
+		<rom name="gls1vera.11s" size="524288" crc="a1e68d02" sha1="bcacea12531539776d5ad5d34b64f7f4a10a0b97"/>
+		<rom name="gls1wave0.ic1" size="8388608" crc="9de10ef5" sha1="c391998ed3d882d49d6dbe7079414a2bfd180b49"/>
+		<rom name="gls1wave1.ic13" size="8388608" crc="4c92b6bf" sha1="a463b5825f635efe402a6ea6c1ed8ecdc3d466e0"/>
+	</game>
+	<game name="ghlpanic">
+		<description>Ghoul Panic (World, rev OB2/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Eighting / Raizing / Namco</manufacturer>
+		<rom name="ob2vera.2e" size="2097152" crc="77162ae0" sha1="cdc0833756037562b49bb2ae02931b3b24d27329"/>
+		<rom name="ob2vera.2j" size="2097152" crc="628f0830" sha1="a547880674d95b84acc9c05413cba4fd3a81e0cf"/>
+		<rom name="ob1rom0l.ic12" size="4194304" crc="f8b6a599" sha1="2af3186242a8cbf14ab7532496a91041300527e9"/>
+		<rom name="ob1rom0u.ic11" size="4194304" crc="0625db92" sha1="b63be6e41b2c6e2194f02f0c31da1f30c4e08232"/>
+		<rom name="ob1vera.11s" size="524288" crc="f8c459f2" sha1="681520c891f5c8a0f321652d8834910310c88d1a"/>
+		<rom name="ob1wave.ic2" size="8388608" crc="e7bc7202" sha1="f0f598304866ebe62642eaac6b7d8709baa14fe1"/>
+	</game>
+	<game name="ohbakyuun" cloneof="ghlpanic" romof="ghlpanic">
+		<description>Oh! Bakyuuun (Japan, rev OB1/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Eighting / Raizing / Namco</manufacturer>
+		<rom name="ob1vera.2l" size="2097152" crc="4cb3c25a" sha1="18679b9ae54f2b001316d9a55065c859df292c4c"/>
+		<rom name="ob1vera.2p" size="2097152" crc="85abbe30" sha1="0edfa34c45bd95882639a7d3e43bc9df3bc23586"/>
+		<rom name="ob1rom0l.ic12" size="4194304" crc="f8b6a599" sha1="2af3186242a8cbf14ab7532496a91041300527e9"/>
+		<rom name="ob1rom0u.ic11" size="4194304" crc="0625db92" sha1="b63be6e41b2c6e2194f02f0c31da1f30c4e08232"/>
+		<rom name="ob1vera.11s" size="524288" crc="f8c459f2" sha1="681520c891f5c8a0f321652d8834910310c88d1a"/>
+		<rom name="ob1wave.ic2" size="8388608" crc="e7bc7202" sha1="f0f598304866ebe62642eaac6b7d8709baa14fe1"/>
+	</game>
+	<game name="golgo13">
+		<description>Golgo 13 (Japan, rev GLG1/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Eighting / Raizing / Namco</manufacturer>
+		<rom name="glg1vera.2l" size="2097152" crc="aa15abfe" sha1="e82b408746e01c50c5cb0dcef804974d1e97078a"/>
+		<rom name="glg1vera.2p" size="2097152" crc="37a4cf90" sha1="b5470d44036e9de8220b669f71b50bcec42d9a18"/>
+		<rom name="glg1rom0l.10" size="8388608" crc="2837524e" sha1="81d811c2cf8121854ed6046dc421cda7fcd44014"/>
+		<rom name="glg1rom0u.14" size="8388608" crc="4482deff" sha1="03dcd12633b167d9af664ae826fc2c2ff096c0a6"/>
+		<rom name="glg1rom1l.11" size="8388608" crc="080f3550" sha1="40a5257baeb366e32ff51f571efb12a556f93430"/>
+		<rom name="glg1rom1u.15" size="8388608" crc="b49e8613" sha1="d25ede8046ce309d5a5515a2e44b6773fdd56333"/>
+		<rom name="glg1rom2l.12" size="8388608" crc="e1a79a87" sha1="c3f31b1bc6a3b51361df0d89d3ff0717875fd800"/>
+		<rom name="glg1rom2u.16" size="8388608" crc="cda22852" sha1="e609a55e0ec91b532469c3607dcc96456eec6a07"/>
+		<rom name="glg1fl3l.4" size="2097152" crc="16ddc2cb" sha1="71460bd4ad35b3488dc1326fe2f600df40988e06"/>
+		<rom name="glg1fl3u.5" size="2097152" crc="d90d72d1" sha1="0027389344862486c53cd0e1554b36eed65aa5b0"/>
+		<rom name="glg1fl4l.6" size="2097152" crc="820d8133" sha1="2d780612055a0fa5de756cfa46ce7f134139e550"/>
+		<rom name="glg1fl4u.7" size="2097152" crc="02d78160" sha1="2eafcbd3ba550acf7816074e6c7eee65f7d64859"/>
+		<rom name="glg1fl5l.8" size="2097152" crc="090b2508" sha1="c3587aeab71f6a9dcc90bf2af496303e9d20eac8"/>
+		<rom name="glg1fl5u.9" size="2097152" crc="2231a07c" sha1="480e17219101a0dae5cd64507e31cd7e711c95fa"/>
+		<rom name="glg1vera.11s" size="524288" crc="5c33f240" sha1="ec8fc8d83466b28dfa35b93e16d8164883513b19"/>
+		<rom name="glg1wave0.1" size="8388608" crc="672d4f7c" sha1="16a7564a2c68840a438a33ac2381df4e70e1bb45"/>
+		<rom name="glg1wave1.13" size="8388608" crc="480b0a1a" sha1="341d5ec8ad0f3c0a121eeeec9466aaeec2bd1c74"/>
+	</game>
+	<game name="kaiunqz">
+		<description>Kaiun Quiz (Japan, rev KW1/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="kw1vera.2l" size="2097152" crc="fd1d2324" sha1="eedb4627dfa17e9aac2c99592628f1fa7060edb5"/>
+		<rom name="kw1vera.2p" size="2097152" crc="d8bdea6b" sha1="d32118846a1f43eecff7f56dcda03adf04975784"/>
+		<rom name="kw1rom0l.12" size="8388608" crc="e0768f0b" sha1="3ffec7c789a95fcff7f06432723f155b99a20c42"/>
+		<rom name="kw1rom0u.11" size="8388608" crc="04101a16" sha1="c2d79333ee382e2fea229bba23918fb5f88a25d4"/>
+		<rom name="kw1rom1l.10" size="8388608" crc="6a4edfa6" sha1="a59fa28446b28db28b38368c794af71e673f69a2"/>
+		<rom name="kw1rom1u.9" size="8388608" crc="e6150b0d" sha1="7dd1ba524246aea007e7bd6d3e7d457033b23a09"/>
+		<rom name="kw1rom2l.7" size="8388608" crc="21c376e4" sha1="4b82494c1e13ebcea3c4e97803c0667be73bf6ae"/>
+		<rom name="kw1rom2u.8" size="8388608" crc="d850c222" sha1="802c1782b323802eae871e2b9ccc5eae34277861"/>
+		<rom name="kw1vera.11s" size="524288" crc="d863fafa" sha1="3c2bb38c24165e3a1a4d1d257fcfc019b63d5199"/>
+		<rom name="kw1wave0.2" size="8388608" crc="060e52ae" sha1="7ea95cae9d3c648163b225d0c7d365644be90241"/>
+	</game>
+	<game name="kartduel">
+		<description>Kart Duel (World, rev KTD2/VER.A)</description>
+		<year>2000</year>
+		<manufacturer>Gaps / Namco</manufacturer>
+		<rom name="ktd2vera.2l" size="2097152" crc="7e7d8454" sha1="4e0db56e433015cf1b9fd4cad35df99f1730e567"/>
+		<rom name="ktd2vera.2p" size="2097152" crc="6c8af7e7" sha1="602975500180de98a0a7e22c079344e7a3ece25e"/>
+		<rom name="kdt1rom0l.ic12" size="8388608" crc="f8a79aef" sha1="8c2a6aef5cc0ffe4b5e9f2a98ef5a29edd59eb4d"/>
+		<rom name="kdt1rom0u.ic11" size="8388608" crc="bab0d328" sha1="9a15bfb38c63b0012f29755b2be071e9c82d1c20"/>
+		<rom name="at28c16" size="2048" crc="1be18a1b" sha1="3f7f95736dc7b03dfd06e2124518a1828d567303"/>
+		<rom name="ktd1vera.11s" size="524288" crc="c2ff1971" sha1="32ee2afe08e92049d8139c9324a0ea1a3b7ee5a1"/>
+		<rom name="ktd1wave0.ic2" size="8388608" crc="c54d5539" sha1="17518dc76bb3627ca42bac665938bb11ea926396"/>
+	</game>
+	<game name="kartduelja" cloneof="kartduel" romof="kartduel">
+		<description>Kart Duel (Japan, rev KTD1/VER.A)</description>
+		<year>2000</year>
+		<manufacturer>Gaps / Namco</manufacturer>
+		<rom name="ktd1vera.2l" size="2097152" crc="0c207249" sha1="6c57de25d452226a25f658638d89b81257960741"/>
+		<rom name="ktd1vera.2p" size="2097152" crc="f6e2581f" sha1="06eb108c2775290590dba75f964f26443a585d70"/>
+		<rom name="kdt1rom0l.ic12" size="8388608" crc="f8a79aef" sha1="8c2a6aef5cc0ffe4b5e9f2a98ef5a29edd59eb4d"/>
+		<rom name="kdt1rom0u.ic11" size="8388608" crc="bab0d328" sha1="9a15bfb38c63b0012f29755b2be071e9c82d1c20"/>
+		<rom name="at28c16" size="2048" crc="dd9aba8f" sha1="477e2f319d3e1a61982b27b911bd0264a55634da"/>
+		<rom name="ktd1vera.11s" size="524288" crc="c2ff1971" sha1="32ee2afe08e92049d8139c9324a0ea1a3b7ee5a1"/>
+		<rom name="ktd1wave0.ic2" size="8388608" crc="c54d5539" sha1="17518dc76bb3627ca42bac665938bb11ea926396"/>
+	</game>
+	<game name="lbgrande">
+		<description>Libero Grande (World, rev LG2/VER.A)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="lg2vera.2l" size="2097152" crc="5ed6b152" sha1="fdab457862bd6e0a3178c9329bd0978b6aa3ae2f"/>
+		<rom name="lg2vera.2p" size="2097152" crc="97c57149" sha1="bb9bc1ba3ea826eb1c987b11218c0afa0fc54bdc"/>
+		<rom name="lg1rom0l.6" size="4194304" crc="c5df7f27" sha1="07c596efb2533b9adc579874b7e8ef7fcc7f73c3"/>
+		<rom name="lg1rom0u.9" size="4194304" crc="74607817" sha1="448a9213fa566fdbab5d789df064da7dc946ba2c"/>
+		<rom name="lg1fl3l.12" size="2097152" crc="c9947d3e" sha1="239b1f81ffac6a54b438082664124b6cf51a9b1c"/>
+		<rom name="lg1fl3u.13" size="2097152" crc="f3d69f45" sha1="546f588f144e1a75eee4a6d0a6cef8a3f79f0238"/>
+		<rom name="lg1vera.11s" size="524288" crc="de717a09" sha1="78f26ff630c50632916fa17fa870dcde7f13781d"/>
+		<rom name="lg1wave0.5" size="4194304" crc="4647fada" sha1="99f5e9ded0c83f1a0d3670f6380bc15c1380671e"/>
+	</game>
+	<game name="mdhorse">
+		<description>Derby Quiz My Dream Horse (Japan, rev MDH1/VER.A2)</description>
+		<year>1998</year>
+		<manufacturer>MOSS / Namco</manufacturer>
+		<rom name="mdh1vera.2l" size="2097152" crc="fbb567b2" sha1="899dccdfbc8dcbcdaf9b5df93e249a36f8cbf999"/>
+		<rom name="mdh1vera.2p" size="2097152" crc="a0f182ab" sha1="70c789ea88248c1f810f9fdb3feaf808acbaa8cd"/>
+		<rom name="mdh1rom0l" size="8388608" crc="ca5bf806" sha1="8c88b1f29c96a0696ac9428c411cde10faacce35"/>
+		<rom name="mdh1rom0u" size="8388608" crc="315e9539" sha1="340fcd196f53f64b3f56ef73101eddc9e142d907"/>
+		<rom name="mdh1rom1l" size="8388608" crc="9f610211" sha1="8459733c52d1c62033a4aeb9985b4a6e863a62d0"/>
+		<rom name="mdh1rom1u" size="8388608" crc="a2e43560" sha1="b0657a22701c6f2098f210d59e4c9bc88593a750"/>
+		<rom name="mdh1rom2l" size="8388608" crc="84840fa9" sha1="0f051db55b30f7dd473f4df9bb5e7d38c39dc785"/>
+		<rom name="mdh1rom2u" size="8388608" crc="9490dafe" sha1="c1bd9343535876eac5369a86105013b4a7d731b3"/>
+		<rom name="mdh1vera.11s" size="524288" crc="20d7ba29" sha1="95a056d1f1ac70dda8ced832b506076485348a33"/>
+		<rom name="mdh1wave0" size="8388608" crc="7b031123" sha1="7cbc1f71d259405f9f1ef26026d51abcb255b057"/>
+	</game>
+	<game name="mrdrillr">
+		<description>Mr. Driller (US, rev DRI3/VER.A2)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="dri3vera2.2l" size="2097152" crc="36b9eeab" sha1="85f5d57d4fc6160bfed49a08ad31a2cc2b4a38c5"/>
+		<rom name="dri3vera2.2p" size="2097152" crc="811c00d5" sha1="627685078fceb023e8af1b7af5269f9b01a06dba"/>
+		<rom name="dri1rom0l.6" size="4194304" crc="021bb2fa" sha1="bfe3e46e9728d5b5a692f432515267ff8b8255e7"/>
+		<rom name="dri1rom0u.9" size="4194304" crc="5aae85ea" sha1="a54dcc050c12ed3d77efc328e366e99c392eb139"/>
+		<rom name="dri1vera.11s" size="524288" crc="33ea9c0e" sha1="5018d7a1a45ec3133cd928435db8804f66321924"/>
+		<rom name="dri1wave0.5" size="8388608" crc="32928df1" sha1="79af92a2d24a0e3d5bfe1785776b0f86a93882ce"/>
+	</game>
+	<game name="mrdrillrja2" cloneof="mrdrillr" romof="mrdrillr">
+		<description>Mr. Driller (Japan, rev DRI1/VER.A2)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="dri1vera2.2l" size="2097152" crc="751ca21d" sha1="1c271bba83d387c797ce8daa43885bcb6e1a51a6"/>
+		<rom name="dri1vera2.2p" size="2097152" crc="2a2b0704" sha1="5a8b40c6cf0adc43ca2ee0c576ec82f314aacd2c"/>
+		<rom name="dri1rom0l.6" size="4194304" crc="021bb2fa" sha1="bfe3e46e9728d5b5a692f432515267ff8b8255e7"/>
+		<rom name="dri1rom0u.9" size="4194304" crc="5aae85ea" sha1="a54dcc050c12ed3d77efc328e366e99c392eb139"/>
+		<rom name="dri1vera.11s" size="524288" crc="33ea9c0e" sha1="5018d7a1a45ec3133cd928435db8804f66321924"/>
+		<rom name="dri1wave0.5" size="8388608" crc="32928df1" sha1="79af92a2d24a0e3d5bfe1785776b0f86a93882ce"/>
+	</game>
+	<game name="pacapp">
+		<description>Paca Paca Passion (Japan, rev PPP1/VER.A2)</description>
+		<year>1998</year>
+		<manufacturer>Produce / Namco</manufacturer>
+		<rom name="ppp1vera.2l" size="2097152" crc="6e74bd05" sha1="41a2e06538cea3bced2992f5858a3f0cd1c0b4aa"/>
+		<rom name="ppp1vera.2p" size="2097152" crc="b7a2f724" sha1="820ae04ec416b8394a1d919279748bde3460cb96"/>
+		<rom name="ppp1rom0l.6" size="4194304" crc="b152fdd8" sha1="23c5c07680a62e941a7b1a28897f986dd9399801"/>
+		<rom name="ppp1rom0u.9" size="4194304" crc="c615c26e" sha1="db1aae37ebee2a74636415e4b1b0b17790a6a67e"/>
+		<rom name="ppp1rom1l.7" size="4194304" crc="46eaedbd" sha1="afe3c966fcf083d89b45d44d871bed1b8caa3014"/>
+		<rom name="ppp1rom1u.10" size="4194304" crc="32f27dce" sha1="06de870b83c972403d96b8b9a8ee5a192a99451d"/>
+		<rom name="ppp1rom2l.8" size="4194304" crc="dca7e5ed" sha1="b43b6e086912009295ceae11d2d540733353d7b6"/>
+		<rom name="ppp1rom2u.11" size="4194304" crc="cada7a0d" sha1="e8d927a4680911b77de1d906b5e0140697e9c67b"/>
+		<rom name="ppp1vera.11s" size="524288" crc="22242317" sha1="e46bf3c594136168faedebbd59f53ff9a6ecf3c1"/>
+		<rom name="ppp1wave0.5" size="8388608" crc="184ccc7d" sha1="b74638cebef209638c625aac7e8c5b924f56a8bb"/>
+		<rom name="ppp1wave1.4" size="8388608" crc="cbcf74c5" sha1="a089277c9befc87b5bbe0d4e5b8187a4ad5ef143"/>
+	</game>
+	<game name="pacapp2">
+		<description>Paca Paca Passion 2 (Japan, rev PKS1/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Produce / Namco</manufacturer>
+		<rom name="pks1vera.2l" size="2097152" crc="aec428d3" sha1="c13aecc6a367d6da501dce66fecbab5458ecac53"/>
+		<rom name="pks1vera.2p" size="2097152" crc="289e6e8a" sha1="b8197355bee5660e8ff78a1c427c6d2b94a12b9d"/>
+		<rom name="pks1rom0.ic7" size="8388608" crc="91f151fc" sha1="84b4c9b2a9ae5687e1cba5f0a0db96495956cbfe"/>
+		<rom name="pks1rom1.ic8" size="8388608" crc="8195f981" sha1="1b9c2289e0975606ff52b9974778f82c9c29e955"/>
+		<rom name="pks1rom2.ic9" size="8388608" crc="fea93ddc" sha1="5f9c3f899a11797746d9c1077960f918aaca95f4"/>
+		<rom name="pks1vera.11s" size="524288" crc="4942b588" sha1="b28eb64a7347259619e32fdd396770983e25a707"/>
+		<rom name="pks1wave0.ic2" size="8388608" crc="3ebd27c3" sha1="af874c3fb4cf1651075f307daefe7e3434769ecb"/>
+		<rom name="pks1wave1.ic1" size="8388608" crc="07e426b7" sha1="6dd038d4f2c95470f1ca09cfead83802e9480d02"/>
+	</game>
+	<game name="pacappsp">
+		<description>Paca Paca Passion Special (Japan, rev PSP1/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Produce / Namco</manufacturer>
+		<rom name="psp1vera.2l" size="2097152" crc="4b6943af" sha1="63b21794719bc1fc075e9cc4f1c1783442860036"/>
+		<rom name="psp1vera.2p" size="2097152" crc="91397f04" sha1="db3dd59edcdec10eb2fee74450c024a7ecffe1c9"/>
+		<rom name="psp1rom0.ic7" size="8388608" crc="7c26ff47" sha1="f9d366ae9eb11e14875b611112bc82f7c7d391e0"/>
+		<rom name="psp1rom1.ic8" size="8388608" crc="4b764fc3" sha1="92a7f0f1537f2f4d5a8b0218720978b576f78dad"/>
+		<rom name="psp1rom2.ic9" size="8388608" crc="a3fa6730" sha1="0126a77661c3add0bfec9f6ef15021e602b7a614"/>
+		<rom name="psp1vera.11s" size="524288" crc="47b9ccab" sha1="15d4c5ac9ae7202df2d0ef84092679d190f2c45a"/>
+		<rom name="psp1wave0.ic2" size="8388608" crc="44b9a327" sha1="ab20d5371f7a8c3a7fbc21fcf54a93c1cd007cd2"/>
+		<rom name="psp1wave1.ic1" size="8388608" crc="c045b09c" sha1="1cfd7003771576f6574d91d862af1f76ceaed64f"/>
+	</game>
+	<game name="ptblank2">
+		<description>Point Blank 2 (World, rev GNB5/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="gnb5vera.2l" size="2097152" crc="4d0ef3b7" sha1="6c4077316fa90b734c4a4e0aa3eadd26e97bd6ce"/>
+		<rom name="gnb5vera.2p" size="2097152" crc="5d1d19ff" sha1="4aa8ba7233d7f9bac759c98f53e637c1f3659c3f"/>
+		<rom name="gnb1prg0l.ic12" size="8388608" crc="78746037" sha1="d130ca1153a730e3c967945248f00662f9fab304"/>
+		<rom name="gnb1prg0u.ic11" size="8388608" crc="697d3279" sha1="40302780f7494d9413888b2d1da38bd14a9a444f"/>
+		<rom name="gnb_vera.11s" size="524288" crc="d45a53eb" sha1="01eb4f659b29671d417c5d3684f15a5876f76009"/>
+		<rom name="gnb1waveb.ic2" size="4194304" crc="4e19d9d6" sha1="0a92c987536999a789663a30c787950ab6995128"/>
+	</game>
+	<game name="gunbarl" cloneof="ptblank2" romof="ptblank2">
+		<description>Gunbarl (Japan, rev GNB4/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="gnb4vera.2l" size="2097152" crc="88c05cde" sha1="80d210b06c8eda19e37430fb34492885d9eec671"/>
+		<rom name="gnb4vera.2p" size="2097152" crc="7d57437a" sha1="b4fc960b11e7dc9d3bde567f534635f264276e53"/>
+		<rom name="gnb1prg0l.ic12" size="8388608" crc="78746037" sha1="d130ca1153a730e3c967945248f00662f9fab304"/>
+		<rom name="gnb1prg0u.ic11" size="8388608" crc="697d3279" sha1="40302780f7494d9413888b2d1da38bd14a9a444f"/>
+		<rom name="gnb_vera.11s" size="524288" crc="d45a53eb" sha1="01eb4f659b29671d417c5d3684f15a5876f76009"/>
+		<rom name="gnb1waveb.ic2" size="4194304" crc="4e19d9d6" sha1="0a92c987536999a789663a30c787950ab6995128"/>
+	</game>
+	<game name="questff">
+		<description>Quest for Fame (Japan, rev QF2/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Virtual Music / Namco</manufacturer>
+		<rom name="qf2vera.2l" size="2097152" crc="936778e1" sha1="2afe556ef4888bbe422c2f92d7b6bd85beffc229"/>
+		<rom name="qf2vera.2p" size="2097152" crc="429ff82e" sha1="958e4d61bd9bd0515f837e9c2b910f1581426214"/>
+		<rom name="qf1rom0l.ic12" size="8388608" crc="3319164f" sha1="3d673af952203b362f52f83f805f8a24e4864489"/>
+		<rom name="qf1rom0u.ic11" size="8388608" crc="d892c93e" sha1="0d7dbf4ff45f823bbc0b4fdbfb2693e18beced45"/>
+		<rom name="qf2vera.11s" size="524288" crc="843f6ed9" sha1="fdbd352e6fdbf48112ef67dcc7f34e41e00f017a"/>
+		<rom name="qf1wave0.ic2" size="8388608" crc="3f7b9afa" sha1="b7ecef7447476937c99591b495f859ac6abf3e30"/>
+		<disk name="qf1-a" sha1="c65ac9bb0571e463a2f6a23cff396ca19430ca15"/>
+	</game>
+	<game name="soulclbr">
+		<description>Soul Calibur (World, rev SOC12/VER.A2)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="soc12vera.2l" size="2097152" crc="ceadcc9a" sha1="68cd3d15f28178fcea8aada6067b7060edfb2913"/>
+		<rom name="soc12vera.2p" size="2097152" crc="65a74cf0" sha1="1129c078925bd02f4e9cef64cd7761968be53537"/>
+		<rom name="soc1rom0.7" size="8388608" crc="cdc47b55" sha1="315ea6b819de5c4883aa400f1b9f4172637757bf"/>
+		<rom name="soc1rom1.8" size="8388608" crc="30d2dd5a" sha1="1c0c467ba339e0241efb8d5c3b025a046b2ca676"/>
+		<rom name="soc1rom2.9" size="8388608" crc="dbb93955" sha1="624cd8ad94e8ae53206f798bff81784afe95e5f1"/>
+		<rom name="soc1fl3.6" size="4194304" crc="24d94c38" sha1="0f9b9ab11dd4e02086d7b9104ce2f5d4e93cd696"/>
+		<rom name="soc1fl4.5" size="4194304" crc="6212090e" sha1="ed5e50771180935a0c2e760e7369673098722201"/>
+		<rom name="soc1vera.11s" size="524288" crc="52aa206a" sha1="5abe9d6f800fa1b9623aa08b16e9b959b840e50b"/>
+		<rom name="soc1wave0.2" size="8388608" crc="c100618d" sha1="b87f88ee42ad9c5affa674e5f816d902143fed99"/>
+	</game>
+	<game name="soulclbrab" cloneof="soulclbr" romof="soulclbr">
+		<description>Soul Calibur (Asia, rev SOC14/VER.B)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="soc14verb.2l" size="2097152" crc="6af5c5f6" sha1="51d1e7d78d95cfc765cd219ed07b405cd920044b"/>
+		<rom name="soc14verb.2p" size="2097152" crc="23e7a4c4" sha1="a97f36cafdeff9e26fbd24e54ab8ac8080763761"/>
+		<rom name="soc1rom0.7" size="8388608" crc="cdc47b55" sha1="315ea6b819de5c4883aa400f1b9f4172637757bf"/>
+		<rom name="soc1rom1.8" size="8388608" crc="30d2dd5a" sha1="1c0c467ba339e0241efb8d5c3b025a046b2ca676"/>
+		<rom name="soc1rom2.9" size="8388608" crc="dbb93955" sha1="624cd8ad94e8ae53206f798bff81784afe95e5f1"/>
+		<rom name="soc1fl3.6" size="4194304" crc="24d94c38" sha1="0f9b9ab11dd4e02086d7b9104ce2f5d4e93cd696"/>
+		<rom name="soc1fl4.5" size="4194304" crc="6212090e" sha1="ed5e50771180935a0c2e760e7369673098722201"/>
+		<rom name="soc1vera.11s" size="524288" crc="52aa206a" sha1="5abe9d6f800fa1b9623aa08b16e9b959b840e50b"/>
+		<rom name="soc1wave0.2" size="8388608" crc="c100618d" sha1="b87f88ee42ad9c5affa674e5f816d902143fed99"/>
+	</game>
+	<game name="soulclbrac" cloneof="soulclbr" romof="soulclbr">
+		<description>Soul Calibur (Asia, rev SOC14/VER.C)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="soc14verc.2e" size="2097152" crc="c40e9614" sha1="dc20469f0d657423e472fdf5897852ab9fb8bb73"/>
+		<rom name="soc14verc.2j" size="2097152" crc="80c41446" sha1="e5620a4f0ffba913169a779df73384b7ca8780b9"/>
+		<rom name="soc1rom0.7" size="8388608" crc="cdc47b55" sha1="315ea6b819de5c4883aa400f1b9f4172637757bf"/>
+		<rom name="soc1rom1.8" size="8388608" crc="30d2dd5a" sha1="1c0c467ba339e0241efb8d5c3b025a046b2ca676"/>
+		<rom name="soc1rom2.9" size="8388608" crc="dbb93955" sha1="624cd8ad94e8ae53206f798bff81784afe95e5f1"/>
+		<rom name="soc1fl3.6" size="4194304" crc="24d94c38" sha1="0f9b9ab11dd4e02086d7b9104ce2f5d4e93cd696"/>
+		<rom name="soc1fl4.5" size="4194304" crc="6212090e" sha1="ed5e50771180935a0c2e760e7369673098722201"/>
+		<rom name="soc1vera.11s" size="524288" crc="52aa206a" sha1="5abe9d6f800fa1b9623aa08b16e9b959b840e50b"/>
+		<rom name="soc1wave0.2" size="8388608" crc="c100618d" sha1="b87f88ee42ad9c5affa674e5f816d902143fed99"/>
+	</game>
+	<game name="soulclbrja2" cloneof="soulclbr" romof="soulclbr">
+		<description>Soul Calibur (Japan, rev SOC11/VER.A2)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="soc1vera.2l" size="2097152" crc="37e0a203" sha1="3915b5e530c8e70a07aa8ccedeb66633ae5f670e"/>
+		<rom name="soc1vera.2p" size="2097152" crc="7cd87a35" sha1="5a4837b6f6a49c88126a0ddbb8059a4da77127bc"/>
+		<rom name="soc1rom0.7" size="8388608" crc="cdc47b55" sha1="315ea6b819de5c4883aa400f1b9f4172637757bf"/>
+		<rom name="soc1rom1.8" size="8388608" crc="30d2dd5a" sha1="1c0c467ba339e0241efb8d5c3b025a046b2ca676"/>
+		<rom name="soc1rom2.9" size="8388608" crc="dbb93955" sha1="624cd8ad94e8ae53206f798bff81784afe95e5f1"/>
+		<rom name="soc1fl3.6" size="4194304" crc="24d94c38" sha1="0f9b9ab11dd4e02086d7b9104ce2f5d4e93cd696"/>
+		<rom name="soc1fl4.5" size="4194304" crc="6212090e" sha1="ed5e50771180935a0c2e760e7369673098722201"/>
+		<rom name="soc1vera.11s" size="524288" crc="52aa206a" sha1="5abe9d6f800fa1b9623aa08b16e9b959b840e50b"/>
+		<rom name="soc1wave0.2" size="8388608" crc="c100618d" sha1="b87f88ee42ad9c5affa674e5f816d902143fed99"/>
+	</game>
+	<game name="soulclbrjb" cloneof="soulclbr" romof="soulclbr">
+		<description>Soul Calibur (Japan, rev SOC11/VER.B)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="soc11verb.2e" size="2097152" crc="9660d996" sha1="6361abfd8b0d29848aabad6a5c517ba0d336359a"/>
+		<rom name="soc11verb.2j" size="2097152" crc="49939880" sha1="a53fb8ecd71c8d59b0e08d6233ea658ae083bc6d"/>
+		<rom name="soc1rom0.7" size="8388608" crc="cdc47b55" sha1="315ea6b819de5c4883aa400f1b9f4172637757bf"/>
+		<rom name="soc1rom1.8" size="8388608" crc="30d2dd5a" sha1="1c0c467ba339e0241efb8d5c3b025a046b2ca676"/>
+		<rom name="soc1rom2.9" size="8388608" crc="dbb93955" sha1="624cd8ad94e8ae53206f798bff81784afe95e5f1"/>
+		<rom name="soc1fl3.6" size="4194304" crc="24d94c38" sha1="0f9b9ab11dd4e02086d7b9104ce2f5d4e93cd696"/>
+		<rom name="soc1fl4.5" size="4194304" crc="6212090e" sha1="ed5e50771180935a0c2e760e7369673098722201"/>
+		<rom name="soc1vera.11s" size="524288" crc="52aa206a" sha1="5abe9d6f800fa1b9623aa08b16e9b959b840e50b"/>
+		<rom name="soc1wave0.2" size="8388608" crc="c100618d" sha1="b87f88ee42ad9c5affa674e5f816d902143fed99"/>
+	</game>
+	<game name="soulclbrjc" cloneof="soulclbr" romof="soulclbr">
+		<description>Soul Calibur (Japan, rev SOC11/VER.C)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="soc11verc.2l" size="2097152" crc="f5e3679c" sha1="b426cfc7707a6772e6aabbaf4a19b7f008324d55"/>
+		<rom name="soc11verc.2p" size="2097152" crc="7537719c" sha1="d83d4c762fa7fcfd5d84de550568e92999e5bdfb"/>
+		<rom name="soc1rom0.7" size="8388608" crc="cdc47b55" sha1="315ea6b819de5c4883aa400f1b9f4172637757bf"/>
+		<rom name="soc1rom1.8" size="8388608" crc="30d2dd5a" sha1="1c0c467ba339e0241efb8d5c3b025a046b2ca676"/>
+		<rom name="soc1rom2.9" size="8388608" crc="dbb93955" sha1="624cd8ad94e8ae53206f798bff81784afe95e5f1"/>
+		<rom name="soc1fl3.6" size="4194304" crc="24d94c38" sha1="0f9b9ab11dd4e02086d7b9104ce2f5d4e93cd696"/>
+		<rom name="soc1fl4.5" size="4194304" crc="6212090e" sha1="ed5e50771180935a0c2e760e7369673098722201"/>
+		<rom name="soc1vera.11s" size="524288" crc="52aa206a" sha1="5abe9d6f800fa1b9623aa08b16e9b959b840e50b"/>
+		<rom name="soc1wave0.2" size="8388608" crc="c100618d" sha1="b87f88ee42ad9c5affa674e5f816d902143fed99"/>
+	</game>
+	<game name="soulclbrub" cloneof="soulclbr" romof="soulclbr">
+		<description>Soul Calibur (US, rev SOC13/VER.B)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="soc13verb.2e" size="2097152" crc="ad7cfb1e" sha1="7d1e7fd0024e31780335690906846e91ba063003"/>
+		<rom name="soc13verb.2j" size="2097152" crc="7449c045" sha1="1c7a8b659d0f12dded2a00bc83baeb392fd7a719"/>
+		<rom name="soc1rom0.7" size="8388608" crc="cdc47b55" sha1="315ea6b819de5c4883aa400f1b9f4172637757bf"/>
+		<rom name="soc1rom1.8" size="8388608" crc="30d2dd5a" sha1="1c0c467ba339e0241efb8d5c3b025a046b2ca676"/>
+		<rom name="soc1rom2.9" size="8388608" crc="dbb93955" sha1="624cd8ad94e8ae53206f798bff81784afe95e5f1"/>
+		<rom name="soc1fl3.6" size="4194304" crc="24d94c38" sha1="0f9b9ab11dd4e02086d7b9104ce2f5d4e93cd696"/>
+		<rom name="soc1fl4.5" size="4194304" crc="6212090e" sha1="ed5e50771180935a0c2e760e7369673098722201"/>
+		<rom name="soc1vera.11s" size="524288" crc="52aa206a" sha1="5abe9d6f800fa1b9623aa08b16e9b959b840e50b"/>
+		<rom name="soc1wave0.2" size="8388608" crc="c100618d" sha1="b87f88ee42ad9c5affa674e5f816d902143fed99"/>
+	</game>
+	<game name="soulclbruc" cloneof="soulclbr" romof="soulclbr">
+		<description>Soul Calibur (US, rev SOC13/VER.C)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="soc13verc.2l" size="2097152" crc="4ba962fb" sha1="e2b5e543d92a4157788482f3ab7c6b0e5ff30367"/>
+		<rom name="soc13verc.2p" size="2097152" crc="140c40de" sha1="352faec0fff5a8422ee7c8db2e0c946b139be03f"/>
+		<rom name="soc1rom0.7" size="8388608" crc="cdc47b55" sha1="315ea6b819de5c4883aa400f1b9f4172637757bf"/>
+		<rom name="soc1rom1.8" size="8388608" crc="30d2dd5a" sha1="1c0c467ba339e0241efb8d5c3b025a046b2ca676"/>
+		<rom name="soc1rom2.9" size="8388608" crc="dbb93955" sha1="624cd8ad94e8ae53206f798bff81784afe95e5f1"/>
+		<rom name="soc1fl3.6" size="4194304" crc="24d94c38" sha1="0f9b9ab11dd4e02086d7b9104ce2f5d4e93cd696"/>
+		<rom name="soc1fl4.5" size="4194304" crc="6212090e" sha1="ed5e50771180935a0c2e760e7369673098722201"/>
+		<rom name="soc1vera.11s" size="524288" crc="52aa206a" sha1="5abe9d6f800fa1b9623aa08b16e9b959b840e50b"/>
+		<rom name="soc1wave0.2" size="8388608" crc="c100618d" sha1="b87f88ee42ad9c5affa674e5f816d902143fed99"/>
+	</game>
+	<game name="sws2000">
+		<description>Super World Stadium 2000 (Japan, rev SS01/VER.A)</description>
+		<year>2000</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="ss01vera.2l" size="2097152" crc="6ddbdcaa" sha1="cff31d75e7780851b2c2c025ee34fd8990e2f502"/>
+		<rom name="ss01vera.2p" size="2097152" crc="6ade7d28" sha1="3e8d7bc9a284324c4de0ac265872b613d108cb57"/>
+		<rom name="ss01rom0.9" size="8388608" crc="c08cc59c" sha1="f2d8064491c98acbb40260d7f13d0f9b394c1383"/>
+		<rom name="ss01rom1.10" size="8388608" crc="d4aa1dc6" sha1="68fcb60aadf35668d7d746da1e29d5d985e40aec"/>
+		<rom name="ss01rom2.11" size="8388608" crc="3371904a" sha1="58bbf98a44560bc021bac4bc513fe89deea85b50"/>
+		<rom name="ss01fl3l.7" size="2097152" crc="35bad813" sha1="19ceffb78695c8c22b30659aad56ac237ffb56ac"/>
+		<rom name="ss01fl3h.8" size="2097152" crc="a14828fc" sha1="fd8a052451f74f420f4a4a2b902e0c2e83e3239b"/>
+		<rom name="ss01vera.11s" size="524288" crc="641e6584" sha1="dfc0ac21bea5b19dbce5d50fb681854889d756dc"/>
+		<rom name="ss01wave0.2" size="8388608" crc="1c5e2ff1" sha1="4f29dfd49f6b5c3ca3b758823d368051354bd673"/>
+		<rom name="ss01wave1.1" size="8388608" crc="5f4c8861" sha1="baee7182c32bc064d805de5a16948faf78941ac4"/>
+	</game>
+	<game name="sws2001">
+		<description>Super World Stadium 2001 (Japan, rev SS11/VER.A)</description>
+		<year>2001</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="ss11vera.2l" size="2097152" crc="a7b4dbe5" sha1="1bcb8d127388e2ead9ca04b527779896c69daf7f"/>
+		<rom name="ss11vera.2p" size="2097152" crc="3ef76b4e" sha1="34c21b6002d3f88aa3f4b4606c8aace24be92920"/>
+		<rom name="ss01rom0.9" size="8388608" crc="c08cc59c" sha1="f2d8064491c98acbb40260d7f13d0f9b394c1383"/>
+		<rom name="ss01rom1.10" size="8388608" crc="d4aa1dc6" sha1="68fcb60aadf35668d7d746da1e29d5d985e40aec"/>
+		<rom name="ss01rom2.11" size="8388608" crc="3371904a" sha1="58bbf98a44560bc021bac4bc513fe89deea85b50"/>
+		<rom name="ss11fl1l.5" size="8388608" crc="0546a2b4" sha1="b61457c9c5136f94ace48e83de8043ce20ca4d99"/>
+		<rom name="ss11fl1u.6" size="8388608" crc="b3de0b2c" sha1="a89d3a2eb0952a98cc4765af2897b94136ca58ad"/>
+		<rom name="ss01vera.11s" size="524288" crc="641e6584" sha1="dfc0ac21bea5b19dbce5d50fb681854889d756dc"/>
+		<rom name="ss01wave0.2" size="8388608" crc="1c5e2ff1" sha1="4f29dfd49f6b5c3ca3b758823d368051354bd673"/>
+		<rom name="ss01wave1.1" size="8388608" crc="5f4c8861" sha1="baee7182c32bc064d805de5a16948faf78941ac4"/>
+	</game>
+	<game name="sws98">
+		<description>Super World Stadium '98 (Japan, rev SS81/VER.A)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="ss81vera.2l" size="2097152" crc="94b1f34c" sha1="0c8491fda366b5b2874e5f49959dccd11d372e46"/>
+		<rom name="ss81vera.2p" size="2097152" crc="7d0ed33d" sha1="34342ce57b29ee15c6279c099bb145ac7ad262f3"/>
+		<rom name="ss81fl1l.9" size="2097152" crc="b0b5dc77" sha1="abce4e6ae60858b7c7408d10975b7a1e0d183115"/>
+		<rom name="ss81fl1u.10" size="2097152" crc="e526dba5" sha1="889fdfba17282eb05a3e254af81ee15c3e16acc4"/>
+		<rom name="ss81fl2l.7" size="2097152" crc="2dc6f6b5" sha1="e6c7bb804d7d027acca5adb15b0bb95321905ff3"/>
+		<rom name="ss81fl2u.8" size="2097152" crc="c8341c9f" sha1="b7c5a960a238e963c7ec5bdb0751a8730d3b09f7"/>
+		<rom name="ss81fl3l.5" size="2097152" crc="ce5d2a96" sha1="08f3955e1ce949ce436f6f2f19fd42204682ae8c"/>
+		<rom name="ss81fl3u.6" size="2097152" crc="02df4df8" sha1="01fd66c905cde9ca073dc4b6dbd826c5fe96b79b"/>
+		<rom name="ss81vera.11s" size="524288" crc="c6bc5c31" sha1="c6ef46c3fa8a7749618126d360e614ea6c8d9c54"/>
+		<rom name="ss81wave0.2" size="8388608" crc="1c5e2ff1" sha1="4f29dfd49f6b5c3ca3b758823d368051354bd673"/>
+		<rom name="ss81wave1.1" size="8388608" crc="5f4c8861" sha1="baee7182c32bc064d805de5a16948faf78941ac4"/>
+	</game>
+	<game name="sws99">
+		<description>Super World Stadium '99 (Japan, rev SS91/VER.A3)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="ss91vera.2e" size="2097152" crc="4dd928d7" sha1="d76c0f52d1a2cd101a6879e6ff57ed1c52b5e228"/>
+		<rom name="ss91vera.2j" size="2097152" crc="40777a48" sha1="6e3052ddbe3943eb2418cd50102cead88b850240"/>
+		<rom name="ss91rom0.9" size="8388608" crc="db5bc50d" sha1="b8b59f6db3a374277871c39b3657cb193525e558"/>
+		<rom name="ss91rom1.10" size="8388608" crc="4d71f29f" sha1="3ccc8410d383bfd9fde44574ebb9c24a235cc734"/>
+		<rom name="ss91fl3l.7" size="2097152" crc="61efd65b" sha1="1e97d5cd51bf778995c3e568ac7e1d3514264d48"/>
+		<rom name="ss91fl3h.8" size="2097152" crc="7f3c8c54" sha1="b473a503cc5d532922780139ab3cab974d3df65b"/>
+		<rom name="ss91fl4l.5" size="2097152" crc="a6af9511" sha1="63f14f4fc2b210348e41cdfa552a7a7c86fb1b99"/>
+		<rom name="ss91fl4h.6" size="2097152" crc="be3730a4" sha1="48802229d31c1eef7f4173eb05060a328b702336"/>
+		<rom name="ss91vera.11s" size="524288" crc="c6bc5c31" sha1="c6ef46c3fa8a7749618126d360e614ea6c8d9c54"/>
+		<rom name="ss91wave0.2" size="8388608" crc="1c5e2ff1" sha1="4f29dfd49f6b5c3ca3b758823d368051354bd673"/>
+		<rom name="ss91wave1.1" size="8388608" crc="5f4c8861" sha1="baee7182c32bc064d805de5a16948faf78941ac4"/>
+	</game>
+	<game name="technodr">
+		<description>Techno Drive (Japan, rev TH1/VER.B)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="th1verb.2l" size="2097152" crc="736fae08" sha1="099e648784f617cc3b5a57a5838b8fbb54cacca1"/>
+		<rom name="th1verb.2p" size="2097152" crc="1fafb2d2" sha1="ea0617714dcd7636e21a10fa2665a6f9c0f0a93b"/>
+		<rom name="th1rom0l.6" size="4194304" crc="f8274106" sha1="5c0b60c7440cfa01572b10ed564446d7f1a81a3a"/>
+		<rom name="th1rom0u.9" size="4194304" crc="260ae0c5" sha1="2ecb82e069fa64b9d3f63d6193befae02f3140e4"/>
+		<rom name="th1rom1l.7" size="4194304" crc="56d9b477" sha1="101b5acfbe5d292418f7fd8db642187f2b571d0b"/>
+		<rom name="th1rom1u.10" size="4194304" crc="a45d337e" sha1="10e230b61ab4c6aa386c68463badef0c4ba58f0e"/>
+		<rom name="th1fl3l.12" size="2097152" crc="c330116f" sha1="b12de5a82d6ebb5f893882b578e02af732231512"/>
+		<rom name="th1fl3u.13" size="2097152" crc="cd4422c0" sha1="97a9788cf0c589477f77c5403cc715ce4980a7bd"/>
+		<rom name="th1verb.11s" size="524288" crc="85806e2e" sha1="9e0a7e6924b72e7b5b1d0e72eeec10045984dd4b"/>
+		<rom name="th1wave0.5" size="4194304" crc="6cdd06fb" sha1="31bd0b359e3b93bd40c3416a4805d0523e7f54c3"/>
+		<rom name="th1wave1.4" size="4194304" crc="40fd413b" sha1="b7edf89b5fa196a0787646c73b9aa07fc062fc8b"/>
+	</game>
+	<game name="tekken3">
+		<description>Tekken 3 (World, rev TET2/VER.E1)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet2vere1.2e" size="2097152" crc="7ded5461" sha1="3a5638c6ad40bfde6e12fdfd6d469f6ea5e9f4fb"/>
+		<rom name="tet2vere1.2j" size="2097152" crc="25c96e1e" sha1="554d1e42886d6a6c9c5857e9cbd5d7c37d7a6e67"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1fl3l.12" size="2097152" crc="45513073" sha1="8a36f58ee2d292b50e00c6bf275f9def358032d8"/>
+		<rom name="tet1fl3u.13" size="2097152" crc="1917d993" sha1="cabc44514a3e62a18a7f8f883603241447d6948b"/>
+		<rom name="tet1vere.11s" size="524288" crc="c92b98d1" sha1="8ae6fba8c5b6b9a2ab9541eac8553b282f35750d"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3a" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (World, rev TET2/VER.A)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet2vera.2e" size="2097152" crc="7270f157" sha1="e73c5970e58f9e8c5696f4e3b15908fbec6c21ce"/>
+		<rom name="tet2vera.2j" size="2097152" crc="94ceb446" sha1="c730eb5c770991ae3ae0b9ba63681ce037e46746"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1verafl3l.12" size="2097152" crc="64fa1f83" sha1="5bc8b4657826ead19827f63d04f67597970d5337"/>
+		<rom name="tet1verafl3u.13" size="2097152" crc="32a2516b" sha1="6f4e4fc1b11d17a867d3e7bdfdd351438390a5a2"/>
+		<rom name="tet1vera.11s" size="524288" crc="a74dfe7f" sha1="854096a6f12ee9073fb1f38e41c8e6e0725a7521"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3b" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (World, rev TET2/VER.B)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet2verb.2e" size="2097152" crc="a6cbc434" sha1="859d84e6e9a52c2cdd54a2a0bb8104169eb19c07"/>
+		<rom name="tet2verb.2j" size="2097152" crc="c8f95ec5" sha1="7f34c42e1fbc35118e8476cdb78fbdb9564001de"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1fl3l.12" size="2097152" crc="45513073" sha1="8a36f58ee2d292b50e00c6bf275f9def358032d8"/>
+		<rom name="tet1fl3u.13" size="2097152" crc="1917d993" sha1="cabc44514a3e62a18a7f8f883603241447d6948b"/>
+		<rom name="tet1verb.11s" size="524288" crc="b13d88a9" sha1="944d35203bbb7155a296ff37daa426b42f8e2b6b"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3c" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (World, rev TET2/VER.C)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet2verc.2e" size="2097152" crc="4483d76e" sha1="c43b7e445acb77ddeb8a647bef1fc509ced0412e"/>
+		<rom name="tet2verc.2j" size="2097152" crc="3b4fee42" sha1="b71b2969b0416e6fd348297876fc55d44e14ebef"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1fl3l.12" size="2097152" crc="45513073" sha1="8a36f58ee2d292b50e00c6bf275f9def358032d8"/>
+		<rom name="tet1fl3u.13" size="2097152" crc="1917d993" sha1="cabc44514a3e62a18a7f8f883603241447d6948b"/>
+		<rom name="tet1verb.11s" size="524288" crc="b13d88a9" sha1="944d35203bbb7155a296ff37daa426b42f8e2b6b"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3d" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (World, rev TET2/VER.D)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet2verd.2e" size="2097152" crc="ff269bcd" sha1="f118b69ffe3ee1ad785c115c39d5166f3c546554"/>
+		<rom name="tet2verd.2j" size="2097152" crc="46f9205c" sha1="662b8f910e4ccc1a0e9f3fef0992a92abbebebd0"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1fl3l.12" size="2097152" crc="45513073" sha1="8a36f58ee2d292b50e00c6bf275f9def358032d8"/>
+		<rom name="tet1fl3u.13" size="2097152" crc="1917d993" sha1="cabc44514a3e62a18a7f8f883603241447d6948b"/>
+		<rom name="tet1verb.11s" size="524288" crc="b13d88a9" sha1="944d35203bbb7155a296ff37daa426b42f8e2b6b"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3ja" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (Japan, rev TET1/VER.A)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet1vera.2e" size="2097152" crc="98fe53b4" sha1="0d3380f368908a21cb1e4cea353687d3f6295d79"/>
+		<rom name="tet1vera.2j" size="2097152" crc="4dc6bb4a" sha1="1a0ae22410fb6f7757d21fdaf713893ca4e177fe"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1verafl3l.12" size="2097152" crc="64fa1f83" sha1="5bc8b4657826ead19827f63d04f67597970d5337"/>
+		<rom name="tet1verafl3u.13" size="2097152" crc="32a2516b" sha1="6f4e4fc1b11d17a867d3e7bdfdd351438390a5a2"/>
+		<rom name="tet1vera.11s" size="524288" crc="a74dfe7f" sha1="854096a6f12ee9073fb1f38e41c8e6e0725a7521"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3jd" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (Japan, rev TET1/VER.D)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet1verd.2e" size="2097152" crc="8a2e5ed5" sha1="f06aa6eceffa30359c93811bc70e34eb3d85b3c5"/>
+		<rom name="tet1verd.2j" size="2097152" crc="fd2128f7" sha1="c8be7101538c26b6eb1a8fe901549457be8d05b9"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1fl3l.12" size="2097152" crc="45513073" sha1="8a36f58ee2d292b50e00c6bf275f9def358032d8"/>
+		<rom name="tet1fl3u.13" size="2097152" crc="1917d993" sha1="cabc44514a3e62a18a7f8f883603241447d6948b"/>
+		<rom name="tet1verb.11s" size="524288" crc="b13d88a9" sha1="944d35203bbb7155a296ff37daa426b42f8e2b6b"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3je1" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (Japan, rev TET1/VER.E1)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet1vere1.2e" size="2097152" crc="8b01113b" sha1="45fdfd58293641ed16bc59c633a85a9cf64ccbaf"/>
+		<rom name="tet1vere1.2j" size="2097152" crc="df4c96fb" sha1="2e223045bf5b80ccf615106e869760c5b7aa8d44"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1fl3l.12" size="2097152" crc="45513073" sha1="8a36f58ee2d292b50e00c6bf275f9def358032d8"/>
+		<rom name="tet1fl3u.13" size="2097152" crc="1917d993" sha1="cabc44514a3e62a18a7f8f883603241447d6948b"/>
+		<rom name="tet1vere.11s" size="524288" crc="c92b98d1" sha1="8ae6fba8c5b6b9a2ab9541eac8553b282f35750d"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3ua" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (US, rev TET3/VER.A)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet3vera.2e" size="2097152" crc="2fb6fac2" sha1="518f74f09fa879cc1507c6afa2dd922b38cecd55"/>
+		<rom name="tet3vera.2j" size="2097152" crc="968af792" sha1="6187128d5ca07fd394f674b8dda0c190e6cd7f9d"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1verafl3l.12" size="2097152" crc="64fa1f83" sha1="5bc8b4657826ead19827f63d04f67597970d5337"/>
+		<rom name="tet1verafl3u.13" size="2097152" crc="32a2516b" sha1="6f4e4fc1b11d17a867d3e7bdfdd351438390a5a2"/>
+		<rom name="tet1vera.11s" size="524288" crc="a74dfe7f" sha1="854096a6f12ee9073fb1f38e41c8e6e0725a7521"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tekken3ud" cloneof="tekken3" romof="tekken3">
+		<description>Tekken 3 (US, rev TET3/VER.D)</description>
+		<year>1997</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tet3verd.2e" size="2097152" crc="9056a8d1" sha1="08269de80361672f1a193e5cdcd0d4571b746a85"/>
+		<rom name="tet3verd.2j" size="2097152" crc="60ae06f4" sha1="898355cc6bae4745b6b9913e34d50fe2a00f1c2c"/>
+		<rom name="tet1rom0l.6" size="4194304" crc="2886bb32" sha1="08ad9da2df25ad8c933a812ac238c81135072929"/>
+		<rom name="tet1rom0u.9" size="4194304" crc="c5705b92" sha1="20df20c8d18eb4712d565a3df9a8d9270dee6aaa"/>
+		<rom name="tet1rom1l.7" size="4194304" crc="0397d283" sha1="ebafcd14cdb2601214129a84fc6830846f5cd274"/>
+		<rom name="tet1rom1u.10" size="4194304" crc="502ba5cd" sha1="19c1282245c6dbfc945c0bd0f3918968c3e5c3ed"/>
+		<rom name="tet1rom2l.8" size="4194304" crc="e03b1c24" sha1="8579b95a8fd06b7d2893ff88b228fd794162dff1"/>
+		<rom name="tet1rom2u.11" size="4194304" crc="75eb2ab3" sha1="dee43884e542391903f6aaae2c166e7921a86fb4"/>
+		<rom name="tet1fl3l.12" size="2097152" crc="45513073" sha1="8a36f58ee2d292b50e00c6bf275f9def358032d8"/>
+		<rom name="tet1fl3u.13" size="2097152" crc="1917d993" sha1="cabc44514a3e62a18a7f8f883603241447d6948b"/>
+		<rom name="tet1verb.11s" size="524288" crc="b13d88a9" sha1="944d35203bbb7155a296ff37daa426b42f8e2b6b"/>
+		<rom name="tet1wave0.5" size="4194304" crc="77ba7975" sha1="fe9434dcf0fb232c85efaaae1b4b13d36099620a"/>
+		<rom name="tet1wave1.4" size="4194304" crc="ffeba79f" sha1="941412bbe9d0305d9a23c224c1bb774c4321f6df"/>
+	</game>
+	<game name="tektagt">
+		<description>Tekken Tag Tournament (World, rev TEG2/VER.C1, set 1)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="teg2verc1.2e" size="2097152" crc="c6da0717" sha1="9e01ae64710d85eb9899d6fa6fd0a2152aee8c11"/>
+		<rom name="teg2verc1.2j" size="2097152" crc="25a1d2ff" sha1="529a11a1bbb8655534d7ec371f1c09e9e387ed11"/>
+		<rom name="teg1_rom0e.ic9" size="8388608" crc="c962a373" sha1="d662dbd89ef62c5ac3150a018fc2d35ef2ee94ac"/>
+		<rom name="teg1_rom0o.ic13" size="8388608" crc="badb7dcf" sha1="8c0bf7f6351c5a2a0996df371a901cf90c68cd8c"/>
+		<rom name="teg1_rom1e.ic10" size="8388608" crc="b3d56124" sha1="4df20c74ba63f7362caf15e9b8949fab655704fb"/>
+		<rom name="teg1_rom1o.ic14" size="8388608" crc="2434ceb6" sha1="f19f1599acbd6fd48793a2ee5a500ca817d9df56"/>
+		<rom name="teg1_rom2e.ic11" size="8388608" crc="6e5c3428" sha1="e3cdb60a4445406877b2e273385f34bfb0974220"/>
+		<rom name="teg1_rom2o.ic15" size="8388608" crc="21ce9dfa" sha1="f27e8210ee236c327aa3e1ce4dd408abc6580a1b"/>
+		<rom name="flel.ic4" size="2097152" crc="88b3823c" sha1="6f31acb642c57daccbfdb87b790037e261c8c73c"/>
+		<rom name="fleu.ic5" size="2097152" crc="36df0867" sha1="6bec8560ad4c122dc909daa83aa9089ba5b281f7"/>
+		<rom name="flol.ic6" size="2097152" crc="03a76765" sha1="ae35ae28375f2a3e52d72b77ec09750c326cc269"/>
+		<rom name="flou.ic7" size="2097152" crc="6d6947d1" sha1="2f307bc4070fadb510c0473bc91d917b2d845ca5"/>
+		<rom name="teg1.11s" size="524288" crc="67d0c469" sha1="da164702fc21b9f46a9e32c89e7b1d36070ddf79"/>
+		<rom name="teg1_wave0.ic1" size="8388608" crc="4bd99104" sha1="f76b0576cc28fe49d3c1c402988b933933e52e15"/>
+		<rom name="teg1_wave1.ic12" size="8388608" crc="dbc74fff" sha1="601b7e7361ea744b34e3fa1fc39d88641de7f4c6"/>
+	</game>
+	<game name="tektagtc1a" cloneof="tektagt" romof="tektagt">
+		<description>Tekken Tag Tournament (World, rev TEG2/VER.C1, set 2)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="teg2ver_c1.2e" size="2097152" crc="c0800960" sha1="80fc8910ebb2399b3be3c9ea87cc1d9283b42676"/>
+		<rom name="teg2ver_c1.2j" size="2097152" crc="c0476713" sha1="e51e4f3cd20ad6838fb05aaede0ab288e145e7a2"/>
+		<rom name="teg2roml0" size="4194304" crc="cf984e85" sha1="4d8296998b5f225b3f20bfdcb092a64b6e1fa76e"/>
+		<rom name="teg2roml00.ic13" size="4194304" crc="927723a5" sha1="075aaca1700c9134496eb9a73cbe325ddc74eae1"/>
+		<rom name="teg2romh0" size="4194304" crc="ea088657" sha1="fbacca78832f68a310bafd06188d645e3424e0ed"/>
+		<rom name="teg2romh00" size="4194304" crc="a85aa306" sha1="07318133c7c48cb61590ed0eceb519a8cc1ca781"/>
+		<rom name="teg2roml1" size="4194304" crc="8552f0ef" sha1="45ed0dacdad94e708260a98b9cd47861543d2b7a"/>
+		<rom name="teg2roml10.ic14" size="4194304" crc="13eb424b" sha1="59d6c77136050de1e7250e6627636d5b178bb8a8"/>
+		<rom name="teg2romh1" size="4194304" crc="86eb5abe" sha1="66a3807a18d81e8291baf56533694f60e31a6367"/>
+		<rom name="teg2romh10" size="4194304" crc="25131a87" sha1="77fa236c4879a59323bc2dac26c195b7c47f812c"/>
+		<rom name="teg2roml2" size="4194304" crc="abdfc6ca" sha1="70033becd29ea15611be2fc099a43712181bcbec"/>
+		<rom name="teg2roml20.ic15" size="4194304" crc="ed5ec7f7" sha1="c91085a64ced95ee6618303987de61893e069742"/>
+		<rom name="teg2romh2" size="4194304" crc="8c03b301" sha1="f395a4685e2deb8f7e9afc18ce15fa0d392b0cfa"/>
+		<rom name="teg2romh20" size="4194304" crc="c873c362" sha1="d95451a7477b716c0d75ba04e1d8df3d8a4e10dd"/>
+		<rom name="teg2rf4" size="4194304" crc="612f6a37" sha1="bd9597ef802e3c46f891f0ef523a3e0b0fe22672"/>
+		<rom name="teg2rf6" size="4194304" crc="0c9292ce" sha1="664c6ccf18042ed8ebc29b1781ae7454acb05ba1"/>
+		<rom name="teg1.11s" size="524288" crc="67d0c469" sha1="da164702fc21b9f46a9e32c89e7b1d36070ddf79"/>
+		<rom name="teg2wavel0.ic12" size="4194304" crc="1865336f" sha1="deda6d129daf709b0316f6260e67613fbf849e57"/>
+		<rom name="teg2wavel1" size="4194304" crc="f5ab70e6" sha1="cdb62d8eb92ca961be684caf768d1961d98ece22"/>
+		<rom name="teg2waveh0" size="4194304" crc="bc0325bf" sha1="77059c300a9d53d0e97bb898a06c58076078d7d2"/>
+		<rom name="teg2waveh1" size="4194304" crc="6c654921" sha1="3849157b30b4b459956b823511551abda2e4b6e5"/>
+	</game>
+	<game name="tektagtja3" cloneof="tektagt" romof="tektagt">
+		<description>Tekken Tag Tournament (Japan, rev TEG1/VER.A3)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="teg1vera.2e" size="2097152" crc="17c4bf36" sha1="abf2dfb3e35344cf4449ade6e63b36c590d9c131" status="baddump"/>
+		<rom name="teg1vera.2j" size="2097152" crc="97cd9524" sha1="8031cb465db378a6d9db9b132cf1169b94cba7dc" status="baddump"/>
+		<rom name="teg1_rom0e.ic9" size="8388608" crc="c962a373" sha1="d662dbd89ef62c5ac3150a018fc2d35ef2ee94ac"/>
+		<rom name="teg1_rom0o.ic13" size="8388608" crc="badb7dcf" sha1="8c0bf7f6351c5a2a0996df371a901cf90c68cd8c"/>
+		<rom name="teg1_rom1e.ic10" size="8388608" crc="b3d56124" sha1="4df20c74ba63f7362caf15e9b8949fab655704fb"/>
+		<rom name="teg1_rom1o.ic14" size="8388608" crc="2434ceb6" sha1="f19f1599acbd6fd48793a2ee5a500ca817d9df56"/>
+		<rom name="teg1_rom2e.ic11" size="8388608" crc="6e5c3428" sha1="e3cdb60a4445406877b2e273385f34bfb0974220"/>
+		<rom name="teg1_rom2o.ic15" size="8388608" crc="21ce9dfa" sha1="f27e8210ee236c327aa3e1ce4dd408abc6580a1b"/>
+		<rom name="teg1.11s" size="524288" crc="67d0c469" sha1="da164702fc21b9f46a9e32c89e7b1d36070ddf79"/>
+		<rom name="teg1_wave0.ic1" size="8388608" crc="4bd99104" sha1="f76b0576cc28fe49d3c1c402988b933933e52e15"/>
+		<rom name="teg1_wave1.ic12" size="8388608" crc="dbc74fff" sha1="601b7e7361ea744b34e3fa1fc39d88641de7f4c6"/>
+		<rom name="teg1flel.4" size="2097152" status="nodump"/>
+		<rom name="teg1fleu.5" size="2097152" status="nodump"/>
+		<rom name="teg1flol.6" size="2097152" status="nodump"/>
+		<rom name="teg1flou.7" size="2097152" status="nodump"/>
+	</game>
+	<game name="tektagtjb" cloneof="tektagt" romof="tektagt">
+		<description>Tekken Tag Tournament (Japan, rev TEG1/VER.B)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="teg1verb.2e" size="2097152" crc="ca6c305f" sha1="264a85566b74f544fe63a01332d92c65d23b6608" status="baddump"/>
+		<rom name="teg1verb.2j" size="2097152" crc="5413e2ed" sha1="d453f7932654d8258c67eb7fe3639d71db7e414c" status="baddump"/>
+		<rom name="teg1_rom0e.ic9" size="8388608" crc="c962a373" sha1="d662dbd89ef62c5ac3150a018fc2d35ef2ee94ac"/>
+		<rom name="teg1_rom0o.ic13" size="8388608" crc="badb7dcf" sha1="8c0bf7f6351c5a2a0996df371a901cf90c68cd8c"/>
+		<rom name="teg1_rom1e.ic10" size="8388608" crc="b3d56124" sha1="4df20c74ba63f7362caf15e9b8949fab655704fb"/>
+		<rom name="teg1_rom1o.ic14" size="8388608" crc="2434ceb6" sha1="f19f1599acbd6fd48793a2ee5a500ca817d9df56"/>
+		<rom name="teg1_rom2e.ic11" size="8388608" crc="6e5c3428" sha1="e3cdb60a4445406877b2e273385f34bfb0974220"/>
+		<rom name="teg1_rom2o.ic15" size="8388608" crc="21ce9dfa" sha1="f27e8210ee236c327aa3e1ce4dd408abc6580a1b"/>
+		<rom name="flel.ic4" size="2097152" crc="88b3823c" sha1="6f31acb642c57daccbfdb87b790037e261c8c73c"/>
+		<rom name="fleu.ic5" size="2097152" crc="36df0867" sha1="6bec8560ad4c122dc909daa83aa9089ba5b281f7"/>
+		<rom name="flol.ic6" size="2097152" crc="03a76765" sha1="ae35ae28375f2a3e52d72b77ec09750c326cc269"/>
+		<rom name="flou.ic7" size="2097152" crc="6d6947d1" sha1="2f307bc4070fadb510c0473bc91d917b2d845ca5"/>
+		<rom name="teg1.11s" size="524288" crc="67d0c469" sha1="da164702fc21b9f46a9e32c89e7b1d36070ddf79"/>
+		<rom name="teg1_wave0.ic1" size="8388608" crc="4bd99104" sha1="f76b0576cc28fe49d3c1c402988b933933e52e15"/>
+		<rom name="teg1_wave1.ic12" size="8388608" crc="dbc74fff" sha1="601b7e7361ea744b34e3fa1fc39d88641de7f4c6"/>
+	</game>
+	<game name="tektagtjc1" cloneof="tektagt" romof="tektagt">
+		<description>Tekken Tag Tournament (Japan, rev TEG1/VER.C1)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="teg1verc1.2e" size="2097152" crc="adbdfc2e" sha1="e18458efb0f9b341970132b512d2e5104a942c6e"/>
+		<rom name="teg1verc1.2j" size="2097152" crc="2fa33418" sha1="e15f4c8cc4309ebb90d8d015b1f17f75ce5c8879"/>
+		<rom name="teg1_rom0e.ic9" size="8388608" crc="c962a373" sha1="d662dbd89ef62c5ac3150a018fc2d35ef2ee94ac"/>
+		<rom name="teg1_rom0o.ic13" size="8388608" crc="badb7dcf" sha1="8c0bf7f6351c5a2a0996df371a901cf90c68cd8c"/>
+		<rom name="teg1_rom1e.ic10" size="8388608" crc="b3d56124" sha1="4df20c74ba63f7362caf15e9b8949fab655704fb"/>
+		<rom name="teg1_rom1o.ic14" size="8388608" crc="2434ceb6" sha1="f19f1599acbd6fd48793a2ee5a500ca817d9df56"/>
+		<rom name="teg1_rom2e.ic11" size="8388608" crc="6e5c3428" sha1="e3cdb60a4445406877b2e273385f34bfb0974220"/>
+		<rom name="teg1_rom2o.ic15" size="8388608" crc="21ce9dfa" sha1="f27e8210ee236c327aa3e1ce4dd408abc6580a1b"/>
+		<rom name="flel.ic4" size="2097152" crc="88b3823c" sha1="6f31acb642c57daccbfdb87b790037e261c8c73c"/>
+		<rom name="fleu.ic5" size="2097152" crc="36df0867" sha1="6bec8560ad4c122dc909daa83aa9089ba5b281f7"/>
+		<rom name="flol.ic6" size="2097152" crc="03a76765" sha1="ae35ae28375f2a3e52d72b77ec09750c326cc269"/>
+		<rom name="flou.ic7" size="2097152" crc="6d6947d1" sha1="2f307bc4070fadb510c0473bc91d917b2d845ca5"/>
+		<rom name="teg1.11s" size="524288" crc="67d0c469" sha1="da164702fc21b9f46a9e32c89e7b1d36070ddf79"/>
+		<rom name="teg1_wave0.ic1" size="8388608" crc="4bd99104" sha1="f76b0576cc28fe49d3c1c402988b933933e52e15"/>
+		<rom name="teg1_wave1.ic12" size="8388608" crc="dbc74fff" sha1="601b7e7361ea744b34e3fa1fc39d88641de7f4c6"/>
+	</game>
+	<game name="tektagtub" cloneof="tektagt" romof="tektagt">
+		<description>Tekken Tag Tournament (US, rev TEG3/VER.B)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="teg3verb.2l" size="2097152" crc="97df2855" sha1="c1b61df8e79348424f4bd2660ab5179ef21bdb07"/>
+		<rom name="teg3verb.2p" size="2097152" crc="1dbe7591" sha1="af464caa03fdd12024ad482e9c853a36510bfba7"/>
+		<rom name="teg1_rom0e.ic9" size="8388608" crc="c962a373" sha1="d662dbd89ef62c5ac3150a018fc2d35ef2ee94ac"/>
+		<rom name="teg1_rom0o.ic13" size="8388608" crc="badb7dcf" sha1="8c0bf7f6351c5a2a0996df371a901cf90c68cd8c"/>
+		<rom name="teg1_rom1e.ic10" size="8388608" crc="b3d56124" sha1="4df20c74ba63f7362caf15e9b8949fab655704fb"/>
+		<rom name="teg1_rom1o.ic14" size="8388608" crc="2434ceb6" sha1="f19f1599acbd6fd48793a2ee5a500ca817d9df56"/>
+		<rom name="teg1_rom2e.ic11" size="8388608" crc="6e5c3428" sha1="e3cdb60a4445406877b2e273385f34bfb0974220"/>
+		<rom name="teg1_rom2o.ic15" size="8388608" crc="21ce9dfa" sha1="f27e8210ee236c327aa3e1ce4dd408abc6580a1b"/>
+		<rom name="flel.ic4" size="2097152" crc="88b3823c" sha1="6f31acb642c57daccbfdb87b790037e261c8c73c"/>
+		<rom name="fleu.ic5" size="2097152" crc="36df0867" sha1="6bec8560ad4c122dc909daa83aa9089ba5b281f7"/>
+		<rom name="flol.ic6" size="2097152" crc="03a76765" sha1="ae35ae28375f2a3e52d72b77ec09750c326cc269"/>
+		<rom name="flou.ic7" size="2097152" crc="6d6947d1" sha1="2f307bc4070fadb510c0473bc91d917b2d845ca5"/>
+		<rom name="teg1.11s" size="524288" crc="67d0c469" sha1="da164702fc21b9f46a9e32c89e7b1d36070ddf79"/>
+		<rom name="teg1_wave0.ic1" size="8388608" crc="4bd99104" sha1="f76b0576cc28fe49d3c1c402988b933933e52e15"/>
+		<rom name="teg1_wave1.ic12" size="8388608" crc="dbc74fff" sha1="601b7e7361ea744b34e3fa1fc39d88641de7f4c6"/>
+	</game>
+	<game name="tektagtuc1" cloneof="tektagt" romof="tektagt">
+		<description>Tekken Tag Tournament (US, rev TEG3/VER.C1)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="teg3verc1.2l" size="2097152" crc="1efb7b85" sha1="0623bb6571caf046ff7b4f83f11ee84a92c4b462"/>
+		<rom name="teg3verc1.2p" size="2097152" crc="7caef9b2" sha1="5c56d69ba2f723d0a4fbe4902196efc6ba9d5094"/>
+		<rom name="teg1_rom0e.ic9" size="8388608" crc="c962a373" sha1="d662dbd89ef62c5ac3150a018fc2d35ef2ee94ac"/>
+		<rom name="teg1_rom0o.ic13" size="8388608" crc="badb7dcf" sha1="8c0bf7f6351c5a2a0996df371a901cf90c68cd8c"/>
+		<rom name="teg1_rom1e.ic10" size="8388608" crc="b3d56124" sha1="4df20c74ba63f7362caf15e9b8949fab655704fb"/>
+		<rom name="teg1_rom1o.ic14" size="8388608" crc="2434ceb6" sha1="f19f1599acbd6fd48793a2ee5a500ca817d9df56"/>
+		<rom name="teg1_rom2e.ic11" size="8388608" crc="6e5c3428" sha1="e3cdb60a4445406877b2e273385f34bfb0974220"/>
+		<rom name="teg1_rom2o.ic15" size="8388608" crc="21ce9dfa" sha1="f27e8210ee236c327aa3e1ce4dd408abc6580a1b"/>
+		<rom name="flel.ic4" size="2097152" crc="88b3823c" sha1="6f31acb642c57daccbfdb87b790037e261c8c73c"/>
+		<rom name="fleu.ic5" size="2097152" crc="36df0867" sha1="6bec8560ad4c122dc909daa83aa9089ba5b281f7"/>
+		<rom name="flol.ic6" size="2097152" crc="03a76765" sha1="ae35ae28375f2a3e52d72b77ec09750c326cc269"/>
+		<rom name="flou.ic7" size="2097152" crc="6d6947d1" sha1="2f307bc4070fadb510c0473bc91d917b2d845ca5"/>
+		<rom name="teg1.11s" size="524288" crc="67d0c469" sha1="da164702fc21b9f46a9e32c89e7b1d36070ddf79"/>
+		<rom name="teg1_wave0.ic1" size="8388608" crc="4bd99104" sha1="f76b0576cc28fe49d3c1c402988b933933e52e15"/>
+		<rom name="teg1_wave1.ic12" size="8388608" crc="dbc74fff" sha1="601b7e7361ea744b34e3fa1fc39d88641de7f4c6"/>
+	</game>
+	<game name="tenkomor">
+		<description>Tenkomori Shooting (World, rev TKM2/VER.A1)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tkm2vera.2e" size="2097152" crc="a9b81653" sha1="9199505019234140b0d89e199f0db307d5bcca02"/>
+		<rom name="tkm2vera.2j" size="2097152" crc="28cff9ee" sha1="d1996d45cca3a9bbd6a7f39721b2ec9f3d052422"/>
+		<rom name="tkm1rom0l.12" size="8388608" crc="dddebb39" sha1="44169b0c6be4d387e7b6087ce723476ee96b09b4"/>
+		<rom name="tkm1rom0u.11" size="8388608" crc="dbcc3838" sha1="c4e11800c5e8122044914152227b8a29e9446c9d"/>
+		<rom name="tkm1fl1l.9" size="2097152" crc="071ef722" sha1="7c0317b3bca2763dbbac5454901cd48a0b195edd"/>
+		<rom name="tkm1fl1u.10" size="2097152" crc="580f8391" sha1="2205c80721631ea8016efbe6d79f5ea7d1924278"/>
+		<rom name="tkm1fl2l.7" size="2097152" crc="bd54efe3" sha1="ff3573066ad2498a33ceabf378a3c69af11ee7db"/>
+		<rom name="tkm1fl2u.8" size="2097152" crc="6e4e6320" sha1="8d220b0028cfc2f02eb34df41a5dbb23be3e7908"/>
+		<rom name="tkm1fl3l.5" size="2097152" crc="a31ffb10" sha1="4f8e41e263611a7f9a63bd53ebee4e68ad0095e6"/>
+		<rom name="tkm1fl3u.6" size="2097152" crc="bc566162" sha1="db40d28c57dbf1351adfa2dd740edbe0b897307f"/>
+		<rom name="tkm1vera.11s" size="524288" crc="0b414dae" sha1="a8f77ae7ee0dc516cd9aaf944431a9a0c9dc7def"/>
+		<rom name="tkm1wave0.2" size="8388608" crc="6085387d" sha1="a2a55f6ebe9de2d5415a1c4f3ec7975af95b45b4"/>
+		<rom name="tkm1wave1.1" size="8388608" crc="7567796b" sha1="99e4b867477da2ccddfa9bebc4be84adc5cba53c"/>
+	</game>
+	<game name="tenkomorja1" cloneof="tenkomor" romof="tenkomor">
+		<description>Tenkomori Shooting (Japan, rev TKM1/VER.A1)</description>
+		<year>1998</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="tkm1vera.2e" size="2097152" crc="d4c89229" sha1="aba6686eef924868b3bd2142fd073303fe9c4042"/>
+		<rom name="tkm1vera.2j" size="2097152" crc="a6bfcaf4" sha1="55dfa65e07a63a413f6eb47084e60b4fc32bcde5"/>
+		<rom name="tkm1rom0l.12" size="8388608" crc="dddebb39" sha1="44169b0c6be4d387e7b6087ce723476ee96b09b4"/>
+		<rom name="tkm1rom0u.11" size="8388608" crc="dbcc3838" sha1="c4e11800c5e8122044914152227b8a29e9446c9d"/>
+		<rom name="tkm1fl1l.9" size="2097152" crc="071ef722" sha1="7c0317b3bca2763dbbac5454901cd48a0b195edd"/>
+		<rom name="tkm1fl1u.10" size="2097152" crc="580f8391" sha1="2205c80721631ea8016efbe6d79f5ea7d1924278"/>
+		<rom name="tkm1fl2l.7" size="2097152" crc="bd54efe3" sha1="ff3573066ad2498a33ceabf378a3c69af11ee7db"/>
+		<rom name="tkm1fl2u.8" size="2097152" crc="6e4e6320" sha1="8d220b0028cfc2f02eb34df41a5dbb23be3e7908"/>
+		<rom name="tkm1fl3l.5" size="2097152" crc="a31ffb10" sha1="4f8e41e263611a7f9a63bd53ebee4e68ad0095e6"/>
+		<rom name="tkm1fl3u.6" size="2097152" crc="bc566162" sha1="db40d28c57dbf1351adfa2dd740edbe0b897307f"/>
+		<rom name="tkm1vera.11s" size="524288" crc="0b414dae" sha1="a8f77ae7ee0dc516cd9aaf944431a9a0c9dc7def"/>
+		<rom name="tkm1wave0.2" size="8388608" crc="6085387d" sha1="a2a55f6ebe9de2d5415a1c4f3ec7975af95b45b4"/>
+		<rom name="tkm1wave1.1" size="8388608" crc="7567796b" sha1="99e4b867477da2ccddfa9bebc4be84adc5cba53c"/>
+	</game>
+	<game name="toukon3">
+		<description>Shin Nihon Pro Wrestling Toukon Retsuden 3 Arcade Edition (Japan, rev TR1/VER.A)</description>
+		<year>1997</year>
+		<manufacturer>Namco / Tomy</manufacturer>
+		<rom name="tr1vera.2e" size="2097152" crc="126ebb73" sha1="de429e335e03f2b5116fc50f556a5507475a0535"/>
+		<rom name="tr1vera.2j" size="2097152" crc="2edb3ad2" sha1="d1d2d78b781c7f6fb5a201785295daa825ad057e"/>
+		<rom name="tr1rom0l.6" size="4194304" crc="42946d26" sha1="dc7944cb6daceda41ecee7a4e3f549cba916ab87"/>
+		<rom name="tr1rom0u.9" size="4194304" crc="e3cd0be0" sha1="f27d14cd086b5961be33e635662aca89a5e8c857"/>
+		<rom name="tr1vera.11s" size="524288" crc="f9ecbd19" sha1="ad64f95ef85ee5c45dcf15217ea5adff61fddba6"/>
+		<rom name="tr1wave0.5" size="4194304" crc="07d10e55" sha1="3af8f7019a221981984741181b6be98e2315d441"/>
+		<rom name="tr1wave1.4" size="4194304" crc="34539cdd" sha1="afb7079c0f447fbda285a5b97a37c04baf26db75"/>
+	</game>
+	<game name="truckk">
+		<description>Truck Kyosokyoku (US, rev TKK2/VER.A)</description>
+		<year>2000</year>
+		<manufacturer>Metro / Namco</manufacturer>
+		<rom name="tkk2vera.2l" size="2097152" crc="321344e0" sha1="0273284d05707b76ca38fd160ef6f17572314a8b"/>
+		<rom name="tkk2vera.2p" size="2097152" crc="a7b5e4ea" sha1="f11eefd80559b4d42318a920088b77bd67b70cc3"/>
+		<rom name="tkk1rom0l.ic10" size="8388608" crc="5e1c8660" sha1="05fcfa9cc834f85c38e41610a32624464d67ee21"/>
+		<rom name="tkk1rom0u.ic14" size="8388608" crc="ee4e6566" sha1="f3c7e227681003a3491a3996a90887e1091c0eed"/>
+		<rom name="tkk1rom1l.ic11" size="8388608" crc="fde2863c" sha1="a01141df8c84730974c9f37fa2ee911e2f4e45f9"/>
+		<rom name="tkk1rom1u.ic15" size="8388608" crc="e51a56d7" sha1="c5bad8df8edd5a5f352e5bf3bb93133503ca4ba0"/>
+		<rom name="tkk1rom2l.ic12" size="8388608" crc="029cf107" sha1="30cbcf00ffb9c379c64718914874936ff32ed186"/>
+		<rom name="tkk1rom2u.ic16" size="8388608" crc="30c426dd" sha1="2dae3d415715c779251c79006ea18e3bd14a1f51"/>
+		<rom name="tkk1fl3l.ic4" size="2097152" crc="b0e98cb2" sha1="8c53037b8e20410a395db8d9bb9229b550ebf228"/>
+		<rom name="tkk1fl3u.ic5" size="2097152" crc="16d9ede7" sha1="e989e0a6afbfca5e7ef81bf7c24e8e6b38a11eca"/>
+		<rom name="tkk2vera.11s" size="524288" crc="d3d0a46a" sha1="20569462df49ad93ff1118b587d6d32edf9d851e"/>
+		<rom name="tkk1wave0.ic1" size="8388608" crc="037d3095" sha1="cc343bdd45d023c133964321e2df5cb1c91525ef"/>
+		<rom name="tkk1prg0.ic7" size="131072" crc="11fd9c31" sha1="068b8364ec0eb1e88f9f85f40b8b322876f6f3e2"/>
+		<disk name="tkk2-a" sha1="6b7c3686b22a508c44f67295b188504b757dd482"/>
+	</game>
+	<game name="ujlnow">
+		<description>Um Jammer Lammy NOW! (Japan, rev UL1/VER.A)</description>
+		<year>1999</year>
+		<manufacturer>Namco</manufacturer>
+		<rom name="ul1vera.2l" size="2097152" crc="40251bc3" sha1="377a156d738b29d8f19d9696a261cc6e3470ee3e"/>
+		<rom name="ul1vera.2p" size="2097152" crc="98181955" sha1="febd73361d0de10282a850611b5f966a99eecdec"/>
+		<rom name="ul1rom0l.ic12" size="8388608" crc="7a77cffd" sha1="6bd18837f475615061be73ee6d1bc09726e96fb5"/>
+		<rom name="ul1rom0u.ic11" size="8388608" crc="1fdb34b3" sha1="3773b3fb1574a0b4acebfaf510c75fa117394ae4"/>
+		<rom name="ul1rom1l.ic10" size="8388608" crc="2d300d8c" sha1="eabd0b4525530e5b33a6d85fa4d959e88c6fbd42"/>
+		<rom name="ul1rom1u.ic9" size="8388608" crc="a4762002" sha1="0faadc04bcc32e4f805069af8e635765a0b77ca9"/>
+		<rom name="ul1vera.11s" size="524288" crc="2f466df3" sha1="6468089c6cf3e056a30fa04274056ff2c9a01d5b"/>
+		<rom name="ul1wave0.ic2" size="8388608" crc="4efbff5d" sha1="add4caf9aa9443707bcb6cf9ebad0a5a59900ca9"/>
+		<rom name="ul1wave1.ic1" size="8388608" crc="ad512f4c" sha1="cfbecaad13a2239be0e697f3f9856401f11a1bc5"/>
+		<rom name="ul1spro.10c" size="524288" crc="1bd0e763" sha1="07e9ad77bb983fcb4e4e6f66fbe55808b5a27d2e"/>
+		<disk name="ul1-a" sha1="676f2c530f8d422ab9895ea04a43b2e9272fb8f8"/>
+	</game>
+</datafile>

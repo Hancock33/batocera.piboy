@@ -64,6 +64,9 @@ msgstr "CPU:"
 msgid "Cancel"
 msgstr "Anuluj"
 
+msgid "Capture"
+msgstr ""
+
 msgid "Close"
 msgstr "Zamknij"
 
@@ -72,6 +75,9 @@ msgstr "Potwierdź"
 
 msgid "Control center screen"
 msgstr "Ekran centrum sterowania"
+
+msgid "Duration"
+msgstr ""
 
 msgid "FSR"
 msgstr ""
@@ -109,13 +115,19 @@ msgstr ""
 msgid "Gun"
 msgstr "Broń"
 
-msgid "High (60fps)"
-msgstr "Wysoka (60 kl./s)"
-
 msgid "Immediately (with Control Center)"
 msgstr "Natychmiast (z Centrum Sterowania)"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
+msgstr ""
+
+msgid "Keep Playing In Games"
 msgstr ""
 
 msgid "Kill emulator?"
@@ -124,14 +136,17 @@ msgstr "Zamknąć emulator?"
 msgid "Kill it!"
 msgstr "Zakończ to!"
 
+msgid "Last clip"
+msgstr ""
+
+msgid "Last shot"
+msgstr ""
+
 msgid "Linear"
 msgstr ""
 
 msgid "Load state"
 msgstr "Wczytaj stan"
-
-msgid "Low (30fps)"
-msgstr "Niska (30 kl./s)"
 
 msgid "Manual"
 msgstr "Instrukcja"
@@ -145,14 +160,26 @@ msgstr "Pamięć"
 msgid "Microphone"
 msgstr "Mikrofon"
 
-msgid "Mid (30fps)"
-msgstr "Średnia (30 kl./s)"
-
 msgid "Monitor"
 msgstr "Monitor"
 
 msgid "Mouse Pointer"
 msgstr "Wskaźnik myszy"
+
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
+msgstr ""
 
 msgid "Mute Sound"
 msgstr "Wycisz dźwięk"
@@ -223,6 +250,9 @@ msgstr "Tryb samolotowy"
 msgid "Platform Profile"
 msgstr ""
 
+msgid "Playlist"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Tryb zasilania"
 
@@ -241,9 +271,6 @@ msgstr "Główny"
 msgid "Progress"
 msgstr ""
 
-msgid "Progress"
-msgstr ""
-
 msgid "Quality"
 msgstr "Jakość"
 
@@ -253,14 +280,11 @@ msgstr "Szybki dostęp"
 msgid "Quit game"
 msgstr "Zakończ grę"
 
-msgid "Record"
-msgstr "Nagraj"
-
 msgid "Record All Screens"
 msgstr "Nagraj wszystkie ekrany"
 
-msgid "Recording in progress"
-msgstr "Nagrywanie w toku"
+msgid "Recording"
+msgstr ""
 
 msgid "Reset game"
 msgstr "Zresetuj grę"
@@ -307,6 +331,12 @@ msgstr ""
 msgid "Sharpness -"
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
 msgid "Stretch"
 msgstr ""
 
@@ -315,6 +345,9 @@ msgstr "System"
 
 msgid "System (Default)"
 msgstr "System (domyślnie)"
+
+msgid "System + Mic"
+msgstr ""
 
 msgid "TDP"
 msgstr ""
@@ -337,8 +370,8 @@ msgstr "Przełącz"
 msgid "Touch keyboard"
 msgstr "Klawiatura dotykowa"
 
-msgid "Ultra (60fps)"
-msgstr "Ultra (60 kl./s)"
+msgid "Up Next"
+msgstr ""
 
 msgid "Upscale Filter"
 msgstr ""

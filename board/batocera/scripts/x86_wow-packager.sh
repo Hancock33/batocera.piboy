@@ -5,6 +5,7 @@ DEST_DIR=/tmp/batocera-x86-32bit-libs-$CURRENTDATE
 mkdir -p $DEST_DIR/lib
 mkdir -p $DEST_DIR/usr/bin32
 mkdir -p $DEST_DIR/usr/share/vulkan/icd.d
+cp -a ${TARGET_DIR}/usr/bin/gaelco-loader                $DEST_DIR/usr/bin32
 cp -a ${TARGET_DIR}/usr/bin/linuxloader                  $DEST_DIR/usr/bin32
 cp -a ${TARGET_DIR}/usr/bin/gst-*                        $DEST_DIR/usr/bin32
 cp -a ${TARGET_DIR}/usr/share/gst-plugins-base           $DEST_DIR/usr/share

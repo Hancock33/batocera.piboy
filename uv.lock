@@ -9,11 +9,13 @@ members = [
     "batocera-es-system",
     "batocera-labwc",
     "batocera-launch",
+    "batocera-launch-arcadeduck",
     "batocera-launch-cdogs",
     "batocera-launch-cgenius",
     "batocera-launch-dolphin",
     "batocera-launch-fallout",
     "batocera-launch-flycast",
+    "batocera-launch-gaelco",
     "batocera-launch-kodi",
     "batocera-launch-libretro",
     "batocera-launch-libretro-mame",
@@ -25,6 +27,7 @@ members = [
     "batocera-launch-openjk",
     "batocera-launch-openjkdf2",
     "batocera-launch-openmohaa",
+    "batocera-launch-openraven",
     "batocera-launch-pcsx2",
     "batocera-launch-rpcs3",
     "batocera-launch-xemu-chihiro",
@@ -276,6 +279,21 @@ requires-dist = [
 ]
 
 [[package]]
+name = "batocera-launch-arcadeduck"
+version = "44.0"
+source = { editable = "python-src/batocera-launch-arcadeduck" }
+dependencies = [
+    { name = "batocera-common" },
+    { name = "batocera-launch" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "batocera-common", editable = "python-src/python-batocera-common" },
+    { name = "batocera-launch", editable = "python-src/batocera-launch" },
+]
+
+[[package]]
 name = "batocera-launch-cdogs"
 version = "44.0"
 source = { editable = "python-src/batocera-launch-cdogs" }
@@ -341,6 +359,21 @@ requires-dist = [
 name = "batocera-launch-flycast"
 version = "44.0"
 source = { editable = "python-src/batocera-launch-flycast" }
+dependencies = [
+    { name = "batocera-common" },
+    { name = "batocera-launch" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "batocera-common", editable = "python-src/python-batocera-common" },
+    { name = "batocera-launch", editable = "python-src/batocera-launch" },
+]
+
+[[package]]
+name = "batocera-launch-gaelco"
+version = "44.0"
+source = { editable = "python-src/batocera-launch-gaelco" }
 dependencies = [
     { name = "batocera-common" },
     { name = "batocera-launch" },
@@ -516,6 +549,21 @@ requires-dist = [
 name = "batocera-launch-openmohaa"
 version = "44.0"
 source = { editable = "python-src/batocera-launch-openmohaa" }
+dependencies = [
+    { name = "batocera-common" },
+    { name = "batocera-launch" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "batocera-common", editable = "python-src/python-batocera-common" },
+    { name = "batocera-launch", editable = "python-src/batocera-launch" },
+]
+
+[[package]]
+name = "batocera-launch-openraven"
+version = "44.0"
+source = { editable = "python-src/batocera-launch-openraven" }
 dependencies = [
     { name = "batocera-common" },
     { name = "batocera-launch" },

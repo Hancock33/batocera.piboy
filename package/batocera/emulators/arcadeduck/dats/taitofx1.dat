@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
+<datafile>
+	<header>
+		<name>ArcadeDuck - taitofx1</name>
+		<description>ArcadeDuck - taitofx1 (75227ca)</description>
+		<version>2026-12-06</version>
+		<author>generated from data/resources/arcadedb.yaml</author>
+		<clrmamepro forcenodump="ignore"/>
+	</header>
+	<game name="coh1000t" isbios="yes">
+		<description>Taito FX-1 BIOS</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="ftimpcta" romof="coh1000t">
+		<description>Fighters' Impact A (rev Ver 2.00J)</description>
+		<year>1997</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e25-13.4" size="1048576" crc="7f078d7b" sha1="df9800dd6885dbc33736c5143d877b0847221061"/>
+		<rom name="e25-14.3" size="1048576" crc="0c5f474f" sha1="ce7031ba860297b99cddd6d0177f07e03520faeb"/>
+		<rom name="e25-01.1" size="4194304" crc="8cc4be0c" sha1="9ca15558a83b7e332e50accf1f7852444a7ce730"/>
+		<rom name="e25-02.2" size="4194304" crc="8e8b4c82" sha1="55c9d4d3a08fc3226a75ab3a674be433af83e289"/>
+		<rom name="e25-03.12" size="4194304" crc="43b1c085" sha1="6e53550e9be0d2f415fc6b4f3b8a71185c5370b2"/>
+		<rom name="e25-10.14" size="524288" crc="2b2ad1b1" sha1="6d064d0b6805d43ce42929ac8f5645b56384f53c"/>
+		<rom name="e25-04.27" size="4194304" crc="09a66d35" sha1="f0df24bc9bfc9eb0f5150dc035c19fc5b8a39bf9"/>
+		<rom name="e25-05.28" size="2097152" crc="3fb57636" sha1="aa38bfac11ecf10fd55143cf4525a2a529be8bb6"/>
+		<rom name="tt05" size="8" crc="66045c83" sha1="b040fa87e855fd512fa99e80056d37aba895805b"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="ftimpact" cloneof="ftimpcta" romof="ftimpcta">
+		<description>Fighters' Impact (rev Ver 2.02O)</description>
+		<year>1996</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e25-09.4" size="524288" crc="d457bfc7" sha1="e974a9c3e7b0748ef89d78e76a7dbb763c42b6f7"/>
+		<rom name="e25-07.3" size="524288" crc="829be1cc" sha1="64b139d7c3696ab2f0b9a4842c19a38fe6a8cede"/>
+		<rom name="e25-01.1" size="4194304" crc="8cc4be0c" sha1="9ca15558a83b7e332e50accf1f7852444a7ce730"/>
+		<rom name="e25-02.2" size="4194304" crc="8e8b4c82" sha1="55c9d4d3a08fc3226a75ab3a674be433af83e289"/>
+		<rom name="e25-03.12" size="4194304" crc="43b1c085" sha1="6e53550e9be0d2f415fc6b4f3b8a71185c5370b2"/>
+		<rom name="e25-10.14" size="524288" crc="2b2ad1b1" sha1="6d064d0b6805d43ce42929ac8f5645b56384f53c"/>
+		<rom name="e25-04.27" size="4194304" crc="09a66d35" sha1="f0df24bc9bfc9eb0f5150dc035c19fc5b8a39bf9"/>
+		<rom name="e25-05.28" size="2097152" crc="3fb57636" sha1="aa38bfac11ecf10fd55143cf4525a2a529be8bb6"/>
+		<rom name="tt05" size="8" crc="66045c83" sha1="b040fa87e855fd512fa99e80056d37aba895805b"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="ftimpactj" cloneof="ftimpcta" romof="ftimpcta">
+		<description>Fighters' Impact (rev Ver 2.02J)</description>
+		<year>1996</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e25-06.4" size="524288" crc="3a59deeb" sha1="4377c5829fb5b6f5d0120caf992b1ee714897641"/>
+		<rom name="e25-07.3" size="524288" crc="829be1cc" sha1="64b139d7c3696ab2f0b9a4842c19a38fe6a8cede"/>
+		<rom name="e25-01.1" size="4194304" crc="8cc4be0c" sha1="9ca15558a83b7e332e50accf1f7852444a7ce730"/>
+		<rom name="e25-02.2" size="4194304" crc="8e8b4c82" sha1="55c9d4d3a08fc3226a75ab3a674be433af83e289"/>
+		<rom name="e25-03.12" size="4194304" crc="43b1c085" sha1="6e53550e9be0d2f415fc6b4f3b8a71185c5370b2"/>
+		<rom name="e25-10.14" size="524288" crc="2b2ad1b1" sha1="6d064d0b6805d43ce42929ac8f5645b56384f53c"/>
+		<rom name="e25-04.27" size="4194304" crc="09a66d35" sha1="f0df24bc9bfc9eb0f5150dc035c19fc5b8a39bf9"/>
+		<rom name="e25-05.28" size="2097152" crc="3fb57636" sha1="aa38bfac11ecf10fd55143cf4525a2a529be8bb6"/>
+		<rom name="tt05" size="8" crc="66045c83" sha1="b040fa87e855fd512fa99e80056d37aba895805b"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="ftimpactu" cloneof="ftimpcta" romof="ftimpcta">
+		<description>Fighters' Impact (rev Ver 2.02A)</description>
+		<year>1996</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e25-08.4" size="524288" crc="a3508f51" sha1="fd4c3cc186e280497dc905ebda92472d5b72b1b4"/>
+		<rom name="e25-07.3" size="524288" crc="829be1cc" sha1="64b139d7c3696ab2f0b9a4842c19a38fe6a8cede"/>
+		<rom name="e25-01.1" size="4194304" crc="8cc4be0c" sha1="9ca15558a83b7e332e50accf1f7852444a7ce730"/>
+		<rom name="e25-02.2" size="4194304" crc="8e8b4c82" sha1="55c9d4d3a08fc3226a75ab3a674be433af83e289"/>
+		<rom name="e25-03.12" size="4194304" crc="43b1c085" sha1="6e53550e9be0d2f415fc6b4f3b8a71185c5370b2"/>
+		<rom name="e25-10.14" size="524288" crc="2b2ad1b1" sha1="6d064d0b6805d43ce42929ac8f5645b56384f53c"/>
+		<rom name="e25-04.27" size="4194304" crc="09a66d35" sha1="f0df24bc9bfc9eb0f5150dc035c19fc5b8a39bf9"/>
+		<rom name="e25-05.28" size="2097152" crc="3fb57636" sha1="aa38bfac11ecf10fd55143cf4525a2a529be8bb6"/>
+		<rom name="tt05" size="8" crc="66045c83" sha1="b040fa87e855fd512fa99e80056d37aba895805b"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="gdarius2" romof="coh1000t">
+		<description>G-Darius Ver.2 (rev Ver 2.03J)</description>
+		<year>1997</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e39-12.4" size="1048576" crc="b23266c3" sha1="80aaddaaf10e40280ade4c7d11f45ddab47ee9a6"/>
+		<rom name="e39-11.3" size="1048576" crc="766f73df" sha1="9ce24c153920d259bc7fdef0778083eb6d639be3"/>
+		<rom name="e39-01.1" size="4194304" crc="bdaaa251" sha1="a42daa706ee859c2b66be179e08c0ad7990f919e"/>
+		<rom name="e39-02.2" size="4194304" crc="a47aab5d" sha1="64b58e47035ad9d8d6dcaf475cbcc3ad85f4d82f"/>
+		<rom name="e39-03.12" size="4194304" crc="a883b6a5" sha1="b8d00d944c90f8cd9c2b076688f4c68b2e6d557a"/>
+		<rom name="e39-07.14" size="524288" crc="2252c7c1" sha1="92b9908e0d87cad6587f1acc0eef69eaae8c6a98"/>
+		<rom name="e39-04.27" size="4194304" crc="6ee35e68" sha1="fdfe63203d8cecf84cb869039fb893d5b63cdd67"/>
+		<rom name="tt07" size="8" crc="ccf2f332" sha1="6eb07cd5fab29f5536fd94aa88a2b09f28cc3494"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="gdarius" cloneof="gdarius2" romof="gdarius2">
+		<description>G-Darius (rev Ver 2.02O)</description>
+		<year>1997</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e39-09.ic4" size="1048576" crc="f457794d" sha1="43571770b239298e3442d3da8aa4f4507380d639"/>
+		<rom name="e39-10.ic3" size="1048576" crc="6ba4d941" sha1="75f2d8c920d29102c09e041fc3198e32ad57dbaf"/>
+		<rom name="e39-01.1" size="4194304" crc="bdaaa251" sha1="a42daa706ee859c2b66be179e08c0ad7990f919e"/>
+		<rom name="e39-02.2" size="4194304" crc="a47aab5d" sha1="64b58e47035ad9d8d6dcaf475cbcc3ad85f4d82f"/>
+		<rom name="e39-03.12" size="4194304" crc="a883b6a5" sha1="b8d00d944c90f8cd9c2b076688f4c68b2e6d557a"/>
+		<rom name="e39-07.14" size="524288" crc="2252c7c1" sha1="92b9908e0d87cad6587f1acc0eef69eaae8c6a98"/>
+		<rom name="e39-04.27" size="4194304" crc="6ee35e68" sha1="fdfe63203d8cecf84cb869039fb893d5b63cdd67"/>
+		<rom name="tt07" size="8" crc="ccf2f332" sha1="6eb07cd5fab29f5536fd94aa88a2b09f28cc3494"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="gdariusj" cloneof="gdarius2" romof="gdarius2">
+		<description>G-Darius (rev Ver 2.01J)</description>
+		<year>1997</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e39-06.4" size="1048576" crc="2980c30d" sha1="597321642125c3ae37581c2d9abc2723c7909996"/>
+		<rom name="e39-05.3" size="1048576" crc="750e5b13" sha1="68fe9cbd7d506cfd587dccc40b6ae0b0b6ee7c29"/>
+		<rom name="e39-01.1" size="4194304" crc="bdaaa251" sha1="a42daa706ee859c2b66be179e08c0ad7990f919e"/>
+		<rom name="e39-02.2" size="4194304" crc="a47aab5d" sha1="64b58e47035ad9d8d6dcaf475cbcc3ad85f4d82f"/>
+		<rom name="e39-03.12" size="4194304" crc="a883b6a5" sha1="b8d00d944c90f8cd9c2b076688f4c68b2e6d557a"/>
+		<rom name="e39-07.14" size="524288" crc="2252c7c1" sha1="92b9908e0d87cad6587f1acc0eef69eaae8c6a98"/>
+		<rom name="e39-04.27" size="4194304" crc="6ee35e68" sha1="fdfe63203d8cecf84cb869039fb893d5b63cdd67"/>
+		<rom name="tt07" size="8" crc="ccf2f332" sha1="6eb07cd5fab29f5536fd94aa88a2b09f28cc3494"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="gdariusu" cloneof="gdarius2" romof="gdarius2">
+		<description>G-Darius (rev Ver 2.02A)</description>
+		<year>1997</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e39-08.ic4" size="1048576" crc="835049db" sha1="2b230c8fd6c6ea4e30740fda28f631344b018b79"/>
+		<rom name="e39-10.ic3" size="1048576" crc="6ba4d941" sha1="75f2d8c920d29102c09e041fc3198e32ad57dbaf"/>
+		<rom name="e39-01.1" size="4194304" crc="bdaaa251" sha1="a42daa706ee859c2b66be179e08c0ad7990f919e"/>
+		<rom name="e39-02.2" size="4194304" crc="a47aab5d" sha1="64b58e47035ad9d8d6dcaf475cbcc3ad85f4d82f"/>
+		<rom name="e39-03.12" size="4194304" crc="a883b6a5" sha1="b8d00d944c90f8cd9c2b076688f4c68b2e6d557a"/>
+		<rom name="e39-07.14" size="524288" crc="2252c7c1" sha1="92b9908e0d87cad6587f1acc0eef69eaae8c6a98"/>
+		<rom name="e39-04.27" size="4194304" crc="6ee35e68" sha1="fdfe63203d8cecf84cb869039fb893d5b63cdd67"/>
+		<rom name="tt07" size="8" crc="ccf2f332" sha1="6eb07cd5fab29f5536fd94aa88a2b09f28cc3494"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="mgcldtex" romof="coh1000t">
+		<description>Magical Date EX / Magical Date - Sotsugyou Kokuhaku Daisakusen (rev Ver 2.01J)</description>
+		<year>1997</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e32-08.2" size="1048576" crc="3d42cd28" sha1="9017922e835a359ba5126c8a9e8c27380a5ce081"/>
+		<rom name="e32-09.7" size="1048576" crc="db7ec115" sha1="fa6f18de71ba997389d887d7ffe745aa25e24c20"/>
+		<rom name="e32-01.1" size="4194304" crc="cf5f1d01" sha1="5417f8aef5c8d0e9e63ba8c68efb5b3ef37b4693"/>
+		<rom name="e32-02.6" size="4194304" crc="61c8438c" sha1="bdbe6079cc634c0cd6580f76619eb2944c9a31d9"/>
+		<rom name="e32-03.12" size="2097152" crc="190d1618" sha1="838a651d32752015baa7e8caea62fd739631b8be"/>
+		<rom name="e32-10.22" size="131072" crc="adf3feb5" sha1="bae5bc3fad99a92a3492be1b775dab861007eb3b"/>
+		<rom name="e32-04.15" size="4194304" crc="c72f9eea" sha1="7ab8b412a8ed00a42016acb7d13d3b074155780a"/>
+		<rom name="tt06" size="8" crc="ce282fc9" sha1="dfc1f679ec70f2ff32869cfeb452acf9ac154aef"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="mgcldate" cloneof="mgcldtex" romof="mgcldtex">
+		<description>Magical Date / Magical Date - Dokidoki Kokuhaku Daisakusen (rev Ver 2.02J)</description>
+		<year>1996</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e32-05.2" size="524288" crc="72fc7f7b" sha1="50d9e84bc74fb63ec1900ab149051888bc3d03a5"/>
+		<rom name="e32-06.7" size="524288" crc="d11c3881" sha1="f7046c5bed4818152edcf697a49664b0bcf12a1b"/>
+		<rom name="e32-01.1" size="4194304" crc="cf5f1d01" sha1="5417f8aef5c8d0e9e63ba8c68efb5b3ef37b4693"/>
+		<rom name="e32-02.6" size="4194304" crc="61c8438c" sha1="bdbe6079cc634c0cd6580f76619eb2944c9a31d9"/>
+		<rom name="e32-03.12" size="2097152" crc="190d1618" sha1="838a651d32752015baa7e8caea62fd739631b8be"/>
+		<rom name="e32-07.22" size="131072" crc="adf3feb5" sha1="bae5bc3fad99a92a3492be1b775dab861007eb3b"/>
+		<rom name="e32-04.15" size="4194304" crc="c72f9eea" sha1="7ab8b412a8ed00a42016acb7d13d3b074155780a"/>
+		<rom name="tt06" size="8" crc="ce282fc9" sha1="dfc1f679ec70f2ff32869cfeb452acf9ac154aef"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="psyforce" romof="coh1000t">
+		<description>Psychic Force (rev Ver 2.4O)</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e22-09_.2" size="524288" crc="997e4500" sha1="4a90b452c9a877ccec55a11f36c4cbc6df1f1f41"/>
+		<rom name="e22-06_.7" size="524288" crc="f6341d63" sha1="99dc27aa694ae5951148054291912a486726e8c9"/>
+		<rom name="e22-02.16" size="2097152" crc="03b50064" sha1="0259537e86b266b3f34308c4fc0bcc04c037da71"/>
+		<rom name="e22-03.19" size="2097152" crc="8372f839" sha1="646b3919b6be63412c11850ec1524685abececc0"/>
+		<rom name="e22-04.21" size="2097152" crc="397b71aa" sha1="48743c362503c1d2dbeb3c8be4cb2aaaae015b88"/>
+		<rom name="e22-07.22" size="131072" crc="739af589" sha1="dbb4d1c6d824a99ccf27168e2c21644e19811523"/>
+		<rom name="e22-01.15" size="2097152" crc="808b8340" sha1="d8bde850dd9b5b71e94ea707d2d728754f907977"/>
+		<rom name="tt03" size="8" crc="5799d8c9" sha1="72cf1ed0958959d085ca5f8ab8b4f883ab1cd162"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="psyforcej" cloneof="psyforce" romof="psyforce">
+		<description>Psychic Force (rev Ver 2.4J)</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e22-05_.2" size="524288" crc="7770242c" sha1="dd37575d3d9ffdef60fe0e4cab6c9e42d087f714"/>
+		<rom name="e22-10_.7" size="524288" crc="f6341d63" sha1="99dc27aa694ae5951148054291912a486726e8c9"/>
+		<rom name="e22-02.16" size="2097152" crc="03b50064" sha1="0259537e86b266b3f34308c4fc0bcc04c037da71"/>
+		<rom name="e22-03.19" size="2097152" crc="8372f839" sha1="646b3919b6be63412c11850ec1524685abececc0"/>
+		<rom name="e22-04.21" size="2097152" crc="397b71aa" sha1="48743c362503c1d2dbeb3c8be4cb2aaaae015b88"/>
+		<rom name="e22-07.22" size="131072" crc="739af589" sha1="dbb4d1c6d824a99ccf27168e2c21644e19811523"/>
+		<rom name="e22-01.15" size="2097152" crc="808b8340" sha1="d8bde850dd9b5b71e94ea707d2d728754f907977"/>
+		<rom name="tt03" size="8" crc="5799d8c9" sha1="72cf1ed0958959d085ca5f8ab8b4f883ab1cd162"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="psyforcex" cloneof="psyforce" romof="psyforce">
+		<description>Psychic Force EX (rev Ver 2.0J)</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e22-11.2" size="524288" crc="29ebebc9" sha1="48a3371460d69ae5ba58d3e24615f389bf43b2cc"/>
+		<rom name="e22-12.7" size="524288" crc="7426ffc5" sha1="24b0132241e2e49109e585b082bf4ab67f86b294"/>
+		<rom name="e22-02.16" size="2097152" crc="03b50064" sha1="0259537e86b266b3f34308c4fc0bcc04c037da71"/>
+		<rom name="e22-03.19" size="2097152" crc="8372f839" sha1="646b3919b6be63412c11850ec1524685abececc0"/>
+		<rom name="e22-04.21" size="2097152" crc="397b71aa" sha1="48743c362503c1d2dbeb3c8be4cb2aaaae015b88"/>
+		<rom name="e22-07.22" size="131072" crc="739af589" sha1="dbb4d1c6d824a99ccf27168e2c21644e19811523"/>
+		<rom name="e22-01.15" size="2097152" crc="808b8340" sha1="d8bde850dd9b5b71e94ea707d2d728754f907977"/>
+		<rom name="tt03" size="8" crc="5799d8c9" sha1="72cf1ed0958959d085ca5f8ab8b4f883ab1cd162"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="raystorm" romof="coh1000t">
+		<description>Ray Storm (rev Ver 2.06A)</description>
+		<year>1996</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e24-xx.ic4" size="524288" crc="33f63638" sha1="fdda33ffc9902b3605a3272fae5a614e93856a86"/>
+		<rom name="e24-xx.ic3" size="524288" crc="5eeed3b2" sha1="d8bb1613d7285eabdc6f0a2d231d2eeeb52f307b"/>
+		<rom name="e24-02.1" size="4194304" crc="9f70950d" sha1="b3e4f925a61ae2e5dd4cc5d7ec3030a0d5c2c04d"/>
+		<rom name="e24-03.2" size="4194304" crc="6c1f0a5d" sha1="1aac37a7ff23e54021a4cec18c9bb93242337180"/>
+		<rom name="e24-09.14" size="524288" crc="808589e1" sha1="46ada4c6d68c2462186a0b962abb435ee740c0ba"/>
+		<rom name="e24-04.27" size="4194304" crc="f403493a" sha1="3e49fd2a060a3893e26f14cc3cf47c4ba91e17d4"/>
+		<rom name="tt04" size="8" crc="013363df" sha1="f04d04c7c858a8e2eaff0c51e782ad76d6ebbed1"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="raystormj" cloneof="raystorm" romof="raystorm">
+		<description>Ray Storm (rev Ver 2.05J)</description>
+		<year>1996</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e24-05.4" size="524288" crc="40097ab9" sha1="67e73568b35515c2c5a9119e97ac4709baff8c5a"/>
+		<rom name="e24-06.3" size="524288" crc="d70cdf46" sha1="da6163d69d3ea9c1e3f4b7961a548f1f9d8d9909"/>
+		<rom name="e24-02.1" size="4194304" crc="9f70950d" sha1="b3e4f925a61ae2e5dd4cc5d7ec3030a0d5c2c04d"/>
+		<rom name="e24-03.2" size="4194304" crc="6c1f0a5d" sha1="1aac37a7ff23e54021a4cec18c9bb93242337180"/>
+		<rom name="e24-09.14" size="524288" crc="808589e1" sha1="46ada4c6d68c2462186a0b962abb435ee740c0ba"/>
+		<rom name="e24-04.27" size="4194304" crc="f403493a" sha1="3e49fd2a060a3893e26f14cc3cf47c4ba91e17d4"/>
+		<rom name="tt04" size="8" crc="013363df" sha1="f04d04c7c858a8e2eaff0c51e782ad76d6ebbed1"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="raystormo" cloneof="raystorm" romof="raystorm">
+		<description>Ray Storm (rev Ver 2.05O)</description>
+		<year>1996</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e24-08.4" size="524288" crc="ae071b95" sha1="0e1597220808d6e3998ef1e9d88779e0187ba0af"/>
+		<rom name="e24-06.3" size="524288" crc="d70cdf46" sha1="da6163d69d3ea9c1e3f4b7961a548f1f9d8d9909"/>
+		<rom name="e24-02.1" size="4194304" crc="9f70950d" sha1="b3e4f925a61ae2e5dd4cc5d7ec3030a0d5c2c04d"/>
+		<rom name="e24-03.2" size="4194304" crc="6c1f0a5d" sha1="1aac37a7ff23e54021a4cec18c9bb93242337180"/>
+		<rom name="e24-09.14" size="524288" crc="808589e1" sha1="46ada4c6d68c2462186a0b962abb435ee740c0ba"/>
+		<rom name="e24-04.27" size="4194304" crc="f403493a" sha1="3e49fd2a060a3893e26f14cc3cf47c4ba91e17d4"/>
+		<rom name="tt04" size="8" crc="013363df" sha1="f04d04c7c858a8e2eaff0c51e782ad76d6ebbed1"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="raystormu" cloneof="raystorm" romof="raystorm">
+		<description>Ray Storm (rev Ver 2.05A)</description>
+		<year>1996</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e24-07.4" size="524288" crc="d9002b03" sha1="bdb0aa88536c4c98c150ece87387930b3dbdd258"/>
+		<rom name="e24-06.3" size="524288" crc="d70cdf46" sha1="da6163d69d3ea9c1e3f4b7961a548f1f9d8d9909"/>
+		<rom name="e24-02.1" size="4194304" crc="9f70950d" sha1="b3e4f925a61ae2e5dd4cc5d7ec3030a0d5c2c04d"/>
+		<rom name="e24-03.2" size="4194304" crc="6c1f0a5d" sha1="1aac37a7ff23e54021a4cec18c9bb93242337180"/>
+		<rom name="e24-09.14" size="524288" crc="808589e1" sha1="46ada4c6d68c2462186a0b962abb435ee740c0ba"/>
+		<rom name="e24-04.27" size="4194304" crc="f403493a" sha1="3e49fd2a060a3893e26f14cc3cf47c4ba91e17d4"/>
+		<rom name="tt04" size="8" crc="013363df" sha1="f04d04c7c858a8e2eaff0c51e782ad76d6ebbed1"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="sfchamp" romof="coh1000t">
+		<description>Super Football Champ (rev Ver 2.5O)</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e18-12.2" size="524288" crc="72304685" sha1="2e6f645871e19a49fcdfbdca49c6be415471eadf"/>
+		<rom name="e18-13.7" size="524288" crc="fa4d01ee" sha1="27efd8e2107d71213d35f2a58762ed8812f809d3"/>
+		<rom name="e18-02.12" size="2097152" crc="c7b4fe29" sha1="7f823bd61abf2b15d3ba62bca829a5b1acacfd09"/>
+		<rom name="e18-03.16" size="2097152" crc="76392346" sha1="2c5b70c4708208f866feea0472fcc72333061124"/>
+		<rom name="e18-04.19" size="2097152" crc="fc3731da" sha1="58948aad8d7bb7a8449d2bf12e9d5e6d7b4426b5"/>
+		<rom name="e18-05.21" size="2097152" crc="2e984c50" sha1="6d8255e38c67d68bf489c9885663ed2edf148188"/>
+		<rom name="e18-09.22" size="131072" crc="bb5a5319" sha1="0bb700cafc157d3af663cc9bebb8167487ff2852"/>
+		<rom name="e18-01.15" size="2097152" crc="dbd1408c" sha1="ef81064f2f95e5ae25eb1f10d1e78f27f9e294f5"/>
+		<rom name="tt02" size="8" crc="b1585ac7" sha1="d967eea539de2dd7a8d13fa2785c3033065bed9c"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="sfchampj" cloneof="sfchamp" romof="sfchamp">
+		<description>Super Football Champ (rev Ver 2.4J)</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e18-07.2" size="524288" crc="1b484e1c" sha1="f29f40a9988475d8abbb126095b0716133c087a0"/>
+		<rom name="e18-08.7" size="524288" crc="6a5558cd" sha1="75b26bcaaa213283e7e0dace69ee58f305b4572d"/>
+		<rom name="e18-02.12" size="2097152" crc="c7b4fe29" sha1="7f823bd61abf2b15d3ba62bca829a5b1acacfd09"/>
+		<rom name="e18-03.16" size="2097152" crc="76392346" sha1="2c5b70c4708208f866feea0472fcc72333061124"/>
+		<rom name="e18-04.19" size="2097152" crc="fc3731da" sha1="58948aad8d7bb7a8449d2bf12e9d5e6d7b4426b5"/>
+		<rom name="e18-05.21" size="2097152" crc="2e984c50" sha1="6d8255e38c67d68bf489c9885663ed2edf148188"/>
+		<rom name="e18-09.22" size="131072" crc="bb5a5319" sha1="0bb700cafc157d3af663cc9bebb8167487ff2852"/>
+		<rom name="e18-01.15" size="2097152" crc="dbd1408c" sha1="ef81064f2f95e5ae25eb1f10d1e78f27f9e294f5"/>
+		<rom name="tt02" size="8" crc="b1585ac7" sha1="d967eea539de2dd7a8d13fa2785c3033065bed9c"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="sfchampo" cloneof="sfchamp" romof="sfchamp">
+		<description>Super Football Champ (rev Ver 2.4O)</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e18-11.2" size="524288" crc="f5462f30" sha1="44eb03a9b51e2d8dd14fe2ed36dbcf17035a22c7"/>
+		<rom name="e18-08.7" size="524288" crc="6a5558cd" sha1="75b26bcaaa213283e7e0dace69ee58f305b4572d"/>
+		<rom name="e18-02.12" size="2097152" crc="c7b4fe29" sha1="7f823bd61abf2b15d3ba62bca829a5b1acacfd09"/>
+		<rom name="e18-03.16" size="2097152" crc="76392346" sha1="2c5b70c4708208f866feea0472fcc72333061124"/>
+		<rom name="e18-04.19" size="2097152" crc="fc3731da" sha1="58948aad8d7bb7a8449d2bf12e9d5e6d7b4426b5"/>
+		<rom name="e18-05.21" size="2097152" crc="2e984c50" sha1="6d8255e38c67d68bf489c9885663ed2edf148188"/>
+		<rom name="e18-09.22" size="131072" crc="bb5a5319" sha1="0bb700cafc157d3af663cc9bebb8167487ff2852"/>
+		<rom name="e18-01.15" size="2097152" crc="dbd1408c" sha1="ef81064f2f95e5ae25eb1f10d1e78f27f9e294f5"/>
+		<rom name="tt02" size="8" crc="b1585ac7" sha1="d967eea539de2dd7a8d13fa2785c3033065bed9c"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+	<game name="sfchampu" cloneof="sfchamp" romof="sfchamp">
+		<description>Super Football Champ (rev Ver 2.4A)</description>
+		<year>1995</year>
+		<manufacturer>Taito</manufacturer>
+		<rom name="m534002c-14.ic353" size="524288" crc="e3f23b6e" sha1="e18907cf8c6ba54d96edba0a9a00487a90219e0d"/>
+		<rom name="tt01.ic652" size="8" crc="daac13e7" sha1="96d94f2b06fb7ecd91454969f4959a583ffb9d5a"/>
+		<rom name="e18-10.2" size="524288" crc="82411fa6" sha1="0aa1764b7ff68258ef76a41355c50d5067262d75"/>
+		<rom name="e18-08.7" size="524288" crc="6a5558cd" sha1="75b26bcaaa213283e7e0dace69ee58f305b4572d"/>
+		<rom name="e18-02.12" size="2097152" crc="c7b4fe29" sha1="7f823bd61abf2b15d3ba62bca829a5b1acacfd09"/>
+		<rom name="e18-03.16" size="2097152" crc="76392346" sha1="2c5b70c4708208f866feea0472fcc72333061124"/>
+		<rom name="e18-04.19" size="2097152" crc="fc3731da" sha1="58948aad8d7bb7a8449d2bf12e9d5e6d7b4426b5"/>
+		<rom name="e18-05.21" size="2097152" crc="2e984c50" sha1="6d8255e38c67d68bf489c9885663ed2edf148188"/>
+		<rom name="e18-09.22" size="131072" crc="bb5a5319" sha1="0bb700cafc157d3af663cc9bebb8167487ff2852"/>
+		<rom name="e18-01.15" size="2097152" crc="dbd1408c" sha1="ef81064f2f95e5ae25eb1f10d1e78f27f9e294f5"/>
+		<rom name="tt02" size="8" crc="b1585ac7" sha1="d967eea539de2dd7a8d13fa2785c3033065bed9c"/>
+		<rom name="78081g503.ic655" size="8192" status="nodump"/>
+	</game>
+</datafile>

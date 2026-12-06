@@ -3,8 +3,8 @@
 # libretro-fuse
 #
 ################################################################################
-# Version: Commits on Sept 26, 2026
-LIBRETRO_FUSE_VERSION = e997e2bc32c888348f862f69f2c53babfedf7791
+# Version: Commits on Dec 02, 2026
+LIBRETRO_FUSE_VERSION = 17dc5532aa29448a764a922a1b99f57d5e308dde
 LIBRETRO_FUSE_SITE = $(call github,libretro,fuse-libretro,$(LIBRETRO_FUSE_VERSION))
 LIBRETRO_FUSE_LICENSE = GPL-3.0
 LIBRETRO_FUSE_DEPENDENCIES += retroarch

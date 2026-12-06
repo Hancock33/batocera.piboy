@@ -64,6 +64,9 @@ msgstr "CPU:"
 msgid "Cancel"
 msgstr "Avbryt"
 
+msgid "Capture"
+msgstr ""
+
 msgid "Close"
 msgstr "Nära"
 
@@ -71,6 +74,9 @@ msgid "Confirm"
 msgstr "Bekräfta"
 
 msgid "Control center screen"
+msgstr ""
+
+msgid "Duration"
 msgstr ""
 
 msgid "FSR"
@@ -109,13 +115,19 @@ msgstr ""
 msgid "Gun"
 msgstr "Pistol"
 
-msgid "High (60fps)"
-msgstr "Hög (60 bilder per sekund)"
-
 msgid "Immediately (with Control Center)"
 msgstr "Omedelbart (med Kontrollcenter)"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
+msgstr ""
+
+msgid "Keep Playing In Games"
 msgstr ""
 
 msgid "Kill emulator?"
@@ -124,14 +136,17 @@ msgstr ""
 msgid "Kill it!"
 msgstr "Döda den!"
 
+msgid "Last clip"
+msgstr ""
+
+msgid "Last shot"
+msgstr ""
+
 msgid "Linear"
 msgstr ""
 
 msgid "Load state"
 msgstr ""
-
-msgid "Low (30fps)"
-msgstr "Låg (30 bilder per sekund)"
 
 msgid "Manual"
 msgstr "Manuell"
@@ -145,13 +160,25 @@ msgstr ""
 msgid "Microphone"
 msgstr "Mikrofon"
 
-msgid "Mid (30fps)"
-msgstr "Mellan (30 bilder per sekund)"
-
 msgid "Monitor"
 msgstr ""
 
 msgid "Mouse Pointer"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
 msgstr ""
 
 msgid "Mute Sound"
@@ -223,6 +250,9 @@ msgstr ""
 msgid "Platform Profile"
 msgstr ""
 
+msgid "Playlist"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "Strömläge"
 
@@ -250,14 +280,11 @@ msgstr "Snabb åtkomst"
 msgid "Quit game"
 msgstr "Avsluta spelet"
 
-msgid "Record"
-msgstr "Skiva"
-
 msgid "Record All Screens"
 msgstr "Spela in alla skärmar"
 
-msgid "Recording in progress"
-msgstr "Pågående inspelning"
+msgid "Recording"
+msgstr ""
 
 msgid "Reset game"
 msgstr ""
@@ -304,6 +331,12 @@ msgstr ""
 msgid "Sharpness -"
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
 msgid "Stretch"
 msgstr ""
 
@@ -312,6 +345,9 @@ msgstr "System"
 
 msgid "System (Default)"
 msgstr "System (standard)"
+
+msgid "System + Mic"
+msgstr ""
 
 msgid "TDP"
 msgstr ""
@@ -334,8 +370,8 @@ msgstr "Växla"
 msgid "Touch keyboard"
 msgstr "Tangentbord med pekskärm"
 
-msgid "Ultra (60fps)"
-msgstr "Ultra (60 bilder per sekund)"
+msgid "Up Next"
+msgstr ""
 
 msgid "Upscale Filter"
 msgstr ""

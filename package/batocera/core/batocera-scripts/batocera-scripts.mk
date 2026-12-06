@@ -45,6 +45,7 @@ BATOCERA_SCRIPTS_BIN = \
 	batocera-resources \
 	batocera-save-overlay \
 	batocera-savestate \
+	batocera-secondary-screen \
 	batocera-services \
 	batocera-shutdown \
 	batocera-spinner-calibrator \
@@ -111,7 +112,7 @@ ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM4450)$(BR2_PACKAGE_BATOCERA_TARGET_SM6115)
 endif
 
 # RK3588 mainline
-ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3588_MAINLINE),y)
+ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3588),y)
 	BATOCERA_SCRIPTS_BIN += rk3588-fan
 endif
 

@@ -3,10 +3,10 @@
 # libretro-dosbox-pure
 #
 ################################################################################
-# Version: Commits on Nov 07, 2026
-LIBRETRO_DOSBOX_PURE_VERSION = 9cccfa21cb117edf94fbcd1a26b2dee8b12db598
+# Version: Commits on Dec 05, 2026
+LIBRETRO_DOSBOX_PURE_VERSION = 34362414999c5cf55e1481d93c3332d460df539d
 LIBRETRO_DOSBOX_PURE_SITE = https://codeberg.org/schelling/dosbox-pure.git
-LIBRETRO_DOSBOX_PURE_SITE_METHOD=git
+LIBRETRO_DOSBOX_PURE_SITE_METHOD = git
 LIBRETRO_DOSBOX_PURE_LICENSE = GPL-2.0
 LIBRETRO_DOSBOX_PURE_DEPENDENCIES += retroarch
 LIBRETRO_DOSBOX_PURE_EMULATOR_INFO = dosbox_pure.libretro.core.yml

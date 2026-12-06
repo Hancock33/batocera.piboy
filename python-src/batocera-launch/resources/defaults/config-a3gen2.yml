@@ -1,9 +1,3 @@
-3ds:
-  emulator: azahar
-  core:     azahar
-cdi:
-  emulator: libretro
-  core:     mame
 flash:
   emulator: lightspark
   core:     lightspark
@@ -13,18 +7,15 @@ fmtowns:
 gamecube:
   emulator: libretro
   core:     dolphin
-kodi:
-  options:
-    hud_support: false # doesn't play nice with vulkan mangohud
 nds:
-  emulator: libretro
-  core:     melonds
-ps2:
-  emulator: libretro
-  core:     play
+  emulator: dsperate
+  core:     dsperate
+psp:
+  options:
+    gfxbackend: VULKAN
 psx:
   options:
-    hud_support: false # duckstation doesn't like it on n2+
+    hud_support: false
 wii:
   emulator: libretro
   core:     dolphin

@@ -16,10 +16,22 @@ flash:
 fmtowns:
   emulator: libretro
   core:     mame
+konamigq:
+  emulator: libretro
+  core:     mame
+konamigv:
+  emulator: libretro
+  core:     mame
 n64:
   options:
     # hud breaking mupen64
     hud_support: none
+namco11:
+  emulator: libretro
+  core:     mame
+namco12:
+  emulator: libretro
+  core:     mame
 psx:
   options:
     gpu_software: true
@@ -27,3 +39,18 @@ psx:
     # settings to fix sound issue only on Odroid XU4
     retroarch.audio_latency:   128
     retroarch.video_hard_sync: 1
+taitofx1:
+  emulator: libretro
+  core:     mame
+taitognet:
+  emulator: libretro
+  core:     mame
+tecmotps:
+  emulator: libretro
+  core:     mame
+zn1:
+  emulator: libretro
+  core:     mame
+zn2:
+  emulator: libretro
+  core:     mame

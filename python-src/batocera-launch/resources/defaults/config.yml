@@ -224,6 +224,9 @@ coco:
 colecovision:
   emulator: libretro
   core:     bluemsx
+colortvgame:
+  emulator: libretro
+  core:     colortvgame
 comad:
   emulator: libretro
   core:     mame078plus
@@ -498,6 +501,12 @@ kodi:
 konami:
   emulator: libretro
   core:     mame078plus
+konamigq:
+  emulator: arcadeduck
+  core:     arcadeduck
+konamigv:
+  emulator: arcadeduck
+  core:     arcadeduck
 laser310:
   emulator: libretro
   core:     mame
@@ -625,6 +634,12 @@ n64dd:
 namco:
   emulator: libretro
   core:     mame078plus
+namco11:
+  emulator: arcadeduck
+  core:     arcadeduck
+namco12:
+  emulator: arcadeduck
+  core:     arcadeduck
 namco22:
   emulator: libretro
   core:     mame
@@ -1035,6 +1050,12 @@ systemsp:
 taito:
   emulator: libretro
   core:     mame078plus
+taitofx1:
+  emulator: arcadeduck
+  core:     arcadeduck
+taitognet:
+  emulator: arcadeduck
+  core:     arcadeduck
 tamagotchi:
   emulator: libretro
   core:     tamalibretro
@@ -1044,6 +1065,9 @@ technos:
 tecmo:
   emulator: libretro
   core:     mame078plus
+tecmotps:
+  emulator: arcadeduck
+  core:     arcadeduck
 tg-cd:
   emulator: libretro
   core:     pce_fast
@@ -1235,6 +1259,12 @@ zc250x:
 zmachine:
   emulator: libretro
   core:     mojozork
+zn1:
+  emulator: arcadeduck
+  core:     arcadeduck
+zn2:
+  emulator: arcadeduck
+  core:     arcadeduck
 zx81:
   emulator: libretro
   core:     '81'

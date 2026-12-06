@@ -3,8 +3,8 @@
 # libretro-vitaquake2
 #
 ################################################################################
-# Version: Commits on Sept 20, 2026
-LIBRETRO_VITAQUAKE2_VERSION = 4b333fe18e8816974f04432af01f87654ae16e21
+# Version: Commits on Dec 03, 2026
+LIBRETRO_VITAQUAKE2_VERSION = 058bbf257d0e517426ba445dd2d47b3a90a5c977
 LIBRETRO_VITAQUAKE2_SITE = $(call github,libretro,vitaquake2,$(LIBRETRO_VITAQUAKE2_VERSION))
 LIBRETRO_VITAQUAKE2_LICENSE = GPL-2.0
 LIBRETRO_VITAQUAKE2_DEPENDENCIES += retroarch

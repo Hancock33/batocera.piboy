@@ -10,15 +10,42 @@ flash:
 fmtowns:
   emulator: libretro
   core:     mame
+konamigq:
+  emulator: libretro
+  core:     mame
+konamigv:
+  emulator: libretro
+  core:     mame
 model1:
   emulator: keisho
   core:     keisho
 model2:
   emulator: keisho
   core:     keisho
+namco11:
+  emulator: libretro
+  core:     mame
+namco12:
+  emulator: libretro
+  core:     mame
 naomi:
   emulator: libretro
   core:     flycast
 nds:
   emulator: libretro
   core:     melonds
+taitofx1:
+  emulator: libretro
+  core:     mame
+taitognet:
+  emulator: libretro
+  core:     mame
+tecmotps:
+  emulator: libretro
+  core:     mame
+zn1:
+  emulator: libretro
+  core:     mame
+zn2:
+  emulator: libretro
+  core:     mame

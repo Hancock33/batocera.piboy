@@ -3,8 +3,8 @@
 # vkd3d-proton
 #
 ################################################################################
-# Version: Commits on Oct 28, 2026
-VKD3D_PROTON_VERSION = v3.1
+# Version: Commits on Dec 04, 2026
+VKD3D_PROTON_VERSION = v3.2
 VKD3D_PROTON_SOURCE = vkd3d-proton-$(patsubst v%,%,$(VKD3D_PROTON_VERSION)).tar.zst
 VKD3D_PROTON_SITE = https://github.com/HansKristian-Work/vkd3d-proton/releases/download/$(VKD3D_PROTON_VERSION)
 VKD3D_PROTON_LICENSE = LGPL-2.1+

@@ -3,8 +3,8 @@
 # odin
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-ODIN_VERSION = 571e6f2accd992979eaf22e1892df70a79eb899b
+# Version: Commits on Dec 03, 2026
+ODIN_VERSION = v0.1.2
 ODIN_SITE = $(call github,Tovarichtch,Odin,$(ODIN_VERSION))
 ODIN_LICENSE = GPL-3.0+
 ODIN_LICENSE_FILES = LICENSE
@@ -17,7 +17,7 @@ ODIN_CONF_OPTS = \
 	-DODIN_NATIVE=OFF \
 	-DODIN_BUNDLED_LIBS=OFF \
 	-DGLSLANG=$(HOST_DIR)/bin/glslangValidator \
-	-DODIN_VERSION=$(shell echo $(ODIN_VERSION) | cut -c1-7)
+	-DODIN_VERSION=$(ODIN_VERSION)
 
 ifeq ($(BR2_x86_64),y)
 ODIN_DEPENDENCIES += libglew

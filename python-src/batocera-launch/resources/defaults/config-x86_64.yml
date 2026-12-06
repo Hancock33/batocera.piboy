@@ -740,6 +740,9 @@ quake3:
 raptor:
   emulator: raptor
   core:     raptor
+rawthrills:
+  emulator: openraven
+  core:     openraven
 raze:
   emulator: raze
   core:     raze

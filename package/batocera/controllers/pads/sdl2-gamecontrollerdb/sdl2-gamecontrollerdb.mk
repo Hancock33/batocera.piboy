@@ -3,8 +3,8 @@
 # sdl2-gamecontrollerdb
 #
 ################################################################################
-# Version: Commits on Nov 26, 2026
-SDL2_GAMECONTROLLERDB_VERSION = 01af257a606ebec9b932f274129c383873bbda67
+# Version: Commits on Dec 03, 2026
+SDL2_GAMECONTROLLERDB_VERSION = 7593c5fe37f730b9a0dba7f60e1cb2d22ee6e4de
 SDL2_GAMECONTROLLERDB_SITE = $(call github,mdqinc,SDL_GameControllerDB,$(SDL2_GAMECONTROLLERDB_VERSION))
 SDL2_GAMECONTROLLERDB_LICENSE = Zlib
 SDL2_GAMECONTROLLERDB_LICENSE_FILES = LICENSE

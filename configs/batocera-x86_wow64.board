@@ -12,7 +12,7 @@ BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/patches $(BR2
 # Kernel 7.3 (headers only)
 BR2_LINUX_KERNEL=n
 BR2_KERNEL_HEADERS_CUSTOM_TARBALL=y
-BR2_KERNEL_HEADERS_CUSTOM_TARBALL_LOCATION="https://github.com/CachyOS/linux/releases/download/cachyos-7.3.6-3/cachyos-7.3.6-3.tar.gz"
+BR2_KERNEL_HEADERS_CUSTOM_TARBALL_LOCATION="https://github.com/CachyOS/linux/releases/download/cachyos-7.3.7-2/cachyos-7.3.7-2.tar.gz"
 BR2_KERNEL_HEADERS_PATCHES="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/x86/linux_patches/7.3"
 
 # System (no init, no tzdata, no NLS: subsystem only)
@@ -37,12 +37,12 @@ BR2_PACKAGE_MESA3D_LLVM=y
 BR2_PACKAGE_PYTHON3_XZ=y
 BR2_PACKAGE_WINE_CUSTOM=y
 
+# Gaelco Loader
+BR2_PACKAGE_GAELCO_LOADER=y
+
 # gamescope pacing for 32-bit Vulkan games
 BR2_PACKAGE_GAMESCOPE=y
 BR2_PACKAGE_GAMESCOPE_WSI_LAYER_ONLY=y
 
 # Enables ccache
 BR2_CCACHE_DIR="$(HOME)/build-dir/ccache/x86_wow64"
-
-# Experimental, build cmake packages with clang
-BR2_CMAKE_USE_CLANG=y

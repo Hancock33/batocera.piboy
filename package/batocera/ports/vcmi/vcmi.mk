@@ -7,8 +7,8 @@
 VCMI_VERSION = 1.7.5
 VCMI_BRANCH = develop
 VCMI_SITE = https://github.com/vcmi/vcmi.git
-VCMI_SITE_METHOD=git
-VCMI_GIT_SUBMODULES=YES
+VCMI_SITE_METHOD = git
+VCMI_GIT_SUBMODULES = YES
 VCMI_LICENSE = GPL-2.0+
 VCMI_LICENSE_FILES = license.txt
 VCMI_EMULATOR_INFO = vcmi.emulator.yml

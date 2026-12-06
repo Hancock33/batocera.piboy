@@ -47,7 +47,7 @@ from .devices.gun import Gun, GunList, guns_need_crosses
 from .devices.hotkeygen import HotkeygenManager
 from .devices.mouse import prepare_mouse
 from .devices.trackballspinner import TrackballSpinner, TrackballSpinnerList
-from .devices.video import get_screens, prepare_resolution
+from .devices.video import get_current_output, get_screens, prepare_resolution
 from .devices.wheels import configure_wheels
 from .draw.bezel import bezel_overlay
 from .exceptions import UnknownEmulator
@@ -75,6 +75,10 @@ if TYPE_CHECKING:
     from .types import BezelFiles, HotkeysContext, Resolution, ScreenInfo
 
 _logger: Final = logging.getLogger(__name__)
+
+
+def game_fills_screen_width(in_game_ratio: float, screen_ratio: float, /) -> bool:
+    return in_game_ratio >= screen_ratio - 0.01
 
 
 @asynccontextmanager
@@ -502,6 +506,20 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         bezel_qrcode = self.config.get_str('bezel.qrcode', '0')
         gun_borders_dimensions = self.gun_border_dimensions
 
+        in_game_ratio = self.in_game_ratio
+        if self.uses_gamescope:
+            # gamescope fits the game window to the output, so the image is never wider than that window
+            in_game_ratio = min(in_game_ratio, self.resolution.width / self.resolution.height)
+        screen_ratio = self.output_resolution.width / self.output_resolution.height
+
+        if (
+            bezel is not None
+            and gun_borders_dimensions is not None
+            and game_fills_screen_width(in_game_ratio, screen_ratio)
+        ):
+            _logger.debug('the game image fills the screen width: gun borders without a bezel')
+            bezel = None
+
         if (
             bezel is None
             and (not bezel_tattoo or bezel_tattoo == '0')
@@ -547,7 +565,6 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         max_cover = 0.05  # 5%
         max_ratio_delta = 0.01
 
-        screen_ratio = self.output_resolution.width / self.output_resolution.height
         bezel_ratio = bezel_width / bezel_height
 
         if self.guns_borders_size is None:
@@ -579,10 +596,6 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         # if there is no information about top/bottom, assume default is 0
 
         ## the bezel left and right cover must be maximum
-        in_game_ratio = self.in_game_ratio
-        if self.uses_gamescope:
-            # gamescope fits the game window to the output, so the image is never wider than that window
-            in_game_ratio = min(in_game_ratio, self.resolution.width / self.resolution.height)
         img_height = bezel_height
         img_width = img_height * in_game_ratio
 
@@ -831,7 +844,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         except Exception:
             _logger.exception('Failed to generate the gun help image')
 
-    def draw_gun_borders(self) -> None:
+    async def draw_gun_borders(self) -> None:
         if self.handles_bezels or self.config.get_bool('hud_support'):
             _logger.debug('skipping drawing gun borders for emulator %s', self.config.emulator)
             return
@@ -843,7 +856,9 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
             try:
                 from .draw.gun_borders import draw_gun_borders
 
-                draw_gun_borders(gun_borders_dimensions, self.gun_borders_color, self.guns_border_ratio)
+                draw_gun_borders(
+                    gun_borders_dimensions, self.gun_borders_color, self.guns_border_ratio, await get_current_output()
+                )
             except Exception:
                 _logger.exception('Failed to draw gun borders')
 
@@ -925,7 +940,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                     self.prepare_gun_help()
 
                     if self.config.use_guns and self.guns:
-                        self.draw_gun_borders()
+                        await self.draw_gun_borders()
 
                     await self.__plugins.ready()
 

@@ -3,8 +3,8 @@
 # wine-proton
 #
 ################################################################################
-# Version: Commits on Nov 25, 2026
-WINE_PROTON_VERSION = cachyos-11.0-20261125-proton-dev
+# Version: Commits on Dec 03, 2026
+WINE_PROTON_VERSION = cachyos-11.0-20261203-proton-dev
 WINE_PROTON_SITE = $(call github,CachyOS,wine-cachyos,$(WINE_PROTON_VERSION))
 WINE_PROTON_LICENSE = LGPL-2.1+
 WINE_PROTON_LICENSE_FILES = COPYING.LIB LICENSE

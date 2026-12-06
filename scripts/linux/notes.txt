@@ -16,5 +16,5 @@ git fetch upstream
 git merge upstream/master
 cd buildroot && git checkout br-2022.08 && git pull
 
-==Remove whitespace 
+==Remove whitespace
 \h+$

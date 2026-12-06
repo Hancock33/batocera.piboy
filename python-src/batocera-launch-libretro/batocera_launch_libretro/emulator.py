@@ -711,7 +711,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         custom_config.set('video_driver', gfx_backend)
 
         # Set Vulkan
-        if self.config.get('gfxbackend') == 'vulkan' and (vulkan_info := await get_vulkan_info()):
+        if gfx_backend == 'vulkan' and (vulkan_info := await get_vulkan_info()):
             _logger.debug('Vulkan driver is available on the system.')
             if vulkan_info.active_discrete_gpu:
                 _logger.debug('A discrete GPU is available on the system. We will use that for performance')
@@ -778,8 +778,11 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         custom_config.set('input_driver', 'udev')  # driver for mouse/keyboard. udev required for guns.
         custom_config.set('input_max_users', 16)  # Allow up to 16 players
 
-        custom_config.set('input_libretro_device_p1', 1)  # Default devices choices
-        custom_config.set('input_libretro_device_p2', 1)
+        # Default devices choices: reset every player, otherwise ports 3+ keep the
+        # device type left by the previously launched core (e.g. a SNES multitap),
+        # which cores such as yabasanshiro then ignore entirely.
+        for player_number in range(1, 17):
+            custom_config.set(f'input_libretro_device_p{player_number}', 1)
 
         # force notification messages, but not the "remap" one
         custom_config.set('video_font_enable', True)

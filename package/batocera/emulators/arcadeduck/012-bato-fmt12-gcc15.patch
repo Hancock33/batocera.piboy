@@ -1,0 +1,103 @@
+diff --git a/src/common/error.h b/src/common/error.h
+index 23c2351..a20fd4d 100644
+--- a/src/common/error.h
++++ b/src/common/error.h
+@@ -6,7 +6,7 @@
+ #include "small_string.h"
+ #include "types.h"
+ 
+-#include "fmt/core.h"
++#include "fmt/format.h"
+ 
+ #include <string>
+ #include <string_view>
+diff --git a/src/common/log.h b/src/common/log.h
+index 2816869..455f577 100644
+--- a/src/common/log.h
++++ b/src/common/log.h
+@@ -5,7 +5,7 @@
+ 
+ #include "types.h"
+ 
+-#include "fmt/core.h"
++#include "fmt/format.h"
+ 
+ #include <cinttypes>
+ #include <cstdarg>
+diff --git a/src/common/progress_callback.h b/src/common/progress_callback.h
+index f1ee7f0..d46955a 100644
+--- a/src/common/progress_callback.h
++++ b/src/common/progress_callback.h
+@@ -9,7 +9,7 @@
+ #include "small_string.h"
+ #include "types.h"
+ 
+-#include "fmt/core.h"
++#include "fmt/format.h"
+ 
+ #include <memory>
+ #include <string>
+diff --git a/src/common/small_string.h b/src/common/small_string.h
+index 2c7403a..99722bd 100644
+--- a/src/common/small_string.h
++++ b/src/common/small_string.h
+@@ -7,7 +7,7 @@
+ #pragma once
+ #include "types.h"
+ 
+-#include "fmt/core.h"
++#include "fmt/format.h"
+ 
+ #include <algorithm>
+ #include <cstdarg>
+diff --git a/src/common/thirdparty/SmallVector.h b/src/common/thirdparty/SmallVector.h
+index ad831b0..3ecbc44 100644
+--- a/src/common/thirdparty/SmallVector.h
++++ b/src/common/thirdparty/SmallVector.h
+@@ -26,6 +26,7 @@
+ #include <algorithm>
+ #include <cassert>
+ #include <cstddef>
++#include <cstdint>
+ #include <cstdlib>
+ #include <cstring>
+ #include <functional>
+diff --git a/src/util/imgui_fullscreen.cpp b/src/util/imgui_fullscreen.cpp
+index 52c548d..3108426 100644
+--- a/src/util/imgui_fullscreen.cpp
++++ b/src/util/imgui_fullscreen.cpp
+@@ -20,7 +20,7 @@
+ 
+ #include "core/host.h"
+ 
+-#include "fmt/core.h"
++#include "fmt/format.h"
+ 
+ #include "IconsFontAwesome5.h"
+ #include "imgui_internal.h"
+diff --git a/src/util/input_manager.cpp b/src/util/input_manager.cpp
+index 68e1670..a4dfeef 100644
+--- a/src/util/input_manager.cpp
++++ b/src/util/input_manager.cpp
+@@ -18,7 +18,7 @@
+ 
+ #include "IconsPromptFont.h"
+ 
+-#include "fmt/core.h"
++#include "fmt/format.h"
+ 
+ #include <algorithm>
+ #include <array>
+diff --git a/src/util/pch.h b/src/util/pch.h
+index 022c1bc..f4c297a 100644
+--- a/src/util/pch.h
++++ b/src/util/pch.h
+@@ -5,7 +5,7 @@
+ 
+ #include "common/types.h"
+ 
+-#include "fmt/core.h"
++#include "fmt/format.h"
+ #include "fmt/format.h"
+ 
+ #include <array>

@@ -3,9 +3,8 @@
 # vulkan-utility-libraries
 #
 ################################################################################
-# Version: Commits on Nov 06, 2026
-VULKAN_UTILITY_LIBRARIES_VERSION = 5a873d3b75d38ef6a0833589ce3603d63f3f6a9c
-VULKAN_UTILITY_LIBRARIES_BRANCH = vulkan-tmp-1.4.368
+# Version: Commits on Dec 05, 2026
+VULKAN_UTILITY_LIBRARIES_VERSION = v1.4.370
 VULKAN_UTILITY_LIBRARIES_SITE = https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git
 VULKAN_UTILITY_LIBRARIES_SITE_METHOD = git
 VULKAN_UTILITY_LIBRARIES_LICENSE = Apache-2.0

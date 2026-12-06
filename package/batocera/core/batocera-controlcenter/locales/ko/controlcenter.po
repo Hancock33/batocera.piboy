@@ -62,6 +62,9 @@ msgstr "CPU:"
 msgid "Cancel"
 msgstr "취소"
 
+msgid "Capture"
+msgstr ""
+
 msgid "Close"
 msgstr "닫기"
 
@@ -69,6 +72,9 @@ msgid "Confirm"
 msgstr "확인"
 
 msgid "Control center screen"
+msgstr ""
+
+msgid "Duration"
 msgstr ""
 
 msgid "FSR"
@@ -107,13 +113,19 @@ msgstr ""
 msgid "Gun"
 msgstr "총"
 
-msgid "High (60fps)"
-msgstr "높음 (60fps)"
-
 msgid "Immediately (with Control Center)"
 msgstr "(제어 센터를 통해) 즉시"
 
+msgid "In-Game +"
+msgstr ""
+
+msgid "In-Game -"
+msgstr ""
+
 msgid "Integer"
+msgstr ""
+
+msgid "Keep Playing In Games"
 msgstr ""
 
 msgid "Kill emulator?"
@@ -122,14 +134,17 @@ msgstr ""
 msgid "Kill it!"
 msgstr "정말 잘하고 있어!"
 
+msgid "Last clip"
+msgstr ""
+
+msgid "Last shot"
+msgstr ""
+
 msgid "Linear"
 msgstr ""
 
 msgid "Load state"
 msgstr ""
-
-msgid "Low (30fps)"
-msgstr "낮음 (30fps)"
 
 msgid "Manual"
 msgstr "수동"
@@ -143,14 +158,26 @@ msgstr ""
 msgid "Microphone"
 msgstr "마이크로폰"
 
-msgid "Mid (30fps)"
-msgstr "중간 (30fps)"
-
 msgid "Monitor"
 msgstr ""
 
 msgid "Mouse Pointer"
 msgstr "마우스 포인터"
+
+msgid "Music"
+msgstr ""
+
+msgid "Music +"
+msgstr ""
+
+msgid "Music -"
+msgstr ""
+
+msgid "Music In Games"
+msgstr ""
+
+msgid "Music Volume"
+msgstr ""
 
 msgid "Mute Sound"
 msgstr "사운드 무음"
@@ -221,6 +248,9 @@ msgstr ""
 msgid "Platform Profile"
 msgstr ""
 
+msgid "Playlist"
+msgstr ""
+
 msgid "Power Mode"
 msgstr "전원 모드"
 
@@ -248,14 +278,11 @@ msgstr "빠른 접속"
 msgid "Quit game"
 msgstr "게임 종료"
 
-msgid "Record"
-msgstr "녹화"
-
 msgid "Record All Screens"
 msgstr "모든 화면 녹화"
 
-msgid "Recording in progress"
-msgstr "녹화 진행 중"
+msgid "Recording"
+msgstr ""
 
 msgid "Reset game"
 msgstr ""
@@ -302,6 +329,12 @@ msgstr ""
 msgid "Sharpness -"
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
 msgid "Stretch"
 msgstr ""
 
@@ -310,6 +343,9 @@ msgstr "시스템"
 
 msgid "System (Default)"
 msgstr "시스템 (기본값)"
+
+msgid "System + Mic"
+msgstr ""
 
 msgid "TDP"
 msgstr ""
@@ -332,8 +368,8 @@ msgstr "전환"
 msgid "Touch keyboard"
 msgstr "터치 키보드"
 
-msgid "Ultra (60fps)"
-msgstr "울트라 (60fps)"
+msgid "Up Next"
+msgstr ""
 
 msgid "Upscale Filter"
 msgstr ""

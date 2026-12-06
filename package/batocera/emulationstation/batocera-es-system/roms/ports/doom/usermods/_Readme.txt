@@ -1,4 +1,4 @@
-The DOOM engines support countless number of third-party WADs called PWADs (or “Patch WADs”) built by diligent members of the DOOM community over the past 28 or so years. 
+The DOOM engines support countless number of third-party WADs called PWADs (or “Patch WADs”) built by diligent members of the DOOM community over the past 28 or so years.
 Every PWAD needs a specific IWAD in order to work so we need to create a .uwad file with the following line entries ...
 
 ---- Start of .uwad file ----

@@ -22,18 +22,18 @@
 	joypad-vendor = <0x484B>;
 	joypad-product = <0x1101>;
 	joypad-revision = <0x0100>;
-	
+
 	status = "okay";
-	
+
 	/* gpio pincontrol setup */
 	pinctrl-names = "default";
 	pinctrl-0 = <&btn_pins>;
 	pinctrl-1 = <&pwm0_pin>;
-	
+
 	/* Analog mux define */
 	io-channel-names = "amux_adc";
 	io-channels = <&saradc 1>;
-	
+
 	/* adc mux channel count */
 	amux-count = <4>;
 	/* non-default wiring */
@@ -43,7 +43,7 @@
 	amux-b-gpios = <&gpio3 RK_PB3 GPIO_ACTIVE_LOW>;
 	/* adc mux enable gpio */
 	amux-en-gpios = <&gpio3 RK_PB5 GPIO_ACTIVE_LOW>;
-	
+
 	/*
 	Analog Stick data tuning value(precent)
 	p = positive direction, n = negative direction
@@ -51,16 +51,16 @@
 	*/
 	abs_x-p-tuning = <200>;
 	abs_x-n-tuning = <200>;
-	
+
 	abs_y-p-tuning = <200>;
 	abs_y-n-tuning = <200>;
-	
+
 	abs_rx-p-tuning = <200>;
 	abs_rx-n-tuning = <200>;
-	
+
 	abs_ry-p-tuning = <200>;
 	abs_ry-n-tuning = <200>;
-	
+
 	/* gpio button auto repeat set value : default disable */
 	/*
 	autorepeat;
@@ -68,7 +68,7 @@
 	invert-absx;
 	invert-absy;
 	invert-absrx;
-	
+
 	up      { gpios = <&gpio1 RK_PB4 GPIO_ACTIVE_LOW>; };
 	down    { gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_LOW>; };
 	left    { gpios = <&gpio1 RK_PB6 GPIO_ACTIVE_LOW>; };
@@ -96,7 +96,7 @@
 		reset-gpios = <&gpio3 RK_PC0 GPIO_ACTIVE_LOW>;
 		panel_description =
 		"G size=52,70 delays=20,150,20,120,20 format=rgb888 lanes=4 flags=0xe03",
-		
+
 		"M clock=50000 horizontal=640,450,70,450 vertical=480,17,5,13 default=1",
 		"M clock=50000 horizontal=640,450,85,450 vertical=480,17,106,13",
 		"M clock=50010 horizontal=640,450,127,450 vertical=480,17,90,13",
@@ -109,7 +109,7 @@
 		"M clock=65370 horizontal=640,450,113,450 vertical=480,17,14,13",
 		"M clock=76050 horizontal=640,450,85,450 vertical=480,17,10,13",
 		"M clock=100620 horizontal=640,450,85,450 vertical=480,17,6,13",
-		
+
 		"I seq=b9f11283",
 		"I seq=b1000000da80",
 		"I seq=b2001370",

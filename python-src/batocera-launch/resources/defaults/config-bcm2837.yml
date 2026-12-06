@@ -28,9 +28,21 @@ flash:
 fmtowns:
   emulator: libretro
   core:     mame
+konamigq:
+  emulator: libretro
+  core:     mame
+konamigv:
+  emulator: libretro
+  core:     mame
 n64:
   options:
     hud_support: false
+namco11:
+  emulator: libretro
+  core:     mame
+namco12:
+  emulator: libretro
+  core:     mame
 naomi:
   emulator: libretro
   core:     flycast
@@ -41,3 +53,18 @@ psx:
   options:
     gpu_software: true
     gfxbackend: Software
+taitofx1:
+  emulator: libretro
+  core:     mame
+taitognet:
+  emulator: libretro
+  core:     mame
+tecmotps:
+  emulator: libretro
+  core:     mame
+zn1:
+  emulator: libretro
+  core:     mame
+zn2:
+  emulator: libretro
+  core:     mame

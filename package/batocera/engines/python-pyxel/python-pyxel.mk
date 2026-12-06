@@ -3,8 +3,8 @@
 # python-pyxel
 #
 ################################################################################
-# Version: Commits on Nov 28, 2026
-PYTHON_PYXEL_VERSION = v3.0.5
+# Version: Commits on Dec 04, 2026
+PYTHON_PYXEL_VERSION = v3.0.6
 PYTHON_PYXEL_SITE = $(call github,kitao,pyxel,$(PYTHON_PYXEL_VERSION))
 PYTHON_PYXEL_SETUP_TYPE = maturin
 PYTHON_PYXEL_LICENSE = MIT

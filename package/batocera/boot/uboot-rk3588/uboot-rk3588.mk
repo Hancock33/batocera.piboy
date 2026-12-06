@@ -20,7 +20,6 @@ UBOOT_RK3588_DDR118 = rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin
 UBOOT_RK3588_EXTRA_DOWNLOADS += \
     https://github.com/rockchip-linux/rkbin/raw/b9183559cabebed120ad431a614b291fee04c498/bin/rk35/$(UBOOT_RK3588_DDR118)
 
-
 # Modern U-Boot dependencies
 UBOOT_RK3588_DEPENDENCIES = host-batocera-rkbin host-pkgconf host-openssl host-bison host-flex \
                             host-python-setuptools host-dtc host-swig host-gnutls host-python-pyelftools

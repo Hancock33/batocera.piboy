@@ -47,7 +47,7 @@ static struct key {
 	{"00000000", 0x0, 0},				// NC
 	{"00000000", 0x0, 0},				// NC
 	{"00000000", 0x0, 0},				// NC
-	{"FFFBFFFF", BTN_BACK, 1},			// BACK 
+	{"FFFBFFFF", BTN_BACK, 1},			// BACK
 	{"00000000", 0x0, 0},				// NC
 	{"00000000", 0x0, 0},				// NC
 	{"FFDFFFFF", BTN_START, 1},			// P1 START
@@ -69,7 +69,7 @@ void findKeys(unsigned char *key, unsigned char *output) {
 	memcpy(substr, &output[8], 8);
 	substr[8]='\0';
 	unsigned int value = ~strtoul(substr, NULL, 16);
-	
+
 	memset(key, 0, 32);
 
 	if(debug) {
@@ -118,7 +118,7 @@ int setUInput(int player) {
 	ioctl(fd, UI_SET_KEYBIT, BTN_START);
 	ioctl(fd, UI_SET_KEYBIT, BTN_SELECT); // COIN/SELECT
 	ioctl(fd, UI_SET_KEYBIT, BTN_BACK); // P1 BACK or P2 COIN/SELECT
-	
+
 	memset(&uidev, 0, sizeof(uidev));
 	snprintf(uidev.name, UINPUT_MAX_NAME_SIZE, device_name);
 	uidev.id.bustype = BUS_USB;
@@ -176,7 +176,7 @@ int initUart(char * port) {
 		printf("Error %i from tcsetattr: %s\n", errno, strerror(errno));
 		return 1;
 	}
-	
+
 	return serial_port;
 }
 
@@ -248,7 +248,7 @@ int main(int argc, char *argv[]) {
 				ev.code = keys[i].key_code;
 				ev.value = key[i];
 
-				if((keys[i].key_code == 278) && (backIs2PCoin == 2)) 
+				if((keys[i].key_code == 278) && (backIs2PCoin == 2))
 					keys[i].player = 2;
 
 				if(write((keys[i].player == 1) ? p1_fd: p2_fd , &ev, sizeof(struct input_event)) < 0)
@@ -260,9 +260,9 @@ int main(int argc, char *argv[]) {
 			ev.code = SYN_REPORT;
 			ev.value = 0;
 			if(write(p1_fd , &ev, sizeof(struct input_event)) < 0)
-				die("error: write");	
+				die("error: write");
 			if(write(p2_fd , &ev, sizeof(struct input_event)) < 0)
-				die("error: write");		
+				die("error: write");
 		}
 	}
 
@@ -275,6 +275,6 @@ int main(int argc, char *argv[]) {
     close(p1_fd);
     close(p2_fd);
 	close(serial_port);
-	return 0; 
+	return 0;
 };
 

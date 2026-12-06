@@ -74,7 +74,7 @@
 			248 249 250 251 252 253 254 255>;
 		default-brightness-level = <255>;
 	};
-	
+
 	leds: gpio_leds {
 		compatible = "gpio-leds";
 

@@ -1217,7 +1217,7 @@
 };
 
 /*&dmc {
-	#cooling-cells = <2>; 
+	#cooling-cells = <2>;
 
 	status = "okay";
 	center-supply = <&vdd_log>;

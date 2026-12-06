@@ -166,13 +166,13 @@
                         label = "GPIO BTN_THUMBR";
                         linux,code = <BTN_THUMBR>; // 0x2c3
                 };
-		
+
                 sw13 {
                         gpios = <&gpio2 RK_PA4 GPIO_ACTIVE_LOW>;
                         label = "GPIO BTN_FN";
                         linux,code = <BTN_MODE>; // 0x2c4
                 };
-		
+
                 sw15 {
                         gpios = <&gpio2 RK_PA6 GPIO_ACTIVE_LOW>;
                         label = "GPIO TOP-LEFT";
@@ -239,7 +239,7 @@
 	vdd-supply = <&vcc_lcd>;
 	panel_description =
 	"G size=52,70 delays=2,1,20,120,20 format=rgb888 lanes=4 flags=0xe03",
-	
+
 	"M clock=26400 horizontal=640,119,2,119 vertical=480,13,2,5 default=1",
 	"M clock=27300 horizontal=640,207,24,207 vertical=480,13,9,5",
 	"M clock=26400 horizontal=640,207,2,207 vertical=480,13,2,5",
@@ -249,9 +249,9 @@
 	"M clock=31440 horizontal=640,119,39,119 vertical=480,13,74,5",
 	"M clock=26440 horizontal=640,31,30,31 vertical=480,13,103,5",
 	"M clock=31970 horizontal=640,31,36,31 vertical=480,13,76,5",
-	// "M clock=31680 horizontal=640,31,2,31 vertical=480,13,2,5", 
+	// "M clock=31680 horizontal=640,31,2,31 vertical=480,13,2,5",
 	"M clock=42240 horizontal=640,31,2,31 vertical=480,13,2,5",
-	
+
 	"I seq=ff30", "I seq=ff52", "I seq=ff01",
 	"I seq=e300",
 	"I seq=400a",

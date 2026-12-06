@@ -34,15 +34,42 @@ flash:
 fmtowns:
   emulator: libretro
   core:     mame
+konamigq:
+  emulator: libretro
+  core:     mame
+konamigv:
+  emulator: libretro
+  core:     mame
 mastersystem:
   emulator: libretro
   core:     picodrive
 megadrive:
   emulator: libretro
   core:     picodrive
+namco11:
+  emulator: libretro
+  core:     mame
+namco12:
+  emulator: libretro
+  core:     mame
 pet:
   emulator: vice
   core:     xpet
 snes:
   emulator: libretro
   core:     snes9x
+taitofx1:
+  emulator: libretro
+  core:     mame
+taitognet:
+  emulator: libretro
+  core:     mame
+tecmotps:
+  emulator: libretro
+  core:     mame
+zn1:
+  emulator: libretro
+  core:     mame
+zn2:
+  emulator: libretro
+  core:     mame

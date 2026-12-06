@@ -3,7 +3,7 @@
 # demul
 #
 ################################################################################
-# version: DEmul x86 v0.7 BUILD 251220 - closed source
+# Version: Commits on Dec 11, 2025 (v0.7 BUILD 251220)
 DEMUL_VERSION = demul_251220
 DEMUL_SOURCE = $(DEMUL_VERSION).7z
 DEMUL_SITE = $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/demul
