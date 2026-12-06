@@ -32,11 +32,13 @@ Built with ![love](https://raw.githubusercontent.com/Hancock33/batocera.piboy/ma
 -----|:-----:|:-----:|:-----:
 Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|7a621e8d279ef9791eab5e925e824f4881f90e36|Dec 06, 2026
 Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|673423b024d3efb75dc6d338bb8f72b5a726389b|Dec 06, 2026
+Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|6aa70b56dbfdd60d437d4219ae6fbe8f3f547c91|Dec 06, 2026
 Emulators|[dsperate](http://github.com/beebono/DSperate)|v4.3.0|Dec 06, 2026
 Emulators|[duckstation](http://github.com/stenzek/duckstation)|1e3905fcb2f2b6713fbd7351d3f4af521ec1603b|Dec 06, 2026
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|90517892db821aa2566372f174fff65254519616|Dec 06, 2026
-Emulators|[lichii](https://github.com/zortos293/Lichii.git)|972acd48a12689cb558d49e5aaeb50c1aaf58212|Dec 06, 2026
+Emulators|[lichii](https://github.com/zortos293/Lichii.git)|6eb495b0d22ee1c5800dff0dc5b5c656c5ae2aa4|Dec 06, 2026
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|cac5340fd5f1d83e157105653aeb2af7469fb6d6|Dec 06, 2026
+Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46492|Dec 06, 2026
 Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|ccfc8cbe9dd9b82e3ffa9dfc132389f7030b958d|Dec 06, 2026
 Engines|[tic80](https://github.com/nesbox/TIC-80.git)|dab55f8fe0afe23f77b1f017cbe52a1e99f808ee|Dec 06, 2026
 Ports|[devilutionx](https://github.com/diasurgical/devilutionX.git)|2a42e989c78bc4d04b5be4cb71968503cce761c6|Dec 06, 2026
@@ -65,7 +67,6 @@ Emulators|[libretro-tic80](https://github.com/nesbox/TIC-80.git)|dab55f8fe0afe23
 Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|5471cab65916a8bd61e596122f192c9ff53c3825|Dec 06, 2026
 Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|75227ca4a7a7b9a629c24205be72039e0ae4a179|Dec 05, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261205|Dec 05, 2026
-Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|ab643b93f698f8d5b26b491db6e408d83edf33b1|Dec 05, 2026
 Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|8caacfe80d70fb09f155f8d547b421666f564520|Dec 05, 2026
 Emulators|[flycast](https://github.com/flyinghead/flycast.git)|a6d31a465173d3b787ad806bd44ffa8a05aa0847|Dec 05, 2026
 Emulators|[hatari](http://github.com/hatari/hatari)|b6caefe4d8de35a15c6fd6f67b699267dd4b0505|Dec 05, 2026
@@ -73,7 +74,6 @@ Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.217|Dec 05, 2026
 Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|ee50b804ac62483b452daa1e6df80ffed1e72c99|Dec 05, 2026
 Emulators|[ryujinx](https://git.ryujinx.app/projects/Kenji-NX.git)|6bc917e3ab567f81980b3318fa04a627b2369c05|Dec 05, 2026
 Emulators|[snes9x](https://github.com/snes9xgit/snes9x.git)|7b9f6dfff2b0cd0581878821feb17030b90b10a0|Dec 05, 2026
-Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46488|Dec 05, 2026
 Libraries|[gamenetworkingsockets](https://github.com/ValveSoftware/GameNetworkingSockets)|27706bd740db333167f4c6b7f7bf7723479f8aaa|Dec 05, 2026
 Ports|[supertux2](https://github.com/SuperTux/supertux.git)|4b5a83a7b55bcd161451b29004296ca1352bcfb6|Dec 05, 2026
 Wine|[d7vk](https://github.com/WinterSnowfall/d7vk/releases)|v2.5|Dec 05, 2026

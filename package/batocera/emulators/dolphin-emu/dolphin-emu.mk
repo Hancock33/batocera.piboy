@@ -3,10 +3,10 @@
 # dolphin-emu
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-DOLPHIN_EMU_VERSION = ab643b93f698f8d5b26b491db6e408d83edf33b1
+# Version: Commits on Dec 06, 2026
+DOLPHIN_EMU_VERSION = 6aa70b56dbfdd60d437d4219ae6fbe8f3f547c91
 DOLPHIN_EMU_VERSION_MAJOR = 2609
-DOLPHIN_EMU_VERSION_MINOR = 350
+DOLPHIN_EMU_VERSION_MINOR = 356
 DOLPHIN_EMU_SITE = https://github.com/dolphin-emu/dolphin
 DOLPHIN_EMU_SITE_METHOD = git
 DOLPHIN_EMU_LICENSE = GPL-2.0+

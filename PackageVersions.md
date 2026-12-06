@@ -80,7 +80,7 @@ Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|fa7a265e0370d7d740917
 Emulators|[clk](https://github.com/TomHarte/CLK)|2026-11-29|Nov 29, 2026
 Emulators|[common-shaders](http://github.com/libretro/common-shaders)|9c0d839a19651dffc9898da7673574a20fb39415|Apr 11, 2026
 Emulators|[demul]()|demul_251220|Dec 11, 2025 (v0.7 BUILD 251220)
-Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|ab643b93f698f8d5b26b491db6e408d83edf33b1|Dec 05, 2026
+Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|6aa70b56dbfdd60d437d4219ae6fbe8f3f547c91|Dec 06, 2026
 Emulators|[dosbox-staging](http://github.com/dosbox-staging/dosbox-staging)|v0.83.1|Oct 31, 2026
 Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.12.01-osfree|Dec 01, 2026
 Emulators|[dosbox](http://github.com/duganchen/dosbox)|e6b88ad03202d1f74e329f54f213d3b070bd6202|Jan 11, 2020
@@ -253,7 +253,7 @@ Emulators|[libretro-zc210](https://github.com/netux79/zc210-libretro.git)|b6426d
 Emulators|[libretro-zc250x](https://github.com/netux79/zc250x-libretro.git)|cfe8da6aa8714f2a77dba81026a5a5560bc70ad6|Jan 25, 2023
 Emulators|[libretro-zcdi](http://github.com/pastisme/zcdi)|6185f542d0275059cc860a45316e3cd68503927b|Nov 21, 2026
 Emulators|[libretro-zesarpcw](http://github.com/retrodiv/ZEsarPCW-libretro)|23af8913c0ff22b9d89646ca9f98660db17f0057|Oct 3, 2026
-Emulators|[lichii](https://github.com/zortos293/Lichii.git)|972acd48a12689cb558d49e5aaeb50c1aaf58212|Dec 06, 2026
+Emulators|[lichii](https://github.com/zortos293/Lichii.git)|6eb495b0d22ee1c5800dff0dc5b5c656c5ae2aa4|Dec 06, 2026
 Emulators|[linuxloader](http://github.com/lindbergh-loader/linuxloader)|v3.0.15|Nov 11, 2026
 Emulators|[mame](https://github.com/Hancock33/batocera-mame-builds/releases)|mame0289|Jul 31, 2026
 Emulators|[melonds](http://github.com/melonDS-emu/melonDS)|8818c4fe2c48790c94bf84d49e91bbd82efe5ebc|Dec 03, 2026
@@ -286,7 +286,7 @@ Emulators|[snes9x](https://github.com/snes9xgit/snes9x.git)|7b9f6dfff2b0cd058187
 Emulators|[sugarbox](https://github.com/Tom1975/SugarboxV2.git)|8a33ff7602b87d0faabf18ceaeb1fa5da7ffa4ce|Nov 26, 2026
 Emulators|[touchhle](https://github.com/touchHLE/touchHLE.git)|ca1de89c578e79746f33c1332e28efd106c334ba|Oct 13, 2026
 Emulators|[tsugaru](http://github.com/captainys/TOWNSEMU)|1ca4ec4f05cc55458e0d4a7a661559af9b068529|Oct 31, 2026
-Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46488|Dec 05, 2026
+Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46492|Dec 06, 2026
 Emulators|[vita3k](https://github.com/vita3k/vita3k)|5b5c21eb436bd719f7f50e3f74db68617f1db601|Dec 03, 2026
 Emulators|[x16emu](http://github.com/X16Community/x16-emulator)|r49|Nov 19, 2025
 Emulators|[xemu-chihiro](https://github.com/Tovarichtch/xemu.git)|e66fe47cdaa781966ffd9a7112200ade04c1a531|Oct 03, 2026
