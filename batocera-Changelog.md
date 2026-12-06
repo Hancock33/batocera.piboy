@@ -10,6 +10,7 @@
   You will have to manually set the device type if not upgrading from a previous version
 ### Hardware
 - Initial support for the AYN Odin 3 Portal
+- Initial support for the Retroid Pocket Duo Lite
 - Initial support for the Avaota A1
 - Initial support for the Radxa Cubie A5E
 ### Added
@@ -53,9 +54,13 @@
 ### Fixed
 - AMD laptops and PCs with an AMD integrated and discrete GPU used the integrated GPU for PRIME
 - AIC8800 USB Wi-Fi adapters showed up as a USB drive instead of Wi-Fi
+- Allwinner H616 and H700 devices could crash when a PLL was switched off
+- Anbernic RG DS and RG DS Plus did not charge on 1.5-2 A chargers and could not wake from deep sleep by opening the lid
 - ArcadeDB scraping reported an error for unknown games
 - Automatic audio output picked a dead onboard output over a detected one
 - Automatic partition resize failed when the share partition already filled the disk
+- AYANEO Pocket DS lower screen and touchscreen power rails could be cut in suspend, and closing the lid could wake it
+- AYANEO Pocket S 2K volume buttons were swapped and its touchscreen and extra buttons did not work
 - AYN Odin could reboot instead of powering off
 - Azahar could not load newly created save states
 - Backglass showed a different system to EmulationStation after waking from the screensaver on the system view
@@ -83,6 +88,7 @@
 - Lenovo Legion Go S controller LEDs stayed dark after boot until the controller settings were opened
 - Libretro players 3 and up got no input after a core changed their device type
 - Libretro-Gambatte could not load older save states (e.g. from RomM / EmulatorJS)
+- Mangmi Air X and Air Y could hang going into suspend when the USB role changed
 - Multi-GPU PCs on Wayland with screens on both an NVIDIA GPU and another card left the other card's screens black
 - Multi-GPU PCs on Wayland booted with only an NVIDIA screen left a screen plugged into the other card black
 - Multi-GPU PCs on X11 ignored a screen plugged into or unplugged from the NVIDIA GPU after boot
@@ -105,6 +111,7 @@
 - SDLPoP was stretched to 16:10 behind its 4:3 bezel
 - Single game scrapes were not saved to the gamelist until EmulationStation exited
 - SM8550 devices: speakers came back at full volume after suspend, and USB on the AYANEO Pocket DS stopped working after resume
+- SM8750 devices had headphone crosstalk when the compander was off
 - Some Anbernic H700 devices stopped charging short of a full battery and never showed it as full
 - Sound card setup commands in UCM profiles failed, breaking audio on cards such as the Steam Deck OLED
 - Standalone MAME bezels failed for vector games
@@ -141,9 +148,11 @@
 - KICKPI K3B boot splash video uses hardware decoding
 - KICKPI K3B thermal monitoring, memory frequency scaling, watchdog and hardware JPEG / video decoding
 - Mesa3D Vulkan device-select layer on x86, so DRI_PRIME also picks the Vulkan GPU
+- Mangmi Air X and Air Y idle audio blocks power down, and CPU frequency changes no longer wait on repeated bus votes
 - Multi-GPU PCs on Wayland render EmulationStation and games on the dedicated GPU like on X11
 - Power modes default to Balanced on the charger and Conservative on battery, and switch when the charger is plugged in or out
 - SDLPoP exits faster under gamescope
+- SM8550 and SM8650 AYN and AYANEO handhelds no longer poll the CPU temperatures for unused fan trip points
 - Steam exit hotkey closes the game through batocera-steam-exit
 - Support file gathers more information for a wider array of devices
 - The menu entry to unlock the UI is hidden when kiosk or kid mode is forced from the command line
