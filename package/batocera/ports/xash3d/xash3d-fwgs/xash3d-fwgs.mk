@@ -3,8 +3,8 @@
 # xash3d-fwgs
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-XASH3D_FWGS_VERSION = 364b08f1f654587df9f17bbc371607242894e2de
+# Version: Commits on Dec 06, 2026
+XASH3D_FWGS_VERSION = 12203a90b8e913bc354cb4785c4c87af8f4b5f8f
 XASH3D_FWGS_SITE = https://github.com/FWGS/xash3d-fwgs.git
 XASH3D_FWGS_SITE_METHOD = git
 XASH3D_FWGS_GIT_SUBMODULES = yes

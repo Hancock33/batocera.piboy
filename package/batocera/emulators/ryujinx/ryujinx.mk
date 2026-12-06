@@ -3,8 +3,8 @@
 # ryujinx
 #
 ################################################################################
-# Version: Commits on Nov 20, 2026
-RYUJINX_VERSION = a6a641ada215837297e7170c91c6b4e8275574c6
+# Version: Commits on Dec 05, 2026
+RYUJINX_VERSION = 6bc917e3ab567f81980b3318fa04a627b2369c05
 RYUJINX_SITE = https://git.ryujinx.app/projects/Kenji-NX.git
 RYUJINX_SITE_METHOD = git
 RYUJINX_GIT_SUBMODULES = YES

@@ -6,16 +6,18 @@
 # Version: Commits on Jul 30, 2026
 MAME_SRC_VERSION = mame0289
 MAME_SRC_SITE = $(call github,mamedev,mame,$(MAME_SRC_VERSION))
-MAME_SRC_DEPENDENCIES = alsa-lib asio expat flac fontconfig glm jpeg libpng libportmidi
+MAME_SRC_DEPENDENCIES = host-python3 alsa-lib asio expat flac fontconfig glm jpeg libpng libportmidi
 MAME_SRC_DEPENDENCIES += portaudio pugixml rapidjson sdl2 sdl2_ttf sqlite zlib zstd
 MAME_SRC_LICENSE = MAME
 
 MAME_SRC_CROSS_ARCH = unknown
 MAME_SRC_CROSS_OPTS = PRECOMPILE=1
-MAME_SRC_CFLAGS += -I$(STAGING_DIR)/usr/include/pipewire-0.3 -I$(STAGING_DIR)/usr/include/spa-0.2 -I$(@D)/3rdparty/asio/include -pipe -w
+MAME_SRC_CFLAGS += -I$(@D)/3rdparty/asio/include -pipe -w
 
 # Follow BR2_JLEVEL (nproc + 1 when unset)
 MAME_SRC_JOBS = $(PARALLEL_JOBS)
+
+MAME_SRC_TOOLS = castool chdman floptool imgtool jedutil ldresample ldverify romcmp
 
 # Release tarball
 MAME_SRC_DIST_DIR = $(@D)/batocera-dist
@@ -31,6 +33,7 @@ endif
 
 # Wayland
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
+    MAME_SRC_DEPENDENCIES += wayland wayland-protocols
     MAME_SRC_CROSS_OPTS += USE_WAYLAND=1
 else
     MAME_SRC_CROSS_OPTS += USE_WAYLAND=0
@@ -46,6 +49,13 @@ ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
     MAME_SRC_DEPENDENCIES += pulseaudio
 else
     MAME_SRC_CROSS_OPTS += NO_USE_PULSEAUDIO=1
+endif
+
+ifeq ($(BR2_PACKAGE_PIPEWIRE),y)
+    MAME_SRC_DEPENDENCIES += pipewire
+    MAME_SRC_CFLAGS += -I$(STAGING_DIR)/usr/include/pipewire-0.3 -I$(STAGING_DIR)/usr/include/spa-0.2
+else
+    MAME_SRC_CROSS_OPTS += NO_USE_PIPEWIRE=1
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_QT6),y)
@@ -104,47 +114,15 @@ define MAME_SRC_BUILD_CMDS
 endef
 
 define MAME_SRC_INSTALL_TARGET_CMDS
-	# Create specific directories on target to store MAME distro
 	rm -rf $(MAME_SRC_DIST_DIR)
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/
 	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/ctrlr
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/legal
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/man
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/swlist
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/hash
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/ini/examples
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/ini/presets
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/language
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/roms
+	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/{legal,man,swlist}
 
 	# Install binaries and default distro
-	$(INSTALL) -D $(@D)/mame	$(MAME_SRC_DIST_DIR)/usr/bin/mame/mame
-	$(HOST_DIR)/bin/llvm-strip	$(MAME_SRC_DIST_DIR)/usr/bin/mame/mame
-	cp $(@D)/COPYING			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp $(@D)/README.md			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp $(@D)/uismall.bdf		$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/artwork			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/bgfx			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/hash			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/hlsl			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/ini				$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/keymaps			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/language		$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R -u $(@D)/plugins		$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/roms			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/samples			$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/web				$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-
-	# MAME tools
-	$(INSTALL) -D $(@D)/castool		$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	$(INSTALL) -D $(@D)/chdman		$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	$(INSTALL) -D $(@D)/floptool	$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	$(INSTALL) -D $(@D)/imgtool		$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	$(INSTALL) -D $(@D)/jedutil		$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	$(INSTALL) -D $(@D)/ldresample	$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	$(INSTALL) -D $(@D)/ldverify	$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	$(INSTALL) -D $(@D)/romcmp		$(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	$(HOST_DIR)/bin/llvm-strip		$(MAME_SRC_DIST_DIR)/usr/bin/mame/{castool,chdman,floptool,imgtool,jedutil,ldresample,ldverify,romcmp}
+	$(INSTALL) -m 0755 -D -t $(MAME_SRC_DIST_DIR)/usr/bin/mame $(@D)/mame $(addprefix $(@D)/,$(MAME_SRC_TOOLS))
+	$(HOST_DIR)/bin/llvm-strip $(addprefix $(MAME_SRC_DIST_DIR)/usr/bin/mame/,mame $(MAME_SRC_TOOLS))
+	cp $(@D)/{COPYING,README.md,uismall.bdf} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
+	cp -R $(@D)/{artwork,bgfx,hash,hlsl,ini,keymaps,language,plugins,roms,samples,web} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
 
 	# Delete .po translation files
 	find $(MAME_SRC_DIST_DIR)/usr/bin/mame/language -name "*.po" -type f -delete
