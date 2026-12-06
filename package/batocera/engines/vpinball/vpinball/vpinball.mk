@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 06, 2026
-VPINBALL_VERSION = c32fd97623e7650c353139e5a55eb92ad10d0987
+VPINBALL_VERSION = b4801712f56cd39284800a9aacc684e8590ccb96
 VPINBALL_SITE = $(call github,vpinball,vpinball,$(VPINBALL_VERSION))
 VPINBALL_LICENSE = GPL-3.0+
 VPINBALL_LICENSE_FILES = LICENSE

@@ -3,8 +3,8 @@
 # libpinmame
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-LIBPINMAME_VERSION = f209a30108c6e08f552401810d7ed4d47cea763d
+# Version: Commits on Dec 06, 2026
+LIBPINMAME_VERSION = e904722e80cfb138a0b10a2a69c2125f78443c9e
 LIBPINMAME_SITE = $(call github,vpinball,pinmame,$(LIBPINMAME_VERSION))
 LIBPINMAME_LICENSE = BSD-3-Clause
 LIBPINMAME_LICENSE_FILES = LICENSE

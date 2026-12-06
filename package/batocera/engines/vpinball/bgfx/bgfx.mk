@@ -3,8 +3,8 @@
 # bgfx
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-BGFX_VERSION = v1.173.9671-623
+# Version: Commits on Dec 06, 2026
+BGFX_VERSION = v1.175.9677-624
 BGFX_SITE = https://github.com/bkaradzic/bgfx.cmake.git
 BGFX_SITE_METHOD = git
 BGFX_GIT_SUBMODULES = YES
@@ -42,7 +42,7 @@ endif
 
 # vpinball builds bgfx (and shaderc) from vbousquet's fork, see
 # platforms/config.sh in vpinball: BGFX_CMAKE_VERSION and BGFX_PATCH_SHA
-BGFX_FORK_SHA = 85077abaade3ab5b99b478428b1e1741be6857a0
+BGFX_FORK_SHA = 46768e6623c921cdb743929bc3d7529f4945e67f
 BGFX_EXTRA_DOWNLOADS = https://github.com/vbousquet/bgfx/archive/$(BGFX_FORK_SHA).tar.gz
 HOST_BGFX_EXTRA_DOWNLOADS = $(BGFX_EXTRA_DOWNLOADS)
 
