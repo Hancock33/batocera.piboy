@@ -3,8 +3,8 @@
 # shadps4-qtlauncher
 #
 ################################################################################
-# Version: Commits on Nov 26, 2026
-SHADPS4_QTLAUNCHER_VERSION = 100ec8911e522b1336537752e8bede86779bb657
+# Version: Commits on Dec 07, 2026
+SHADPS4_QTLAUNCHER_VERSION = cd9bd5141fc06911617f4a4dfb9dd641f06875b4
 SHADPS4_QTLAUNCHER_SITE = https://github.com/shadps4-emu/shadps4-qtlauncher.git
 SHADPS4_QTLAUNCHER_SITE_METHOD = git
 SHADPS4_QTLAUNCHER_GIT_SUBMODULES = YES

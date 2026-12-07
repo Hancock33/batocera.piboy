@@ -3,8 +3,8 @@
 # mupen64plus-core
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-MUPEN64PLUS_CORE_VERSION = f215da56a150683005813e6795ed473a4d45bf2f
+# Version: Commits on Dec 07, 2026
+MUPEN64PLUS_CORE_VERSION = eb403312affbf1e17ad3338367e9a998b2dc90a0
 MUPEN64PLUS_CORE_SITE = $(call github,mupen64plus,mupen64plus-core,$(MUPEN64PLUS_CORE_VERSION))
 MUPEN64PLUS_CORE_LICENSE = GPL-2.0
 MUPEN64PLUS_CORE_DEPENDENCIES = alsa-lib freetype dejavu host-nasm sdl2

@@ -3,8 +3,8 @@
 # clk
 #
 ################################################################################
-# Version: Commits on Nov 29, 2026
-CLK_VERSION = 2026-11-29
+# Version: Commits on Dec 07, 2026
+CLK_VERSION = 2026-12-07
 CLK_SITE = https://github.com/TomHarte/CLK
 CLK_LICENSE = MIT
 CLK_DEPENDENCIES = sdl2 libgl

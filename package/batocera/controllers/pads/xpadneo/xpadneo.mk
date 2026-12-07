@@ -3,8 +3,8 @@
 # xpadneo
 #
 ################################################################################
-# Version: Commits on Nov 29, 2026
-XPADNEO_VERSION = 75158dd141051af1fc7c74795a2f1b6dbcc07a59
+# Version: Commits on Dec 07, 2026
+XPADNEO_VERSION = c7d0e53376ae4dd6a2e385e12dcbb0f0702c4785
 XPADNEO_SITE = $(call github,atar-axis,xpadneo,$(XPADNEO_VERSION))
 XPADNEO_LICENSE = GPL-2.0 (driver), GPL-3.0+ (docs, tools)
 XPADNEO_LICENSE_FILES = LICENSE.md LICENSES/LICENSE.gpl-2.0.txt LICENSES/LICENSE.gpl-3.0.txt
