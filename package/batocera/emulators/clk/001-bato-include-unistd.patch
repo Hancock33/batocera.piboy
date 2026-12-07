@@ -1,0 +1,11 @@
+diff --git a/OSBindings/SDL/main.cpp b/OSBindings/SDL/main.cpp
+--- a/OSBindings/SDL/main.cpp
++++ b/OSBindings/SDL/main.cpp
+@@ -37,6 +37,7 @@
+ #include <memory>
+ #include <pwd.h>
+ #include <sys/stat.h>
++#include <unistd.h>
+ 
+ #include <SDL.h>
+ 
