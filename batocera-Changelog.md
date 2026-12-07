@@ -20,6 +20,7 @@
 - Azahar save and load state hotkeys
 - Battery charging mode option (fast, standard or long life, which stops at about 80%) on devices whose firmware offers it, such as the Legion Go
 - Conservative power mode
+- Controller support for Acer NGR200, ASUS ROG RAIKIRI II, Azeron, BETOP KP50 dongles, Corsair Novablade Pro, CRKD, Flydigi Apex 5, TECNO Pocket Go, ZENAIM Leverless and ZOTAC Gaming Zone
 - Batocera Control Centre (BCC):
   - Performance tab for power modes, TDP, platform profile and fan
   - Save states tab
@@ -52,6 +53,7 @@
 - Xenia Edge 2x and 3x vertical resolution choices (1280x1440 and 1280x2160), lighter upscales than 2x for mid-range GPUs
 - RomM support: libraries can be synced, with roms and metadata transparently downloaded to Batocera. Saves for libretro cores are supported but require at least RomM 5.5 as they're following the channels/snapshots model.
 ### Fixed
+- 8BitDo M30, Pro 2 and other wired controllers for Xbox were taken by the xpad driver instead of xone, losing their LED and profiles
 - AMD laptops and PCs with an AMD integrated and discrete GPU used the integrated GPU for PRIME
 - AIC8800 USB Wi-Fi adapters showed up as a USB drive instead of Wi-Fi
 - Allwinner H616 and H700 devices could crash when a PLL was switched off
@@ -82,6 +84,7 @@
 - GunCon 3 calibrator used a full CPU core, and the RetroShooter calibrator held up udev for 180 s
 - Half-Life 1: Blue Shift ran as Half-Life
 - House of the Dead 4 reloaded on every shot with evdev pads, and the Special edition could not restart after game over
+- HyperX Clutch Gladiate and Tanto controllers had no driver
 - Intel Arc and Meteor Lake graphics failed to initialise the GSC proxy
 - Keisho lost keyboard and hotkey input on Wayland when SDL_VIDEODRIVER=x11 was forced
 - Kodi black screen on 10-bit videos, with hardware decoding now used on Raspberry Pi, Allwinner H700, Rockchip mainline and Amlogic devices
@@ -93,6 +96,7 @@
 - Multi-GPU PCs on Wayland booted with only an NVIDIA screen left a screen plugged into the other card black
 - Multi-GPU PCs on X11 ignored a screen plugged into or unplugged from the NVIDIA GPU after boot
 - Mupen64Plus standalone on PC did not detect the Expansion Pak, so Donkey Kong 64 stopped at a black or "Expansion Pak not installed" screen
+- Mupen64Plus standalone with the Rice video plugin stretched the image under the bezel instead of keeping the game aspect ratio
 - Namco System 246/256 fighting games such as Soul Calibur and Tekken triggered a second action button along with Guard
 - Parallel N64 crashed on exit with the glN64 graphics plugin
 - Parallel N64 Rice and glN64 graphics plugins froze or showed a black screen in Castlevania
@@ -116,6 +120,7 @@
 - Sound card setup commands in UCM profiles failed, breaking audio on cards such as the Steam Deck OLED
 - Standalone MAME bezels failed for vector games
 - Steam games that go through a second launcher (EA app) returned to EmulationStation before the game opened
+- Storage device "Any External" could put user data on a small partition of a handheld's internal Android storage, so larger downloads failed
 - Support file creation hung when Bluetooth was off, and passwords in the logs folder were not removed
 - System upgrades deleted preshare.sh, postshare.sh and network-connman.config from the boot partition
 - The boot logo was cropped on ultra-wide screens
@@ -244,6 +249,8 @@
 - WINE TKG to 11.22
 - wxWidgets to v3.3.4
 - X86_64 / Zen3 kernel updated to 7.3.5
+- Xone to Dec 6, 2026 build
+- Xpadneo to Nov 29, 2026 build
 
 # 2026/11/17 - batocera.linux 44 - Malachite
 ### Special Notes
