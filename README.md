@@ -49,6 +49,7 @@ Ports|[omf2097](http://github.com/omf2097/openomf)|774b0c9ae1a0c2d081a9e0c2ca6e5
 Ports|[openjkdf2](https://github.com/shinyquagsire23/OpenJKDF2.git)|e5c17074d219100476bc71725a44145facdd2afa|Dec 06, 2026
 Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|eb4f6c5fb34ff7162684820ace1c1a9ff08ed31a|Dec 06, 2026
 Utils|[syncthing](http://github.com/syncthing/syncthing)|v2.2.0-rc.1|Dec 06, 2026
+Controllers|[xone](http://github.com/dlundqvist/xone)|eb61cf3bf30e445649a6884bcef5059a399c2f09|Dec 06, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|6f850842fb6c456e702f8cfc491cf6180bbb3cf3|Dec 06, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|22338939d3c1ba5db24d30a2a9c531f21130c1a9|Dec 06, 2026
 Engines|[bgfx](https://github.com/bkaradzic/bgfx.cmake.git)|v1.175.9677-624|Dec 06, 2026
@@ -508,7 +509,6 @@ Ports|[abuse](http://github.com/apancik/Abuse_2025)|48bc0d079116c6429989bcf88595
 Utils|[od-commander](http://github.com/jwty/tv-commander)|1ca465f7cd5e080d13a8906fdfc45eb543ea255c|Mar 24, 2026
 Utils|[switchres](http://github.com/antonioginer/switchres)|v2.2.2|Mar 19, 2026
 Core|[batocera-notice](http://github.com/batocera-linux/batocera-notice)|d8877e6282868d30e1c2d70c28ec1d1e2491d5b7|Mar 17, 2026
-Controllers|[xone](http://github.com/dlundqvist/xone)|v0.5.8|Mar 13, 2026
 Libraries|[liblgpio](http://github.com/joan2937/lg)|bcccd782eceedc5b278b3056ea81d5fbbb89c489|Feb 24, 2026
 Ports|[opentyrian2000](http://github.com/KScl/opentyrian2000)|aad5aca01af139c0b089237c38ef765f7a84355d|Feb 22, 2026
 Looks|[lightgun-controllers-art](http://github.com/batocera-linux/lightgun-controllers-art)|04dd1e9554ac45ce3e2afadc32d9bc2cb1203233|Feb 16, 2026

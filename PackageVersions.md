@@ -59,7 +59,7 @@ Controllers|[sinden-guns-libs](http://github.com/batocera-linux/batocera-sinden-
 Controllers|[sinden-guns](https://www.sindenlightgun.com/software)|1.09|Mar 20, 2024
 Controllers|[uinput-joystick](http://github.com/shantigilbert/uinput_joystick)|bea7d56f4947b547db2b827640bc9966fe770f84|Feb 11, 2022
 Controllers|[umtool](http://github.com/katie-snow/Ultimarc-linux)|20b8c56a3e6f94034b8529eddd777306f5b6152b|Jun 13, 2022
-Controllers|[xone](http://github.com/dlundqvist/xone)|v0.5.8|Mar 13, 2026
+Controllers|[xone](http://github.com/dlundqvist/xone)|eb61cf3bf30e445649a6884bcef5059a399c2f09|Dec 06, 2026
 Controllers|[xpad-noone](http://github.com/forkymcforkface/xpad-noone)|bc5faaaa72e01129fd10cbb42e8a996d46d2fa8a|Nov 10, 2026
 Controllers|[xpadneo](http://github.com/atar-axis/xpadneo)|75158dd141051af1fc7c74795a2f1b6dbcc07a59|Nov 29, 2026
 Controllers|[xpi_gamecon_rpi](http://github.com/hancock33/piboycontrols)|f30cea1a30e4e9ad8fcf3b7da48f2770b4ea3368|Aug 07, 2022
