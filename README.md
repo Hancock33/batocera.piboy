@@ -30,6 +30,7 @@ Built with ![love](https://raw.githubusercontent.com/Hancock33/batocera.piboy/ma
 
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
+Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|db193268b61df4c877e1c50164857e7c56f77572|Dec 07, 2026
 Emulators|[clk](https://github.com/TomHarte/CLK)|2026-12-07|Dec 07, 2026
 Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|d15875a37476671217867c7f794ce903d1993493|Dec 07, 2026
 Emulators|[dsperate](http://github.com/beebono/DSperate)|v4.4.1|Dec 07, 2026
@@ -96,7 +97,6 @@ Emulators|[libretro-parallel-n64](http://github.com/libretro/parallel-n64)|754cc
 Emulators|[libretro-snes9x](http://github.com/libretro/snes9x)|f79edacc82d318420d463403b02bd7f4c2582566|Dec 06, 2026
 Emulators|[libretro-tic80](https://github.com/nesbox/TIC-80.git)|80cb61797d1df455334714b4fe4352265d32a133|Dec 06, 2026
 Emulators|[libretro-virtualjaguar](http://github.com/libretro/virtualjaguar-libretro)|v3.14.0|Dec 06, 2026
-Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|75227ca4a7a7b9a629c24205be72039e0ae4a179|Dec 05, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261205|Dec 05, 2026
 Emulators|[flycast](https://github.com/flyinghead/flycast.git)|a6d31a465173d3b787ad806bd44ffa8a05aa0847|Dec 05, 2026
 Emulators|[hatari](http://github.com/hatari/hatari)|b6caefe4d8de35a15c6fd6f67b699267dd4b0505|Dec 05, 2026

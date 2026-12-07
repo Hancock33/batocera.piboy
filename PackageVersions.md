@@ -71,7 +71,7 @@ Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|
 Emulators|[amiberry-lite](http://github.com/BlitterStudio/amiberry-lite)|v5.9.7|Nov 28, 2026
 Emulators|[amiberry](http://github.com/BlitterStudio/amiberry)|v8.5.0|Oct 27, 2026
 Emulators|[applewin](https://github.com/audetto/AppleWin.git)|6e6df2cb7503af105422a01cfa08a0ebc48486a3|Nov 20, 2026
-Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|75227ca4a7a7b9a629c24205be72039e0ae4a179|Dec 05, 2026
+Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|db193268b61df4c877e1c50164857e7c56f77572|Dec 07, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261205|Dec 05, 2026
 Emulators|[azahar](https://github.com/azahar-emu/azahar.git)|2127.1|Nov 29, 2026
 Emulators|[batocera-bezel](http://github.com/batocera-linux/batocera-bezel)|96c8f8650ff8c8d324c611621643751c1226de68|Sept 25, 2026
