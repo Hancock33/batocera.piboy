@@ -10,10 +10,16 @@ flash:
 fmtowns:
   emulator: libretro
   core:     mame
+konami573:
+  emulator: libretro
+  core:     mame
 konamigq:
   emulator: libretro
   core:     mame
 konamigv:
+  emulator: libretro
+  core:     mame
+konamitwinkle:
   emulator: libretro
   core:     mame
 model1:
@@ -22,6 +28,9 @@ model1:
 model2:
   emulator: keisho
   core:     keisho
+namco10:
+  emulator: libretro
+  core:     mame
 namco11:
   emulator: libretro
   core:     mame

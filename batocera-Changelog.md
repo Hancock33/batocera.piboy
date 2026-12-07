@@ -16,7 +16,7 @@
 ### Added
 - Amlogic A311D2 Vulkan support through PanVK
 - Vulkan 1.4 on Mali-G52 and G31 (Bifrost) devices through PanVK
-- ArcadeDuck for the PlayStation-based arcade boards on x86_64: Sony ZN-1 and ZN-2, Namco System 11 and 12, Taito FX-1 and G-Net, Tecmo TPS, Konami GV and GQ, each a new system with MAME as the alternative, and lightguns per player
+- ArcadeDuck for the PlayStation-based arcade boards on x86_64: Sony ZN-1 and ZN-2, Namco System 10, 11 and 12, Taito FX-1 and G-Net, Tecmo TPS, Konami GV, GQ, System 573 and Twinkle, each a new system with MAME as the alternative, and lightguns per player
 - Azahar save and load state hotkeys
 - Battery charging mode option (fast, standard or long life, which stops at about 80%) on devices whose firmware offers it, such as the Legion Go
 - Conservative power mode
@@ -78,6 +78,7 @@
 - EmulationStation message box buttons ran off the screen when they did not fit
 - Evmapy held an axis direction when the stick jumped across both thresholds
 - Evmapy stopped at startup if an input device disappeared during its scan, leaving the game without hotkeys
+- Fake suspend turned Wi-Fi on after resume or its automatic shutdown, even when it had been switched off
 - Games could take the wheel or light gun setup of another game whose name contained theirs
 - Ghost Squad Evolution and other OSS audio games left a stuck audio process after exiting, which blocked cleanup for later games
 - Gun borders were drawn on every screen, and a bezel was drawn over games filling the screen width
@@ -163,6 +164,7 @@
 - The menu entry to unlock the UI is hidden when kiosk or kid mode is forced from the command line
 - There is now a Graphics Card frontend developer option to choose the GPU for rendering
 - WASM4 supports .zip roms
+- Wi-Fi power saving is turned off to ensure the most stable connection at all times
 - Xemu menu only opens with the hotkey
 ### Updated
 - Amiberry to v8.5.0

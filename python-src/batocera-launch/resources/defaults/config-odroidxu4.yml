@@ -16,16 +16,25 @@ flash:
 fmtowns:
   emulator: libretro
   core:     mame
+konami573:
+  emulator: libretro
+  core:     mame
 konamigq:
   emulator: libretro
   core:     mame
 konamigv:
   emulator: libretro
   core:     mame
+konamitwinkle:
+  emulator: libretro
+  core:     mame
 n64:
   options:
     # hud breaking mupen64
     hud_support: none
+namco10:
+  emulator: libretro
+  core:     mame
 namco11:
   emulator: libretro
   core:     mame

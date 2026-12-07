@@ -41,10 +41,16 @@ flash:
 gp32:
   emulator: libretro
   core:     gp32emu
+konami573:
+  emulator: libretro
+  core:     mame
 konamigq:
   emulator: libretro
   core:     mame
 konamigv:
+  emulator: libretro
+  core:     mame
+konamitwinkle:
   emulator: libretro
   core:     mame
 mastersystem:
@@ -53,6 +59,9 @@ mastersystem:
 megadrive:
   emulator: libretro
   core:     picodrive
+namco10:
+  emulator: libretro
+  core:     mame
 namco11:
   emulator: libretro
   core:     mame

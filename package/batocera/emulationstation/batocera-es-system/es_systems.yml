@@ -575,6 +575,21 @@ konami:
   platform:             arcade
   path:                 /userdata/roms/arcade/konami
 
+konami573:
+  name:                 Konami System 573
+  manufacturer:         Arcade
+  release:              1997
+  hardware:             arcade
+  platform:             konami, arcade
+  comment_en:           |
+                        Add your MAME compatible Konami System 573 roms here, with each game's CHD in a folder named after the set.
+                        Put the sys573.zip BIOS set in /userdata/bios.
+                        Games run with ArcadeDuck, with MAME as the alternative.
+  comment_fr:           |
+                        Ajoutez ici vos roms Konami System 573 compatibles MAME, avec le CHD de chaque jeu dans un dossier portant le nom du romset.
+                        Placez le BIOS sys573.zip dans /userdata/bios.
+                        Les jeux tournent avec ArcadeDuck, avec MAME comme alternative.
+
 konamigq:
   name:                 Konami GQ
   manufacturer:         Arcade
@@ -603,6 +618,21 @@ konamigv:
   comment_fr:           |
                         Ajoutez ici vos roms Konami GV compatibles MAME.
                         Placez le BIOS konamigv.zip dans /userdata/bios.
+                        Les jeux tournent avec ArcadeDuck, avec MAME comme alternative.
+
+konamitwinkle:
+  name:                 Konami Twinkle
+  manufacturer:         Arcade
+  release:              1999
+  hardware:             arcade
+  platform:             konami, arcade
+  comment_en:           |
+                        Add your MAME compatible Konami Twinkle (beatmania IIDX) roms here, with each game's CHDs in a folder named after the set.
+                        Put the gq863.zip BIOS set in /userdata/bios.
+                        Games run with ArcadeDuck, with MAME as the alternative.
+  comment_fr:           |
+                        Ajoutez ici vos roms Konami Twinkle (beatmania IIDX) compatibles MAME, avec les CHD de chaque jeu dans un dossier portant le nom du romset.
+                        Placez le BIOS gq863.zip dans /userdata/bios.
                         Les jeux tournent avec ArcadeDuck, avec MAME comme alternative.
 
 mame:
@@ -652,6 +682,21 @@ namco:
   hardware:             arcade
   platform:             arcade
   path:                 /userdata/roms/arcade/namco
+
+namco10:
+  name:                 Namco System 10
+  manufacturer:         Arcade
+  release:              2000
+  hardware:             arcade
+  platform:             namco, arcade
+  comment_en:           |
+                        Add your MAME compatible Namco System 10 roms here.
+                        The board needs no separate BIOS.
+                        Games run with ArcadeDuck, with MAME as the alternative.
+  comment_fr:           |
+                        Ajoutez ici vos roms Namco System 10 compatibles MAME.
+                        La carte n'a pas besoin de BIOS séparé.
+                        Les jeux tournent avec ArcadeDuck, avec MAME comme alternative.
 
 namco11:
   name:                 Namco System 11
@@ -5476,6 +5521,24 @@ spectravideo:
   hardware:             computer
   platform:             spectravideo
   theme:                spectravideo
+bennugd:
+  name:                 Bennu Game Development
+  manufacturer:         SplinterGU
+  release:              2008
+  hardware:             computer
+  platform:             pc
+  comment_en:           |
+                        Add your Bennu Game Development compatible games here.
+
+                        We recommend to keep games in separate folders.
+                        Each game must contain a .dcb or .dat launch file for the engine.
+
+                        For more info: https://wiki.batocera.org/systems:bennugd
+  comment_fr:           |
+                        Trouvez la documentation ici : https://wiki.batocera.org/systems:bennugd
+  comment_br:           |
+                        Para mais informações: https://wiki.batocera.org/systems:bennugd
+
 
 j2me:
   name:                 Java 2 MicroEdition
