@@ -3,8 +3,8 @@
 # snes9x
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-SNES9X_VERSION = 7b9f6dfff2b0cd0581878821feb17030b90b10a0
+# Version: Commits on Dec 07, 2026
+SNES9X_VERSION = 3144537a2355fb85c26b94142dedc0754bbb8e7c
 SNES9X_SITE = https://github.com/snes9xgit/snes9x.git
 SNES9X_SITE_METHOD = git
 SNES9X_GIT_SUBMODULES = YES

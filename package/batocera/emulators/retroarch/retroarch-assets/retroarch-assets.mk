@@ -3,8 +3,8 @@
 # retroarch-assets
 #
 ################################################################################
-# Version: Commits on Nov 09, 2026
-RETROARCH_ASSETS_VERSION = 8c918e2872482139273374ef4cc6c7aff34d7585
+# Version: Commits on Dec 08, 2026
+RETROARCH_ASSETS_VERSION = b44ba03e1b9191d290f5d64ab474e18bc6b261f8
 RETROARCH_ASSETS_SITE = $(call github,libretro,retroarch-assets,$(RETROARCH_ASSETS_VERSION))
 RETROARCH_ASSETS_LICENSE = GPL
 

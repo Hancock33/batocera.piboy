@@ -3,8 +3,8 @@
 # melonds
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-MELONDS_VERSION = 8818c4fe2c48790c94bf84d49e91bbd82efe5ebc
+# Version: Commits on Dec 07, 2026
+MELONDS_VERSION = 7a2b31790f2d42010a21953e2d8762e9dbbf8f14
 MELONDS_SITE = $(call github,melonDS-emu,melonDS,$(MELONDS_VERSION))
 MELONDS_LICENSE = GPL-2.0
 MELONDS_SUPPORTS_IN_SOURCE_BUILD = NO

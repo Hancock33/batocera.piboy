@@ -3,8 +3,8 @@
 # libretro-parallel-dc
 #
 ################################################################################
-# Version: Commits on Dec 07, 2026
-LIBRETRO_PARALLEL_DC_VERSION = 4de111e7e96bb085e4bacaa751c3dcfce11c4338
+# Version: Commits on Dec 08, 2026
+LIBRETRO_PARALLEL_DC_VERSION = f34c71050da54eb3c8129ebd7a344d7f34412a69
 LIBRETRO_PARALLEL_DC_SITE = $(call github,libretro,parallel-dc,$(LIBRETRO_PARALLEL_DC_VERSION))
 LIBRETRO_PARALLEL_DC_LICENSE = GPL-2.0
 LIBRETRO_PARALLEL_DC_LICENSE_FILES = LICENSE

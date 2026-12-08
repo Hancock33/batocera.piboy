@@ -3,8 +3,8 @@
 # cs16-client
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-CS16_CLIENT_VERSION = 1f261dc26bcb87d2bd7b5a952fe717b9b918621c
+# Version: Commits on Dec 07, 2026
+CS16_CLIENT_VERSION = 78601ea8d93a2a5feac06d7c39620456d212b393
 CS16_CLIENT_SITE = https://github.com/FWGS/cs16-client.git
 CS16_CLIENT_SITE_METHOD = git
 CS16_CLIENT_GIT_SUBMODULES = YES
