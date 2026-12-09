@@ -3,8 +3,8 @@
 # mupen64plus-video-rice
 #
 ################################################################################
-# Version: Commits on Nov 21, 2026
-MUPEN64PLUS_VIDEO_RICE_VERSION = 8a2b10d72d4968c7b44eca65944f2e47c1f367b1
+# Version: Commits on Dec 09, 2026
+MUPEN64PLUS_VIDEO_RICE_VERSION = d59b63b2edf8a6946ec47be645ad62a75ad7b3aa
 MUPEN64PLUS_VIDEO_RICE_SITE = $(call github,mupen64plus,mupen64plus-video-rice,$(MUPEN64PLUS_VIDEO_RICE_VERSION))
 MUPEN64PLUS_VIDEO_RICE_LICENSE = GPL-2.0
 MUPEN64PLUS_VIDEO_RICE_DEPENDENCIES = sdl2 alsa-lib mupen64plus-core boost

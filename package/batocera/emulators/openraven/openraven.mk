@@ -3,8 +3,8 @@
 # openraven
 #
 ################################################################################
-# Version: Commits on Nov 25, 2026
-OPENRAVEN_VERSION = v1.1.4
+# Version: Commits on Dec 09, 2026
+OPENRAVEN_VERSION = v1.1.5
 OPENRAVEN_SITE = $(call github,wuzzy450,OpenRaven,$(OPENRAVEN_VERSION))
 OPENRAVEN_LICENSE = MIT, FMOD EULA (libfmod)
 OPENRAVEN_LICENSE_FILES = LICENSE THIRD_PARTY_NOTICES.md

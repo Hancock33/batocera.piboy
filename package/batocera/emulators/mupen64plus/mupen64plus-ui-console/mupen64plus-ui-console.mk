@@ -3,8 +3,8 @@
 # mupen64plus-ui-console
 #
 ################################################################################
-# Version: Commits on Jun 23, 2026
-MUPEN64PLUS_UI_CONSOLE_VERSION = c8ac4862a019d7885b24927d9b4db5dd3e42a528
+# Version: Commits on Dec 09, 2026
+MUPEN64PLUS_UI_CONSOLE_VERSION = 53926825bbefafa128e035e6ce05fb2f129065b4
 MUPEN64PLUS_UI_CONSOLE_SITE = $(call github,mupen64plus,mupen64plus-ui-console,$(MUPEN64PLUS_UI_CONSOLE_VERSION))
 MUPEN64PLUS_UI_CONSOLE_LICENSE = GPL-2.0
 MUPEN64PLUS_UI_CONSOLE_DEPENDENCIES = sdl2 alsa-lib mupen64plus-core

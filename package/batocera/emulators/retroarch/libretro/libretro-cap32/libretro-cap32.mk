@@ -3,8 +3,8 @@
 # libretro-cap32
 #
 ################################################################################
-# Version: Commits on Oct 30, 2026
-LIBRETRO_CAP32_VERSION = 06ad0da5d003ab8f2359300ebce4cf31d4c55b6e
+# Version: Commits on Dec 09, 2026
+LIBRETRO_CAP32_VERSION = 53ad3c3757fb8a7db1e77188248414be21ae20a0
 LIBRETRO_CAP32_SITE = $(call github,libretro,libretro-cap32,$(LIBRETRO_CAP32_VERSION))
 LIBRETRO_CAP32_LICENSE = GPL-2.0
 LIBRETRO_CAP32_DEPENDENCIES += retroarch

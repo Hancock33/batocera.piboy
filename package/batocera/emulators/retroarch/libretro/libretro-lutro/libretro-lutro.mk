@@ -3,8 +3,8 @@
 # libretro-lutro
 #
 ################################################################################
-# Version: Commits on Dec 08, 2026
-LIBRETRO_LUTRO_VERSION = a16f2a980b3d7f5edcb6e8bbddca3a5bf5e417da
+# Version: Commits on Dec 09, 2026
+LIBRETRO_LUTRO_VERSION = 7784e02033bf9d786ba55ea1fd33cb0c06fc66b4
 LIBRETRO_LUTRO_SITE = $(call github,libretro,libretro-lutro,$(LIBRETRO_LUTRO_VERSION))
 LIBRETRO_LUTRO_LICENSE = MIT
 LIBRETRO_LUTRO_DEPENDENCIES += retroarch

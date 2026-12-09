@@ -3,8 +3,8 @@
 # libretro-beetle-psx
 #
 ################################################################################
-# Version: Commits on Dec 08, 2026
-LIBRETRO_BEETLE_PSX_VERSION = 256eda0507010007675129c362e50c03a6aa98b2
+# Version: Commits on Dec 09, 2026
+LIBRETRO_BEETLE_PSX_VERSION = b2a734fad6d81307d8493ebd37fc2911938ebd9c
 LIBRETRO_BEETLE_PSX_SITE = $(call github,libretro,beetle-psx-libretro,$(LIBRETRO_BEETLE_PSX_VERSION))
 LIBRETRO_BEETLE_PSX_LICENSE = GPL-2.0
 LIBRETRO_BEETLE_PSX_DEPENDENCIES += retroarch

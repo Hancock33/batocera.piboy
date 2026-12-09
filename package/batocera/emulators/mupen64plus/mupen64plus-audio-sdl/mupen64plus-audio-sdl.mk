@@ -3,8 +3,8 @@
 # mupen64plus-audio-sdl
 #
 ################################################################################
-# Version: Commits on Nov 06, 2026
-MUPEN64PLUS_AUDIO_SDL_VERSION = 9fbc24c809021aabe2368d347e8192ec0f6cea6f
+# Version: Commits on Dec 09, 2026
+MUPEN64PLUS_AUDIO_SDL_VERSION = 2622ef76a67264c0576a5e7dd81d13a564937207
 MUPEN64PLUS_AUDIO_SDL_SITE = $(call github,mupen64plus,mupen64plus-audio-sdl,$(MUPEN64PLUS_AUDIO_SDL_VERSION))
 MUPEN64PLUS_AUDIO_SDL_LICENSE = GPL-2.0
 MUPEN64PLUS_AUDIO_SDL_DEPENDENCIES = sdl2 alsa-lib mupen64plus-core
