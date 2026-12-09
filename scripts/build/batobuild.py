@@ -505,21 +505,10 @@ def cmd_tidy(s: Session, _a: argparse.Namespace) -> int:
 # --------------------------------------------------------------------------
 # MAME, Wine and kernel helpers
 # --------------------------------------------------------------------------
-# Patterns relative to <target>/build/ for `kernel`.
-KERNEL_PATTERNS = (
-    "linux-custom*", "linux-6.*", "linux-7.*", "linux-headers*", "linux-backports*",
-    "*-amd*", "*-nvidia*", "nvidia-*",
-    "aic8800*", "ayaneo-platform*", "ayn-platform*", "batman-adv*",
-    "cryptodev-linux*", "dahdi-linux*", "db9_gpio_rpi*", "dtbocfg*", "emlog*",
-    "esp-hosted*", "falcosecurity-libs*", "fwts*", "gamecon_gpio_rpi*",
-    "gcnano-binaries*", "guncon*", "hid-nx*", "hid-t150*", "hid-tmff2*",
-    "igh-ethercat*", "kernel-module-imx-gpu-viv*", "libargtable2*", "logitech*",
-    "lttng-modules*", "mali-driver*", "mdio-tools*", "new-lg4ff*",
-    "nxp-mwifiex*", "openvmtools*", "owl-linux*", "r81*", "rk915*",
-    "rocknix-joypad*", "rtl8*", "rtw88*", "ryzen*", "uwe5622*", "v4l2loopback*",
-    "wilc-driver*", "wireguard-linux-compat*", "xone*", "xpadneo*",
-    "xpad-noone*", "xr819-xradio*", "zfs*",
-)
+# The kernel itself and its headers, relative to <target>/build/.
+KERNEL_PATTERNS = ("linux-custom*", "linux-[0-9]*", "linux-headers-*")
+KERNEL_MODULE_RE = re.compile(r"^\$\(eval \$\(kernel-module\)\)", re.M)
+LINUX_DEP_RE = re.compile(r"^\s*[A-Z0-9_]+_DEPENDENCIES\s*\+?=.*(?<![\w-])linux(?![\w-])", re.M)
 # image target + any subsystem that goes with it
 KERNEL_PAIRS = {"rpi": ("rpi4",), "x86": ("x86_64", "x86_wow64")}
 
@@ -532,6 +521,17 @@ def package_names(keyword: str) -> list[str]:
     """Packages in the repo (by .mk file name) whose name contains keyword."""
     return sorted({p.stem for p in (REPO / "package").rglob("*.mk")
                    if keyword in p.stem})
+
+
+def kernel_package_names() -> list[str]:
+    """Packages that build against the kernel: kernel-module ones and those depending on linux."""
+    names = set()
+    for root in (REPO / "package", REPO / "buildroot" / "package"):
+        for mk in root.rglob("*.mk"):
+            text = mk.read_text(errors="replace")
+            if KERNEL_MODULE_RE.search(text) or LINUX_DEP_RE.search(text):
+                names.add(mk.stem)
+    return sorted(names)
 
 
 def installed_files(t: Target, pkg_dir: Path) -> list[Path]:
@@ -580,6 +580,7 @@ def cmd_kernel(s: Session, a: argparse.Namespace) -> int:
     archs = pick_archs(a, "Delete kernel packages for")
     if not archs:
         fail("Nothing selected - pass --rpi and/or --x86 (or --all).", 2)
+    patterns = [*KERNEL_PATTERNS, *(f"{p}-*" for p in kernel_package_names())]
     for arch in ("rpi", "x86"):
         if arch not in archs:
             continue
@@ -589,7 +590,7 @@ def cmd_kernel(s: Session, a: argparse.Namespace) -> int:
         s.purge(f"{primary.name}: kernel modules",
                 expand(primary.path, ["target/lib/modules/7.*"]))
         for t in (primary, *others):
-            s.purge(f"{t.name}: kernel packages", expand(t.build, KERNEL_PATTERNS))
+            s.purge(f"{t.name}: kernel packages", expand(t.build, patterns))
     verb = "Would free" if s.dry_run else "Freed"
     print(f"\n{green('✔')} {verb} {human(s.freed)}")
     return 0
