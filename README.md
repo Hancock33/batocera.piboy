@@ -52,6 +52,7 @@ Ports|[fallout2-ce](http://github.com/fallout2-ce/fallout2-ce)|f1e4e274b76c36d8b
 Ports|[jazz2-native](http://github.com/deathkiller/jazz2-native)|57f2bf9f6ea8ee541394712eed98720eb0a44e67|Dec 09, 2026
 Utils|[rclone](http://github.com/rclone/rclone)|v1.76.1|Dec 09, 2026
 Utils|[shadps4-qtlauncher](https://github.com/shadps4-emu/shadps4-qtlauncher.git)|75461dba1eaf8f72d29ba4e99bcbe92f9ed3296d|Dec 09, 2026
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261209|Dec 09, 2026
 Emulators|[mupen64plus-audio-sdl](http://github.com/mupen64plus/mupen64plus-audio-sdl)|2622ef76a67264c0576a5e7dd81d13a564937207|Dec 09, 2026
 Emulators|[mupen64plus-input-sdl](http://github.com/mupen64plus/mupen64plus-input-sdl)|744d5c02840dbcaad2e8ebbd762409328fc536cd|Dec 09, 2026
 Emulators|[mupen64plus-rsp-hle](http://github.com/mupen64plus/mupen64plus-rsp-hle)|ca44fa35480c337c3c927bfb6fe39c0748180a8e|Dec 09, 2026
@@ -92,8 +93,8 @@ Controllers|[logi-wheel](http://github.com/mescon/logitech-trueforce-linux-drive
 Controllers|[logitech-trueforce](http://github.com/mescon/logitech-trueforce-linux-driver)|v0.43.6|Dec 08, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|c260cd54bcfbc10bd831088f0a349b613737d80f|Dec 08, 2026
 Emulators|[retroarch-assets](http://github.com/libretro/retroarch-assets)|b44ba03e1b9191d290f5d64ab474e18bc6b261f8|Dec 08, 2026
-Engines|[libpinmame](http://github.com/vpinball/pinmame)|9fad839f4ae73596313c3d324c045b10ea629fc8|Dec 08, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|d23ab76ac4167777c57afc79f4966416b3758395|Dec 08, 2026
+Engines|[libpinmame](http://github.com/vpinball/pinmame)|c6fb2f38680e3288108f417063ceedd1282686b0|Dec 08, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|5fccfb35d94a3ad5a6afb2df29aaa01e015421eb|Dec 08, 2026
 Emulators|[libretro-armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261208|Dec 08, 2026
 Emulators|[libretro-beetle-saturn](http://github.com/libretro/beetle-saturn-libretro)|673f3e5bd5f410bb8a824f27fb591c904e365fcf|Dec 08, 2026
 Emulators|[libretro-doublecherrygb](https://github.com/TimOelrichs/doublecherryGB-libretro.git)|93ed92b4e7d3e9c7c7ecbd15cb46c177eeee26e2|Dec 08, 2026
@@ -117,6 +118,7 @@ Controllers|[xpadneo](http://github.com/atar-axis/xpadneo)|853c3b8020b2c9e591155
 Emulators|[mupen64plus-core](http://github.com/mupen64plus/mupen64plus-core)|eb403312affbf1e17ad3338367e9a998b2dc90a0|Dec 07, 2026
 Engines|[easyrpg-player](http://github.com/EasyRPG/Player)|08aa0c56739e88c44016aebc6a89144c8c27880b|Dec 07, 2026
 Engines|[libaltsound](http://github.com/vpinball/libaltsound)|36e4a5442a06be1e4d9cff11e8e323ef0d959b83|Dec 07, 2026
+Engines|[libdof](http://github.com/jsm174/libdof)|4c26770fce666528fc8918342cd4bcfb90b23777|Dec 07, 2026
 Ports|[cs16-client](https://github.com/FWGS/cs16-client.git)|78601ea8d93a2a5feac06d7c39620456d212b393|Dec 07, 2026
 Emulators|[libretro-easyrpg](https://github.com/EasyRPG/Player.git)|08aa0c56739e88c44016aebc6a89144c8c27880b|Dec 07, 2026
 Emulators|[libretro-mgba](http://github.com/mgba-emu/mgba)|c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0|Dec 07, 2026
@@ -132,7 +134,6 @@ Emulators|[ryujinx](https://git.ryujinx.app/projects/Kenji-NX.git)|6bc917e3ab567
 Libraries|[gamenetworkingsockets](https://github.com/ValveSoftware/GameNetworkingSockets)|27706bd740db333167f4c6b7f7bf7723479f8aaa|Dec 05, 2026
 Wine|[d7vk](https://github.com/WinterSnowfall/d7vk/releases)|v2.5|Dec 05, 2026
 Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|12.0rc1|Dec 05, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261205|Dec 05, 2026
 Gpu|[glslang](http://github.com/KhronosGroup/glslang)|16.7.0|Dec 05, 2026
 Gpu|[vulkan-utility-libraries](https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git)|v1.4.370|Dec 05, 2026
 Gpu|[vulkan-validationlayers](https://github.com/KhronosGroup/Vulkan-ValidationLayers.git)|v1.4.370|Dec 05, 2026
@@ -143,7 +144,6 @@ Audio|[wildmidi](http://github.com/Mindwerks/wildmidi)|wildmidi-0.5.1|Dec 04, 20
 Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|fa7a265e0370d7d740917b1b5a23bae7978133c4|Dec 04, 2026
 Engines|[python-pyxel](http://github.com/kitao/pyxel)|v3.0.6|Dec 04, 2026
 Wine|[vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton/releases)|v3.2|Dec 04, 2026
-Engines|[libdof](http://github.com/jsm174/libdof)|087c636eb8d3c97596757f3c2f3df56514263507|Dec 04, 2026
 Gpu|[spirv-cross](http://github.com/KhronosGroup/SPIRV-Cross)|41c2648c7d1d45b9c97922af2f6ad75e26802c29|Dec 04, 2026
 Ports|[uzdoom](https://github.com/UZDoom/UZDoom.git)|f7b7f0cf83c31f1d8a5ea4c183612077518fa9d1|Dec 04, 2026
 Emulators|[slang-shaders](http://github.com/libretro/slang-shaders)|04d615b86b236e391a12306cb5feefc68d408e3c|Dec 04, 2026
