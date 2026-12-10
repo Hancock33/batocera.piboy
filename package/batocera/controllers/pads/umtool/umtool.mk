@@ -3,8 +3,8 @@
 # umtool
 #
 ################################################################################
-# Version: Commits on Dec 07, 2026
-UMTOOL_VERSION = 699e55cb89dff4c71f69ff780663773b7df14dc1
+# Version: Commits on Dec 10, 2026
+UMTOOL_VERSION = 8585b7c5c74058aade9e5af753af887d751eed0d
 UMTOOL_SITE = $(call github,katie-snow,Ultimarc-linux,$(UMTOOL_VERSION))
 UMTOOL_LICENSE = GPL-2.0
 UMTOOL_DEPENDENCIES = json-c libusb libtool udev

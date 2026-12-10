@@ -3,8 +3,8 @@
 # libretro-blastem
 #
 ################################################################################
-# Version: Commits on Nov 25, 2026
-LIBRETRO_BLASTEM_VERSION = 1935a96634f89ff43ee43bcdbeb1d7257c70afdb
+# Version: Commits on Dec 10, 2026
+LIBRETRO_BLASTEM_VERSION = b910633a2564a167939891c1c66b8b8de0c6f22f
 LIBRETRO_BLASTEM_SITE = $(call github,libretro,blastem,$(LIBRETRO_BLASTEM_VERSION))
 LIBRETRO_BLASTEM_LICENSE = GPL-3.0
 LIBRETRO_BLASTEM_DEPENDENCIES += retroarch
