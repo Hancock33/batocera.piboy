@@ -395,6 +395,7 @@ custom_features:
 file_extensions:
   - iso
   - squashfs
+  - stfs
   - xex
   - xbox360
   - zar

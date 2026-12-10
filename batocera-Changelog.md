@@ -35,12 +35,14 @@
     - Windows games run inside gamescope use WINE Proton unless a runner is chosen
 - FightBox R10-PRO controller configuration
 - Gaelco Loader for the PC-based Gaelco arcade games (Tokyo Cop, Ring Riders and Championship Tuning Race) on x86_64 and Qualcomm boards, run straight from their MAME CHD images
+- GXVK option for Windows games (3dfx Glide rendered with Vulkan). Also offered in GTA2 with D7VK on
 - Half-Life 1: Counter-Strike 1.6 support
 - Handheld LED battery mode: the joystick LEDs show the battery level, with levels, colours and effects set in EmulationStation, and LED colour presets
 - Install Batocera to the internal Android storage from the install menu
 - Internet radio and Plex as EmulationStation music sources, with the option to keep the music playing in games at its own volume
 - Keisho Model 3 emulation, with surround sound and cabinet outputs options
 - KICKPI K3B Wi-Fi and Bluetooth
+- Libretro core options: MelonDS-DS rumble, PS2 multitap, EyeToy, system memory and analog button combo, Hatari floppy sound, drive LEDs and virtual keyboard, Cap32 tape loading speed and 464 DDI / 664 models, PUAE A500 ECS and A600 models, Gearsystem Game Gear link cable, Opera CEL engine speed, PCSX ReARMed width or height only enhanced resolution
 - Libretro-ColorTVGame for the new Nintendo Color TV-Game system, games built in so no ROMs are needed
 - Libretro-ZEsarPCW for the Amstrad PCW, default as it needs no BIOS
 - OpenCDI as the default Philips CD-i emulator, with Digital Video Cartridge (FMV) support and save states
@@ -143,6 +145,7 @@
 - Windows: the FPS limiter option had no effect on DXVK games
 - wiringOP (wiringpi Python) could not identify the board on Orange Pi images
 - Xemu with Vulkan crashed at start on systems with little graphics memory (e.g. 8 GB AMD APUs)
+- Xemu with Vulkan crashed at start on PCs where OpenGL ran on a different GPU (e.g. NVIDIA laptops)
 - Xenia Canary / Edge signed in a profile for every player slot, not just the connected pads
 - YCbCr 4:2:0-only modes (such as some 4K 60 Hz modes) were missing from the resolution list
 ### Changed / Improved
@@ -155,6 +158,7 @@
 - Handheld LED chroma mode cycles through the colours more slowly
 - KICKPI K3B boot splash video uses hardware decoding
 - KICKPI K3B thermal monitoring, memory frequency scaling, watchdog and hardware JPEG / video decoding
+- Libretro-MelonDS-DS console mode defaults to Auto, so games that need a DSi start in DSi mode
 - Mesa3D Vulkan device-select layer on x86, so DRI_PRIME also picks the Vulkan GPU
 - Mangmi Air X and Air Y idle audio blocks power down, and CPU frequency changes no longer wait on repeated bus votes
 - Multi-GPU PCs on Wayland render EmulationStation and games on the dedicated GPU like on X11
@@ -190,6 +194,72 @@
 - IOQuake3 to Nov 4, 2026 build
 - Jazz2 to 3.9.0
 - Keisho (formerly SM2-Emu) to v0.9.63
+- Libretro-Arduous to Sep 20, 2026 build
+- Libretro-Atari800 to Nov 28, 2026 build
+- Libretro-Beetle-PCE to Nov 22, 2026 build
+- Libretro-Beetle-PCE-Fast to Nov 27, 2026 build
+- Libretro-Beetle-PSX to Dec 9, 2026 build
+- Libretro-Beetle-Saturn to Dec 8, 2026 build
+- Libretro-Beetle-SuperGrafx to Oct 6, 2026 build
+- Libretro-Beetle-VB to Dec 3, 2026 build
+- Libretro-Blastem to Nov 25, 2026 build
+- Libretro-BlueMSX to Nov 25, 2026 build
+- Libretro-Boom3 to Nov 28, 2026 build
+- Libretro-Bsnes to Nov 25, 2026 build
+- Libretro-Cap32 to Dec 9, 2026 build
+- Libretro-Desmume to Sep 20, 2026 build
+- Libretro-Dolphin to Dec 9, 2026 build
+- Libretro-EmuSCV to Oct 14, 2026 build
+- Libretro-FBNeo to Dec 9, 2026 build
+- Libretro-Fceumm to Nov 22, 2026 build
+- Libretro-FMSX to Sep 26, 2026 build
+- Libretro-Freeintv to Nov 28, 2026 build
+- Libretro-Fuse to Dec 2, 2026 build
+- Libretro-Gambatte to Nov 27, 2026 build
+- Libretro-Gearcoleco to 1.8.2
+- Libretro-Gearsystem to Dec 8, 2026 build
+- Libretro-GenesisPlusGX to Nov 11, 2026 build
+- Libretro-GP32emu to Nov 4, 2026 build
+- Libretro-GPSP to Sep 19, 2026 build
+- Libretro-Hatari to Nov 29, 2026 build
+- Libretro-HatariB to Nov 24, 2026 build
+- Libretro-Lowres-NX to Sep 30, 2026 build
+- Libretro-Lutro to Dec 9, 2026 build
+- Libretro-MAME2003-Plus to Dec 9, 2026 build
+- Libretro-Melonds to Nov 15, 2026 build
+- Libretro-Melonds-DS to v1.4.0
+- Libretro-Mesen to Nov 25, 2026 build
+- Libretro-MGBA to Dec 6, 2026 build
+- Libretro-Mupen64plus-Next to Nov 24, 2026 build
+- Libretro-NeoCD to Oct 3, 2026 build
+- Libretro-Nestopia to Dec 9, 2026 build
+- Libretro-Opera to Nov 30, 2026 build
+- Libretro-Parallel-N64 to Dec 10, 2026 build
+- Libretro-PC88 to Nov 20, 2026 build
+- Libretro-PCSX to Dec 7, 2026 build
+- Libretro-PD777 to Oct 30, 2026 build
+- Libretro-Picodrive to Sep 26, 2026 build
+- Libretro-Pocketsnes to Sep 21, 2026 build
+- Libretro-Prboom to Nov 22, 2026 build
+- Libretro-PS2 to Dec 9, 2026 build
+- Libretro-PUAE to Dec 2, 2026 build
+- Libretro-PX68k to Dec 9, 2026 build
+- Libretro-Same-CDI to Nov 25, 2026 build
+- Libretro-ScummVM to Dec 9, 2026 build
+- Libretro-SMSPlus-GX to Nov 23, 2026 build
+- Libretro-Snes9x to Dec 6, 2026 build
+- Libretro-Snes9x-Next to Nov 17, 2026 build
+- Libretro-Stella to Dec 9, 2026 build
+- Libretro-Swanstation to Oct 24, 2026 build
+- Libretro-Tic80 to Dec 9, 2026 build
+- Libretro-Tyrquake to Dec 3, 2026 build
+- Libretro-VBA-M to Dec 9, 2026 build
+- Libretro-Vecx to Oct 16, 2026 build
+- Libretro-Vice to Nov 28, 2026 build
+- Libretro-Vircon32 to v1.7
+- Libretro-VirtualJaguar to Dec 8, 2026 build
+- Libretro-VitaQuake2 to Dec 3, 2026 build
+- Libretro-Yabasanshiro to Nov 25, 2026 build
 - Lightspark to 0.10.0
 - LinuxLoader to v3.0.15
 - Moonlight-QT to Dec 3, 2026 build
@@ -215,7 +285,7 @@
 - VKQuake to 1.37.0
 - vkQuake2 to 1.5.10
 - Xash3D-FWGS (Half-Life engine + Counter-Strike 1.6 client + HLSDK mobile_hacks/dmc/opfor) to Dec 3, 2026 build
-- Xemu to v0.8.139
+- Xemu to v0.8.140
 - Xenia Canary to Nov 19, 2026 build
 - Xenia Edge to 20261204.4
 - Ymir to v0.4.1
@@ -224,13 +294,17 @@
 - ALSA library to 1.2.16.1 and utilities to 1.2.16
 - Amlogic A311D2 kernel updated to 7.3.7
 - Armbian firmware to Nov 18, 2026 build
+- Cabextract to v1.12
 - Chromebook UCM configuration updated
-- D7VK to v2.4
+- D7VK to v2.5
+- DXVK to v3.2.1
 - DXVK-NVAPI to v0.9.3
+- FAudio to 26.12
+- GStreamer codecs to 1.28.9
 - liblc3 to v1.1.3
 - Linux Firmware to 20261124
 - libchdr (Nov 28, 2026), for reading CHD disk images
-- Mesa3D to 26.3.1
+- Mesa3D to 26.3.2
 - Nvidia 580 Legacy driver to 580.196.07
 - Nvidia Open Production driver to 620.85.02
 - Picom to v13
@@ -248,9 +322,10 @@
 - Sound Open Firmware to 2026.09.2
 - Steam Deck DSP to 1.04-1
 - U-Boot updated to 2026.10 on Allwinner H3, H5, H6, H616 and T527 and Rockchip RK3288 and RK3399 devices
-- VKD3D Proton to 3.1
-- WINE Proton to proton-11.0-2
-- WINE TKG to 11.22
+- VKD3D Proton to 3.2
+- Vulkan stack to 1.4.370
+- WINE Proton to proton-11.0-3
+- WINE TKG to 11.23
 - wxWidgets to v3.3.4
 - X86_64 / Zen3 kernel updated to 7.3.5
 - Xone to Dec 6, 2026 build

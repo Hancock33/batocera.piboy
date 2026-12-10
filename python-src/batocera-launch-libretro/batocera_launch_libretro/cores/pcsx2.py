@@ -40,6 +40,15 @@ class Pcsx2(GLCoreForceMixin, Core):
         core_options.set_from_config('pcsx2_enable_cheats', 'lr_pcsx2_cheats', default='disabled')
         # Language Unlock
         core_options.set_from_config('pcsx2_hint_language_unlock', 'lr_pcsx2_language_unlock', default='disabled')
+        # System Memory
+        core_options.set_from_config('pcsx2_system_memory', 'lr_pcsx2_system_memory', default='32MB')
+        # USB Camera
+        core_options.set_from_config('pcsx2_usb_camera', 'lr_pcsx2_usb_camera', default='disabled')
+        # Multitap
+        core_options.set_from_config('pcsx2_multitap', 'lr_pcsx2_multitap', default='disabled')
+        # Analog Button Combo
+        core_options.set_from_config('pcsx2_analog_combo1', 'lr_pcsx2_analog_combo', default='disabled')
+        core_options.set_from_config('pcsx2_analog_combo2', 'lr_pcsx2_analog_combo', default='disabled')
         # Renderer
         renderer = self.config.get('lr_pcsx2_renderer')
         if renderer == 'Software (SW)':
