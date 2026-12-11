@@ -67,6 +67,9 @@ file_extensions:
   - tap
   - z80
   - rzx
+  - sna
+  - szx
+  - dck
   - scl
   - trd
   - dsk

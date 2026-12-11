@@ -9,6 +9,7 @@ custom_features:
       Pointer: pointer
 file_extensions:
   - lutro
+  - love
   - zip
   - 7z
 systems:

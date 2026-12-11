@@ -5,7 +5,7 @@ file_extensions:
   - xfd
   - atr
   - atx
-  - cdm
+  - dcm
   - cas
   - car
   - bin
@@ -17,6 +17,7 @@ systems:
   - name: atari800
     file_extensions:
       add:
+        - com
         - m3u
     custom_features:
       atari800_system:

@@ -16,6 +16,8 @@ systems = {
     "atari800": { "name": "Atari 800", "biosFiles": [ { "md5": "eb1f32f5d9f382db1bbfb8d7f9cb343a", "file": "bios/ATARIOSA.ROM"},
                                                       { "md5": "4177f386a3bac989a981d3fe3388cb6c", "file": "bios/ATARIOSB.ROM"},
                                                       { "md5": "06daac977823773a3eea3422fd26a703", "file": "bios/ATARIXL.ROM" },
+                                                      { "md5": "b7a2a04677d34f069eeb643d5238bf86", "file": "bios/BB01R4_OS.ROM"},
+                                                      { "md5": "d7eb37aec6960cba36bc500e0e5d00bc", "file": "bios/XEGAME.ROM"},
                                                       # The BASIC cart came with all Atari computers. On the XL and XE, it was built-in, so it's required by those models.
                                                       { "md5": "0bac0c6a50104045d902df4503a4c30b", "file": "bios/ATARIBAS.ROM"} ] },
 
@@ -97,13 +99,19 @@ systems = {
 
     # ---------- NEC ---------- #
     # https://docs.libretro.com/library/beetle_pce_fast/#bios
-    "pcengine":   { "name": "PC Engine", "biosFiles":  [ { "md5": "38179df8f4ac870017db21ebcbf53114", "file": "bios/syscard3.pce" } ] },
+    "pcengine":   { "name": "PC Engine", "biosFiles":  [ { "md5": "38179df8f4ac870017db21ebcbf53114", "file": "bios/syscard3.pce" },
+                                                     { "md5": "3cdd6614a918616bfc41c862e889dd79", "file": "bios/syscard2.pce" },
+                                                     { "md5": "2b7ccb3d86baa18f6402c176f3065082", "file": "bios/syscard1.pce" },
+                                                     { "md5": "6d2cb14fc3e1f65ceb135633d1694122", "file": "bios/gexpress.pce" } ] },
 
     # https://docs.libretro.com/library/beetle_pc_fx/#bios
     "pcfx":       { "name": "PC-FX", "biosFiles":      [ { "md5": "08e36edbea28a017f79f8d4f7ff9b6d7", "file": "bios/pcfx.rom"     } ] },
 
     # https://docs.libretro.com/library/beetle_pce_fast/#bios
-    "supergrafx": { "name": "Supergrafx", "biosFiles": [ { "md5": "38179df8f4ac870017db21ebcbf53114", "file": "bios/syscard3.pce" } ] },
+    "supergrafx": { "name": "Supergrafx", "biosFiles": [ { "md5": "38179df8f4ac870017db21ebcbf53114", "file": "bios/syscard3.pce" },
+                                                     { "md5": "3cdd6614a918616bfc41c862e889dd79", "file": "bios/syscard2.pce" },
+                                                     { "md5": "2b7ccb3d86baa18f6402c176f3065082", "file": "bios/syscard1.pce" },
+                                                     { "md5": "6d2cb14fc3e1f65ceb135633d1694122", "file": "bios/gexpress.pce" } ] },
 
     # ---------- SNK ----------#
     "neogeo":   { "name": "NeoGeo", "biosFiles":    [  { "md5": "dffb72f116d36d025068b23970a4f6df", "file": "bios/neogeo.zip" } ] },
@@ -116,26 +124,43 @@ systems = {
                                                        { "md5": "5c2366f25ff92d71788468ca492ebeca", "file": "bios/neocd/front-sp1.bin" },
                                                        { "md5": "122aee210324c72e8a11116e6ef9c0d0", "file": "bios/neocd/top-sp1.bin" },
                                                        { "md5": "f39572af7584cb5b3f70ae8cc848aba2", "file": "bios/neocd/neocd.bin"},
-                                                       { "md5": "08ca8b2dba6662e8024f9e789711c6fc", "file": "bios/neocd/uni-bioscd.rom"} ] },
+                                                       { "md5": "08ca8b2dba6662e8024f9e789711c6fc", "file": "bios/neocd/uni-bioscd.rom"},
+                                                       { "md5": "e255264d85d5765013b1b2fa8109dd53", "file": "bios/neocd/ng-lo.rom" },
+                                                       { "md5": "fc7599f3f871578fe9a0453662d1c966", "file": "bios/neocd/000-lo.lo" } ] },
     "neogeomvs":  { "name": "NeoGeo", "biosFiles":  [  { "md5": "dffb72f116d36d025068b23970a4f6df", "file": "bios/neogeo.zip" },
                                                        { "md5": "d3ecf9b7e23aad59714a051dcefb0583", "file": "bios/aes.zip"} ] },
     # ---------- Sharp ---------- #
     # https://github.com/libretro/libretro-super/blob/master/dist/info/px68k_libretro.info
     "x68000": { "name": "Sharp x68000", "biosFiles": [  { "md5": "7fd4caabac1d9169e289f0f7bbf71d8e", "file": "bios/keropi/iplrom.dat" },
-                                                        { "md5": "cb0a5cfcf7247a7eab74bb2716260269", "file": "bios/keropi/cgrom.dat"  } ] },
+                                                        { "md5": "cb0a5cfcf7247a7eab74bb2716260269", "file": "bios/keropi/cgrom.dat"  },
+                                                        { "md5": "f373003710ab4322642f527f567e020a", "file": "bios/keropi/iplrom30.dat" } ] },
 
     # ---------- Panasonic, Sanyo and Goldstar ---------- #
     # https://github.com/libretro/libretro-super/blob/master/dist/info/opera_libretro.info
     "3do":  { "name": "3DO", "biosFiles": [ { "md5": "f47264dd47fe30f73ab3c010015c155b", "file": "bios/panafz1.bin" },
                                             { "md5": "51f2f43ae2f3508a14d9f56597e2d3ce", "file": "bios/panafz10.bin"},
-                                            { "md5": "8639fd5e549bd6238cfee79e3e749114", "file": "bios/goldstar.bin"} ] },
+                                            { "md5": "8639fd5e549bd6238cfee79e3e749114", "file": "bios/goldstar.bin"},
+                                            { "md5": "1477bda80dc33731a65468c1f5bcbee9", "file": "bios/panafz10-norsa.bin" },
+                                            { "md5": "a48e6746bd7edec0f40cff078f0bb19f", "file": "bios/panafz10e-anvil.bin" },
+                                            { "md5": "cf11bbb5a16d7af9875cca9de9a15e09", "file": "bios/panafz10e-anvil-norsa.bin" },
+                                            { "md5": "a496cfdded3da562759be3561317b605", "file": "bios/panafz1j.bin" },
+                                            { "md5": "f6c71de7470d16abe4f71b1444883dc8", "file": "bios/panafz1j-norsa.bin" },
+                                            { "md5": "35fa1a1ebaaeea286dc5cd15487c13ea", "file": "bios/sanyotry.bin" },
+                                            { "md5": "8970fc987ab89a7f64da9f8a8c4333ff", "file": "bios/3do_arcade_saot.bin" },
+                                            { "md5": "b8dc97f778a6245c58e064b0312e8281", "file": "bios/panafz1-kanji.bin" },
+                                            { "md5": "c23fb5d5e6bb1c240d02cf968972be37", "file": "bios/panafz1j-kanji.bin" },
+                                            { "md5": "428577250f43edc902ea239c50d2240d", "file": "bios/panafz10ja-anvil-kanji.bin" } ] },
 
     # ---------- Sega ---------- #
     # https://docs.libretro.com/library/flycast/#bios
     "dreamcast":    { "name": "Dreamcast", "biosFiles":   [ { "md5": "e10c53c2f8b90bab96ead2d368858623", "file": "bios/dc/dc_boot.bin" } ] },
 
     # https://github.com/libretro/libretro-super/blob/master/dist/info/flycast_libretro.info
-    "naomi":        { "name": "Naomi", "biosFiles":       [ { "md5": "eb4099aeb42ef089cfe94f8fe95e51f6", "file": "bios/dc/naomi.zip"   } ] },
+    "naomi":        { "name": "Naomi", "biosFiles":       [ { "md5": "eb4099aeb42ef089cfe94f8fe95e51f6", "file": "bios/dc/naomi.zip"   },
+                                                            { "md5": "", "file": "bios/dc/hod2bios.zip" },
+                                                            { "md5": "", "file": "bios/dc/f355bios.zip" },
+                                                            { "md5": "", "file": "bios/dc/f355dlx.zip"  },
+                                                            { "md5": "", "file": "bios/dc/airlbios.zip" } ] },
 
     "atomiswave":   { "name": "Atomiswave", "biosFiles":  [ { "md5": "85254fbe320ca82a768ec2c26bb08def", "file": "bios/dc/awbios.zip"  } ] },
 
@@ -164,7 +189,8 @@ systems = {
                                             { "md5": "8dd7d5296a650fac7319bce665a6a53c", "file": "bios/scph5500.bin"    },
                                             { "md5": "490f666e1afb15b7362b406ed1cea246", "file": "bios/scph5501.bin"    },
                                             { "md5": "32736f17079d0b2b7024407c39bd3050", "file": "bios/scph5502.bin"    },
-                                            { "md5": "1e68c231d0896b7eadcad1d7d8e76129", "file": "bios/scph7001.bin"    } ] },
+                                            { "md5": "1e68c231d0896b7eadcad1d7d8e76129", "file": "bios/scph7001.bin"    },
+                                            { "md5": "81bbe60ba7a3d1cea1d48c14cbcc647b", "file": "bios/ps1_rom.bin"     } ] },
 
     # https://pcsx2.net/config-guide/official-english-pcsx2-configuration-guide.html#Bios
     # use the last USA bios which can run NTSC and PAL games
@@ -288,7 +314,13 @@ systems = {
                                                             { "md5": "2af6179d7de4893ea0b705c00e9a98d6", "file": "bios/np2kai/FONT.ROM" },
                                                             { "md5": "caf90f22197aed6f14c471c21e64658d", "file": "bios/np2kai/SOUND.ROM"},
                                                             { "md5": "e9fc3890963b12cf15d0a2eea5815b72", "file": "bios/np2kai/ITF.ROM"  },
-                                                            { "md5": "7da1e5b7c482d4108d22a5b09631d967", "file": "bios/np2kai/font.bmp" } ] },
+                                                            { "md5": "7da1e5b7c482d4108d22a5b09631d967", "file": "bios/np2kai/font.bmp" },
+                                                            { "md5": "d94546e70f17fd899be8df3544ab6cbb", "file": "bios/np2kai/2608_BD.WAV" },
+                                                            { "md5": "d71004351c8bbfdad53b18222c061d49", "file": "bios/np2kai/2608_SD.WAV" },
+                                                            { "md5": "593cff6597ab9380d822b8f824fd2c28", "file": "bios/np2kai/2608_TOP.WAV" },
+                                                            { "md5": "08c54a0c1f774a5538a848a6665a34b4", "file": "bios/np2kai/2608_HH.WAV" },
+                                                            { "md5": "96a4ead13f364734f79b0c58af2f0e1f", "file": "bios/np2kai/2608_TOM.WAV" },
+                                                            { "md5": "465ea0768b27da404aec45dfc501404b", "file": "bios/np2kai/2608_RIM.WAV" } ] },
     # ---------- Casio Loopy ---------- #
     "loopy": { "name": "Casio Loopy", "biosFiles": [        { "md5": "0e1d8dc0110ecf8201c0cef11ef4a858", "file": "bios/casloopy.zip" },
                                                             { "md5": "d527e3ed1bf9bd0661154c202a65c5bd", "zippedFile": "hd6437021.lsi302", "file": "bios/casloopy.zip" },

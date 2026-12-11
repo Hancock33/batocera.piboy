@@ -88,6 +88,7 @@ systems:
     file_extensions:
       add:
         - md
+        - pco
   - name: sega32x
     file_extensions:
       add:

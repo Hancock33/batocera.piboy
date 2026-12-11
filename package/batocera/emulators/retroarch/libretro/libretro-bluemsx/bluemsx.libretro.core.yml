@@ -34,6 +34,7 @@ systems:
         - dsk
         - mx1
         - rom
+        - ri
         - cas
         - m3u
   - name: msx2

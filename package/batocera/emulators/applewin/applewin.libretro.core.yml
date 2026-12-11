@@ -14,5 +14,6 @@ file_extensions:
   - chd
   - hdv
   - 2mg
+  - m3u
 systems:
   - apple2

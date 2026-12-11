@@ -74,6 +74,8 @@ file_extensions:
   - ciso
   - wbfs
   - rvz
+  - wia
+  - tgc
   - elf
   - dol
   - m3u

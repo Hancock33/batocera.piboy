@@ -79,5 +79,22 @@ file_extensions:
   - m3u
   - zip
   - 7z
+  - d71
+  - g64
+  - nib
+  - d80
+  - d82
+  - g41
+  - x64
+  - p00
+  - d6z
+  - d7z
+  - d8z
+  - g6z
+  - g4z
+  - x6z
+  - nbz
+  - d2m
+  - d4m
 systems:
   - c20
