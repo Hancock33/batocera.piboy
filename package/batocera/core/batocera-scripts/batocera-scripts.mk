@@ -26,6 +26,7 @@ BATOCERA_SCRIPTS_BIN = \
 	batocera-es-swissknife \
 	batocera-es-thebezelproject \
 	batocera-es-web-notifier \
+	batocera-events \
 	batocera-format \
 	batocera-gameforce \
 	batocera-ikemen \

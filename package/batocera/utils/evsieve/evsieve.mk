@@ -29,6 +29,7 @@ define EVSIEVE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/$(EVSIEVE_BIN_DIR)/evsieve $(TARGET_DIR)/usr/bin/evsieve
 	$(INSTALL) -D -m 0755 $(EVSIEVE_PKGDIR)/evsieve-merge-devices $(TARGET_DIR)/usr/bin/evsieve-merge-devices
 	$(INSTALL) -D -m 0755 $(EVSIEVE_PKGDIR)/evsieve-helper $(TARGET_DIR)/usr/bin/evsieve-helper
+	$(INSTALL) -D -m 0755 $(EVSIEVE_PKGDIR)/evsieve-decode-virtual-address $(TARGET_DIR)/usr/bin/evsieve-decode-virtual-address
 endef
 
 $(eval $(generic-package))

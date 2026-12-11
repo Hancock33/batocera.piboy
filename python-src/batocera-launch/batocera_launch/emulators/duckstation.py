@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING, Final
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import BATOCERA_SHARE_DIR, BIOS, CACHE, CHEATS, CONFIGS, ROMS, SAVES, SCREENSHOTS
-from batocera_launch import BatoceraException, Command, Emulator, HotkeysContext, state_manager
+from batocera_launch import BatoceraException, Command, Emulator, Gun, HotkeysContext, state_manager
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -512,6 +512,7 @@ class Duckstation(Emulator):
             'LD_LIBRARY_PATH': '/usr/lib/stenzek-shaderc:/lib:/usr/lib',
             'XDG_CONFIG_HOME': CONFIGS,
             'SDL_JOYSTICK_HIDAPI': '0',
+            **dict(Gun.get_envs_for_lightguns_sorting(self.guns)),
         }
 
         return Command(args, env=env)
