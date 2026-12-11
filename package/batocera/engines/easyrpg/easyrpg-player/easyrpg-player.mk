@@ -3,8 +3,8 @@
 # easyrpg-player
 #
 ################################################################################
-# Version: Commits on Dec 07, 2026
-EASYRPG_PLAYER_VERSION = 08aa0c56739e88c44016aebc6a89144c8c27880b
+# Version: Commits on Dec 10, 2026
+EASYRPG_PLAYER_VERSION = 8718e49811263137b8d9a574c725b97b9da9a450
 EASYRPG_PLAYER_SITE = $(call github,EasyRPG,Player,$(EASYRPG_PLAYER_VERSION))
 EASYRPG_PLAYER_LICENSE = MIT
 EASYRPG_PLAYER_SUPPORTS_IN_SOURCE_BUILD = NO

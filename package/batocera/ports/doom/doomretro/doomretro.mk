@@ -3,8 +3,8 @@
 # doomretro
 #
 ################################################################################
-# Version: Commits on Dec 09, 2026
-DOOMRETRO_VERSION = 74ddefe24d98f4ed96d2a145784f9e1a26dcf64b
+# Version: Commits on Dec 11, 2026
+DOOMRETRO_VERSION = 1a0f2c00fbd2df7370706d1b2a534122120bc148
 DOOMRETRO_SITE = $(call github,bradharding,doomretro,$(DOOMRETRO_VERSION))
 DOOMRETRO_EMULATOR_INFO = doomretro.emulator.yml
 DOOMRETRO_DEPENDENCIES = sdl2 sdl2_image sdl2_mixer

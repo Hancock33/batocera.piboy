@@ -3,8 +3,8 @@
 # gl4es
 #
 ################################################################################
-# Version: Commits on Nov 11, 2026
-GL4ES_VERSION = 8b1a3da5d2331d0f88b70be25963182d46eed857
+# Version: Commits on Dec 11, 2026
+GL4ES_VERSION = c32ca4a966f8d9bb846d02c6c59f2b5689b94825
 GL4ES_SITE = $(call github,ptitSeb,gl4es,$(GL4ES_VERSION))
 GL4ES_LICENSE = MIT
 GL4ES_LICENSE_FILES = LICENSE
