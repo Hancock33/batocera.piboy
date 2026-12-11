@@ -176,6 +176,9 @@ msgstr "Müzik -"
 msgid "Music In Games"
 msgstr "Oyunlarda Müzik"
 
+msgid "Music Visualiser"
+msgstr "Müzik Görselleştirici"
+
 msgid "Music Volume"
 msgstr "Müzik Ses Düzeyi"
 
@@ -385,3 +388,4 @@ msgstr "Ses Düzeyi"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
+
