@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 11, 2026
-LIBRETRO_PANDA3DS_VERSION = aadf7dea83d3312d748eb79c8959bddbe9a3e381
+LIBRETRO_PANDA3DS_VERSION = 0e9550ec072e9236edb883349f97b96d60a24822
 LIBRETRO_PANDA3DS_SITE = https://github.com/wheremyfoodat/Panda3DS.git
 LIBRETRO_PANDA3DS_SITE_METHOD = git
 LIBRETRO_PANDA3DS_GIT_SUBMODULES = YES

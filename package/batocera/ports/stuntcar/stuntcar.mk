@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 11, 2026
-STUNTCAR_VERSION = 2fa2b72c6b55f2713976657cf49fcb4acf069c24
+STUNTCAR_VERSION = c3610103d64ec338cfaa5161b22f8f5d8972ea8c
 STUNTCAR_SITE = $(call github,ptitSeb,stuntcarremake,$(STUNTCAR_VERSION))
 STUNTCAR_EMULATOR_INFO = stuntcar.emulator.yml
 STUNTCAR_DEPENDENCIES = sdl2 sdl2_mixer sdl2_ttf openal
