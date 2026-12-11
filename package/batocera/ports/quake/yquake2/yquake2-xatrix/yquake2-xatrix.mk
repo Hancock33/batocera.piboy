@@ -3,8 +3,8 @@
 # yquake2-xatrix
 #
 ################################################################################
-# Version: Commits on Nov 16, 2026
-YQUAKE2_XATRIX_VERSION = b9cf539176db61240eeac0abaf28ed5a7a4363c3
+# Version: Commits on Dec 11, 2026
+YQUAKE2_XATRIX_VERSION = c841a16aed29ad118b5c00a03b68796f274b9680
 YQUAKE2_XATRIX_SITE = $(call github,yquake2,xatrix,$(YQUAKE2_XATRIX_VERSION))
 YQUAKE2_XATRIX_LICENSE = GPL-2.0
 YQUAKE2_XATRIX_LICENSE_FILES = LICENSE
