@@ -7,7 +7,7 @@ sources.  This script handles the source packages it skips:
   * git sources on other hosts (<PKG>_SITE_METHOD = git): commit-pinned ones
     move to the newest commit of <PKG>_BRANCH (or the default branch),
     tag-pinned ones to the highest tag of the same shape
-    (eden, uqm, ryujinx, pacman, fake-hwclock, python-mkbootimg, ...)
+    (eden, uqm, ryujinx, pacman, fake-hwclock, ...)
   * tag archives on other forges: sourcehut (archive/, refs/download/) and
     self-hosted GitLab (-/archive/), e.g. grim, wlrctl, rtkit
   * release tarballs from a directory listing (the TARBALL set below:

@@ -23,7 +23,6 @@ libzedmd.mk
 munt.mk
 noto-cjk-fonts.mk
 openxr-sdk.mk
-shader-slang.mk
 sockpp.mk
 vpinball.mk
 vulkan-utility-libraries.mk

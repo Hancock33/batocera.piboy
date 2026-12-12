@@ -1,7 +1,5 @@
-config BR2_PACKAGE_RGBDS
-	bool "rgbds"
-
-	select BR2_PACKAGE_LIBPNG
+config BR2_PACKAGE_HOST_RGBDS
+	bool "host rgbds"
 
 	help
 	  RGBDS (Rednex Game Boy Development System) is a free
