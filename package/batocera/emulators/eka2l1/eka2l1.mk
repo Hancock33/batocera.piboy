@@ -3,8 +3,8 @@
 # eka2l1
 #
 ################################################################################
-# Version: Commits on Dec 11, 2026
-EKA2L1_VERSION = e17e9dd92c6b242d203a96fe3d502f9498ce9399
+# Version: Commits on Dec 12, 2026
+EKA2L1_VERSION = 4150e2dadf1fa739da8f41b726528243b8ecfc52
 EKA2L1_SITE = https://github.com/EKA2L1/EKA2L1.git
 EKA2L1_SITE_METHOD = git
 EKA2L1_GIT_SUBMODULES = YES
