@@ -8,7 +8,6 @@ btop.mk
 cargs.mk
 cdogs.mk
 clk.mk
-cpp-ipc.mk
 d7vk.mk
 db9_gpio_rpi.mk
 dhewm3.mk
