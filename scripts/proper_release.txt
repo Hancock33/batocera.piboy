@@ -49,9 +49,7 @@ openmsx.mk
 pcsx2.mk
 picom.mk
 pysdl2.mk
-pysdl3.mk
 python-glslang.mk
-pywebview.mk
 rapidyaml.mk
 rclone.mk
 re2c.mk
