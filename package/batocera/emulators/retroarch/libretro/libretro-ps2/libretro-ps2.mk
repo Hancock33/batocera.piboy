@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 12, 2026
-LIBRETRO_PS2_VERSION = 2a557bb71f6e8a0d66408571842480c7fc9b9867
+LIBRETRO_PS2_VERSION = fd8a710acebaae16fa91984cfa7e4fd878fa0db8
 LIBRETRO_PS2_SITE = https://github.com/libretro/parallel-ps2.git
 LIBRETRO_PS2_SITE_METHOD = git
 LIBRETRO_PS2_GIT_SUBMODULES = YES

@@ -3,8 +3,8 @@
 # libzedmd
 #
 ################################################################################
-# Version: Commits on Jun 01, 2026
-LIBZEDMD_VERSION = v0.11.0
+# Version: Commits on Nov 24, 2026
+LIBZEDMD_VERSION = v0.12.0
 LIBZEDMD_SITE = $(call github,PPUC,libzedmd,$(LIBZEDMD_VERSION))
 LIBZEDMD_LICENSE = GPL-3.0
 LIBZEDMD_LICENSE_FILES = LICENSE

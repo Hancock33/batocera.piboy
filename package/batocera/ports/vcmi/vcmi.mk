@@ -12,7 +12,7 @@ VCMI_GIT_SUBMODULES = YES
 VCMI_LICENSE = GPL-2.0+
 VCMI_LICENSE_FILES = license.txt
 VCMI_EMULATOR_INFO = vcmi.emulator.yml
-VCMI_DEPENDENCIES = boost ffmpeg libsquish minizip sdl2 sdl2_image sdl2_mixer sdl2_ttf tbb
+VCMI_DEPENDENCIES = boost ffmpeg libsquish minizip-zlib sdl2 sdl2_image sdl2_mixer sdl2_ttf tbb
 
 VCMI_CONF_OPTS += -DENABLE_DISCORD=OFF
 VCMI_CONF_OPTS += -DENABLE_EDITOR=OFF
