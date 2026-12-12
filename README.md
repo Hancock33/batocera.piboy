@@ -37,6 +37,8 @@ Emulators|[pcsx2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6.git)|v0.3.0|De
 Ports|[eduke32](https://voidpoint.io/terminx/eduke32/-/archive/)|1ca05156a456ee0a60a6a0cb1c73c814369bea8c|Dec 12, 2026
 Ports|[nblood](http://github.com/NBlood/NBlood)|r14397|Dec 12, 2026
 Ports|[stuntcar](http://github.com/ptitSeb/stuntcarremake)|14ba6e03aafdf6e0f1e65ad8bc264ed4352a5cc1|Dec 12, 2026
+Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|ff2d6b2b4161f3ee6783864f774f267fd6a0c5cc|Dec 12, 2026
+Sources|[mame-src](http://github.com/mamedev/mame)|b1fa39e3a0596922dc60fb11c536fea93ceb39e2|Dec 12, 2026
 Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|12.0rc2|Dec 12, 2026
 Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261212|Dec 12, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|d573cf7b627f924f721e2ef7e426390c330bdaca|Dec 12, 2026
@@ -149,7 +151,6 @@ Ports|[cs16-client](https://github.com/FWGS/cs16-client.git)|78601ea8d93a2a5feac
 Emulators|[libretro-pcsx](http://github.com/libretro/pcsx_rearmed)|739260736b4d6ab22921ffd2391762476199c434|Dec 07, 2026
 Emulators|[libretro-virtualjaguar](http://github.com/libretro/virtualjaguar-libretro)|v3.15.0|Dec 07, 2026
 Emulators|[libretro-zcdi](http://github.com/pastisme/zcdi)|dacbfc991973aa72589a09f192348583fae1b956|Dec 07, 2026
-Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|eb4f6c5fb34ff7162684820ace1c1a9ff08ed31a|Dec 06, 2026
 Emulators|[libretro-parallel-gx1](https://github.com/libretro/parallel-gx1.git)|41bd58a65f524f098cb605c4600b432e78a71c1d|Dec 06, 2026
 Emulators|[libretro-snes9x](http://github.com/libretro/snes9x)|f79edacc82d318420d463403b02bd7f4c2582566|Dec 06, 2026
 Emulators|[ryujinx](https://git.ryujinx.app/projects/Kenji-NX.git)|6bc917e3ab567f81980b3318fa04a627b2369c05|Dec 05, 2026
@@ -436,7 +437,6 @@ Emulators|[mame](https://github.com/Hancock33/batocera-mame-builds/releases)|mam
 Emulators|[libretro-beetle-wswan](http://github.com/libretro/beetle-wswan-libretro)|4b01295838ea89e3f1355bbe4cb5cf98aa6108cd|Jul 31, 2026
 Emulators|[libretro-mame](https://github.com/Hancock33/batocera-mame-builds/releases)|mame0289|Jul 31, 2026
 Emulators|[libretro-pokemini](http://github.com/libretro/PokeMini)|132111b76343559860532a1ccc094f93f1ed5650|Jul 31, 2026
-Sources|[mame-src](http://github.com/mamedev/mame)|mame0289|Jul 30, 2026
 Firmwares|[broadcom-bt-firmware](https://github.com/winterheart/broadcom-bt-firmware.git)|v12.0.1.1105_p5|Jul 29, 2026
 Emulators|[libretro-genesisplusgx-wide](http://github.com/libretro/Genesis-Plus-GX-Wide)|b7ad005431f5f0b55e559f6d598d1ed2479bf13b|Jul 28, 2026
 Emulators|[libretro-xrick](http://github.com/libretro/xrick-libretro)|fcfde3623a04b4e986548e06d46630fcd0bd1e18|Jul 28, 2026

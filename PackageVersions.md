@@ -541,8 +541,8 @@ Python|[python-pyftdi](http://github.com/eblot/pyftdi)|25d77b02960dd42c018ac7c46
 Python|[python-smbus3](https://files.pythonhosted.org/packages/75/39/4b7fe2b7cfb42a39e5bb4ef2970a3befc0febbf2b5b8ef85fac04ca6dcb3)|0.5.5|Jun 29, 2024
 Python|[pywebview](http://github.com/r0x0r/pywebview)|6.2.1|Apr 15, 2026
 Python|[wiringop-python](https://github.com/orangepi-xunlong/wiringOP-Python.git)|d5486a94063a2033c6bf0b2a61e7f12602541da4|Nov 12, 2026
-Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|eb4f6c5fb34ff7162684820ace1c1a9ff08ed31a|Dec 06, 2026
-Sources|[mame-src](http://github.com/mamedev/mame)|mame0289|Jul 30, 2026
+Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|ff2d6b2b4161f3ee6783864f774f267fd6a0c5cc|Dec 12, 2026
+Sources|[mame-src](http://github.com/mamedev/mame)|b1fa39e3a0596922dc60fb11c536fea93ceb39e2|Dec 12, 2026
 Sources|[mono-src](https://dl.winehq.org/mono/sources/mono)|6.14.1|Apr 29, 2025
 Toolchain|[toolchain-optional-linaro-aarch64-elf](https://dl.armbian.com/_toolchain)|7.3.1-2018.05|N/A
 Toolchain|[toolchain-optional-xpack-riscv-none-embed](https://dl.armbian.com/_toolchain)|8.3.0-1.2|N/A

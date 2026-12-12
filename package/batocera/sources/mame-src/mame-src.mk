@@ -3,8 +3,8 @@
 # mame-src
 #
 ################################################################################
-# Version: Commits on Jul 30, 2026
-MAME_SRC_VERSION = mame0289
+# Version: Commits on Dec 12, 2026
+MAME_SRC_VERSION = b1fa39e3a0596922dc60fb11c536fea93ceb39e2
 MAME_SRC_SITE = $(call github,mamedev,mame,$(MAME_SRC_VERSION))
 MAME_SRC_DEPENDENCIES = host-python3 alsa-lib asio expat flac fontconfig glm jpeg libpng libportmidi
 MAME_SRC_DEPENDENCIES += portaudio pugixml rapidjson sdl2 sdl2_ttf sqlite zlib zstd
