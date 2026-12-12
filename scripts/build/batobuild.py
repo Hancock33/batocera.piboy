@@ -638,14 +638,14 @@ MENU = (
     ("Build images", ["build", "image"]),
     ("Build subsystems", ["build", "sub"]),
     ("Build subsystems + images", ["build", "all"]),
-    ("Build MAME", ["mame"]),
-    ("Clean images", ["clean", "image"]),
-    ("Clean images - deep (was complete-clean)", ["clean", "image", "--deep"]),
-    ("Clean subsystems", ["clean", "sub"]),
-    ("Clean subsystems - deep (was complete-clean-sub)", ["clean", "sub", "--deep"]),
+    ("Complete Clean subsystems", ["clean", "sub", "--deep"]),
+    ("Complete Clean images", ["clean", "image", "--deep"]),
+    ("Clean subsystems (remove .stamp_installed)", ["clean", "sub"]),
+    ("Clean images  (remove .stamp_installed)", ["clean", "image"]),
     ("Tidy old package versions and downloads", ["tidy"]),
     ("Remove Wine packages (x86)", ["remove-wine"]),
     ("Delete kernel packages", ["kernel"]),
+    ("Build MAME", ["mame"]),
 )
 
 

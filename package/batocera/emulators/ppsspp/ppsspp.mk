@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 12, 2026
-PPSSPP_VERSION = e841cc23e8785cf770c3465cfd859295b0a4b567
+PPSSPP_VERSION = 802cbef7c394f5a2d8871e6860d9cecd23344bb0
 PPSSPP_SITE = https://github.com/hrydgard/ppsspp.git
 PPSSPP_SITE_METHOD = git
 PPSSPP_GIT_SUBMODULES = YES

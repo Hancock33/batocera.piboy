@@ -3,8 +3,8 @@
 # wxwidgets
 #
 ################################################################################
-# Version: Commits on Nov 29, 2026
-WXWIDGETS_VERSION = v3.4.0-rc1
+# Version: Commits on Dec 12, 2026
+WXWIDGETS_VERSION = v3.4.0
 WXWIDGETS_SITE = https://github.com/wxWidgets/wxWidgets
 WXWIDGETS_DEPENDENCIES = zlib libpng jpeg gdk-pixbuf host-libgtk3 libgtk3 libglu
 WXWIDGETS_SITE_METHOD = git
