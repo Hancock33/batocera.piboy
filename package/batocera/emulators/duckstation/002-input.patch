@@ -1,8 +1,8 @@
 diff --git a/src/util/input_manager.cpp b/src/util/input_manager.cpp
-index b31a7a3b9..0b68e847c 100644
+index c488eabe0..f256edff9 100644
 --- a/src/util/input_manager.cpp
 +++ b/src/util/input_manager.cpp
-@@ -2775,30 +2775,30 @@ u32 InputManager::GetPollableDeviceCount()
+@@ -3142,30 +3142,30 @@ u32 InputManager::GetPollableDeviceCount()
  static void GetKeyboardGenericBindingMapping(std::vector<std::pair<GenericInputBinding, std::string>>* mapping)
  {
    // Threading: No shared state access.

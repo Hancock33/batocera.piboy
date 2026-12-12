@@ -1,8 +1,8 @@
 diff --git a/libretro/main.c b/libretro/main.c
-index b7015d9..75ba620 100644
+index 43e3ca6..7aa6778 100644
 --- a/libretro/main.c
 +++ b/libretro/main.c
-@@ -2475,7 +2475,7 @@ void retro_init(void)
+@@ -2532,7 +2532,7 @@ void retro_init(void)
  
  		memset(&results, 0, sizeof(results));
  
@@ -12,10 +12,10 @@ index b7015d9..75ba620 100644
  		{
  			u32 version, region;
 diff --git a/pcsx2/Pcsx2Config.c b/pcsx2/Pcsx2Config.c
-index e50446d..3ad547b 100644
+index 3721b5e..19aba8c 100644
 --- a/pcsx2/Pcsx2Config.c
 +++ b/pcsx2/Pcsx2Config.c
-@@ -309,7 +309,7 @@ void emu_folders_load_config(const char* memcards)
+@@ -323,7 +323,7 @@ void emu_folders_load_config(const char* memcards)
  	struct EmuFoldersData* f = &EmuFolders;
  	/* The only folder a core option sets is the memory cards'; the rest
  	 * are their defaults under DataRoot. */

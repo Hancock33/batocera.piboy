@@ -1,8 +1,8 @@
 diff --git a/rpcs3/Input/pad_thread.cpp b/rpcs3/Input/pad_thread.cpp
-index 6d9e4e939..118979b5b 100644
+index c5eadc23c..b2d37312b 100644
 --- a/rpcs3/Input/pad_thread.cpp
 +++ b/rpcs3/Input/pad_thread.cpp
-@@ -673,20 +673,20 @@ void pad_thread::operator()()
+@@ -716,20 +716,20 @@ void pad_thread::operator()()
  
  				// Check if an LDD pad pressed the PS button (bit 0 of the first button)
  				// NOTE: Rock Band 3 doesn't seem to care about the len. It's always 0.

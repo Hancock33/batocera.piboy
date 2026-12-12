@@ -1,8 +1,8 @@
 diff --git a/rpcs3/rpcs3qt/screenshot_manager_dialog.cpp b/rpcs3/rpcs3qt/screenshot_manager_dialog.cpp
-index f611fc524..926a5d0cb 100644
+index a03192190..76b05b1ee 100644
 --- a/rpcs3/rpcs3qt/screenshot_manager_dialog.cpp
 +++ b/rpcs3/rpcs3qt/screenshot_manager_dialog.cpp
-@@ -110,7 +110,8 @@ void screenshot_manager_dialog::reload()
+@@ -112,7 +112,8 @@ void screenshot_manager_dialog::reload()
  	const sort_filter s_filter = static_cast<sort_filter>(m_combo_sort_filter->currentData().toInt());
  	const QString game_filter = m_combo_game_filter->currentData().toString();
  

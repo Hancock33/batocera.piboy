@@ -1,8 +1,8 @@
 diff --git a/rpcs3/rpcs3qt/main_window.cpp b/rpcs3/rpcs3qt/main_window.cpp
-index 4b2421068..49c508181 100644
+index 1e854d56f..8475cbc96 100644
 --- a/rpcs3/rpcs3qt/main_window.cpp
 +++ b/rpcs3/rpcs3qt/main_window.cpp
-@@ -1349,12 +1349,12 @@ void main_window::InstallPup(main_window* mw, QString file_path)
+@@ -1341,12 +1341,12 @@ void main_window::InstallPup(main_window* mw, QString file_path)
  	}
  	else if (mw)
  	{

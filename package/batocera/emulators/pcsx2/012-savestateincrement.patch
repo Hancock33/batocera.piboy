@@ -11,7 +11,7 @@ index 21adcf1f1..0853b28f0 100644
  		UseSystemLocaleFormat : 1, // presents OS time format instead of yyyy-MM-dd HH:mm:ss for manual RTC
  
 diff --git a/pcsx2/Pcsx2Config.cpp b/pcsx2/Pcsx2Config.cpp
-index 51c34b978..2445730ad 100644
+index 26fefa7c0..c01053da3 100644
 --- a/pcsx2/Pcsx2Config.cpp
 +++ b/pcsx2/Pcsx2Config.cpp
 @@ -1974,6 +1974,7 @@ Pcsx2Config::Pcsx2Config()
@@ -31,10 +31,10 @@ index 51c34b978..2445730ad 100644
  	SettingsWrapBitBool(BackupSavestate);
  
 diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
-index a52248d77..031a4bf02 100644
+index e40cfe0be..99ae109a7 100644
 --- a/pcsx2/VMManager.cpp
 +++ b/pcsx2/VMManager.cpp
-@@ -2177,6 +2177,12 @@ void VMManager::SaveState(
+@@ -2178,6 +2178,12 @@ void VMManager::SaveState(
  
  void VMManager::SaveStateToSlot(s32 slot, bool zip_on_thread, std::function<void(const std::string&)> error_callback)
  {

@@ -1,8 +1,8 @@
 diff --git a/core/sdl/evdev_lightgun.cpp b/core/sdl/evdev_lightgun.cpp
-index e6feb4c..5d4480c 100644
+index 689fd861..b8570ac6 100644
 --- a/core/sdl/evdev_lightgun.cpp
 +++ b/core/sdl/evdev_lightgun.cpp
-@@ -14,6 +14,8 @@
+@@ -16,6 +16,8 @@
  
  extern u32 kcode[4];
  
@@ -11,7 +11,7 @@ index e6feb4c..5d4480c 100644
  std::vector<EvdevLightgun> EvdevLightgun::lightguns;
  std::atomic<bool> EvdevLightgun::running{false};
  std::thread EvdevLightgun::pollThread;
-@@ -75,6 +77,8 @@ void EvdevLightgun::init()
+@@ -74,6 +76,8 @@ void EvdevLightgun::init()
  
      std::sort(gunDevices.begin(), gunDevices.end());
  
@@ -20,7 +20,7 @@ index e6feb4c..5d4480c 100644
      for (const std::string& path : gunDevices)
      {
          if (lightguns.size() >= 4)
-@@ -193,4 +197,46 @@ void EvdevLightgun::poll()
+@@ -212,4 +216,46 @@ void EvdevLightgun::poll()
      }
  }
  
@@ -68,10 +68,10 @@ index e6feb4c..5d4480c 100644
 +
  #endif
 diff --git a/core/sdl/evdev_lightgun.h b/core/sdl/evdev_lightgun.h
-index 76d495e..6591642 100644
+index c54d448f..4b321392 100644
 --- a/core/sdl/evdev_lightgun.h
 +++ b/core/sdl/evdev_lightgun.h
-@@ -26,6 +26,8 @@ private:
+@@ -32,6 +32,8 @@ private:
      static std::vector<EvdevLightgun> lightguns;
      static std::atomic<bool> running;
      static std::thread pollThread;
