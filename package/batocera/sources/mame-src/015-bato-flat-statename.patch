@@ -1,7 +1,7 @@
 diff --git a/src/emu/machine.h b/src/emu/machine.h
 --- a/src/emu/machine.h
 +++ b/src/emu/machine.h
-@@ -204,6 +204,7 @@
+@@ -203,6 +203,7 @@
  	std::string describe_context() const;
  	std::string compose_saveload_filename(std::string &&base_filename, const char **searchpath = nullptr);
  	std::string get_statename(const char *statename_opt) const;
@@ -12,10 +12,11 @@ diff --git a/src/emu/machine.h b/src/emu/machine.h
 diff --git a/src/emu/machine.cpp b/src/emu/machine.cpp
 --- a/src/emu/machine.cpp
 +++ b/src/emu/machine.cpp
-@@ -618,6 +618,20 @@
+@@ -638,6 +638,20 @@
+ }
  
  
- //-------------------------------------------------
++//-------------------------------------------------
 +//  state_file_prefix - a plain statename keeps
 +//  states flat as <statename>.<slot>.sta
 +//-------------------------------------------------
@@ -29,11 +30,10 @@ diff --git a/src/emu/machine.cpp b/src/emu/machine.cpp
 +}
 +
 +
-+//-------------------------------------------------
+ //-------------------------------------------------
  //  compose_saveload_filename - composes a filename
  //  for state loading/saving
- //-------------------------------------------------
-@@ -641,9 +655,17 @@
+@@ -662,9 +676,17 @@
  			*searchpath = options().state_directory();
  
  		// take into account the statename option
