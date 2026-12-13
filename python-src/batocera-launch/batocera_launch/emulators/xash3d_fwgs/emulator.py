@@ -123,7 +123,6 @@ class Xash3dFwgs(Emulator):
             env['XASH3D_EXTRAS_PAK2'] = extras
 
         self._maybe_init_config()
-        self.saves_dir.mkdir(parents=True, exist_ok=True)
 
         return Command(args, env=env)
 

@@ -37,9 +37,7 @@ if TYPE_CHECKING:
 @pytest.mark.launch_config_emulator('xash3d_fwgs')
 @pytest.mark.launch_config_system('halflife')
 @pytest.mark.launch_rom_source('/userdata/roms/halflife/valve.game')
-async def test_rodir_is_the_system_folder(
-    mocker: MockerFixture, launch_config: SystemConfig, launch_rom: Rom
-) -> None:
+async def test_rodir_is_the_system_folder(mocker: MockerFixture, launch_config: SystemConfig, launch_rom: Rom) -> None:
     mocker.patch('batocera_launch.emulators.xash3d_fwgs.emulator._get_arch_suffix', return_value='_amd64')
     mocker.patch.object(Xash3dFwgs, '_maybe_init_config')
 
