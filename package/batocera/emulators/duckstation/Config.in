@@ -34,4 +34,5 @@ config BR2_PACKAGE_DUCKSTATION
 
 	help
 	  DuckStation - PlayStation 1, aka. PSX Emulator
+
 	  https://github.com/stenzek/duckstation

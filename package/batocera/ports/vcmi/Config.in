@@ -17,4 +17,5 @@ config BR2_PACKAGE_VCMI
 
 	help
 	  Heroes of Might and Magic 3 engine.
+
 	  https://vcmi.eu

@@ -4,9 +4,9 @@ config BR2_PACKAGE_LIBRETRO_ANYGM
 	depends on BR2_TOOLCHAIN_HAS_THREADS
 
 	help
-	  AnyGM: a portable runtime and libretro core for GameMaker content
-	  (GameMaker 5.3 to Studio 2.x). Runs unprotected content only; no game
-	  data is included.
+	  AnyGM: a portable runtime and libretro core for GameMaker
+	  content (GameMaker 5.3 to Studio 2.x). Runs unprotected
+	  content only; no game data is included.
 
 	  https://github.com/retrodiv/AnyGM-libretro
 

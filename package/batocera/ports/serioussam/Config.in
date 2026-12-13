@@ -6,7 +6,9 @@ config BR2_PACKAGE_SERIOUSSAM
 	select BR2_PACKAGE_SDL2_MIXER
 
 	help
-	  Serious Sam Classic open source project based on
+	  Serious Sam Classic open source project based on the
+	  Serious Engine.
+
 	  https://github.com/Croteam-official/Serious-Engine
 	  and linux port https://github.com/icculus/Serious-Engine
 

@@ -12,8 +12,8 @@ config BR2_PACKAGE_KEISHO
 	select BR2_PACKAGE_VULKAN_VALIDATIONLAYERS if BR2_PACKAGE_BATOCERA_VULKAN
 
 	help
-	  A Sega Model 1, 2 and 3 arcade emulator with software, OpenGL and
-	  optional Vulkan rendering backends.
+	  A Sega Model 1, 2 and 3 arcade emulator with software, OpenGL
+	  and optional Vulkan rendering backends.
 
 	  https://github.com/Keisho-Emu/Keisho
 
