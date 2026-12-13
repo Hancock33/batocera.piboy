@@ -12,5 +12,5 @@ config BR2_PACKAGE_RAPTORCOTS
 
 	  https://github.com/skynettx/raptor
 
-comment "BR2_PACKAGE_NUKEM2 needs a toolchain w/ C++"
+comment "raptorcots needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

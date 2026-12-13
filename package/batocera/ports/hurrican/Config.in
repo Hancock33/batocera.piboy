@@ -14,5 +14,5 @@ config BR2_PACKAGE_HURRICAN
 
 	  https://github.com/drfiemost/Hurrican
 
-comment "BR2_PACKAGE_HURRICAN needs a toolchain w/ C++"
+comment "hurrican needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

@@ -13,5 +13,5 @@ config BR2_PACKAGE_LIBRETRO_BENNUGD
 
 	  https://github.com/diekleinekuh/BennuGD_libretro
 
-comment "BR2_PACKAGE_LIBRETRO_BENNUGD needs a toolchain w/ C++"
+comment "libretro-bennugd needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

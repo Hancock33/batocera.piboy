@@ -10,5 +10,5 @@ config BR2_PACKAGE_NUKEM2
 
 	  https://github.com/lethal-guitar/RigelEngine
 
-comment "BR2_PACKAGE_NUKEM2 needs a toolchain w/ C++"
+comment "nukem2 needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

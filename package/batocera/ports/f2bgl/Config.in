@@ -9,5 +9,5 @@ config BR2_PACKAGE_F2BGL
 
 	  https://github.com/cyxx/f2bgl
 
-comment "BR2_PACKAGE_f2bgl needs a toolchain w/ C++"
+comment "f2bgl needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

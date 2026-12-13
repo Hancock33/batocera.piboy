@@ -12,5 +12,5 @@ config BR2_PACKAGE_OPENCLAW
 
 	  https://github.com/pjasicek/OpenClaw
 
-comment "BR2_PACKAGE_OPENCLAW needs a toolchain w/ C++"
+comment "openclaw needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

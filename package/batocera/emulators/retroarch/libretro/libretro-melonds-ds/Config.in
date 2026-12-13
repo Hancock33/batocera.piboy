@@ -9,5 +9,5 @@ config BR2_PACKAGE_LIBRETRO_MELONDS_DS
 
 	  http://www.libretro.com
 
-comment "BR2_PACKAGE_LIBRETRO_MELONDS_DS needs a toolchain w/ C++"
+comment "libretro-melonds-ds needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

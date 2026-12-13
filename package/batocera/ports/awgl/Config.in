@@ -11,5 +11,5 @@ config BR2_PACKAGE_AWGL
 
 	  https://github.com/cyxx/rawgl
 
-comment "BR2_PACKAGE_AWGL needs a toolchain w/ C++"
+comment "awgl needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

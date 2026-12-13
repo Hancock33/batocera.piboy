@@ -17,6 +17,6 @@ config BR2_PACKAGE_KEISHO
 
 	  https://github.com/Keisho-Emu/Keisho
 
-comment "keisho needs udev /dev management, a toolchain w/ C++ and OpenGL or OpenGL ES"
+comment "keisho needs udev /dev management, an OpenGL or OpenGL ES backend and a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_PACKAGE_HAS_UDEV || \
 		(!BR2_PACKAGE_HAS_LIBGL && !BR2_PACKAGE_HAS_LIBGLES)

@@ -12,5 +12,5 @@ config BR2_PACKAGE_OMF2097
 
 	  www.openomf.org
 
-comment "BR2_PACKAGE_OMF2097 needs a toolchain w/ C++"
+comment "omf2097 needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP
