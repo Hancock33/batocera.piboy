@@ -30,11 +30,12 @@ from pytest_batocera import write_ps2_disc
 
 from batocera_common.asyncio import AsyncCompletedProcess
 from batocera_common.dataclasses import cached_dataclass
-from batocera_common.paths import CACHE, ROMS, SQUASHFS_DIR
+from batocera_common.paths import ROMS, SQUASHFS_DIR
 from batocera_launch.emulators.opengoal import (
     _BUILD_MARKER,
     _GAMES,
     _INSTALL_DIR,
+    _PROJECT_ROOT,
     _RELEASE_FILE,
     _RUNTIME_PROJECT_DIRS,
     _SERIAL_GAMES,
@@ -149,9 +150,9 @@ class TestSquashfsFromAnOlderVersion:
             (
                 (
                     _INSTALL_DIR / 'extractor',
-                    CACHE / 'opengoal' / game / 'iso_data' / game,
+                    _PROJECT_ROOT / game / 'iso_data' / game,
                     '--proj-path',
-                    CACHE / 'opengoal' / game,
+                    _PROJECT_ROOT / game,
                     '-g',
                     game,
                     '-d',
@@ -307,7 +308,7 @@ class TestDiscImage:
                     _INSTALL_DIR / 'extractor',
                     iso,
                     '--proj-path',
-                    CACHE / 'opengoal' / serial,
+                    _PROJECT_ROOT / serial,
                     '-g',
                     disc_game,
                     '-d',
@@ -346,7 +347,7 @@ class TestDiscImage:
                         _INSTALL_DIR / 'extractor',
                         iso,
                         '--proj-path',
-                        CACHE / 'opengoal' / serial,
+                        _PROJECT_ROOT / serial,
                         '-g',
                         disc_game,
                         '-d',

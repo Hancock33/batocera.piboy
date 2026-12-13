@@ -22,45 +22,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import BIOS
+from batocera_common.dataclasses import cached_dataclass
 from batocera_launch_libretro import Core
 
 from ._hatari_core import HatariConfigMixin
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     from batocera_launch import LibretroConfig
 
 
 @cached_dataclass
 class Hatarib(HatariConfigMixin, Core):
-    @cached_property
-    def rom_argument(self) -> str | Path | None:
-        if self.rom.suffix.lower() in {'.hd', '.gemdos'}:
-            # don't pass hd drive as parameter, it need to be added in configuration
-            return None
-
-        return self.rom
-
-    def generate_special_configs(self) -> None:
-        super().generate_special_configs()
-
-        biosdir = BIOS / 'hatarib'
-        if not biosdir.exists():
-            biosdir.mkdir()
-
-        targetlink = biosdir / 'hdd'
-
-        # retroarch can't use hdd files outside his system directory (/userdata/bios)
-        if targetlink.exists():
-            targetlink.unlink()
-
-        if self.rom.suffix.lower() in {'.hd', '.gemdos'}:
-            targetlink.unlink(missing_ok=True)
-            targetlink.symlink_to(self.rom)
-
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # Defaults
         core_options.set('hatarib_statusbar', '0')
@@ -95,10 +67,10 @@ class Hatarib(HatariConfigMixin, Core):
         # Borders
         core_options.set_from_config('hatarib_borders', 'hatarib_borders', default='0')
 
-        # Harddrive image support
+        # Harddrive image support, .hd and .gemdos are loaded as content
+        core_options.set('hatarib_hardimg', None)
         rom_extension = self.rom.suffix.lower()
         if rom_extension == '.hd':
-            core_options.set('hatarib_hardimg', 'hatarib/hdd')
             core_options.set('hatarib_hardboot', '1')
             core_options.set('hatarib_hard_readonly', '1')
             match self.config.get('hatarib_drive'):
@@ -109,12 +81,10 @@ class Hatarib(HatariConfigMixin, Core):
                 case _:
                     core_options.set('hatarib_hardtype', '4')
         elif rom_extension == '.gemdos':
-            core_options.set('hatarib_hardimg', 'hatarib/hdd')
             core_options.set('hatarib_hardboot', '1')
             core_options.set('hatarib_hardtype', '0')
             core_options.set('hatarib_hard_readonly', '0')
         else:
-            core_options.set('hatarib_hardimg', None)
             core_options.set('hatarib_hardtype', '0')
             core_options.set('hatarib_hardboot', '0')
             core_options.set('hatarib_hard_readonly', '1')

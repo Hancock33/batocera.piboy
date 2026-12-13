@@ -139,12 +139,15 @@ def _link_bios_aliases() -> None:
         target = BIOS / clk_name
         source = BIOS / batocera_name
 
+        if target.is_symlink():
+            target.unlink()
+
         if target.exists() or not source.is_file() or hashlib.md5(source.read_bytes()).hexdigest() != md5:
             continue
 
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.symlink_to(Path('..') / batocera_name)
-        _logger.debug('Linked %s to %s', target, source)
+        shutil.copy2(source, target)
+        _logger.debug('Copied %s to %s', source, target)
 
 
 def _build_bios_from_chips() -> None:

@@ -37,18 +37,18 @@ if TYPE_CHECKING:
 @pytest.mark.launch_config_emulator('xash3d_fwgs')
 @pytest.mark.launch_config_system('halflife')
 @pytest.mark.launch_rom_source('/userdata/roms/halflife/valve.game')
-async def test_basedir_is_the_system_folder(
+async def test_rodir_is_the_system_folder(
     mocker: MockerFixture, launch_config: SystemConfig, launch_rom: Rom
 ) -> None:
     mocker.patch('batocera_launch.emulators.xash3d_fwgs.emulator._get_arch_suffix', return_value='_amd64')
     mocker.patch.object(Xash3dFwgs, '_maybe_init_config')
-    mocker.patch.object(Xash3dFwgs, '_maybe_init_save_dir')
 
     xash3d = Xash3dFwgs(config=launch_config, profiler=mocker.Mock())
     xash3d.rom = launch_rom
     command = await xash3d.configure()
 
-    assert command.env['XASH3D_BASEDIR'] == Path('/userdata/roms/halflife')
+    assert command.env['XASH3D_RODIR'] == Path('/userdata/roms/halflife')
+    assert command.env['XASH3D_BASEDIR'] == Path('/userdata/saves/xash3d_fwgs')
     assert command.args[command.args.index('-game') + 1] == 'valve'
 
 
@@ -58,7 +58,6 @@ _LIBS = Path('/usr/lib/xash3d/hlsdk')
 async def _configure(mocker: MockerFixture, launch_config: SystemConfig, launch_rom: Rom) -> Command:
     mocker.patch('batocera_launch.emulators.xash3d_fwgs.emulator._get_arch_suffix', return_value='_amd64')
     mocker.patch.object(Xash3dFwgs, '_maybe_init_config')
-    mocker.patch.object(Xash3dFwgs, '_maybe_init_save_dir')
 
     xash3d = Xash3dFwgs(config=launch_config, profiler=mocker.Mock())
     xash3d.rom = launch_rom
