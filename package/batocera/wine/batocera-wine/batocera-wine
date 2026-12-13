@@ -660,7 +660,7 @@ dxvk_install() {
     fi
 
     if [[ "${GXVK}" = 1 ]]; then
-        ln -sf "/usr/wine/dxvk/x32/"{glide.dll,glide2x.dll,glide3x.dll} "${DDRAW_DIR}" || return 1
+        rsync -a "/usr/wine/dxvk/x32/"{glide.dll,glide2x.dll,glide3x.dll} "${DDRAW_DIR}" || return 1
         # games like gta2 only offer glide with a 3dfx card reported through ddraw
         [[ "${D7VK}" = 1 ]] && export DXVK_CONFIG="${DXVK_CONFIG:+${DXVK_CONFIG}; }ddraw.glideCompatibilityMode = True"
     else
@@ -682,7 +682,7 @@ dxvk_install() {
         export WINEDLLOVERRIDES="${WINEDLLOVERRIDES};nvapi,nvapi64=n"
         # NVIDIA's NGX core for Wine, needed by games for DLSS
         if [[ -e "/usr/lib/nvidia/wine/nvngx.dll" && "${WINEARCH}" != "win32" ]]; then
-            ln -sf /usr/lib/nvidia/wine/{_nvngx.dll,nvngx.dll,nvngx_dlssg.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
+            rsync -a /usr/lib/nvidia/wine/{_nvngx.dll,nvngx.dll,nvngx_dlssg.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
         fi
     else
         export DXVK_ENABLE_NVAPI=0
@@ -796,9 +796,9 @@ createOrUpdatePrefix() {
 
     if [[ -f "${INF}" ]] && [[ "${STAMP}" != "${INF_TS}" ]]; then
         echo "${FUNCNAME[0]}: runner changed (${STAMP:-none} != ${INF_TS}), updating the prefix"
-        # our links are all recreated below
+        # only drop dangling links, the runner's own dll links are needed by wineboot
         find "${WINEPREFIX}/drive_c/windows/system32" "${WINEPREFIX}/drive_c/windows/syswow64" \
-            -maxdepth 1 -type l -delete 2>/dev/null
+            -maxdepth 1 -xtype l -delete 2>/dev/null
 
         geproton_libs_install "${WINEPREFIX}" || return 1
 
