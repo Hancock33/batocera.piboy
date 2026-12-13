@@ -190,6 +190,20 @@ class TestSquashfsFromAnOlderVersion:
         emulator._drop_local_build(emulator._repacked)
         assert not emulator.data_dir.exists()
 
+    async def test_rebuilds_a_build_from_before_the_release_marker(
+        self,
+        mock_run: AsyncMock,
+        game: str,
+        packed_launch_rom: Rom,
+        launch_config: MockSystemConfig,
+    ) -> None:
+        (packed_launch_rom / _BUILD_MARKER).write_text(json.dumps({'game': game, 'pc_kernel_version': '0x1'}))
+        emulator = _Harness(launch_config, packed_launch_rom)
+
+        assert await emulator._resolve_game() == game
+        assert mock_run.await_args_list[0].args[0] == _INSTALL_DIR / 'extractor'
+        assert emulator._repacked is not None
+
     async def test_a_failed_repack_still_plays_and_retries_without_rebuilding(
         self,
         mock_run: AsyncMock,
