@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 13, 2026
-VICE_VERSION = r46525
+VICE_VERSION = r46528
 VICE_SITE = $(call github,VICE-Team,svn-mirror,$(VICE_VERSION))
 VICE_LICENSE = GPL-2.0+
 VICE_LICENSE_FILES = vice/COPYING

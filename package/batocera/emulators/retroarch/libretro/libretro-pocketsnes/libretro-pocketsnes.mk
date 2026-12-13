@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 13, 2026
-LIBRETRO_POCKETSNES_VERSION = c7a8d29fa794d059875c527e31856ea49896b877
+LIBRETRO_POCKETSNES_VERSION = 9f57b7211edb45023d1a4fe58f7760a26a77fe78
 LIBRETRO_POCKETSNES_SITE = $(call github,libretro,snes9x2002,$(LIBRETRO_POCKETSNES_VERSION))
 LIBRETRO_POCKETSNES_LICENSE = Non-commercial
 LIBRETRO_POCKETSNES_EMULATOR_INFO = pocketsnes.libretro.core.yml
