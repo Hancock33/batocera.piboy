@@ -30,9 +30,12 @@ ifeq ($(BR2_PACKAGE_LIBICONV),y)
 MONO_SRC_DEPENDENCIES += libiconv
 endif
 
+ifeq ($(BR2_PACKAGE_LIBUNWIND),y)
+MONO_SRC_DEPENDENCIES += libunwind
+endif
+
 MONO_SRC_DEPENDENCIES += \
 	host-mono-src \
-	$(if $(BR2_PACKAGE_LIBUNWIND),libunwind) \
 	libatomic_ops
 
 ## Mono managed
