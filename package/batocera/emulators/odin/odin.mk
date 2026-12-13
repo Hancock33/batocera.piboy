@@ -8,10 +8,9 @@ ODIN_VERSION = v0.1.2
 ODIN_SITE = $(call github,Tovarichtch,Odin,$(ODIN_VERSION))
 ODIN_LICENSE = GPL-3.0+
 ODIN_LICENSE_FILES = LICENSE
-ODIN_EMULATOR_INFO = odin.emulator.yml
-
 ODIN_DEPENDENCIES = jansson sdl3 vulkan-headers xlib_libX11
 ODIN_DEPENDENCIES += host-glslang host-pkgconf
+ODIN_EMULATOR_INFO = odin.emulator.yml
 
 ODIN_CONF_OPTS = \
 	-DCMAKE_BUILD_TYPE= \

@@ -5,11 +5,10 @@
 ################################################################################
 # Version: Commits on Jun 07, 2026
 DESOLATED_VERSION = e5501815ca7181b52432c4620dcd48ed2fa62402
-DESOLATED_SITE = $(call github,dhewm,dhewm3-sdk,$(DESOLATED_VERSION))
 DESOLATED_BRANCH = desolated
+DESOLATED_SITE = $(call github,dhewm,dhewm3-sdk,$(DESOLATED_VERSION))
 DESOLATED_LICENSE = GPL-3.0
 DESOLATED_LICENSE_FILES = COPYING.txt
-
 DESOLATED_DEPENDENCIES = dhewm3
 
 define DESOLATED_INSTALL_TARGET_CMDS

@@ -7,13 +7,14 @@
 DUCKSTATION_VERSION = 33b5e8d02fa8bc620ee5a0aad2f69c9f5ea270e0
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
 DUCKSTATION_LICENSE = GPL-2.0
-DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
 DUCKSTATION_DEPENDENCIES += boost cpuinfo duckstation-common ecm ffmpeg fmt freetype harfbuzz
 DUCKSTATION_DEPENDENCIES += jpeg libbacktrace libcurl libdrm libevdev libpng libsoundtouch libxkbcommon
 DUCKSTATION_DEPENDENCIES += libzip noto-cjk-fonts plutosvg plutovg qt6base qt6svg qt6tools
 DUCKSTATION_DEPENDENCIES += sdl3 spirv-cross sqlite stenzek-shaderc webp zlib zstd
 DUCKSTATION_DEPENDENCIES += host-clang host-spirv-cross
 DUCKSTATION_EMULATOR_INFO = duckstation.duckstation.core.yml
+
+DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
 
 DUCKSTATION_CONF_OPTS += -DBUILD_SHARED_LIBS=FALSE
 DUCKSTATION_CONF_OPTS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON

@@ -11,6 +11,7 @@ LABWC_LICENSE_FILES = LICENSE
 LABWC_DEPENDENCIES = cairo libglib2 libinput libpng libsfdo libxkbcommon
 LABWC_DEPENDENCIES += libxml2 pango wayland wayland-protocols wlroots
 LABWC_DEPENDENCIES += host-pkgconf
+
 LABWC_CONF_OPTS = \
 	-Dman-pages=disabled \
 	-Dstatic_analyzer=disabled \

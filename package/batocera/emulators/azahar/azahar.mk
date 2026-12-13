@@ -9,9 +9,9 @@ AZAHAR_SITE = https://github.com/azahar-emu/azahar.git
 AZAHAR_SITE_METHOD = git
 AZAHAR_GIT_SUBMODULES = YES
 AZAHAR_LICENSE = GPL-2.0
-AZAHAR_SUPPORTS_IN_SOURCE_BUILD = NO
-
 AZAHAR_DEPENDENCIES += boost cubeb fdk-aac ffmpeg fmt openal sdl2
+
+AZAHAR_SUPPORTS_IN_SOURCE_BUILD = NO
 
 $(eval $(call register,azahar.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,graphics.azahar.emulator.yml))

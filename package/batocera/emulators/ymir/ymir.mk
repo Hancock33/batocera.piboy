@@ -22,13 +22,13 @@ YMIR_SITE_METHOD = git
 YMIR_GIT_SUBMODULES = YES
 YMIR_LICENSE = GPL-3.0
 YMIR_LICENSE_FILES = LICENSE
-YMIR_EMULATOR_INFO = ymir.emulator.yml
-YMIR_SUPPORTS_IN_SOURCE_BUILD = NO
-
 YMIR_DEPENDENCIES += cereal cxxopts date fmt json-for-modern-cpp libcurl lz4
 YMIR_DEPENDENCIES += miniz nghttp2 nghttp3 ngtcp2 openssl rtmidi
 YMIR_DEPENDENCIES += sdl3 semver tomlplusplus xxhash zlib zstd
 YMIR_DEPENDENCIES += host-pkgconf
+YMIR_EMULATOR_INFO = ymir.emulator.yml
+
+YMIR_SUPPORTS_IN_SOURCE_BUILD = NO
 
 YMIR_CONF_OPTS += -DYmir_DEV_BUILD=OFF
 YMIR_CONF_OPTS += -DYmir_ENABLE_DEVLOG=OFF

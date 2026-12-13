@@ -5,11 +5,12 @@
 ################################################################################
 # Version: Commits on Dec 12, 2026
 NBLOOD_VERSION = r14397
-NBLOOD_SITE = $(call github,NBlood,NBlood,$(NBLOOD_VERSION))
 NBLOOD_SOURCE = $(NBLOOD_VERSION).tar.gz
-NBLOOD_EMULATOR_INFO = nblood.emulator.yml
-NBLOOD_DEPENDENCIES = flac libvpx sdl2
+NBLOOD_SITE = $(call github,NBlood,NBlood,$(NBLOOD_VERSION))
 NBLOOD_LICENSE = GPL-3.0
+NBLOOD_DEPENDENCIES = flac libvpx sdl2
+NBLOOD_EMULATOR_INFO = nblood.emulator.yml
+
 NBLOOD_VC_REV = "$(shell echo $(NBLOOD_VERSION) | cut -c 1-7)"
 
 NBLOOD_BUILD_ARGS += HAVE_GTK2=0

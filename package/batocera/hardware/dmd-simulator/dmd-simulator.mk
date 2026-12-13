@@ -6,8 +6,9 @@
 # Version: Commits on Jun 09, 2026
 DMD_SIMULATOR_VERSION = d8f2e29693e2f9d3d048bf8fd6b241e58d115fa0
 DMD_SIMULATOR_SITE = $(call github,batocera-linux,dmd-simulator,$(DMD_SIMULATOR_VERSION))
-DMD_SIMULATOR_SETUP_TYPE = pep517
 DMD_SIMULATOR_DEPENDENCIES = host-python-hatchling
+
+DMD_SIMULATOR_SETUP_TYPE = pep517
 
 define DMD_SIMULATOR_DMD_PLAY_SYMLINK
 	ln -sf dmd-play-python $(TARGET_DIR)/usr/bin/dmd-play

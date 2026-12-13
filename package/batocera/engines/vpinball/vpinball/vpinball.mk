@@ -8,13 +8,13 @@ VPINBALL_VERSION = 5d29c2989ffd965390d79b289bf8607bce76441b
 VPINBALL_SITE = $(call github,vpinball,vpinball,$(VPINBALL_VERSION))
 VPINBALL_LICENSE = GPL-3.0+
 VPINBALL_LICENSE_FILES = LICENSE
-VPINBALL_SUPPORTS_IN_SOURCE_BUILD = NO
-VPINBALL_EMULATOR_INFO = vpinball.emulator.yml
-
 VPINBALL_DEPENDENCIES = bgfx ffmpeg libaltsound libdmdutil libdof libfreeimage libmysofa
 VPINBALL_DEPENDENCIES += libogg libpinmame libpupdmd libserum libspatialaudio libvni libwinevbs
 VPINBALL_DEPENDENCIES += openxr-sdk opus opusfile sdl3 sdl3_image sdl3_ttf zlib
 VPINBALL_DEPENDENCIES += host-bgfx
+VPINBALL_EMULATOR_INFO = vpinball.emulator.yml
+
+VPINBALL_SUPPORTS_IN_SOURCE_BUILD = NO
 
 VPINBALL_CONF_OPTS += $(VPINBALL_COMMON_CONF_OPTS)
 VPINBALL_CONF_OPTS += -DRENDERER=BGFX

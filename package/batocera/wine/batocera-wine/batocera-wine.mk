@@ -5,8 +5,8 @@
 ################################################################################
 
 BATOCERA_WINE_VERSION = 1.5
-BATOCERA_WINE_LICENSE = GPL
 BATOCERA_WINE_SOURCE =
+BATOCERA_WINE_LICENSE = GPL
 BATOCERA_WINE_DEPENDENCIES = wine-x86
 
 define BATOCERA_WINE_INSTALL_TARGET_CMDS

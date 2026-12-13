@@ -10,6 +10,7 @@ UZDOOM_SITE_METHOD = git
 UZDOOM_LICENSE = GPL-3.0
 UZDOOM_DEPENDENCIES = bzip2 fluidsynth libvpx openal sdl2 webp zmusic
 UZDOOM_DEPENDENCIES += host-uzdoom
+
 UZDOOM_SUPPORTS_IN_SOURCE_BUILD = NO
 $(eval $(call register,uzdoom.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,x86.uzdoom.emulator.yml))

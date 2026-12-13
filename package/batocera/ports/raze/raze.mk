@@ -9,8 +9,9 @@ RAZE_SITE = $(call github,ZDoom,Raze,$(RAZE_VERSION))
 RAZE_LICENSE = GPL-2.0
 RAZE_DEPENDENCIES = bzip2 fluidsynth libvpx openal sdl2 webp zmusic
 RAZE_DEPENDENCIES += host-raze
-RAZE_SUPPORTS_IN_SOURCE_BUILD = NO
 RAZE_EMULATOR_INFO = raze.emulator.yml
+
+RAZE_SUPPORTS_IN_SOURCE_BUILD = NO
 
 # We need the tools from the host package to build the target package
 HOST_RAZE_DEPENDENCIES = bzip2 zlib

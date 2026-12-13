@@ -12,6 +12,7 @@ BATOCERA_EMULATIONSTATION_LICENSE = MIT, Apache-2.0
 BATOCERA_EMULATIONSTATION_DEPENDENCIES = alsa-lib batocera-es-system freetype libcurl libfreeimage libfribidi
 BATOCERA_EMULATIONSTATION_DEPENDENCIES += pugixml rapidjson sdl2 sdl2_mixer vlc
 BATOCERA_EMULATIONSTATION_DEPENDENCIES += host-gettext
+
 BATOCERA_EMULATIONSTATION_INSTALL_IMAGES = YES
 
 # Debug build settings + install in staging

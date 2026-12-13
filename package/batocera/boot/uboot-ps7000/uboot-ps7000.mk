@@ -7,10 +7,10 @@
 UBOOT_PS7000_VERSION = e2c76fb6b0f89c5385273b3a83fbd2ce16903396
 UBOOT_PS7000_SITE = $(call github,rk3128-cfw,caesar-u-boot,$(UBOOT_PS7000_VERSION))
 UBOOT_PS7000_LICENSE = GPL-2.0
+UBOOT_PS7000_DEPENDENCIES = host-batocera-rkbin
+
 UBOOT_PS7000_BOOT_SRC = idbloader.img uboot.img:uboot-ps7000.img trust.img
 UBOOT_PS7000_BINARIES_SUBDIR =
-
-UBOOT_PS7000_DEPENDENCIES = host-batocera-rkbin
 
 define UBOOT_PS7000_BUILD_CMDS
 	# FIXME: there should be a better way to build

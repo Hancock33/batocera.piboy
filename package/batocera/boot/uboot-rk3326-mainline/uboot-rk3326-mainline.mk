@@ -5,13 +5,13 @@
 ################################################################################
 # Version: Commits on Oct 05, 2026
 UBOOT_RK3326_MAINLINE_VERSION = 2026.10
-UBOOT_RK3326_MAINLINE_SITE = https://u-boot.osuosl.org
 UBOOT_RK3326_MAINLINE_SOURCE = u-boot-$(UBOOT_RK3326_MAINLINE_VERSION).tar.bz2
+UBOOT_RK3326_MAINLINE_SITE = https://u-boot.osuosl.org
 UBOOT_RK3326_MAINLINE_LICENSE = GPL-2.0+
 UBOOT_RK3326_MAINLINE_LICENSE_FILES = Licenses/README
-UBOOT_RK3326_MAINLINE_INSTALL_IMAGES = YES
-
 UBOOT_RK3326_MAINLINE_DEPENDENCIES = host-batocera-rkbin host-bison host-flex host-openssl host-pkgconf
+
+UBOOT_RK3326_MAINLINE_INSTALL_IMAGES = YES
 
 UBOOT_RK3326_MAINLINE_DDR_BIN = $(BATOCERA_RKBIN_DIR)/bin/rk33/rk3326_ddr_333MHz_v2.11.bin
 UBOOT_RK3326_MAINLINE_MINILOADER = $(BATOCERA_RKBIN_DIR)/bin/rk33/rk3326_miniloader_v1.40.bin

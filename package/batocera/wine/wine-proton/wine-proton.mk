@@ -8,6 +8,7 @@ WINE_PROTON_VERSION = cachyos-11.0-20261203-proton-dev
 WINE_PROTON_SITE = $(call github,CachyOS,wine-cachyos,$(WINE_PROTON_VERSION))
 WINE_PROTON_LICENSE = LGPL-2.1+
 WINE_PROTON_LICENSE_FILES = COPYING.LIB LICENSE
+
 WINE_PROTON_SELINUX_MODULES = wine
 # the wine-mono version this Proton asks for, it also runs fine on the newer system one
 # check dlls/appwiz.cpl/addons.c

@@ -5,9 +5,8 @@
 ################################################################################
 
 BATOCERA_BACKGLASS_VERSION = 1.0
-BATOCERA_BACKGLASS_LICENSE = GPL
 BATOCERA_BACKGLASS_SOURCE =
-
+BATOCERA_BACKGLASS_LICENSE = GPL
 BATOCERA_BACKGLASS_DEPENDENCIES = dejavu libcurl noto-cjk-fonts openssl sdl2 sdl2_image sdl2_ttf
 
 ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)

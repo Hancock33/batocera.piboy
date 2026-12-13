@@ -5,11 +5,10 @@
 ################################################################################
 # Version: Commits on Dec 03, 2026
 ODIN_BEZELS_VERSION = v0.1.2
-ODIN_BEZELS_SITE = https://github.com/Tovarichtch/Odin/releases/download/$(ODIN_BEZELS_VERSION)
 ODIN_BEZELS_SOURCE = Odin-Artwork.zip
+ODIN_BEZELS_SITE = https://github.com/Tovarichtch/Odin/releases/download/$(ODIN_BEZELS_VERSION)
 ODIN_BEZELS_LICENSE = PROPRIETARY
 ODIN_BEZELS_LICENSE_FILES = artwork/NOTICE.txt
-
 ODIN_BEZELS_DEPENDENCIES = odin
 
 define ODIN_BEZELS_EXTRACT_CMDS

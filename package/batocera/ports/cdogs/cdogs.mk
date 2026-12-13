@@ -6,9 +6,10 @@
 # Version: Commits on Oct 16, 2026
 CDOGS_VERSION = 2.5.0
 CDOGS_SITE = $(call github,cxong,cdogs-sdl,$(CDOGS_VERSION))
-CDOGS_DEPENDENCIES = enet sdl2 sdl2_image sdl2_mixer
 CDOGS_LICENSE = GPL-2.0
+CDOGS_DEPENDENCIES = enet sdl2 sdl2_image sdl2_mixer
 CDOGS_EMULATOR_INFO = cdogs.emulator.yml
+
 CDOGS_SUPPORTS_IN_SOURCE_BUILD = NO
 
 define CDOGS_FIX_SDL2MAIN

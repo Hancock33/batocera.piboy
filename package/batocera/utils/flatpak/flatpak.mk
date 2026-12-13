@@ -9,12 +9,11 @@ FLATPAK_SOURCE = flatpak-$(FLATPAK_VERSION).tar.xz
 FLATPAK_SITE = https://github.com/flatpak/flatpak/releases/download/$(FLATPAK_VERSION)
 FLATPAK_LICENSE = LGPL-2.1+
 FLATPAK_LICENSE_FILES = COPYING
-FLATPAK_EMULATOR_INFO = flatpak.emulator.yml
-
 FLATPAK_DEPENDENCIES += adwaita-icon-theme adwaita-icon-theme-light appstream bubblewrap gdk-pixbuf glib-networking hicolor-icon-theme
 FLATPAK_DEPENDENCIES += json-glib libarchive libcap libcurl libfuse3 libglib2 libgpgme
 FLATPAK_DEPENDENCIES += libostree libseccomp libsoup3 libxml2 polkit xdg-dbus-proxy
 FLATPAK_DEPENDENCIES += host-bison host-pkgconf host-python-pyparsing
+FLATPAK_EMULATOR_INFO = flatpak.emulator.yml
 
 FLATPAK_CONF_OPTS += -Dsystem_install_dir=/userdata/saves/flatpak/binaries
 FLATPAK_CONF_OPTS += -Drun_media_dir=/media

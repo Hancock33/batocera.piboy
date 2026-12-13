@@ -5,8 +5,8 @@
 ################################################################################
 
 STEAMDECKGUN_VERSION = 1.0
-STEAMDECKGUN_LICENSE = GPL
 STEAMDECKGUN_SOURCE =
+STEAMDECKGUN_LICENSE = GPL
 
 define STEAMDECKGUN_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(STEAMDECKGUN_PKGDIR)/99-steamdeckgun.rules $(TARGET_DIR)/etc/udev/rules.d/99-steamdeckgun.rules

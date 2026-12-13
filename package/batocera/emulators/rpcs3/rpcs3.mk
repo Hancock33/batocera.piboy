@@ -9,15 +9,15 @@ RPCS3_SITE = https://github.com/RPCS3/rpcs3.git
 RPCS3_SITE_METHOD = git
 RPCS3_GIT_SUBMODULES = YES
 RPCS3_LICENSE = GPL-2.0
-RPCS3_SUPPORTS_IN_SOURCE_BUILD = NO
-
-RPCS3_TRANSLATIONS_VERSION = release-43834886536-65
-RPCS3_EXTRA_DOWNLOADS = https://github.com/RPCS3/rpcs3_translations/archive/refs/tags/$(RPCS3_TRANSLATIONS_VERSION).tar.gz
-
 RPCS3_DEPENDENCIES += alsa-lib cubeb faudio ffmpeg libcurl libevdev libglew libglu
 RPCS3_DEPENDENCIES += libpng libusb llvm mesa3d openal protobuf pugixml
 RPCS3_DEPENDENCIES += qt6base qt6multimedia qt6svg rtmidi sdl3 zlib zstd
 RPCS3_EMULATOR_INFO = rpcs3.emulator.yml
+
+RPCS3_SUPPORTS_IN_SOURCE_BUILD = NO
+
+RPCS3_TRANSLATIONS_VERSION = release-43834886536-65
+RPCS3_EXTRA_DOWNLOADS = https://github.com/RPCS3/rpcs3_translations/archive/refs/tags/$(RPCS3_TRANSLATIONS_VERSION).tar.gz
 
 RPCS3_CONF_OPTS += -DBUILD_LLVM=OFF
 RPCS3_CONF_OPTS += -DBUILD_RPCS3_TESTS=OFF

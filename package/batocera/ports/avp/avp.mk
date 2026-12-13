@@ -6,9 +6,10 @@
 # Version: Commits on Nov 09, 2026
 AVP_VERSION = 3492a6823b5889c29bd769ba45d82008d6593a18
 AVP_SITE = $(call github,atsb,NakedAVP,$(AVP_VERSION))
-AVP_EMULATOR_INFO = avp.emulator.yml
-AVP_DEPENDENCIES = sdl3 sdl3_mixer
 AVP_LICENSE = GPL-2.0
+AVP_DEPENDENCIES = sdl3 sdl3_mixer
+AVP_EMULATOR_INFO = avp.emulator.yml
+
 AVP_SUPPORTS_IN_SOURCE_BUILD = NO
 
 AVP_CONF_OPTS += -DCMAKE_C_FLAGS="$(TARGET_CFLAGS) -Wno-implicit-function-declaration"

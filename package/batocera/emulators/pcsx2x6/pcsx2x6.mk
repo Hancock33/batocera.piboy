@@ -5,24 +5,24 @@
 ################################################################################
 # Version: Commits on Dec 12, 2026
 PCSX2X6_VERSION = v0.3.0
-PCSX2X6_HASH = 64f063a6351549b0de9c97971636b23360dbcdab
+PCSX2X6_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2X6_VERSION)))
 PCSX2X6_SITE = https://github.com/PS2Homebrew-arcade/pcsx2x6.git
 PCSX2X6_SITE_METHOD = git
 PCSX2X6_GIT_SUBMODULES = YES
 PCSX2X6_LICENSE = GPL-3.0
 PCSX2X6_LICENSE_FILES = COPYING.GPLv3
-PCSX2X6_SUPPORTS_IN_SOURCE_BUILD = NO
-PCSX2X6_EMULATOR_INFO = pcsx2x6.emulator.yml
-
-PCSX2X6_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2X6_VERSION)))
-PCSX2X6_GIT_TAG_HI = $(word 1,$(PCSX2X6_VERSION_PARTS))
-PCSX2X6_GIT_TAG_MID = $(word 2,$(PCSX2X6_VERSION_PARTS))
-PCSX2X6_GIT_TAG_LO = $(word 3,$(PCSX2X6_VERSION_PARTS))
-
 PCSX2X6_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
 PCSX2X6_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
 PCSX2X6_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
 PCSX2X6_DEPENDENCIES += host-clang
+PCSX2X6_EMULATOR_INFO = pcsx2x6.emulator.yml
+
+PCSX2X6_HASH = 64f063a6351549b0de9c97971636b23360dbcdab
+PCSX2X6_SUPPORTS_IN_SOURCE_BUILD = NO
+
+PCSX2X6_GIT_TAG_HI = $(word 1,$(PCSX2X6_VERSION_PARTS))
+PCSX2X6_GIT_TAG_MID = $(word 2,$(PCSX2X6_VERSION_PARTS))
+PCSX2X6_GIT_TAG_LO = $(word 3,$(PCSX2X6_VERSION_PARTS))
 
 # The bundled cubeb enables its ALSA and PulseAudio backends when the headers exist
 ifeq ($(BR2_PACKAGE_ALSA_LIB),y)

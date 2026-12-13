@@ -8,10 +8,9 @@ SCUMMVM_VERSION = v2026.4.0
 SCUMMVM_SITE = $(call github,scummvm,scummvm,$(SCUMMVM_VERSION))
 SCUMMVM_LICENSE = GPL-2.0+
 SCUMMVM_LICENSE_FILES = COPYING
-SCUMMVM_EMULATOR_INFO = scummvm.emulator.yml
-
 SCUMMVM_DEPENDENCIES += faad2 flac fluidsynth freetype jpeg libmad
 SCUMMVM_DEPENDENCIES += libmpeg2 libogg libpng libtheora sdl3 zlib
+SCUMMVM_EMULATOR_INFO = scummvm.emulator.yml
 
 # Not an autoconf script: it only knows its own options, so the generic
 # autotools configure step can't be used.

@@ -5,8 +5,8 @@
 ################################################################################
 
 BATOCERA_NFC_VERSION = 1.0
-BATOCERA_NFC_LICENSE = GPL
 BATOCERA_NFC_SOURCE =
+BATOCERA_NFC_LICENSE = GPL
 
 define BATOCERA_NFC_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(BATOCERA_NFC_PKGDIR)/batocera-nfc.py $(TARGET_DIR)/usr/bin/batocera-nfc

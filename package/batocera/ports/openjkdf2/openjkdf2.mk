@@ -20,14 +20,14 @@ OPENJKDF2_VERSION = 08ebbaa0e5b0c25f57972802c9965fd0e89f379c
 OPENJKDF2_SITE = https://github.com/shinyquagsire23/OpenJKDF2.git
 OPENJKDF2_SITE_METHOD = git
 OPENJKDF2_GIT_SUBMODULES = YES
-OPENJKDF2_SUPPORTS_IN_SOURCE_BUILD = NO
 OPENJKDF2_LICENSE = GPL-2.0, MIT
 OPENJKDF2_LICENSE_FILES = LICENSE.txt
-OPENJKDF2_EMULATOR_INFO = openjkdf2.emulator.yml
-
 OPENJKDF2_DEPENDENCIES += gamenetworkingsockets libcurl libfreeglut libglew libgtk3 libpng openal
 OPENJKDF2_DEPENDENCIES += physfs protobuf python3 sdl2 sdl2_mixer zlib
 OPENJKDF2_DEPENDENCIES += host-clang host-python-cog
+OPENJKDF2_EMULATOR_INFO = openjkdf2.emulator.yml
+
+OPENJKDF2_SUPPORTS_IN_SOURCE_BUILD = NO
 
 OPENJKDF2_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 OPENJKDF2_CONF_OPTS += -DCMAKE_EXE_LINKER_FLAGS="-Wl,-O1,--as-needed -fuse-ld=mold -lm -lstdc++"

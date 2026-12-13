@@ -9,13 +9,13 @@ EDEN_SITE = https://git.eden-emu.dev/eden-emu/eden
 EDEN_SITE_METHOD = git
 EDEN_LICENSE = GPL-3.0+
 EDEN_LICENSE_FILES = LICENSE.txt
-EDEN_EMULATOR_INFO = eden.emulator.yml
-EDEN_SUPPORTS_IN_SOURCE_BUILD = NO
-
 EDEN_DEPENDENCIES += boost cubeb enet ffmpeg libusb lz4
 EDEN_DEPENDENCIES += openssl opus qt6base qt6charts sdl3 spirv-headers
 EDEN_DEPENDENCIES += vulkan-headers vulkan-loader vulkan-utility-libraries zlib zstd
 EDEN_DEPENDENCIES += host-glslang
+EDEN_EMULATOR_INFO = eden.emulator.yml
+
+EDEN_SUPPORTS_IN_SOURCE_BUILD = NO
 
 EDEN_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 EDEN_CONF_OPTS += -DENABLE_QT_TRANSLATION=OFF

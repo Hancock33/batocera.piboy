@@ -6,10 +6,11 @@
 # Version: Commits on Nov 07, 2026
 SDLPOP_VERSION = f7be2e939375d369d26e1d10bcdd5ca74d3002a2
 SDLPOP_SITE = $(call github,NagyD,SDLPoP,$(SDLPOP_VERSION))
-SDLPOP_SUBDIR = src
 SDLPOP_LICENSE = GPL-3.0
 SDLPOP_DEPENDENCIES = sdl2 sdl2_image
 SDLPOP_EMULATOR_INFO = sdlpop.emulator.yml
+
+SDLPOP_SUBDIR = src
 
 define SDLPOP_INSTALL_TARGET_CMDS
 	mkdir -p $(TARGET_DIR)/usr/share/SDLPoP

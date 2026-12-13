@@ -9,9 +9,9 @@ HLSDK_XASH3D_BRANCH = mobile_hacks
 HLSDK_XASH3D_SITE = https://github.com/FWGS/hlsdk-portable.git
 HLSDK_XASH3D_SITE_METHOD = git
 HLSDK_XASH3D_GIT_SUBMODULES = YES
-HLSDK_XASH3D_DEPENDENCIES = libsodium sdl2 sdl2_image sdl2_mixer sdl2_ttf
 HLSDK_XASH3D_LICENSE = Half Life 1 SDK LICENSE, BSD-3-Clause (freevgui)
 HLSDK_XASH3D_LICENSE_FILES = LICENSE freevgui/LICENSE
+HLSDK_XASH3D_DEPENDENCIES = libsodium sdl2 sdl2_image sdl2_mixer sdl2_ttf
 
 ifeq ($(BR2_ARCH_IS_64),y)
 HLSDK_XASH3D_CONF_OPTS += -D64BIT=ON

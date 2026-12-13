@@ -5,8 +5,8 @@
 ################################################################################
 
 GUN4IR_GUNS_VERSION = 1
-GUN4IR_GUNS_LICENSE = GPL
 GUN4IR_GUNS_SOURCE =
+GUN4IR_GUNS_LICENSE = GPL
 
 define GUN4IR_GUNS_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(GUN4IR_GUNS_PKGDIR)/99-gun4ir.rules $(TARGET_DIR)/etc/udev/rules.d/99-gun4ir.rules

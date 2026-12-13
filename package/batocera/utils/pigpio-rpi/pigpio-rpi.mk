@@ -8,6 +8,7 @@ PIGPIO_RPI_VERSION = v79
 PIGPIO_RPI_SITE = $(call github,joan2937,pigpio,$(PIGPIO_RPI_VERSION))
 PIGPIO_RPI_LICENSE = Unlicense
 PIGPIO_RPI_LICENSE_FILES = UNLICENCE
+
 PIGPIO_RPI_INSTALL_STAGING = YES
 
 # GCC 15 defaults to `-std=gnu23` which breaks compilation

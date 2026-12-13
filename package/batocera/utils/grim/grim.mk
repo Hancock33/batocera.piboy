@@ -8,7 +8,6 @@ GRIM_VERSION = 1.4.1
 GRIM_SITE = https://git.sr.ht/~emersion/grim/refs/download/v$(GRIM_VERSION)
 GRIM_LICENSE = MIT
 GRIM_LICENSE_FILES = LICENSE
-
 GRIM_DEPENDENCIES = libpng pixman
 
 ifeq ($(BR2_PACKAGE_WAYLAND),y)

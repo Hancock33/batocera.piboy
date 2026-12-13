@@ -5,8 +5,8 @@
 ################################################################################
 
 BATOCERA_TEST_VERSION = 1
-BATOCERA_TEST_LICENSE = GPL
 BATOCERA_TEST_SOURCE =
+BATOCERA_TEST_LICENSE = GPL
 BATOCERA_TEST_DEPENDENCIES = python-requests
 
 define BATOCERA_TEST_INSTALL_TARGET_CMDS

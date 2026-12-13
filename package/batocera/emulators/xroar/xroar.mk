@@ -8,9 +8,8 @@ XROAR_VERSION = 1.13.1
 XROAR_SITE = https://www.6809.org.uk/xroar/dl
 XROAR_LICENSE = GPL-3.0
 XROAR_LICENSE_FILES = COPYING.GPL
-XROAR_EMULATOR_INFO = xroar.emulator.yml
-
 XROAR_DEPENDENCIES = alsa-lib libevdev libpng sdl2 sdl2_image zlib
+XROAR_EMULATOR_INFO = xroar.emulator.yml
 
 # supported systems
 XROAR_CONF_OPTS += --enable-dragon

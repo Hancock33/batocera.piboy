@@ -6,10 +6,10 @@
 # Version: Commits on Dec 31, 2025
 HURRICAN_VERSION = 0d91d1f2d40f38d21e7f41afc01369ee55649fb6
 HURRICAN_SITE = https://github.com/HurricanGame/Hurrican.git
-HURRICAN_DEPENDENCIES = libepoxy libopenmpt sdl2 sdl2_image sdl2_mixer
 HURRICAN_SITE_METHOD = git
 HURRICAN_GIT_SUBMODULES = YES
 HURRICAN_LICENSE = GPL-2.0
+HURRICAN_DEPENDENCIES = libepoxy libopenmpt sdl2 sdl2_image sdl2_mixer
 HURRICAN_EMULATOR_INFO = hurrican.emulator.yml
 
 HURRICAN_SUPPORTS_IN_SOURCE_BUILD = NO

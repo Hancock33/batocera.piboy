@@ -6,10 +6,11 @@
 # Version: Commits on Oct 16, 2025
 NTFS_PLUS_VERSION = 1.0.0
 NTFS_PLUS_SITE = $(call github,ntfsprogs-plus,ntfsprogs-plus,$(NTFS_PLUS_VERSION))
-NTFS_PLUS_CONF_OPTS = --disable-ldconfig
-NTFS_PLUS_DEPENDENCIES = host-pkgconf
 NTFS_PLUS_LICENSE = GPL-2.0+, LGPL-2.0+
 NTFS_PLUS_LICENSE_FILES = COPYING COPYING.LIB
+NTFS_PLUS_DEPENDENCIES = host-pkgconf
+
+NTFS_PLUS_CONF_OPTS = --disable-ldconfig
 NTFS_PLUS_AUTORECONF = YES
 
 ifeq ($(BR2_PACKAGE_LIBFUSE),y)

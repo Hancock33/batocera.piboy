@@ -5,14 +5,14 @@
 ################################################################################
 # Version: Commits on Oct 05, 2026
 UBOOT_RK356X_VERSION = 2026.10
-UBOOT_RK356X_SITE = https://u-boot.osuosl.org
 UBOOT_RK356X_SOURCE = u-boot-$(UBOOT_RK356X_VERSION).tar.bz2
+UBOOT_RK356X_SITE = https://u-boot.osuosl.org
 UBOOT_RK356X_LICENSE = GPL-2.0+
 UBOOT_RK356X_LICENSE_FILES = Licenses/README
-UBOOT_RK356X_INSTALL_IMAGES = YES
-
 UBOOT_RK356X_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
 UBOOT_RK356X_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
+
+UBOOT_RK356X_INSTALL_IMAGES = YES
 
 # RK356x Specific BL31 Path
 UBOOT_RK356X_BL31 = $(BATOCERA_RKBIN_DIR)/bin/rk35/rk3568_bl31_v1.46.elf

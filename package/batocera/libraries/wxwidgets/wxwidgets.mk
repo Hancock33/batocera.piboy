@@ -6,12 +6,12 @@
 # Version: Commits on Dec 12, 2026
 WXWIDGETS_VERSION = v3.4.0
 WXWIDGETS_SITE = https://github.com/wxWidgets/wxWidgets
-WXWIDGETS_DEPENDENCIES = gdk-pixbuf jpeg libglu libgtk3 libpng zlib
-WXWIDGETS_DEPENDENCIES += host-libgtk3
 WXWIDGETS_SITE_METHOD = git
 WXWIDGETS_GIT_SUBMODULES = YES
 WXWIDGETS_LICENSE = wxWindows
 WXWIDGETS_LICENSE_FILES = docs/licence.txt docs/lgpl.txt
+WXWIDGETS_DEPENDENCIES = gdk-pixbuf jpeg libglu libgtk3 libpng zlib
+WXWIDGETS_DEPENDENCIES += host-libgtk3
 
 WXWIDGETS_SUPPORTS_IN_SOURCE_BUILD = NO
 WXWIDGETS_INSTALL_STAGING = YES

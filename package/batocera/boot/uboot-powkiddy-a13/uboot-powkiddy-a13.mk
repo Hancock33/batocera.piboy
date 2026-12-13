@@ -7,10 +7,10 @@
 UBOOT_POWKIDDY_A13_VERSION = powkiddy-a13
 UBOOT_POWKIDDY_A13_SITE = $(call github,alpgarcia,caesar-u-boot,$(UBOOT_POWKIDDY_A13_VERSION))
 UBOOT_POWKIDDY_A13_LICENSE = GPL-2.0
+UBOOT_POWKIDDY_A13_DEPENDENCIES = host-batocera-rkbin
+
 UBOOT_POWKIDDY_A13_BOOT_SRC = idbloader.img uboot.img:uboot-powkiddy-a13.img trust.img
 UBOOT_POWKIDDY_A13_BINARIES_SUBDIR =
-
-UBOOT_POWKIDDY_A13_DEPENDENCIES = host-batocera-rkbin
 
 define UBOOT_POWKIDDY_A13_BUILD_CMDS
 	# FIXME: there should be a better way to build

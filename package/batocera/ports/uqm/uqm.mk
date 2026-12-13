@@ -9,8 +9,9 @@ UQM_SITE = https://git.code.sf.net/p/sc2/uqm
 UQM_SITE_METHOD = git
 UQM_LICENSE = GPL-2.0+
 UQM_DEPENDENCIES = libpng libvorbis libzip sdl2
-UQM_SUBDIR = sc2
 UQM_EMULATOR_INFO = uqm.emulator.yml
+
+UQM_SUBDIR = sc2
 
 define UQM_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(@D)/sc2/src/urquan -D $(TARGET_DIR)/usr/bin/urquan

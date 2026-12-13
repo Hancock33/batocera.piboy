@@ -5,8 +5,8 @@
 ################################################################################
 
 BATOCERA_AUDIO_VERSION = 6.11
-BATOCERA_AUDIO_LICENSE = GPL
 BATOCERA_AUDIO_SOURCE =
+BATOCERA_AUDIO_LICENSE = GPL
 
 # this one is important because the package erase the default pipewire config files, so it must be built after it
 BATOCERA_AUDIO_DEPENDENCIES = alsa-ucm-conf pipewire wireplumber

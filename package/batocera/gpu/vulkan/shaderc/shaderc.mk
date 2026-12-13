@@ -9,6 +9,7 @@ SHADERC_SITE = $(call github,google,shaderc,$(SHADERC_VERSION))
 SHADERC_LICENSE = Apache-2.0
 SHADERC_LICENSE_FILES = LICENSE
 SHADERC_DEPENDENCIES = glslang spirv-tools vulkan-headers vulkan-loader
+
 SHADERC_INSTALL_STAGING = YES
 SHADERC_SUPPORTS_IN_SOURCE_BUILD = NO
 

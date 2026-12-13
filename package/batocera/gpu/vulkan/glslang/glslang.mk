@@ -9,6 +9,7 @@ GLSLANG_SITE = $(call github,KhronosGroup,glslang,$(GLSLANG_VERSION))
 GLSLANG_LICENSE = BSD-3-Clause, BSD-2-Clause, MIT, Apache-2.0, GPL-3.0+ with Bison exception
 GLSLANG_LICENSE_FILES = LICENSE.txt
 GLSLANG_DEPENDENCIES = spirv-tools vulkan-headers vulkan-loader
+
 GLSLANG_INSTALL_STAGING = YES
 GLSLANG_SUPPORTS_IN_SOURCE_BUILD = NO
 

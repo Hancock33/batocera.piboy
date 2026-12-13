@@ -5,24 +5,24 @@
 ################################################################################
 # Version: Commits on Dec 11, 2026
 PCSX2_VERSION = v2.9.226
-PCSX2_HASH = cf68d519363259a07ac114a8aecb4bf9080fcd50
+PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
 PCSX2_SITE = https://github.com/pcsx2/pcsx2.git
 PCSX2_SITE_METHOD = git
 PCSX2_GIT_SUBMODULES = YES
 PCSX2_LICENSE = GPL-3.0
 PCSX2_LICENSE_FILES = COPYING.GPLv3
-PCSX2_SUPPORTS_IN_SOURCE_BUILD = NO
-PCSX2_EMULATOR_INFO = pcsx2.emulator.yml
-
-PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
-PCSX2_GIT_TAG_HI = $(word 1,$(PCSX2_VERSION_PARTS))
-PCSX2_GIT_TAG_MID = $(word 2,$(PCSX2_VERSION_PARTS))
-PCSX2_GIT_TAG_LO = $(word 3,$(PCSX2_VERSION_PARTS))
-
 PCSX2_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
 PCSX2_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
 PCSX2_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
 PCSX2_DEPENDENCIES += host-clang
+PCSX2_EMULATOR_INFO = pcsx2.emulator.yml
+
+PCSX2_HASH = cf68d519363259a07ac114a8aecb4bf9080fcd50
+PCSX2_SUPPORTS_IN_SOURCE_BUILD = NO
+
+PCSX2_GIT_TAG_HI = $(word 1,$(PCSX2_VERSION_PARTS))
+PCSX2_GIT_TAG_MID = $(word 2,$(PCSX2_VERSION_PARTS))
+PCSX2_GIT_TAG_LO = $(word 3,$(PCSX2_VERSION_PARTS))
 
 # The bundled cubeb enables its ALSA and PulseAudio backends when the headers exist
 ifeq ($(BR2_PACKAGE_ALSA_LIB),y)
