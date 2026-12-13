@@ -12,9 +12,9 @@ BATOCERA_SHADERS_DEPENDENCIES = common-shaders glsl-shaders slang-shaders
 BATOCERA_SHADERS_DIRIN = $(BATOCERA_SHADERS_PKGDIR)/configs
 
 ifeq ($(BATOCERA_GPU),x86)
-    BATOCERA_SHADERS_SETS = sharp-bilinear-simple retro scanlines enhanced curvature zfast flatten-glow xbr mega-bezel mega-bezel-lite mega-bezel-ultralite
+BATOCERA_SHADERS_SETS = sharp-bilinear-simple retro scanlines enhanced curvature zfast flatten-glow xbr mega-bezel mega-bezel-lite mega-bezel-ultralite
 else
-    BATOCERA_SHADERS_SETS = sharp-bilinear-simple retro scanlines enhanced curvature zfast flatten-glow xbr
+BATOCERA_SHADERS_SETS = sharp-bilinear-simple retro scanlines enhanced curvature zfast flatten-glow xbr
 endif
 
 define BATOCERA_SHADERS_INSTALL_TARGET_CMDS

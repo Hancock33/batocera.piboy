@@ -19,25 +19,25 @@ XASH3D_FWGS_CONF_OPTS += --sdl2=$(STAGING_DIR)/usr
 XASH3D_FWGS_CONF_OPTS += --disable-menu-changegame
 
 ifeq ($(BR2_ARCH_IS_64),y)
-    XASH3D_FWGS_CONF_OPTS += --64bits
+XASH3D_FWGS_CONF_OPTS += --64bits
 endif
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
 # Batocera - SBC prefer GLES
-    ifneq ($(BR2_PACKAGE_LIBGLVND),y)
-        XASH3D_FWGS_DEPENDENCIES += libgl
-    endif
+ifneq ($(BR2_PACKAGE_LIBGLVND),y)
+XASH3D_FWGS_DEPENDENCIES += libgl
+endif
 else
-    ifeq ($(BR2_PACKAGE_HAS_LIBGLES),y)
-        XASH3D_FWGS_DEPENDENCIES += libgles
-        XASH3D_FWGS_CONF_OPTS += --disable-gl --enable-gl4es
-        # gl4es is an optional submodule upstream, so fetch the commit it pins
-        XASH3D_FWGS_GL4ES_VERSION = a025615bc79ac43ec911dced8fe5b8eb45a0b72d
-        XASH3D_FWGS_EXTRA_DOWNLOADS = https://github.com/ptitSeb/gl4es/archive/$(XASH3D_FWGS_GL4ES_VERSION).tar.gz
-        XASH3D_FWGS_POST_EXTRACT_HOOKS += XASH3D_FWGS_EXTRACT_GL4ES
-    else
-        XASH3D_FWGS_CONF_OPTS += --disable-gl
-    endif
+ifeq ($(BR2_PACKAGE_HAS_LIBGLES),y)
+XASH3D_FWGS_DEPENDENCIES += libgles
+XASH3D_FWGS_CONF_OPTS += --disable-gl --enable-gl4es
+# gl4es is an optional submodule upstream, so fetch the commit it pins
+XASH3D_FWGS_GL4ES_VERSION = a025615bc79ac43ec911dced8fe5b8eb45a0b72d
+XASH3D_FWGS_EXTRA_DOWNLOADS = https://github.com/ptitSeb/gl4es/archive/$(XASH3D_FWGS_GL4ES_VERSION).tar.gz
+XASH3D_FWGS_POST_EXTRACT_HOOKS += XASH3D_FWGS_EXTRACT_GL4ES
+else
+XASH3D_FWGS_CONF_OPTS += --disable-gl
+endif
 endif
 
 define XASH3D_FWGS_EXTRACT_GL4ES

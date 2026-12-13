@@ -12,11 +12,11 @@ VKQUAKE2_DEPENDENCIES = alsa-lib glslang libglu vulkan-headers vulkan-loader xli
 VKQUAKE2_EMULATOR_INFO = vkquake2.emulator.yml
 
 ifeq ($(BR2_aarch64),y)
-    VKQUAKE2_CONF_OPTS = -DGAME_ARCH=aarch64
+VKQUAKE2_CONF_OPTS = -DGAME_ARCH=aarch64
 else ifeq ($(BR2_arm),y)
-    VKQUAKE2_CONF_OPTS = -DGAME_ARCH=armv7l
+VKQUAKE2_CONF_OPTS = -DGAME_ARCH=armv7l
 else ifeq ($(BR2_x86_64),y)
-    VKQUAKE2_CONF_OPTS = -DGAME_ARCH=x64
+VKQUAKE2_CONF_OPTS = -DGAME_ARCH=x64
 endif
 
 define VKQUAKE2_INSTALL_TARGET_CMDS

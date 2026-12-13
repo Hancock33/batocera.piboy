@@ -22,7 +22,7 @@ UBOOT_RK3562_MAKE_OPTS = \
 
 # board:defconfig:bl31:tpl
 UBOOT_RK3562_BUILD_TARGETS = \
-    kickpi-k3b:kickpi-k3b-rk3562_defconfig:$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3562_bl31_v1.23.elf:$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3562_ddr_1056MHz_v1.09.bin
+	kickpi-k3b:kickpi-k3b-rk3562_defconfig:$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3562_bl31_v1.23.elf:$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3562_ddr_1056MHz_v1.09.bin
 
 define UBOOT_RK3562_BUILD_BOOTLOADER
 	$(eval target_parts = $(subst :, ,$(target)))

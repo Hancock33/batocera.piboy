@@ -23,16 +23,16 @@ BATOCERA_DESKTOPAPPS_ACTIONS =
 
 # only applications for platforms that can use yad
 ifeq ($(BR2_PACKAGE_YAD),y)
-  # log viewer for ES log files
-  BATOCERA_DESKTOPAPPS_SCRIPTS += view-eslog
-  BATOCERA_DESKTOPAPPS_APPS    += view-eslog.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += view-eslog.png
+# log viewer for ES log files
+BATOCERA_DESKTOPAPPS_SCRIPTS += view-eslog
+BATOCERA_DESKTOPAPPS_APPS    += view-eslog.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += view-eslog.png
 
-  # file-roller integration for pcmanfm - open/list archives
-  BATOCERA_DESKTOPAPPS_APPS    += file-roller-mimics.desktop
+# file-roller integration for pcmanfm - open/list archives
+BATOCERA_DESKTOPAPPS_APPS    += file-roller-mimics.desktop
 
-  # enable zenity scripts, yad is a fork of this
-  BATOCERA_DESKTOPAPPS_SCRIPTS += zenity
+# enable zenity scripts, yad is a fork of this
+BATOCERA_DESKTOPAPPS_SCRIPTS += zenity
 endif
 
 ## System depended applets
@@ -43,236 +43,236 @@ BATOCERA_DESKTOPAPPS_ICONS   += xwiishowir.png
 
 # logitech direct drive wheels (RS50, G PRO, G923)
 ifeq ($(BR2_PACKAGE_LOGI_WHEEL_GUI),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-logi-wheel
-  BATOCERA_DESKTOPAPPS_APPS    += logi-wheel-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += logi-wheel.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-logi-wheel
+BATOCERA_DESKTOPAPPS_APPS    += logi-wheel-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += logi-wheel.png
 endif
 
 # pcsx2
 ifeq ($(BR2_PACKAGE_PCSX2),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-pcsx2
-  BATOCERA_DESKTOPAPPS_APPS    += pcsx2-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += pcsx2.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-pcsx2
+BATOCERA_DESKTOPAPPS_APPS    += pcsx2-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += pcsx2.png
 endif
 
 # pcsx2x6
 ifeq ($(BR2_PACKAGE_PCSX2X6),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-pcsx2x6
-  BATOCERA_DESKTOPAPPS_APPS    += pcsx2x6-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += pcsx2x6.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-pcsx2x6
+BATOCERA_DESKTOPAPPS_APPS    += pcsx2x6-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += pcsx2x6.png
 endif
 
 # dolphin
 ifeq ($(BR2_PACKAGE_DOLPHIN_EMU)$(BR2_PACKAGE_XORG7),yy)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-dolphin
-  BATOCERA_DESKTOPAPPS_APPS    += dolphin-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += dolphin.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-dolphin
+BATOCERA_DESKTOPAPPS_APPS    += dolphin-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += dolphin.png
 endif
 
 # duckstation
 ifeq ($(BR2_PACKAGE_DUCKSTATION)$(BR2_PACKAGE_BATOCERA_QT6),yy)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-duckstation
-  BATOCERA_DESKTOPAPPS_APPS    += duckstation-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += duckstation.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-duckstation
+BATOCERA_DESKTOPAPPS_APPS    += duckstation-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += duckstation.png
 endif
 
 # retroarch
 ifeq ($(BR2_PACKAGE_RETROARCH),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-retroarch
-  BATOCERA_DESKTOPAPPS_APPS    += retroarch-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += retroarch.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-retroarch
+BATOCERA_DESKTOPAPPS_APPS    += retroarch-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += retroarch.png
 endif
 
 # ppsspp
 ifeq ($(BR2_PACKAGE_PPSSPP),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-ppsspp
-  BATOCERA_DESKTOPAPPS_APPS    += ppsspp-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += ppsspp.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-ppsspp
+BATOCERA_DESKTOPAPPS_APPS    += ppsspp-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += ppsspp.png
 endif
 
 # flycast
 ifeq ($(BR2_PACKAGE_FLYCAST),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-flycast
-  BATOCERA_DESKTOPAPPS_APPS    += flycast-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += flycast.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-flycast
+BATOCERA_DESKTOPAPPS_APPS    += flycast-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += flycast.png
 endif
 
 # keisho
 ifeq ($(BR2_PACKAGE_KEISHO),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-keisho
-  BATOCERA_DESKTOPAPPS_APPS    += keisho-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += keisho.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-keisho
+BATOCERA_DESKTOPAPPS_APPS    += keisho-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += keisho.png
 endif
 
 # scummvm
 ifeq ($(BR2_PACKAGE_SCUMMVM),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-scummvm
-  BATOCERA_DESKTOPAPPS_APPS    += scummvm-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += scummvm.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-scummvm
+BATOCERA_DESKTOPAPPS_APPS    += scummvm-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += scummvm.png
 endif
 
 # azahar
 ifeq ($(BR2_PACKAGE_AZAHAR),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-azahar
-  BATOCERA_DESKTOPAPPS_APPS    += azahar-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += azahar.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-azahar
+BATOCERA_DESKTOPAPPS_APPS    += azahar-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += azahar.png
 endif
 
 # rpcs3
 ifeq ($(BR2_PACKAGE_RPCS3),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-rpcs3
-  BATOCERA_DESKTOPAPPS_APPS    += rpcs3-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += rpcs3.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-rpcs3
+BATOCERA_DESKTOPAPPS_APPS    += rpcs3-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += rpcs3.png
 endif
 
 # cemu
 ifeq ($(BR2_PACKAGE_CEMU),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-cemu
-  BATOCERA_DESKTOPAPPS_APPS    += cemu-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += cemu.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-cemu
+BATOCERA_DESKTOPAPPS_APPS    += cemu-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += cemu.png
 endif
 
 # flatpak
 ifeq ($(BR2_PACKAGE_BAUH),y)
-  BATOCERA_DESKTOPAPPS_APPS    += flatpak-config.desktop
+BATOCERA_DESKTOPAPPS_APPS    += flatpak-config.desktop
 endif
 
 # eden
 ifeq ($(BR2_PACKAGE_EDEN),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-eden
-  BATOCERA_DESKTOPAPPS_APPS    += eden-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += eden.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-eden
+BATOCERA_DESKTOPAPPS_APPS    += eden-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += eden.png
 endif
 
 # lichii
 ifeq ($(BR2_PACKAGE_LICHII),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-lichii
-  BATOCERA_DESKTOPAPPS_APPS    += lichii-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += lichii.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-lichii
+BATOCERA_DESKTOPAPPS_APPS    += lichii-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += lichii.png
 endif
 
 # ryujinx
 ifeq ($(BR2_PACKAGE_RYUJINX),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-ryujinx
-  BATOCERA_DESKTOPAPPS_APPS    += ryujinx-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += ryujinx.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-ryujinx
+BATOCERA_DESKTOPAPPS_APPS    += ryujinx-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += ryujinx.png
 endif
 
 # demul
 ifeq ($(BR2_PACKAGE_DEMUL),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-demul
-  BATOCERA_DESKTOPAPPS_APPS    += demul-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += demul.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-demul
+BATOCERA_DESKTOPAPPS_APPS    += demul-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += demul.png
 endif
 
 # melonds
 ifeq ($(BR2_PACKAGE_MELONDS),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-melonds
-  BATOCERA_DESKTOPAPPS_APPS    += melonds-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += melonds.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-melonds
+BATOCERA_DESKTOPAPPS_APPS    += melonds-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += melonds.png
 endif
 
 # xenia-edge
 ifeq ($(BR2_PACKAGE_XENIA_EDGE),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-xenia-edge
-  BATOCERA_DESKTOPAPPS_APPS    += xenia-edge-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += xenia-edge.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-xenia-edge
+BATOCERA_DESKTOPAPPS_APPS    += xenia-edge-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += xenia-edge.png
 endif
 
 # vita3k
 ifeq ($(BR2_PACKAGE_VITA3K),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-vita3k
-  BATOCERA_DESKTOPAPPS_APPS    += vita3k-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += vita3k.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-vita3k
+BATOCERA_DESKTOPAPPS_APPS    += vita3k-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += vita3k.png
 endif
 
 # Xbox Streaming
 ifeq ($(BR2_PACKAGE_XBOX_XCLOUD_CLIENT),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-greenlight
-  BATOCERA_DESKTOPAPPS_APPS    += greenlight.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += greenlight.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-greenlight
+BATOCERA_DESKTOPAPPS_APPS    += greenlight.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += greenlight.png
 endif
 
 # shadPS4 - QT Launcher
 ifeq ($(BR2_PACKAGE_SHADPS4),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-shadps4
-  BATOCERA_DESKTOPAPPS_APPS    += shadps4-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += shadps4.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-shadps4
+BATOCERA_DESKTOPAPPS_APPS    += shadps4-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += shadps4.png
 endif
 
 # linuxloader
 ifeq ($(BR2_PACKAGE_LINUXLOADER),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-linuxloader
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-linuxloader
 endif
 
 # moonlight-qt
 ifeq ($(BR2_PACKAGE_MOONLIGHT_QT),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-moonlight-qt
-  BATOCERA_DESKTOPAPPS_APPS    += moonlight-qt-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += moonlight-qt.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-moonlight-qt
+BATOCERA_DESKTOPAPPS_APPS    += moonlight-qt-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += moonlight-qt.png
 endif
 
 # transmission-qt
 ifeq ($(BR2_PACKAGE_TRANSMISSION),y)
-  BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-transmission-qt
-  BATOCERA_DESKTOPAPPS_APPS    += transmission-qt-config.desktop
-  BATOCERA_DESKTOPAPPS_ICONS   += transmission-qt.png
+BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-transmission-qt
+BATOCERA_DESKTOPAPPS_APPS    += transmission-qt-config.desktop
+BATOCERA_DESKTOPAPPS_ICONS   += transmission-qt.png
 endif
 
 ## Context Menu Actions
 
 # only actions for platforms that can use yad
 ifeq ($(BR2_PACKAGE_YAD),y)
-  # get md5 checksums for selected files
-  BATOCERA_DESKTOPAPPS_ACTIONS += system.md5sum.desktop
+# get md5 checksums for selected files
+BATOCERA_DESKTOPAPPS_ACTIONS += system.md5sum.desktop
 
-  # m3u playlists for psx, segacd, systems that support m3u
-  BATOCERA_DESKTOPAPPS_TOOLBOX += multidisc.toolbox
-  BATOCERA_DESKTOPAPPS_ACTIONS += multidisc.toolbox.m3ufromdir.desktop
+# m3u playlists for psx, segacd, systems that support m3u
+BATOCERA_DESKTOPAPPS_TOOLBOX += multidisc.toolbox
+BATOCERA_DESKTOPAPPS_ACTIONS += multidisc.toolbox.m3ufromdir.desktop
 
-  # rpcs3
-  # psn launchers for rpcs3 installed psn titles
-  BATOCERA_DESKTOPAPPS_TOOLBOX += psnlauncher.toolbox
-  BATOCERA_DESKTOPAPPS_ACTIONS += psnlauncher.toolbox.psnfromdir.desktop
+# rpcs3
+# psn launchers for rpcs3 installed psn titles
+BATOCERA_DESKTOPAPPS_TOOLBOX += psnlauncher.toolbox
+BATOCERA_DESKTOPAPPS_ACTIONS += psnlauncher.toolbox.psnfromdir.desktop
 
-  # pack PSN .pkg/.rap files into per-game .squashfs images
-  BATOCERA_DESKTOPAPPS_TOOLBOX += ps3.toolbox
-  BATOCERA_DESKTOPAPPS_ACTIONS += ps3.toolbox.pkgtosquashfs.desktop
+# pack PSN .pkg/.rap files into per-game .squashfs images
+BATOCERA_DESKTOPAPPS_TOOLBOX += ps3.toolbox
+BATOCERA_DESKTOPAPPS_ACTIONS += ps3.toolbox.pkgtosquashfs.desktop
 
-  # shadps4
-  # convert PS4 .pkg files into per-game .zar archives
-  BATOCERA_DESKTOPAPPS_TOOLBOX += ps4.toolbox
-  BATOCERA_DESKTOPAPPS_ACTIONS += ps4.toolbox.pkgtozar.desktop
+# shadps4
+# convert PS4 .pkg files into per-game .zar archives
+BATOCERA_DESKTOPAPPS_TOOLBOX += ps4.toolbox
+BATOCERA_DESKTOPAPPS_ACTIONS += ps4.toolbox.pkgtozar.desktop
 
-  # wine
-  ifeq ($(BR2_PACKAGE_BATOCERA_WINE),y)
-    BATOCERA_DESKTOPAPPS_TOOLBOX += wine.toolbox
-    BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.configit.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.wsquashfs.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.symlinkprefix.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.listprefix.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.folder2autorun.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.file2autorun.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.extract.desktop
-  endif
+# wine
+ifeq ($(BR2_PACKAGE_BATOCERA_WINE),y)
+BATOCERA_DESKTOPAPPS_TOOLBOX += wine.toolbox
+BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.configit.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.wsquashfs.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.symlinkprefix.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.listprefix.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.folder2autorun.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.file2autorun.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += wine.toolbox.extract.desktop
+endif
 
-  # opengoal
-  # pack a built Jak game into a .squashfs that replaces its disc image
-  ifeq ($(BR2_PACKAGE_OPENGOAL),y)
-    BATOCERA_DESKTOPAPPS_TOOLBOX += opengoal.toolbox
-    BATOCERA_DESKTOPAPPS_ACTIONS += opengoal.toolbox.squashfs.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += opengoal.toolbox.extract.desktop
-  endif
+# opengoal
+# pack a built Jak game into a .squashfs that replaces its disc image
+ifeq ($(BR2_PACKAGE_OPENGOAL),y)
+BATOCERA_DESKTOPAPPS_TOOLBOX += opengoal.toolbox
+BATOCERA_DESKTOPAPPS_ACTIONS += opengoal.toolbox.squashfs.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += opengoal.toolbox.extract.desktop
+endif
 
-  # dosbox
-  ifeq ($(BR2_PACKAGE_DOSBOX),y)
-    BATOCERA_DESKTOPAPPS_TOOLBOX += dos.toolbox
-    BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.configit.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.squashfs.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.folder2autorun.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.file2autorun.desktop
-    BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.extract.desktop
-  endif
+# dosbox
+ifeq ($(BR2_PACKAGE_DOSBOX),y)
+BATOCERA_DESKTOPAPPS_TOOLBOX += dos.toolbox
+BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.configit.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.squashfs.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.folder2autorun.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.file2autorun.desktop
+BATOCERA_DESKTOPAPPS_ACTIONS += dos.toolbox.extract.desktop
+endif
 endif
 
 define BATOCERA_DESKTOPAPPS_INSTALL_TARGET_CMDS

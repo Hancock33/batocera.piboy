@@ -10,19 +10,19 @@ LIBRETRO_VICE_LICENSE = GPL-2.0
 LIBRETRO_VICE_EMULATOR_INFO = vice_x128.libretro.core.yml vice_x64.libretro.core.yml vice_x64sc.libretro.core.yml vice_xpet.libretro.core.yml vice_xplus4.libretro.core.yml vice_xscpu64.libretro.core.yml vice_xvic.libretro.core.yml
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2836),y)
-    LIBRETRO_VICE_PLATFORM = rpi2
+LIBRETRO_VICE_PLATFORM = rpi2
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2837),y)
-    LIBRETRO_VICE_PLATFORM = rpi3_64
+LIBRETRO_VICE_PLATFORM = rpi3_64
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2711),y)
-    LIBRETRO_VICE_PLATFORM = rpi4
+LIBRETRO_VICE_PLATFORM = rpi4
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
-    LIBRETRO_VICE_PLATFORM = rpi5
+LIBRETRO_VICE_PLATFORM = rpi5
 else ifeq ($(BR2_arm),y)
-    LIBRETRO_VICE_PLATFORM = armv neon
+LIBRETRO_VICE_PLATFORM = armv neon
 else ifeq ($(BR2_aarch64),y)
-    LIBRETRO_VICE_PLATFORM = unix
+LIBRETRO_VICE_PLATFORM = unix
 else
-    LIBRETRO_VICE_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_VICE_PLATFORM = $(LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_VICE_BUILD_CMDS

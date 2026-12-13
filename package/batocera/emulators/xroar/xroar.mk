@@ -25,10 +25,10 @@ XROAR_CONF_OPTS += --without-gtk3
 XROAR_CONF_OPTS += --without-gtkgl
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-    XROAR_DEPENDENCIES += xlib_libX11 xlib_libXext
-    XROAR_CONF_OPTS += --with-x
+XROAR_DEPENDENCIES += xlib_libX11 xlib_libXext
+XROAR_CONF_OPTS += --with-x
 else
-    XROAR_CONF_OPTS += --without-x
+XROAR_CONF_OPTS += --without-x
 endif
 
 $(eval $(autotools-package))

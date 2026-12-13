@@ -24,9 +24,9 @@ ifeq ($(BR2_PACKAGE_LIBVA_INTEL_DRIVER),y)
 MOONLIGHT_EMBEDDED_DEPENDENCIES += intel-mediadriver libva-intel-driver
 endif
 ifneq ($(BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_4_4),y)
-    ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA)$(BR2_PACKAGE_ROCKCHIP_MPP),yy)
-    MOONLIGHT_EMBEDDED_DEPENDENCIES += ffmpeg-rockchip rockchip-mpp rockchip-rga
-    endif
+ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA)$(BR2_PACKAGE_ROCKCHIP_MPP),yy)
+MOONLIGHT_EMBEDDED_DEPENDENCIES += ffmpeg-rockchip rockchip-mpp rockchip-rga
+endif
 endif
 
 define MOONLIGHT_EMBEDDED_INSTALL_SCRIPTS

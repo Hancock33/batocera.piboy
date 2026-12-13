@@ -40,10 +40,10 @@ WINE_CUSTOM_CONF_OPTS = \
 	--exec-prefix=/usr/wine/wine-custom
 
 ifeq ($(BR2_x86_64),y)
-    WINE_CUSTOM_CONF_OPTS += --enable-win64
-    WINE_CUSTOM_CONF_OPTS += --enable-tools
+WINE_CUSTOM_CONF_OPTS += --enable-win64
+WINE_CUSTOM_CONF_OPTS += --enable-tools
 else
-    WINE_CUSTOM_CONF_OPTS += --disable-win64
+WINE_CUSTOM_CONF_OPTS += --disable-win64
 endif
 
 # Wine uses a wrapper around gcc, and uses the value of --host to
@@ -215,10 +215,10 @@ WINE_CUSTOM_CONF_OPTS += --without-udev
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-    WINE_CUSTOM_CONF_OPTS += --with-vulkan
-    WINE_CUSTOM_DEPENDENCIES += vulkan-headers vulkan-loader
+WINE_CUSTOM_CONF_OPTS += --with-vulkan
+WINE_CUSTOM_DEPENDENCIES += vulkan-headers vulkan-loader
 else
-    WINE_CUSTOM_CONF_OPTS += --without-vulkan
+WINE_CUSTOM_CONF_OPTS += --without-vulkan
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBX11),y)

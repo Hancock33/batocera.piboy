@@ -16,57 +16,57 @@ MUPEN64PLUS_CORE_INSTALL_STAGING = YES
 MUPEN64PLUS_CORE_GL_CFLAGS = -I$(STAGING_DIR)/usr/include -L$(STAGING_DIR)/usr/lib
 
 ifeq ($(BR2_PACKAGE_LIBGLU)$(BR2_PACKAGE_SDL2_OPENGL)$(BR2_PACKAGE_XSERVER_XORG_SERVER),yyy)
-    MUPEN64PLUS_CORE_DEPENDENCIES += libglu
-    MUPEN64PLUS_GL_LDLIBS = -lGL
+MUPEN64PLUS_CORE_DEPENDENCIES += libglu
+MUPEN64PLUS_GL_LDLIBS = -lGL
 else
-    MUPEN64PLUS_GL_LDLIBS = -lGLESv2 -lEGL
-    MUPEN64PLUS_PARAMS = USE_GLES=1
+MUPEN64PLUS_GL_LDLIBS = -lGLESv2 -lEGL
+MUPEN64PLUS_PARAMS = USE_GLES=1
 endif
 
 ifeq ($(BR2_arm),y)
-    ifeq ($(BR2_ARM_CPU_ARMV8A),y)
-        MUPEN64PLUS_HOST_CPU = armv8
-    else
-        MUPEN64PLUS_HOST_CPU = armv7
-    endif
-    MUPEN64PLUS_PARAMS += VFP_HARD=1
+ifeq ($(BR2_ARM_CPU_ARMV8A),y)
+MUPEN64PLUS_HOST_CPU = armv8
+else
+MUPEN64PLUS_HOST_CPU = armv7
+endif
+MUPEN64PLUS_PARAMS += VFP_HARD=1
 endif
 
 ifeq ($(BR2_aarch64),y)
-    MUPEN64PLUS_HOST_CPU = aarch64
-    MUPEN64PLUS_PARAMS += VFP_HARD=1
+MUPEN64PLUS_HOST_CPU = aarch64
+MUPEN64PLUS_PARAMS += VFP_HARD=1
 endif
 
 ifeq ($(BR2_arm)$(BR2_ARM_CPU_HAS_NEON),yy)
-    MUPEN64PLUS_CORE_CPUFLAGS += -marm -DNO_ASM -DARM -D__arm__ -DARM_ASM -D__NEON_OPT -DNOSSE
-    MUPEN64PLUS_CORE_GL_CFLAGS += -D__ARM_NEON__ -D__NEON_OPT -ftree-vectorize -mvectorize-with-neon-quad
-    MUPEN64PLUS_CORE_GL_CFLAGS += -ftree-vectorizer-verbose=2 -funsafe-math-optimizations -fno-finite-math-only
+MUPEN64PLUS_CORE_CPUFLAGS += -marm -DNO_ASM -DARM -D__arm__ -DARM_ASM -D__NEON_OPT -DNOSSE
+MUPEN64PLUS_CORE_GL_CFLAGS += -D__ARM_NEON__ -D__NEON_OPT -ftree-vectorize -mvectorize-with-neon-quad
+MUPEN64PLUS_CORE_GL_CFLAGS += -ftree-vectorizer-verbose=2 -funsafe-math-optimizations -fno-finite-math-only
 
-    ifeq ($(BR2_ARM_CPU_HAS_VFPV4),y)
-        MUPEN64PLUS_CORE_CPUFLAGS += -mfpu=neon-vfpv4
-    else
-        MUPEN64PLUS_CORE_CPUFLAGS += -mfpu=neon
-    endif
+ifeq ($(BR2_ARM_CPU_HAS_VFPV4),y)
+MUPEN64PLUS_CORE_CPUFLAGS += -mfpu=neon-vfpv4
+else
+MUPEN64PLUS_CORE_CPUFLAGS += -mfpu=neon
+endif
 
-    ifeq ($(BR2_GCC_TARGET_FLOAT_ABI),"hard")
-        MUPEN64PLUS_CORE_CPUFLAGS += -mfloat-abi=hard
-    endif
+ifeq ($(BR2_GCC_TARGET_FLOAT_ABI),"hard")
+MUPEN64PLUS_CORE_CPUFLAGS += -mfloat-abi=hard
+endif
 
-    MUPEN64PLUS_PARAMS += NEON=1 CPUFLAGS="$(MUPEN64PLUS_CORE_CPUFLAGS)"
+MUPEN64PLUS_PARAMS += NEON=1 CPUFLAGS="$(MUPEN64PLUS_CORE_CPUFLAGS)"
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86),y)
-    MUPEN64PLUS_HOST_CPU = i586
+MUPEN64PLUS_HOST_CPU = i586
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
-    MUPEN64PLUS_HOST_CPU = x86_64
-    # the old dynarec hides the expansion pak from some games
-    MUPEN64PLUS_PARAMS += NEW_DYNAREC=1
+MUPEN64PLUS_HOST_CPU = x86_64
+# the old dynarec hides the expansion pak from some games
+MUPEN64PLUS_PARAMS += NEW_DYNAREC=1
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_JH7110),y)
-    MUPEN64PLUS_HOST_CPU = riscv64
+MUPEN64PLUS_HOST_CPU = riscv64
 endif
 
 define MUPEN64PLUS_CORE_BUILD_CMDS

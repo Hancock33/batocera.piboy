@@ -14,9 +14,9 @@ CANNONBALL_SUPPORTS_IN_SOURCE_BUILD = NO
 CANNONBALL_SUBDIR = cmake
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2711),y)
-    CANNONBALL_TARGET = pi4-opengles.cmake
+CANNONBALL_TARGET = pi4-opengles.cmake
 else
-    CANNONBALL_TARGET = linux.cmake
+CANNONBALL_TARGET = linux.cmake
 endif
 
 # Build as release with proper target and paths

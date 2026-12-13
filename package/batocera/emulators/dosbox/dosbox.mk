@@ -14,7 +14,7 @@ DOSBOX_EMULATOR_INFO = dosbox.emulator.yml
 DOSBOX_AUTORECONF = YES
 
 ifeq ($(BR2_PACKAGE_LIBGLU),y)
-    DOSBOX_DEPENDENCIES += libglu
+DOSBOX_DEPENDENCIES += libglu
 endif
 
 DOSBOX_CONF_OPTS =	--enable-core-inline \

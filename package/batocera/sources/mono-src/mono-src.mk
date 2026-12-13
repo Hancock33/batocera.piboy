@@ -9,9 +9,8 @@ MONO_SRC_SOURCE = mono-$(MONO_SRC_VERSION).tar.xz
 MONO_SRC_SITE = https://dl.winehq.org/mono/sources/mono
 MONO_SRC_LICENSE = GPL-2.0 or MIT (compiler, tools), MIT (libs) or commercial
 MONO_SRC_LICENSE_FILES = LICENSE mcs/COPYING \
-
-MONO_SRC_SELINUX_MODULES = mono
 	external/Newtonsoft.Json/Tools/7-zip/copying.txt
+MONO_SRC_SELINUX_MODULES = mono
 MONO_SRC_CPE_ID_VENDOR = mono-project
 
 # patching configure.ac
@@ -56,9 +55,9 @@ HOST_MONO_SRC_POST_CONFIGURE_HOOKS += HOST_MONO_SRC_SETUP_MONOLITE
 MONO_SRC_CROSS_ARCH = unknown
 
 ifeq ($(BR2_x86_64),y)
-    MONO_SRC_CROSS_ARCH = x86_64
+MONO_SRC_CROSS_ARCH = x86_64
 else ifeq ($(BR2_aarch64),y)
-    MONO_SRC_CROSS_ARCH = arm64
+MONO_SRC_CROSS_ARCH = arm64
 endif
 
 # Release tarball, staged inside the build dir rather than /tmp

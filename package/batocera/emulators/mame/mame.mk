@@ -15,15 +15,15 @@ $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,bgfxbackend.mame.e
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,sega-arcade.mame.emulator.yml))
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
-    MAME_CROSS_ARCH = x86_64
+MAME_CROSS_ARCH = x86_64
 endif
 
 ifeq ($(BR2_aarch64),y)
-    MAME_CROSS_ARCH = aarch64
+MAME_CROSS_ARCH = aarch64
 endif
 
 ifeq ($(BR2_arm),y)
-    MAME_CROSS_ARCH = arm
+MAME_CROSS_ARCH = arm
 endif
 
 MAME_SOURCE = mame-$(MAME_CROSS_ARCH)-$(subst mame,,$(MAME_VERSION)).tar.xz
