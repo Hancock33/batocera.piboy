@@ -57,11 +57,10 @@ define BATOCERA_SYSTEM_INSTALL_IMAGES_CMDS
 	$(INSTALL) -D -m 0644 $(BATOCERA_SYSTEM_PKGDIR)/batocera-boot.conf $(BINARIES_DIR)/batocera-boot.conf
 endef
 
+ifeq ($(BR2_PACKAGE_XPI_GAMECON_RPI),y)
 define BATOCERA_SYSTEM_PYBOY_INSTALL
 	$(INSTALL) -D -m 0644 $(BATOCERA_SYSTEM_PKGDIR)/batocera-boot.piboy $(BINARIES_DIR)/batocera-boot.conf
 endef
-
-ifeq ($(BR2_PACKAGE_XPI_GAMECON_RPI),y)
 BATOCERA_SYSTEM_POST_INSTALL_IMAGES_HOOKS += BATOCERA_SYSTEM_PYBOY_INSTALL
 endif
 $(eval $(generic-package))

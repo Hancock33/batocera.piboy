@@ -37,26 +37,6 @@ define AIC8800_CONVERT_LINE_ENDINGS
 endef
 AIC8800_POST_EXTRACT_HOOKS += AIC8800_CONVERT_LINE_ENDINGS
 
-# the SDIO driver looks in a per-chip subdirectory
-define AIC8800_FIRMWARE_ETC_SDIO
-	mkdir -p $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO
-	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800/      $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
-	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800D80/   $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
-	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800D80N/  $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
-	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800D80X2/ $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
-	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800DC/    $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
-	# remove orangepi firmware duplication here...
-	rm -rf $(TARGET_DIR)/lib/firmware/aic8800d80
-endef
-
-define AIC8800_FIRMWARE_ETC_USB
-	mkdir -p $(TARGET_DIR)/lib/firmware/aic8800_fw/USB
-	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800/      $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
-	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800D80/   $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
-	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800D80X2/ $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
-	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800DC/    $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
-endef
-
 AIC8800_POST_PATCH_HOOKS = AIC8800_DEBIAN_PATCHES
 
 # both flavours build an aic8800_fdrv module and export the same symbols
@@ -74,9 +54,27 @@ AIC8800_POST_PATCH_HOOKS += AIC8800_USB_RENAME
 endif
 
 ifeq ($(BR2_PACKAGE_AIC8800_SDIO),y)
+# the SDIO driver looks in a per-chip subdirectory
+define AIC8800_FIRMWARE_ETC_SDIO
+	mkdir -p $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO
+	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800/      $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
+	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800D80/   $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
+	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800D80N/  $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
+	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800D80X2/ $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
+	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800DC/    $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
+	# remove orangepi firmware duplication here...
+	rm -rf $(TARGET_DIR)/lib/firmware/aic8800d80
+endef
 AIC8800_POST_INSTALL_TARGET_HOOKS = AIC8800_FIRMWARE_ETC_SDIO
 endif
 ifeq ($(BR2_PACKAGE_AIC8800_USB),y)
+define AIC8800_FIRMWARE_ETC_USB
+	mkdir -p $(TARGET_DIR)/lib/firmware/aic8800_fw/USB
+	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800/      $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
+	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800D80/   $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
+	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800D80X2/ $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
+	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800DC/    $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
+endef
 AIC8800_POST_INSTALL_TARGET_HOOKS += AIC8800_FIRMWARE_ETC_USB
 endif
 

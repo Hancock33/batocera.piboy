@@ -20,15 +20,14 @@ define REDREAM_EXTRACT_CMDS
 		tar xf $(DL_DIR)/$(REDREAM_DL_SUBDIR)/$(REDREAM_SOURCE)
 endef
 
-define REDREAM_RPI4_RENAME_ELF
-	mv $(@D)/target/redream.aarch64.elf $(@D)/target/redream
-endef
-
 define REDREAM_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/target/redream $(TARGET_DIR)/usr/bin/redream
 endef
 
 ifeq ($(BR2_aarch64),y)
+define REDREAM_RPI4_RENAME_ELF
+	mv $(@D)/target/redream.aarch64.elf $(@D)/target/redream
+endef
 REDREAM_PRE_INSTALL_TARGET_HOOKS += REDREAM_RPI4_RENAME_ELF
 endif
 

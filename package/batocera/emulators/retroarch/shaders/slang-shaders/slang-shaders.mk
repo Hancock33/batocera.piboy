@@ -21,6 +21,7 @@ define SLANG_SHADERS_INSTALL_TARGET_CMDS
 		INSTALLDIR=$(TARGET_DIR)/usr/share/batocera/shaders install
 endef
 
+ifeq ($(BR2_PACKAGE_BATOCERA_SHADERS),y)
 define SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 	# Some shaders got the .slan(g) variants moved
 	mkdir -p $(TARGET_DIR)/usr/share/batocera/shaders/interpolation/shaders
@@ -31,8 +32,6 @@ define SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/handheld/*.slangp $(TARGET_DIR)/usr/share/batocera/shaders/handheld/
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/scalehq/*.slangp 	$(TARGET_DIR)/usr/share/batocera/shaders/scalehq/
 endef
-
-ifeq ($(BR2_PACKAGE_BATOCERA_SHADERS),y)
 SLANG_SHADERS_POST_INSTALL_TARGET_HOOKS = SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 endif
 

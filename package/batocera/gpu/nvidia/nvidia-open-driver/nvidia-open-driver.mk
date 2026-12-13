@@ -281,6 +281,7 @@ define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 
 endef
 
+ifeq ($(BR2_x86_64),y)
 define NVIDIA_OPEN_DRIVER_VULKANJSON_X86_64
 	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.x86_64.json
@@ -288,16 +289,13 @@ define NVIDIA_OPEN_DRIVER_VULKANJSON_X86_64
 	$(SED) s+'"library_path": "libGLX_nvidia'+'"library_path": "/usr/lib/libGLX_nvidia'+ $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.x86_64.json
 	$(SED) s+'"library_path": "libGLX_nvidia'+'"library_path": "/lib32/libGLX_nvidia'+ $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.i686.json
 endef
-
+NVIDIA_OPEN_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA_OPEN_DRIVER_VULKANJSON_X86_64
+endif
+ifeq ($(BR2_i686),y)
 define NVIDIA_OPEN_DRIVER_VULKANJSON_X86
 	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.i686.json
 endef
-
-ifeq ($(BR2_x86_64),y)
-NVIDIA_OPEN_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA_OPEN_DRIVER_VULKANJSON_X86_64
-endif
-ifeq ($(BR2_i686),y)
 NVIDIA_OPEN_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA_OPEN_DRIVER_VULKANJSON_X86
 endif
 
