@@ -1,8 +1,8 @@
 diff --git a/src/core/core.cpp b/src/core/core.cpp
-index 41c1dbcdc..2ac201ac8 100644
+index f1450378d..d7768ffed 100644
 --- a/src/core/core.cpp
 +++ b/src/core/core.cpp
-@@ -742,7 +742,7 @@ bool Core::ProcessStartup(Error* error)
+@@ -761,7 +761,7 @@ bool Core::ProcessStartup(Error* error)
    // so we have to initialize it here.
    Achievements::ProcessStartup();
  
@@ -12,10 +12,10 @@ index 41c1dbcdc..2ac201ac8 100644
    if (std::memcmp(EmuFolders::AppRoot.data(), "/usr/", 5) == 0)
      return false;
 diff --git a/src/core/system.cpp b/src/core/system.cpp
-index d58071d2e..c5ab3687d 100644
+index c49a02df2..a3cb973f6 100644
 --- a/src/core/system.cpp
 +++ b/src/core/system.cpp
-@@ -5709,13 +5709,6 @@ void System::WarnAboutUnsafeSettings()
+@@ -5810,13 +5810,6 @@ void System::WarnAboutUnsafeSettings()
      if (g_settings.cpu_execution_mode == CPUExecutionMode::CachedInterpreter)
        append(TRANSLATE_SV("System", "Cached interpreter is being used, this may be incompatible with some games."));
  
@@ -62,3 +62,16 @@ index fb0930425..302fda27d 100644
    if (autoboot)
      g_core_thread->bootSystem(std::move(autoboot));
  
+diff --git a/src/util/imgui_manager.cpp b/src/util/imgui_manager.cpp
+index e650c0d83..162914ccf 100644
+--- a/src/util/imgui_manager.cpp
++++ b/src/util/imgui_manager.cpp
+@@ -1499,7 +1499,7 @@ void ImGuiManager::DrawOSDMessages(Timer::Value current_time)
+       actual_y = layout_pos.y;
+     }
+ 
+-    if (actual_y >= ImGui::GetIO().DisplaySize.y || (msg.type >= OSDMessageType::Info && !show_messages) ||
++    if (actual_y >= ImGui::GetIO().DisplaySize.y || (msg.type >= OSDMessageType::Warning && !show_messages) ||
+         opacity < (1.0f / 255.0f))
+     {
+       break;

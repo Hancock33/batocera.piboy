@@ -1,5 +1,5 @@
 diff --git a/src/util/imgui_manager.cpp b/src/util/imgui_manager.cpp
-index e650c0d83..d57e0cbde 100644
+index 162914ccf..f5b88aac4 100644
 --- a/src/util/imgui_manager.cpp
 +++ b/src/util/imgui_manager.cpp
 @@ -199,7 +199,7 @@ static constexpr const std::array FIXED_FONT_FILENAMES = {
