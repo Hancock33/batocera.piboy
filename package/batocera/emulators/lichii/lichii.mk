@@ -12,10 +12,10 @@ LICHII_LICENSE_FILES = LICENSE.txt
 LICHII_EMULATOR_INFO = lichii.emulator.yml
 LICHII_SUPPORTS_IN_SOURCE_BUILD = NO
 
-LICHII_DEPENDENCIES += host-glslang boost cubeb enet ffmpeg fmt
-LICHII_DEPENDENCIES += json-for-modern-cpp libusb lz4 openssl qt6base sdl3
-LICHII_DEPENDENCIES += spirv-headers zlib zstd
-LICHII_DEPENDENCIES += vulkan-headers vulkan-loader vulkan-utility-libraries
+LICHII_DEPENDENCIES += boost cubeb enet ffmpeg fmt json-for-modern-cpp
+LICHII_DEPENDENCIES += libusb lz4 openssl qt6base sdl3 spirv-headers
+LICHII_DEPENDENCIES += vulkan-headers vulkan-loader vulkan-utility-libraries zlib zstd
+LICHII_DEPENDENCIES += host-glslang
 
 LICHII_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 LICHII_CONF_OPTS += -DENABLE_QT_TRANSLATION=OFF

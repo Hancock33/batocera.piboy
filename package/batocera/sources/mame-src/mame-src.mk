@@ -6,8 +6,10 @@
 # Version: Commits on Jul 30, 2026
 MAME_SRC_VERSION = mame0289
 MAME_SRC_SITE = $(call github,mamedev,mame,$(MAME_SRC_VERSION))
-MAME_SRC_DEPENDENCIES = host-python3 alsa-lib asio expat flac fontconfig glm jpeg libpng libportmidi
-MAME_SRC_DEPENDENCIES += portaudio pugixml rapidjson sdl2 sdl2_ttf sqlite zlib zstd
+MAME_SRC_DEPENDENCIES = alsa-lib asio expat flac fontconfig glm
+MAME_SRC_DEPENDENCIES += jpeg libpng libportmidi portaudio pugixml rapidjson
+MAME_SRC_DEPENDENCIES += sdl2 sdl2_ttf sqlite zlib zstd
+MAME_SRC_DEPENDENCIES += host-python3
 MAME_SRC_LICENSE = MAME
 
 MAME_SRC_CROSS_ARCH = unknown

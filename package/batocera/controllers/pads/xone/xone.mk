@@ -8,7 +8,8 @@ XONE_VERSION = 80d3cfa58ecef6324110281f17b01abd40393601
 XONE_SITE = $(call github,dlundqvist,xone,$(XONE_VERSION))
 XONE_LICENSE = GPL-2.0
 XONE_LICENSE_FILES = LICENSE
-XONE_DEPENDENCIES = host-cabextract host-libcurl libusb
+XONE_DEPENDENCIES = libusb
+XONE_DEPENDENCIES += host-cabextract host-libcurl
 
 # 6.1 boards carry backport patches for current xone
 ifeq ($(BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_1),)

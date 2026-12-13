@@ -11,7 +11,8 @@ OPENGOAL_LICENSE_FILES = LICENSE
 OPENGOAL_EMULATOR_INFO = opengoal.emulator.yml
 OPENGOAL_SUPPORTS_IN_SOURCE_BUILD = NO
 
-OPENGOAL_DEPENDENCIES = host-nasm alsa-lib libcurl libgl openssl pulseaudio sdl3 sqlite zlib
+OPENGOAL_DEPENDENCIES = alsa-lib libcurl libgl openssl pulseaudio sdl3 sqlite zlib
+OPENGOAL_DEPENDENCIES += host-nasm
 
 OPENGOAL_CONF_OPTS += -DSTATICALLY_LINK=ON
 # the bundled SDL3 is older and built without udev, which changes how controllers enumerate

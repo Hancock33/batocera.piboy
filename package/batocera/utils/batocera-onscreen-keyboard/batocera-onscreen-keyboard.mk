@@ -12,7 +12,8 @@ BATOCERA_ONSCREEN_KEYBOARD_SITE = $(call github,jjsullivan5196,wvkbd,$(BATOCERA_
 BATOCERA_ONSCREEN_KEYBOARD_LICENSE = GPL-3.0+
 BATOCERA_ONSCREEN_KEYBOARD_LICENSE_FILES = LICENSE
 
-BATOCERA_ONSCREEN_KEYBOARD_DEPENDENCIES = wayland pango libxkbcommon cairo host-pkgconf
+BATOCERA_ONSCREEN_KEYBOARD_DEPENDENCIES = cairo libxkbcommon pango wayland
+BATOCERA_ONSCREEN_KEYBOARD_DEPENDENCIES += host-pkgconf
 
 # Build using make
 # Patch 003 makes wvkbd respect PKG_CONFIG variable for cross-compilation

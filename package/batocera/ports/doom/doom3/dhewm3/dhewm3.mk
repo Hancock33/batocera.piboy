@@ -11,7 +11,8 @@ DHEWM3_LICENSE_FILES = COPYING.txt
 DHEWM3_EMULATOR_INFO = doom3.emulator.yml
 DHEWM3_SUPPORTS_IN_SOURCE_BUILD = NO
 DHEWM3_SUBDIR = neo
-DHEWM3_DEPENDENCIES = host-libjpeg libcurl libogg libvorbis openal sdl3 zlib
+DHEWM3_DEPENDENCIES = libcurl libogg libvorbis openal sdl3 zlib
+DHEWM3_DEPENDENCIES += host-libjpeg
 
 DHEWM3_CONF_OPTS += -DSDL2=OFF
 DHEWM3_CONF_OPTS += -DSDL3=ON

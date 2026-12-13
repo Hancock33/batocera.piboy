@@ -10,9 +10,9 @@ XEMU_CHIHIRO_SITE_METHOD = git
 XEMU_CHIHIRO_GIT_SUBMODULES = YES
 XEMU_CHIHIRO_LICENSE = GPL-2.0
 XEMU_CHIHIRO_EMULATOR_INFO = xemu-chihiro.emulator.yml
-XEMU_CHIHIRO_DEPENDENCIES = host-cmake host-meson host-pkgconf host-python-distlib host-python-pyyaml host-python3
-XEMU_CHIHIRO_DEPENDENCIES += json-for-modern-cpp libcurl libepoxy libglib2 libgtk3 libpcap libsamplerate
-XEMU_CHIHIRO_DEPENDENCIES += pixman sdl3 slirp zlib
+XEMU_CHIHIRO_DEPENDENCIES = json-for-modern-cpp libcurl libepoxy libglib2 libgtk3 libpcap
+XEMU_CHIHIRO_DEPENDENCIES += libsamplerate pixman sdl3 slirp zlib
+XEMU_CHIHIRO_DEPENDENCIES += host-cmake host-meson host-pkgconf host-python-distlib host-python-pyyaml host-python3
 
 XEMU_CHIHIRO_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
 XEMU_CHIHIRO_CONF_OPTS += --target-list=i386-softmmu

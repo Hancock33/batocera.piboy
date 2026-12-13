@@ -9,8 +9,8 @@ OPENABL_SOURCE = openabl-$(OPENABL_VERSION)-source.tar.xz
 OPENABL_SITE = https://github.com/OpenHandheldCollective/OpenABL/releases/download/$(OPENABL_VERSION)
 OPENABL_LICENSE = GPL-3.0+
 OPENABL_LICENSE_FILES = LICENSE LICENSES.md
-OPENABL_DEPENDENCIES = host-clang host-lld host-python3 host-python-setuptools \
-	host-python-cryptography host-python-fonttools host-util-linux pv
+OPENABL_DEPENDENCIES = pv
+OPENABL_DEPENDENCIES += host-clang host-lld host-python-cryptography host-python-fonttools host-python-setuptools host-python3 host-util-linux
 
 OPENABL_CHIPSET = $(BATOCERA_ARCH)
 OPENABL_IMAGE = abl_signed-$(call UPPERCASE,$(OPENABL_CHIPSET)).elf

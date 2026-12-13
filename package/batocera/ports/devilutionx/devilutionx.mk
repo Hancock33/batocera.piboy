@@ -10,8 +10,8 @@ DEVILUTIONX_SITE_METHOD = git
 DEVILUTIONX_LICENSE = Sustainable Use License
 DEVILUTIONX_LICENSE_FILES = LICENSE.md
 DEVILUTIONX_EMULATOR_INFO = devilutionx.emulator.yml
-DEVILUTIONX_DEPENDENCIES += bzip2 fmt libpng libsodium lpeg lua lua-lpeg-patterns luafilesystem luasec luasocket
-DEVILUTIONX_DEPENDENCIES += sdl3 sdl3_image sdl3_mixer
+DEVILUTIONX_DEPENDENCIES += bzip2 fmt libpng libsodium lpeg lua lua-lpeg-patterns
+DEVILUTIONX_DEPENDENCIES += luafilesystem luasec luasocket sdl3 sdl3_image sdl3_mixer
 DEVILUTIONX_SUPPORTS_IN_SOURCE_BUILD = NO
 
 # Prefill the player name when creating a new character, in case the device does

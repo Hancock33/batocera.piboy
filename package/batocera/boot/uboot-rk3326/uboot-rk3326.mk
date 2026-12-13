@@ -10,7 +10,7 @@ UBOOT_RK3326_LICENSE = GPL-2.0+
 UBOOT_RK3326_LICENSE_FILES = Licenses/README
 UBOOT_RK3326_INSTALL_IMAGES = YES
 
-UBOOT_RK3326_DEPENDENCIES = host-batocera-rkbin host-pkgconf host-bison host-flex host-dtc host-openssl
+UBOOT_RK3326_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-openssl host-pkgconf
 
 define UBOOT_RK3326_COPY_DEFCONFIG
 	cp $(UBOOT_RK3326_PKGDIR)/rocknix_rk3326_defconfig $(@D)/configs/

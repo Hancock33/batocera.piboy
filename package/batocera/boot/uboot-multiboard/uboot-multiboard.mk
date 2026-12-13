@@ -12,9 +12,8 @@ UBOOT_MULTIBOARD_LICENSE = GPL-2.0+
 UBOOT_MULTIBOARD_LICENSE_FILES = Licenses/README
 UBOOT_MULTIBOARD_INSTALL_IMAGES = YES
 
-UBOOT_MULTIBOARD_DEPENDENCIES = host-pkgconf host-openssl host-bison host-flex \
-	host-python-setuptools host-dtc host-swig host-gnutls host-python-pyelftools \
-	host-util-linux
+UBOOT_MULTIBOARD_DEPENDENCIES = host-bison host-dtc host-flex host-gnutls host-openssl
+UBOOT_MULTIBOARD_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig host-util-linux
 
 ifneq ($(BR2_PACKAGE_BATOCERA_TARGET_H3),y)
 UBOOT_MULTIBOARD_DEPENDENCIES += arm-trusted-firmware

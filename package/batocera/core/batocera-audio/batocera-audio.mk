@@ -9,7 +9,7 @@ BATOCERA_AUDIO_LICENSE = GPL
 BATOCERA_AUDIO_SOURCE =
 
 # this one is important because the package erase the default pipewire config files, so it must be built after it
-BATOCERA_AUDIO_DEPENDENCIES = pipewire wireplumber alsa-ucm-conf
+BATOCERA_AUDIO_DEPENDENCIES = alsa-ucm-conf pipewire wireplumber
 
 ifeq ($(BR2_PACKAGE_FFMPEG),y)
 BATOCERA_AUDIO_DEPENDENCIES += pipewire-ffmpeg-plugins

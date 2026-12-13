@@ -10,7 +10,8 @@ MOONLIGHT_QT_SITE_METHOD = git
 MOONLIGHT_QT_GIT_SUBMODULES = YES
 MOONLIGHT_QT_LICENSE = GPL-3.0
 
-MOONLIGHT_QT_DEPENDENCIES = ffmpeg moonlight-common openssl opus qt6base qt6declarative qt6svg sdl2 sdl2_ttf
+MOONLIGHT_QT_DEPENDENCIES = ffmpeg moonlight-common openssl opus qt6base
+MOONLIGHT_QT_DEPENDENCIES += qt6declarative qt6svg sdl2 sdl2_ttf
 
 MOONLIGHT_QT_CONF_OPTS += PREFIX=/usr
 MOONLIGHT_QT_CONF_OPTS += QMAKE_CC=$(TARGET_CC)
@@ -32,7 +33,7 @@ MOONLIGHT_QT_CONF_OPTS += CONFIG+=disable-libva
 endif
 
 ifeq ($(BR2_PACKAGE_LIBVA_INTEL_DRIVER),y)
-MOONLIGHT_QT_DEPENDENCIES += libva-intel-driver intel-mediadriver
+MOONLIGHT_QT_DEPENDENCIES += intel-mediadriver libva-intel-driver
 endif
 ifeq ($(BR2_PACKAGE_LIBVDPAU),y)
 MOONLIGHT_QT_DEPENDENCIES += libvdpau
@@ -41,13 +42,13 @@ MOONLIGHT_QT_CONF_OPTS += CONFIG+=disable-libvdpau
 endif
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-MOONLIGHT_QT_DEPENDENCIES += xlib_libX11 libxkbcommon
+MOONLIGHT_QT_DEPENDENCIES += libxkbcommon xlib_libX11
 else
 MOONLIGHT_QT_CONF_OPTS += CONFIG+=disable-x11
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
-MOONLIGHT_QT_DEPENDENCIES += wayland wayland-protocols qt6wayland
+MOONLIGHT_QT_DEPENDENCIES += qt6wayland wayland wayland-protocols
 else
 MOONLIGHT_QT_CONF_OPTS += CONFIG+=disable-wayland
 endif

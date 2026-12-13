@@ -9,8 +9,8 @@ LIBRETRO_DOLPHIN_SITE = https://github.com/libretro/dolphin.git
 LIBRETRO_DOLPHIN_SITE_METHOD = git
 LIBRETRO_DOLPHIN_GIT_SUBMODULES = YES
 LIBRETRO_DOLPHIN_LICENSE = GPL-2.0
-LIBRETRO_DOLPHIN_DEPENDENCIES = bluez5_utils bzip2 fmt libcurl lz4 pugixml udev
-LIBRETRO_DOLPHIN_DEPENDENCIES += xz zlib zstd
+LIBRETRO_DOLPHIN_DEPENDENCIES = bluez5_utils bzip2 fmt libcurl lz4
+LIBRETRO_DOLPHIN_DEPENDENCIES += pugixml udev xz zlib zstd
 LIBRETRO_DOLPHIN_EMULATOR_INFO = dolphin.libretro.core.yml
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)

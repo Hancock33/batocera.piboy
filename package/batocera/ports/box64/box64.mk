@@ -9,7 +9,8 @@ BOX64_SITE = $(call github,ptitseb,box64,$(BOX64_VERSION))
 BOX64_SUPPORTS_IN_SOURCE_BUILD = NO
 BOX64_LICENSE = MIT
 BOX64_LICENSE_FILES = LICENSE
-BOX64_DEPENDENCIES = bzip2 freetype host-python3 libpng libzip openal sdl2 sdl2_image zlib
+BOX64_DEPENDENCIES = bzip2 freetype libpng libzip openal sdl2 sdl2_image zlib
+BOX64_DEPENDENCIES += host-python3
 
 BOX64_CONF_OPTS += -DCMAKE_C_FLAGS="$(TARGET_OPTIMIZATION)"
 BOX64_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_OPTIMIZATION)"

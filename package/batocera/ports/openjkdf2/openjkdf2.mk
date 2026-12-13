@@ -25,9 +25,9 @@ OPENJKDF2_LICENSE = GPL-2.0, MIT
 OPENJKDF2_LICENSE_FILES = LICENSE.txt
 OPENJKDF2_EMULATOR_INFO = openjkdf2.emulator.yml
 
-OPENJKDF2_DEPENDENCIES += gamenetworkingsockets host-clang host-python-cog libcurl
-OPENJKDF2_DEPENDENCIES += libfreeglut libglew libgtk3 libpng openal physfs protobuf
-OPENJKDF2_DEPENDENCIES += python3 sdl2 sdl2_mixer zlib
+OPENJKDF2_DEPENDENCIES += gamenetworkingsockets libcurl libfreeglut libglew libgtk3 libpng openal
+OPENJKDF2_DEPENDENCIES += physfs protobuf python3 sdl2 sdl2_mixer zlib
+OPENJKDF2_DEPENDENCIES += host-clang host-python-cog
 
 OPENJKDF2_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 OPENJKDF2_CONF_OPTS += -DCMAKE_EXE_LINKER_FLAGS="-Wl,-O1,--as-needed -fuse-ld=mold -lm -lstdc++"

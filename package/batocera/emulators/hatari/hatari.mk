@@ -7,7 +7,7 @@
 HATARI_VERSION = e36c8390fa54a8dd79df5c468ed7932f9c4f90e3
 HATARI_SITE = $(call github,hatari,hatari,$(HATARI_VERSION))
 HATARI_LICENSE = GPL-3.0
-HATARI_DEPENDENCIES = sdl2 zlib libpng libcapsimage
+HATARI_DEPENDENCIES = libcapsimage libpng sdl2 zlib
 HATARI_EMULATOR_INFO = hatari.emulator.yml
 
 HATARI_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF

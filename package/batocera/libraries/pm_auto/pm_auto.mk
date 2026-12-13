@@ -11,9 +11,6 @@ PM_AUTO_SETUP_TYPE = setuptools
 PM_AUTO_LICENSE = GPL-2.0
 PM_AUTO_LICENSE_FILES = LICENSE
 
-PM_AUTO_DEPENDENCIES += python-adafruit-circuitpython-neopixel-spi
-PM_AUTO_DEPENDENCIES += python-smbus3 python-psutil python-lgpio
-PM_AUTO_DEPENDENCIES += python-pillow python-gpiod python-gpiozero
-PM_AUTO_DEPENDENCIES += python-adafruit-circuitpython-requests
+PM_AUTO_DEPENDENCIES += python-adafruit-circuitpython-neopixel-spi python-adafruit-circuitpython-requests python-gpiod python-gpiozero python-lgpio python-pillow python-psutil python-smbus3
 
 $(eval $(python-package))

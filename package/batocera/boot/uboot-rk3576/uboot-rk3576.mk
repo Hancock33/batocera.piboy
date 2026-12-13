@@ -11,9 +11,8 @@ UBOOT_RK3576_LICENSE = GPL-2.0+
 UBOOT_RK3576_LICENSE_FILES = Licenses/README
 UBOOT_RK3576_INSTALL_IMAGES = YES
 
-UBOOT_RK3576_DEPENDENCIES = host-batocera-rkbin host-pkgconf host-openssl host-bison host-flex
-UBOOT_RK3576_DEPENDENCIES += host-python-setuptools host-dtc host-swig
-UBOOT_RK3576_DEPENDENCIES += host-gnutls host-python-pyelftools
+UBOOT_RK3576_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
+UBOOT_RK3576_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
 # Anbernic RG Vita Pro board DT (RK806 PMIC, for charge-only boot) and defconfig
 define UBOOT_RK3576_COPY_BOARD_FILES

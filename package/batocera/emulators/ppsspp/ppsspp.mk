@@ -9,7 +9,7 @@ PPSSPP_SITE = https://github.com/hrydgard/ppsspp.git
 PPSSPP_SITE_METHOD = git
 PPSSPP_GIT_SUBMODULES = YES
 PPSSPP_LICENSE = GPL-2.0
-PPSSPP_DEPENDENCIES = sdl3 sdl3_ttf libzip
+PPSSPP_DEPENDENCIES = libzip sdl3 sdl3_ttf
 
 $(eval $(call register,ppsspp.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,gfxbackend.ppsspp.emulator.yml))

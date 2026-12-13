@@ -11,8 +11,8 @@ UBOOT_RK356X_LICENSE = GPL-2.0+
 UBOOT_RK356X_LICENSE_FILES = Licenses/README
 UBOOT_RK356X_INSTALL_IMAGES = YES
 
-UBOOT_RK356X_DEPENDENCIES = host-batocera-rkbin host-pkgconf host-openssl host-bison host-flex \
-    host-python-setuptools host-dtc host-swig host-gnutls host-python-pyelftools
+UBOOT_RK356X_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
+UBOOT_RK356X_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
 # RK356x Specific BL31 Path
 UBOOT_RK356X_BL31 = $(BATOCERA_RKBIN_DIR)/bin/rk35/rk3568_bl31_v1.46.elf

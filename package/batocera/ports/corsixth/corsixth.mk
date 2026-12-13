@@ -6,8 +6,8 @@
 # Version: Commits on Nov 15, 2026
 CORSIXTH_VERSION = v0.70.3
 CORSIXTH_SITE = $(call github,CorsixTH,CorsixTH,$(CORSIXTH_VERSION))
-CORSIXTH_DEPENDENCIES = ffmpeg libcurl lpeg lua luafilesystem lua-lpeg-patterns luasec luasocket rtmidi
-CORSIXTH_DEPENDENCIES += sdl2 sdl2_image sdl2_mixer
+CORSIXTH_DEPENDENCIES = ffmpeg libcurl lpeg lua lua-lpeg-patterns luafilesystem
+CORSIXTH_DEPENDENCIES += luasec luasocket rtmidi sdl2 sdl2_image sdl2_mixer
 CORSIXTH_LICENSE = GPL-2.0
 CORSIXTH_SUPPORTS_IN_SOURCE_BUILD = NO
 CORSIXTH_EMULATOR_INFO = corsixth.emulator.yml

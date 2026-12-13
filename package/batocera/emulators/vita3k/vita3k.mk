@@ -9,8 +9,9 @@ VITA3K_SITE = https://github.com/vita3k/vita3k
 VITA3K_SITE_METHOD = git
 VITA3K_GIT_SUBMODULES = YES
 VITA3K_LICENSE = GPL-3.0
-VITA3K_DEPENDENCIES += boost host-clang host-ninja libcurl libogg libvorbis pipewire python-ruamel-yaml
-VITA3K_DEPENDENCIES += qt6base qt6multimedia qt6svg qt6tools sdl3 sdl3_image sdl3_ttf zlib
+VITA3K_DEPENDENCIES += boost libcurl libogg libvorbis pipewire python-ruamel-yaml qt6base
+VITA3K_DEPENDENCIES += qt6multimedia qt6svg qt6tools sdl3 sdl3_image sdl3_ttf zlib
+VITA3K_DEPENDENCIES += host-clang host-ninja
 VITA3K_EXTRACT_DEPENDENCIES = host-libcurl
 VITA3K_EMULATOR_INFO = vita3k.emulator.yml
 

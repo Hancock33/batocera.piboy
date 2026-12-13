@@ -7,7 +7,8 @@
 OMF2097_VERSION = 74cb9000d67d4bd23f60e6d5ba77d47854011a46
 OMF2097_SITE = $(call github,omf2097,openomf,$(OMF2097_VERSION))
 OMF2097_EMULATOR_INFO = omf2097.emulator.yml
-OMF2097_DEPENDENCIES = enet host-omf2097 libconfuse libminiupnpc sdl2 sdl2_mixer
+OMF2097_DEPENDENCIES = enet libconfuse libminiupnpc sdl2 sdl2_mixer
+OMF2097_DEPENDENCIES += host-omf2097
 OMF2097_LICENSE = MIT
 OMF2097_SUPPORTS_IN_SOURCE_BUILD = NO
 

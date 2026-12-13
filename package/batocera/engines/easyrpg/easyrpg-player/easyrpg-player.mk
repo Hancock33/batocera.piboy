@@ -10,8 +10,8 @@ EASYRPG_PLAYER_LICENSE = MIT
 EASYRPG_PLAYER_SUPPORTS_IN_SOURCE_BUILD = NO
 EASYRPG_PLAYER_EMULATOR_INFO = easyrpg.emulator.yml
 
-EASYRPG_PLAYER_DEPENDENCIES += sdl2 zlib fmt libpng freetype mpg123 libvorbis
-EASYRPG_PLAYER_DEPENDENCIES += opusfile liblcf pixman speexdsp libxmp wildmidi fluidsynth
+EASYRPG_PLAYER_DEPENDENCIES += fluidsynth fmt freetype liblcf libpng libvorbis libxmp
+EASYRPG_PLAYER_DEPENDENCIES += mpg123 opusfile pixman sdl2 speexdsp wildmidi zlib
 
 EASYRPG_PLAYER_CONF_OPTS += -DPLAYER_BUILD_EXECUTABLE=ON
 

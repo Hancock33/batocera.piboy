@@ -8,7 +8,8 @@ LIBDMDUTIL_VERSION = 120d0ca20339cc581c435ebfa5a8cee88b1cb522
 LIBDMDUTIL_SITE = $(call github,vpinball,libdmdutil,$(LIBDMDUTIL_VERSION))
 LIBDMDUTIL_LICENSE = BSD-3-Clause
 LIBDMDUTIL_LICENSE_FILES = LICENSE
-LIBDMDUTIL_DEPENDENCIES = cargs libframeutil libpupdmd libserialport libserum libusb libvni libzedmd sockpp
+LIBDMDUTIL_DEPENDENCIES = cargs libframeutil libpupdmd libserialport libserum
+LIBDMDUTIL_DEPENDENCIES += libusb libvni libzedmd sockpp
 LIBDMDUTIL_SUPPORTS_IN_SOURCE_BUILD = NO
 LIBDMDUTIL_INSTALL_STAGING = YES
 

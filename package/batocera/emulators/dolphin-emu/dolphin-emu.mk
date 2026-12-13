@@ -13,7 +13,8 @@ DOLPHIN_EMU_LICENSE = GPL-2.0+
 DOLPHIN_EMU_GIT_SUBMODULES = YES
 DOLPHIN_EMU_SUPPORTS_IN_SOURCE_BUILD = NO
 
-DOLPHIN_EMU_DEPENDENCIES += bluez5_utils cubeb ffmpeg hidapi libcurl libevdev libusb lzo sdl3 udev xz zlib
+DOLPHIN_EMU_DEPENDENCIES += bluez5_utils cubeb ffmpeg hidapi libcurl libevdev
+DOLPHIN_EMU_DEPENDENCIES += libusb lzo sdl3 udev xz zlib
 
 ifeq ($(BR2_PACKAGE_ALSA_LIB),y)
     DOLPHIN_EMU_DEPENDENCIES += alsa-lib

@@ -9,8 +9,8 @@ AMIBERRY_LITE_SITE = $(call github,BlitterStudio,amiberry-lite,$(AMIBERRY_LITE_V
 AMIBERRY_LITE_LICENSE = GPL-3.0
 AMIBERRY_LITE_SUPPORTS_IN_SOURCE_BUILD = NO
 
-AMIBERRY_LITE_DEPENDENCIES += flac libpcap libmpeg2 libpng libserialport libxml2 mpg123
-AMIBERRY_LITE_DEPENDENCIES += libportmidi sdl2 sdl2_image sdl2_ttf zlib
+AMIBERRY_LITE_DEPENDENCIES += flac libmpeg2 libpcap libpng libportmidi libserialport
+AMIBERRY_LITE_DEPENDENCIES += libxml2 mpg123 sdl2 sdl2_image sdl2_ttf zlib
 AMIBERRY_LITE_EMULATOR_INFO = amiberry.emulator.yml
 
 AMIBERRY_LITE_CONF_OPTS += -DWITH_LTO=ON

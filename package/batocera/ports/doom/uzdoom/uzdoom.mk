@@ -8,7 +8,8 @@ UZDOOM_VERSION = e80264406d2f6d6f4995a387dd2e39aabaa350d2
 UZDOOM_SITE = https://github.com/UZDoom/UZDoom.git
 UZDOOM_SITE_METHOD = git
 UZDOOM_LICENSE = GPL-3.0
-UZDOOM_DEPENDENCIES = host-uzdoom sdl2 bzip2 fluidsynth openal zmusic libvpx webp
+UZDOOM_DEPENDENCIES = bzip2 fluidsynth libvpx openal sdl2 webp zmusic
+UZDOOM_DEPENDENCIES += host-uzdoom
 UZDOOM_SUPPORTS_IN_SOURCE_BUILD = NO
 $(eval $(call register,uzdoom.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,x86.uzdoom.emulator.yml))
@@ -16,7 +17,8 @@ $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,x86.uzd
 $(eval $(call register-ifeq,$(BR2_PACKAGE_BATOCERA_VULKAN)$(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y,vulkan.uzdoom.emulator.yml))
 
 # We need the tools from the host package to build the target package
-HOST_UZDOOM_DEPENDENCIES = bzip2 host-webp zlib
+HOST_UZDOOM_DEPENDENCIES = bzip2 zlib
+HOST_UZDOOM_DEPENDENCIES += host-webp
 HOST_UZDOOM_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 HOST_UZDOOM_CONF_OPTS += -DSKIP_INSTALL_ALL=ON
 HOST_UZDOOM_CONF_OPTS += -DTOOLS_ONLY=ON
@@ -37,11 +39,11 @@ UZDOOM_CONF_OPTS += -DNO_SDL_JOYSTICK=OFF
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
     ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
-        UZDOOM_DEPENDENCIES += xlib_libX11 vulkan-headers vulkan-loader
+        UZDOOM_DEPENDENCIES += vulkan-headers vulkan-loader xlib_libX11
         UZDOOM_CONF_OPTS += -DHAVE_VULKAN=ON
         UZDOOM_CONF_OPTS += -DVULKAN_USE_XLIB=ON -DVULKAN_USE_WAYLAND=OFF
     else ifeq ($(BR2_PACKAGE_WAYLAND),y)
-        UZDOOM_DEPENDENCIES += wayland vulkan-headers vulkan-loader
+        UZDOOM_DEPENDENCIES += vulkan-headers vulkan-loader wayland
         UZDOOM_CONF_OPTS += -DHAVE_VULKAN=ON
         UZDOOM_CONF_OPTS += -DVULKAN_USE_XLIB=OFF -DVULKAN_USE_WAYLAND=ON
     else

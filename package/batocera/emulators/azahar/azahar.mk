@@ -46,7 +46,7 @@ else
 endif
 
 ifeq ($(BR2_PACKAGE_QT6),y)
-    AZAHAR_DEPENDENCIES += qt6base qt6tools qt6multimedia
+    AZAHAR_DEPENDENCIES += qt6base qt6multimedia qt6tools
     AZAHAR_CONF_OPTS += -DENABLE_QT=ON
     AZAHAR_CONF_OPTS += -DENABLE_QT_TRANSLATION=ON
     AZAHAR_CONF_OPTS += -DENABLE_QT_UPDATE_CHECKER=OFF

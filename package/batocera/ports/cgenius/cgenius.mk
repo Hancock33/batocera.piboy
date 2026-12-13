@@ -12,8 +12,8 @@ CGENIUS_SUPPORTS_IN_SOURCE_BUILD = NO
 CGENIUS_LICENSE = GPL-3.0+
 CGENIUS_LICENSE_FILES = LICENSE
 CGENIUS_EMULATOR_INFO = cgenius.emulator.yml
-CGENIUS_DEPENDENCIES += boost host-xxd libcurl python-configobj
-CGENIUS_DEPENDENCIES += sdl3 sdl3_image sdl3_mixer sdl3_ttf
+CGENIUS_DEPENDENCIES += boost libcurl python-configobj sdl3 sdl3_image sdl3_mixer sdl3_ttf
+CGENIUS_DEPENDENCIES += host-xxd
 
 CGENIUS_CONF_OPTS += -DBUILD_COSMOS=1
 CGENIUS_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF

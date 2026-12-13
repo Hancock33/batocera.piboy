@@ -42,7 +42,7 @@ HOST_MONO_SRC_CONF_OPTS = $(MONO_SRC_COMMON_CONF_OPTS) --disable-libraries
 # ensure monolite is used
 HOST_MONO_SRC_MAKE_OPTS += EXTERNAL_MCS=false
 
-HOST_MONO_SRC_DEPENDENCIES = host-monolite host-gettext host-python3
+HOST_MONO_SRC_DEPENDENCIES = host-gettext host-monolite host-python3
 
 define HOST_MONO_SRC_SETUP_MONOLITE
 	rm -rf $(@D)/mcs/class/lib/monolite

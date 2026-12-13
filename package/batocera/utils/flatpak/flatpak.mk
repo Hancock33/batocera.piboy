@@ -11,11 +11,10 @@ FLATPAK_LICENSE = LGPL-2.1+
 FLATPAK_LICENSE_FILES = COPYING
 FLATPAK_EMULATOR_INFO = flatpak.emulator.yml
 
-FLATPAK_DEPENDENCIES += adwaita-icon-theme adwaita-icon-theme-light appstream bubblewrap
-FLATPAK_DEPENDENCIES += gdk-pixbuf glib-networking hicolor-icon-theme host-bison
-FLATPAK_DEPENDENCIES += host-pkgconf host-python-pyparsing json-glib libarchive libcap
-FLATPAK_DEPENDENCIES += libcurl libfuse3 libglib2 libgpgme libostree libseccomp libsoup3
-FLATPAK_DEPENDENCIES += libxml2 polkit xdg-dbus-proxy
+FLATPAK_DEPENDENCIES += adwaita-icon-theme adwaita-icon-theme-light appstream bubblewrap gdk-pixbuf glib-networking hicolor-icon-theme
+FLATPAK_DEPENDENCIES += json-glib libarchive libcap libcurl libfuse3 libglib2 libgpgme
+FLATPAK_DEPENDENCIES += libostree libseccomp libsoup3 libxml2 polkit xdg-dbus-proxy
+FLATPAK_DEPENDENCIES += host-bison host-pkgconf host-python-pyparsing
 
 FLATPAK_CONF_OPTS += -Dsystem_install_dir=/userdata/saves/flatpak/binaries
 FLATPAK_CONF_OPTS += -Drun_media_dir=/media

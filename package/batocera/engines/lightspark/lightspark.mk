@@ -7,7 +7,8 @@
 LIGHTSPARK_VERSION = 80517860061d42da3c3029c76cb1d35e3a8ba41b
 LIGHTSPARK_SITE = $(call github,lightspark,lightspark,$(LIGHTSPARK_VERSION))
 LIGHTSPARK_LICENSE = LGPL-3.0
-LIGHTSPARK_DEPENDENCIES = cairo ffmpeg freetype jpeg libcurl libpng pango pcre2 rtmpdump sdl2
+LIGHTSPARK_DEPENDENCIES = cairo ffmpeg freetype jpeg libcurl
+LIGHTSPARK_DEPENDENCIES += libpng pango pcre2 rtmpdump sdl2
 LIGHTSPARK_SUPPORTS_IN_SOURCE_BUILD = NO
 LIGHTSPARK_EMULATOR_INFO = lightspark.emulator.yml
 

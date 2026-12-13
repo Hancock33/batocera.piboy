@@ -7,8 +7,8 @@
 RETROARCH_VERSION = 74f917801e99bfa68cd12eb0e3a9501274f20626
 RETROARCH_SITE = $(call github,libretro,RetroArch,$(RETROARCH_VERSION))
 RETROARCH_LICENSE = GPL-3.0+
-RETROARCH_DEPENDENCIES = host-pkgconf dejavu retroarch-assets flac noto-cjk-fonts \
-			 batocera-launch-libretro
+RETROARCH_DEPENDENCIES = batocera-launch-libretro dejavu flac noto-cjk-fonts retroarch-assets
+RETROARCH_DEPENDENCIES += host-pkgconf
 # install in staging for debugging (gdb)
 RETROARCH_INSTALL_STAGING = YES
 
@@ -109,7 +109,7 @@ endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
     RETROARCH_CONF_OPTS += --enable-vulkan
-    RETROARCH_DEPENDENCIES += vulkan-headers vulkan-loader slang-shaders
+    RETROARCH_DEPENDENCIES += slang-shaders vulkan-headers vulkan-loader
 else
     RETROARCH_CONF_OPTS += --disable-vulkan
 endif

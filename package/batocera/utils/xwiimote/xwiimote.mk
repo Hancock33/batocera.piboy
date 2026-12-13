@@ -9,7 +9,7 @@ XWIIMOTE_SITE = $(call github,xwiimote,xwiimote,$(XWIIMOTE_VERSION))
 XWIIMOTE_LICENSE = MIT
 XWIIMOTE_LICENSE_FILES = COPYING LICENSE
 
-XWIIMOTE_DEPENDENCIES = udev ncurses
+XWIIMOTE_DEPENDENCIES = ncurses udev
 XWIIMOTE_AUTORECONF = YES
 
 $(eval $(autotools-package))

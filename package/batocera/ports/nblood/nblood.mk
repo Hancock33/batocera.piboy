@@ -8,7 +8,7 @@ NBLOOD_VERSION = r14397
 NBLOOD_SITE = $(call github,NBlood,NBlood,$(NBLOOD_VERSION))
 NBLOOD_SOURCE = $(NBLOOD_VERSION).tar.gz
 NBLOOD_EMULATOR_INFO = nblood.emulator.yml
-NBLOOD_DEPENDENCIES = sdl2 flac libvpx
+NBLOOD_DEPENDENCIES = flac libvpx sdl2
 NBLOOD_LICENSE = GPL-3.0
 NBLOOD_VC_REV = "$(shell echo $(NBLOOD_VERSION) | cut -c 1-7)"
 

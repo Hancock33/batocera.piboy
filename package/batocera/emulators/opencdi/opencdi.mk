@@ -8,7 +8,8 @@ OPENCDI_VERSION = v0.4.4
 OPENCDI_SITE = $(call github,sigsantilio,opencdi,$(OPENCDI_VERSION))
 OPENCDI_LICENSE = MIT
 OPENCDI_LICENSE_FILES = LICENSE
-OPENCDI_DEPENDENCIES = host-rustc host-pkgconf alsa-lib udev libxkbcommon
+OPENCDI_DEPENDENCIES = alsa-lib libxkbcommon udev
+OPENCDI_DEPENDENCIES += host-pkgconf host-rustc
 OPENCDI_EMULATOR_INFO = opencdi.emulator.yml
 
 OPENCDI_CARGO_BUILD_OPTS = --bin opencdi

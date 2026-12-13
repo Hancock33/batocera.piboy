@@ -10,8 +10,8 @@ SCUMMVM_LICENSE = GPL-2.0+
 SCUMMVM_LICENSE_FILES = COPYING
 SCUMMVM_EMULATOR_INFO = scummvm.emulator.yml
 
-SCUMMVM_DEPENDENCIES += faad2 flac fluidsynth freetype jpeg libmad libmpeg2
-SCUMMVM_DEPENDENCIES += libogg libpng libtheora sdl3 zlib
+SCUMMVM_DEPENDENCIES += faad2 flac fluidsynth freetype jpeg libmad
+SCUMMVM_DEPENDENCIES += libmpeg2 libogg libpng libtheora sdl3 zlib
 
 # Not an autoconf script: it only knows its own options, so the generic
 # autotools configure step can't be used.

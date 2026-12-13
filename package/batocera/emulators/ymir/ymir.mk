@@ -25,10 +25,10 @@ YMIR_LICENSE_FILES = LICENSE
 YMIR_EMULATOR_INFO = ymir.emulator.yml
 YMIR_SUPPORTS_IN_SOURCE_BUILD = NO
 
-YMIR_DEPENDENCIES += cereal cxxopts date fmt host-pkgconf json-for-modern-cpp
-YMIR_DEPENDENCIES += libcurl lz4 miniz nghttp2 nghttp3 ngtcp2 openssl rtmidi sdl3
-YMIR_DEPENDENCIES += semver tomlplusplus xxhash
-YMIR_DEPENDENCIES += zlib zstd
+YMIR_DEPENDENCIES += cereal cxxopts date fmt json-for-modern-cpp libcurl lz4
+YMIR_DEPENDENCIES += miniz nghttp2 nghttp3 ngtcp2 openssl rtmidi
+YMIR_DEPENDENCIES += sdl3 semver tomlplusplus xxhash zlib zstd
+YMIR_DEPENDENCIES += host-pkgconf
 
 YMIR_CONF_OPTS += -DYmir_DEV_BUILD=OFF
 YMIR_CONF_OPTS += -DYmir_ENABLE_DEVLOG=OFF

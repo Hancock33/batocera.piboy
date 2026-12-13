@@ -10,7 +10,8 @@ LIBRETRO_ANYBOR_SITE = $(call github,retrodiv,AnyBOR-libretro,$(LIBRETRO_ANYBOR_
 # OpenBOR 3400 and 3741 retain their no-sale terms; see LICENSES.md.
 LIBRETRO_ANYBOR_LICENSE = BSD-3-Clause, OpenBOR-3400 (no sale), OpenBOR-3741 (no sale), MIT, ISC, Zlib, Libpng-2.0, CC0-1.0, other
 LIBRETRO_ANYBOR_LICENSE_FILES = LICENSE LICENSES.md NOTICE.txt
-LIBRETRO_ANYBOR_DEPENDENCIES = host-pkgconf zlib libpng libogg libvorbis libvpx libarchive
+LIBRETRO_ANYBOR_DEPENDENCIES = libarchive libogg libpng libvorbis libvpx zlib
+LIBRETRO_ANYBOR_DEPENDENCIES += host-pkgconf
 LIBRETRO_ANYBOR_EMULATOR_INFO = anybor.libretro.core.yml
 
 # AnyBOR wraps codec allocations inside each engine's relocatable link.

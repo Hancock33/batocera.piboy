@@ -8,7 +8,7 @@ OD_COMMANDER_VERSION = 1ca465f7cd5e080d13a8906fdfc45eb543ea255c
 OD_COMMANDER_SITE = $(call github,jwty,tv-commander,$(OD_COMMANDER_VERSION))
 OD_COMMANDER_LICENSE = MIT
 OD_COMMANDER_LICENSE_FILES = LICENSE.txt
-OD_COMMANDER_DEPENDENCIES = sdl2 sdl2_gfx sdl2_image sdl2_ttf dejavu nanum-font
+OD_COMMANDER_DEPENDENCIES = dejavu nanum-font sdl2 sdl2_gfx sdl2_image sdl2_ttf
 OD_COMMANDER_EMULATOR_INFO = odcommander.emulator.yml
 
 OD_COMMANDER_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF

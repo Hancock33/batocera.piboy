@@ -20,8 +20,8 @@ PCSX2X6_GIT_TAG_MID = $(word 2,$(PCSX2X6_VERSION_PARTS))
 PCSX2X6_GIT_TAG_LO = $(word 3,$(PCSX2X6_VERSION_PARTS))
 
 PCSX2X6_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
-PCSX2X6_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg rapidyaml sdl3 udev webp zlib zstd
-PCSX2X6_DEPENDENCIES += qt6base qt6svg qt6tools
+PCSX2X6_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
+PCSX2X6_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
 PCSX2X6_DEPENDENCIES += host-clang
 
 # The bundled cubeb enables its ALSA and PulseAudio backends when the headers exist

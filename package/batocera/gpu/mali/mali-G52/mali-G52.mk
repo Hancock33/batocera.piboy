@@ -11,7 +11,8 @@ MALI_G52_LICENSE_FILES = END_USER_LICENCE_AGREEMENT.txt
 MALI_G52_INSTALL_STAGING = YES
 
 MALI_G52_PROVIDES = libegl libgbm libgles libmali
-MALI_G52_DEPENDENCIES = host-patchelf libdrm libglvnd wayland
+MALI_G52_DEPENDENCIES = libdrm libglvnd wayland
+MALI_G52_DEPENDENCIES += host-patchelf
 
 define MALI_G52_INSTALL_STAGING_CMDS
 	mkdir -p $(STAGING_DIR)/usr/lib/pkgconfig

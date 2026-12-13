@@ -12,8 +12,8 @@ XENIA_EDGE_LICENSE = BSD-3-Clause
 XENIA_EDGE_LICENSE_FILES = LICENSE
 XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
 
-XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
 XENIA_EDGE_DEPENDENCIES += expat libcurl libgl libgtk3 lz4 zlib
+XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
 
 XENIA_EDGE_CONF_OPTS += -DPython3_EXECUTABLE=$(HOST_DIR)/bin/python3
 XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_MISC=OFF

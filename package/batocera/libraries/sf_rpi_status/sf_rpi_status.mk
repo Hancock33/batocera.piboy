@@ -10,6 +10,6 @@ SF_RPI_STATUS_SETUP_TYPE = setuptools
 SF_RPI_STATUS_LICENSE = GPL-2.0
 SF_RPI_STATUS_LICENSE_FILES = LICENSE
 
-SF_RPI_STATUS_DEPENDENCIES = python-requests python-psutil
+SF_RPI_STATUS_DEPENDENCIES = python-psutil python-requests
 
 $(eval $(python-package))

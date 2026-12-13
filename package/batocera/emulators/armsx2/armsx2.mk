@@ -14,10 +14,11 @@ ARMSX2_EMULATOR_INFO = armsx2.emulator.yml
 
 ARMSX2_SUPPORTS_IN_SOURCE_BUILD = NO
 
-ARMSX2_DEPENDENCIES += alsa-lib ecm fmt freetype host-clang host-libcurl kddockwidgets
-ARMSX2_DEPENDENCIES += libaio libbacktrace libcurl libgtk3 libpcap libpng libsamplerate
-ARMSX2_DEPENDENCIES += libsoundtouch plutosvg portaudio qt6base qt6svg qt6tools
-ARMSX2_DEPENDENCIES += rapidyaml shaderc sdl3 webp wxwidgets xorgproto yaml-cpp zlib
+ARMSX2_DEPENDENCIES += alsa-lib ecm fmt freetype kddockwidgets libaio libbacktrace
+ARMSX2_DEPENDENCIES += libcurl libgtk3 libpcap libpng libsamplerate libsoundtouch plutosvg
+ARMSX2_DEPENDENCIES += portaudio qt6base qt6svg qt6tools rapidyaml sdl3
+ARMSX2_DEPENDENCIES += shaderc webp wxwidgets xorgproto yaml-cpp zlib
+ARMSX2_DEPENDENCIES += host-clang host-libcurl
 
 # Use clang for performance
 ARMSX2_CONF_OPTS += -DCMAKE_C_COMPILER=$(HOST_DIR)/bin/clang
