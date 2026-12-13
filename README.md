@@ -30,7 +30,7 @@ Built with ![love](https://raw.githubusercontent.com/Hancock33/batocera.piboy/ma
 
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
-Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|d3cb46c7fdbb39a74d6dc62699ca27c18e522643|Dec 13, 2026
+Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|35538a9889c2c6f77b3ab14c741304fe33f1124b|Dec 13, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261213|Dec 13, 2026
 Emulators|[duckstation](http://github.com/stenzek/duckstation)|33b5e8d02fa8bc620ee5a0aad2f69c9f5ea270e0|Dec 13, 2026
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|511c051b1e9a3aa47d14363ab27620fb96ccce80|Dec 13, 2026
