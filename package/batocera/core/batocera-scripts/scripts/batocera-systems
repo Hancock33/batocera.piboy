@@ -1479,7 +1479,8 @@ systems = {
         { "md5": "255113ba943c92a54facd25a10fd780c", "file": "bios/mpr-18811-mx.ic1" },
         { "md5": "1cd19988d1d72a3e7caa0b73234c96b4", "file": "bios/mpr-19367-mx.ic1" },
         { "md5": "af5828fdff51384f99b3c4926be27762", "file": "bios/saturn_bios.bin" },
-        { "md5": "2acf0ded355fc197bd52b6f6d2c638ec", "file": "bios/stvbios.zip", "emulator": "libretro", "core": "kronos" }
+        { "md5": "af5828fdff51384f99b3c4926be27762", "file": "bios/kronos/saturn_bios.bin", "emulator": "libretro", "core": "kronos" }
+        { "md5": "2acf0ded355fc197bd52b6f6d2c638ec", "file": "bios/kronos/stvbios.zip", "emulator": "libretro", "core": "kronos" }
     ] },
 
     "scummvm": { "name": "ScummVM", "biosFiles": [
@@ -1519,7 +1520,8 @@ systems = {
         { "md5": "b52e39d0a0377c098b33957a1ad3ba88", "zippedFile": "stv110.bin", "file": "bios/stvbios.zip" },
         { "md5": "8e0a1096fc6593eeb508e1159bbdd70c", "zippedFile": "stv1061.bin", "file": "bios/stvbios.zip" },
         { "md5": "a9ad871282e209b47adbdcb28241c02e", "zippedFile": "stvbios.nv", "file": "bios/stvbios.zip" },
-        { "md5": "af5828fdff51384f99b3c4926be27762", "file": "bios/saturn_bios.bin", "emulator": "libretro", "core": "kronos" },
+        { "md5": "af5828fdff51384f99b3c4926be27762", "file": "bios/kronos/saturn_bios.bin", "emulator": "libretro", "core": "kronos" }
+        { "md5": "2acf0ded355fc197bd52b6f6d2c638ec", "file": "bios/kronos/stvbios.zip", "emulator": "libretro", "core": "kronos" }
         { "md5": "255113ba943c92a54facd25a10fd780c", "file": "bios/mpr-18811-mx.ic1", "emulator": "libretro", "core": "kronos" },
         { "md5": "1cd19988d1d72a3e7caa0b73234c96b4", "file": "bios/mpr-19367-mx.ic1", "emulator": "libretro", "core": "kronos" }
     ] },
