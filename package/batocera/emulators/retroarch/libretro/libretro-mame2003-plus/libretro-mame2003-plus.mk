@@ -3,8 +3,8 @@
 # libretro-mame2003-plus
 #
 ################################################################################
-# Version: Commits on Dec 11, 2026
-LIBRETRO_MAME2003_PLUS_VERSION = db0aa6f96fb3b32ae577918cddfaacc74434f2f2
+# Version: Commits on Dec 13, 2026
+LIBRETRO_MAME2003_PLUS_VERSION = 5c844d2af1915f44ea988efa12ddce434a8a38d6
 LIBRETRO_MAME2003_PLUS_SITE = $(call github,libretro,mame2003-plus-libretro,$(LIBRETRO_MAME2003_PLUS_VERSION))
 LIBRETRO_MAME2003_PLUS_LICENSE = MAME
 LIBRETRO_MAME2003_PLUS_DEPENDENCIES += retroarch
