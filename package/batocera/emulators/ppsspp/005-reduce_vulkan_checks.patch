@@ -1,8 +1,8 @@
 diff --git a/Common/GPU/Vulkan/VulkanLoader.cpp b/Common/GPU/Vulkan/VulkanLoader.cpp
-index 86ec0b6d9e..7777423080 100644
+index 3d89a3c9f7..3bac9ef3d4 100644
 --- a/Common/GPU/Vulkan/VulkanLoader.cpp
 +++ b/Common/GPU/Vulkan/VulkanLoader.cpp
-@@ -263,8 +263,9 @@ typedef void *VulkanLibraryHandle;
+@@ -261,8 +261,9 @@ typedef void *VulkanLibraryHandle;
  static VulkanLibraryHandle vulkanLibrary;
  #endif
  
@@ -13,4 +13,4 @@ index 86ec0b6d9e..7777423080 100644
 +bool g_vulkanMayBeAvailable = true;
  static std::string g_nativeLibDir;
  
- static PFN_vkVoidFunction LoadInstanceFunc(VkInstance instance, const char *name) {
+ #if !PPSSPP_PLATFORM(SWITCH)

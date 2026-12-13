@@ -71,7 +71,7 @@ index caa91ba8ba..6495f7eb5b 100644
  }
  
 diff --git a/SDL/SDLJoystick.cpp b/SDL/SDLJoystick.cpp
-index 1f3f024fb7..9290004fa3 100644
+index 1dee449566..0a9536f0cc 100644
 --- a/SDL/SDLJoystick.cpp
 +++ b/SDL/SDLJoystick.cpp
 @@ -23,7 +23,7 @@ SDLJoystick::SDLJoystick(bool init_SDL ) : registeredAsEventHandler(false) {
@@ -83,20 +83,11 @@ index 1f3f024fb7..9290004fa3 100644
  	size_t size;
  	u8 *mappingData = g_VFS.ReadFile(dbPath, &size);
  	if (mappingData) {
-@@ -143,7 +143,7 @@ InputKeyCode SDLJoystick::getKeycodeForButton(SDL_GamepadButton button) {
- 	case SDL_GAMEPAD_BUTTON_BACK:
- 		return NKCODE_BUTTON_9; // select button
- 	case SDL_GAMEPAD_BUTTON_GUIDE:
--		return NKCODE_BACK; // pause menu
-+		return NKCODE_BACK;gamecontrollerdb // pause menu
- 	case SDL_GAMEPAD_BUTTON_LEFT_STICK:
- 		return NKCODE_BUTTON_THUMBL;
- 	case SDL_GAMEPAD_BUTTON_RIGHT_STICK:
 diff --git a/UI/NativeApp.cpp b/UI/NativeApp.cpp
-index cce3356ba9..8e3b281d5e 100644
+index c02f16ee5c..e83119f386 100644
 --- a/UI/NativeApp.cpp
 +++ b/UI/NativeApp.cpp
-@@ -617,7 +617,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
+@@ -700,7 +700,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
  	g_VFS.Register("", new DirectoryReader(File::GetExeDirectory()));
  	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/ppsspp/assets")));
  	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/games/ppsspp/assets")));
@@ -105,7 +96,7 @@ index cce3356ba9..8e3b281d5e 100644
  	g_VFS.Register("", new DirectoryReader(Path("/usr/share/games/ppsspp/assets")));
  #elif defined(_WIN32) && !PPSSPP_PLATFORM(UWP)
  	const Path &exePath = File::GetExeDirectory();
-@@ -719,7 +719,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
+@@ -802,7 +802,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
  #elif PPSSPP_PLATFORM(WINDOWS)
  	// ...
  #else
@@ -114,7 +105,7 @@ index cce3356ba9..8e3b281d5e 100644
  	if (getenv("HOME") != nullptr) {
  		g_Config.defaultCurrentDirectory = Path(getenv("HOME"));
  	} else {
-@@ -736,7 +736,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
+@@ -819,7 +819,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
  	// --memstick replaces the memory stick, the config in it included, so it has to be in place before the config
  	// is loaded. ApplyToConfig() below sets it again, which changes nothing.
  	if (cmdLineOptions.memStick.has_value()) {

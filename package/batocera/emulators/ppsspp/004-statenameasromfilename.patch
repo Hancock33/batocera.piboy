@@ -1,8 +1,8 @@
 diff --git a/Core/SaveState.cpp b/Core/SaveState.cpp
-index 6be636c0e7..a275a448da 100644
+index de0454bb87..cf1ee9b1c2 100644
 --- a/Core/SaveState.cpp
 +++ b/Core/SaveState.cpp
-@@ -334,6 +334,11 @@ int g_screenshotFailures;
+@@ -691,6 +691,11 @@ int g_screenshotFailures;
  	}
  
  	std::string GetGamePrefix(const ParamSFOData &paramSFO) {

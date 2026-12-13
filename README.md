@@ -33,7 +33,6 @@ Built with ![love](https://raw.githubusercontent.com/Hancock33/batocera.piboy/ma
 Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|35538a9889c2c6f77b3ab14c741304fe33f1124b|Dec 13, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261213|Dec 13, 2026
 Emulators|[duckstation](http://github.com/stenzek/duckstation)|33b5e8d02fa8bc620ee5a0aad2f69c9f5ea270e0|Dec 13, 2026
-Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|511c051b1e9a3aa47d14363ab27620fb96ccce80|Dec 13, 2026
 Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46524|Dec 13, 2026
 Emulators|[vita3k](https://github.com/vita3k/vita3k)|8ce5acaa34cbe48cf8cb37795249fc17cd454f68|Dec 13, 2026
 Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|a5a0d29eab30122b3ff310ec133a6ab816c728ad|Dec 13, 2026
@@ -48,7 +47,6 @@ Emulators|[libretro-bsnes-jg](http://github.com/libretro/bsnes-jg)|afe3caa5b73d3
 Emulators|[libretro-fbneo](http://github.com/libretro/FBNeo)|0f5d20dc8d202b508f188aeb3a84da2467d95ac8|Dec 13, 2026
 Emulators|[libretro-mame2003-plus](http://github.com/libretro/mame2003-plus-libretro)|5c844d2af1915f44ea988efa12ddce434a8a38d6|Dec 13, 2026
 Emulators|[libretro-mgba](http://github.com/mgba-emu/mgba)|55a55b1ce596921c260d8a1a28376309a0480ef8|Dec 13, 2026
-Emulators|[libretro-ppsspp](https://github.com/hrydgard/ppsspp.git)|511c051b1e9a3aa47d14363ab27620fb96ccce80|Dec 13, 2026
 Emulators|[libretro-ps2](https://github.com/libretro/parallel-ps2.git)|36730aa9f55ec676ce8440897ca32581429541e0|Dec 13, 2026
 Emulators|[libretro-stella](http://github.com/stella-emu/stella)|b0778f7237c22c6beadfbbdaa306cafd5ae1e265|Dec 13, 2026
 Emulators|[applewin](https://github.com/audetto/AppleWin.git)|47ba8817d34384a34b5b66948dc811998950e9f7|Dec 12, 2026
@@ -117,6 +115,7 @@ Emulators|[libretro-parallel-dc](http://github.com/libretro/parallel-dc)|c8a2ec8
 Emulators|[libretro-parallel-n64](http://github.com/libretro/parallel-n64)|df52ac47ba39cc9708ce493cd046950d8a51c886|Dec 10, 2026
 Audio|[cubeb](http://github.com/mozilla/cubeb)|a68c2574424a06f2058936b3e9aaca0c6cc655d3|Dec 09, 2026
 Emulators|[openraven](http://github.com/wuzzy450/OpenRaven)|v1.1.5|Dec 09, 2026
+Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0|Dec 09, 2026
 Emulators|[snes9x](https://github.com/snes9xgit/snes9x.git)|8dc2d19ce32e9037134c2a115b02432c861a17d9|Dec 09, 2026
 Engines|[lightspark](http://github.com/lightspark/lightspark)|80517860061d42da3c3029c76cb1d35e3a8ba41b|Dec 09, 2026
 Network|[uwe5622](http://github.com/armbian/uwe5622)|42f2b31c8e10364213c3b284f87e8ae0fe70dd39|Dec 09, 2026
@@ -133,6 +132,7 @@ Emulators|[libretro-cap32](http://github.com/libretro/libretro-cap32)|53ad3c3757
 Emulators|[libretro-dolphin](https://github.com/libretro/dolphin.git)|66244e60306b33616efd2026ed7f4a8ca9704d46|Dec 09, 2026
 Emulators|[libretro-lutro](http://github.com/libretro/libretro-lutro)|7784e02033bf9d786ba55ea1fd33cb0c06fc66b4|Dec 09, 2026
 Emulators|[libretro-nestopia](http://github.com/libretro/nestopia)|42058b8d0dd3f1cad84dce3ada9cc42724b57e69|Dec 09, 2026
+Emulators|[libretro-ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0|Dec 09, 2026
 Emulators|[libretro-px68k](http://github.com/libretro/px68k-libretro)|d61c37ba7d744137642d0f871fd2296ac3337527|Dec 09, 2026
 Boot|[openabl](https://github.com/OpenHandheldCollective/OpenABL/releases)|v1.3|Dec 08, 2026
 Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|35a77004b1ad6162d8b7560823194f174245737e|Dec 08, 2026
