@@ -289,7 +289,7 @@ Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46524|Dec 13, 2026
 Emulators|[vita3k](https://github.com/vita3k/vita3k)|8ce5acaa34cbe48cf8cb37795249fc17cd454f68|Dec 13, 2026
 Emulators|[x16emu](http://github.com/X16Community/x16-emulator)|r49|Nov 19, 2025
 Emulators|[xemu-chihiro](https://github.com/Tovarichtch/xemu.git)|e66fe47cdaa781966ffd9a7112200ade04c1a531|Oct 03, 2026
-Emulators|[xemu](https://github.com/xemu-project/xemu.git)|216b00c9510c87a773480cca7cab404271bab9c9|Dec 03, 2026
+Emulators|[xemu](https://github.com/xemu-project/xemu.git)|v0.8.140|Dec 04, 2026
 Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|a5a0d29eab30122b3ff310ec133a6ab816c728ad|Dec 13, 2026
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
 Emulators|[yabasanshiro](https://github.com/Hancock33/yabause.git)|bdbede9fca8ca77693f2e1c51c61d3511282585f|May 21, 2024

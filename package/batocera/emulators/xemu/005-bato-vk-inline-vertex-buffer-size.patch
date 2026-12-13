@@ -1,7 +1,8 @@
 diff --git a/hw/xbox/nv2a/pgraph/vk/buffer.c b/hw/xbox/nv2a/pgraph/vk/buffer.c
+index d87c875aa4..8b08cd7d44 100644
 --- a/hw/xbox/nv2a/pgraph/vk/buffer.c
 +++ b/hw/xbox/nv2a/pgraph/vk/buffer.c
-@@ -150,8 +150,9 @@
+@@ -114,8 +114,9 @@ void pgraph_vk_init_buffers(NV2AState *d)
          .alloc_info = device_alloc_create_info,
          .usage = VK_BUFFER_USAGE_TRANSFER_DST_BIT |
                   VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,

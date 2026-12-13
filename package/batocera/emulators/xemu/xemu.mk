@@ -3,8 +3,8 @@
 # xemu
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-XEMU_VERSION = 216b00c9510c87a773480cca7cab404271bab9c9
+# Version: Commits on Dec 04, 2026
+XEMU_VERSION = v0.8.140
 XEMU_SITE = https://github.com/xemu-project/xemu.git
 XEMU_SITE_METHOD = git
 XEMU_GIT_SUBMODULES = YES

@@ -1,8 +1,8 @@
 diff --git a/ui/xemu-settings.cc b/ui/xemu-settings.cc
-index 70113c7bc1..6402340303 100644
+index 5f9148af8a..ecccbd1822 100644
 --- a/ui/xemu-settings.cc
 +++ b/ui/xemu-settings.cc
-@@ -103,6 +103,9 @@ const char *xemu_settings_get_path(void)
+@@ -107,6 +107,9 @@ const char *xemu_settings_get_path(void)
  const char *xemu_settings_get_default_eeprom_path(void)
  {
      static char *eeprom_path = NULL;

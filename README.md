@@ -166,11 +166,11 @@ Gpu|[vulkan-validationlayers](https://github.com/KhronosGroup/Vulkan-ValidationL
 Emulators|[libretro-dosbox-pure](https://codeberg.org/schelling/dosbox-pure.git)|34362414999c5cf55e1481d93c3332d460df539d|Dec 05, 2026
 Audio|[wildmidi](http://github.com/Mindwerks/wildmidi)|wildmidi-0.5.1|Dec 04, 2026
 Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|fa7a265e0370d7d740917b1b5a23bae7978133c4|Dec 04, 2026
+Emulators|[xemu](https://github.com/xemu-project/xemu.git)|v0.8.140|Dec 04, 2026
 Engines|[python-pyxel](http://github.com/kitao/pyxel)|v3.0.6|Dec 04, 2026
 Wine|[vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton/releases)|v3.2|Dec 04, 2026
 Gpu|[spirv-cross](http://github.com/KhronosGroup/SPIRV-Cross)|41c2648c7d1d45b9c97922af2f6ad75e26802c29|Dec 04, 2026
 Emulators|[odin](http://github.com/Tovarichtch/Odin)|v0.1.2|Dec 03, 2026
-Emulators|[xemu](https://github.com/xemu-project/xemu.git)|216b00c9510c87a773480cca7cab404271bab9c9|Dec 03, 2026
 Engines|[gametank-emulator](https://github.com/clydeshaffer/GameTankEmulator)|fe1fff3b3e9c8cd4e294e622bd571ac41e5b40f5|Dec 03, 2026
 Looks|[odin-bezels](https://github.com/Tovarichtch/Odin/releases)|v0.1.2|Dec 03, 2026
 Ports|[box64](http://github.com/ptitseb/box64)|v0.4.5-2|Dec 03, 2026

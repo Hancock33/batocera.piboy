@@ -1,8 +1,8 @@
 diff --git a/config_spec.yml b/config_spec.yml
-index 3e36d1e5c6..8bc83f2835 100644
+index 656b359b6a..5370bc169c 100644
 --- a/config_spec.yml
 +++ b/config_spec.yml
-@@ -370,3 +370,16 @@ perf:
+@@ -373,3 +373,16 @@ perf:
    cache_shaders:
      type: bool
      default: true
@@ -45,10 +45,10 @@ index a26055f5b9..859667ba04 100644
  #else
      return cpus_get_elapsed_ticks();
 diff --git a/ui/xemu.c b/ui/xemu.c
-index 0f8512303b..4a7e5a72e3 100644
+index ade808e67b..d25fbe2739 100644
 --- a/ui/xemu.c
 +++ b/ui/xemu.c
-@@ -744,7 +744,11 @@ static void vblank_timer_callback(void *opaque)
+@@ -762,7 +762,11 @@ static void vblank_timer_callback(void *opaque)
  
      int64_t now = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
      process_vblank(scon);
@@ -61,7 +61,7 @@ index 0f8512303b..4a7e5a72e3 100644
  }
  
  static void *vblank_timer_thread(void *opaque)
-@@ -754,13 +758,16 @@ static void *vblank_timer_thread(void *opaque)
+@@ -772,13 +776,16 @@ static void *vblank_timer_thread(void *opaque)
  
      while (!qatomic_read(&qemu_exiting)) {
          // Schedule next vblank at fixed interval (absolute deadline)
@@ -113,7 +113,7 @@ index c16d4a2776..f2ee0f96fe 100644
  }
  
 diff --git a/ui/xui/main-menu.cc b/ui/xui/main-menu.cc
-index f39320d8a7..7d7037e104 100644
+index 85997c1a5e..c0a7036690 100644
 --- a/ui/xui/main-menu.cc
 +++ b/ui/xui/main-menu.cc
 @@ -68,6 +68,30 @@ void MainMenuGeneralView::Draw()
