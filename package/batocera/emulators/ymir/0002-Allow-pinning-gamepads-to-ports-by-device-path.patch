@@ -1,4 +1,4 @@
-From 257c3131cd31643f56a79709c3815b9a2c040d42 Mon Sep 17 00:00:00 2001
+From 0cd0846564025d528337c126331bab3ec1b9e746 Mon Sep 17 00:00:00 2001
 From: batocera <none@invalid>
 Date: Sat, 21 Nov 2026 20:05:04 +0000
 Subject: [PATCH 2/3] Allow pinning gamepads to ports by device path
@@ -19,10 +19,10 @@ filled before the event loop starts.
  4 files changed, 116 insertions(+), 60 deletions(-)
 
 diff --git a/apps/ymir-sdl3/src/app/app.cpp b/apps/ymir-sdl3/src/app/app.cpp
-index 38e290c..ec16c2c 100644
+index 45c2255..c1c0e5f 100644
 --- a/apps/ymir-sdl3/src/app/app.cpp
 +++ b/apps/ymir-sdl3/src/app/app.cpp
-@@ -1314,53 +1314,8 @@ void App::RunEmulator() {
+@@ -1319,53 +1319,8 @@ void App::RunEmulator() {
  
      m_romService.ReloadSDLGameControllerDatabases(false);
  
@@ -78,7 +78,7 @@ index 38e290c..ec16c2c 100644
  
      std::array<GUIEvent, 64> evts{};
  
-@@ -1623,26 +1578,32 @@ void App::RunEmulator() {
+@@ -1628,26 +1583,32 @@ void App::RunEmulator() {
  
              case SDL_EVENT_GAMEPAD_ADDED: //
              {
@@ -122,7 +122,7 @@ index 38e290c..ec16c2c 100644
                  }
                  break;
              }
-@@ -1655,7 +1616,7 @@ void App::RunEmulator() {
+@@ -1660,7 +1621,7 @@ void App::RunEmulator() {
                  break;
              case SDL_EVENT_GAMEPAD_AXIS_MOTION: //
              {
@@ -131,7 +131,7 @@ index 38e290c..ec16c2c 100644
                  const float value = evt.gaxis.value < 0 ? evt.gaxis.value / 32768.0f : evt.gaxis.value / 32767.0f;
                  inputContext.ProcessPrimitive(playerIndex, input::SDL3ToGamepadAxis1D((SDL_GamepadAxis)evt.gaxis.axis),
                                                value);
-@@ -1664,7 +1625,7 @@ void App::RunEmulator() {
+@@ -1669,7 +1630,7 @@ void App::RunEmulator() {
              case SDL_EVENT_GAMEPAD_BUTTON_DOWN: [[fallthrough]];
              case SDL_EVENT_GAMEPAD_BUTTON_UP: //
              {
@@ -140,7 +140,7 @@ index 38e290c..ec16c2c 100644
                  inputContext.ProcessPrimitive(
                      playerIndex, input::SDL3ToGamepadButton((SDL_GamepadButton)evt.gbutton.button), evt.gbutton.down);
                  break;
-@@ -3687,4 +3648,45 @@ void App::OnMidiInputReceived(double delta, std::vector<unsigned char> *msg, voi
+@@ -3700,4 +3661,45 @@ void App::OnMidiInputReceived(double delta, std::vector<unsigned char> *msg, voi
      app->m_context.EnqueueEvent(events::emu::ReceiveMidiInput(delta, std::move(*msg)));
  }
  
@@ -262,10 +262,10 @@ index 53d9398..7146121 100644
  
  } // namespace app
 diff --git a/apps/ymir-sdl3/src/app/settings.cpp b/apps/ymir-sdl3/src/app/settings.cpp
-index 534f54e..1211779 100644
+index a3d89d7..f3477af 100644
 --- a/apps/ymir-sdl3/src/app/settings.cpp
 +++ b/apps/ymir-sdl3/src/app/settings.cpp
-@@ -1402,6 +1402,7 @@ SettingsLoadResult Settings::Load(const std::filesystem::path &path) {
+@@ -1400,6 +1400,7 @@ SettingsLoadResult Settings::Load(const std::filesystem::path &path) {
              Input::Port &portSettings = input.ports[portIndex];
              if (auto tblPort = tblInput[name]) {
                  Parse(tblPort, "PeripheralType", portSettings.type);
@@ -273,7 +273,7 @@ index 534f54e..1211779 100644
  
                  auto parseControlPadBinds = [&](auto &tblBinds) {
                      Parse(tblBinds, "A", portSettings.controlPad.binds.a);
-@@ -1732,6 +1733,7 @@ SettingsSaveResult Settings::Save() {
+@@ -1730,6 +1731,7 @@ SettingsSaveResult Settings::Save() {
          // clang-format off
          return toml::table{{
              {"PeripheralType", ToTOML(port.type)},
@@ -294,5 +294,5 @@ index cc13ede..3c37c84 100644
              struct ControlPad {
                  struct Binds {
 -- 
-2.56.1.windows.1
+2.56.1.windows.2
 
