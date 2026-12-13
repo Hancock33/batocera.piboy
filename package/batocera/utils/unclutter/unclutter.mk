@@ -8,7 +8,7 @@ UNCLUTTER_VERSION = v1.5-batocera
 UNCLUTTER_SOURCE = $(UNCLUTTER_VERSION).tar.gz
 UNCLUTTER_SITE = https://github.com/batocera-linux/unclutter-xfixes/archive/refs/tags
 UNCLUTTER_LICENSE = MIT
-UNCLUTTER_DEPENDENCIES = xserver_xorg-server libev
+UNCLUTTER_DEPENDENCIES = libev xlib_libX11 xlib_libXfixes xlib_libXi
 
 UNCLUTTER_CFLAGS = $(TARGET_CFLAGS) -I$(@D)/include -D'__VERSION=\"$(UNCLUTTER_VERSION)\"'
 UNCLUTTER_LDFLAGS = $(TARGET_LDFLAGS) -lev -lX11 -lXi -lXfixes

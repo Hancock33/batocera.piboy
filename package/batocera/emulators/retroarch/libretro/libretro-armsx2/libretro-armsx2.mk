@@ -10,7 +10,7 @@ LIBRETRO_ARMSX2_SITE_METHOD = git
 LIBRETRO_ARMSX2_GIT_SUBMODULES = YES
 LIBRETRO_ARMSX2_LICENSE = GPL-2.0
 LIBRETRO_ARMSX2_DEPENDENCIES = dbus fontconfig freetype jpeg libcurl libpcap libpng lz4
-LIBRETRO_ARMSX2_DEPENDENCIES += plutosvg plutovg retroarch sdl3 udev webp zlib zstd
+LIBRETRO_ARMSX2_DEPENDENCIES += plutosvg plutovg sdl3 udev webp zlib zstd
 LIBRETRO_ARMSX2_EMULATOR_INFO = armsx2.libretro.core.yml
 LIBRETRO_ARMSX2_SUPPORTS_IN_SOURCE_BUILD = NO
 

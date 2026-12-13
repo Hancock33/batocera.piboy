@@ -2,6 +2,9 @@ config BR2_PACKAGE_UNCLUTTER
 	bool "unclutter"
 	depends on BR2_PACKAGE_XORG7
 	select BR2_PACKAGE_LIBEV
+	select BR2_PACKAGE_XLIB_LIBX11
+	select BR2_PACKAGE_XLIB_LIBXFIXES
+	select BR2_PACKAGE_XLIB_LIBXI
 
 	help
 	  This is a rewrite of the popular tool unclutter,
