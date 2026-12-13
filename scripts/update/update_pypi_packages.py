@@ -172,7 +172,7 @@ def apply_update(pkg, rel, license_hashes):
     text = re.sub(rf"^({prefix}_SITE\s*=\s*).*$", lambda m: m.group(1) + new_site, text, flags=re.M)
     day = datetime.date.fromisoformat(rel["date"])
     text = re.sub(r"^# Version: .*$", f"# Version: Commits on {day.strftime('%b %d, %Y')}", text, count=1, flags=re.M)
-    pkg.mk_path.write_text(text, encoding="utf-8")
+    pkg.mk_path.write_text(text, encoding="utf-8", newline="\n")
 
     if not pkg.hash_path.exists():
         return
@@ -184,7 +184,7 @@ def apply_update(pkg, rel, license_hashes):
         elif len(t) == 3 and t[0] == "sha256" and t[2] in license_hashes:
             line = f"{t[0]}  {license_hashes[t[2]]}  {t[2]}"
         out.append(line)
-    pkg.hash_path.write_text("\n".join(out), encoding="utf-8")
+    pkg.hash_path.write_text("\n".join(out), encoding="utf-8", newline="\n")
 
 
 def update_package(pkg, rel, no_license_hash=False):

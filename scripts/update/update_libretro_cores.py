@@ -160,7 +160,7 @@ def apply(core, url, new):
         note = ""
     text = re.sub(rf"^({core.prefix}_VERSION\s*=\s*)\S+", lambda m: m.group(1) + new, core.text, count=1, flags=re.M)
     text = re.sub(r"^# Version: .*$", f"# Version: Commits on {day.strftime('%b %d, %Y')}", text, count=1, flags=re.M)
-    core.path.write_text(text, encoding="utf-8")
+    core.path.write_text(text, encoding="utf-8", newline="\n")
     return day, note
 
 
