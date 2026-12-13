@@ -1,7 +1,7 @@
 Add PIBOY and NOUPDATE build options
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index e509df9..4e0810b 100644
+index fba667d..a1eac30 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -20,6 +20,8 @@ option(BCM "BCM host" OFF)
@@ -31,10 +31,10 @@ index e509df9..4e0810b 100644
  if(DISABLE_KODI)
    MESSAGE("Kodi disabled")
 diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
-index 6f9902c..dfa0436 100644
+index 33ab2c5..22e8c7c 100644
 --- a/es-app/src/guis/GuiMenu.cpp
 +++ b/es-app/src/guis/GuiMenu.cpp
-@@ -90,8 +90,15 @@
+@@ -94,8 +94,15 @@
  #define fake_gettext_architecture _("Architecture")
  #define fake_gettext_diskformat   _("Disk format")
  #define fake_gettext_temperature  _("Temperature")
@@ -50,7 +50,7 @@ index 6f9902c..dfa0436 100644
  #define fake_gettext_model        _("Model")
  #define fake_gettext_cpu_model    _("Cpu model")
  #define fake_gettext_cpu_number   _("Cpu number")
-@@ -210,7 +217,11 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
+@@ -217,7 +224,11 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
  		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE) || ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEMESDOWNLOADER) ||
  			(ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEBEZELPROJECT) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS)) ||
  			ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
@@ -62,7 +62,7 @@ index 6f9902c..dfa0436 100644
  
  		addEntry(_("SYSTEM SETTINGS").c_str(), true, [this] { openSystemSettings(); }, "iconSystem");
  	}
-@@ -1187,7 +1198,11 @@ void GuiMenu::openDeveloperSettings()
+@@ -1230,7 +1241,11 @@ void GuiMenu::openDeveloperSettings()
  
  void GuiMenu::openUpdatesSettings(bool selectTorrentService)
  {
@@ -74,7 +74,7 @@ index 6f9902c..dfa0436 100644
  
  	updateGui->addGroup(_("DOWNLOADS"));
  
-@@ -1228,6 +1243,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
+@@ -1271,6 +1286,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
  
  	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
  	{
@@ -82,7 +82,7 @@ index 6f9902c..dfa0436 100644
  		updateGui->addGroup(_("SOFTWARE UPDATES"));
  
  		// Enable updates
-@@ -1358,6 +1374,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
+@@ -1401,6 +1417,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
  	        updateGui->addWithLabel(_("DOWNLOAD STATUS"), std::make_shared<TextComponent>(mWindow, torrent_status, ThemeData::getMenuTheme()->Text.font, ThemeData::getMenuTheme()->Text.color));
  	    }
  	  }
@@ -91,10 +91,10 @@ index 6f9902c..dfa0436 100644
  
  	mWindow->pushGui(updateGui);
 diff --git a/es-core/src/utils/Platform.cpp b/es-core/src/utils/Platform.cpp
-index 78791e6..9d066cf 100644
+index cfb3dc1..f545804 100644
 --- a/es-core/src/utils/Platform.cpp
 +++ b/es-core/src/utils/Platform.cpp
-@@ -25,6 +25,7 @@
+@@ -26,6 +26,7 @@
  #include "Paths.h"
  #include <fstream>
  #include <string>
@@ -102,7 +102,7 @@ index 78791e6..9d066cf 100644
  #include "renderers/Renderer.h"
  
  // #define DEVTEST
-@@ -198,6 +199,8 @@ namespace Utils
+@@ -199,6 +200,8 @@ namespace Utils
  		{
  #ifdef WIN32 // windows
  			return system("shutdown -s -t 0");
@@ -111,7 +111,7 @@ index 78791e6..9d066cf 100644
  #else // osx / linux
  			return system("shutdown -t1 now -h");
  #endif
-@@ -207,6 +210,8 @@ namespace Utils
+@@ -208,6 +211,8 @@ namespace Utils
  		{
  #ifdef WIN32 // windows
  			return system("shutdown -r -t 0");
@@ -120,7 +120,7 @@ index 78791e6..9d066cf 100644
  #else // osx / linux
  			return system("shutdown -t1 now -r");
  #endif
-@@ -434,9 +439,20 @@ namespace Utils
+@@ -447,9 +452,20 @@ namespace Utils
  				std::string fuelgaugeRootPath;
  				std::string chargerRootPath;
  
@@ -142,7 +142,7 @@ index 78791e6..9d066cf 100644
  					if ((Utils::String::toLower(file).find("/bat") != std::string::npos) && (batteryRootPath.empty()))
  						batteryRootPath = file;
  
-@@ -449,7 +465,8 @@ namespace Utils
+@@ -462,7 +478,8 @@ namespace Utils
  
  					if ((Utils::String::toLower(file).find("charger") != std::string::npos) && (chargerRootPath.empty()))
  						chargerRootPath = file;
@@ -152,7 +152,7 @@ index 78791e6..9d066cf 100644
  
  				// Some laptops name their battery after the ACPI device (BAPM), so fall back to its type; skip pad batteries
  				if (batteryRootPath.empty() && fuelgaugeRootPath.empty())
-@@ -488,9 +505,14 @@ namespace Utils
+@@ -501,9 +518,14 @@ namespace Utils
  				}
  				else
  				{
@@ -167,7 +167,7 @@ index 78791e6..9d066cf 100644
  				}
  			}
  
-@@ -503,9 +525,33 @@ namespace Utils
+@@ -516,9 +538,33 @@ namespace Utils
  			else
  			{
  				ret.hasBattery = true;
@@ -201,7 +201,7 @@ index 78791e6..9d066cf 100644
  
  				if (batteryCurrentPath.length() > 1 && Utils::FileSystem::exists(batteryCurrentPath))
  				{
-@@ -534,7 +580,11 @@ namespace Utils
+@@ -547,7 +593,11 @@ namespace Utils
  						file.close();
  						if (!buffer.empty())
  						{

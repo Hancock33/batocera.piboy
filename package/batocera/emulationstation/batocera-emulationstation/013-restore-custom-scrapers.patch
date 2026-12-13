@@ -1,10 +1,10 @@
 Restore HLTB, ProtonDB, PCGamingWiki, SteamGridDB, local and mixed scrapers
 
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
-index 2a00b6267..26f9c4f97 100644
+index ed7d8c37f..92b811cf4 100644
 --- a/es-app/CMakeLists.txt
 +++ b/es-app/CMakeLists.txt
-@@ -133,6 +133,12 @@ set(ES_HEADERS
+@@ -134,6 +134,12 @@ set(ES_HEADERS
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ArcadeDBJSONScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/HfsDBScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/IGDBScraper.h
@@ -17,7 +17,7 @@ index 2a00b6267..26f9c4f97 100644
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.h    
  
      # Views
-@@ -260,6 +266,12 @@ set(ES_SOURCES
+@@ -262,6 +268,12 @@ set(ES_SOURCES
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ArcadeDBJSONScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/HfsDBScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/IGDBScraper.cpp
@@ -31,7 +31,7 @@ index 2a00b6267..26f9c4f97 100644
  
      # Views
 diff --git a/es-app/src/FileData.cpp b/es-app/src/FileData.cpp
-index d9d67a3aa..9abc495ad 100644
+index 58a5ddfea..caa52c6d5 100644
 --- a/es-app/src/FileData.cpp
 +++ b/es-app/src/FileData.cpp
 @@ -46,6 +46,99 @@
@@ -2042,7 +2042,7 @@ index 000000000..50980f569
 +
 +#endif // ES_APP_SCRAPERS_PROTON_DB_SCRAPER_H
 diff --git a/es-app/src/scrapers/Scraper.cpp b/es-app/src/scrapers/Scraper.cpp
-index 8c21b7745..d834e85bb 100644
+index 91cc36d9a..64d63b286 100644
 --- a/es-app/src/scrapers/Scraper.cpp
 +++ b/es-app/src/scrapers/Scraper.cpp
 @@ -4,6 +4,12 @@
@@ -2136,7 +2136,7 @@ index 8c21b7745..d834e85bb 100644
  	return list;
  }
 diff --git a/es-app/src/scrapers/Scraper.h b/es-app/src/scrapers/Scraper.h
-index b08a8ab23..26a4014c1 100644
+index 77ccc6175..3c8e5596a 100644
 --- a/es-app/src/scrapers/Scraper.h
 +++ b/es-app/src/scrapers/Scraper.h
 @@ -56,6 +56,7 @@ struct ScraperSearchResult
@@ -2147,7 +2147,7 @@ index b08a8ab23..26a4014c1 100644
  
  	std::map<MetaDataId, ScraperSearchItem> urls;
  
-@@ -254,7 +255,7 @@ public:
+@@ -255,7 +256,7 @@ public:
  	static int getScraperIndex(const std::string& name);
  	static std::string getScraperNameFromIndex(int index);
  

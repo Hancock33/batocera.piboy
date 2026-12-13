@@ -1,10 +1,10 @@
 Use 'shutdown -t1 now' for poweroff and reboot
 
 diff --git a/es-core/src/utils/Platform.cpp b/es-core/src/utils/Platform.cpp
-index d5e0979..78791e6 100644
+index 16b1278..cfb3dc1 100644
 --- a/es-core/src/utils/Platform.cpp
 +++ b/es-core/src/utils/Platform.cpp
-@@ -199,7 +199,7 @@ namespace Utils
+@@ -200,7 +200,7 @@ namespace Utils
  #ifdef WIN32 // windows
  			return system("shutdown -s -t 0");
  #else // osx / linux
@@ -13,7 +13,7 @@ index d5e0979..78791e6 100644
  #endif
  		}
  
-@@ -208,7 +208,7 @@ namespace Utils
+@@ -209,7 +209,7 @@ namespace Utils
  #ifdef WIN32 // windows
  			return system("shutdown -r -t 0");
  #else // osx / linux
