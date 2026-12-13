@@ -3,12 +3,12 @@
 # retroarch
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-RETROARCH_VERSION = 22338939d3c1ba5db24d30a2a9c531f21130c1a9
+# Version: Commits on Dec 13, 2026
+RETROARCH_VERSION = a9f6130907272b8f975ee5f2eae96152709148de
 RETROARCH_SITE = $(call github,libretro,RetroArch,$(RETROARCH_VERSION))
 RETROARCH_LICENSE = GPL-3.0+
-RETROARCH_DEPENDENCIES = host-pkgconf dejavu retroarch-assets flac noto-cjk-fonts \
-			 batocera-launch-libretro
+RETROARCH_DEPENDENCIES = batocera-launch-libretro dejavu flac noto-cjk-fonts retroarch-assets
+RETROARCH_DEPENDENCIES += host-pkgconf
 # install in staging for debugging (gdb)
 RETROARCH_INSTALL_STAGING = YES
 
@@ -20,133 +20,133 @@ RETROARCH_CONF_OPTS = --prefix=/usr --disable-oss --disable-qt --enable-threads 
 	--enable-networking --enable-translate --enable-rgui --disable-cdrom --disable-gamemode
 
 ifeq ($(BR2_ENABLE_DEBUG),y)
-    RETROARCH_CONF_OPTS += --enable-debug
+RETROARCH_CONF_OPTS += --enable-debug
 endif
 
 ifeq ($(BR2_PACKAGE_ALSA_LIB),y)
-    RETROARCH_CONF_OPTS += --enable-alsa
-    RETROARCH_DEPENDENCIES += alsa-lib
+RETROARCH_CONF_OPTS += --enable-alsa
+RETROARCH_DEPENDENCIES += alsa-lib
 else
-    RETROARCH_CONF_OPTS += --disable-alsa
+RETROARCH_CONF_OPTS += --disable-alsa
 endif
 
 ifeq ($(BR2_PACKAGE_FFMPEG),y)
-    RETROARCH_CONF_OPTS += --enable-ffmpeg
-    RETROARCH_DEPENDENCIES += ffmpeg
+RETROARCH_CONF_OPTS += --enable-ffmpeg
+RETROARCH_DEPENDENCIES += ffmpeg
 else
-    RETROARCH_CONF_OPTS += --disable-ffmpeg
+RETROARCH_CONF_OPTS += --disable-ffmpeg
 endif
 
 ifeq ($(BR2_PACKAGE_FREETYPE),y)
-    RETROARCH_CONF_OPTS += --enable-freetype
-    RETROARCH_DEPENDENCIES += freetype
+RETROARCH_CONF_OPTS += --enable-freetype
+RETROARCH_DEPENDENCIES += freetype
 else
-    RETROARCH_CONF_OPTS += --disable-freetype
+RETROARCH_CONF_OPTS += --disable-freetype
 endif
 
 ifeq ($(BR2_PACKAGE_LIBDRM),y)
-    RETROARCH_CONF_OPTS += --enable-kms
+RETROARCH_CONF_OPTS += --enable-kms
 endif
 
 ifeq ($(BR2_PACKAGE_HAS_LIBOPENVG),y)
-    RETROARCH_DEPENDENCIES += libopenvg
+RETROARCH_DEPENDENCIES += libopenvg
 endif
 
 ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
-    RETROARCH_CONF_OPTS += --enable-pulse
-    RETROARCH_DEPENDENCIES += pulseaudio
+RETROARCH_CONF_OPTS += --enable-pulse
+RETROARCH_DEPENDENCIES += pulseaudio
 else
-    RETROARCH_CONF_OPTS += --disable-pulse
+RETROARCH_CONF_OPTS += --disable-pulse
 endif
 
 ifeq ($(BR2_PACKAGE_SDL2),y)
-    RETROARCH_CONF_OPTS += --enable-sdl2 --disable-sdl3
-    RETROARCH_DEPENDENCIES += sdl2
+RETROARCH_CONF_OPTS += --enable-sdl2 --disable-sdl3
+RETROARCH_DEPENDENCIES += sdl2
 else
-    RETROARCH_CONF_OPTS += --disable-sdl2 --disable-sdl
+RETROARCH_CONF_OPTS += --disable-sdl2 --disable-sdl
 endif
 
 ifeq ($(BR2_PACKAGE_UDEV),y)
-    RETROARCH_DEPENDENCIES += udev
+RETROARCH_DEPENDENCIES += udev
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
-    RETROARCH_CONF_OPTS += --enable-wayland
+RETROARCH_CONF_OPTS += --enable-wayland
 else
-    RETROARCH_CONF_OPTS += --disable-wayland
+RETROARCH_CONF_OPTS += --disable-wayland
 endif
 
 ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
-    RETROARCH_CONF_OPTS += --enable-x11
-    RETROARCH_DEPENDENCIES += xserver_xorg-server
+RETROARCH_CONF_OPTS += --enable-x11
+RETROARCH_DEPENDENCIES += xserver_xorg-server
 else
-    RETROARCH_CONF_OPTS += --disable-x11
+RETROARCH_CONF_OPTS += --disable-x11
 endif
 
 ifeq ($(BR2_PACKAGE_ZLIB),y)
-    RETROARCH_CONF_OPTS += --enable-zlib
-    RETROARCH_DEPENDENCIES += zlib
+RETROARCH_CONF_OPTS += --enable-zlib
+RETROARCH_DEPENDENCIES += zlib
 else
-    RETROARCH_CONF_OPTS += --disable-zlib
+RETROARCH_CONF_OPTS += --disable-zlib
 endif
 
 ifeq ($(BR2_x86_64),y)
-    RETROARCH_CONF_OPTS += --enable-opengl --disable-opengles --disable-opengles3
-    RETROARCH_DEPENDENCIES += libgl
+RETROARCH_CONF_OPTS += --enable-opengl --disable-opengles --disable-opengles3
+RETROARCH_DEPENDENCIES += libgl
 else ifeq ($(BR2_PACKAGE_BATOCERA_GLES3),y)
-    # don't enable --enable-opengles3_2, breaks lr-swanstation
-    RETROARCH_CONF_OPTS += --disable-opengl --enable-opengles --enable-opengles3 --enable-opengles3_1
-    RETROARCH_DEPENDENCIES += libgles
+# don't enable --enable-opengles3_2, breaks lr-swanstation
+RETROARCH_CONF_OPTS += --disable-opengl --enable-opengles --enable-opengles3 --enable-opengles3_1
+RETROARCH_DEPENDENCIES += libgles
 else ifeq ($(BR2_PACKAGE_BATOCERA_GLES2),y)
-    RETROARCH_CONF_OPTS += --disable-opengl --enable-opengles
-    RETROARCH_DEPENDENCIES += libgles
+RETROARCH_CONF_OPTS += --disable-opengl --enable-opengles
+RETROARCH_DEPENDENCIES += libgles
 endif
 
 ifeq ($(BR2_PACKAGE_HAS_LIBEGL),y)
-    RETROARCH_CONF_OPTS += --enable-egl
-    RETROARCH_DEPENDENCIES += libegl
+RETROARCH_CONF_OPTS += --enable-egl
+RETROARCH_DEPENDENCIES += libegl
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-    RETROARCH_CONF_OPTS += --enable-vulkan
-    RETROARCH_DEPENDENCIES += vulkan-headers vulkan-loader slang-shaders
+RETROARCH_CONF_OPTS += --enable-vulkan
+RETROARCH_DEPENDENCIES += slang-shaders vulkan-headers vulkan-loader
 else
-    RETROARCH_CONF_OPTS += --disable-vulkan
+RETROARCH_CONF_OPTS += --disable-vulkan
 endif
 
 ifeq ($(BR2_PACKAGE_GLSLANG),y)
-    RETROARCH_CONF_OPTS += --enable-glslang
-    RETROARCH_DEPENDENCIES += glslang
+RETROARCH_CONF_OPTS += --enable-glslang
+RETROARCH_DEPENDENCIES += glslang
 endif
 
 ifeq ($(BR2_PACKAGE_RPI_USERLAND),y)
-    RETROARCH_CONF_OPTS += --enable-videocore
+RETROARCH_CONF_OPTS += --enable-videocore
 endif
 
 ifeq ($(BR2_ARM_FPU_NEON_VFPV4)$(BR2_ARM_FPU_NEON)$(BR2_ARM_FPU_NEON_FP_ARMV8),y)
-    RETROARCH_CONF_OPTS += --enable-neon
+RETROARCH_CONF_OPTS += --enable-neon
 endif
 
 ifeq ($(call qstrip,$(BR2_GCC_TARGET_FLOAT_ABI)),hard)
-    RETROARCH_CONF_OPTS += --enable-floathard
+RETROARCH_CONF_OPTS += --enable-floathard
 endif
 
 ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA),y)
-    RETROARCH_DEPENDENCIES += rockchip-rga
+RETROARCH_DEPENDENCIES += rockchip-rga
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3326),y)
-     RETROARCH_CONF_OPTS += --enable-odroidgo2
+RETROARCH_CONF_OPTS += --enable-odroidgo2
 endif
 
 ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),)
-    ifeq ($(BR2_PACKAGE_MESA3D_OPENGL_EGL),y)
-        RETROARCH_TARGET_CFLAGS += -DEGL_NO_X11
-    endif
+ifeq ($(BR2_PACKAGE_MESA3D_OPENGL_EGL),y)
+RETROARCH_TARGET_CFLAGS += -DEGL_NO_X11
+endif
 endif
 
 ifeq ($(BR2_riscv),y)
-    RETROARCH_TARGET_CFLAGS += -DMESA_EGL_NO_X11_HEADERS=1
+RETROARCH_TARGET_CFLAGS += -DMESA_EGL_NO_X11_HEADERS=1
 endif
 
 define RETROARCH_CONFIGURE_CMDS
@@ -197,27 +197,27 @@ $(eval $(emulator-info-package))
 LIBRETRO_PLATFORM = unix
 
 ifeq ($(BR2_arm),y)
-    LIBRETRO_PLATFORM += armv7
+LIBRETRO_PLATFORM += armv7
 else ifeq ($(BR2_aarch64),y)
-    LIBRETRO_PLATFORM += arm64
+LIBRETRO_PLATFORM += arm64
 endif
 
 ifeq ($(BR2_ARM_CPU_HAS_NEON),y)
-    LIBRETRO_PLATFORM += neon
+LIBRETRO_PLATFORM += neon
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2836),y)
-    LIBRETRO_PLATFORM += rpi2
+LIBRETRO_PLATFORM += rpi2
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2837),y)
-    LIBRETRO_PLATFORM += rpi3_64
+LIBRETRO_PLATFORM += rpi3_64
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2711),y)
-    LIBRETRO_PLATFORM += rpi4_64
+LIBRETRO_PLATFORM += rpi4_64
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
-    LIBRETRO_PLATFORM += rpi5_64
+LIBRETRO_PLATFORM += rpi5_64
 endif

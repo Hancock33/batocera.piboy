@@ -121,6 +121,9 @@ file_extensions:
   - adz
   - lha
   - hdf
+  - hdz
+  - fdi
+  - rp9
   - exe
   - m3u
   - zip
@@ -291,6 +294,9 @@ systems:
       - cue
       - iso
       - chd
+      - ccd
+      - nrg
+      - mds
     custom_features:
       puae_cd_startup_delayed_insert:
         group: ADVANCED OPTIONS

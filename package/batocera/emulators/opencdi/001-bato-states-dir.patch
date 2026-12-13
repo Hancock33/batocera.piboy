@@ -1,16 +1,17 @@
 Add --states-dir so save states can live outside the program directory.
 
+diff --git a/src/main.rs b/src/main.rs
 --- a/src/main.rs
 +++ b/src/main.rs
-@@ -108,6 +108,7 @@
+@@ -115,6 +115,7 @@ Usage: opencdi [options] [disc image (cue, chd, iso, bin)]
    --no-menu, --nomenu      Start without the top menu bar (useful for frontends)
    --monitor <n>            Monitor index to display on in fullscreen
    --screenshot-dir <path>  Folder for F8/F12 PNG screenshots (default: screenshots/ next to the program)
 +  --states-dir <path>      Folder for F2/F4 save states (default: states/ next to the program)
    --run-in-menu            Windows: keep emulating while a menu or dialog is open, or the window is moved (default: paused)
+   --no-auto-update         Skip automatic update check on startup
    --console                Windows: show the log in the parent console or a new console window
-   --help, -h               Show this text
-@@ -482,9 +483,13 @@
+@@ -490,9 +491,13 @@ fn file_stem(game: &str) -> String {
      if name.is_empty() { "opencdi".to_string() } else { name.to_string() }
  }
  
@@ -26,7 +27,7 @@ Add --states-dir so save states can live outside the program directory.
  }
  
  // `name` next to the executable; inside a macOS app bundle, in the working directory (the data folder) instead
-@@ -559,6 +564,7 @@
+@@ -567,6 +572,7 @@ const VALUE_FLAGS: &[&str] = &[
      "--mouse-speed",
      "--mouse-sensitivity",
      "--screenshot-dir",

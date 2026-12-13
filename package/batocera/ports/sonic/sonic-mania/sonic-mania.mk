@@ -3,15 +3,16 @@
 # sonic-mania
 #
 ################################################################################
-# Version: Commits on May 12, 2026
-SONIC_MANIA_VERSION = 9dc699428420d752af9767bdb13f585ee0881bc0
+# Version: Commits on Dec 10, 2026
+SONIC_MANIA_VERSION = a6daef9262660291bcb52571c52eb57bf19ee60c
 SONIC_MANIA_SITE = https://github.com/RSDKModding/Sonic-Mania-Decompilation
 SONIC_MANIA_SITE_METHOD = git
 SONIC_MANIA_GIT_SUBMODULES = YES
-SONIC_MANIA_SUPPORTS_IN_SOURCE_BUILD = NO
 SONIC_MANIA_LICENSE = Custom
-SONIC_MANIA_EMULATOR_INFO = sonicmania.emulator.yml
 SONIC_MANIA_DEPENDENCIES += libogg libtheora portaudio sdl2
+SONIC_MANIA_EMULATOR_INFO = sonicmania.emulator.yml
+
+SONIC_MANIA_SUPPORTS_IN_SOURCE_BUILD = NO
 
 SONIC_MANIA_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 SONIC_MANIA_CONF_OPTS += -DGAME_STATIC=ON

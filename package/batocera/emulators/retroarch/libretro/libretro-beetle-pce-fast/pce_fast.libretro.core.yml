@@ -31,3 +31,5 @@ systems:
       - iso
       - img
       - chd
+      - toc
+      - m3u

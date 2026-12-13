@@ -3,19 +3,19 @@
 # lichii
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-LICHII_VERSION = 50dd33d14d835f608abc0329ca6cc627d5f28491
+# Version: Commits on Dec 13, 2026
+LICHII_VERSION = d6c07124ceb06c01f4be81bde4802d1eedb597d1
 LICHII_SITE = https://github.com/zortos293/Lichii.git
 LICHII_SITE_METHOD = git
 LICHII_LICENSE = GPL-3.0+
 LICHII_LICENSE_FILES = LICENSE.txt
+LICHII_DEPENDENCIES += boost cubeb enet ffmpeg fmt json-for-modern-cpp
+LICHII_DEPENDENCIES += libusb lz4 openssl qt6base sdl3 spirv-headers
+LICHII_DEPENDENCIES += vulkan-headers vulkan-loader vulkan-utility-libraries zlib zstd
+LICHII_DEPENDENCIES += host-glslang
 LICHII_EMULATOR_INFO = lichii.emulator.yml
-LICHII_SUPPORTS_IN_SOURCE_BUILD = NO
 
-LICHII_DEPENDENCIES += host-glslang boost cubeb enet ffmpeg fmt
-LICHII_DEPENDENCIES += json-for-modern-cpp libusb lz4 openssl qt6base sdl3
-LICHII_DEPENDENCIES += spirv-headers zlib zstd
-LICHII_DEPENDENCIES += vulkan-headers vulkan-loader vulkan-utility-libraries
+LICHII_SUPPORTS_IN_SOURCE_BUILD = NO
 
 LICHII_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 LICHII_CONF_OPTS += -DENABLE_QT_TRANSLATION=OFF

@@ -85,7 +85,7 @@ index 7dff8e13d5..14d8f2ee00 100644
  
  // This displays messages in a user-visible way.
 diff --git a/Source/Core/Core/State.cpp b/Source/Core/Core/State.cpp
-index 162a8b6f11..e94b8c07b4 100644
+index 303edf21f3..da737f929b 100644
 --- a/Source/Core/Core/State.cpp
 +++ b/Source/Core/Core/State.cpp
 @@ -306,11 +306,10 @@ static std::string SystemTimeAsDoubleToString(double time)
@@ -184,8 +184,8 @@ index 162a8b6f11..e94b8c07b4 100644
      }
  
      std::ranges::stable_sort(used_slots, std::ranges::greater{}, &SlotWithTimestamp::timestamp);
--    LoadAsFromCore(system, MakeStateFilename(used_slots[i].slot));
-+    LoadAsFromCore(system, MakeStateFilename(true, used_slots[i].slot));
+-    LoadAsFromCore(system, MakeStateFilename(used_slots[i - 1].slot));
++    LoadAsFromCore(system, MakeStateFilename(true, used_slots[i - 1].slot));
    });
  }
  

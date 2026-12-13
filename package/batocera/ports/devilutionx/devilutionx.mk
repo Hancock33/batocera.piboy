@@ -3,15 +3,16 @@
 # devilutionx
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-DEVILUTIONX_VERSION = 2a42e989c78bc4d04b5be4cb71968503cce761c6
+# Version: Commits on Dec 10, 2026
+DEVILUTIONX_VERSION = 080011e4c8ae82d07c943fa92561e26d920cae28
 DEVILUTIONX_SITE = https://github.com/diasurgical/devilutionX.git
 DEVILUTIONX_SITE_METHOD = git
 DEVILUTIONX_LICENSE = Sustainable Use License
 DEVILUTIONX_LICENSE_FILES = LICENSE.md
+DEVILUTIONX_DEPENDENCIES += bzip2 fmt libpng libsodium lpeg lua lua-lpeg-patterns
+DEVILUTIONX_DEPENDENCIES += luafilesystem luasec luasocket sdl3 sdl3_image sdl3_mixer
 DEVILUTIONX_EMULATOR_INFO = devilutionx.emulator.yml
-DEVILUTIONX_DEPENDENCIES += bzip2 fmt libpng libsodium lpeg lua lua-lpeg-patterns luafilesystem luasec luasocket
-DEVILUTIONX_DEPENDENCIES += sdl3 sdl3_image sdl3_mixer
+
 DEVILUTIONX_SUPPORTS_IN_SOURCE_BUILD = NO
 
 # Prefill the player name when creating a new character, in case the device does

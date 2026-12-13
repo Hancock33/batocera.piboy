@@ -5,8 +5,8 @@
 ################################################################################
 
 KEYBOARDTOPADS_VERSION = 1
-KEYBOARDTOPADS_LICENSE = GPL
 KEYBOARDTOPADS_SOURCE =
+KEYBOARDTOPADS_LICENSE = GPL
 
 define KEYBOARDTOPADS_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(KEYBOARDTOPADS_PKGDIR)/99-keyboardtopads.rules $(TARGET_DIR)/etc/udev/rules.d/99-keyboardtopads.rules

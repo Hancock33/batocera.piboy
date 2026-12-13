@@ -1,5 +1,5 @@
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
-index 92efb832..43cdc6e0 100644
+index f7879496..da387566 100644
 --- a/vita3k/gui-qt/src/main_window.cpp
 +++ b/vita3k/gui-qt/src/main_window.cpp
 @@ -110,6 +110,8 @@
@@ -20,7 +20,7 @@ index 92efb832..43cdc6e0 100644
      connect(m_ui->welcome_dialog_action, &QAction::triggered, this, [this]() {
          auto *welcome = new WelcomeDialog(emuenv, true, this);
          welcome->open();
-@@ -1289,6 +1293,21 @@ void MainWindow::showEvent(QShowEvent *event) {
+@@ -1317,6 +1321,21 @@ void MainWindow::showEvent(QShowEvent *event) {
  }
  
  bool MainWindow::eventFilter(QObject *watched, QEvent *event) {

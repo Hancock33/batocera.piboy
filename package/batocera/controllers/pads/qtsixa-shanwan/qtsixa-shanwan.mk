@@ -9,9 +9,9 @@ QTSIXA_SHANWAN_BRANCH = shanwan
 QTSIXA_SHANWAN_SITE = $(call github,batocera-linux,qtsixa,$(QTSIXA_SHANWAN_VERSION))
 QTSIXA_SHANWAN_LICENSE = GPL-2.0
 QTSIXA_SHANWAN_LICENSE_FILES = COPYING
-QTSIXA_SHANWAN_DEPENDENCIES = linux-headers qtsixa libusb-compat bluez5_utils
+QTSIXA_SHANWAN_DEPENDENCIES = bluez5_utils libusb-compat linux-headers qtsixa
 
-QTSIXA_SHANWAN_INCLUDES =-I$(STAGING_DIR)/usr/include
+QTSIXA_SHANWAN_INCLUDES = -I$(STAGING_DIR)/usr/include
 QTSIXA_SHANWAN_CFLAGS = -D__ARM_PCS_VFP -DARM_ARCH -Wall $(QTSIXA_SHANWAN_INCLUDES)
 QTSIXA_SHANWAN_LIBS = -ldl -lpthread -lz -L$(STAGING_DIR)/usr/lib -lrt -lusb -lbluetooth
 

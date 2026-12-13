@@ -1,8 +1,8 @@
 diff --git a/core/rend/gles/gltex.cpp b/core/rend/gles/gltex.cpp
-index 2c00bd7..ded4e34 100644
+index 075b8ebe..94858cb4 100644
 --- a/core/rend/gles/gltex.cpp
 +++ b/core/rend/gles/gltex.cpp
-@@ -30,13 +30,13 @@ static void getOpenGLTexParams(TextureType texType, u32& bytesPerPixel, GLuint&
+@@ -29,13 +29,13 @@ static void getOpenGLTexParams(TextureType texType, u32& bytesPerPixel, GLuint&
  	case TextureType::_8888:
  		bytesPerPixel = 4;
  		gltype = GL_UNSIGNED_BYTE;

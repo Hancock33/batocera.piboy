@@ -5,8 +5,8 @@
 ################################################################################
 
 RETROSHOOTER_GUNS_VERSION = 1
-RETROSHOOTER_GUNS_LICENSE = GPL
 RETROSHOOTER_GUNS_SOURCE =
+RETROSHOOTER_GUNS_LICENSE = GPL
 
 define RETROSHOOTER_GUNS_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(RETROSHOOTER_GUNS_PKGDIR)/99-retroshooter-guns.rules $(TARGET_DIR)/etc/udev/rules.d/99-retroshooter-guns.rules

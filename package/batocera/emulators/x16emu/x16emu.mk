@@ -8,9 +8,8 @@ X16EMU_VERSION = r49
 X16EMU_SITE = $(call github,X16Community,x16-emulator,$(X16EMU_VERSION))
 X16EMU_LICENSE = BSD-2-Clause
 X16EMU_LICENSE_FILES = LICENSE
-X16EMU_EMULATOR_INFO = x16emu.emulator.yml
-
 X16EMU_DEPENDENCIES = sdl2
+X16EMU_EMULATOR_INFO = x16emu.emulator.yml
 
 X16EMU_BIOS_SOURCE = Release.$(X16EMU_VERSION).ROM.Image.zip
 X16EMU_EXTRA_DOWNLOADS = https://github.com/X16Community/x16-rom/releases/download/$(X16EMU_VERSION)/$(X16EMU_BIOS_SOURCE)

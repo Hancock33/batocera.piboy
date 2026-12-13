@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import shutil
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass
@@ -31,7 +32,7 @@ class Odin(GLCoreForceMixin, Core):
                 continue  # a real file put there by the user
 
             if (source := BIOS / name).exists():
-                link.symlink_to(source)
+                shutil.copy2(source, link)
 
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         core_options.set_from_config('odin_renderer', default='auto')

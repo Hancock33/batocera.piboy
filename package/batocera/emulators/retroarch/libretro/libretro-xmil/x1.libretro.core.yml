@@ -145,6 +145,7 @@ file_extensions:
   - hdm
   - xdf
   - dup
+  - tap
   - cmd
   - 7z
 systems:

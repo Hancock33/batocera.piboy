@@ -3,16 +3,17 @@
 # tic80
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-TIC80_VERSION = 80cb61797d1df455334714b4fe4352265d32a133
+# Version: Commits on Dec 12, 2026
+TIC80_VERSION = caaf40353205ea7768c47e7555dcb1df023031e2
 TIC80_SITE = https://github.com/nesbox/TIC-80.git
 TIC80_SITE_METHOD = git
 TIC80_GIT_SUBMODULES = YES
 TIC80_LICENSE = MIT
 TIC80_LICENSE_FILES = LICENSE
-TIC80_SUPPORTS_IN_SOURCE_BUILD = NO
-TIC80_EMULATOR_INFO = tic80.emulator.yml
 TIC80_DEPENDENCIES = libcurl sdl2
+TIC80_EMULATOR_INFO = tic80.emulator.yml
+
+TIC80_SUPPORTS_IN_SOURCE_BUILD = NO
 
 TIC80_CONF_OPTS += -DBUILD_SDL=ON
 TIC80_CONF_OPTS += -DBUILD_SOKOL=OFF

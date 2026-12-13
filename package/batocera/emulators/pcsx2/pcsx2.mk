@@ -3,34 +3,34 @@
 # pcsx2
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-PCSX2_VERSION = v2.9.217
-PCSX2_HASH = ed0665a5cbd3166bd9b1b5a4a50d5f7722b7f880
+# Version: Commits on Dec 11, 2026
+PCSX2_VERSION = v2.9.226
+PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
 PCSX2_SITE = https://github.com/pcsx2/pcsx2.git
 PCSX2_SITE_METHOD = git
 PCSX2_GIT_SUBMODULES = YES
 PCSX2_LICENSE = GPL-3.0
 PCSX2_LICENSE_FILES = COPYING.GPLv3
-PCSX2_SUPPORTS_IN_SOURCE_BUILD = NO
+PCSX2_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
+PCSX2_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
+PCSX2_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
+PCSX2_DEPENDENCIES += host-clang
 PCSX2_EMULATOR_INFO = pcsx2.emulator.yml
 
-PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
+PCSX2_HASH = cf68d519363259a07ac114a8aecb4bf9080fcd50
+PCSX2_SUPPORTS_IN_SOURCE_BUILD = NO
+
 PCSX2_GIT_TAG_HI = $(word 1,$(PCSX2_VERSION_PARTS))
 PCSX2_GIT_TAG_MID = $(word 2,$(PCSX2_VERSION_PARTS))
 PCSX2_GIT_TAG_LO = $(word 3,$(PCSX2_VERSION_PARTS))
 
-PCSX2_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
-PCSX2_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg rapidyaml sdl3 udev webp zlib zstd
-PCSX2_DEPENDENCIES += qt6base qt6svg qt6tools
-PCSX2_DEPENDENCIES += host-clang
-
 # The bundled cubeb enables its ALSA and PulseAudio backends when the headers exist
 ifeq ($(BR2_PACKAGE_ALSA_LIB),y)
-    PCSX2_DEPENDENCIES += alsa-lib
+PCSX2_DEPENDENCIES += alsa-lib
 endif
 
 ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
-    PCSX2_DEPENDENCIES += pulseaudio
+PCSX2_DEPENDENCIES += pulseaudio
 endif
 
 PCSX2_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
@@ -42,31 +42,31 @@ PCSX2_CONF_OPTS += -DUSE_BACKTRACE=ON
 PCSX2_CONF_OPTS += -DDISABLE_ADVANCE_SIMD=ON
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-    PCSX2_DEPENDENCIES += xlib_libX11 xlib_libXrandr
-    PCSX2_CONF_OPTS += -DX11_API=ON
+PCSX2_DEPENDENCIES += xlib_libX11 xlib_libXrandr
+PCSX2_CONF_OPTS += -DX11_API=ON
 else
-    PCSX2_CONF_OPTS += -DX11_API=OFF
+PCSX2_CONF_OPTS += -DX11_API=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
-    PCSX2_DEPENDENCIES += ecm wayland
-    PCSX2_CONF_OPTS += -DWAYLAND_API=ON
+PCSX2_DEPENDENCIES += ecm wayland
+PCSX2_CONF_OPTS += -DWAYLAND_API=ON
 else
-    PCSX2_CONF_OPTS += -DWAYLAND_API=OFF
+PCSX2_CONF_OPTS += -DWAYLAND_API=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
-    PCSX2_DEPENDENCIES += libgl
-    PCSX2_CONF_OPTS += -DUSE_OPENGL=ON
+PCSX2_DEPENDENCIES += libgl
+PCSX2_CONF_OPTS += -DUSE_OPENGL=ON
 else
-    PCSX2_CONF_OPTS += -DUSE_OPENGL=OFF
+PCSX2_CONF_OPTS += -DUSE_OPENGL=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-    PCSX2_DEPENDENCIES += shaderc
-    PCSX2_CONF_OPTS += -DUSE_VULKAN=ON
+PCSX2_DEPENDENCIES += shaderc
+PCSX2_CONF_OPTS += -DUSE_VULKAN=ON
 else
-    PCSX2_CONF_OPTS += -DUSE_VULKAN=OFF
+PCSX2_CONF_OPTS += -DUSE_VULKAN=OFF
 endif
 
 # Fill in the version info upstream takes from git, RetroAchievements needs it

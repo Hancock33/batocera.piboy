@@ -3,14 +3,15 @@
 # libretro-anybor
 #
 ################################################################################
-# Version: Commits on Dec 02, 2026
-LIBRETRO_ANYBOR_VERSION = a5a2e0831a510208cf2619097df0d9023f84d073
+# Version: Commits on Dec 13, 2026
+LIBRETRO_ANYBOR_VERSION = 0cdd8ab16a2dfe59c952c9cca2e46ba2292b6d6c
 LIBRETRO_ANYBOR_SITE = $(call github,retrodiv,AnyBOR-libretro,$(LIBRETRO_ANYBOR_VERSION))
 # multiple, see https://github.com/retrodiv/AnyBOR-libretro/tree/main/LICENSES
 # OpenBOR 3400 and 3741 retain their no-sale terms; see LICENSES.md.
 LIBRETRO_ANYBOR_LICENSE = BSD-3-Clause, OpenBOR-3400 (no sale), OpenBOR-3741 (no sale), MIT, ISC, Zlib, Libpng-2.0, CC0-1.0, other
 LIBRETRO_ANYBOR_LICENSE_FILES = LICENSE LICENSES.md NOTICE.txt
-LIBRETRO_ANYBOR_DEPENDENCIES = host-pkgconf retroarch zlib libpng libogg libvorbis libvpx libarchive
+LIBRETRO_ANYBOR_DEPENDENCIES = libarchive libogg libpng libvorbis libvpx zlib
+LIBRETRO_ANYBOR_DEPENDENCIES += host-pkgconf
 LIBRETRO_ANYBOR_EMULATOR_INFO = anybor.libretro.core.yml
 
 # AnyBOR wraps codec allocations inside each engine's relocatable link.

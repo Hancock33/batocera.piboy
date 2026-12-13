@@ -3,8 +3,8 @@
 # eka2l1
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-EKA2L1_VERSION = f996cc0d99849f1877a2af5ee8031270267252e9
+# Version: Commits on Dec 12, 2026
+EKA2L1_VERSION = 4150e2dadf1fa739da8f41b726528243b8ecfc52
 EKA2L1_SITE = https://github.com/EKA2L1/EKA2L1.git
 EKA2L1_SITE_METHOD = git
 EKA2L1_GIT_SUBMODULES = YES
@@ -24,11 +24,11 @@ EKA2L1_CONF_OPTS += -DEKA2L1_ENABLE_QT_CAMERA=OFF
 EKA2L1_CONF_OPTS += -DENABLE_PROGRAMS=OFF
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
-    EKA2L1_DEPENDENCIES += wayland qt6wayland
+EKA2L1_DEPENDENCIES += qt6wayland wayland
 endif
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-    EKA2L1_DEPENDENCIES += xlib_libX11
+EKA2L1_DEPENDENCIES += xlib_libX11
 endif
 
 define EKA2L1_INSTALL_TARGET_CMDS

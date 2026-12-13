@@ -16,5 +16,5 @@ config BR2_PACKAGE_BOX64
 
 	  https://github.com/ptitseb/box64
 
-comment "BR2_PACKAGE_BOX64 needs a toolchain w/ C++"
+comment "box64 needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

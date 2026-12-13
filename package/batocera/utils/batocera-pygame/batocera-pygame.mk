@@ -5,10 +5,11 @@
 ################################################################################
 # Version: Commits on Feb 12, 2026
 BATOCERA_PYGAME_VERSION = 879a88badc15725f52074de1c4de23cfd8906a32
-BATOCERA_PYGAME_RETROTRIVIA_VERSION = 1.4
-BATOCERA_PYGAME_LICENSE = GPL-3.0
 BATOCERA_PYGAME_SITE = $(call github,lbrpdx,retrotrivia,$(BATOCERA_PYGAME_VERSION))
+BATOCERA_PYGAME_LICENSE = GPL-3.0
 BATOCERA_PYGAME_EMULATOR_INFO = pygame.emulator.yml
+
+BATOCERA_PYGAME_RETROTRIVIA_VERSION = 1.4
 
 BATOCERA_PYGAME_ROMS_DIR = $(TARGET_DIR)/usr/share/batocera/datainit/roms/pygame
 

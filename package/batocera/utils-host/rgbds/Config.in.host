@@ -1,0 +1,8 @@
+config BR2_PACKAGE_HOST_RGBDS
+	bool "host rgbds"
+
+	help
+	  RGBDS (Rednex Game Boy Development System) is a free
+	  assembler/linker package for the Game Boy / Game Boy Colour.
+
+	  https://github.com/gbdev/rgbds

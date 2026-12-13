@@ -1,8 +1,8 @@
 diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
-index 3b2f10317e..bf51aa694e 100644
+index 3cab2dada6..b80543cacd 100644
 --- a/libretro/libretro.cpp
 +++ b/libretro/libretro.cpp
-@@ -1247,7 +1247,7 @@ void retro_init(void)
+@@ -1270,7 +1270,7 @@ void retro_init(void)
     if (environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &dir_ptr) && dir_ptr)
        retro_save_dir = Path(dir_ptr);
  

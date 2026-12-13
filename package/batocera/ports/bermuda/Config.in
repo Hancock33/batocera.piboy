@@ -9,5 +9,5 @@ config BR2_PACKAGE_BERMUDA
 
 	  https://github.com/cyxx/bermuda
 
-comment "BR2_PACKAGE_BERMUDA needs a toolchain w/ C++"
+comment "bermuda needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

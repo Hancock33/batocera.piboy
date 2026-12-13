@@ -3,8 +3,8 @@
 # logitech-trueforce
 #
 ################################################################################
-# Version: Commits on Nov 30, 2026
-LOGITECH_TRUEFORCE_VERSION = v0.43.4
+# Version: Commits on Dec 08, 2026
+LOGITECH_TRUEFORCE_VERSION = v0.43.6
 LOGITECH_TRUEFORCE_SITE = $(call github,mescon,logitech-trueforce-linux-driver,$(LOGITECH_TRUEFORCE_VERSION))
 LOGITECH_TRUEFORCE_LICENSE = GPL-2.0, GPL-2.0+ (mainline/dd-lg4ff.c)
 LOGITECH_TRUEFORCE_LICENSE_FILES = COPYING

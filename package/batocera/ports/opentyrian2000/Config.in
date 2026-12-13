@@ -12,5 +12,5 @@ config BR2_PACKAGE_OPENTYRIAN2000
 	  being to replicate the experience of Tyrian 2000
 	  as closely as possible
 
-comment "BR2_PACKAGE_OPENTYRIAN2000 needs a toolchain w/ C++"
+comment "opentyrian2000 needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

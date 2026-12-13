@@ -144,6 +144,7 @@ custom_features:
       'On': 'Yes'
 file_extensions:
   - dsk
+  - fdi
   - rom
   - zip
   - 7z

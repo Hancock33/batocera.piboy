@@ -1,6 +1,6 @@
 config BR2_PACKAGE_LIBRETRO_SAMEBOY
 	bool "libretro-sameboy"
-	select BR2_PACKAGE_RGBDS
+	select BR2_PACKAGE_HOST_RGBDS
 
 	help
 	  A libretro Sameboy is a Gameboy and Gameboy Colour emulator.

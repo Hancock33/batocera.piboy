@@ -5,8 +5,8 @@
 ################################################################################
 
 ES_BACKGROUND_MUSICS_VERSION = 2.0
-ES_BACKGROUND_MUSICS_LICENSE = See license.md, they are free to use with Batocera
 ES_BACKGROUND_MUSICS_SOURCE =
+ES_BACKGROUND_MUSICS_LICENSE = See license.md, they are free to use with Batocera
 ES_BACKGROUND_MUSICS_DEPENDENCIES = freedroid
 
 define ES_BACKGROUND_MUSICS_INSTALL_TARGET_CMDS

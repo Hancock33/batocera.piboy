@@ -8,9 +8,8 @@ XROAR_VERSION = 1.13.1
 XROAR_SITE = https://www.6809.org.uk/xroar/dl
 XROAR_LICENSE = GPL-3.0
 XROAR_LICENSE_FILES = COPYING.GPL
-XROAR_EMULATOR_INFO = xroar.emulator.yml
-
 XROAR_DEPENDENCIES = alsa-lib libevdev libpng sdl2 sdl2_image zlib
+XROAR_EMULATOR_INFO = xroar.emulator.yml
 
 # supported systems
 XROAR_CONF_OPTS += --enable-dragon
@@ -26,10 +25,10 @@ XROAR_CONF_OPTS += --without-gtk3
 XROAR_CONF_OPTS += --without-gtkgl
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-    XROAR_DEPENDENCIES += xlib_libX11 xlib_libXext
-    XROAR_CONF_OPTS += --with-x
+XROAR_DEPENDENCIES += xlib_libX11 xlib_libXext
+XROAR_CONF_OPTS += --with-x
 else
-    XROAR_CONF_OPTS += --without-x
+XROAR_CONF_OPTS += --without-x
 endif
 
 $(eval $(autotools-package))

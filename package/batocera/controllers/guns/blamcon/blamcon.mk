@@ -5,8 +5,8 @@
 ################################################################################
 
 BLAMCON_VERSION = 1
-BLAMCON_LICENSE = GPL
 BLAMCON_SOURCE =
+BLAMCON_LICENSE = GPL
 
 define BLAMCON_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(BLAMCON_PKGDIR)/99-blamcon.rules $(TARGET_DIR)/etc/udev/rules.d/99-blamcon.rules

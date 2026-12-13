@@ -3,21 +3,21 @@
 # rpcs3
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-RPCS3_VERSION = ee50b804ac62483b452daa1e6df80ffed1e72c99
+# Version: Commits on Dec 10, 2026
+RPCS3_VERSION = 33afa21ffc9df88724b54fe610661dff569353ef
 RPCS3_SITE = https://github.com/RPCS3/rpcs3.git
 RPCS3_SITE_METHOD = git
 RPCS3_GIT_SUBMODULES = YES
 RPCS3_LICENSE = GPL-2.0
+RPCS3_DEPENDENCIES += alsa-lib cubeb faudio ffmpeg libcurl libevdev libglew libglu
+RPCS3_DEPENDENCIES += libpng libusb llvm mesa3d openal protobuf pugixml
+RPCS3_DEPENDENCIES += qt6base qt6multimedia qt6svg rtmidi sdl3 zlib zstd
+RPCS3_EMULATOR_INFO = rpcs3.emulator.yml
+
 RPCS3_SUPPORTS_IN_SOURCE_BUILD = NO
 
 RPCS3_TRANSLATIONS_VERSION = release-43834886536-65
 RPCS3_EXTRA_DOWNLOADS = https://github.com/RPCS3/rpcs3_translations/archive/refs/tags/$(RPCS3_TRANSLATIONS_VERSION).tar.gz
-
-RPCS3_DEPENDENCIES += alsa-lib cubeb faudio ffmpeg libcurl libevdev libglew libglu libpng libusb
-RPCS3_DEPENDENCIES += llvm mesa3d openal protobuf pugixml rtmidi sdl3 zlib zstd
-RPCS3_DEPENDENCIES += qt6base qt6multimedia qt6svg
-RPCS3_EMULATOR_INFO = rpcs3.emulator.yml
 
 RPCS3_CONF_OPTS += -DBUILD_LLVM=OFF
 RPCS3_CONF_OPTS += -DBUILD_RPCS3_TESTS=OFF
@@ -49,10 +49,10 @@ RPCS3_CONF_OPTS += -DUSE_SYSTEM_ZLIB=ON
 RPCS3_CONF_OPTS += -DUSE_SYSTEM_ZSTD=ON
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-    RPCS3_DEPENDENCIES += vulkan-headers vulkan-loader
-    RPCS3_CONF_OPTS += -DUSE_VULKAN=ON
+RPCS3_DEPENDENCIES += vulkan-headers vulkan-loader
+RPCS3_CONF_OPTS += -DUSE_VULKAN=ON
 else
-    RPCS3_CONF_OPTS += -DUSE_VULKAN=OFF
+RPCS3_CONF_OPTS += -DUSE_VULKAN=OFF
 endif
 
 define RPCS3_VER_STRING

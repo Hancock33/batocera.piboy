@@ -3,14 +3,15 @@
 # wine-custom
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-WINE_CUSTOM_VERSION = 12.0rc1
+# Version: Commits on Dec 12, 2026
+WINE_CUSTOM_VERSION = 12.0rc2
 WINE_CUSTOM_SITE = $(call github,Hancock33,wine-tkg-batocera,$(WINE_CUSTOM_VERSION))
 WINE_CUSTOM_LICENSE = LGPL-2.1+
 WINE_CUSTOM_LICENSE_FILES = COPYING.LIB LICENSE
-WINE_CUSTOM_SELINUX_MODULES = wine
 WINE_CUSTOM_DEPENDENCIES = host-bison host-flex host-wine-custom
 WINE_CUSTOM_EMULATOR_INFO = wine-custom.wine.core.yml wine-custom.mugen.core.yml
+
+WINE_CUSTOM_SELINUX_MODULES = wine
 HOST_WINE_CUSTOM_DEPENDENCIES = host-bison host-flex
 
 define WINE_CUSTOM_AUTOGEN
@@ -39,10 +40,10 @@ WINE_CUSTOM_CONF_OPTS = \
 	--exec-prefix=/usr/wine/wine-custom
 
 ifeq ($(BR2_x86_64),y)
-    WINE_CUSTOM_CONF_OPTS += --enable-win64
-    WINE_CUSTOM_CONF_OPTS += --enable-tools
+WINE_CUSTOM_CONF_OPTS += --enable-win64
+WINE_CUSTOM_CONF_OPTS += --enable-tools
 else
-    WINE_CUSTOM_CONF_OPTS += --disable-win64
+WINE_CUSTOM_CONF_OPTS += --disable-win64
 endif
 
 # Wine uses a wrapper around gcc, and uses the value of --host to
@@ -214,10 +215,10 @@ WINE_CUSTOM_CONF_OPTS += --without-udev
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-    WINE_CUSTOM_CONF_OPTS += --with-vulkan
-    WINE_CUSTOM_DEPENDENCIES += vulkan-headers vulkan-loader
+WINE_CUSTOM_CONF_OPTS += --with-vulkan
+WINE_CUSTOM_DEPENDENCIES += vulkan-headers vulkan-loader
 else
-    WINE_CUSTOM_CONF_OPTS += --without-vulkan
+WINE_CUSTOM_CONF_OPTS += --without-vulkan
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBX11),y)

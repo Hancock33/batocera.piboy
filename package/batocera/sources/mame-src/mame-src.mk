@@ -6,9 +6,11 @@
 # Version: Commits on Jul 30, 2026
 MAME_SRC_VERSION = mame0289
 MAME_SRC_SITE = $(call github,mamedev,mame,$(MAME_SRC_VERSION))
-MAME_SRC_DEPENDENCIES = host-python3 alsa-lib asio expat flac fontconfig glm jpeg libpng libportmidi
-MAME_SRC_DEPENDENCIES += portaudio pugixml rapidjson sdl2 sdl2_ttf sqlite zlib zstd
 MAME_SRC_LICENSE = MAME
+MAME_SRC_DEPENDENCIES = alsa-lib asio expat flac fontconfig glm
+MAME_SRC_DEPENDENCIES += jpeg libpng libportmidi portaudio pugixml rapidjson
+MAME_SRC_DEPENDENCIES += sdl2 sdl2_ttf sqlite zlib zstd
+MAME_SRC_DEPENDENCIES += host-python3
 
 MAME_SRC_CROSS_ARCH = unknown
 MAME_SRC_CROSS_OPTS = PRECOMPILE=1
@@ -24,42 +26,42 @@ MAME_SRC_DIST_DIR = $(@D)/batocera-dist
 MAME_SRC_TARBALL = mame-$(MAME_SRC_CROSS_ARCH)-$(subst mame,,$(MAME_SRC_VERSION)).tar.xz
 
 ifeq ($(BR2_x86_64),y)
-    MAME_SRC_EXTRA_ARGS += PLATFORM=x86
-    MAME_SRC_CROSS_ARCH = x86_64
+MAME_SRC_EXTRA_ARGS += PLATFORM=x86
+MAME_SRC_CROSS_ARCH = x86_64
 else ifeq ($(BR2_aarch64),y)
-    MAME_SRC_EXTRA_ARGS += PLATFORM=arm64
-    MAME_SRC_CROSS_ARCH = aarch64
+MAME_SRC_EXTRA_ARGS += PLATFORM=arm64
+MAME_SRC_CROSS_ARCH = aarch64
 endif
 
 # Wayland
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
-    MAME_SRC_DEPENDENCIES += wayland wayland-protocols
-    MAME_SRC_CROSS_OPTS += USE_WAYLAND=1
+MAME_SRC_DEPENDENCIES += wayland wayland-protocols
+MAME_SRC_CROSS_OPTS += USE_WAYLAND=1
 else
-    MAME_SRC_CROSS_OPTS += USE_WAYLAND=0
+MAME_SRC_CROSS_OPTS += USE_WAYLAND=0
 endif
 
 # Disable OpenGL if we don't have it
 ifneq ($(BR2_PACKAGE_HAS_LIBGL),y)
-    MAME_SRC_CROSS_OPTS += NO_OPENGL=1 NO_USE_BGFX_KHRONOS=1
+MAME_SRC_CROSS_OPTS += NO_OPENGL=1 NO_USE_BGFX_KHRONOS=1
 endif
 
 # Handle alsa vs pulse/pipewire audio stack
 ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
-    MAME_SRC_DEPENDENCIES += pulseaudio
+MAME_SRC_DEPENDENCIES += pulseaudio
 else
-    MAME_SRC_CROSS_OPTS += NO_USE_PULSEAUDIO=1
+MAME_SRC_CROSS_OPTS += NO_USE_PULSEAUDIO=1
 endif
 
 ifeq ($(BR2_PACKAGE_PIPEWIRE),y)
-    MAME_SRC_DEPENDENCIES += pipewire
-    MAME_SRC_CFLAGS += -I$(STAGING_DIR)/usr/include/pipewire-0.3 -I$(STAGING_DIR)/usr/include/spa-0.2
+MAME_SRC_DEPENDENCIES += pipewire
+MAME_SRC_CFLAGS += -I$(STAGING_DIR)/usr/include/pipewire-0.3 -I$(STAGING_DIR)/usr/include/spa-0.2
 else
-    MAME_SRC_CROSS_OPTS += NO_USE_PIPEWIRE=1
+MAME_SRC_CROSS_OPTS += NO_USE_PIPEWIRE=1
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_QT6),y)
-    MAME_SRC_CROSS_OPTS += QT_HOME="$(STAGING_DIR)/usr"
+MAME_SRC_CROSS_OPTS += QT_HOME="$(STAGING_DIR)/usr"
 endif
 
 define MAME_SRC_BUILD_CMDS

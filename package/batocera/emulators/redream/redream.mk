@@ -10,9 +10,9 @@ REDREAM_LICENSE = PROPRIETARY
 REDREAM_EMULATOR_INFO = redream.emulator.yml
 
 ifeq ($(BR2_aarch64),y)
-    REDREAM_SOURCE = redream.universal-raspberry-linux-v$(REDREAM_VERSION).tar.gz
+REDREAM_SOURCE = redream.universal-raspberry-linux-v$(REDREAM_VERSION).tar.gz
 else
-    REDREAM_SOURCE = redream.x86_64-linux-v$(REDREAM_VERSION).tar.gz
+REDREAM_SOURCE = redream.x86_64-linux-v$(REDREAM_VERSION).tar.gz
 endif
 
 define REDREAM_EXTRACT_CMDS
@@ -20,16 +20,15 @@ define REDREAM_EXTRACT_CMDS
 		tar xf $(DL_DIR)/$(REDREAM_DL_SUBDIR)/$(REDREAM_SOURCE)
 endef
 
-define REDREAM_RPI4_RENAME_ELF
-	mv $(@D)/target/redream.aarch64.elf $(@D)/target/redream
-endef
-
 define REDREAM_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/target/redream $(TARGET_DIR)/usr/bin/redream
 endef
 
 ifeq ($(BR2_aarch64),y)
-    REDREAM_PRE_INSTALL_TARGET_HOOKS += REDREAM_RPI4_RENAME_ELF
+define REDREAM_RPI4_RENAME_ELF
+	mv $(@D)/target/redream.aarch64.elf $(@D)/target/redream
+endef
+REDREAM_PRE_INSTALL_TARGET_HOOKS += REDREAM_RPI4_RENAME_ELF
 endif
 
 $(eval $(generic-package))

@@ -3,17 +3,16 @@
 # xenia-edge
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-XENIA_EDGE_VERSION = 9e0c1df641455f861803ac966ec89ff864af051c
+# Version: Commits on Dec 13, 2026
+XENIA_EDGE_VERSION = 033d896b31b332b8749fc1c8906ed1ed72c4d29c
 XENIA_EDGE_SITE = https://github.com/has207/xenia-edge.git
 XENIA_EDGE_SITE_METHOD = git
 XENIA_EDGE_GIT_SUBMODULES = YES
 XENIA_EDGE_LICENSE = BSD-3-Clause
 XENIA_EDGE_LICENSE_FILES = LICENSE
-XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
-
-XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
 XENIA_EDGE_DEPENDENCIES += expat libcurl libgl libgtk3 lz4 zlib
+XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
+XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
 
 XENIA_EDGE_CONF_OPTS += -DPython3_EXECUTABLE=$(HOST_DIR)/bin/python3
 XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_MISC=OFF

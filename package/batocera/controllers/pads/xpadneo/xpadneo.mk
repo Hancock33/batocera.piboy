@@ -3,12 +3,14 @@
 # xpadneo
 #
 ################################################################################
-# Version: Commits on Nov 29, 2026
-XPADNEO_VERSION = 75158dd141051af1fc7c74795a2f1b6dbcc07a59
+# Version: Commits on Dec 07, 2026
+XPADNEO_VERSION = 853c3b8020b2c9e59115538022a5151803d2dfcc
 XPADNEO_SITE = $(call github,atar-axis,xpadneo,$(XPADNEO_VERSION))
 XPADNEO_LICENSE = GPL-2.0 (driver), GPL-3.0+ (docs, tools)
 XPADNEO_LICENSE_FILES = LICENSE.md LICENSES/LICENSE.gpl-2.0.txt LICENSES/LICENSE.gpl-3.0.txt
-XPADNEO_DEPENDENCIES = host-cabextract bluez5_utils
+XPADNEO_DEPENDENCIES = bluez5_utils
+XPADNEO_DEPENDENCIES += host-cabextract
+
 XPADNEO_MODULE_SUBDIRS = hid-xpadneo/src
 
 XPADNEO_MODULE_MAKE_OPTS = \

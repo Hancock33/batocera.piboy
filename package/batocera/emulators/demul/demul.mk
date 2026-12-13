@@ -9,7 +9,6 @@ DEMUL_SOURCE = $(DEMUL_VERSION).7z
 DEMUL_SITE = $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/demul
 DEMUL_SITE_METHOD = file
 DEMUL_LICENSE = PROPRIETARY
-
 DEMUL_DEPENDENCIES = xdotool
 
 $(eval $(call register,demul.emulator.yml))

@@ -5,11 +5,11 @@
 ################################################################################
 
 BATOCERA_AUDIO_VERSION = 6.11
-BATOCERA_AUDIO_LICENSE = GPL
 BATOCERA_AUDIO_SOURCE =
+BATOCERA_AUDIO_LICENSE = GPL
 
 # this one is important because the package erase the default pipewire config files, so it must be built after it
-BATOCERA_AUDIO_DEPENDENCIES = pipewire wireplumber alsa-ucm-conf
+BATOCERA_AUDIO_DEPENDENCIES = alsa-ucm-conf pipewire wireplumber
 
 ifeq ($(BR2_PACKAGE_FFMPEG),y)
 BATOCERA_AUDIO_DEPENDENCIES += pipewire-ffmpeg-plugins
@@ -45,12 +45,16 @@ define BATOCERA_AUDIO_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(BATOCERA_AUDIO_PKGDIR)/pipewire.conf $(TARGET_DIR)/usr/share/pipewire/pipewire.conf
 endef
 
+ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_ANY),y)
+BATOCERA_AUDIO_DEPENDENCIES += sound-open-firmware
 define BATOCERA_AUDIO_X86_INTEL_DSP
 	$(INSTALL) -D -m 0644 $(BATOCERA_AUDIO_PKGDIR)/intel-dsp.conf $(TARGET_DIR)/etc/modprobe.d/intel-dsp.conf
 endef
-
-ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_ANY),y)
-BATOCERA_AUDIO_DEPENDENCIES += sound-open-firmware steamdeck-dsp
 BATOCERA_AUDIO_POST_INSTALL_TARGET_HOOKS += BATOCERA_AUDIO_X86_INTEL_DSP
 endif
+
+ifeq ($(BR2_PACKAGE_STEAMDECK_DSP),y)
+BATOCERA_AUDIO_DEPENDENCIES += steamdeck-dsp
+endif
+
 $(eval $(generic-package))

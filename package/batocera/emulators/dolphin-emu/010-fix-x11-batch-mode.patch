@@ -1,8 +1,8 @@
 diff --git a/Source/Core/DolphinQt/MainWindow.cpp b/Source/Core/DolphinQt/MainWindow.cpp
-index 134c751f93..3f3e4defbb 100644
+index 5f8a64bf55..e8dba0dd22 100644
 --- a/Source/Core/DolphinQt/MainWindow.cpp
 +++ b/Source/Core/DolphinQt/MainWindow.cpp
-@@ -1290,8 +1290,16 @@ void MainWindow::ShowRenderWidget()
+@@ -1288,8 +1288,16 @@ void MainWindow::ShowRenderWidget()
      // Otherwise, just show it.
      m_rendering_to_main = false;
  

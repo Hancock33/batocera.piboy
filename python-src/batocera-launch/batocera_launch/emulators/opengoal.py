@@ -31,7 +31,7 @@ from typing import TYPE_CHECKING, Final, cast
 
 from batocera_common.asyncio import run
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import CACHE, CONFIGS, SCREENSHOTS
+from batocera_common.paths import CONFIGS, SCREENSHOTS
 from batocera_launch import Command, Emulator, HotkeysContext
 from batocera_launch.exceptions import BatoceraException
 
@@ -43,6 +43,7 @@ _logger: Final = logging.getLogger(__name__)
 _INSTALL_DIR: Final = Path('/usr/bin/opengoal')
 _SHIPPED_DATA: Final = _INSTALL_DIR / 'data'
 _RELEASE_FILE: Final = _INSTALL_DIR / 'version'
+_PROJECT_ROOT: Final = Path('/var/run/opengoal')
 
 _GAMES: Final = ('jak1', 'jak2', 'jak3')
 
@@ -172,9 +173,10 @@ def _read_build(built_dir: Path, /) -> tuple[str, str] | None:
         return None
 
     game = marker.get('game')
-    release = marker.get('release')
+    # builds from before the release marker only have pc_kernel_version, they get rebuilt
+    release = marker.get('release', '')
 
-    if game not in _GAMES or not isinstance(release, str) or not release:
+    if game not in _GAMES or not isinstance(release, str):
         return None
 
     if not (built_dir / 'out' / game / 'iso' / 'KERNEL.CGO').is_file():
@@ -277,7 +279,7 @@ class OpenGOAL(Emulator):
 
     @cached_property
     def project_dir(self) -> Path:
-        return CACHE / 'opengoal' / self.rom.id
+        return _PROJECT_ROOT / self.rom.id
 
     @cached_property
     def data_dir(self) -> Path:

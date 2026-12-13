@@ -3,14 +3,15 @@
 # dsperate
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-DSPERATE_VERSION = v4.3.0
+# Version: Commits on Dec 10, 2026
+DSPERATE_VERSION = v4.5.0
 DSPERATE_SITE = $(call github,beebono,DSperate,$(DSPERATE_VERSION))
 DSPERATE_LICENSE = GPL-3.0+
 DSPERATE_LICENSE_FILES = LICENSE
-DSPERATE_SUPPORTS_IN_SOURCE_BUILD = NO
-DSPERATE_DEPENDENCIES = sdl2 libcurl
+DSPERATE_DEPENDENCIES = libcurl sdl2
 DSPERATE_EMULATOR_INFO = dsperate.emulator.yml
+
+DSPERATE_SUPPORTS_IN_SOURCE_BUILD = NO
 
 DSPERATE_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 DSPERATE_CONF_OPTS += -DDSPERATE_TESTS=OFF

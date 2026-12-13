@@ -3,12 +3,13 @@
 # stenzek-shaderc
 #
 ################################################################################
-# Version: Commits on Oct 09, 2026
-STENZEK_SHADERC_VERSION = 4984f691acbbb22d5b11b786330c4b6e6c4a9820
+# Version: Commits on Dec 09, 2026
+STENZEK_SHADERC_VERSION = 0465ccb0128d8493dffb566fa8e30b3754b31ab4
 STENZEK_SHADERC_SITE = $(call github,stenzek,shaderc,$(STENZEK_SHADERC_VERSION))
 STENZEK_SHADERC_LICENSE = Apache-2.0
 STENZEK_SHADERC_LICENSE_FILES = LICENSE
-STENZEK_SHADERC_DEPENDENCIES = vulkan-headers vulkan-loader glslang spirv-tools
+STENZEK_SHADERC_DEPENDENCIES = glslang spirv-tools vulkan-headers vulkan-loader
+
 STENZEK_SHADERC_INSTALL_STAGING = YES
 STENZEK_SHADERC_SUPPORTS_IN_SOURCE_BUILD = NO
 

@@ -15,6 +15,9 @@ custom_features:
       Callback (Default): Callback
       Poll: Poll
 file_extensions:
+  - dsk
+  - img
+  - hvf
   - zip
 systems:
   - macintosh

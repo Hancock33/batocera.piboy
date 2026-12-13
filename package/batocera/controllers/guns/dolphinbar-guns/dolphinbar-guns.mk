@@ -5,8 +5,8 @@
 ################################################################################
 
 DOLPHINBAR_GUNS_VERSION = 1
-DOLPHINBAR_GUNS_LICENSE = GPL
 DOLPHINBAR_GUNS_SOURCE =
+DOLPHINBAR_GUNS_LICENSE = GPL
 
 define DOLPHINBAR_GUNS_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(DOLPHINBAR_GUNS_PKGDIR)/99-dolphinbar.rules $(TARGET_DIR)/etc/udev/rules.d/99-dolphinbar.rules

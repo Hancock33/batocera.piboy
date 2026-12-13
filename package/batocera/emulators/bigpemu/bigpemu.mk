@@ -11,9 +11,9 @@ BIGPEMU_LICENSE = PROPRIETARY
 BIGPEMU_EMULATOR_INFO = bigpemu.emulator.yml
 
 ifeq ($(BR2_aarch64),y)
-    BIGPEMU_ARCH = LinuxARM64
+BIGPEMU_ARCH = LinuxARM64
 else
-    BIGPEMU_ARCH = Linux64
+BIGPEMU_ARCH = Linux64
 endif
 
 define BIGPEMU_INSTALL_TARGET_CMDS

@@ -8,9 +8,8 @@ MANGOHUD_VERSION = v0.8.5-rc1
 MANGOHUD_SITE = $(call github,flightlessmango,MangoHud,$(MANGOHUD_VERSION))
 MANGOHUD_LICENSE = MIT
 MANGOHUD_LICENSE_FILES = LICENSE
-
-MANGOHUD_DEPENDENCIES += host-python-mako host-glslang dbus
-MANGOHUD_DEPENDENCIES += json-for-modern-cpp
+MANGOHUD_DEPENDENCIES += dbus json-for-modern-cpp
+MANGOHUD_DEPENDENCIES += host-glslang host-python-mako
 
 ifeq ($(BR2_PACKAGE_LIBXKBCOMMON),y)
 MANGOHUD_DEPENDENCIES += libxkbcommon

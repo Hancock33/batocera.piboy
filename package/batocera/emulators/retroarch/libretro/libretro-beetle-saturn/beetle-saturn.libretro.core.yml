@@ -41,5 +41,6 @@ file_extensions:
   - chd
   - iso
   - mds
+  - toc
 systems:
   - saturn

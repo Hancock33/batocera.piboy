@@ -5,8 +5,8 @@
 ################################################################################
 
 AELIGHTGUN_VERSION = 1
-AELIGHTGUN_LICENSE = GPL
 AELIGHTGUN_SOURCE =
+AELIGHTGUN_LICENSE = GPL
 
 define AELIGHTGUN_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(AELIGHTGUN_PKGDIR)/99-aelightgun.rules $(TARGET_DIR)/etc/udev/rules.d/99-aelightgun.rules

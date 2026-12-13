@@ -7,7 +7,7 @@
 IKEMEN_VERSION = v1.0.0
 IKEMEN_SITE = $(call github,ikemen-engine,Ikemen-GO,$(IKEMEN_VERSION))
 IKEMEN_LICENSE = MIT
-IKEMEN_DEPENDENCIES = libgtk3 mesa3d openal libglfw libxmp
+IKEMEN_DEPENDENCIES = libglfw libgtk3 libxmp mesa3d openal
 IKEMEN_EMULATOR_INFO = ikemen.emulator.yml
 
 # ikemen's own Go settings, applied on top of Buildroot's target Go env

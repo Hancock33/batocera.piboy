@@ -3,5 +3,6 @@ config BR2_PACKAGE_BATOCERA_CONTROLCENTER
 
 	help
 	  The XML-driven control panel for Batocera, drawn by
-	  EmulationStation with the current theme over whatever is running.
-	  Works on X11 and Wayland (labwc) with gamepad, touchscreen and keyboard.
+	  EmulationStation with the current theme over whatever is
+	  running. Works on X11 and Wayland (labwc) with gamepad,
+	  touchscreen and keyboard.

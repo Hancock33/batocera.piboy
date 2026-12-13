@@ -7,12 +7,11 @@
 AMIBERRY_VERSION = v8.5.0
 AMIBERRY_SITE = $(call github,BlitterStudio,amiberry,$(AMIBERRY_VERSION))
 AMIBERRY_LICENSE = GPL-3.0
-AMIBERRY_SUPPORTS_IN_SOURCE_BUILD = NO
-
-AMIBERRY_DEPENDENCIES += flac json-for-modern-cpp libcurl libpcap libmpeg2 libpng
-AMIBERRY_DEPENDENCIES += libserialport libxml2 mpg123
-AMIBERRY_DEPENDENCIES += libportmidi sdl3 sdl3_image sdl3_ttf zlib
+AMIBERRY_DEPENDENCIES += flac json-for-modern-cpp libcurl libmpeg2 libpcap libpng libportmidi
+AMIBERRY_DEPENDENCIES += libserialport libxml2 mpg123 sdl3 sdl3_image sdl3_ttf zlib
 AMIBERRY_EMULATOR_INFO = amiberry.emulator.yml
+
+AMIBERRY_SUPPORTS_IN_SOURCE_BUILD = NO
 
 AMIBERRY_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 AMIBERRY_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)

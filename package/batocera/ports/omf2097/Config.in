@@ -3,6 +3,7 @@ config BR2_PACKAGE_OMF2097
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_ENET
 	select BR2_PACKAGE_LIBCONFUSE
+	select BR2_PACKAGE_LIBMINIUPNPC
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_SDL2_MIXER
 
@@ -11,5 +12,5 @@ config BR2_PACKAGE_OMF2097
 
 	  www.openomf.org
 
-comment "BR2_PACKAGE_OMF2097 needs a toolchain w/ C++"
+comment "omf2097 needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

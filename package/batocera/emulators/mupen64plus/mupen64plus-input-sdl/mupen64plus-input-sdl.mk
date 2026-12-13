@@ -3,11 +3,12 @@
 # mupen64plus-input-sdl
 #
 ################################################################################
-# Version: Commits on Jun 23, 2026
-MUPEN64PLUS_INPUT_SDL_VERSION = 842c39e89749aa3a8d02202b2afddd20b29cdfdb
+# Version: Commits on Dec 09, 2026
+MUPEN64PLUS_INPUT_SDL_VERSION = 744d5c02840dbcaad2e8ebbd762409328fc536cd
 MUPEN64PLUS_INPUT_SDL_SITE = $(call github,mupen64plus,mupen64plus-input-sdl,$(MUPEN64PLUS_INPUT_SDL_VERSION))
 MUPEN64PLUS_INPUT_SDL_LICENSE = GPL-2.0
-MUPEN64PLUS_INPUT_SDL_DEPENDENCIES = sdl2 alsa-lib mupen64plus-core
+MUPEN64PLUS_INPUT_SDL_DEPENDENCIES = alsa-lib mupen64plus-core sdl2
+
 MUPEN64PLUS_INPUT_SDL_INSTALL_STAGING = YES
 
 define MUPEN64PLUS_INPUT_SDL_BUILD_CMDS

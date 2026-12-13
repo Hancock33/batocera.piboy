@@ -5,8 +5,8 @@
 ################################################################################
 
 BATOCERA_UDEV_RULES_VERSION = 1.0
-BATOCERA_UDEV_RULES_LICENSE = GPL
 BATOCERA_UDEV_RULES_SOURCE =
+BATOCERA_UDEV_RULES_LICENSE = GPL
 
 define BATOCERA_UDEV_RULES_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/etc/udev/rules.d $(BATOCERA_UDEV_RULES_PKGDIR)/rules/*.rules

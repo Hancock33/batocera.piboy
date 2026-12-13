@@ -1,5 +1,5 @@
 diff --git a/CMakeModules/DuckStationDependencies.cmake b/CMakeModules/DuckStationDependencies.cmake
-index 8c11e5d..b458f31 100644
+index 1f7a885e2..11a34c6a4 100644
 --- a/CMakeModules/DuckStationDependencies.cmake
 +++ b/CMakeModules/DuckStationDependencies.cmake
 @@ -4,32 +4,7 @@
@@ -124,7 +124,7 @@ index 8c11e5d..b458f31 100644
  find_package(CURL REQUIRED)
  if(LINUX)
 diff --git a/CMakeModules/FindLibbacktrace.cmake b/CMakeModules/FindLibbacktrace.cmake
-index 09c47c1..39f3efd 100644
+index 09c47c197..39f3efddc 100644
 --- a/CMakeModules/FindLibbacktrace.cmake
 +++ b/CMakeModules/FindLibbacktrace.cmake
 @@ -8,14 +8,12 @@ FIND_PATH(
@@ -143,7 +143,7 @@ index 09c47c1..39f3efd 100644
  
  include(FindPackageHandleStandardArgs)
 diff --git a/dep/imgui/CMakeLists.txt b/dep/imgui/CMakeLists.txt
-index 66e5c5f..6d0a66a 100644
+index 66e5c5fc5..6d0a66a4b 100644
 --- a/dep/imgui/CMakeLists.txt
 +++ b/dep/imgui/CMakeLists.txt
 @@ -19,12 +19,14 @@ set(SRCS
@@ -163,10 +163,10 @@ index 66e5c5f..6d0a66a 100644
  )
  target_include_directories(imgui INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
-index 8cf60d4..631f4a7 100644
+index 7717ce80a..6746d3c8e 100644
 --- a/src/core/CMakeLists.txt
 +++ b/src/core/CMakeLists.txt
-@@ -229,7 +229,8 @@ function(add_core_resources target)
+@@ -228,7 +228,8 @@ function(add_core_resources target)
    add_util_resources(${target})
  
    add_resources(${target} "resources" ${CMAKE_SOURCE_DIR}/data/resources)
@@ -179,10 +179,10 @@ index 8cf60d4..631f4a7 100644
 +  endif()
  endfunction()
 diff --git a/src/util/CMakeLists.txt b/src/util/CMakeLists.txt
-index c7aea05..9ecb1cb 100644
+index 08956242f..d4aa6488b 100644
 --- a/src/util/CMakeLists.txt
 +++ b/src/util/CMakeLists.txt
-@@ -111,8 +111,8 @@ add_library(util
+@@ -113,8 +113,8 @@ add_library(util
  
  target_precompile_headers(util PRIVATE "pch.h")
  target_include_directories(util PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -193,7 +193,7 @@ index c7aea05..9ecb1cb 100644
  get_target_property(WEBP_INCLUDE_DIRS WebP::webp INTERFACE_INCLUDE_DIRECTORIES)
  get_target_property(LIBZIP_INCLUDE_DIRS libzip::zip INTERFACE_INCLUDE_DIRECTORIES)
  target_include_directories(util PRIVATE ${JPEG_INCLUDE_DIRS} ${PNG_INCLUDE_DIRS} ${WEBP_INCLUDE_DIRS} ${LIBZIP_INCLUDE_DIRS})
-@@ -194,13 +194,15 @@ if(ENABLE_VULKAN)
+@@ -196,13 +196,15 @@ if(ENABLE_VULKAN)
  endif()
  
  # freetype/plutosvg/shaderc/spirv-cross/ffmpeg is loaded dynamically to reduce module loads on startup.
@@ -210,7 +210,7 @@ index c7aea05..9ecb1cb 100644
    ${SHADERC_INCLUDE_DIR}
    ${SPIRV_CROSS_INCLUDE_DIR}
    ${FFMPEG_INCLUDE_DIRS}
-@@ -258,7 +260,7 @@ function(add_util_resources target)
+@@ -260,7 +262,7 @@ function(add_util_resources target)
    endif()
  
    # Copy dynamically-loaded libraries into the bundle.

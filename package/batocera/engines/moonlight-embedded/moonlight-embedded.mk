@@ -3,14 +3,14 @@
 # moonlight-embedded
 #
 ################################################################################
-# Version: Commits on Nov 11, 2026
-MOONLIGHT_EMBEDDED_VERSION = 33142e58ebd576085a076f4ce24881d20b3c4ef5
+# Version: Commits on Dec 11, 2026
+MOONLIGHT_EMBEDDED_VERSION = 98676614ee2dc9ea0e83a05e278c229590f35fa9
 MOONLIGHT_EMBEDDED_SITE = https://github.com/moonlight-stream/moonlight-embedded.git
 MOONLIGHT_EMBEDDED_SITE_METHOD = git
 MOONLIGHT_EMBEDDED_GIT_SUBMODULES = YES
 MOONLIGHT_EMBEDDED_LICENSE = GPL-3.0
-MOONLIGHT_EMBEDDED_DEPENDENCIES += alsa-lib avahi enet expat ffmpeg libcec libcurl libenet libevdev
-MOONLIGHT_EMBEDDED_DEPENDENCIES += moonlight-common opus sdl2 udev
+MOONLIGHT_EMBEDDED_DEPENDENCIES += alsa-lib avahi enet expat ffmpeg libcec
+MOONLIGHT_EMBEDDED_DEPENDENCIES += libcurl libevdev moonlight-common opus sdl2 udev
 
 MOONLIGHT_EMBEDDED_CONF_OPTS = "-DCMAKE_INSTALL_SYSCONFDIR=/etc"
 
@@ -21,12 +21,12 @@ MOONLIGHT_EMBEDDED_CONF_OPTS += -DENABLE_X11=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_LIBVA_INTEL_DRIVER),y)
-MOONLIGHT_EMBEDDED_DEPENDENCIES += libva-intel-driver intel-mediadriver
+MOONLIGHT_EMBEDDED_DEPENDENCIES += intel-mediadriver libva-intel-driver
 endif
 ifneq ($(BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_4_4),y)
-    ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA)$(BR2_PACKAGE_ROCKCHIP_MPP),yy)
-    MOONLIGHT_EMBEDDED_DEPENDENCIES += rockchip-mpp rockchip-rga ffmpeg-rockchip
-    endif
+ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA)$(BR2_PACKAGE_ROCKCHIP_MPP),yy)
+MOONLIGHT_EMBEDDED_DEPENDENCIES += ffmpeg-rockchip rockchip-mpp rockchip-rga
+endif
 endif
 
 define MOONLIGHT_EMBEDDED_INSTALL_SCRIPTS

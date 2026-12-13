@@ -8,17 +8,15 @@ SHADPS4_VERSION = v.0.21.0
 SHADPS4_SITE = https://github.com/shadps4-emu/shadPS4.git
 SHADPS4_SITE_METHOD = git
 SHADPS4_GIT_SUBMODULES = YES
-SHADPS4_EMULATOR_INFO = shadps4.emulator.yml
-
 SHADPS4_LICENSE = GPL-2.0+
 SHADPS4_LICENSE_FILES = LICENSE
-SHADPS4_SUPPORTS_IN_SOURCE_BUILD = NO
-
+SHADPS4_DEPENDENCIES += alsa-lib boost cli11 ffmpeg fmt freetype glslang json-for-modern-cpp
+SHADPS4_DEPENDENCIES += libabseil-cpp libevdev libminiupnpc libpng openal protobuf pugixml pulseaudio
+SHADPS4_DEPENDENCIES += sdl3 udev vulkan-headers vulkan-loader vulkan-validationlayers xxhash zlib zstd
 SHADPS4_DEPENDENCIES += host-glslang host-protobuf
-SHADPS4_DEPENDENCIES += boost cli11 ffmpeg fmt freetype glslang json-for-modern-cpp
-SHADPS4_DEPENDENCIES += libabseil-cpp libminiupnpc libpng openal protobuf pugixml
-SHADPS4_DEPENDENCIES += sdl3 vulkan-headers xxhash zlib zstd
-SHADPS4_DEPENDENCIES += alsa-lib libevdev pulseaudio udev vulkan-loader vulkan-validationlayers
+SHADPS4_EMULATOR_INFO = shadps4.emulator.yml
+
+SHADPS4_SUPPORTS_IN_SOURCE_BUILD = NO
 
 SHADPS4_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 SHADPS4_CONF_OPTS += -DENABLE_DISCORD_RPC=OFF

@@ -5,10 +5,11 @@
 ################################################################################
 # Version: Commits on Nov 21, 2026
 UBOOT_RK3588_VERSION = 2026.10
-UBOOT_RK3588_SITE = https://u-boot.osuosl.org
 UBOOT_RK3588_SOURCE = u-boot-$(UBOOT_RK3588_VERSION).tar.bz2
+UBOOT_RK3588_SITE = https://u-boot.osuosl.org
 UBOOT_RK3588_LICENSE = GPL-2.0+
 UBOOT_RK3588_LICENSE_FILES = Licenses/README
+
 UBOOT_RK3588_INSTALL_IMAGES = YES
 
 # Arm Trusted Firmware
@@ -18,11 +19,11 @@ UBOOT_RK3588_EXTRA_DOWNLOADS = https://github.com/ARM-software/arm-trusted-firmw
 # DDR v1.18 for boards that do not train with v1.21 (NanoPi M6)
 UBOOT_RK3588_DDR118 = rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin
 UBOOT_RK3588_EXTRA_DOWNLOADS += \
-    https://github.com/rockchip-linux/rkbin/raw/b9183559cabebed120ad431a614b291fee04c498/bin/rk35/$(UBOOT_RK3588_DDR118)
+	https://github.com/rockchip-linux/rkbin/raw/b9183559cabebed120ad431a614b291fee04c498/bin/rk35/$(UBOOT_RK3588_DDR118)
 
 # Modern U-Boot dependencies
-UBOOT_RK3588_DEPENDENCIES = host-batocera-rkbin host-pkgconf host-openssl host-bison host-flex \
-                            host-python-setuptools host-dtc host-swig host-gnutls host-python-pyelftools
+UBOOT_RK3588_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
+UBOOT_RK3588_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
 define UBOOT_RK3588_EXTRACT_TFA
 	mkdir -p $(@D)/tf-a
@@ -33,7 +34,7 @@ UBOOT_RK3588_POST_EXTRACT_HOOKS += UBOOT_RK3588_EXTRACT_TFA
 # RK3588 Specific Blob Paths
 UBOOT_RK3588_BL31 = $(BATOCERA_RKBIN_DIR)/bin/rk35/rk3588_bl31_v1.54.elf
 UBOOT_RK3588_TFA_BL31 = $(@D)/tf-a/build/rk3588/release/bl31/bl31.elf
-UBOOT_RK3588_TPL  = $(BATOCERA_RKBIN_DIR)/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.21.bin
+UBOOT_RK3588_TPL = $(BATOCERA_RKBIN_DIR)/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.21.bin
 
 UBOOT_RK3588_MAKE_OPTS = \
 	CROSS_COMPILE="$(TARGET_CROSS)" \

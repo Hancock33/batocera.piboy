@@ -47,6 +47,9 @@ class Cap32(RACore):
             # Older ES configs stored the menu label '6128+ (experimental)'
             core_options.set('cap32_model', '6128+' if model.startswith('6128+') else model)
 
+        # Tape loading speed
+        core_options.set_from_config('cap32_tape_fastload', default='maximum')
+
         # Ram size
         core_options.set_from_config('cap32_ram', default='128')
 

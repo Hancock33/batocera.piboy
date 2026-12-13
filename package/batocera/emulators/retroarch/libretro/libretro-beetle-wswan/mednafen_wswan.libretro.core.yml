@@ -20,6 +20,8 @@ systems:
     file_extensions:
       add:
         - ws
+        - pc2
+        - pcv2
   - name: wswanc
     file_extensions:
       add:

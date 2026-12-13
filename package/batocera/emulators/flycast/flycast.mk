@@ -3,17 +3,17 @@
 # flycast
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-FLYCAST_VERSION = a6d31a465173d3b787ad806bd44ffa8a05aa0847
+# Version: Commits on Dec 12, 2026
+FLYCAST_VERSION = 3ca60892cc2d852cec41a49f9398ec0cf22ed15b
 FLYCAST_SITE = https://github.com/flyinghead/flycast.git
 FLYCAST_SITE_METHOD = git
 FLYCAST_GIT_SUBMODULES = YES
 FLYCAST_LICENSE = GPL-2.0
 FLYCAST_LICENSE_FILES = LICENSE
-FLYCAST_EMULATOR_INFO = flycast.emulator.yml
-FLYCAST_SUPPORTS_IN_SOURCE_BUILD = NO
-
 FLYCAST_DEPENDENCIES += libao libcurl libminiupnpc libzip sdl2 udev zlib
+FLYCAST_EMULATOR_INFO = flycast.emulator.yml
+
+FLYCAST_SUPPORTS_IN_SOURCE_BUILD = NO
 
 FLYCAST_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 FLYCAST_CONF_OPTS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF

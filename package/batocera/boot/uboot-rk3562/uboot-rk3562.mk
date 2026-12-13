@@ -5,15 +5,14 @@
 ################################################################################
 # Version: Commits on Oct 05, 2026
 UBOOT_RK3562_VERSION = 2026.10
-UBOOT_RK3562_SITE = https://u-boot.osuosl.org
 UBOOT_RK3562_SOURCE = u-boot-$(UBOOT_RK3562_VERSION).tar.bz2
+UBOOT_RK3562_SITE = https://u-boot.osuosl.org
 UBOOT_RK3562_LICENSE = GPL-2.0+
 UBOOT_RK3562_LICENSE_FILES = Licenses/README
-UBOOT_RK3562_INSTALL_IMAGES = YES
+UBOOT_RK3562_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
+UBOOT_RK3562_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
-UBOOT_RK3562_DEPENDENCIES = host-batocera-rkbin host-pkgconf host-openssl host-bison \
-    host-flex host-python-setuptools host-dtc host-swig host-gnutls \
-    host-python-pyelftools
+UBOOT_RK3562_INSTALL_IMAGES = YES
 
 UBOOT_RK3562_MAKE_OPTS = \
 	CROSS_COMPILE="$(TARGET_CROSS)" \
@@ -23,7 +22,7 @@ UBOOT_RK3562_MAKE_OPTS = \
 
 # board:defconfig:bl31:tpl
 UBOOT_RK3562_BUILD_TARGETS = \
-    kickpi-k3b:kickpi-k3b-rk3562_defconfig:$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3562_bl31_v1.23.elf:$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3562_ddr_1056MHz_v1.09.bin
+	kickpi-k3b:kickpi-k3b-rk3562_defconfig:$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3562_bl31_v1.23.elf:$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3562_ddr_1056MHz_v1.09.bin
 
 define UBOOT_RK3562_BUILD_BOOTLOADER
 	$(eval target_parts = $(subst :, ,$(target)))

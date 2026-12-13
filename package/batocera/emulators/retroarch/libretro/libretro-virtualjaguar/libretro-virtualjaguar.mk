@@ -3,21 +3,20 @@
 # libretro-virtualjaguar
 #
 ################################################################################
-# Version: Commits on Nov 19, 2026
-LIBRETRO_VIRTUALJAGUAR_VERSION = v3.13.1
+# Version: Commits on Dec 07, 2026
+LIBRETRO_VIRTUALJAGUAR_VERSION = v3.15.0
 LIBRETRO_VIRTUALJAGUAR_SITE = $(call github,libretro,virtualjaguar-libretro,$(LIBRETRO_VIRTUALJAGUAR_VERSION))
 LIBRETRO_VIRTUALJAGUAR_LICENSE = GPL-3.0
-LIBRETRO_VIRTUALJAGUAR_DEPENDENCIES += retroarch
 LIBRETRO_VIRTUALJAGUAR_EMULATOR_INFO = virtualjaguar.libretro.core.yml
 
 ifeq ($(BR2_aarch64),y)
-    LIBRETRO_VIRTUALJAGUAR_SIMD = neon
+LIBRETRO_VIRTUALJAGUAR_SIMD = neon
 else ifeq ($(BR2_arm),y)
-    LIBRETRO_VIRTUALJAGUAR_SIMD = neon
+LIBRETRO_VIRTUALJAGUAR_SIMD = neon
 else ifeq ($(BR2_x86_64),y)
-    LIBRETRO_VIRTUALJAGUAR_SIMD = sse2
+LIBRETRO_VIRTUALJAGUAR_SIMD = sse2
 else
-    LIBRETRO_VIRTUALJAGUAR_SIMD = scalar
+LIBRETRO_VIRTUALJAGUAR_SIMD = scalar
 endif
 
 define LIBRETRO_VIRTUALJAGUAR_BUILD_CMDS

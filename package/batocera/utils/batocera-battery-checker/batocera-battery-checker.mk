@@ -5,8 +5,8 @@
 ################################################################################
 
 BATOCERA_BATTERY_CHECKER_VERSION = 1.1
-BATOCERA_BATTERY_CHECKER_LICENSE = GPL
 BATOCERA_BATTERY_CHECKER_SOURCE =
+BATOCERA_BATTERY_CHECKER_LICENSE = GPL
 
 define BATOCERA_BATTERY_CHECKER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(BATOCERA_BATTERY_CHECKER_PKGDIR)/batocera-battery-checker $(TARGET_DIR)/usr/bin/batocera-battery-checker

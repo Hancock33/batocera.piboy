@@ -100,6 +100,8 @@ custom_features:
       6.00x:              6.00
 file_extensions:
   - 3ds
+  - 3dsx
+  - z3dsx
   - cci
   - cxi
   - cia

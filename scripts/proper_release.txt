@@ -8,7 +8,6 @@ btop.mk
 cargs.mk
 cdogs.mk
 clk.mk
-cpp-ipc.mk
 d7vk.mk
 db9_gpio_rpi.mk
 dhewm3.mk
@@ -22,6 +21,7 @@ fastfetch.mk
 faudio.mk
 fdupes.mk
 gamecon_gpio_rpi.mk
+gxvk.mk
 iir.mk
 kodi-pvr-freebox
 ledspicer.mk
@@ -48,9 +48,7 @@ openmsx.mk
 pcsx2.mk
 picom.mk
 pysdl2.mk
-pysdl3.mk
 python-glslang.mk
-pywebview.mk
 rapidyaml.mk
 rclone.mk
 re2c.mk
@@ -59,7 +57,6 @@ rockpro64-blobs.mk
 rpi-firmware.mk
 rtmidi.mk
 ryzenadj.mk
-shader-slang.mk
 sockpp.mk
 sound-open-firmware.mk
 srb2.mk

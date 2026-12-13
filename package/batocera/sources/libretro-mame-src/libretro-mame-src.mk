@@ -3,16 +3,17 @@
 # libretro-mame-src
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-LIBRETRO_MAME_SRC_VERSION = eb4f6c5fb34ff7162684820ace1c1a9ff08ed31a
+# Version: Commits on Dec 12, 2026
+LIBRETRO_MAME_SRC_VERSION = ff2d6b2b4161f3ee6783864f774f267fd6a0c5cc
 LIBRETRO_MAME_SRC_SITE = $(call github,hancock33,lr-mame,$(LIBRETRO_MAME_SRC_VERSION))
-LIBRETRO_MAME_SRC_DEPENDENCIES = host-python3 alsa-lib fontconfig sdl2 sdl2_ttf zlib
 LIBRETRO_MAME_SRC_LICENSE = MAME
+LIBRETRO_MAME_SRC_DEPENDENCIES = alsa-lib fontconfig sdl2 sdl2_ttf zlib
+LIBRETRO_MAME_SRC_DEPENDENCIES += host-python3
 
 ifeq ($(BR2_x86_64),y)
-    LIBRETRO_MAME_SRC_EXTRA_ARGS += LIBRETRO_CPU=x86_64
+LIBRETRO_MAME_SRC_EXTRA_ARGS += LIBRETRO_CPU=x86_64
 else ifeq ($(BR2_aarch64),y)
-    LIBRETRO_MAME_SRC_EXTRA_ARGS += LIBRETRO_CPU=arm64
+LIBRETRO_MAME_SRC_EXTRA_ARGS += LIBRETRO_CPU=arm64
 endif
 
 # Follow BR2_JLEVEL (nproc + 1 when unset)

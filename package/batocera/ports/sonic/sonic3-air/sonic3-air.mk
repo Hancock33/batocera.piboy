@@ -12,8 +12,7 @@ SONIC3_AIR_EMULATOR_INFO = sonic3-air.emulator.yml
 # CMakeLists.txt in subfolder
 SONIC3_AIR_SUBDIR = Oxygen/sonic3air/build/_cmake
 
-SONIC3_AIR_DEPENDENCIES += alsa-lib libcurl libglu mesa3d pulseaudio sdl2
-SONIC3_AIR_DEPENDENCIES += xlib_libXcomposite xlib_libXxf86vm
+SONIC3_AIR_DEPENDENCIES += alsa-lib libcurl libgl libglu pulseaudio sdl2 xlib_libXcomposite xlib_libXxf86vm
 
 SONIC3_AIR_SUPPORTS_IN_SOURCE_BUILD = NO
 

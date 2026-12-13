@@ -3,10 +3,11 @@
 # kodi_resource_language_de_de
 #
 ################################################################################
-# Version: Commits on Nov 14, 2026
-KODI_RESOURCE_LANGUAGE_DE_DE_VERSION = 11.0.113
+# Version: Commits on Dec 13, 2026
+KODI_RESOURCE_LANGUAGE_DE_DE_VERSION = 11.0.114
 KODI_RESOURCE_LANGUAGE_DE_DE_SOURCE = resource.language.de_de-$(KODI_RESOURCE_LANGUAGE_DE_DE_VERSION).zip
 KODI_RESOURCE_LANGUAGE_DE_DE_SITE = https://mirrors.kodi.tv/addons/piers/resource.language.de_de
+
 KODI_RESOURCE_LANGUAGE_DE_DE_PLUGINNAME = resource.language.de_de
 
 define KODI_RESOURCE_LANGUAGE_DE_DE_EXTRACT_CMDS

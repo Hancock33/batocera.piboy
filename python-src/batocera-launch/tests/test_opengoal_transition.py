@@ -30,11 +30,12 @@ from pytest_batocera import write_ps2_disc
 
 from batocera_common.asyncio import AsyncCompletedProcess
 from batocera_common.dataclasses import cached_dataclass
-from batocera_common.paths import CACHE, ROMS, SQUASHFS_DIR
+from batocera_common.paths import ROMS, SQUASHFS_DIR
 from batocera_launch.emulators.opengoal import (
     _BUILD_MARKER,
     _GAMES,
     _INSTALL_DIR,
+    _PROJECT_ROOT,
     _RELEASE_FILE,
     _RUNTIME_PROJECT_DIRS,
     _SERIAL_GAMES,
@@ -149,9 +150,9 @@ class TestSquashfsFromAnOlderVersion:
             (
                 (
                     _INSTALL_DIR / 'extractor',
-                    CACHE / 'opengoal' / game / 'iso_data' / game,
+                    _PROJECT_ROOT / game / 'iso_data' / game,
                     '--proj-path',
-                    CACHE / 'opengoal' / game,
+                    _PROJECT_ROOT / game,
                     '-g',
                     game,
                     '-d',
@@ -188,6 +189,20 @@ class TestSquashfsFromAnOlderVersion:
         assert emulator._repacked is not None
         emulator._drop_local_build(emulator._repacked)
         assert not emulator.data_dir.exists()
+
+    async def test_rebuilds_a_build_from_before_the_release_marker(
+        self,
+        mock_run: AsyncMock,
+        game: str,
+        packed_launch_rom: Rom,
+        launch_config: MockSystemConfig,
+    ) -> None:
+        (packed_launch_rom / _BUILD_MARKER).write_text(json.dumps({'game': game, 'pc_kernel_version': '0x1'}))
+        emulator = _Harness(launch_config, packed_launch_rom)
+
+        assert await emulator._resolve_game() == game
+        assert mock_run.await_args_list[0].args[0] == _INSTALL_DIR / 'extractor'
+        assert emulator._repacked is not None
 
     async def test_a_failed_repack_still_plays_and_retries_without_rebuilding(
         self,
@@ -307,7 +322,7 @@ class TestDiscImage:
                     _INSTALL_DIR / 'extractor',
                     iso,
                     '--proj-path',
-                    CACHE / 'opengoal' / serial,
+                    _PROJECT_ROOT / serial,
                     '-g',
                     disc_game,
                     '-d',
@@ -346,7 +361,7 @@ class TestDiscImage:
                         _INSTALL_DIR / 'extractor',
                         iso,
                         '--proj-path',
-                        CACHE / 'opengoal' / serial,
+                        _PROJECT_ROOT / serial,
                         '-g',
                         disc_game,
                         '-d',

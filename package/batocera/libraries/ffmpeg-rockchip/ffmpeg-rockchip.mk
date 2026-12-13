@@ -7,8 +7,8 @@
 # We overwrite that version for hwaccel
 # Version: Commits on Apr 23, 2026
 FFMPEG_ROCKCHIP_VERSION = 0dc90ed512267173074e96ba0a129c3219fd355f
-FFMPEG_ROCKCHIP_SITE = https://github.com/nyanmisaka/ffmpeg-rockchip.git
 FFMPEG_ROCKCHIP_BRANCH = 7.1
+FFMPEG_ROCKCHIP_SITE = https://github.com/nyanmisaka/ffmpeg-rockchip.git
 FFMPEG_ROCKCHIP_SITE_METHOD = git
 FFMPEG_ROCKCHIP_GIT_SUBMODULES = YES
 FFMPEG_ROCKCHIP_LICENSE = LGPL-2.1+, libjpeg license
@@ -62,7 +62,7 @@ FFMPEG_ROCKCHIP_CONF_OPTS = \
 # batocera - ensure rockchip hwaccel is enabled
 ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA)$(BR2_PACKAGE_ROCKCHIP_MPP),yy)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-rkmpp --enable-rkrga --enable-version3
-FFMPEG_ROCKCHIP_DEPENDENCIES += rockchip-rga rockchip-mpp
+FFMPEG_ROCKCHIP_DEPENDENCIES += rockchip-mpp rockchip-rga
 endif
 
 # batocera - add pulse audio support for batocera-record
@@ -517,7 +517,7 @@ endif
 # batocera
 ifeq ($(BR2_PACKAGE_VULKAN_HEADERS)$(BR2_PACKAGE_VULKAN_LOADER)$(BR2_PACKAGE_SHADERC),yyy)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-vulkan --enable-libshaderc
-FFMPEG_ROCKCHIP_DEPENDENCIES += vulkan-headers vulkan-loader shaderc
+FFMPEG_ROCKCHIP_DEPENDENCIES += shaderc vulkan-headers vulkan-loader
 else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-vulkan
 endif

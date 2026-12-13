@@ -5,15 +5,14 @@
 ################################################################################
 # Version: Commits on Oct 05, 2026
 UBOOT_RK3576_VERSION = 2026.10
-UBOOT_RK3576_SITE = https://u-boot.osuosl.org
 UBOOT_RK3576_SOURCE = u-boot-$(UBOOT_RK3576_VERSION).tar.bz2
+UBOOT_RK3576_SITE = https://u-boot.osuosl.org
 UBOOT_RK3576_LICENSE = GPL-2.0+
 UBOOT_RK3576_LICENSE_FILES = Licenses/README
-UBOOT_RK3576_INSTALL_IMAGES = YES
+UBOOT_RK3576_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
+UBOOT_RK3576_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
-UBOOT_RK3576_DEPENDENCIES = host-batocera-rkbin host-pkgconf host-openssl host-bison host-flex
-UBOOT_RK3576_DEPENDENCIES += host-python-setuptools host-dtc host-swig
-UBOOT_RK3576_DEPENDENCIES += host-gnutls host-python-pyelftools
+UBOOT_RK3576_INSTALL_IMAGES = YES
 
 # Anbernic RG Vita Pro board DT (RK806 PMIC, for charge-only boot) and defconfig
 define UBOOT_RK3576_COPY_BOARD_FILES

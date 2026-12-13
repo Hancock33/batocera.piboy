@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: controlcenter\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-02 21:32+0000\n"
-"PO-Revision-Date: 2026-11-30 20:43+0000\n"
+"PO-Revision-Date: 2026-12-05 18:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -121,16 +121,16 @@ msgid "Immediately (with Control Center)"
 msgstr "Sofort (mit Control Center)"
 
 msgid "In-Game +"
-msgstr ""
+msgstr "Spiellautstärke +"
 
 msgid "In-Game -"
-msgstr ""
+msgstr "Spiellautstärke -"
 
 msgid "Integer"
 msgstr "Ganzzahlig"
 
 msgid "Keep Playing In Games"
-msgstr ""
+msgstr "Musik in Spielen weiterspielen"
 
 msgid "Kill emulator?"
 msgstr "Emulator zwangsweise beenden?"
@@ -169,19 +169,22 @@ msgid "Mouse Pointer"
 msgstr "Mauszeiger"
 
 msgid "Music"
-msgstr ""
+msgstr "Musik"
 
 msgid "Music +"
-msgstr ""
+msgstr "Musiklautstärke +"
 
 msgid "Music -"
-msgstr ""
+msgstr "Musiklautstärke -"
 
 msgid "Music In Games"
-msgstr ""
+msgstr "Musik in Spielen"
+
+msgid "Music Visualiser"
+msgstr "Musikvisualisierung"
 
 msgid "Music Volume"
-msgstr ""
+msgstr "Musiklautstärke"
 
 msgid "Mute Sound"
 msgstr "Ton stummschalten"
@@ -253,7 +256,7 @@ msgid "Platform Profile"
 msgstr "Plattformprofil"
 
 msgid "Playlist"
-msgstr ""
+msgstr "Wiedergabeliste"
 
 msgid "Power Mode"
 msgstr "Strom-Modus"
@@ -334,7 +337,7 @@ msgid "Sharpness -"
 msgstr "Schärfe -"
 
 msgid "Source"
-msgstr ""
+msgstr "Quelle"
 
 msgid "Storage"
 msgstr "Speicherplatz"
@@ -373,7 +376,7 @@ msgid "Touch keyboard"
 msgstr "Bildschirmtastatur"
 
 msgid "Up Next"
-msgstr ""
+msgstr "Als Nächstes"
 
 msgid "Upscale Filter"
 msgstr "Hochskalierungsfilter"

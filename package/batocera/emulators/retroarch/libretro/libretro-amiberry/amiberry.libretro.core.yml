@@ -238,6 +238,9 @@ systems:
       - cue
       - iso
       - chd
+      - ccd
+      - nrg
+      - mds
   - name: amigacdtv
     as_core: CDTV
     file_extensions:

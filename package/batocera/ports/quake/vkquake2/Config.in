@@ -6,6 +6,7 @@ config BR2_PACKAGE_VKQUAKE2
 	select BR2_PACKAGE_VULKAN_HEADERS
 	select BR2_PACKAGE_VULKAN_LOADER
 	select BR2_PACKAGE_XLIB_LIBXXF86DGA
+	select BR2_PACKAGE_XLIB_LIBXXF86VM
 	help
 	  id Software's Quake 2 v3.21 with mission packs and
 	  Vulkan support.

@@ -1,10 +1,10 @@
 Only build the /storage/event endpoint with BATOCERA_DISKS
 
 diff --git a/es-app/src/services/HttpServerThread.cpp b/es-app/src/services/HttpServerThread.cpp
-index aa2c181..a5bfe97 100644
+index 2f04aa9..cedb88b 100644
 --- a/es-app/src/services/HttpServerThread.cpp
 +++ b/es-app/src/services/HttpServerThread.cpp
-@@ -575,7 +575,7 @@ void HttpServerThread::run()
+@@ -855,7 +855,7 @@ void HttpServerThread::run()
  
  		mWindow->displayNotificationMessage(req.body);
  	});
@@ -13,7 +13,7 @@ index aa2c181..a5bfe97 100644
  	mHttpServer->Post("/storage/event", [this](const httplib::Request& req, httplib::Response& res)
  	{
  		if (!isAllowed(req, res))
-@@ -597,6 +597,7 @@ void HttpServerThread::run()
+@@ -877,6 +877,7 @@ void HttpServerThread::run()
  
          res.set_content("OK", "text/plain");
  	});

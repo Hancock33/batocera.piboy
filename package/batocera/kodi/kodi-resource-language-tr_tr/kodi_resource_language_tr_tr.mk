@@ -3,10 +3,11 @@
 # kodi_resource_language_tr_tr
 #
 ################################################################################
-# Version: Commits on Nov 14, 2026
-KODI_RESOURCE_LANGUAGE_TR_TR_VERSION = 11.0.98
+# Version: Commits on Dec 13, 2026
+KODI_RESOURCE_LANGUAGE_TR_TR_VERSION = 11.0.99
 KODI_RESOURCE_LANGUAGE_TR_TR_SOURCE = resource.language.tr_tr-$(KODI_RESOURCE_LANGUAGE_TR_TR_VERSION).zip
 KODI_RESOURCE_LANGUAGE_TR_TR_SITE = https://mirrors.kodi.tv/addons/piers/resource.language.tr_tr
+
 KODI_RESOURCE_LANGUAGE_TR_TR_PLUGINNAME = resource.language.tr_tr
 
 define KODI_RESOURCE_LANGUAGE_TR_TR_EXTRACT_CMDS

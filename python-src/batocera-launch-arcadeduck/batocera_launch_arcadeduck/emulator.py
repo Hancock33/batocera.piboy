@@ -22,15 +22,13 @@ from __future__ import annotations
 
 from io import StringIO
 from pathlib import Path
-from typing import TYPE_CHECKING, Final
+from typing import Final
 
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import BIOS, CACHE, CHEATS, CONFIGS, ROMS, SCREENSHOTS
 from batocera_launch import Command, Emulator, HotkeysContext, state_manager
-
-if TYPE_CHECKING:
-    from batocera_launch.devices.gun import Gun
+from batocera_launch.devices.gun import Gun
 
 _BINARY: Final = Path('/usr/bin/arcadeduck/arcadeduck-qt')
 
@@ -65,6 +63,23 @@ _PAD_BINDINGS: Final = {
     'GunY': '+LeftY',
     'TrackballX': '+LeftX',
     'TrackballY': '+LeftY',
+    'LeftStickX': '+LeftX',
+    'LeftStickY': '+LeftY',
+    'RightStickX': '+RightX',
+    'RightStickY': '+RightY',
+    'Punch': 'A',
+    'Horn': 'X',
+    'MusicPrevious': 'DPadLeft',
+    'MusicNext': 'DPadRight',
+    'Effect': 'DPadUp',
+    'VEFX': 'DPadDown',
+    'Sensor': 'DPadDown',
+    'SelectUp': '-RightY',
+    'SelectDown': '+RightY',
+    'SelectLeft': '-RightX',
+    'SelectRight': '+RightX',
+    'Enter': 'RightShoulder',
+    'Select': '+RightTrigger',
 }
 
 # the left stick moves as well as the d-pad
@@ -233,8 +248,10 @@ class ArcadeDuck(Emulator):
         for hotkey, key in _HOTKEYS.items():
             settings.set('Hotkeys', hotkey, key)
         for slot in _STATE_SLOTS:
-            settings.set('Hotkeys', f'LoadGameState{slot}', f'Keyboard/Control & Keyboard/F{slot}')
-            settings.set('Hotkeys', f'SaveGameState{slot}', f'Keyboard/Control & Keyboard/Shift & Keyboard/F{slot}')
+            settings.remove_option('Hotkeys', f'LoadGameState{slot}')
+            settings.remove_option('Hotkeys', f'SaveGameState{slot}')
+            settings.set('Hotkeys', f'LoadGameStateSlot{slot}', f'Keyboard/Control & Keyboard/F{slot}')
+            settings.set('Hotkeys', f'SaveGameStateSlot{slot}', f'Keyboard/Control & Keyboard/Shift & Keyboard/F{slot}')
 
         self._write_controls(settings)
 
@@ -319,5 +336,6 @@ class ArcadeDuck(Emulator):
                 'XDG_CONFIG_HOME': CONFIGS,
                 'QT_QPA_PLATFORM': 'wayland' if self.wayland_session else 'xcb',
                 'SDL_JOYSTICK_HIDAPI': '0',
+                **dict(Gun.get_envs_for_lightguns_sorting(self.guns)),
             },
         )

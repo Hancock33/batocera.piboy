@@ -137,9 +137,9 @@ class Xenia(Emulator):
                 try:
                     if dest_path.exists() or dest_path.is_symlink():
                         dest_path.unlink()
-                    dest_path.symlink_to(src_path)
+                    shutil.copy2(src_path, dest_path)
                 except OSError as e:
-                    _logger.debug('Error linking %s (%s): %s', dll, arch, e)
+                    _logger.debug('Error copying %s (%s): %s', dll, arch, e)
 
         rom = self.rom
         if rom.suffix == '.xbox360':

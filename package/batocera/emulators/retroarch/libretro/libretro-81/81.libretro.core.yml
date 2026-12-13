@@ -24,6 +24,7 @@ custom_features:
 file_extensions:
   - tzx
   - p
+  - t81
   - zip
   - 7z
 systems:

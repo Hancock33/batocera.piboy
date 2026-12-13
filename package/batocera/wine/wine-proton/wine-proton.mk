@@ -8,6 +8,7 @@ WINE_PROTON_VERSION = cachyos-11.0-20261203-proton-dev
 WINE_PROTON_SITE = $(call github,CachyOS,wine-cachyos,$(WINE_PROTON_VERSION))
 WINE_PROTON_LICENSE = LGPL-2.1+
 WINE_PROTON_LICENSE_FILES = COPYING.LIB LICENSE
+
 WINE_PROTON_SELINUX_MODULES = wine
 # the wine-mono version this Proton asks for, it also runs fine on the newer system one
 # check dlls/appwiz.cpl/addons.c
@@ -41,10 +42,10 @@ WINE_PROTON_CONF_OPTS = \
 	--exec-prefix=/usr/wine/wine-proton
 
 ifeq ($(BR2_x86_64),y)
-    WINE_PROTON_CONF_OPTS += --enable-archs=x86_64,i386
-    WINE_PROTON_CONF_OPTS += --enable-tools
+WINE_PROTON_CONF_OPTS += --enable-archs=x86_64,i386
+WINE_PROTON_CONF_OPTS += --enable-tools
 else
-    WINE_PROTON_CONF_OPTS += --disable-win64
+WINE_PROTON_CONF_OPTS += --disable-win64
 endif
 
 # Wine uses a wrapper around gcc, and uses the value of --host to
@@ -230,10 +231,10 @@ WINE_PROTON_CONF_OPTS += --without-udev
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-    WINE_PROTON_CONF_OPTS += --with-vulkan
-    WINE_PROTON_DEPENDENCIES += vulkan-headers vulkan-loader
+WINE_PROTON_CONF_OPTS += --with-vulkan
+WINE_PROTON_DEPENDENCIES += vulkan-headers vulkan-loader
 else
-    WINE_PROTON_CONF_OPTS += --without-vulkan
+WINE_PROTON_CONF_OPTS += --without-vulkan
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBX11),y)

@@ -7,8 +7,9 @@
 RUFFLE_VERSION = v0.8.0
 RUFFLE_SITE = $(call github,ruffle-rs,ruffle,$(RUFFLE_VERSION))
 RUFFLE_LICENSE = GPL-2.0
+RUFFLE_DEPENDENCIES = alsa-lib nghttp2 openssl udev
+RUFFLE_DEPENDENCIES += host-rust-bin host-rustc
 RUFFLE_EMULATOR_INFO = ruffle.emulator.yml
-RUFFLE_DEPENDENCIES = alsa-lib host-rust-bin host-rustc nghttp2 openssl udev
 
 RUFFLE_CARGO_ENV = CARGO_HOME=$(DL_DIR)/br-cargo-home \
 	CARGO_BUILD_TARGET="$(RUSTC_TARGET_NAME)" \

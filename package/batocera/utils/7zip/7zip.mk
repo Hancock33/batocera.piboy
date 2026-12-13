@@ -9,6 +9,7 @@
 7ZIP_SITE = https://github.com/ip7z/7zip/releases/download/$(7ZIP_VERSION)
 7ZIP_LICENSE = LGPL-2.1+ with unRAR restriction
 7ZIP_LICENSE_FILES = DOC/License.txt
+
 7ZIP_CPE_ID_VENDOR = 7-zip
 7ZIP_STRIP_COMPONENTS = 0
 

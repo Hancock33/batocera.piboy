@@ -2,6 +2,7 @@ config BR2_PACKAGE_BATOCERA_INITRAMFS
 	bool "Batocera initramfs"
 	select BR2_PACKAGE_HOST_UBOOT_TOOLS
 	select BR2_PACKAGE_LIBXCRYPT
+	select BR2_PACKAGE_WIRELESS_REGDB
 
 	help
 	  A simple initramfs based on busybox.

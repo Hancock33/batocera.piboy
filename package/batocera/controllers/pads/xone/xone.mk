@@ -3,16 +3,17 @@
 # xone
 #
 ################################################################################
-# Version: Commits on Mar 13, 2026
-XONE_VERSION = v0.5.8
+# Version: Commits on Dec 07, 2026
+XONE_VERSION = 80d3cfa58ecef6324110281f17b01abd40393601
 XONE_SITE = $(call github,dlundqvist,xone,$(XONE_VERSION))
 XONE_LICENSE = GPL-2.0
 XONE_LICENSE_FILES = LICENSE
-XONE_DEPENDENCIES = host-cabextract host-libcurl libusb
+XONE_DEPENDENCIES = libusb
+XONE_DEPENDENCIES += host-cabextract host-libcurl
 
 # 6.1 boards carry backport patches for current xone
 ifeq ($(BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_1),)
-    XONE_VERSION = bbf0dcc484c3f5611f4e375da43e0e0ef08f3d18
+XONE_VERSION = bbf0dcc484c3f5611f4e375da43e0e0ef08f3d18
 endif
 
 XONE_FIRMWARE_URLS = \

@@ -3,17 +3,18 @@
 # duckstation
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-DUCKSTATION_VERSION = 1e3905fcb2f2b6713fbd7351d3f4af521ec1603b
+# Version: Commits on Dec 13, 2026
+DUCKSTATION_VERSION = ff25cd12b5ac4ba22874d2b6d9fc0b904bedda50
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
 DUCKSTATION_LICENSE = GPL-2.0
-DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
-DUCKSTATION_DEPENDENCIES += boost cpuinfo ecm ffmpeg fmt freetype harfbuzz host-clang host-spirv-cross
+DUCKSTATION_DEPENDENCIES += boost cpuinfo duckstation-common ecm ffmpeg fmt freetype harfbuzz
 DUCKSTATION_DEPENDENCIES += jpeg libbacktrace libcurl libdrm libevdev libpng libsoundtouch libxkbcommon
-DUCKSTATION_DEPENDENCIES += libzip noto-cjk-fonts plutosvg plutovg qt6base qt6svg qt6tools sdl3
-DUCKSTATION_DEPENDENCIES += spirv-cross sqlite stenzek-shaderc webp zlib zstd
-DUCKSTATION_DEPENDENCIES += duckstation-common
+DUCKSTATION_DEPENDENCIES += libzip noto-cjk-fonts plutosvg plutovg qt6base qt6svg qt6tools
+DUCKSTATION_DEPENDENCIES += sdl3 spirv-cross sqlite stenzek-shaderc webp zlib zstd
+DUCKSTATION_DEPENDENCIES += host-clang host-spirv-cross
 DUCKSTATION_EMULATOR_INFO = duckstation.duckstation.core.yml
+
+DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
 
 DUCKSTATION_CONF_OPTS += -DBUILD_SHARED_LIBS=FALSE
 DUCKSTATION_CONF_OPTS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
@@ -21,22 +22,22 @@ DUCKSTATION_CONF_OPTS += -DCMAKE_PREFIX_PATH=$(STAGING_DIR)/stenzek-shaderc
 DUCKSTATION_CONF_OPTS += -DENABLE_DISCORD_PRESENCE=OFF
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
-    DUCKSTATION_DEPENDENCIES += qt6wayland
-    DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=ON
+DUCKSTATION_DEPENDENCIES += qt6wayland
+DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=ON
 else
-    DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=OFF
+DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-    DUCKSTATION_CONF_OPTS += -DENABLE_X11=ON
+DUCKSTATION_CONF_OPTS += -DENABLE_X11=ON
 else
-    DUCKSTATION_CONF_OPTS += -DENABLE_X11=OFF
+DUCKSTATION_CONF_OPTS += -DENABLE_X11=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-    DUCKSTATION_CONF_OPTS += -DENABLE_VULKAN=ON
+DUCKSTATION_CONF_OPTS += -DENABLE_VULKAN=ON
 else
-    DUCKSTATION_CONF_OPTS += -DENABLE_VULKAN=OFF
+DUCKSTATION_CONF_OPTS += -DENABLE_VULKAN=OFF
 endif
 
 define DUCKSTATION_INSTALL_TARGET_CMDS

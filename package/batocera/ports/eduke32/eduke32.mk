@@ -3,12 +3,13 @@
 # eduke32
 #
 ################################################################################
-# Version: Commits on Nov 26, 2026
-EDUKE32_VERSION = 0baaeaab4d4169e6842a45002298b4458aff49a0
+# Version: Commits on Dec 12, 2026
+EDUKE32_VERSION = 1ca05156a456ee0a60a6a0cb1c73c814369bea8c
 EDUKE32_SITE = https://voidpoint.io/terminx/eduke32/-/archive/$(EDUKE32_VERSION)
-EDUKE32_DEPENDENCIES = sdl2 flac libvpx
 EDUKE32_LICENSE = GPL-2.0
+EDUKE32_DEPENDENCIES = flac libvpx sdl2
 EDUKE32_EMULATOR_INFO = eduke32.emulator.yml
+
 EDUKE32_VC_REV = "$(shell echo $(EDUKE32_VERSION) | cut -c 1-7)"
 
 EDUKE32_BUILD_ARGS = STARTUP_WINDOW=0

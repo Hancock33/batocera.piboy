@@ -10,5 +10,5 @@ config BR2_PACKAGE_PROTOTYPE
 
 	  http://ptitseb.github.io/prototype
 
-comment "BR2_PACKAGE_PROTOTYPE needs a toolchain w/ C++"
+comment "prototype needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

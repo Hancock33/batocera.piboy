@@ -1,0 +1,46 @@
+Use the system java only and skip the bundled runtime lookup, which
+Batocera never ships, so no 'runtime not found' popup on every launch.
+
+--- a/src/libretro/freej2me_libretro.c
++++ b/src/libretro/freej2me_libretro.c
+@@ -805,39 +805,8 @@
+ 
+ 	/* Allocate memory for launch arguments */
+ 	params = (char**)malloc(sizeof(char*) * NUM_ARGUMENTS);
+-	/* The runtime "ant build-runtime" makes, from the system directory
+-	 * (bundled_jre.c); without one, the java on PATH */
+-	
+-	char bundledJava[PATH_MAX_LENGTH];
+-	if (bundled_jre_find(systemPath, bundledJava, sizeof(bundledJava), Environ, log_fn))
++	/* Batocera: always use the java on PATH */
+ 	{
+-		params[0] = strdup(bundledJava);
+-
+-		// concatenation of bundledJava (until the last separator) and
+-		// the content of `freej2meapp`, because if the runtime is used, the
+-		// bundled freej2me_plus-lr.jar won't be at the system root but
+-		// alongside the runtime executable itself.
+-		char *lastSlash = NULL;
+-		for (char *s = bundledJava; *s != '\0'; s++)
+-		{
+-			if (*s == '/' || *s == '\\') { lastSlash = s; }
+-		}
+-
+-		if (lastSlash)
+-		{
+-			size_t dir_len = (size_t)(lastSlash - bundledJava + 1);
+-			size_t total_len = dir_len + strlen(freej2meapp) + 1;
+-			char *full_path = malloc(total_len);
+-			snprintf(full_path, total_len, "%.*s%s", (int)dir_len, bundledJava, freej2meapp);
+-			params[3] = full_path;
+-		}
+-		else { params[3] = strdup(freej2meapp); } // Not there for some reason? Fallback to system root.
+-	}
+-	else
+-	{
+-		Environ(RETRO_ENVIRONMENT_SET_MESSAGE_EXT, (void*)&messages[RUNTIME_NOT_FOUND_MSG]);
+-		log_fn(RETRO_LOG_WARN, "Runtime not found at %s. Looking for standalone jar...\n", bundledJava);
+-
+ 		/* Check if freej2me's app actually exists and notify the user if it doesn't */
+ 		char *freej2mePath = malloc(sizeof(char) * PIPE_MAX_LEN);
+ 		snprintf(freej2mePath, sizeof(char) * PIPE_MAX_LEN, "%s/%s", systemPath, freej2meapp);

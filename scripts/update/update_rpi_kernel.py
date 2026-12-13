@@ -194,7 +194,7 @@ def main():
     changed = 0
     changed_files = []
     for path in files:
-        with open(path, encoding="utf-8", newline="") as fh:
+        with open(path, encoding="utf-8") as fh:
             text = fh.read()
         updated = text
         for old in olds:
@@ -204,7 +204,7 @@ def main():
             changed_files.append(path)
             print(f"{'[dry-run] ' if args.dry_run else ''}updated {path}")
             if not args.dry_run:
-                with open(path, "w", encoding="utf-8", newline="") as fh:
+                with open(path, "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(updated)
     print(f"{changed} file(s) {'would be ' if args.dry_run else ''}changed.")
 

@@ -501,10 +501,16 @@ kodi:
 konami:
   emulator: libretro
   core:     mame078plus
+konami573:
+  emulator: arcadeduck
+  core:     arcadeduck
 konamigq:
   emulator: arcadeduck
   core:     arcadeduck
 konamigv:
+  emulator: arcadeduck
+  core:     arcadeduck
+konamitwinkle:
   emulator: arcadeduck
   core:     arcadeduck
 laser310:
@@ -634,6 +640,9 @@ n64dd:
 namco:
   emulator: libretro
   core:     mame078plus
+namco10:
+  emulator: arcadeduck
+  core:     arcadeduck
 namco11:
   emulator: arcadeduck
   core:     arcadeduck

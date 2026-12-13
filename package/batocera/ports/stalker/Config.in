@@ -11,5 +11,5 @@ config BR2_PACKAGE_STALKER
 
 	  https://github.com/OpenXRay/xray-16/
 
-comment "BR2_PACKAGE_STALKER needs a toolchain w/ C++"
+comment "stalker needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

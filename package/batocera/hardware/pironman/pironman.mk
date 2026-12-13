@@ -5,14 +5,13 @@
 ################################################################################
 # Version: Commits on Jul 24, 2024
 PIRONMAN_VERSION = 997c361ed71fff859d832e171f63180fbbb4e314
-PIRONMAN_SITE = $(call github,sunfounder,pironman,$(PIRONMAN_VERSION))
 PIRONMAN_BRANCH = v2.0
+PIRONMAN_SITE = $(call github,sunfounder,pironman,$(PIRONMAN_VERSION))
 PIRONMAN_LICENSE = GPL-2.0
 PIRONMAN_LICENSE_FILES = LICENSE
-
 PIRONMAN_DEPENDENCIES += freetype getent i2c-tools libpng libxcb lirc-tools
-PIRONMAN_DEPENDENCIES += net-tools openjpeg python-gpiozero python-lgpio python-rpi-ws281x
-PIRONMAN_DEPENDENCIES += python-smbus-cffi python-spidev python3 tiff zlib rpi-eeprom
+PIRONMAN_DEPENDENCIES += net-tools openjpeg python-gpiozero python-lgpio python-rpi-ws281x python-smbus-cffi
+PIRONMAN_DEPENDENCIES += python-spidev python3 rpi-eeprom tiff zlib
 
 define PIRONMAN_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/bin/pironman $(TARGET_DIR)/usr/bin/pironman

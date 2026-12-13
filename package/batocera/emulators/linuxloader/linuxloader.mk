@@ -11,7 +11,7 @@ LINUXLOADER_LICENSE_FILES = LICENSE.md
 LINUXLOADER_EMULATOR_INFO = linuxloader.emulator.yml
 
 ifeq ($(BR2_x86_64),y)
-LINUXLOADER_DEPENDENCIES += wine-x86 dmidecode ossp
+LINUXLOADER_DEPENDENCIES += dmidecode ossp wine-x86
 define LINUXLOADER_CROSSHAIRS
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/bin32/linuxloader/crosshairs $(LINUXLOADER_PKGDIR)/crosshairs/*
 endef
@@ -22,9 +22,9 @@ $(eval $(generic-package))
 endif
 
 ifeq ($(BR2_i386),y)
-LINUXLOADER_DEPENDENCIES += alsa-lib alsa-plugins alsa-utils faudio libfreeglut pcsc-lite
-LINUXLOADER_DEPENDENCIES += libglew sdl3 sdl3_image sdl3_ttf ncurses openal pipewire xlib_libX11 libbsd
-LINUXLOADER_DEPENDENCIES += xlib_libXcursor xlib_libXext xlib_libXi xlib_libXmu xlib_libXScrnSaver
+LINUXLOADER_DEPENDENCIES += alsa-lib alsa-plugins alsa-utils faudio libbsd libfreeglut libglew
+LINUXLOADER_DEPENDENCIES += ncurses openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf
+LINUXLOADER_DEPENDENCIES += xlib_libX11 xlib_libXcursor xlib_libXext xlib_libXi xlib_libXmu xlib_libXScrnSaver
 
 define LINUXLOADER_FIX_CMAKELISTS
 	# Allow dynamic linking of FAudio instead of forcing static

@@ -3,11 +3,12 @@
 # gl4es
 #
 ################################################################################
-# Version: Commits on Nov 11, 2026
-GL4ES_VERSION = 8b1a3da5d2331d0f88b70be25963182d46eed857
+# Version: Commits on Dec 13, 2026
+GL4ES_VERSION = 806c8089e60c2a266588f2580a4a3d90452c7b6d
 GL4ES_SITE = $(call github,ptitSeb,gl4es,$(GL4ES_VERSION))
 GL4ES_LICENSE = MIT
 GL4ES_LICENSE_FILES = LICENSE
+
 GL4ES_INSTALL_STAGING = YES
 GL4ES_CONF_OPTS = -DNO_INIT_CONSTRUCTOR=ON
 GL4ES_CONF_OPTS += -DCMAKE_POLICY_VERSION_MINIMUM=3.5

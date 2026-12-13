@@ -3,14 +3,15 @@
 # melonds
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-MELONDS_VERSION = 8818c4fe2c48790c94bf84d49e91bbd82efe5ebc
+# Version: Commits on Dec 10, 2026
+MELONDS_VERSION = 068ef39083b4983819ee4ee25c748ff4be59f049
 MELONDS_SITE = $(call github,melonDS-emu,melonDS,$(MELONDS_VERSION))
 MELONDS_LICENSE = GPL-2.0
-MELONDS_SUPPORTS_IN_SOURCE_BUILD = NO
-MELONDS_DEPENDENCIES += ecm enet libarchive libepoxy sdl2 slirp
-MELONDS_DEPENDENCIES += qt6base qt6multimedia qt6svg
+MELONDS_DEPENDENCIES += ecm enet libarchive libepoxy qt6base
+MELONDS_DEPENDENCIES += qt6multimedia qt6svg sdl2 slirp
 MELONDS_EMULATOR_INFO = melonds.emulator.yml
+
+MELONDS_SUPPORTS_IN_SOURCE_BUILD = NO
 
 MELONDS_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 MELONDS_CONF_OPTS += -DUSE_QT6=ON

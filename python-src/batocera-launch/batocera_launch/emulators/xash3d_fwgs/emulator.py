@@ -113,7 +113,8 @@ class Xash3dFwgs(Emulator):
             args += ['-menulib', menu_lib]
 
         env: dict[str, str | Path] = {
-            'XASH3D_BASEDIR': self.roms_dir,
+            'XASH3D_BASEDIR': self.saves_dir,
+            'XASH3D_RODIR': self.roms_dir,
             'XASH3D_EXTRAS_PAK1': _XASH3D_SHARE_DIR / 'valve' / 'extras.pk3',
             'LD_LIBRARY_PATH': '/usr/lib/xash3d',
         }
@@ -122,7 +123,6 @@ class Xash3dFwgs(Emulator):
             env['XASH3D_EXTRAS_PAK2'] = extras
 
         self._maybe_init_config()
-        self._maybe_init_save_dir()
 
         return Command(args, env=env)
 
@@ -149,16 +149,13 @@ class Xash3dFwgs(Emulator):
 
         config_dir = self.config_dir / self.rom.stem
         custom_config = config_dir / 'custom.cfg'
-        custom_rom_config = self.rom_data_dir / 'custom.cfg'
         if not custom_config.exists():
             config_dir.mkdir(parents=True, exist_ok=True)
             custom_config.write_text('\n')
-        if not custom_rom_config.exists():
-            custom_rom_config.symlink_to(custom_config)
 
-    def _maybe_init_save_dir(self) -> None:
-        rom_save_dir = self.rom_data_dir / 'save'
-        if not rom_save_dir.exists():
-            save_dir = self.saves_dir / self.rom.stem
-            save_dir.mkdir(parents=True, exist_ok=True)
-            rom_save_dir.symlink_to(save_dir)
+        # The engine reads custom.cfg from the writable game folder before the read-only one
+        if (custom_rom_config := self.rom_data_dir / 'custom.cfg').is_symlink():
+            custom_rom_config.unlink()
+        game_saves_dir = self.saves_dir / self.rom.stem
+        game_saves_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(custom_config, game_saves_dir / 'custom.cfg')

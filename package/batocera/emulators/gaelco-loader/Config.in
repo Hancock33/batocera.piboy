@@ -12,8 +12,8 @@ config BR2_PACKAGE_GAELCO_LOADER
 
 	help
 	  A loader for the native Linux Gaelco PC-based arcade games
-	  (Tokyo Cop, Ring Riders, Championship Tuning Race), run straight
-	  from their MAME CHD disk images.
+	  (Tokyo Cop, Ring Riders, Championship Tuning Race), run
+	  straight from their MAME CHD disk images.
 
 	  https://github.com/bobbydilley/gaelco-loader
 

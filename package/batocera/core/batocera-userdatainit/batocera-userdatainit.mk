@@ -5,8 +5,8 @@
 ################################################################################
 
 BATOCERA_USERDATAINIT_VERSION = 1.0
-BATOCERA_USERDATAINIT_LICENSE = GPL
 BATOCERA_USERDATAINIT_SOURCE =
+BATOCERA_USERDATAINIT_LICENSE = GPL
 
 define BATOCERA_USERDATAINIT_INSTALL_TARGET_CMDS
 	mkdir -p $(TARGET_DIR)/usr/share/batocera

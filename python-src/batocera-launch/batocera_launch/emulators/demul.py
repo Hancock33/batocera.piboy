@@ -115,9 +115,9 @@ class Demul(Emulator):
                 if src_path.exists():
                     if dest_path.exists() or dest_path.is_symlink():
                         dest_path.unlink()
-                    dest_path.symlink_to(src_path)
+                    shutil.copy2(src_path, dest_path)
             except OSError as e:
-                _logger.debug('Error creating 32-bit link for %s: %s', dll, e)
+                _logger.debug('Error copying 32-bit %s: %s', dll, e)
 
         # Prepare Demul.ini
         config_file = emupath / 'Demul.ini'

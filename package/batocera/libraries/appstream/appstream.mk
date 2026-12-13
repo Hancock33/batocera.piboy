@@ -8,10 +8,10 @@ APPSTREAM_VERSION = v1.2.3
 APPSTREAM_SITE = $(call github,ximion,appstream,$(APPSTREAM_VERSION))
 APPSTREAM_LICENSE = LGPL-2.1+
 APPSTREAM_LICENSE_FILES = COPYING
-APPSTREAM_INSTALL_STAGING = YES
-
 APPSTREAM_DEPENDENCIES = host-gperf host-pkgconf libcurl libfyaml libglib2 libxml2 libxmlb
 APPSTREAM_DEPENDENCIES += $(TARGET_NLS_DEPENDENCIES)
+
+APPSTREAM_INSTALL_STAGING = YES
 
 APPSTREAM_CONF_OPTS = -Dstemming=false -Dsystemd=false -Dvapi=false -Dqt=false
 APPSTREAM_CONF_OPTS += -Dcompose=false -Dblake3-support=false -Dbash-completion=false

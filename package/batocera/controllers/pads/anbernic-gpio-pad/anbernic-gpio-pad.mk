@@ -5,8 +5,8 @@
 ################################################################################
 
 ANBERNIC_GPIO_PAD_VERSION = 1.5
-ANBERNIC_GPIO_PAD_LICENSE = GPL
 ANBERNIC_GPIO_PAD_SOURCE =
+ANBERNIC_GPIO_PAD_LICENSE = GPL
 
 define ANBERNIC_GPIO_PAD_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(ANBERNIC_GPIO_PAD_PKGDIR)/99-anbernic-gpio-pad.rules \

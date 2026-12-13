@@ -1,5 +1,6 @@
 config BR2_PACKAGE_BROADCOM_BT_FIRMWARE
 	bool "broadcom-bt-firmware"
+	select BR2_PACKAGE_ALLLINUXFIRMWARES
 
 	help
 	  Repository for various Broadcom Bluetooth firmware.

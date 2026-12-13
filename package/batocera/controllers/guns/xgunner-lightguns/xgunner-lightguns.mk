@@ -5,8 +5,8 @@
 ################################################################################
 
 XGUNNER_LIGHTGUNS_VERSION = 1
-XGUNNER_LIGHTGUNS_LICENSE = GPL
 XGUNNER_LIGHTGUNS_SOURCE =
+XGUNNER_LIGHTGUNS_LICENSE = GPL
 
 define XGUNNER_LIGHTGUNS_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(XGUNNER_LIGHTGUNS_PKGDIR)/99-xgunner-lightguns.rules \

@@ -1,8 +1,8 @@
 diff --git a/hw/xbox/nv2a/pgraph/vk/instance.c b/hw/xbox/nv2a/pgraph/vk/instance.c
-index 30b8e78f5d..6693ac0068 100644
+index 7044a7eb81..aa8a4b6d52 100644
 --- a/hw/xbox/nv2a/pgraph/vk/instance.c
 +++ b/hw/xbox/nv2a/pgraph/vk/instance.c
-@@ -222,8 +222,7 @@ static bool create_instance(PGRAPHState *pg, Error **errp)
+@@ -177,8 +177,7 @@ static bool create_instance(PGRAPHState *pg, Error **errp)
      VkApplicationInfo app_info = {
          .sType = VK_STRUCTURE_TYPE_APPLICATION_INFO,
          .pApplicationName = "xemu",
@@ -11,7 +11,7 @@ index 30b8e78f5d..6693ac0068 100644
 +        .applicationVersion = VK_MAKE_VERSION(1, 0, 0),
          .pEngineName = "No Engine",
          .engineVersion = VK_MAKE_VERSION(1, 0, 0),
-         .apiVersion = VK_API_VERSION_1_3,
+         .apiVersion = r->vk_api_version,
 diff --git a/scripts/xemu-version.sh b/scripts/xemu-version.sh
 index 906330fcdc..785deebbb8 100755
 --- a/scripts/xemu-version.sh

@@ -1,4 +1,4 @@
-From 6f5774757f4ac204e41a56db134c7b6efe70645d Mon Sep 17 00:00:00 2001
+From 4c9262de414eb458dccd56547170f71c49aac8c0 Mon Sep 17 00:00:00 2001
 From: batocera <none@invalid>
 Date: Sat, 21 Nov 2026 20:05:04 +0000
 Subject: [PATCH 3/3] Do not show the menu bar when starting in fullscreen
@@ -12,10 +12,10 @@ Start the timer as already expired and ignore invalid mouse positions.
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/apps/ymir-sdl3/src/app/app.cpp b/apps/ymir-sdl3/src/app/app.cpp
-index ec16c2c..7d8eaa0 100644
+index c1c0e5f..1444aa3 100644
 --- a/apps/ymir-sdl3/src/app/app.cpp
 +++ b/apps/ymir-sdl3/src/app/app.cpp
-@@ -1300,7 +1300,7 @@ void App::RunEmulator() {
+@@ -1305,7 +1305,7 @@ void App::RunEmulator() {
      m_context.saturn.instance->Reset(true);
  
      auto t = clk::now();
@@ -24,7 +24,7 @@ index ec16c2c..7d8eaa0 100644
  
      // Start emulator thread
      StartEmulatorThread();
-@@ -2129,6 +2129,10 @@ void App::RunEmulator() {
+@@ -2142,6 +2142,10 @@ void App::RunEmulator() {
                  return false;
              }
  
@@ -36,5 +36,5 @@ index ec16c2c..7d8eaa0 100644
              const float vpTopQuarter =
                  viewport->Pos.y + std::min(viewport->Size.y * 0.25f, 120.0f * m_imguiData.displayScale);
 -- 
-2.56.1.windows.1
+2.56.1.windows.2
 

@@ -1,5 +1,6 @@
 config BR2_PACKAGE_ES_BACKGROUND_MUSICS
 	bool "es-background-musics"
+	select BR2_PACKAGE_FREEDROID
 
 	help
 	  Emulationstation background musics

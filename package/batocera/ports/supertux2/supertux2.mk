@@ -3,11 +3,12 @@
 # supertux2
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-SUPERTUX2_VERSION = 4b5a83a7b55bcd161451b29004296ca1352bcfb6
+# Version: Commits on Dec 07, 2026
+SUPERTUX2_VERSION = 16039da3a622bf0e58bcce86497816f95e535ee0
 SUPERTUX2_SITE = https://github.com/SuperTux/supertux.git
 SUPERTUX2_SITE_METHOD = git
 SUPERTUX2_GIT_SUBMODULES = YES
+
 SUPERTUX2_SUPPORTS_IN_SOURCE_BUILD = NO
 
 # Supertux itself is GPL-3.0+, but it bundles a few libraries with different
@@ -15,7 +16,9 @@ SUPERTUX2_SUPPORTS_IN_SOURCE_BUILD = NO
 SUPERTUX2_LICENSE = GPL-3.0+ (code), CC-BY-SA-2.0, CC-BY-SA-3.0, CC-BY-SA-4.0, GPL-2.0+ (images music sounds)
 SUPERTUX2_LICENSE_FILES = LICENSE.txt data/AUTHORS
 SUPERTUX2_EMULATOR_INFO = supertux2.emulator.yml
-SUPERTUX2_DEPENDENCIES = boost freetype host-pkgconf libcurl libogg libpng libvorbis openal physfs sdl3 sdl3_image zlib
+SUPERTUX2_DEPENDENCIES = boost freetype libcurl libogg libpng libvorbis
+SUPERTUX2_DEPENDENCIES += openal physfs sdl3 sdl3_image zlib
+SUPERTUX2_DEPENDENCIES += host-pkgconf
 
 SUPERTUX2_CONF_OPTS += -DBUILD_DOCUMENTATION=OFF
 SUPERTUX2_CONF_OPTS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF

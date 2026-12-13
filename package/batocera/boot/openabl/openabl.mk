@@ -3,14 +3,14 @@
 # openabl
 #
 ################################################################################
-# Version: Commits on Oct 24, 2026
-OPENABL_VERSION = v1.2
+# Version: Commits on Dec 08, 2026
+OPENABL_VERSION = v1.3
 OPENABL_SOURCE = openabl-$(OPENABL_VERSION)-source.tar.xz
 OPENABL_SITE = https://github.com/OpenHandheldCollective/OpenABL/releases/download/$(OPENABL_VERSION)
 OPENABL_LICENSE = GPL-3.0+
 OPENABL_LICENSE_FILES = LICENSE LICENSES.md
-OPENABL_DEPENDENCIES = host-clang host-lld host-python3 host-python-setuptools \
-	host-python-cryptography host-python-fonttools host-util-linux pv
+OPENABL_DEPENDENCIES = pv
+OPENABL_DEPENDENCIES += host-clang host-lld host-python-cryptography host-python-fonttools host-python-setuptools host-python3 host-util-linux
 
 OPENABL_CHIPSET = $(BATOCERA_ARCH)
 OPENABL_IMAGE = abl_signed-$(call UPPERCASE,$(OPENABL_CHIPSET)).elf
@@ -19,12 +19,12 @@ OPENABL_IMAGE = abl_signed-$(call UPPERCASE,$(OPENABL_CHIPSET)).elf
 OPENABL_SIGN = -v7
 OPENABL_PARAMS = PVMFW_ENABLED=true DISABLE_KERNEL_PROTOCOL=0
 OPENABL_SOC_FEATURES =
-OPENABL_STANDARD_BOOT_FEATURES = standard-boot card-logo
+OPENABL_STANDARD_BOOT_FEATURES =
 
 ifeq ($(OPENABL_CHIPSET),sdm845)
 OPENABL_SIGN = -v5
 OPENABL_PARAMS = PVMFW_ENABLED=false DISABLE_KERNEL_PROTOCOL=1
-OPENABL_SOC_FEATURES = devinfo-settings loader-quirks
+OPENABL_SOC_FEATURES = loader-quirks
 else ifeq ($(OPENABL_CHIPSET),sm4450)
 OPENABL_SOC_FEATURES = sdcc-sm4450
 else ifeq ($(OPENABL_CHIPSET),sm6115)
@@ -32,20 +32,21 @@ OPENABL_SIGN = -v6
 OPENABL_PARAMS = PVMFW_ENABLED=false DISABLE_KERNEL_PROTOCOL=0 \
 	ABL_USB_HOST_BUNDLED_STACK=1 TARGET_SOC_SM6115=1
 OPENABL_SOC_FEATURES = loader-quirks
+else ifeq ($(OPENABL_CHIPSET),sm7675)
+OPENABL_SOC_FEATURES = sdcc-sm7675
 else ifeq ($(OPENABL_CHIPSET),sm8250)
 OPENABL_SIGN = -v6
-OPENABL_PARAMS = PVMFW_ENABLED=false DISABLE_KERNEL_PROTOCOL=0
+OPENABL_PARAMS = PVMFW_ENABLED=false
 else ifeq ($(OPENABL_CHIPSET),sm8650)
 OPENABL_SOC_FEATURES = park-display
 else ifeq ($(OPENABL_CHIPSET),sm8750)
 OPENABL_SOC_FEATURES = park-display
-OPENABL_STANDARD_BOOT_FEATURES += sysfont
 endif
 
-OPENABL_FEATURES = \
-	$(if $(BR2_PACKAGE_OPENABL_STANDARD_BOOT),$(OPENABL_STANDARD_BOOT_FEATURES)) \
-	$(OPENABL_SOC_FEATURES) \
-	$(if $(BR2_PACKAGE_OPENABL_DEBUG),debug)
+ifeq ($(BR2_PACKAGE_OPENABL_STANDARD_BOOT),y)
+OPENABL_FEATURES += $(OPENABL_STANDARD_BOOT_FEATURES)
+endif
+OPENABL_FEATURES += $(OPENABL_SOC_FEATURES)
 
 OPENABL_PARAMS += \
 	PREBUILT_HOST_TOOLS="BUILD_CC=$(HOSTCC_NOCCACHE) BUILD_CXX=$(HOSTCXX_NOCCACHE) EXTRA_OPTFLAGS=-Wno-error COPT=-std=gnu17" \
@@ -77,6 +78,10 @@ define OPENABL_BUILD_CMDS
 		FEATURES=$(subst $(space),$(comma),$(strip $(OPENABL_FEATURES))) \
 		OUT=build/menu
 	cp $(@D)/build/menu/openabl-menu.efi $(@D)/build/edk2/QcomModulePkg/Prebuilt/OpenAblMenu/
+	# Image tag for firmware updates (Core/AblImage.h), as upstream's Scripts/abl.sh writes it.
+	$(HOST_DIR)/bin/python3 -c 'import sys; sys.stdout.buffer.write(b"OABLIMG1" + b"".join(a.encode().ljust(16, b"\0")[:16] for a in sys.argv[1:]))' \
+		$(call UPPERCASE,$(OPENABL_CHIPSET)) $(OPENABL_VERSION) \
+		> $(@D)/build/edk2/QcomModulePkg/Prebuilt/OpenAblMenu/image-tag.bin
 	cd $(@D)/build/edk2 && $(OPENABL_ENV) \
 		EXTRA_LDFLAGS="-L$(HOST_DIR)/lib -Wl,-rpath,$(HOST_DIR)/lib" bash -c '. ./edksetup.sh --reconfig && \
 		$(MAKE1) all $(OPENABL_PARAMS)'

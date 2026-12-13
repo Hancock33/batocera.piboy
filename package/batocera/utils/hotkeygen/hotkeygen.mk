@@ -6,12 +6,7 @@
 
 HOTKEYGEN_LICENSE = GPL
 HOTKEYGEN_SETUP_TYPE = hatch
-HOTKEYGEN_DEPENDENCIES = \
-	python-pyudev \
-	python-evdev \
-	python-batocera-common \
-	python-dbus-fast \
-	python-uvloop
+HOTKEYGEN_DEPENDENCIES = python-batocera-common python-dbus-fast python-evdev python-pyudev python-uvloop
 
 define HOTKEYGEN_INSTALL_CONFIG_FILES
 	$(INSTALL) -D -m 0755 $(@D)/resources/hotkeygen.service $(TARGET_DIR)/etc/init.d/S30hotkeygen
@@ -25,11 +20,10 @@ endef
 
 HOTKEYGEN_POST_INSTALL_TARGET_HOOKS += HOTKEYGEN_INSTALL_CONFIG_FILES
 
+ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8250),y)
 define HOTKEYGEN_INSTALL_SM8250_CONFIG
 	$(INSTALL) -m 0644 $(@D)/resources/config/default_mapping-sm8250.conf $(TARGET_DIR)/etc/hotkeygen/default_mapping.conf
 endef
-
-ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8250),y)
 HOTKEYGEN_POST_INSTALL_TARGET_HOOKS += HOTKEYGEN_INSTALL_SM8250_CONFIG
 endif
 

@@ -3,34 +3,34 @@
 # pcsx2x6
 #
 ################################################################################
-# Version: Commits on Dec 01, 2026
-PCSX2X6_VERSION = v0.2.24
-PCSX2X6_HASH = 64f063a6351549b0de9c97971636b23360dbcdab
+# Version: Commits on Dec 12, 2026
+PCSX2X6_VERSION = v0.3.0
+PCSX2X6_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2X6_VERSION)))
 PCSX2X6_SITE = https://github.com/PS2Homebrew-arcade/pcsx2x6.git
 PCSX2X6_SITE_METHOD = git
 PCSX2X6_GIT_SUBMODULES = YES
 PCSX2X6_LICENSE = GPL-3.0
 PCSX2X6_LICENSE_FILES = COPYING.GPLv3
-PCSX2X6_SUPPORTS_IN_SOURCE_BUILD = NO
+PCSX2X6_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
+PCSX2X6_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
+PCSX2X6_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
+PCSX2X6_DEPENDENCIES += host-clang
 PCSX2X6_EMULATOR_INFO = pcsx2x6.emulator.yml
 
-PCSX2X6_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2X6_VERSION)))
+PCSX2X6_HASH = 64f063a6351549b0de9c97971636b23360dbcdab
+PCSX2X6_SUPPORTS_IN_SOURCE_BUILD = NO
+
 PCSX2X6_GIT_TAG_HI = $(word 1,$(PCSX2X6_VERSION_PARTS))
 PCSX2X6_GIT_TAG_MID = $(word 2,$(PCSX2X6_VERSION_PARTS))
 PCSX2X6_GIT_TAG_LO = $(word 3,$(PCSX2X6_VERSION_PARTS))
 
-PCSX2X6_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
-PCSX2X6_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg rapidyaml sdl3 udev webp zlib zstd
-PCSX2X6_DEPENDENCIES += qt6base qt6svg qt6tools
-PCSX2X6_DEPENDENCIES += host-clang
-
 # The bundled cubeb enables its ALSA and PulseAudio backends when the headers exist
 ifeq ($(BR2_PACKAGE_ALSA_LIB),y)
-    PCSX2X6_DEPENDENCIES += alsa-lib
+PCSX2X6_DEPENDENCIES += alsa-lib
 endif
 
 ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
-    PCSX2X6_DEPENDENCIES += pulseaudio
+PCSX2X6_DEPENDENCIES += pulseaudio
 endif
 
 PCSX2X6_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
@@ -42,31 +42,31 @@ PCSX2X6_CONF_OPTS += -DUSE_BACKTRACE=ON
 PCSX2X6_CONF_OPTS += -DDISABLE_ADVANCE_SIMD=ON
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-    PCSX2X6_DEPENDENCIES += xlib_libX11 xlib_libXrandr
-    PCSX2X6_CONF_OPTS += -DX11_API=ON
+PCSX2X6_DEPENDENCIES += xlib_libX11 xlib_libXrandr
+PCSX2X6_CONF_OPTS += -DX11_API=ON
 else
-    PCSX2X6_CONF_OPTS += -DX11_API=OFF
+PCSX2X6_CONF_OPTS += -DX11_API=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
-    PCSX2X6_DEPENDENCIES += ecm wayland
-    PCSX2X6_CONF_OPTS += -DWAYLAND_API=ON
+PCSX2X6_DEPENDENCIES += ecm wayland
+PCSX2X6_CONF_OPTS += -DWAYLAND_API=ON
 else
-    PCSX2X6_CONF_OPTS += -DWAYLAND_API=OFF
+PCSX2X6_CONF_OPTS += -DWAYLAND_API=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
-    PCSX2X6_DEPENDENCIES += libgl
-    PCSX2X6_CONF_OPTS += -DUSE_OPENGL=ON
+PCSX2X6_DEPENDENCIES += libgl
+PCSX2X6_CONF_OPTS += -DUSE_OPENGL=ON
 else
-    PCSX2X6_CONF_OPTS += -DUSE_OPENGL=OFF
+PCSX2X6_CONF_OPTS += -DUSE_OPENGL=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-    PCSX2X6_DEPENDENCIES += shaderc
-    PCSX2X6_CONF_OPTS += -DUSE_VULKAN=ON
+PCSX2X6_DEPENDENCIES += shaderc
+PCSX2X6_CONF_OPTS += -DUSE_VULKAN=ON
 else
-    PCSX2X6_CONF_OPTS += -DUSE_VULKAN=OFF
+PCSX2X6_CONF_OPTS += -DUSE_VULKAN=OFF
 endif
 
 # Fill in the version info upstream takes from git, RetroAchievements needs it

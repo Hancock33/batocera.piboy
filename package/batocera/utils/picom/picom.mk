@@ -8,11 +8,8 @@ PICOM_VERSION = v13
 PICOM_SITE = $(call github,yshui,picom,$(PICOM_VERSION))
 PICOM_LICENSE = MPL-2.0, MIT
 PICOM_LICENSE_FILES = LICENSE.spdx
-
-PICOM_DEPENDENCIES += libconfig libev libxcb pixman uthash xcb-util
-PICOM_DEPENDENCIES += xcb-util-image xcb-util-renderutil xlib_libXcomposite
-PICOM_DEPENDENCIES += xlib_libXdamage xlib_libXext xlib_libXfixes
-PICOM_DEPENDENCIES += xlib_libXpresent xlib_libXrandr xlib_libXrender xorgproto
+PICOM_DEPENDENCIES += libconfig libev libxcb pixman uthash xcb-util xcb-util-image xcb-util-renderutil
+PICOM_DEPENDENCIES += xlib_libXcomposite xlib_libXdamage xlib_libXext xlib_libXfixes xlib_libXpresent xlib_libXrandr xlib_libXrender xorgproto
 
 PICOM_CONF_OPTS += -Dsanitize=false
 PICOM_CONF_OPTS += -Dcompton=true
@@ -29,7 +26,7 @@ PICOM_CONF_OPTS += -Ddbus=false
 endif
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
-PICOM_DEPENDENCIES += libgl libepoxy libegl
+PICOM_DEPENDENCIES += libegl libepoxy libgl
 PICOM_CONF_OPTS += -Dopengl=true
 else
 PICOM_CONF_OPTS += -Dopengl=false

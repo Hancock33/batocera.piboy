@@ -5,5 +5,5 @@ config BR2_PACKAGE_XPI_GAMECON_RPI
 	help
 	  Kernel module to support hardware from piboy (experimental pi)
 
-comment "xpi_gamecon_rpi needs a kernel and headers"
+comment "xpi_gamecon_rpi needs a Linux kernel to be built"
 	depends on !BR2_LINUX_KERNEL

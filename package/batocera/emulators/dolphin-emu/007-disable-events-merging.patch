@@ -1,8 +1,8 @@
 diff --git a/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp b/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp
-index df04903522..936fbd8165 100644
+index bd23aeba3b..b7fadf970d 100644
 --- a/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp
 +++ b/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp
-@@ -263,6 +263,7 @@ std::shared_ptr<evdevDevice>
+@@ -265,6 +265,7 @@ std::shared_ptr<evdevDevice>
  InputBackend::FindDeviceWithUniqueIDAndPhysicalLocation(const char* unique_id,
                                                          const char* physical_location)
  {

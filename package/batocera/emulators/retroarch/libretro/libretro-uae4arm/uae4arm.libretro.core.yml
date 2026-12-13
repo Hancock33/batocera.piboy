@@ -90,6 +90,7 @@ systems:
       - cue
       - iso
       - chd
+      - ccd
   - name: amigacdtv
     file_extensions:
       values: *amigacd32

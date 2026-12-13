@@ -5,16 +5,15 @@
 ################################################################################
 # Version: Commits on Oct 05, 2026
 UBOOT_MULTIBOARD_VERSION = 2026.10
-UBOOT_MULTIBOARD_SITE = https://u-boot.osuosl.org
 UBOOT_MULTIBOARD_SOURCE = u-boot-$(UBOOT_MULTIBOARD_VERSION).tar.bz2
-UBOOT_MULTIBOARD_DL_SUBDIR = uboot
+UBOOT_MULTIBOARD_SITE = https://u-boot.osuosl.org
 UBOOT_MULTIBOARD_LICENSE = GPL-2.0+
 UBOOT_MULTIBOARD_LICENSE_FILES = Licenses/README
-UBOOT_MULTIBOARD_INSTALL_IMAGES = YES
+UBOOT_MULTIBOARD_DEPENDENCIES = host-bison host-dtc host-flex host-gnutls host-openssl
+UBOOT_MULTIBOARD_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig host-util-linux
 
-UBOOT_MULTIBOARD_DEPENDENCIES = host-pkgconf host-openssl host-bison host-flex \
-	host-python-setuptools host-dtc host-swig host-gnutls host-python-pyelftools \
-	host-util-linux
+UBOOT_MULTIBOARD_DL_SUBDIR = uboot
+UBOOT_MULTIBOARD_INSTALL_IMAGES = YES
 
 ifneq ($(BR2_PACKAGE_BATOCERA_TARGET_H3),y)
 UBOOT_MULTIBOARD_DEPENDENCIES += arm-trusted-firmware

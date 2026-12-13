@@ -7,15 +7,16 @@
 CANNONBALL_VERSION = 27493ebf62be3498dff93ed6a45e8e2db819bae1
 CANNONBALL_SITE = $(call github,djyt,cannonball,$(CANNONBALL_VERSION))
 CANNONBALL_LICENSE = GPL-2.0
+CANNONBALL_DEPENDENCIES = boost sdl2
 CANNONBALL_EMULATOR_INFO = cannonball.emulator.yml
-CANNONBALL_DEPENDENCIES = sdl2 boost
+
 CANNONBALL_SUPPORTS_IN_SOURCE_BUILD = NO
 CANNONBALL_SUBDIR = cmake
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2711),y)
-    CANNONBALL_TARGET = pi4-opengles.cmake
+CANNONBALL_TARGET = pi4-opengles.cmake
 else
-    CANNONBALL_TARGET = linux.cmake
+CANNONBALL_TARGET = linux.cmake
 endif
 
 # Build as release with proper target and paths

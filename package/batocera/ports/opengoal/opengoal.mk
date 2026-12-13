@@ -8,10 +8,11 @@ OPENGOAL_VERSION = v0.3.9
 OPENGOAL_SITE = $(call github,open-goal,jak-project,$(OPENGOAL_VERSION))
 OPENGOAL_LICENSE = ISC
 OPENGOAL_LICENSE_FILES = LICENSE
+OPENGOAL_DEPENDENCIES = alsa-lib libcurl libgl openssl pulseaudio sdl3 sqlite zlib
+OPENGOAL_DEPENDENCIES += host-nasm
 OPENGOAL_EMULATOR_INFO = opengoal.emulator.yml
-OPENGOAL_SUPPORTS_IN_SOURCE_BUILD = NO
 
-OPENGOAL_DEPENDENCIES = host-nasm alsa-lib libcurl mesa3d openssl pulseaudio sdl3 sqlite zlib
+OPENGOAL_SUPPORTS_IN_SOURCE_BUILD = NO
 
 OPENGOAL_CONF_OPTS += -DSTATICALLY_LINK=ON
 # the bundled SDL3 is older and built without udev, which changes how controllers enumerate

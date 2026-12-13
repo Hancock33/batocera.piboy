@@ -15,6 +15,7 @@ custom_features:
       Enabled (Default): enabled
       Disabled: disabled
 file_extensions:
+  - chai
   - chailove
 systems:
   - chailove

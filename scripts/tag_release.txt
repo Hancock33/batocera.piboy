@@ -34,6 +34,7 @@ liblc3.mk
 libldac.mk
 libportmidi.mk
 libretro-gametank.mk
+libretro-ppsspp.mk
 libretro-scummvm.mk
 libretro-virtualjaguar.mk
 libserum.mk
@@ -60,6 +61,7 @@ pigpio-rpi.mk
 pironman5.mk
 plutosvg.mk
 plutovg.mk
+ppsspp.mk
 python-cog.mk
 python-ndeflib.mk
 python-nfcpy.mk
@@ -92,6 +94,6 @@ wine-custom.mk
 wine-mono.mk
 x86-64-level.mk
 xbox-xcloud-client.mk
-xone.mk
+xemu.mk
 xxd.mk
 ymir.mk

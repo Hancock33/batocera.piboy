@@ -178,7 +178,9 @@ msgstr ""
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
 msgid "0.00 is pixel perfect, 1.00 matches 320x240. OpenGL renderer only."
-msgstr "0.00은 픽셀 퍼펙트이며, 1.00은 320x240과 일치합니다. OpenGL 렌더러만 해당합니다."
+msgstr ""
+"0.00은 픽셀 퍼펙트이며, 1.00은 320x240과 일치합니다. OpenGL 렌더러만 해당합니"
+"다."
 
 #. TRANSLATION: libretro/craft
 msgctxt "game_options"
@@ -199,6 +201,11 @@ msgstr "0.2 (기본값)"
 msgctxt "game_options"
 msgid "0.25x (180p/270p) [EXPERIMENTAL]"
 msgstr "0.25배 (180p/270p) [실험적]"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "0.5 (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
@@ -425,7 +432,7 @@ msgctxt "game_options"
 msgid "1.50x"
 msgstr ""
 
-#. TRANSLATION: libretro/mu, libretro/uzdoom, mupen64plus
+#. TRANSLATION: libretro/mu, libretro/opera, libretro/uzdoom, mupen64plus
 msgctxt "game_options"
 msgid "1.5x"
 msgstr "1.5배"
@@ -635,7 +642,7 @@ msgctxt "game_options"
 msgid "100 ms"
 msgstr ""
 
-#. TRANSLATION: azahar, doom3, libretro/bsnes-jg, libretro/geargrafx, libretro/gearsystem, ...
+#. TRANSLATION: azahar, doom3, gaelco-loader, libretro/bsnes-jg, libretro/geargrafx, ...
 msgctxt "game_options"
 msgid "100% (Default)"
 msgstr "100% (기본)"
@@ -649,6 +656,11 @@ msgstr "100% (원본)"
 msgctxt "game_options"
 msgid "100%(Default)"
 msgstr "100%(기본값)"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "1000 (Default)"
+msgstr "1000 (기본)"
 
 #. TRANSLATION: libretro/jaxe
 msgctxt "game_options"
@@ -825,6 +837,11 @@ msgctxt "game_options"
 msgid "12 MHz"
 msgstr "12 MHz"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "12 Mbit/s"
+msgstr ""
+
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
 msgid "12 Minutes"
@@ -915,6 +932,16 @@ msgctxt "game_options"
 msgid "1280x1024 (5:4)"
 msgstr ""
 
+#. TRANSLATION: xenia-edge
+msgctxt "game_options"
+msgid "1280x1440 (2x Vertical)"
+msgstr ""
+
+#. TRANSLATION: xenia-edge
+msgctxt "game_options"
+msgid "1280x2160 (3x Vertical)"
+msgstr ""
+
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid "1280x720 (100% Default)"
@@ -959,6 +986,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "128MB"
 msgstr "128MB"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "128MB + 8MB IOP (TOOL)"
+msgstr ""
 
 #. TRANSLATION: xemu
 msgctxt "game_options"
@@ -1120,7 +1152,7 @@ msgctxt "game_options"
 msgid "15% (Default)"
 msgstr "15% (기본)"
 
-#. TRANSLATION: libretro/genesisplusgx-wide
+#. TRANSLATION: libretro/genesisplusgx-wide, openraven
 msgctxt "game_options"
 msgid "150 (Default)"
 msgstr "150 (기본값)"
@@ -1556,12 +1588,17 @@ msgctxt "game_options"
 msgid "1x native (640x528)"
 msgstr "1배 원본 (640x528)"
 
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "1x native (Default)"
+msgstr ""
+
 #. TRANSLATION: batocera-pad.keys
 msgctxt "keys_files"
 msgid "2"
 msgstr ""
 
-#. TRANSLATION: libretro/ep128emu, libretro/uzdoom, xemu-chihiro
+#. TRANSLATION: libretro/ep128emu, libretro/uzdoom, openraven, xemu-chihiro
 msgctxt "game_options"
 msgid "2 (Default)"
 msgstr "2 (기본값)"
@@ -1590,6 +1627,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "2 MHz (Underclock)"
 msgstr "2 MHz (언더클럭)"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "2 Players (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
@@ -1750,6 +1792,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "20 seconds"
 msgstr "20 초"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "20% (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -2022,6 +2069,11 @@ msgctxt "game_options"
 msgid "2560x1440 (200% - 1440p)"
 msgstr ""
 
+#. TRANSLATION: xenia-edge
+msgctxt "game_options"
+msgid "2560x1440 (2x)"
+msgstr ""
+
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
 msgid "2560x1440 (OpenGL Only)"
@@ -2086,6 +2138,16 @@ msgstr "270 도"
 msgctxt "game_options"
 msgid "270 degrees"
 msgstr "270°"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "27500 (Default)"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "27600 (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/melondsds, melonds
 msgctxt "game_options"
@@ -2207,11 +2269,6 @@ msgctxt "game_options"
 msgid "2x (1440p/2160p)"
 msgstr "2배 (1440p/2160p)"
 
-#. TRANSLATION: xenia-edge
-msgctxt "game_options"
-msgid "2x (2K/1440p)"
-msgstr ""
-
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
 msgid "2x (4 Samples)"
@@ -2252,7 +2309,7 @@ msgctxt "keys_files"
 msgid "3"
 msgstr ""
 
-#. TRANSLATION: libretro/cannonball, libretro/geargrafx, libretro/quicknes
+#. TRANSLATION: libretro/cannonball, libretro/geargrafx, libretro/quicknes, openraven
 msgctxt "game_options"
 msgid "3 (Default)"
 msgstr "3 (기본값)"
@@ -2280,6 +2337,11 @@ msgstr "3 프레임"
 #. TRANSLATION: libretro/x1
 msgctxt "game_options"
 msgid "3 MHz"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "3 Mbit/s"
 msgstr ""
 
 #. TRANSLATION: libretro/bsnes-jg
@@ -2421,6 +2483,11 @@ msgstr "30 fps"
 msgctxt "game_options"
 msgid "30 seconds"
 msgstr "30 초"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "30% (Default)"
+msgstr ""
 
 #. TRANSLATION: cannonball
 msgctxt "game_options"
@@ -2607,7 +2674,7 @@ msgctxt "game_options"
 msgid "32KHz"
 msgstr ""
 
-#. TRANSLATION: libretro/dosbox_pure, libretro/mame, libretro/np2kai, mame
+#. TRANSLATION: libretro/dosbox_pure, libretro/mame, libretro/np2kai, libretro/pcsx2, mame, ...
 msgctxt "game_options"
 msgid "32MB"
 msgstr "32MB"
@@ -2695,6 +2762,11 @@ msgstr ""
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid "3840x2160 (300% - 4K)"
+msgstr ""
+
+#. TRANSLATION: xenia-edge
+msgctxt "game_options"
+msgid "3840x2160 (3x)"
 msgstr ""
 
 #. TRANSLATION: libretro/vitaquake2
@@ -2802,15 +2874,15 @@ msgctxt "game_options"
 msgid "3x (2160p/3240p)"
 msgstr "3배 (2160p/3240p)"
 
-#. TRANSLATION: xenia-edge
-msgctxt "game_options"
-msgid "3x (4K/2160p)"
-msgstr ""
-
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
 msgid "3x (9 Samples)"
 msgstr "3x (9 샘플)"
+
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "3x 720p"
+msgstr ""
 
 #. TRANSLATION: armsx2, libretro/armsx2, pcsx2, pcsx2x6
 msgctxt "game_options"
@@ -2872,6 +2944,11 @@ msgctxt "game_options"
 msgid "4 PLAYER ADAPTER"
 msgstr "4 플레이어 어댑터"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "4 Players"
+msgstr ""
+
 #. TRANSLATION: odin
 msgctxt "game_options"
 msgid "4 Speakers"
@@ -2905,6 +2982,11 @@ msgstr "4 스레드"
 #. TRANSLATION: libretro/zesarpcw
 msgctxt "game_options"
 msgid "4-Colour CGA 360x256"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "4-PLAYER PICTURE"
 msgstr ""
 
 #. TRANSLATION: libretro/geargrafx
@@ -2977,7 +3059,7 @@ msgctxt "game_options"
 msgid "40 MHz"
 msgstr "40 MHz"
 
-#. TRANSLATION: xemu-chihiro
+#. TRANSLATION: gaelco-loader, xemu-chihiro
 msgctxt "game_options"
 msgid "40% (Default)"
 msgstr "40% (기본값)"
@@ -3062,6 +3144,11 @@ msgctxt "game_options"
 msgid "45s"
 msgstr "45s"
 
+#. TRANSLATION: libretro/cap32
+msgctxt "game_options"
+msgid "464 DDI"
+msgstr ""
+
 #. TRANSLATION: libretro/quicknes, libretro/race, libretro/vitaquake2
 msgctxt "game_options"
 msgid "48 kHz"
@@ -3127,7 +3214,7 @@ msgctxt "game_options"
 msgid "49.66 MHz (50MHz accelerator)"
 msgstr ""
 
-#. TRANSLATION: bermuda, bigpemu, demul, keisho, redream, ...
+#. TRANSLATION: bermuda, bigpemu, demul, gaelco-loader, keisho, ...
 msgctxt "game_options"
 msgid "4:3 (Default)"
 msgstr "4:3 (기본)"
@@ -3266,6 +3353,11 @@ msgstr "5 프레임"
 msgctxt "game_options"
 msgid "5 MHz (Underclock)"
 msgstr "5 MHz (언더클럭)"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "5 Mbit/s"
+msgstr ""
 
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
@@ -3962,6 +4054,11 @@ msgctxt "game_options"
 msgid "720p (3x)"
 msgstr ""
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "720p (Default)"
+msgstr ""
+
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid "72MB"
@@ -4116,6 +4213,11 @@ msgstr "8 MHz (NEC uPID7008)"
 msgctxt "game_options"
 msgid "8 MHz (Underclock)"
 msgstr "8 MHz (언더클럭)"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "8 Mbit/s (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
@@ -4312,6 +4414,11 @@ msgctxt "game_options"
 msgid "90 fps"
 msgstr ""
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "900p"
+msgstr ""
+
 #. TRANSLATION: libretro/tyrquake
 msgctxt "game_options"
 msgid "90fps"
@@ -4372,12 +4479,17 @@ msgctxt "game_options"
 msgid "9th"
 msgstr "9일"
 
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "9x 4K"
+msgstr ""
+
 #. TRANSLATION: duckstation
 msgctxt "game_options"
 msgid "9x 4K (2880x2160)"
 msgstr "9배 4K (2880x2160)"
 
-#. TRANSLATION: libretro/ep128emu
+#. TRANSLATION: libretro/ep128emu, libretro/zesarpcw
 msgctxt "game_options"
 msgid "A"
 msgstr ""
@@ -4387,7 +4499,9 @@ msgctxt "game_options"
 msgid ""
 "A paddle or RB/LB shift passes through neutral on the way to the next gear, "
 "as a real gearbox does."
-msgstr "실제 변속기처럼 패들 또는 RB/LB 시프트가 다음 기어로 가는 도중 중립을 거칩니다."
+msgstr ""
+"실제 변속기처럼 패들 또는 RB/LB 시프트가 다음 기어로 가는 도중 중립을 거칩니"
+"다."
 
 #. TRANSLATION: libretro/pcsx2
 msgctxt "game_options"
@@ -4420,6 +4534,11 @@ msgctxt "game_options"
 msgid "A500 (512KB Chip + 512KB Slow)"
 msgstr "A500 (512KB 칩 + 512KB 느림)"
 
+#. TRANSLATION: libretro/puae
+msgctxt "game_options"
+msgid "A500 ECS (1MB Chip)"
+msgstr ""
+
 #. TRANSLATION: libretro/puae, libretro/puae2021
 msgctxt "game_options"
 msgid "A500+ (1MB Chip)"
@@ -4434,6 +4553,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "A600 (2MB Chip + 8MB Fast)"
 msgstr "A600 (2MB 칩 + 8MB 빠름)"
+
+#. TRANSLATION: libretro/puae
+msgctxt "game_options"
+msgid "A600 (2MB Chip)"
+msgstr ""
 
 #. TRANSLATION: hypseus-singe
 msgctxt "game_options"
@@ -4655,6 +4779,11 @@ msgctxt "game_options"
 msgid "AMBIENT LIGHT TEMPERATURE"
 msgstr "주변광 색온도"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "AMD"
+msgstr ""
+
 #. TRANSLATION: libretro/dosbox_pure
 msgctxt "game_options"
 msgid "AMD Athlon, 1.2GHz (1000000 cps)"
@@ -4679,6 +4808,11 @@ msgstr "애너글리프 사전 설정 (3D)"
 msgctxt "game_options"
 msgid "ANALOG AS ENTIRE KEYPAD"
 msgstr "아날로그를 전체 키패드로 사용"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "ANALOG BUTTON COMBO"
+msgstr ""
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -4770,6 +4904,11 @@ msgctxt "game_options"
 msgid "ANTI-BLUR"
 msgstr "안티블러"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "ANTI-STALEMATE"
+msgstr ""
+
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
 msgid "APF M-1000 cartridges"
@@ -4825,7 +4964,7 @@ msgctxt "game_options"
 msgid "ASPECT"
 msgstr "화면비"
 
-#. TRANSLATION: bermuda, bigpemu, cannonball, cgenius, duckstation, ...
+#. TRANSLATION: arcadeduck, bermuda, bigpemu, cannonball, cgenius, ...
 msgctxt "game_options"
 msgid "ASPECT RATIO"
 msgstr "화면비"
@@ -5090,6 +5229,11 @@ msgctxt "game_options"
 msgid "AUTO PLAY"
 msgstr "자동 재생"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "AUTO PORT FORWARDING"
+msgstr ""
+
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
 msgid "AUTO RUN"
@@ -5205,6 +5349,11 @@ msgctxt "game_options"
 msgid "AY-3-8910"
 msgstr ""
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Absolute"
+msgstr ""
+
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
 msgid "Absolute (Pointer)"
@@ -5230,7 +5379,9 @@ msgctxt "game_options"
 msgid ""
 "Accuracy of the emulated system timers. Lower is faster, higher fixes some "
 "games running too fast or too slow."
-msgstr "에뮬레이트된 시스템 타이머의 정확도입니다. 낮을수록 빠르며, 높을수록 일부 게임이 너무 빠르거나 느리게 실행되는 문제가 해결됩니다."
+msgstr ""
+"에뮬레이트된 시스템 타이머의 정확도입니다. 낮을수록 빠르며, 높을수록 일부 게"
+"임이 너무 빠르거나 느리게 실행되는 문제가 해결됩니다."
 
 #. TRANSLATION: libretro/picodrive, libretro/sameboy, rpcs3
 msgctxt "game_options"
@@ -5257,7 +5408,9 @@ msgctxt "game_options"
 msgid ""
 "Accurate is the slowest but most exact. Good and Fast are quicker but break "
 "games that change colours or sprites mid-frame."
-msgstr "정확함은 가장 느리지만 가장 정밀합니다. 좋음과 빠름은 더 빠르지만 프레임 중간에 색상이나 스프라이트를 변경하는 게임이 깨집니다."
+msgstr ""
+"정확함은 가장 느리지만 가장 정밀합니다. 좋음과 빠름은 더 빠르지만 프레임 중간"
+"에 색상이나 스프라이트를 변경하는 게임이 깨집니다."
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -5374,9 +5527,11 @@ msgctxt "game_options"
 msgid ""
 "Actively upscale 3D graphics rendering resolution. Higher values increase "
 "GPU load."
-msgstr "3D 그래픽 렌더링 해상도를 적극적으로 업스케일합니다. 값이 높을수록 GPU 부하가 증가합니다."
+msgstr ""
+"3D 그래픽 렌더링 해상도를 적극적으로 업스케일합니다. 값이 높을수록 GPU 부하"
+"가 증가합니다."
 
-#. TRANSLATION: odin, rpcs3
+#. TRANSLATION: odin, openraven, rpcs3
 msgctxt "game_options"
 msgid "Adaptive"
 msgstr "적응형"
@@ -5396,6 +5551,11 @@ msgctxt "game_options"
 msgid "Adaptive Sync (Default)"
 msgstr "적응형 동기화 (기본)"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Add a small vertical angle on the third horizontal rebound in a row."
+msgstr ""
+
 #. TRANSLATION: libretro/vba-m
 msgctxt "game_options"
 msgid "Add color to Game Boy games."
@@ -5411,26 +5571,39 @@ msgctxt "game_options"
 msgid ""
 "Additional sharpness intensity when using CAS filter. Higher value = more "
 "sharpening (0.0 to 1.0)."
-msgstr "CAS 필터 사용 시 추가 선명도 강도입니다. 값이 높을수록 더 선명해집니다 (0.0 ~ 1.0)."
+msgstr ""
+"CAS 필터 사용 시 추가 선명도 강도입니다. 값이 높을수록 더 선명해집니다 (0.0 "
+"~ 1.0)."
 
 #. TRANSLATION: cannonball
 msgctxt "game_options"
 msgid "Address various minor engine bugs from the original Sega codebase."
 msgstr "오리지널 세가 코드베이스의 다양한 사소한 엔진 버그를 수정합니다."
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Adds generated frames only when the game falls below the screen's refresh "
+"rate."
+msgstr ""
+
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
 msgid ""
 "Adhoc server for local multiplayer over network. List sourced from "
 "metadata.ppsspp.org/adhoc-servers.json"
-msgstr "네트워크를 통한 로컬 멀티플레이어용 애드혹 서버입니다. 목록 출처: metadata.ppsspp.org/adhoc-servers.json"
+msgstr ""
+"네트워크를 통한 로컬 멀티플레이어용 애드혹 서버입니다. 목록 출처: "
+"metadata.ppsspp.org/adhoc-servers.json"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
 msgid ""
 "Adjust frame delay on the fly, lowering it when frames would drop. With "
 "frame delay at 0, it targets 3/4 of the frame time."
-msgstr "프레임이 떨어질 때 프레임 지연을 실시간으로 낮추도록 조정합니다. 프레임 지연이 0이면 프레임 시간의 3/4를 목표로 합니다."
+msgstr ""
+"프레임이 떨어질 때 프레임 지연을 실시간으로 낮추도록 조정합니다. 프레임 지연"
+"이 0이면 프레임 시간의 3/4를 목표로 합니다."
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded
 msgctxt "game_options"
@@ -5481,7 +5654,9 @@ msgctxt "game_options"
 msgid ""
 "Adjust the virtual refresh rate of the emulated Xbox 360 display. Necessary "
 "for PAL (50Hz) or NTSC (60Hz) target games."
-msgstr "에뮬레이트된 Xbox 360 디스플레이의 가상 주사율을 조정합니다. PAL(50Hz) 또는 NTSC(60Hz) 대상 게임에 필요합니다."
+msgstr ""
+"에뮬레이트된 Xbox 360 디스플레이의 가상 주사율을 조정합니다. PAL(50Hz) 또는 "
+"NTSC(60Hz) 대상 게임에 필요합니다."
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
 msgctxt "game_options"
@@ -5493,7 +5668,9 @@ msgctxt "game_options"
 msgid ""
 "Adjusts the emulated PS2 CPU speed. Lower or higher values may improve "
 "performance or game speed, but may cause issues."
-msgstr "에뮬레이트된 PS2 CPU 속도를 조정합니다. 낮거나 높은 값은 성능이나 게임 속도를 개선할 수 있지만 문제가 발생할 수도 있습니다."
+msgstr ""
+"에뮬레이트된 PS2 CPU 속도를 조정합니다. 낮거나 높은 값은 성능이나 게임 속도"
+"를 개선할 수 있지만 문제가 발생할 수도 있습니다."
 
 #. TRANSLATION: melonds
 msgctxt "game_options"
@@ -5638,7 +5815,9 @@ msgid ""
 "Allow pipelines to be compiled concurrently on multiple concurrent "
 "threads.This decreases pipeline compilation stutter at the cost of temporary "
 "graphical glitches."
-msgstr "여러 스레드에서 파이프라인을 동시에 컴파일하도록 허용합니다. 일시적인 그래픽 결함을 감수하는 대신 파이프라인 컴파일 끊김을 줄입니다."
+msgstr ""
+"여러 스레드에서 파이프라인을 동시에 컴파일하도록 허용합니다. 일시적인 그래픽 "
+"결함을 감수하는 대신 파이프라인 컴파일 끊김을 줄입니다."
 
 #. TRANSLATION: libretro/gearcoleco
 msgctxt "game_options"
@@ -5771,14 +5950,18 @@ msgctxt "game_options"
 msgid ""
 "An added vibration that grows as you steer. It is not from the game. Turn it "
 "off to feel only the game's force feedback."
-msgstr "핸들을 돌릴수록 커지는 추가 진동입니다. 게임에서 나오는 것이 아닙니다. 게임의 포스 피드백만 느끼려면 끄세요."
+msgstr ""
+"핸들을 돌릴수록 커지는 추가 진동입니다. 게임에서 나오는 것이 아닙니다. 게임"
+"의 포스 피드백만 느끼려면 끄세요."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
 msgid ""
 "An added vibration that grows with the throttle. It is not from the game. "
 "Turn it off to feel only the game's force feedback."
-msgstr "스로틀에 따라 커지는 추가 진동입니다. 게임에서 나오는 것이 아닙니다. 게임의 포스 피드백만 느끼려면 끄세요."
+msgstr ""
+"스로틀에 따라 커지는 추가 진동입니다. 게임에서 나오는 것이 아닙니다. 게임의 "
+"포스 피드백만 느끼려면 끄세요."
 
 #. TRANSLATION: yabasanshiro
 msgctxt "game_options"
@@ -5920,7 +6103,9 @@ msgctxt "game_options"
 msgid ""
 "Anisotropic sharpens obliquely-viewed surfaces. OpenGL/Vulkan only, falls "
 "back to Faithful where unsupported."
-msgstr "이방성은 비스듬히 보이는 표면을 선명하게 합니다. OpenGL/Vulkan만 해당하며, 지원되지 않으면 Faithful로 대체됩니다."
+msgstr ""
+"이방성은 비스듬히 보이는 표면을 선명하게 합니다. OpenGL/Vulkan만 해당하며, 지"
+"원되지 않으면 Faithful로 대체됩니다."
 
 #. TRANSLATION: libretro/amiberry
 msgctxt "game_options"
@@ -6020,7 +6205,9 @@ msgctxt "game_options"
 msgid ""
 "Apply .anygm and system default overrides. Save states only load under the "
 "same setting."
-msgstr ".anygm 및 시스템 기본 재정의를 적용합니다. 저장 상태는 같은 설정에서만 로드됩니다."
+msgstr ""
+".anygm 및 시스템 기본 재정의를 적용합니다. 저장 상태는 같은 설정에서만 로드됩"
+"니다."
 
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
@@ -6069,7 +6256,9 @@ msgctxt "game_options"
 msgid ""
 "Apply texture filtering to enhance visual quality. Some filters may "
 "significantly impact performance."
-msgstr "화질 향상을 위해 텍스처 필터링을 적용합니다. 일부 필터는 성능에 큰 영향을 줄 수 있습니다."
+msgstr ""
+"화질 향상을 위해 텍스처 필터링을 적용합니다. 일부 필터는 성능에 큰 영향을 줄 "
+"수 있습니다."
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -6101,7 +6290,13 @@ msgctxt "game_options"
 msgid ""
 "Approximate or Relaxed can significantly improve performance on bandwidth-"
 "constrained GPUs."
-msgstr "근사 또는 완화는 대역폭이 제한된 GPU에서 성능을 크게 향상시킬 수 있습니다."
+msgstr ""
+"근사 또는 완화는 대역폭이 제한된 GPU에서 성능을 크게 향상시킬 수 있습니다."
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Approximate the colour and bandwidth artefacts of a composite signal."
+msgstr ""
 
 #. TRANSLATION: libretro/melondsds, melonds
 msgctxt "game_options"
@@ -6117,6 +6312,11 @@ msgstr "아라비아어"
 msgctxt "game_options"
 msgid "Arabic (ar)"
 msgstr "아랍어 (ar)"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Arcade (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -6148,6 +6348,11 @@ msgctxt "game_options"
 msgid "Arcade Universe BIOS (Cheats)"
 msgstr "아케이드 유니버스 바이오스 (치트)"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Arcade is the original view. Higher values show more of the scene."
+msgstr ""
+
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
 msgid "Arcade monitor colour adaptation (desktop OpenGL only)."
@@ -6173,7 +6378,8 @@ msgctxt "game_options"
 msgid ""
 "Archive compiled Vulkan shaders to disk to reduce stuttering on subsequent "
 "launches."
-msgstr "이후 실행 시 끊김을 줄이기 위해 컴파일된 Vulkan 셰이더를 디스크에 보관합니다."
+msgstr ""
+"이후 실행 시 끊김을 줄이기 위해 컴파일된 Vulkan 셰이더를 디스크에 보관합니다."
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -6220,7 +6426,9 @@ msgctxt "game_options"
 msgid ""
 "Arrange the dual screen layout. Defaults to separate windows when a second "
 "screen is connected. Separate windows can be changed with Hotkey+R2."
-msgstr "듀얼 화면 레이아웃을 배치합니다. 두 번째 화면이 연결되면 기본적으로 별도 창으로 표시됩니다. 별도 창은 Hotkey+R2로 변경할 수 있습니다."
+msgstr ""
+"듀얼 화면 레이아웃을 배치합니다. 두 번째 화면이 연결되면 기본적으로 별도 창으"
+"로 표시됩니다. 별도 창은 Hotkey+R2로 변경할 수 있습니다."
 
 #. TRANSLATION: libretro/tic80
 msgctxt "game_options"
@@ -6277,6 +6485,11 @@ msgctxt "game_options"
 msgid "Asynchronous (Default)"
 msgstr "비동기 (기본값)"
 
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "Atari"
+msgstr ""
+
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
 msgid "Atari 400 / 800 floppy disks"
@@ -6286,6 +6499,11 @@ msgstr "아타리 400 / 800 플로피 디스크"
 msgctxt "game_options"
 msgid "Atari Joypad"
 msgstr "아타리 조이패드"
+
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "Atari Kit"
+msgstr ""
 
 #. TRANSLATION: libretro/hatarib
 msgctxt "game_options"
@@ -6306,6 +6524,11 @@ msgctxt "game_options"
 msgid "Atari XE Game System cartridges"
 msgstr "아타리 XE 게임 시스템 카트리지"
 
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "Atari's cabinet has no bass speaker. The Atari license defaults to it."
+msgstr ""
+
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid "Atomic (Default)"
@@ -6321,7 +6544,9 @@ msgctxt "game_options"
 msgid ""
 "Audio backend to use. ALSA is the native Linux audio system; SDL is a cross-"
 "platform fallback."
-msgstr "사용할 오디오 백엔드입니다. ALSA는 리눅스 기본 오디오 시스템이고, SDL은 크로스 플랫폼 대체 수단입니다."
+msgstr ""
+"사용할 오디오 백엔드입니다. ALSA는 리눅스 기본 오디오 시스템이고, SDL은 크로"
+"스 플랫폼 대체 수단입니다."
 
 #. TRANSLATION: libretro/gpsp
 msgctxt "game_options"
@@ -6348,7 +6573,9 @@ msgctxt "game_options"
 msgid ""
 "Audio buffer size in milliseconds. Lower values reduce latency; higher "
 "values prevent underruns."
-msgstr "오디오 버퍼 크기(밀리초)입니다. 낮은 값은 지연을 줄이고, 높은 값은 언더런을 방지합니다."
+msgstr ""
+"오디오 버퍼 크기(밀리초)입니다. 낮은 값은 지연을 줄이고, 높은 값은 언더런을 "
+"방지합니다."
 
 #. TRANSLATION: nanoboyadvance
 msgctxt "game_options"
@@ -6445,6 +6672,11 @@ msgctxt "game_options"
 msgid "Auto shows them only for the guns that need one."
 msgstr "자동은 필요한 건에만 표시합니다."
 
+#. TRANSLATION: libretro/melondsds
+msgctxt "game_options"
+msgid "Auto uses DSi mode only for games that need a DSi."
+msgstr ""
+
 #. TRANSLATION: libretro/amiberry
 msgctxt "game_options"
 msgid "Auto uses the model default. Applies on restart."
@@ -6470,7 +6702,9 @@ msgctxt "game_options"
 msgid ""
 "Auto/On: PPSSPP handles DNS automatically. Manual: disables auto DNS, use "
 "PrimaryDNSServer in ppsspp.ini."
-msgstr "자동/켜기: PPSSPP가 DNS를 자동으로 처리합니다. 수동: 자동 DNS를 끄며, ppsspp.ini의 PrimaryDNSServer를 사용합니다."
+msgstr ""
+"자동/켜기: PPSSPP가 DNS를 자동으로 처리합니다. 수동: 자동 DNS를 끄며, "
+"ppsspp.ini의 PrimaryDNSServer를 사용합니다."
 
 #. TRANSLATION: libretro/81, libretro/fceumm, libretro/genesisplusgx, libretro/genesisplusgx-expanded, libretro/nestopia, ...
 msgctxt "game_options"
@@ -6527,6 +6761,11 @@ msgctxt "game_options"
 msgid "Automatic switches region per file path tags"
 msgstr "파일 경로 태그당 자동 전환 영역"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Automatic uses the graphics card's own encoder, then software."
+msgstr ""
+
 #. TRANSLATION: armsx2, pcsx2
 msgctxt "game_options"
 msgid "Automatically loads and applies cheats on game start."
@@ -6562,7 +6801,7 @@ msgctxt "game_options"
 msgid "Azerbaijan"
 msgstr "아제르바이잔"
 
-#. TRANSLATION: libretro/ep128emu
+#. TRANSLATION: libretro/ep128emu, libretro/zesarpcw
 msgctxt "game_options"
 msgid "B"
 msgstr ""
@@ -6913,6 +7152,11 @@ msgctxt "game_options"
 msgid "BROADCAST"
 msgstr "방송"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "BROWSER STREAM"
+msgstr ""
+
 #. TRANSLATION: libretro/zc210
 msgctxt "game_options"
 msgid "BS Zelda"
@@ -6962,6 +7206,11 @@ msgstr "바레인"
 msgctxt "game_options"
 msgid "Balanced"
 msgstr "균형 잡힌"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Balanced (59%)"
+msgstr ""
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -7102,12 +7351,12 @@ msgctxt "game_options"
 msgid "Bicubic"
 msgstr "고등차수"
 
-#. TRANSLATION: bigpemu, cemu, duckstation, eden, keisho, ...
+#. TRANSLATION: arcadeduck, bigpemu, cemu, duckstation, eden, ...
 msgctxt "game_options"
 msgid "Bilinear"
 msgstr "이중선형"
 
-#. TRANSLATION: libretro/supermodel, rpcs3, xenia-edge
+#. TRANSLATION: arcadeduck, gaelco-loader, libretro/supermodel, rpcs3, xenia-edge, ...
 msgctxt "game_options"
 msgid "Bilinear (Default)"
 msgstr "이중선형 (기본)"
@@ -7127,7 +7376,12 @@ msgctxt "game_options"
 msgid "Bilinear (Forced)"
 msgstr "이중선형 (강제)"
 
-#. TRANSLATION: duckstation
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "Bilinear (Integer)"
+msgstr ""
+
+#. TRANSLATION: arcadeduck, duckstation
 msgctxt "game_options"
 msgid "Bilinear (No Edge Blending)"
 msgstr "이중선형 (엣지 블렌딩 없음)"
@@ -7347,7 +7601,7 @@ msgctxt "game_options"
 msgid "Border lines to keep when zooming in. Core default (0)."
 msgstr "확대 시 유지할 테두리 줄 수입니다. 코어 기본값 (0)."
 
-#. TRANSLATION: libretro/amiberry, libretro/fceumm, libretro/nestopia
+#. TRANSLATION: libretro/amiberry, libretro/fceumm, libretro/melondsds, libretro/nestopia
 msgctxt "game_options"
 msgid "Both"
 msgstr "둘 다"
@@ -7557,7 +7811,9 @@ msgctxt "game_options"
 msgid ""
 "Bypass steering wheel and actuator hardware checks in OutRun 2 SP SDX. This "
 "may help booting on some systems but will disable force feedback."
-msgstr "OutRun 2 SP SDX에서 스티어링 휠 및 액추에이터 하드웨어 검사를 우회합니다. 일부 시스템에서 부팅에 도움이 될 수 있지만 포스 피드백이 비활성화됩니다."
+msgstr ""
+"OutRun 2 SP SDX에서 스티어링 휠 및 액추에이터 하드웨어 검사를 우회합니다. 일"
+"부 시스템에서 부팅에 도움이 될 수 있지만 포스 피드백이 비활성화됩니다."
 
 #. TRANSLATION: sonic2013
 msgctxt "game_options"
@@ -7624,7 +7880,7 @@ msgctxt "game_options"
 msgid "C64 PAL Automatic"
 msgstr "C64 PAL 자동"
 
-#. TRANSLATION: odin, vpinball, xemu-chihiro
+#. TRANSLATION: odin, openraven, vpinball, xemu-chihiro
 msgctxt "game_options"
 msgid "CABINET"
 msgstr "캐비닛"
@@ -7644,7 +7900,9 @@ msgctxt "game_options"
 msgid ""
 "CABINET gives you a top-down view on the playfield. For cabinet use or multi-"
 "window on desktop."
-msgstr "CABINET은 플레이필드를 위에서 내려다보는 시점을 제공합니다. 캐비닛 사용 또는 데스크톱 멀티 윈도우용입니다."
+msgstr ""
+"CABINET은 플레이필드를 위에서 내려다보는 시점을 제공합니다. 캐비닛 사용 또는 "
+"데스크톱 멀티 윈도우용입니다."
 
 #. TRANSLATION: redream
 msgctxt "game_options"
@@ -7831,6 +8089,11 @@ msgctxt "game_options"
 msgid "CDZ Universe 3.3"
 msgstr "CDZ 유니버스 3.3"
 
+#. TRANSLATION: libretro/opera
+msgctxt "game_options"
+msgid "CEL ENGINE SPEED"
+msgstr ""
+
 #. TRANSLATION: keisho
 msgctxt "game_options"
 msgid "CENTRED STICK AIM"
@@ -7990,6 +8253,11 @@ msgstr "컬러 조명 (소프트웨어)"
 msgctxt "game_options"
 msgid "COLORIZATION"
 msgstr "색상화"
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "COLOUR"
+msgstr ""
 
 #. TRANSLATION: dsperate
 msgctxt "game_options"
@@ -8460,7 +8728,7 @@ msgctxt "game_options"
 msgid "CROP VERTICAL OVERSCAN"
 msgstr "세로 방향 오버스캔 자르기"
 
-#. TRANSLATION: duckstation, libretro/vitaquake2, mame, openmohaa, theforceengine, ...
+#. TRANSLATION: arcadeduck, duckstation, libretro/vitaquake2, mame, openmohaa, ...
 msgctxt "game_options"
 msgid "CROSSHAIR"
 msgstr "십자선"
@@ -8500,10 +8768,20 @@ msgctxt "game_options"
 msgid "CROSSHAIRS"
 msgstr "조준선"
 
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "CRT"
+msgstr ""
+
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
 msgid "CRT COLOUR"
 msgstr "CRT 색상"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "CRT CURVATURE"
+msgstr ""
 
 #. TRANSLATION: hurrican
 msgctxt "game_options"
@@ -8525,6 +8803,11 @@ msgctxt "game_options"
 msgid "CRT GHOSTING EFFECT"
 msgstr "CRT 고스팅 효과"
 
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "CRT GLOW"
+msgstr ""
+
 #. TRANSLATION: mame
 msgctxt "game_options"
 msgid "CRT Geom Deluxe (Composite)"
@@ -8534,6 +8817,16 @@ msgstr "CRT 지오엠 디럭스 (컴포지트)"
 msgctxt "game_options"
 msgid "CRT Geom Deluxe (RGB)"
 msgstr "CRT 지오엠 디럭스 (RGB)"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "CRT SCANLINES"
+msgstr ""
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "CRT SHADOW MASK"
+msgstr ""
 
 #. TRANSLATION: mame
 msgctxt "game_options"
@@ -8755,7 +9048,9 @@ msgctxt "game_options"
 msgid ""
 "Can fix physics and gameplay bugs in some titles. Only relevant for dynamic "
 "or LLVM SPU decoder."
-msgstr "일부 타이틀의 물리 및 게임플레이 버그를 해결할 수 있습니다. 다이내믹 또는 LLVM SPU 디코더에만 해당합니다."
+msgstr ""
+"일부 타이틀의 물리 및 게임플레이 버그를 해결할 수 있습니다. 다이내믹 또는 "
+"LLVM SPU 디코더에만 해당합니다."
 
 #. TRANSLATION: libretro/fbneo
 msgctxt "game_options"
@@ -8810,6 +9105,13 @@ msgstr "캐나다 프랑스어"
 msgctxt "game_options"
 msgid "Cap maximum framerate to prevent physics acceleration or stutter."
 msgstr "물리 가속이나 끊김을 방지하기 위해 최대 프레임레이트를 제한합니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Caps the frame rate. Game speed is unaffected. Automatic follows the "
+"graphics preset."
+msgstr ""
 
 #. TRANSLATION: libretro/gametank
 msgctxt "game_options"
@@ -8916,6 +9218,11 @@ msgctxt "game_options"
 msgid "Center Right"
 msgstr "중앙 오른쪽"
 
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "Centre"
+msgstr ""
+
 #. TRANSLATION: hurrican
 msgctxt "game_options"
 msgid "ChJees"
@@ -8974,6 +9281,11 @@ msgstr ""
 "게임 언어를 변경하세요. 게임 파일에는 .pk4 파일에 지원되는 언어 문자열이 필요"
 "합니다."
 
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "Change the output aspect ratio."
+msgstr ""
+
 #. TRANSLATION: bigpemu, cannonball, duckstation, eden, libretro/vice_x128, ...
 msgctxt "game_options"
 msgid "Change the output resolution ratio."
@@ -8994,7 +9306,9 @@ msgctxt "game_options"
 msgid ""
 "Changes sleep timer accuracy. Some games require Usleep or All Timers for "
 "proper speed."
-msgstr "슬립 타이머 정확도를 변경합니다. 일부 게임은 올바른 속도를 위해 Usleep 또는 모든 타이머가 필요합니다."
+msgstr ""
+"슬립 타이머 정확도를 변경합니다. 일부 게임은 올바른 속도를 위해 Usleep 또는 "
+"모든 타이머가 필요합니다."
 
 #. TRANSLATION: libretro
 msgctxt "game_options"
@@ -9010,7 +9324,9 @@ msgctxt "game_options"
 msgid ""
 "Changing this mimics the original Xbox 360 system dashboard resolution. This "
 "is not guaranteed to work with all games."
-msgstr "이 값을 변경하면 원래 Xbox 360 시스템 대시보드 해상도를 모방합니다. 모든 게임에서 작동하는 것은 아닙니다."
+msgstr ""
+"이 값을 변경하면 원래 Xbox 360 시스템 대시보드 해상도를 모방합니다. 모든 게임"
+"에서 작동하는 것은 아닙니다."
 
 #. TRANSLATION: libretro/panda3ds
 msgctxt "game_options"
@@ -9104,6 +9420,11 @@ msgctxt "game_options"
 msgid "Choose how the 3DS screens are arranged in the display."
 msgstr "3DS 화면을 디스플레이에 배치하는 방식을 선택합니다."
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Choose how the paddle sets the angle of the returned ball."
+msgstr ""
+
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
 msgctxt "game_options"
 msgid "Choose mipmapping type."
@@ -9139,7 +9460,7 @@ msgctxt "game_options"
 msgid "Choose the Dreamcast console region."
 msgstr "드림캐스트 콘솔 지역을 선택하세요."
 
-#. TRANSLATION: libretro/melonds, libretro/melondsds
+#. TRANSLATION: libretro/melonds
 msgctxt "game_options"
 msgid "Choose the NDS handheld version"
 msgstr "NDS 휴대용 버전을 선택합니다"
@@ -9181,7 +9502,8 @@ msgctxt "game_options"
 msgid ""
 "Choose the arcade machine console region. This may be required to start the "
 "game."
-msgstr "아케이드 머신 콘솔 지역을 선택합니다. 게임을 시작하는 데 필요할 수 있습니다."
+msgstr ""
+"아케이드 머신 콘솔 지역을 선택합니다. 게임을 시작하는 데 필요할 수 있습니다."
 
 #. TRANSLATION: cemu
 msgctxt "game_options"
@@ -9213,7 +9535,9 @@ msgctxt "game_options"
 msgid ""
 "Choose the controller configuration. EVDEV for a wide range of controllers, "
 "lightguns and steering wheels. SDL2 for gamepads only."
-msgstr "컨트롤러 구성을 선택합니다. EVDEV는 다양한 컨트롤러, 라이트건, 스티어링 휠용이고, SDL2는 게임패드 전용입니다."
+msgstr ""
+"컨트롤러 구성을 선택합니다. EVDEV는 다양한 컨트롤러, 라이트건, 스티어링 휠용"
+"이고, SDL2는 게임패드 전용입니다."
 
 #. TRANSLATION: openjk
 msgctxt "game_options"
@@ -9229,6 +9553,11 @@ msgstr "에뮬레이트된 색심도를 선택하세요."
 msgctxt "game_options"
 msgid "Choose the games difficulty."
 msgstr "게임의 난이도를 선택하세요."
+
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "Choose the graphics API used for rendering."
+msgstr ""
 
 #. TRANSLATION: openmohaa
 msgctxt "game_options"
@@ -9281,7 +9610,9 @@ msgctxt "game_options"
 msgid ""
 "Choose the rendering backend. Software is the current best option for Arm "
 "systems."
-msgstr "렌더링 백엔드를 선택합니다. 소프트웨어는 Arm 시스템에서 현재 가장 좋은 옵션입니다."
+msgstr ""
+"렌더링 백엔드를 선택합니다. 소프트웨어는 Arm 시스템에서 현재 가장 좋은 옵션입"
+"니다."
 
 #. TRANSLATION: xemu, xemu-chihiro
 msgctxt "game_options"
@@ -9413,7 +9744,8 @@ msgctxt "game_options"
 msgid ""
 "Choose which screen is displayed prominently in single screen or large "
 "screen layouts."
-msgstr "단일 화면 또는 대형 화면 레이아웃에서 어느 화면을 크게 표시할지 선택합니다."
+msgstr ""
+"단일 화면 또는 대형 화면 레이아웃에서 어느 화면을 크게 표시할지 선택합니다."
 
 #. TRANSLATION: hatari, libretro/hatarib
 msgctxt "game_options"
@@ -9494,7 +9826,9 @@ msgstr "원하는 렌더러를 선택하세요."
 msgctxt "game_options"
 msgid ""
 "Choose your preferred renderer. Enhanced OpenGL is only available on x86_64."
-msgstr "선호하는 렌더러를 선택합니다. Enhanced OpenGL은 x86_64에서만 사용할 수 있습니다."
+msgstr ""
+"선호하는 렌더러를 선택합니다. Enhanced OpenGL은 x86_64에서만 사용할 수 있습니"
+"다."
 
 #. TRANSLATION: cgenius
 msgctxt "game_options"
@@ -9656,7 +9990,10 @@ msgctxt "game_options"
 msgid ""
 "Compile shaders in background threads to avoid stutter. Disabling removes "
 "async compilation artifacts but reintroduces stutter on first shader use."
-msgstr "끊김을 피하기 위해 백그라운드 스레드에서 셰이더를 컴파일합니다. 비활성화하면 비동기 컴파일 아티팩트가 사라지지만 셰이더를 처음 사용할 때 끊김이 다시 나타납니다."
+msgstr ""
+"끊김을 피하기 위해 백그라운드 스레드에서 셰이더를 컴파일합니다. 비활성화하면 "
+"비동기 컴파일 아티팩트가 사라지지만 셰이더를 처음 사용할 때 끊김이 다시 나타"
+"납니다."
 
 #. TRANSLATION: azahar
 msgctxt "game_options"
@@ -9677,7 +10014,9 @@ msgctxt "game_options"
 msgid ""
 "Compile the game's known shaders during boot to avoid stutter. Needs GPU "
 "boost."
-msgstr "끊김을 피하기 위해 부팅 중 게임의 알려진 셰이더를 컴파일합니다. GPU 부스트가 필요합니다."
+msgstr ""
+"끊김을 피하기 위해 부팅 중 게임의 알려진 셰이더를 컴파일합니다. GPU 부스트가 "
+"필요합니다."
 
 #. TRANSLATION: openmohaa
 msgctxt "game_options"
@@ -9729,7 +10068,9 @@ msgctxt "game_options"
 msgid ""
 "Configure emulated controller layout. Choose Wiimote configurations for "
 "games requiring motion/shake."
-msgstr "에뮬레이트된 컨트롤러 레이아웃을 구성합니다. 모션/흔들기가 필요한 게임에는 Wiimote 구성을 선택하세요."
+msgstr ""
+"에뮬레이트된 컨트롤러 레이아웃을 구성합니다. 모션/흔들기가 필요한 게임에는 "
+"Wiimote 구성을 선택하세요."
 
 #. TRANSLATION: libretro/genesisplusgx-wide, shared
 msgctxt "game_options"
@@ -9771,7 +10112,9 @@ msgctxt "game_options"
 msgid ""
 "Controls command buffer fetching accuracy. Fast yields higher FPS on lower-"
 "tier hardware."
-msgstr "명령 버퍼 가져오기 정확도를 제어합니다. 빠름은 저사양 하드웨어에서 더 높은 FPS를 제공합니다."
+msgstr ""
+"명령 버퍼 가져오기 정확도를 제어합니다. 빠름은 저사양 하드웨어에서 더 높은 "
+"FPS를 제공합니다."
 
 #. TRANSLATION: libretro/fbneo, libretro/flycast, libretro/mame, libretro/parallel_dc, mame, ...
 msgctxt "game_options"
@@ -9788,21 +10131,27 @@ msgctxt "game_options"
 msgid ""
 "Controls how the game scales to fit your display when the screen aspect "
 "ratio doesn't match the game."
-msgstr "화면 비율이 게임과 맞지 않을 때 게임이 디스플레이에 맞게 확대/축소되는 방식을 제어합니다."
+msgstr ""
+"화면 비율이 게임과 맞지 않을 때 게임이 디스플레이에 맞게 확대/축소되는 방식"
+"을 제어합니다."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid ""
 "Controls how visibility effects (lens flares, object culling, auto-exposure) "
 "are calculated. Strict is most accurate but can cost performance."
-msgstr "가시성 효과(렌즈 플레어, 오브젝트 컬링, 자동 노출)의 계산 방식을 제어합니다. 엄격은 가장 정확하지만 성능이 저하될 수 있습니다."
+msgstr ""
+"가시성 효과(렌즈 플레어, 오브젝트 컬링, 자동 노출)의 계산 방식을 제어합니다. "
+"엄격은 가장 정확하지만 성능이 저하될 수 있습니다."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid ""
 "Controls shader math precision. Low or Auto can improve performance on "
 "mobile/ARM GPUs."
-msgstr "셰이더 연산 정밀도를 제어합니다. 낮음 또는 자동은 모바일/ARM GPU에서 성능을 향상시킬 수 있습니다."
+msgstr ""
+"셰이더 연산 정밀도를 제어합니다. 낮음 또는 자동은 모바일/ARM GPU에서 성능을 "
+"향상시킬 수 있습니다."
 
 #. TRANSLATION: wine
 msgctxt "game_options"
@@ -9814,7 +10163,9 @@ msgctxt "game_options"
 msgid ""
 "Converts audio samples to 16-bit integers. Use if your audio driver does not "
 "support 32-bit float output."
-msgstr "오디오 샘플을 16비트 정수로 변환합니다. 오디오 드라이버가 32비트 부동소수점 출력을 지원하지 않을 때 사용하세요."
+msgstr ""
+"오디오 샘플을 16비트 정수로 변환합니다. 오디오 드라이버가 32비트 부동소수점 "
+"출력을 지원하지 않을 때 사용하세요."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -9967,6 +10318,11 @@ msgctxt "game_options"
 msgid "Current language"
 msgstr "현재 언어"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Cursor (Default)"
+msgstr ""
+
 #. TRANSLATION: libretro/fuse
 msgctxt "game_options"
 msgid "Cursor Joystick"
@@ -9976,6 +10332,11 @@ msgstr "커서 조이스틱"
 msgctxt "game_options"
 msgid "Cursor timeout in seconds when using Cursor Mode - Until Timeout."
 msgstr "커서 모드 - 시간 초과까지 사용할 때 커서 시간 초과(초)입니다."
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "Curve the picture like a CRT tube."
+msgstr ""
 
 #. TRANSLATION: libretro/freej2me, libretro/gambatte, libretro/mesen, libretro/stella, libretro/zc210, ...
 msgctxt "game_options"
@@ -10050,7 +10411,8 @@ msgstr "사용자 지정 저격 스코프 조준선 디자인."
 #. TRANSLATION: libretro/zc210, libretro/zc250x
 msgctxt "game_options"
 msgid "Custom soundfonts are read from the system folder. Applies on restart."
-msgstr "사용자 지정 사운드폰트는 system 폴더에서 읽습니다. 재시작 시 적용됩니다."
+msgstr ""
+"사용자 지정 사운드폰트는 system 폴더에서 읽습니다. 재시작 시 적용됩니다."
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -10137,6 +10499,26 @@ msgctxt "game_options"
 msgid "D-Pad"
 msgstr "방향패드"
 
+#. TRANSLATION: libretro/zesarpcw
+msgctxt "game_options"
+msgid "D-Pad Down"
+msgstr ""
+
+#. TRANSLATION: libretro/zesarpcw
+msgctxt "game_options"
+msgid "D-Pad Left"
+msgstr ""
+
+#. TRANSLATION: libretro/zesarpcw
+msgctxt "game_options"
+msgid "D-Pad Right"
+msgstr ""
+
+#. TRANSLATION: libretro/zesarpcw
+msgctxt "game_options"
+msgid "D-Pad Up"
+msgstr ""
+
 #. TRANSLATION: wine
 msgctxt "game_options"
 msgid "D7VK"
@@ -10211,6 +10593,16 @@ msgstr "LLE 보조 프로세서 동기화 지연"
 msgctxt "game_options"
 msgid "DELETE KJX TEMPORARY JAR/JAD"
 msgstr "KJX 임시 JAR/JAD 삭제"
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "DEMO GAME ROTATION"
+msgstr ""
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "DEMO SOUNDS"
+msgstr ""
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -10372,7 +10764,7 @@ msgctxt "game_options"
 msgid "DISK TYPE"
 msgstr "디스크 유형"
 
-#. TRANSLATION: armsx2, dolphin, duckstation, libretro/2048, libretro/amiberry, ...
+#. TRANSLATION: arcadeduck, armsx2, dolphin, duckstation, libretro/2048, ...
 msgctxt "game_options"
 msgid "DISPLAY"
 msgstr "디스플레이"
@@ -10782,12 +11174,19 @@ msgctxt "game_options"
 msgid "Default is Off on Raspberry Pi 4/5 and On elsewhere."
 msgstr "기본값은 Raspberry Pi 4/5에서는 끄기, 그 외에는 켜기입니다."
 
+#. TRANSLATION: libretro/zesarpcw
+msgctxt "game_options"
+msgid "Default mapping, or custom key assignments set in RetroArch."
+msgstr ""
+
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid ""
 "Default uses SDL, otherwise enable controller specific capabilities. Sony DS "
 "won't work with clone controllers."
-msgstr "기본값은 SDL을 사용하며, 그렇지 않으면 컨트롤러별 기능을 활성화합니다. Sony DS는 복제 컨트롤러에서 작동하지 않습니다."
+msgstr ""
+"기본값은 SDL을 사용하며, 그렇지 않으면 컨트롤러별 기능을 활성화합니다. Sony "
+"DS는 복제 컨트롤러에서 작동하지 않습니다."
 
 #. TRANSLATION: wine
 msgctxt "game_options"
@@ -10819,7 +11218,9 @@ msgctxt "game_options"
 msgid ""
 "Deluxe has bass shakers in the seat, so the controller rumbles with the "
 "game's sound."
-msgstr "디럭스는 좌석에 베이스 셰이커가 있어 게임 사운드에 맞춰 컨트롤러가 진동합니다."
+msgstr ""
+"디럭스는 좌석에 베이스 셰이커가 있어 게임 사운드에 맞춰 컨트롤러가 진동합니"
+"다."
 
 #. TRANSLATION: libretro/mesen
 msgctxt "game_options"
@@ -10884,7 +11285,8 @@ msgstr "결정론적 (기본값)"
 #. TRANSLATION: libretro/gpsp
 msgctxt "game_options"
 msgid "Deterministic follows emulated frames, System Clock follows the host."
-msgstr "결정론적은 에뮬레이트된 프레임을 따르고, 시스템 클럭은 호스트를 따릅니다."
+msgstr ""
+"결정론적은 에뮬레이트된 프레임을 따르고, 시스템 클럭은 호스트를 따릅니다."
 
 #. TRANSLATION: libretro/race
 msgctxt "game_options"
@@ -10989,7 +11391,8 @@ msgstr "쿼리 비활성화"
 #. TRANSLATION: moonlight
 msgctxt "game_options"
 msgid "Disable all input processing (view-only mode). Moonlight Embedded only."
-msgstr "모든 입력 처리를 비활성화합니다 (보기 전용 모드). Moonlight Embedded만 해당."
+msgstr ""
+"모든 입력 처리를 비활성화합니다 (보기 전용 모드). Moonlight Embedded만 해당."
 
 #. TRANSLATION: f2bgl
 msgctxt "game_options"
@@ -11046,7 +11449,7 @@ msgctxt "game_options"
 msgid "Disabled (Beetle Interpreter)"
 msgstr "비활성화 (Beetle 인터프리터)"
 
-#. TRANSLATION: bstone, cgenius, corsixth, devilutionx, duckstation, ...
+#. TRANSLATION: arcadeduck, bstone, cgenius, corsixth, devilutionx, ...
 msgctxt "game_options"
 msgid "Disabled (Default)"
 msgstr "비활성화 (기본)"
@@ -11070,20 +11473,26 @@ msgctxt "game_options"
 msgid ""
 "Disables CPU cores to helps reduce CPU power consumption. Useful for "
 "handhelds."
-msgstr "CPU 소비 전력을 줄이기 위해 CPU 코어를 비활성화합니다. 휴대용 기기에 유용합니다."
+msgstr ""
+"CPU 소비 전력을 줄이기 위해 CPU 코어를 비활성화합니다. 휴대용 기기에 유용합니"
+"다."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid ""
 "Disables a CPU optimization that some sports games are sensitive to. Enable "
 "this only if a specific game has graphical or physics glitches."
-msgstr "일부 스포츠 게임이 민감하게 반응하는 CPU 최적화를 비활성화합니다. 특정 게임에 그래픽 또는 물리 결함이 있을 때만 활성화하세요."
+msgstr ""
+"일부 스포츠 게임이 민감하게 반응하는 CPU 최적화를 비활성화합니다. 특정 게임"
+"에 그래픽 또는 물리 결함이 있을 때만 활성화하세요."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid ""
 "Disables the vertex cache. May fix flickering geometry at lower performance."
-msgstr "버텍스 캐시를 비활성화합니다. 성능은 낮아지지만 지오메트리 깜박임이 해결될 수 있습니다."
+msgstr ""
+"버텍스 캐시를 비활성화합니다. 성능은 낮아지지만 지오메트리 깜박임이 해결될 "
+"수 있습니다."
 
 #. TRANSLATION: libretro/dosbox_pure
 msgctxt "game_options"
@@ -11154,6 +11563,11 @@ msgstr "게임 내 도전 과제 알림을 표시합니다."
 msgctxt "game_options"
 msgid "Display on screen information like savestate, config warning, etc."
 msgstr "저장 상태, 구성 경고 등의 정보를 화면에 표시합니다..."
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Display the image in colour or greyscale."
+msgstr ""
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -11297,7 +11711,9 @@ msgctxt "game_options"
 msgid ""
 "Downloads newer PS3 firmware from Sony while a game runs and installs it on "
 "the next launch. Missing firmware is always downloaded."
-msgstr "게임 실행 중에 소니에서 최신 PS3 펌웨어를 다운로드하여 다음 실행 시 설치합니다. 없는 펌웨어는 항상 다운로드됩니다."
+msgstr ""
+"게임 실행 중에 소니에서 최신 PS3 펌웨어를 다운로드하여 다음 실행 시 설치합니"
+"다. 없는 펌웨어는 항상 다운로드됩니다."
 
 #. TRANSLATION: xroar
 msgctxt "game_options"
@@ -11354,12 +11770,20 @@ msgctxt "game_options"
 msgid ""
 "Draw 3D on the GPU (Vulkan, else OpenGL ES 3.1). The software renderer is "
 "the default."
-msgstr "GPU에서 3D를 그립니다(Vulkan, 없으면 OpenGL ES 3.1). 기본값은 소프트웨어 렌더러입니다."
+msgstr ""
+"GPU에서 3D를 그립니다(Vulkan, 없으면 OpenGL ES 3.1). 기본값은 소프트웨어 렌더"
+"러입니다."
 
 #. TRANSLATION: libretro/odin, odin
 msgctxt "game_options"
 msgid "Draw the 3D at a multiple of 640x480."
 msgstr "3D를 640x480의 배수 해상도로 그립니다."
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid ""
+"Draw the 3D at a multiple of the game's own resolution for a sharper picture."
+msgstr ""
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -11373,7 +11797,9 @@ msgctxt "game_options"
 msgid ""
 "Draw the scenery to the edge of the course instead of the arcade's short "
 "range. Daytona USA only."
-msgstr "아케이드의 짧은 범위 대신 코스 끝까지 배경을 그립니다. Daytona USA만 해당합니다."
+msgstr ""
+"아케이드의 짧은 범위 대신 코스 끝까지 배경을 그립니다. Daytona USA만 해당합니"
+"다."
 
 #. TRANSLATION: flycast, libretro/flycast, libretro/parallel_dc
 msgctxt "game_options"
@@ -11394,7 +11820,9 @@ msgctxt "game_options"
 msgid ""
 "Drive board force feedback on a wheel, rumble on a pad (OutRun 2, Maximum "
 "Tune)."
-msgstr "휠에서는 드라이브 보드 포스 피드백, 패드에서는 진동을 구동합니다(OutRun 2, Maximum Tune)."
+msgstr ""
+"휠에서는 드라이브 보드 포스 피드백, 패드에서는 진동을 구동합니다(OutRun 2, "
+"Maximum Tune)."
 
 #. TRANSLATION: gametank-emulator
 msgctxt "game_options"
@@ -11505,12 +11933,14 @@ msgstr "동적은 MSX2에는 PAL, 그 외에는 NTSC를 선택합니다."
 msgctxt "game_options"
 msgid ""
 "Dynamically stretches audio when framerate drops to prevent harsh audio pops."
-msgstr "프레임 속도가 떨어질 때 오디오를 동적으로 늘려 거슬리는 잡음을 방지합니다."
+msgstr ""
+"프레임 속도가 떨어질 때 오디오를 동적으로 늘려 거슬리는 잡음을 방지합니다."
 
 #. TRANSLATION: azahar
 msgctxt "game_options"
 msgid "Dynamically timestretch audio to prevent crackling on frame drops."
-msgstr "프레임 저하 시 지직거림을 방지하기 위해 오디오를 동적으로 타임스트레치합니다."
+msgstr ""
+"프레임 저하 시 지직거림을 방지하기 위해 오디오를 동적으로 타임스트레치합니다."
 
 #. TRANSLATION: libretro/mupen64plus-next
 msgctxt "game_options"
@@ -11832,6 +12262,12 @@ msgctxt "game_options"
 msgid "EXTRA LEVEL OBJECTS"
 msgstr "추가 레벨 오브젝트"
 
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid ""
+"Each multitap takes four pads. Only games that support the multitap use it."
+msgstr ""
+
 #. TRANSLATION: awgl, cannonball, fallout1-ce, fallout2-ce, libretro/cannonball, ...
 msgctxt "game_options"
 msgid "Easy"
@@ -11857,7 +12293,14 @@ msgctxt "game_options"
 msgid ""
 "Edge-directed pixel-art filters over the 2D tilemap layers. OpenGL/Vulkan "
 "only, falls back to Faithful where unsupported."
-msgstr "2D 타일맵 레이어에 적용하는 에지 방향 픽셀 아트 필터입니다. OpenGL/Vulkan만 해당하며, 지원되지 않으면 Faithful로 대체됩니다."
+msgstr ""
+"2D 타일맵 레이어에 적용하는 에지 방향 픽셀 아트 필터입니다. OpenGL/Vulkan만 "
+"해당하며, 지원되지 않으면 Faithful로 대체됩니다."
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "Edges (Default)"
+msgstr ""
 
 #. TRANSLATION: corsixth.keys
 msgctxt "keys_files"
@@ -11922,7 +12365,8 @@ msgstr "크로마 81 인터페이스(색상화)를 에뮬레이트합니다."
 #. TRANSLATION: libretro/atari800
 msgctxt "game_options"
 msgid "Emulate NTSC quirks to show more colours in hi-res mode."
-msgstr "고해상도 모드에서 더 많은 색상을 표시하기 위해 NTSC 특성을 에뮬레이트합니다."
+msgstr ""
+"고해상도 모드에서 더 많은 색상을 표시하기 위해 NTSC 특성을 에뮬레이트합니다."
 
 #. TRANSLATION: azahar
 msgctxt "game_options"
@@ -11973,14 +12417,18 @@ msgctxt "game_options"
 msgid ""
 "Emulate the card reader in Virtua Tennis 3, Virtua Fighter 5, Initial D 4/5 "
 "and R-Tuned."
-msgstr "Virtua Tennis 3, Virtua Fighter 5, Initial D 4/5, R-Tuned의 카드 리더를 에뮬레이트합니다."
+msgstr ""
+"Virtua Tennis 3, Virtua Fighter 5, Initial D 4/5, R-Tuned의 카드 리더를 에뮬"
+"레이트합니다."
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
 msgid ""
 "Emulate the card reader of Ghost Squad, Gundam and the Maximum Tune games. "
 "Cards are kept in saves/chihiro/cards."
-msgstr "Ghost Squad, Gundam, Maximum Tune 게임의 카드 리더를 에뮬레이트합니다. 카드는 saves/chihiro/cards에 보관됩니다."
+msgstr ""
+"Ghost Squad, Gundam, Maximum Tune 게임의 카드 리더를 에뮬레이트합니다. 카드"
+"는 saves/chihiro/cards에 보관됩니다."
 
 #. TRANSLATION: nanoboyadvance
 msgctxt "game_options"
@@ -11992,7 +12440,9 @@ msgctxt "game_options"
 msgid ""
 "Emulate the drive board for force feedback in Hummer. OutRun 2, R-Tuned and "
 "Sega Race TV always use it."
-msgstr "Hummer의 포스 피드백을 위해 드라이브 보드를 에뮬레이트합니다. OutRun 2, R-Tuned, Sega Race TV는 항상 사용합니다."
+msgstr ""
+"Hummer의 포스 피드백을 위해 드라이브 보드를 에뮬레이트합니다. OutRun 2, R-"
+"Tuned, Sega Race TV는 항상 사용합니다."
 
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
@@ -12077,7 +12527,9 @@ msgstr "Cemu의 성능 오버레이를 활성화합니다."
 #. TRANSLATION: shadps4
 msgctxt "game_options"
 msgid "Enable DMA for GPU. Some games require this for correct rendering."
-msgstr "GPU용 DMA를 활성화합니다. 일부 게임은 올바른 렌더링을 위해 이 기능이 필요합니다."
+msgstr ""
+"GPU용 DMA를 활성화합니다. 일부 게임은 올바른 렌더링을 위해 이 기능이 필요합니"
+"다."
 
 #. TRANSLATION: shadps4
 msgctxt "game_options"
@@ -12126,14 +12578,18 @@ msgctxt "game_options"
 msgid ""
 "Enable PS4 Pro (Neo) mode. Some games have enhanced graphics or performance "
 "in Pro mode."
-msgstr "PS4 Pro(Neo) 모드를 활성화합니다. 일부 게임은 Pro 모드에서 그래픽이나 성능이 향상됩니다."
+msgstr ""
+"PS4 Pro(Neo) 모드를 활성화합니다. 일부 게임은 Pro 모드에서 그래픽이나 성능이 "
+"향상됩니다."
 
 #. TRANSLATION: moonlight
 msgctxt "game_options"
 msgid ""
 "Enable QOS settings to optimise for internet or local network. Moonlight "
 "Embedded only."
-msgstr "인터넷 또는 로컬 네트워크에 맞게 최적화하는 QOS 설정을 활성화합니다. Moonlight Embedded만 해당합니다."
+msgstr ""
+"인터넷 또는 로컬 네트워크에 맞게 최적화하는 QOS 설정을 활성화합니다. "
+"Moonlight Embedded만 해당합니다."
 
 #. TRANSLATION: shadps4
 msgctxt "game_options"
@@ -12149,7 +12605,8 @@ msgstr "TV와 유사한 필터링/효과를 활성화합니다."
 msgctxt "game_options"
 msgid ""
 "Enable UPnP for automatic port forwarding. Requires a compatible router."
-msgstr "자동 포트 포워딩을 위해 UPnP를 활성화합니다. 호환되는 라우터가 필요합니다."
+msgstr ""
+"자동 포트 포워딩을 위해 UPnP를 활성화합니다. 호환되는 라우터가 필요합니다."
 
 #. TRANSLATION: libretro/panda3ds
 msgctxt "game_options"
@@ -12196,7 +12653,9 @@ msgctxt "game_options"
 msgid ""
 "Enable crosshairs in supported lightgun games (Ghost Squad Evolution, HotD4/"
 "SP, Primeval Hunt, Rambo)."
-msgstr "지원되는 라이트건 게임(Ghost Squad Evolution, HotD4/SP, Primeval Hunt, Rambo)에서 조준선을 활성화합니다."
+msgstr ""
+"지원되는 라이트건 게임(Ghost Squad Evolution, HotD4/SP, Primeval Hunt, Rambo)"
+"에서 조준선을 활성화합니다."
 
 #. TRANSLATION: linuxloader
 msgctxt "game_options"
@@ -12258,12 +12717,15 @@ msgctxt "game_options"
 msgid ""
 "Enable host keyboard translation to map typed characters to the emulated "
 "machine."
-msgstr "입력한 문자를 에뮬레이트된 기기에 매핑하도록 호스트 키보드 변환을 활성화합니다."
+msgstr ""
+"입력한 문자를 에뮬레이트된 기기에 매핑하도록 호스트 키보드 변환을 활성화합니"
+"다."
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
 msgid "Enable if the wheel is pushed away from centre instead of towards it."
-msgstr "휠이 중앙 방향이 아니라 중앙에서 멀어지는 방향으로 밀리는 경우 활성화합니다."
+msgstr ""
+"휠이 중앙 방향이 아니라 중앙에서 멀어지는 방향으로 밀리는 경우 활성화합니다."
 
 #. TRANSLATION: libretro/puae, libretro/puae2021
 msgctxt "game_options"
@@ -12293,7 +12755,8 @@ msgstr ""
 msgctxt "game_options"
 msgid ""
 "Enable mouse or touchpad input to simulate the Wii U GamePad touchscreen."
-msgstr "마우스 또는 터치패드 입력으로 Wii U GamePad 터치스크린을 시뮬레이션합니다."
+msgstr ""
+"마우스 또는 터치패드 입력으로 Wii U GamePad 터치스크린을 시뮬레이션합니다."
 
 #. TRANSLATION: cemu
 msgctxt "game_options"
@@ -12310,7 +12773,9 @@ msgctxt "game_options"
 msgid ""
 "Enable or disable Xenia game patches. These patches can fix graphics and "
 "compatibility problems."
-msgstr "Xenia 게임 패치를 활성화하거나 비활성화합니다. 이 패치는 그래픽 및 호환성 문제를 해결할 수 있습니다."
+msgstr ""
+"Xenia 게임 패치를 활성화하거나 비활성화합니다. 이 패치는 그래픽 및 호환성 문"
+"제를 해결할 수 있습니다."
 
 #. TRANSLATION: hypseus-singe
 msgctxt "game_options"
@@ -12398,7 +12863,9 @@ msgctxt "game_options"
 msgid ""
 "Enable the IP address for OutRun 2 network play against another PC on the "
 "same local network."
-msgstr "같은 로컬 네트워크의 다른 PC와 OutRun 2 네트워크 플레이를 하기 위해 IP 주소를 활성화합니다."
+msgstr ""
+"같은 로컬 네트워크의 다른 PC와 OutRun 2 네트워크 플레이를 하기 위해 IP 주소"
+"를 활성화합니다."
 
 #. TRANSLATION: amiberry
 msgctxt "game_options"
@@ -12478,7 +12945,9 @@ msgctxt "game_options"
 msgid ""
 "Enable to toggle fast forward instead of holding it down. Only on libretro "
 "cores."
-msgstr "빨리 감기를 누르고 있는 대신 토글 방식으로 사용하려면 활성화합니다. libretro 코어에서만 사용할 수 있습니다."
+msgstr ""
+"빨리 감기를 누르고 있는 대신 토글 방식으로 사용하려면 활성화합니다. libretro "
+"코어에서만 사용할 수 있습니다."
 
 #. TRANSLATION: sonicmania
 msgctxt "game_options"
@@ -12510,7 +12979,7 @@ msgctxt "game_options"
 msgid "Enable writable overlay for squashfs ROMs"
 msgstr "squashfs ROM용 쓰기 가능 오버레이 활성화"
 
-#. TRANSLATION: armsx2, bigpemu, bstone, cemu, cgenius, ...
+#. TRANSLATION: arcadeduck, armsx2, bigpemu, bstone, cemu, ...
 msgctxt "game_options"
 msgid "Enabled"
 msgstr "활성화"
@@ -12542,7 +13011,9 @@ msgctxt "game_options"
 msgid ""
 "Enables Vulkan Reflex low-latency mode to reduce input lag. Automatically "
 "activates NVAPI if enabled."
-msgstr "입력 지연을 줄이기 위해 Vulkan Reflex 저지연 모드를 활성화합니다. 활성화하면 NVAPI가 자동으로 켜집니다."
+msgstr ""
+"입력 지연을 줄이기 위해 Vulkan Reflex 저지연 모드를 활성화합니다. 활성화하면 "
+"NVAPI가 자동으로 켜집니다."
 
 #. TRANSLATION: libretro/pcsx2
 msgctxt "game_options"
@@ -12594,6 +13065,13 @@ msgstr "활성화하면 이미지가 매끄러워집니다."
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
 msgid "End"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Engine quality settings. Low for integrated graphics, Handheld for 800p "
+"handhelds, Max for fast graphics cards."
 msgstr ""
 
 #. TRANSLATION: awgl, cemu, dolphin, doom3, eden, ...
@@ -12698,7 +13176,7 @@ msgctxt "game_options"
 msgid "Enhancement. Increase the rendering resolution."
 msgstr "향상. 렌더링 해상도를 높입니다."
 
-#. TRANSLATION: armsx2, azahar, dolphin, duckstation, eden, ...
+#. TRANSLATION: arcadeduck, armsx2, azahar, dolphin, duckstation, ...
 msgctxt "game_options"
 msgid ""
 "Enhancement. Increase the rendering resolution. Makes 3D objects clearer."
@@ -12720,14 +13198,18 @@ msgid ""
 "Enhancement. Pixel-art scaling filter applied to the low-resolution game "
 "image before it's stretched to fill the render resolution. Scale2x needs an "
 "integer scale factor of 2x or more."
-msgstr "향상 기능. 렌더링 해상도에 맞게 늘리기 전에 저해상도 게임 이미지에 적용하는 픽셀 아트 스케일링 필터입니다. Scale2x는 2배 이상의 정수 배율이 필요합니다."
+msgstr ""
+"향상 기능. 렌더링 해상도에 맞게 늘리기 전에 저해상도 게임 이미지에 적용하는 "
+"픽셀 아트 스케일링 필터입니다. Scale2x는 2배 이상의 정수 배율이 필요합니다."
 
 #. TRANSLATION: openjazz
 msgctxt "game_options"
 msgid ""
 "Enhancement. Pixel-doubles the game image by this integer factor before "
 "applying the scaler, as long as it still fits the render resolution."
-msgstr "향상 기능. 렌더링 해상도에 맞는 한, 스케일러를 적용하기 전에 게임 이미지를 이 정수 배율로 픽셀 확대합니다."
+msgstr ""
+"향상 기능. 렌더링 해상도에 맞는 한, 스케일러를 적용하기 전에 게임 이미지를 "
+"이 정수 배율로 픽셀 확대합니다."
 
 #. TRANSLATION: libretro/mesen-s, libretro/snes9x_next
 msgctxt "game_options"
@@ -12796,7 +13278,9 @@ msgctxt "game_options"
 msgid ""
 "Enhancement. Render the rotating background (RBG) layer at a higher "
 "resolution. Demanding on weaker devices."
-msgstr "향상 기능. 회전 배경(RBG) 레이어를 더 높은 해상도로 렌더링합니다. 성능이 낮은 장치에서는 부담이 큽니다."
+msgstr ""
+"향상 기능. 회전 배경(RBG) 레이어를 더 높은 해상도로 렌더링합니다. 성능이 낮"
+"은 장치에서는 부담이 큽니다."
 
 #. TRANSLATION: libretro/mednafen_psx, libretro/swanstation
 msgctxt "game_options"
@@ -12813,14 +13297,16 @@ msgctxt "game_options"
 msgid ""
 "Enhancement. Smooth out jagged edges on 3D object polygons. SSAA looks "
 "better but has a higher performance cost."
-msgstr "향상 기능. 3D 오브젝트 폴리곤의 울퉁불퉁한 가장자리를 부드럽게 합니다. SSAA가 더 보기 좋지만 성능 비용이 더 큽니다."
+msgstr ""
+"향상 기능. 3D 오브젝트 폴리곤의 울퉁불퉁한 가장자리를 부드럽게 합니다. SSAA"
+"가 더 보기 좋지만 성능 비용이 더 큽니다."
 
 #. TRANSLATION: libretro/mupen64plus-next
 msgctxt "game_options"
 msgid "Enhancement. Smooth out jagged edges on 3D objects polygons."
 msgstr "향상. 3D 개체 다각형의 들쭉날쭉한 가장자리를 매끄럽게 만듭니다."
 
-#. TRANSLATION: duckstation, libretro/armsx2, libretro/pcsx2
+#. TRANSLATION: arcadeduck, duckstation, libretro/armsx2, libretro/pcsx2
 msgctxt "game_options"
 msgid "Enhancement. Smooth/upscale textures on 3D objects."
 msgstr "향상. 3D 개체의 텍스쳐를 매끄럽고 고급스럽게 만듭니다."
@@ -12829,6 +13315,13 @@ msgstr "향상. 3D 개체의 텍스쳐를 매끄럽고 고급스럽게 만듭니
 msgctxt "game_options"
 msgid "Enhancement. Smooth/upscale textures."
 msgstr "향상. 부드러운/고급스러운 텍스쳐."
+
+#. TRANSLATION: libretro/opera
+msgctxt "game_options"
+msgid ""
+"Enhancement. Speeds up sprite drawing beyond the system clock. Above 1x is "
+"not accurate but can raise frame rates."
+msgstr ""
 
 #. TRANSLATION: libretro/mesen-s
 msgctxt "game_options"
@@ -12937,6 +13430,11 @@ msgctxt "game_options"
 msgid "Even Pixels"
 msgstr "일정한 픽셀"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Every 15 seconds"
+msgstr ""
+
 #. TRANSLATION: dsperate, libretro/anygm
 msgctxt "game_options"
 msgid "Exact"
@@ -13020,7 +13518,14 @@ msgstr "와이드스크린용으로 추가로 그려지는 열입니다."
 #. TRANSLATION: amiberry
 msgctxt "game_options"
 msgid "Extra memory over the 8MB default fastram. Need a 32bit cpu >= 68020."
-msgstr "기본 8MB 패스트램 이상의 추가 메모리입니다. 68020 이상의 32비트 CPU가 필요합니다."
+msgstr ""
+"기본 8MB 패스트램 이상의 추가 메모리입니다. 68020 이상의 32비트 CPU가 필요합"
+"니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Extrapolate"
+msgstr ""
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -13142,7 +13647,7 @@ msgctxt "game_options"
 msgid "FIDELITY FX SUPER RESOLUTION"
 msgstr "피델리티 FX 슈퍼 해상도"
 
-#. TRANSLATION: libretro/craft, openjkdf2
+#. TRANSLATION: libretro/craft, openjkdf2, openraven
 msgctxt "game_options"
 msgid "FIELD OF VIEW"
 msgstr "시야"
@@ -13161,6 +13666,11 @@ msgstr "FIFO 완화"
 msgctxt "game_options"
 msgid "FIGHT MUSIC"
 msgstr "대전 음악"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "FILTER"
+msgstr ""
 
 #. TRANSLATION: dsperate, libretro/melondsds, melonds
 msgctxt "game_options"
@@ -13392,7 +13902,7 @@ msgctxt "game_options"
 msgid "FORCE ENVIRONMENT MAPPING"
 msgstr "환경 매핑 강제"
 
-#. TRANSLATION: libretro/supermodel, linuxloader, xemu-chihiro
+#. TRANSLATION: gaelco-loader, libretro/supermodel, linuxloader, xemu-chihiro
 msgctxt "game_options"
 msgid "FORCE FEEDBACK"
 msgstr "포스 피드백"
@@ -13452,7 +13962,7 @@ msgctxt "game_options"
 msgid "FPS COUNTER"
 msgstr "FPS 카운터"
 
-#. TRANSLATION: eka2l1, openjkdf2
+#. TRANSLATION: eka2l1, openjkdf2, openraven
 msgctxt "game_options"
 msgid "FPS LIMIT"
 msgstr "FPS 제한"
@@ -13481,6 +13991,16 @@ msgstr "프랑스어 레이아웃"
 msgctxt "game_options"
 msgid "FRAME DUPING (SPEED UP)"
 msgstr "프레임 복제 (속도 향상)"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "FRAME GENERATION"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "FRAME GENERATION MODE"
+msgstr ""
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -13552,7 +14072,7 @@ msgctxt "game_options"
 msgid "FRAMESKIP THRESHOLD"
 msgstr "프레임 건너뛰기 임계값"
 
-#. TRANSLATION: linuxloader, xemu-chihiro
+#. TRANSLATION: linuxloader, openraven, xemu-chihiro
 msgctxt "game_options"
 msgid "FREE PLAY"
 msgstr "무료 플레이"
@@ -13562,7 +14082,7 @@ msgctxt "game_options"
 msgid "FREEPLAY MODE"
 msgstr "프리플레이 모드"
 
-#. TRANSLATION: shared, vita3k
+#. TRANSLATION: gaelco-loader, shared, vita3k
 msgctxt "game_options"
 msgid "FSR"
 msgstr ""
@@ -13570,6 +14090,27 @@ msgstr ""
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid "FSR - FidelityFX Super Resolution"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "FSR 2"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "FSR 2 MODE"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "FSR 2 SHARPNESS"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"FSR 2 upscales and smooths edges. Automatic follows the graphics preset."
 msgstr ""
 
 #. TRANSLATION: rpcs3
@@ -13590,7 +14131,8 @@ msgstr "FSR 업스케일링"
 #. TRANSLATION: shared
 msgctxt "game_options"
 msgid "FSR, NIS and SGSR sharpness, from 0 (sharpest) to 20 (softest)."
-msgstr "FSR, NIS, SGSR 선명도이며, 0(가장 선명)부터 20(가장 부드러움)까지입니다."
+msgstr ""
+"FSR, NIS, SGSR 선명도이며, 0(가장 선명)부터 20(가장 부드러움)까지입니다."
 
 #. TRANSLATION: openmohaa
 msgctxt "game_options"
@@ -13606,6 +14148,11 @@ msgstr "전체 단일 화면"
 msgctxt "game_options"
 msgid "FULL SYNC AT GX2DRAWDONE"
 msgstr "GX2DRAWDONE에서 전체 동기화"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "FULLSCREEN"
+msgstr "전체화면"
 
 #. TRANSLATION: vita3k
 msgctxt "game_options"
@@ -13642,7 +14189,8 @@ msgctxt "game_options"
 msgid ""
 "FXAA has a lower performance impact, good for low resolutions. SMAA offers "
 "best quality."
-msgstr "FXAA는 성능 영향이 적어 저해상도에 적합합니다. SMAA는 최고 품질을 제공합니다."
+msgstr ""
+"FXAA는 성능 영향이 적어 저해상도에 적합합니다. SMAA는 최고 품질을 제공합니다."
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -13718,7 +14266,7 @@ msgctxt "game_options"
 msgid "Faroe Islands"
 msgstr "페로 제도"
 
-#. TRANSLATION: libretro/freej2me, libretro/picodrive, rpcs3
+#. TRANSLATION: libretro/freej2me, libretro/picodrive, openraven, rpcs3
 msgctxt "game_options"
 msgid "Fast"
 msgstr "빠름"
@@ -13748,6 +14296,11 @@ msgctxt "game_options"
 msgid "Fast-Alt"
 msgstr "빠름-대체"
 
+#. TRANSLATION: libretro/cap32
+msgctxt "game_options"
+msgid "Fast-forward while a tape is loading. Internal timing is unchanged."
+msgstr ""
+
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
 msgid "Faster"
@@ -13776,7 +14329,9 @@ msgstr "더 빠르지만 호환성이 떨어집니다."
 #. TRANSLATION: libretro/gpsp
 msgctxt "game_options"
 msgid "Faster, but may reduce accuracy. Only on dynarec builds."
-msgstr "더 빠르지만 정확도가 떨어질 수 있습니다. dynarec 빌드에서만 사용할 수 있습니다."
+msgstr ""
+"더 빠르지만 정확도가 떨어질 수 있습니다. dynarec 빌드에서만 사용할 수 있습니"
+"다."
 
 #. TRANSLATION: bigpemu
 msgctxt "game_options"
@@ -13794,6 +14349,14 @@ msgstr ""
 msgctxt "game_options"
 msgid "February"
 msgstr "2월"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid ""
+"Feel the cabinet's motors - the steering-wheel motor in Tokyo Cop and "
+"Championship Tuning Race, the handlebar motor and vibrator in Ring Riders - "
+"as force feedback on a wheel, or rumble on other controllers."
+msgstr ""
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -13849,7 +14412,9 @@ msgctxt "game_options"
 msgid ""
 "Finish each blit immediately rather than over the cycles the real hardware "
 "takes."
-msgstr "실제 하드웨어가 소요하는 사이클에 걸쳐 처리하는 대신 각 블릿을 즉시 완료합니다."
+msgstr ""
+"실제 하드웨어가 소요하는 사이클에 걸쳐 처리하는 대신 각 블릿을 즉시 완료합니"
+"다."
 
 #. TRANSLATION: libretro/gametank
 msgctxt "game_options"
@@ -13896,7 +14461,9 @@ msgctxt "game_options"
 msgid ""
 "Firmware fan curve and power limits preset. Outside Custom the firmware sets "
 "the power limits and the TDP option has no effect."
-msgstr "펌웨어 팬 곡선 및 전력 제한 프리셋입니다. 커스텀이 아닌 경우 펌웨어가 전력 제한을 설정하며 TDP 옵션은 효과가 없습니다."
+msgstr ""
+"펌웨어 팬 곡선 및 전력 제한 프리셋입니다. 커스텀이 아닌 경우 펌웨어가 전력 제"
+"한을 설정하며 TDP 옵션은 효과가 없습니다."
 
 #. TRANSLATION: libretro/gp32emu
 msgctxt "game_options"
@@ -13917,6 +14484,11 @@ msgstr "맞춤"
 msgctxt "game_options"
 msgid "Fit 4:3 Aspect Ratio"
 msgstr "4:3 화면비율 맞추기"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "Fit Screen"
+msgstr "화면 맞추기"
 
 #. TRANSLATION: libretro/yabasanshiro
 msgctxt "game_options"
@@ -13960,7 +14532,7 @@ msgctxt "game_options"
 msgid "Fix screen tearing, but may drop frames."
 msgstr "화면 찢어짐 현상을 수정하지만 프레임이 떨어질 수 있습니다."
 
-#. TRANSLATION: bigpemu, bstone, demul, dxx-rebirth, iortcw, ...
+#. TRANSLATION: arcadeduck, bigpemu, bstone, demul, dxx-rebirth, ...
 msgctxt "game_options"
 msgid "Fix screen tearing."
 msgstr "화면 찢어짐 현상을 수정합니다."
@@ -13995,14 +14567,18 @@ msgctxt "game_options"
 msgid ""
 "Fix screen tearing. Only applies to OpenGL ES boards, PC builds always use "
 "vsync."
-msgstr "화면 찢김을 해결합니다. OpenGL ES 보드에만 적용되며, PC 빌드는 항상 수직동기화를 사용합니다."
+msgstr ""
+"화면 찢김을 해결합니다. OpenGL ES 보드에만 적용되며, PC 빌드는 항상 수직동기"
+"화를 사용합니다."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid ""
 "Fix screen tearing. Turn off to allow uncapped frame rates or variable "
 "refresh rates (VRR)."
-msgstr "화면 찢김을 해결합니다. 제한 없는 프레임 속도나 가변 주사율(VRR)을 허용하려면 끄세요."
+msgstr ""
+"화면 찢김을 해결합니다. 제한 없는 프레임 속도나 가변 주사율(VRR)을 허용하려"
+"면 끄세요."
 
 #. TRANSLATION: uzdoom
 msgctxt "game_options"
@@ -14016,7 +14592,9 @@ msgstr ""
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
 msgid "Fix shipped bugs in Dirt Racer, Magical Drop and Rendering Ranger R2."
-msgstr "Dirt Racer, Magical Drop, Rendering Ranger R2에서 출시 당시의 버그를 수정합니다."
+msgstr ""
+"Dirt Racer, Magical Drop, Rendering Ranger R2에서 출시 당시의 버그를 수정합니"
+"다."
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -14073,7 +14651,9 @@ msgctxt "game_options"
 msgid ""
 "Fixes rendering glitches in games like Luigi's Mansion and Pokemon, but "
 "costs performance."
-msgstr "Luigi's Mansion과 Pokemon 같은 게임의 렌더링 결함을 해결하지만 성능이 저하됩니다."
+msgstr ""
+"Luigi's Mansion과 Pokemon 같은 게임의 렌더링 결함을 해결하지만 성능이 저하됩"
+"니다."
 
 #. TRANSLATION: libretro/quicknes
 msgctxt "game_options"
@@ -14304,7 +14884,9 @@ msgctxt "game_options"
 msgid ""
 "Force the first network connection attempt. Useful for some games that fail "
 "to connect on the first try."
-msgstr "첫 네트워크 연결 시도를 강제합니다. 첫 시도에서 연결에 실패하는 일부 게임에 유용합니다."
+msgstr ""
+"첫 네트워크 연결 시도를 강제합니다. 첫 시도에서 연결에 실패하는 일부 게임에 "
+"유용합니다."
 
 #. TRANSLATION: flycast
 msgctxt "game_options"
@@ -14330,14 +14912,18 @@ msgctxt "game_options"
 msgid ""
 "Force-enable solar sensor emulation (Boktai series). Overrides game database "
 "detection."
-msgstr "태양광 센서 에뮬레이션(Boktai 시리즈)을 강제로 활성화합니다. 게임 데이터베이스 감지를 무시합니다."
+msgstr ""
+"태양광 센서 에뮬레이션(Boktai 시리즈)을 강제로 활성화합니다. 게임 데이터베이"
+"스 감지를 무시합니다."
 
 #. TRANSLATION: wine
 msgctxt "game_options"
 msgid ""
 "Forces a pure 32bit prefix, only if no prefix exists and the runner supports "
 "win32."
-msgstr "프리픽스가 없고 러너가 win32를 지원하는 경우에만 순수 32비트 프리픽스를 강제합니다."
+msgstr ""
+"프리픽스가 없고 러너가 win32를 지원하는 경우에만 순수 32비트 프리픽스를 강제"
+"합니다."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -14359,7 +14945,14 @@ msgctxt "game_options"
 msgid ""
 "Frame presentation method. Mailbox is low latency, VSync prevents tearing, "
 "Immediate may tear."
-msgstr "프레임 표시 방식입니다. Mailbox는 지연 시간이 짧고, VSync는 화면 찢김을 방지하며, Immediate는 화면이 찢어질 수 있습니다."
+msgstr ""
+"프레임 표시 방식입니다. Mailbox는 지연 시간이 짧고, VSync는 화면 찢김을 방지"
+"하며, Immediate는 화면이 찢어질 수 있습니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Frame rate counter in the corner."
+msgstr ""
 
 #. TRANSLATION: vpinball
 msgctxt "game_options"
@@ -14429,6 +15022,14 @@ msgstr "프랑스어 (프랑스)"
 msgctxt "game_options"
 msgid "French (fr)"
 msgstr "프랑스어 (fr)"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Friends open a link in a web browser to watch, hear and play as players 2-4 "
+"with their mouse, keyboard or pad. Only this machine needs the game. Not "
+"together with online co-op. The F1 menu's Coop tab shows the links."
+msgstr ""
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -15075,7 +15676,9 @@ msgctxt "game_options"
 msgid ""
 "GPU emulation accuracy. Low is faster. High is needed by some games to "
 "render correctly."
-msgstr "GPU 에뮬레이션 정확도입니다. 낮음이 더 빠릅니다. 일부 게임은 올바르게 렌더링하려면 높음이 필요합니다."
+msgstr ""
+"GPU 에뮬레이션 정확도입니다. 낮음이 더 빠릅니다. 일부 게임은 올바르게 렌더링"
+"하려면 높음이 필요합니다."
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -15089,7 +15692,9 @@ msgstr ""
 #. TRANSLATION: shadps4
 msgctxt "game_options"
 msgid "GPU readback mode. Can help fix rendering issues in some games."
-msgstr "GPU 리드백 모드입니다. 일부 게임의 렌더링 문제를 해결하는 데 도움이 될 수 있습니다."
+msgstr ""
+"GPU 리드백 모드입니다. 일부 게임의 렌더링 문제를 해결하는 데 도움이 될 수 있"
+"습니다."
 
 #. TRANSLATION: f2bgl
 msgctxt "game_options"
@@ -15106,7 +15711,7 @@ msgctxt "game_options"
 msgid "GRAPHICS"
 msgstr "그래픽"
 
-#. TRANSLATION: armsx2, azahar, cemu, dolphin, duckstation, ...
+#. TRANSLATION: arcadeduck, armsx2, azahar, cemu, dolphin, ...
 msgctxt "game_options"
 msgid "GRAPHICS API"
 msgstr "그래픽 API"
@@ -15125,6 +15730,11 @@ msgstr "그래픽 메모리"
 msgctxt "game_options"
 msgid "GRAPHICS PLUGIN"
 msgstr "그래픽 플러그인"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "GRAPHICS PRESET"
+msgstr ""
 
 #. TRANSLATION: theforceengine
 msgctxt "game_options"
@@ -15170,6 +15780,21 @@ msgstr "건 반동"
 msgctxt "game_options"
 msgid "GUN RECOIL STRENGTH"
 msgstr "건 반동 강도"
+
+#. TRANSLATION: wine
+msgctxt "game_options"
+msgid "GXVK"
+msgstr ""
+
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "Gaelco"
+msgstr ""
+
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "Gaelco (Default)"
+msgstr ""
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -15311,6 +15936,11 @@ msgctxt "game_options"
 msgid "Game Genie"
 msgstr ""
 
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "Game Native (Default)"
+msgstr ""
+
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
 msgid "Game default"
@@ -15414,7 +16044,10 @@ msgid ""
 "Games with a separate music board only, Star Wars Arcade, Sega Touring Car "
 "Championship, Top Skater and the Model 3 games with a DSB. Sound effects "
 "stay as they are. Auto is 100%."
-msgstr "별도의 음악 보드가 있는 게임, Star Wars Arcade, Sega Touring Car Championship, Top Skater, DSB가 있는 Model 3 게임에만 적용됩니다. 효과음은 그대로 유지됩니다. 자동은 100%입니다."
+msgstr ""
+"별도의 음악 보드가 있는 게임, Star Wars Arcade, Sega Touring Car "
+"Championship, Top Skater, DSB가 있는 Model 3 게임에만 적용됩니다. 효과음은 그"
+"대로 유지됩니다. 자동은 100%입니다."
 
 #. TRANSLATION: eden, lichii
 msgctxt "game_options"
@@ -15522,7 +16155,9 @@ msgid ""
 "Get a pixel perfect rendering with HD resolutions (1080p, 4K) in fullscreen "
 "on a 16:9 aspect ratio monitor. Will slightly crop the top and the bottom of "
 "the screen."
-msgstr "16:9 화면비 모니터의 전체 화면에서 HD 해상도(1080p, 4K)로 픽셀 퍼펙트 렌더링을 얻습니다. 화면의 상단과 하단이 약간 잘립니다."
+msgstr ""
+"16:9 화면비 모니터의 전체 화면에서 HD 해상도(1080p, 4K)로 픽셀 퍼펙트 렌더링"
+"을 얻습니다. 화면의 상단과 하단이 약간 잘립니다."
 
 #. TRANSLATION: libretro/o2em
 msgctxt "game_options"
@@ -15774,15 +16409,37 @@ msgctxt "game_options"
 msgid "HDMI"
 msgstr ""
 
-#. TRANSLATION: shadps4
+#. TRANSLATION: openraven, shadps4
 msgctxt "game_options"
 msgid "HDR"
 msgstr "HDR"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "HDR HIGHLIGHTS"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "HDR PAPER WHITE"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "HDR PEAK BRIGHTNESS"
+msgstr ""
 
 #. TRANSLATION: moonlight
 msgctxt "game_options"
 msgid "HDR STREAMING"
 msgstr "HDR 스트리밍"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"HDR10 picture. Needs an HDR screen and HDR turned on in System Settings > "
+"Hardware, which only shows with an HDR screen and applies after a restart."
+msgstr ""
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -15919,7 +16576,7 @@ msgctxt "game_options"
 msgid "HORIZONTAL BLEND/DOUBLE FILTER"
 msgstr "수평 블렌드/더블 필터"
 
-#. TRANSLATION: xemu-chihiro
+#. TRANSLATION: openraven, xemu-chihiro
 msgctxt "game_options"
 msgid "HOST ADDRESS"
 msgstr "호스트 주소"
@@ -15979,7 +16636,7 @@ msgctxt "game_options"
 msgid "Half 248x192"
 msgstr "절반 248x192"
 
-#. TRANSLATION: lichii
+#. TRANSLATION: lichii, openraven
 msgctxt "game_options"
 msgid "Handheld"
 msgstr "휴대용"
@@ -16044,6 +16701,11 @@ msgctxt "game_options"
 msgid "Hebrew"
 msgstr "히브리어"
 
+#. TRANSLATION: libretro/pcsx_rearmed
+msgctxt "game_options"
+msgid "Height only"
+msgstr ""
+
 #. TRANSLATION: libretro/hatarib
 msgctxt "game_options"
 msgid "Help and Information"
@@ -16073,14 +16735,18 @@ msgctxt "game_options"
 msgid ""
 "Helps improve performance and requires a powerful GPU. May cause some games "
 "not launch when enabled."
-msgstr "성능 향상에 도움이 되지만 강력한 GPU가 필요합니다. 활성화하면 일부 게임이 실행되지 않을 수 있습니다."
+msgstr ""
+"성능 향상에 도움이 되지만 강력한 GPU가 필요합니다. 활성화하면 일부 게임이 실"
+"행되지 않을 수 있습니다."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid ""
 "Helps reduce CPU power consumption by throttling idle threads. Recommended "
 "for handhelds."
-msgstr "유휴 스레드를 제한하여 CPU 전력 소비를 줄이는 데 도움이 됩니다. 휴대용 기기에 권장됩니다."
+msgstr ""
+"유휴 스레드를 제한하여 CPU 전력 소비를 줄이는 데 도움이 됩니다. 휴대용 기기"
+"에 권장됩니다."
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -16135,7 +16801,9 @@ msgstr "화면 아래의 필기 입력 영역을 숨깁니다."
 msgctxt "game_options"
 msgid ""
 "Hide the white screen flash on each shot in House of the Dead and Virtua Cop."
-msgstr "House of the Dead와 Virtua Cop에서 발사할 때마다 나타나는 흰색 화면 플래시를 숨깁니다."
+msgstr ""
+"House of the Dead와 Virtua Cop에서 발사할 때마다 나타나는 흰색 화면 플래시를 "
+"숨깁니다."
 
 #. TRANSLATION: libretro/puae, libretro/puae2021
 msgctxt "game_options"
@@ -16218,6 +16886,11 @@ msgctxt "keys_files"
 msgid "Hire staff"
 msgstr "직원 고용"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Hit position"
+msgstr ""
+
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
 msgid "Hold"
@@ -16228,7 +16901,9 @@ msgctxt "game_options"
 msgid ""
 "Hold hotkey alone for 3 seconds during the game to change which phone key a "
 "pad button sends. Saved for the game."
-msgstr "게임 중 핫키를 3초간 단독으로 누르고 있으면 패드 버튼이 보내는 전화 키를 변경할 수 있습니다. 게임별로 저장됩니다."
+msgstr ""
+"게임 중 핫키를 3초간 단독으로 누르고 있으면 패드 버튼이 보내는 전화 키를 변경"
+"할 수 있습니다. 게임별로 저장됩니다."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -16240,7 +16915,7 @@ msgctxt "game_options"
 msgid "Hong Kong"
 msgstr "홍콩"
 
-#. TRANSLATION: dsperate, libretro/fceumm, libretro/flycast, libretro/nestopia, libretro/noods, ...
+#. TRANSLATION: dsperate, libretro/fceumm, libretro/flycast, libretro/gearsystem, libretro/nestopia, ...
 msgctxt "game_options"
 msgid "Horizontal"
 msgstr "수평 (가로)"
@@ -16250,10 +16925,34 @@ msgctxt "game_options"
 msgid "Horizontal (Default)"
 msgstr "수평 (기본값)"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Host"
+msgstr ""
+
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
 msgid "Host (run local Ad-Hoc server)"
 msgstr "호스트 (로컬 Ad-Hoc 서버 실행)"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Host only. Asks the router to open the port by itself (UPnP)."
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Host only. Frames from a button press to the game reacting, so every machine "
+"has it in time. 1-2 at home, 3-4 over the internet."
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Host only. Number of machines in the session, this one included. The game "
+"starts when all are in."
+msgstr ""
 
 #. TRANSLATION: libretro/jaxe
 msgctxt "game_options"
@@ -16265,7 +16964,8 @@ msgctxt "game_options"
 msgid ""
 "House of the Dead 4 speed fix. Select the base CPU frequency of your "
 "processor."
-msgstr "House of the Dead 4 속도 수정입니다. 프로세서의 기본 CPU 주파수를 선택하세요."
+msgstr ""
+"House of the Dead 4 속도 수정입니다. 프로세서의 기본 CPU 주파수를 선택하세요."
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -16276,6 +16976,16 @@ msgstr "게임이 인식하기 전에 컨트롤러 스틱이 움직여야 하는
 msgctxt "game_options"
 msgid "How far a controller's trigger is pulled before it presses a button."
 msgstr "버튼으로 인식되기 전에 컨트롤러 트리거를 당겨야 하는 거리입니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "How fast the crosshair moves at full stick tilt with cursor aiming."
+msgstr ""
+
+#. TRANSLATION: libretro/melondsds
+msgctxt "game_options"
+msgid "How hard the Rumble Pak drives the controller's motors."
+msgstr ""
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -16310,13 +17020,23 @@ msgid ""
 "How much RAM the emulated Mac will have installed (Mac IIx & Mac LC 3 only)"
 msgstr "에뮬레이트된 맥에 설치된 램 용량 (맥 IIx 및 맥 LC 3만 해당)"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"How much smaller than the screen the game is drawn before FSR 2 upscales it. "
+"Automatic follows the graphics preset."
+msgstr ""
+
 #. TRANSLATION: keisho
 msgctxt "game_options"
 msgid ""
 "How strong the game's forces are. At 100% the game's strongest force is the "
 "wheel's full force. Above 100% every force is stronger, the strongest capped "
 "at the wheel's full force. Auto is 50%."
-msgstr "게임의 포스 세기입니다. 100%에서는 게임의 가장 강한 포스가 휠의 최대 포스가 됩니다. 100%를 넘으면 모든 포스가 더 강해지며, 가장 강한 포스는 휠의 최대 포스로 제한됩니다. 자동은 50%입니다."
+msgstr ""
+"게임의 포스 세기입니다. 100%에서는 게임의 가장 강한 포스가 휠의 최대 포스가 "
+"됩니다. 100%를 넘으면 모든 포스가 더 강해지며, 가장 강한 포스는 휠의 최대 포"
+"스로 제한됩니다. 자동은 50%입니다."
 
 #. TRANSLATION: libretro/odin
 msgctxt "game_options"
@@ -16326,7 +17046,9 @@ msgstr "1배 이상에서 HUD와 텍스트가 그려지는 방식입니다."
 #. TRANSLATION: odin
 msgctxt "game_options"
 msgid "How the HUD and text are drawn above 1x. Smooth can show thin seams."
-msgstr "1배 이상에서 HUD와 텍스트가 그려지는 방식입니다. 부드러움은 가는 이음선이 보일 수 있습니다."
+msgstr ""
+"1배 이상에서 HUD와 텍스트가 그려지는 방식입니다. 부드러움은 가는 이음선이 보"
+"일 수 있습니다."
 
 #. TRANSLATION: libretro/minivmac
 msgctxt "game_options"
@@ -16338,10 +17060,20 @@ msgctxt "game_options"
 msgid "How the finished frame is magnified to the window."
 msgstr "완성된 프레임이 창에 맞게 확대되는 방식입니다."
 
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "How the game picture is scaled to the screen."
+msgstr ""
+
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
 msgid "How the game's own GLSL programs run. Applies on restart."
 msgstr "게임 자체 GLSL 프로그램이 실행되는 방식입니다. 재시작 시 적용됩니다."
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "How the picture is scaled to the screen."
+msgstr ""
 
 #. TRANSLATION: melonds
 msgctxt "game_options"
@@ -16353,7 +17085,8 @@ msgctxt "game_options"
 msgid ""
 "How transparent polygons are sorted. Per-pixel is the most accurate and the "
 "slowest."
-msgstr "투명 폴리곤이 정렬되는 방식입니다. 픽셀 단위가 가장 정확하지만 가장 느립니다."
+msgstr ""
+"투명 폴리곤이 정렬되는 방식입니다. 픽셀 단위가 가장 정확하지만 가장 느립니다."
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -16390,7 +17123,7 @@ msgctxt "game_options"
 msgid "Hybrid"
 msgstr "하이브리드"
 
-#. TRANSLATION: libretro/supermodel
+#. TRANSLATION: libretro/supermodel, openraven
 msgctxt "game_options"
 msgid "Hybrid (Default)"
 msgstr "하이브리드 (기본값)"
@@ -16414,6 +17147,13 @@ msgstr "하이브리드 화면 상단"
 msgctxt "game_options"
 msgid "Hybrid Ubershaders"
 msgstr "하이브리드 우버셰이더"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Hybrid shows menus once, missions full screen and 16:9 cutscenes. Side by "
+"side shows both cabinet screens at 32:9."
+msgstr ""
 
 #. TRANSLATION: libretro/pcsx_rearmed
 msgctxt "game_options"
@@ -16495,6 +17235,11 @@ msgctxt "game_options"
 msgid "INITIAL RAM VALUE"
 msgstr "초기 RAM 값"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "INPUT DELAY"
+msgstr ""
+
 #. TRANSLATION: libretro/mame078plus
 msgctxt "game_options"
 msgid "INPUT INTERFACE"
@@ -16515,7 +17260,7 @@ msgctxt "game_options"
 msgid "INTEGER SCALE FACTOR"
 msgstr "정수 배율"
 
-#. TRANSLATION: armsx2, dsperate, melonds, nanoboyadvance, pcsx2, ...
+#. TRANSLATION: armsx2, dsperate, gaelco-loader, melonds, nanoboyadvance, ...
 msgctxt "game_options"
 msgid "INTEGER SCALING"
 msgstr "정수 스케일링"
@@ -16604,6 +17349,11 @@ msgstr "포스 피드백 반전"
 msgctxt "game_options"
 msgid "INVERT MOUSE Y-AXIS"
 msgstr "마우스 Y축 반전"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "INVERT STICK Y"
+msgstr ""
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -16809,7 +17559,10 @@ msgid ""
 "Indy 500, Touring Car, Over Rev and Super GT 24h. Drive board motor power, "
 "out of 63, below which the wheel feels no force. Raise it if small forces "
 "buzz."
-msgstr "Indy 500, Touring Car, Over Rev, Super GT 24h. 드라이브 보드 모터 출력(63 중)으로, 이 값 미만에서는 휠에 힘이 느껴지지 않습니다. 작은 힘에서 떨림이 있으면 높이세요."
+msgstr ""
+"Indy 500, Touring Car, Over Rev, Super GT 24h. 드라이브 보드 모터 출력(63 중)"
+"으로, 이 값 미만에서는 휠에 힘이 느껴지지 않습니다. 작은 힘에서 떨림이 있으"
+"면 높이세요."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -16817,7 +17570,9 @@ msgid ""
 "Indy 500, Touring Car, Over Rev and Super GT 24h. Drive board motor power, "
 "out of 63, that gives the wheel's full force. Lower it for stronger forces "
 "sooner."
-msgstr "Indy 500, Touring Car, Over Rev, Super GT 24h. 휠에 최대 힘을 주는 드라이브 보드 모터 출력(63 중)입니다. 더 일찍 강한 힘을 받으려면 낮추세요."
+msgstr ""
+"Indy 500, Touring Car, Over Rev, Super GT 24h. 휠에 최대 힘을 주는 드라이브 "
+"보드 모터 출력(63 중)입니다. 더 일찍 강한 힘을 받으려면 낮추세요."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -16892,6 +17647,11 @@ msgctxt "game_options"
 msgid "Integer Scale"
 msgstr "정수 스케일"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Intel"
+msgstr ""
+
 #. TRANSLATION: libretro/fmsx, ymir
 msgctxt "game_options"
 msgid "Interlaced"
@@ -16907,7 +17667,9 @@ msgctxt "game_options"
 msgid ""
 "Internal 3D render scale. OpenGL/Vulkan only, ignored on Software. Reduced "
 "automatically if the GPU can't render that size."
-msgstr "내부 3D 렌더 배율입니다. OpenGL/Vulkan 전용이며 소프트웨어에서는 무시됩니다. GPU가 해당 크기를 렌더링할 수 없으면 자동으로 낮아집니다."
+msgstr ""
+"내부 3D 렌더 배율입니다. OpenGL/Vulkan 전용이며 소프트웨어에서는 무시됩니다. "
+"GPU가 해당 크기를 렌더링할 수 없으면 자동으로 낮아집니다."
 
 #. TRANSLATION: libretro/eduke32
 msgctxt "game_options"
@@ -16933,6 +17695,18 @@ msgstr "내부 비디오 배율입니다."
 msgctxt "game_options"
 msgid "International"
 msgstr "국제"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Interpolate (Default)"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Interpolate gives the best picture with about one frame more lag. "
+"Extrapolate adds no lag."
+msgstr ""
 
 #. TRANSLATION: duckstation
 msgctxt "game_options"
@@ -17048,7 +17822,7 @@ msgctxt "game_options"
 msgid "JCUKEN"
 msgstr ""
 
-#. TRANSLATION: duckstation
+#. TRANSLATION: arcadeduck, duckstation
 msgctxt "game_options"
 msgid "JINC2 (Slow)"
 msgstr "JINC2 (느림)"
@@ -17192,6 +17966,18 @@ msgstr "일본어"
 msgctxt "game_options"
 msgid "Japanese [Shift-JIS]"
 msgstr "일본어 [시프트-JIS]"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Join"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Join only. The host's home network or internet address, e.g. 192.168.1.20 or "
+"203.0.113.5:27501."
+msgstr ""
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -17402,7 +18188,8 @@ msgstr "Palm 시계를 호스트와 동기화합니다. 재시작 시 적용됩�
 msgctxt "game_options"
 msgid ""
 "Keep the pixels sharp when scaling the screen, instead of smoothing them."
-msgstr "화면 크기를 조절할 때 픽셀을 부드럽게 처리하지 않고 선명하게 유지합니다."
+msgstr ""
+"화면 크기를 조절할 때 픽셀을 부드럽게 처리하지 않고 선명하게 유지합니다."
 
 #. TRANSLATION: cannonball
 msgctxt "game_options"
@@ -17414,6 +18201,11 @@ msgctxt "game_options"
 msgid ""
 "Keeps reflections at full strength instead of fading them with distance."
 msgstr "거리에 따라 반사가 흐려지지 않고 최대 강도로 유지됩니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Keeps the correct proportions on any screen shape."
+msgstr ""
 
 #. TRANSLATION: libretro/fuse
 msgctxt "game_options"
@@ -17499,6 +18291,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "Koalapad"
 msgstr "코알라패드"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "Konami Capture Eye"
+msgstr ""
 
 #. TRANSLATION: libretro/snes9x, libretro/snes9x_next
 msgctxt "game_options"
@@ -17629,6 +18426,21 @@ msgctxt "game_options"
 msgid "L/R + L2/R2"
 msgstr ""
 
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "L1 + R1 + L3 + R3"
+msgstr ""
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "L1 + R1 + Select"
+msgstr ""
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "L1 + R1 + Start"
+msgstr ""
+
 #. TRANSLATION: libretro/ep128emu, libretro/zesarpcw
 msgctxt "game_options"
 msgid "L2"
@@ -17643,6 +18455,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "L3 (Default)"
 msgstr "L3 (기본값)"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "L3 + R3"
+msgstr ""
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -17794,7 +18611,7 @@ msgctxt "game_options"
 msgid "LIGHT FLARES"
 msgstr "라이트 플레어"
 
-#. TRANSLATION: duckstation, flycast, hypseus-singe, libretro/beetle-saturn, libretro/fbneo, ...
+#. TRANSLATION: arcadeduck, duckstation, flycast, hypseus-singe, libretro/beetle-saturn, ...
 msgctxt "game_options"
 msgid "LIGHT GUN"
 msgstr "라이트 건"
@@ -17859,10 +18676,20 @@ msgctxt "game_options"
 msgid "LINK CABINETS"
 msgstr "캐비닛 연결"
 
+#. TRANSLATION: libretro/gearsystem
+msgctxt "game_options"
+msgid "LINK CABLE AUDIO"
+msgstr ""
+
 #. TRANSLATION: libretro/gpsp
 msgctxt "game_options"
 msgid "LINK CABLE CONNECTIVITY"
 msgstr "링크 케이블 연결"
+
+#. TRANSLATION: libretro/gearsystem
+msgctxt "game_options"
+msgid "LINK CABLE SCREEN PLACEMENT"
+msgstr ""
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
@@ -17898,7 +18725,8 @@ msgstr "LLVM 리컴파일러 (기본값)"
 msgctxt "game_options"
 msgid ""
 "LLVM is fastest; use the Interpreter setting if there are stability issues."
-msgstr "LLVM이 가장 빠릅니다. 안정성 문제가 있으면 인터프리터 설정을 사용하세요."
+msgstr ""
+"LLVM이 가장 빠릅니다. 안정성 문제가 있으면 인터프리터 설정을 사용하세요."
 
 #. TRANSLATION: azahar, dolphin, duckstation, libretro/mesen, mupen64plus, ...
 msgctxt "game_options"
@@ -17914,6 +18742,11 @@ msgstr "MSXDOS2.ROM 로드"
 msgctxt "game_options"
 msgid "LOADING SPEED"
 msgstr "로딩 속도"
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "LOCK TO THE LAUNCHED GAME"
+msgstr ""
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -18005,7 +18838,8 @@ msgctxt "game_options"
 msgid ""
 "Language reported to the games. It has to be one the installed device "
 "firmware ships."
-msgstr "게임에 보고되는 언어입니다. 설치된 장치 펌웨어에 포함된 언어여야 합니다."
+msgstr ""
+"게임에 보고되는 언어입니다. 설치된 장치 펌웨어에 포함된 언어여야 합니다."
 
 #. TRANSLATION: azahar
 msgctxt "game_options"
@@ -18122,7 +18956,9 @@ msgctxt "game_options"
 msgid ""
 "Left alone the game fills the display. A fixed ratio crops or pillarboxes to "
 "that shape instead."
-msgstr "그대로 두면 게임이 화면을 가득 채웁니다. 고정 비율을 지정하면 해당 비율에 맞게 잘라내거나 좌우에 여백이 생깁니다."
+msgstr ""
+"그대로 두면 게임이 화면을 가득 채웁니다. 고정 비율을 지정하면 해당 비율에 맞"
+"게 잘라내거나 좌우에 여백이 생깁니다."
 
 #. TRANSLATION: vpinball.keys
 msgctxt "keys_files"
@@ -18147,7 +18983,8 @@ msgstr "왼쪽 스틱"
 #. TRANSLATION: libretro/amiberry
 msgctxt "game_options"
 msgid "Left stick moves the port 1 mouse, L/R act as mouse buttons."
-msgstr "왼쪽 스틱으로 포트 1 마우스를 움직이고, L/R은 마우스 버튼으로 동작합니다."
+msgstr ""
+"왼쪽 스틱으로 포트 1 마우스를 움직이고, L/R은 마우스 버튼으로 동작합니다."
 
 #. TRANSLATION: azahar, libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -18294,7 +19131,9 @@ msgctxt "game_options"
 msgid ""
 "Limiting to 1 or 2 threads can fix audio stuttering on lower core count "
 "CPUs. Leave on Auto (0) if slowdown occurs."
-msgstr "스레드를 1개 또는 2개로 제한하면 코어 수가 적은 CPU에서 오디오 끊김을 해결할 수 있습니다. 속도 저하가 발생하면 자동(0)으로 두세요."
+msgstr ""
+"스레드를 1개 또는 2개로 제한하면 코어 수가 적은 CPU에서 오디오 끊김을 해결할 "
+"수 있습니다. 속도 저하가 발생하면 자동(0)으로 두세요."
 
 #. TRANSLATION: libretro/melondsds, libretro/noods, libretro/quicknes, libretro/vitaquake2, nanoboyadvance, ...
 msgctxt "game_options"
@@ -18351,7 +19190,9 @@ msgctxt "game_options"
 msgid ""
 "Link up to 4 cabinets (Ollie King, OutRun 2, OutRun 2 SP, Maximum Tune 1 & "
 "2). Needs ver1305.bin in bios/chihiro."
-msgstr "최대 4대의 캐비닛을 연결합니다 (Ollie King, OutRun 2, OutRun 2 SP, Maximum Tune 1 & 2). bios/chihiro에 ver1305.bin이 필요합니다."
+msgstr ""
+"최대 4대의 캐비닛을 연결합니다 (Ollie King, OutRun 2, OutRun 2 SP, Maximum "
+"Tune 1 & 2). bios/chihiro에 ver1305.bin이 필요합니다."
 
 #. TRANSLATION: libretro/zc210
 msgctxt "game_options"
@@ -18367,7 +19208,8 @@ msgstr "리투아니아"
 msgctxt "game_options"
 msgid ""
 "Load .patch cheat files from the pcsx2/cheats folder for the running game."
-msgstr "실행 중인 게임에 대해 pcsx2/cheats 폴더의 .patch 치트 파일을 불러옵니다."
+msgstr ""
+"실행 중인 게임에 대해 pcsx2/cheats 폴더의 .patch 치트 파일을 불러옵니다."
 
 #. TRANSLATION: libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -18401,7 +19243,10 @@ msgid ""
 "Local LAN multiplayer without internet. Host: this machine runs the Ad-Hoc "
 "server. Other machines set ADHOC SERVER to Manual and enter the host IP in "
 "PPSSPP."
-msgstr "인터넷 없이 로컬 LAN 멀티플레이를 합니다. 호스트: 이 기기에서 애드혹 서버를 실행합니다. 다른 기기는 ADHOC SERVER를 수동으로 설정하고 PPSSPP에 호스트 IP를 입력합니다."
+msgstr ""
+"인터넷 없이 로컬 LAN 멀티플레이를 합니다. 호스트: 이 기기에서 애드혹 서버를 "
+"실행합니다. 다른 기기는 ADHOC SERVER를 수동으로 설정하고 PPSSPP에 호스트 IP"
+"를 입력합니다."
 
 #. TRANSLATION: xemu
 msgctxt "game_options"
@@ -18507,6 +19352,11 @@ msgctxt "game_options"
 msgid "Lower"
 msgstr "더 낮음"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Lower quality adds colour bleed and noise. Needs the RF filter."
+msgstr ""
+
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
 msgid "Lower values produce a softer image."
@@ -18605,6 +19455,11 @@ msgstr "기기 모델"
 msgctxt "game_options"
 msgid "MACHINE TYPE"
 msgstr "기기 유형"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "MACHINES"
+msgstr ""
 
 #. TRANSLATION: libretro/fmsx
 msgctxt "game_options"
@@ -18931,6 +19786,11 @@ msgctxt "game_options"
 msgid "MONITOR WIDTH"
 msgstr "모니터 너비"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "MOUSE AIM"
+msgstr ""
+
 #. TRANSLATION: dolphin
 msgctxt "game_options"
 msgid "MOUSE AS WIIMOTE POINTER"
@@ -19096,7 +19956,7 @@ msgctxt "game_options"
 msgid "MULTISCREENS"
 msgstr "멀티스크린"
 
-#. TRANSLATION: armsx2, libretro/kronos, libretro/mednafen_psx, libretro/pcsx_rearmed, libretro/supafaust, ...
+#. TRANSLATION: armsx2, libretro/kronos, libretro/mednafen_psx, libretro/pcsx2, libretro/pcsx_rearmed, ...
 msgctxt "game_options"
 msgid "MULTITAP"
 msgstr "멀티탭"
@@ -19337,14 +20197,19 @@ msgid ""
 "Manually interpolates pixel shader inputs to exactly match guest hardware. "
 "Fixes noise/flicker artifacts in games like Perfect Dark and Tenchu Z. "
 "Requires barycentric shader support."
-msgstr "게스트 하드웨어와 정확히 일치하도록 픽셀 셰이더 입력을 수동으로 보간합니다. Perfect Dark, Tenchu Z 같은 게임의 노이즈/깜빡임 현상을 수정합니다. 무게중심 셰이더 지원이 필요합니다."
+msgstr ""
+"게스트 하드웨어와 정확히 일치하도록 픽셀 셰이더 입력을 수동으로 보간합니다. "
+"Perfect Dark, Tenchu Z 같은 게임의 노이즈/깜빡임 현상을 수정합니다. 무게중심 "
+"셰이더 지원이 필요합니다."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid ""
 "Manually set a framerate cap. Set to 0 to disable. Should match your monitor "
 "refresh rate when VSync is enabled."
-msgstr "프레임 속도 상한을 수동으로 설정합니다. 0으로 설정하면 비활성화됩니다. VSync를 사용할 때는 모니터 주사율과 일치해야 합니다."
+msgstr ""
+"프레임 속도 상한을 수동으로 설정합니다. 0으로 설정하면 비활성화됩니다. VSync"
+"를 사용할 때는 모니터 주사율과 일치해야 합니다."
 
 #. TRANSLATION: libretro/dosbox_pure
 msgctxt "game_options"
@@ -19364,7 +20229,8 @@ msgstr "컨트롤러 입력을 라이트 건 입력에 매핑합니다."
 #. TRANSLATION: libretro/prosystem
 msgctxt "game_options"
 msgid "Map player 2 joystick to the player 1 right stick (e.g. Robotron)."
-msgstr "플레이어 2 조이스틱을 플레이어 1의 오른쪽 스틱에 매핑합니다 (예: Robotron)."
+msgstr ""
+"플레이어 2 조이스틱을 플레이어 1의 오른쪽 스틱에 매핑합니다 (예: Robotron)."
 
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
@@ -19416,7 +20282,9 @@ msgctxt "game_options"
 msgid ""
 "Master network switch. When Off, no network settings are applied regardless "
 "of other options."
-msgstr "네트워크 마스터 스위치입니다. 끄기로 설정하면 다른 옵션과 관계없이 네트워크 설정이 적용되지 않습니다."
+msgstr ""
+"네트워크 마스터 스위치입니다. 끄기로 설정하면 다른 옵션과 관계없이 네트워크 "
+"설정이 적용되지 않습니다."
 
 #. TRANSLATION: duckstation
 msgctxt "game_options"
@@ -19433,14 +20301,15 @@ msgctxt "game_options"
 msgid ""
 "Match the colours to the way the console's video output looks on a real "
 "display."
-msgstr "콘솔의 비디오 출력이 실제 디스플레이에서 보이는 방식에 맞게 색상을 맞춥니다."
+msgstr ""
+"콘솔의 비디오 출력이 실제 디스플레이에서 보이는 방식에 맞게 색상을 맞춥니다."
 
 #. TRANSLATION: libretro/mame, mame, xroar
 msgctxt "game_options"
 msgid "Matra & Hachette Alice"
 msgstr "마트라 & 아셰트 앨리스"
 
-#. TRANSLATION: dosbox, libretro/pocketsnes, openmohaa
+#. TRANSLATION: dosbox, libretro/pocketsnes, openmohaa, openraven
 msgctxt "game_options"
 msgid "Max"
 msgstr "최대"
@@ -19470,7 +20339,7 @@ msgctxt "game_options"
 msgid "Max Saving"
 msgstr "최대 절전"
 
-#. TRANSLATION: libretro/anygm, libretro/armsx2, libretro/pcsx2
+#. TRANSLATION: libretro/anygm, libretro/armsx2, libretro/cap32, libretro/pcsx2
 msgctxt "game_options"
 msgid "Maximum"
 msgstr "최대"
@@ -19553,7 +20422,9 @@ msgctxt "game_options"
 msgid ""
 "May fix missing or incorrect graphics in some games at a small performance "
 "cost."
-msgstr "약간의 성능 비용으로 일부 게임에서 누락되었거나 잘못된 그래픽을 수정할 수 있습니다."
+msgstr ""
+"약간의 성능 비용으로 일부 게임에서 누락되었거나 잘못된 그래픽을 수정할 수 있"
+"습니다."
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -19573,7 +20444,8 @@ msgctxt "game_options"
 msgid ""
 "May provide performance gains on CPUs with low core counts at the expense of "
 "possible broken timings."
-msgstr "코어 수가 적은 CPU에서 성능이 향상될 수 있지만 타이밍이 깨질 수 있습니다."
+msgstr ""
+"코어 수가 적은 CPU에서 성능이 향상될 수 있지만 타이밍이 깨질 수 있습니다."
 
 #. TRANSLATION: duckstation
 msgctxt "game_options"
@@ -19600,7 +20472,7 @@ msgctxt "game_options"
 msgid "Medium (60)"
 msgstr "중간 (60)"
 
-#. TRANSLATION: keisho
+#. TRANSLATION: keisho, openraven
 msgctxt "game_options"
 msgid "Medium (Default)"
 msgstr "중간 (기본값)"
@@ -19650,7 +20522,9 @@ msgctxt "game_options"
 msgid ""
 "Mega and Giga modes may improve performance on powerful CPUs. Use Safe for "
 "maximum compatibility."
-msgstr "메가 및 기가 모드는 고성능 CPU에서 성능을 향상시킬 수 있습니다. 최대 호환성을 위해서는 안전 모드를 사용하세요."
+msgstr ""
+"메가 및 기가 모드는 고성능 CPU에서 성능을 향상시킬 수 있습니다. 최대 호환성"
+"을 위해서는 안전 모드를 사용하세요."
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded, libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -19687,14 +20561,18 @@ msgctxt "game_options"
 msgid ""
 "Memory kept for rewinding when Rewind is on. More goes further back. Auto is "
 "128 MB, about 35 seconds."
-msgstr "되감기가 켜져 있을 때 되감기용으로 확보하는 메모리입니다. 많을수록 더 멀리 되감을 수 있습니다. 자동은 128 MB로 약 35초입니다."
+msgstr ""
+"되감기가 켜져 있을 때 되감기용으로 확보하는 메모리입니다. 많을수록 더 멀리 되"
+"감을 수 있습니다. 자동은 128 MB로 약 35초입니다."
 
 #. TRANSLATION: vita3k
 msgctxt "game_options"
 msgid ""
 "Memory mapping improves Vulkan performance. Reduces memory usage and fixes "
 "many graphical issues. However, it may be unstable on some GPUs."
-msgstr "메모리 매핑은 Vulkan 성능을 향상시킵니다. 메모리 사용량을 줄이고 많은 그래픽 문제를 해결합니다. 하지만 일부 GPU에서는 불안정할 수 있습니다."
+msgstr ""
+"메모리 매핑은 Vulkan 성능을 향상시킵니다. 메모리 사용량을 줄이고 많은 그래픽 "
+"문제를 해결합니다. 하지만 일부 GPU에서는 불안정할 수 있습니다."
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded
 msgctxt "game_options"
@@ -19781,7 +20659,9 @@ msgctxt "game_options"
 msgid ""
 "Mini Deluxe has no second sound board, so the sound is simpler and the "
 "controller rumbles with the main sound."
-msgstr "Mini Deluxe에는 두 번째 사운드 보드가 없어 사운드가 더 단순하며 컨트롤러가 메인 사운드에 맞춰 진동합니다."
+msgstr ""
+"Mini Deluxe에는 두 번째 사운드 보드가 없어 사운드가 더 단순하며 컨트롤러가 메"
+"인 사운드에 맞춰 진동합니다."
 
 #. TRANSLATION: fallout1-ce, fallout2-ce
 msgctxt "game_options"
@@ -19825,7 +20705,9 @@ msgid ""
 "Model 1 and 2 only. The hardware draws see-through surfaces as a "
 "checkerboard. Blended draws the 50% see-through it's trying to achieve. "
 "OpenGL/Vulkan only."
-msgstr "Model 1 및 2 전용입니다. 하드웨어는 투명 표면을 체커보드로 그립니다. 블렌딩은 의도된 50% 투명도로 그립니다. OpenGL/Vulkan 전용입니다."
+msgstr ""
+"Model 1 및 2 전용입니다. 하드웨어는 투명 표면을 체커보드로 그립니다. 블렌딩"
+"은 의도된 50% 투명도로 그립니다. OpenGL/Vulkan 전용입니다."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -19833,7 +20715,9 @@ msgid ""
 "Model 1 and 2 only. The operator's force setting on the drive board's DIP "
 "switches. 0 is how the boards leave the factory, 7 is the most force a "
 "cabinet can have."
-msgstr "Model 1 및 2 전용입니다. 드라이브 보드 DIP 스위치의 운영자 포스 설정입니다. 0은 공장 출고 상태이고, 7은 캐비닛이 가질 수 있는 최대 포스입니다."
+msgstr ""
+"Model 1 및 2 전용입니다. 드라이브 보드 DIP 스위치의 운영자 포스 설정입니다. 0"
+"은 공장 출고 상태이고, 7은 캐비닛이 가질 수 있는 최대 포스입니다."
 
 #. TRANSLATION: libretro/blastem
 msgctxt "game_options"
@@ -19845,7 +20729,9 @@ msgctxt "game_options"
 msgid ""
 "Model 3 games built for four speakers play their rear pair on the rear "
 "channels. Needs a 4-channel audio output."
-msgstr "4개 스피커용으로 만들어진 Model 3 게임은 후방 스피커 쌍을 후방 채널로 재생합니다. 4채널 오디오 출력이 필요합니다."
+msgstr ""
+"4개 스피커용으로 만들어진 Model 3 게임은 후방 스피커 쌍을 후방 채널로 재생합"
+"니다. 4채널 오디오 출력이 필요합니다."
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -19881,7 +20767,9 @@ msgstr "에뮬레이트 된 애플 II의 모델."
 msgctxt "game_options"
 msgid ""
 "Model used when auto detection picks a Super Game Boy. Applies on restart."
-msgstr "자동 감지에서 Super Game Boy를 선택할 때 사용하는 모델입니다. 재시작 시 적용됩니다."
+msgstr ""
+"자동 감지에서 Super Game Boy를 선택할 때 사용하는 모델입니다. 재시작 시 적용"
+"됩니다."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -19979,7 +20867,10 @@ msgid ""
 "Most games run as fast as the screen refreshes. N-Gage games are usually "
 "made for 30 fps or less; at 60 they run too fast. Saved in the game's EKA2L1 "
 "settings."
-msgstr "대부분의 게임은 화면 주사율만큼 빠르게 실행됩니다. N-Gage 게임은 보통 30 fps 이하용으로 만들어져 60에서는 너무 빠르게 실행됩니다. 게임의 EKA2L1 설정에 저장됩니다."
+msgstr ""
+"대부분의 게임은 화면 주사율만큼 빠르게 실행됩니다. N-Gage 게임은 보통 30 fps "
+"이하용으로 만들어져 60에서는 너무 빠르게 실행됩니다. 게임의 EKA2L1 설정에 저"
+"장됩니다."
 
 #. TRANSLATION: libretro/vice_x128, libretro/vice_x64, libretro/vice_x64sc, libretro/vice_xplus4, libretro/vice_xscpu64, ...
 msgctxt "game_options"
@@ -20156,6 +21047,13 @@ msgctxt "keys_files"
 msgid "Move right"
 msgstr "오른쪽으로 이동"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Move the crosshair with the stick like a cursor, or point it straight at the "
+"stick's position on screen."
+msgstr ""
+
 #. TRANSLATION: dolphin
 msgctxt "game_options"
 msgid "Moves South to West, West to North, etc. Standard controller type only."
@@ -20193,19 +21091,25 @@ msgctxt "game_options"
 msgid ""
 "Multi-threaded pad handler processes inputs on a dedicated worker thread to "
 "reduce input lag."
-msgstr "멀티스레드 패드 핸들러는 입력 지연을 줄이기 위해 전용 작업 스레드에서 입력을 처리합니다."
+msgstr ""
+"멀티스레드 패드 핸들러는 입력 지연을 줄이기 위해 전용 작업 스레드에서 입력을 "
+"처리합니다."
 
 #. TRANSLATION: opengoal
 msgctxt "game_options"
 msgid "Multisample anti-aliasing. Costs fill rate, so drop it on weaker GPUs."
-msgstr "멀티샘플 안티에일리어싱입니다. 필레이트를 소모하므로 성능이 낮은 GPU에서는 낮추세요."
+msgstr ""
+"멀티샘플 안티에일리어싱입니다. 필레이트를 소모하므로 성능이 낮은 GPU에서는 낮"
+"추세요."
 
 #. TRANSLATION: vpinball
 msgctxt "game_options"
 msgid ""
 "Multisample anti-aliasing. Reduces geometry aliasing at the cost of "
 "performance and GPU memory."
-msgstr "멀티샘플 안티에일리어싱입니다. 성능과 GPU 메모리를 희생하여 지오메트리 에일리어싱을 줄입니다."
+msgstr ""
+"멀티샘플 안티에일리어싱입니다. 성능과 GPU 메모리를 희생하여 지오메트리 에일리"
+"어싱을 줄입니다."
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -20535,6 +21439,11 @@ msgstr ""
 "NVAPI는 엔비디아 GPU에 직접 접속할 수 있게 해주는 엔비디아의 핵심 소프트웨어"
 "입니다."
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "NVIDIA"
+msgstr ""
+
 #. TRANSLATION: libretro/opera, libretro/zcdi
 msgctxt "game_options"
 msgid "NVRAM STORAGE"
@@ -20560,6 +21469,11 @@ msgctxt "game_options"
 msgid "Name the speaker alongside each subtitle."
 msgstr "각 자막과 함께 화자 이름을 표시합니다."
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Narrower"
+msgstr ""
+
 #. TRANSLATION: xemu
 msgctxt "game_options"
 msgid ""
@@ -20569,17 +21483,22 @@ msgstr ""
 "Nat은 xemu 장치에서 인터넷에 접속합니다. 시스템 링크용 UDP입니다. 기본값 (자"
 "동)은 네트워크 접속을 비활성화합니다."
 
-#. TRANSLATION: wine, xemu, xemu-chihiro, yabasanshiro
+#. TRANSLATION: gaelco-loader, wine, xemu, xemu-chihiro, yabasanshiro, ...
 msgctxt "game_options"
 msgid "Native"
 msgstr "원본"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Native (100%)"
+msgstr ""
 
 #. TRANSLATION: ryujinx
 msgctxt "game_options"
 msgid "Native (720p/1080p)"
 msgstr "원본 (720p/1080p)"
 
-#. TRANSLATION: libretro/mame, xenia-edge
+#. TRANSLATION: libretro/mame
 msgctxt "game_options"
 msgid "Native (Default)"
 msgstr "원본 (기본값)"
@@ -20588,6 +21507,11 @@ msgstr "원본 (기본값)"
 msgctxt "game_options"
 msgid "Native (PS2)(Default)"
 msgstr "원본 (PS2)(기본)"
+
+#. TRANSLATION: xenia-edge
+msgctxt "game_options"
+msgid "Native 1280x720 (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -20614,7 +21538,7 @@ msgctxt "game_options"
 msgid "NeGcon (Rumble)"
 msgstr "네지콘 (진동)"
 
-#. TRANSLATION: armsx2, f2bgl, keisho, libretro/armsx2, libretro/melondsds, ...
+#. TRANSLATION: armsx2, f2bgl, gaelco-loader, keisho, libretro/armsx2, ...
 msgctxt "game_options"
 msgid "Nearest"
 msgstr "최근접"
@@ -20639,10 +21563,20 @@ msgctxt "game_options"
 msgid "Nearest pixel sampling"
 msgstr "최근접 픽셀 샘플링"
 
-#. TRANSLATION: duckstation
+#. TRANSLATION: arcadeduck, duckstation
 msgctxt "game_options"
 msgid "Nearest-Neighbor"
 msgstr "최근접 이웃"
+
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "Nearest-Neighbor (Default)"
+msgstr ""
+
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "Nearest-Neighbor (Integer)"
+msgstr ""
 
 #. TRANSLATION: armsx2, pcsx2
 msgctxt "game_options"
@@ -20673,7 +21607,9 @@ msgctxt "game_options"
 msgid ""
 "Needs the system HDR option on. Not available with the h264 codec. Moonlight "
 "Qt only."
-msgstr "시스템 HDR 옵션이 켜져 있어야 합니다. h264 코덱에서는 사용할 수 없습니다. Moonlight Qt 전용입니다."
+msgstr ""
+"시스템 HDR 옵션이 켜져 있어야 합니다. h264 코덱에서는 사용할 수 없습니다. "
+"Moonlight Qt 전용입니다."
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -21040,7 +21976,9 @@ msgctxt "game_options"
 msgid ""
 "Number of threads dedicated to compiling shaders in the background. 0 uses "
 "automatic detection."
-msgstr "백그라운드에서 셰이더 컴파일에 할당하는 스레드 수입니다. 0이면 자동 감지를 사용합니다."
+msgstr ""
+"백그라운드에서 셰이더 컴파일에 할당하는 스레드 수입니다. 0이면 자동 감지를 사"
+"용합니다."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -21112,6 +22050,11 @@ msgctxt "game_options"
 msgid "ON-SCREEN STATUS LINE"
 msgstr "화면 상태 표시줄"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "ONLINE CO-OP"
+msgstr ""
+
 #. TRANSLATION: libretro/freeintv
 msgctxt "game_options"
 msgid "ONSCREEN KEYPAD OVERLAYS"
@@ -21121,6 +22064,11 @@ msgstr "화면 키패드 오버레이"
 msgctxt "game_options"
 msgid "OPTIMAL FRAME PACING"
 msgstr "최적의 프레임 페이싱"
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "ORIGINAL FEATURES MODE"
+msgstr ""
 
 #. TRANSLATION: linuxloader
 msgctxt "game_options"
@@ -21262,7 +22210,7 @@ msgctxt "game_options"
 msgid "October"
 msgstr "10월"
 
-#. TRANSLATION: armsx2, awgl, azahar, cannonball, cemu, ...
+#. TRANSLATION: arcadeduck, armsx2, awgl, azahar, cannonball, ...
 msgctxt "game_options"
 msgid "Off"
 msgstr "끄기"
@@ -21272,7 +22220,7 @@ msgctxt "game_options"
 msgid "Off (0%)"
 msgstr "끄기 (0%)"
 
-#. TRANSLATION: armsx2, azahar, dsperate, flycast, iortcw, ...
+#. TRANSLATION: armsx2, azahar, dsperate, flycast, gaelco-loader, ...
 msgctxt "game_options"
 msgid "Off (Default)"
 msgstr "끄기 (기본)"
@@ -21307,7 +22255,9 @@ msgctxt "game_options"
 msgid ""
 "Off casts shadows from objects the PS2 could not afford to. Jak II and Jak 3 "
 "only."
-msgstr "끄기로 설정하면 PS2가 처리하지 못했던 물체의 그림자도 표시합니다. Jak II 및 Jak 3 전용입니다."
+msgstr ""
+"끄기로 설정하면 PS2가 처리하지 못했던 물체의 그림자도 표시합니다. Jak II 및 "
+"Jak 3 전용입니다."
 
 #. TRANSLATION: libretro/zesarpcw
 msgctxt "game_options"
@@ -21361,7 +22311,9 @@ msgctxt "game_options"
 msgid ""
 "Offloads RSX draw commands to a secondary thread. Improves performance on "
 "CPUs with 6+ threads."
-msgstr "RSX 그리기 명령을 보조 스레드로 넘깁니다. 스레드가 6개 이상인 CPU에서 성능이 향상됩니다."
+msgstr ""
+"RSX 그리기 명령을 보조 스레드로 넘깁니다. 스레드가 6개 이상인 CPU에서 성능이 "
+"향상됩니다."
 
 #. TRANSLATION: opengoal
 msgctxt "game_options"
@@ -21395,12 +22347,12 @@ msgctxt "game_options"
 msgid "Oman"
 msgstr "오만"
 
-#. TRANSLATION: armsx2, awgl, azahar, cannonball, cemu, ...
+#. TRANSLATION: arcadeduck, armsx2, awgl, azahar, cannonball, ...
 msgctxt "game_options"
 msgid "On"
 msgstr "켜기"
 
-#. TRANSLATION: armsx2, azahar, dsperate, keisho, libretro/anybor, ...
+#. TRANSLATION: arcadeduck, armsx2, azahar, dsperate, gaelco-loader, ...
 msgctxt "game_options"
 msgid "On (Default)"
 msgstr "켜기 (기본)"
@@ -21465,7 +22417,9 @@ msgctxt "game_options"
 msgid ""
 "Only applies when 3D texture filter is set to Anisotropic. Clamped to the "
 "GPU's max."
-msgstr "3D 텍스처 필터가 이방성으로 설정된 경우에만 적용됩니다. GPU의 최대값으로 제한됩니다."
+msgstr ""
+"3D 텍스처 필터가 이방성으로 설정된 경우에만 적용됩니다. GPU의 최대값으로 제한"
+"됩니다."
 
 #. TRANSLATION: libretro/quicknes
 msgctxt "game_options"
@@ -21477,7 +22431,9 @@ msgctxt "game_options"
 msgid ""
 "Only applies when using ParaLLEl-RDP as the chosen RDP Plugin, which is only "
 "available on x86_64."
-msgstr "선택한 RDP 플러그인으로 ParaLLEl-RDP를 사용할 때만 적용되며, x86_64에서만 사용할 수 있습니다."
+msgstr ""
+"선택한 RDP 플러그인으로 ParaLLEl-RDP를 사용할 때만 적용되며, x86_64에서만 사"
+"용할 수 있습니다."
 
 #. TRANSLATION: libretro/bsnes_hd
 msgctxt "game_options"
@@ -21503,7 +22459,14 @@ msgstr "이미지 크기는 정수의 배수로만 늘립니다."
 msgctxt "game_options"
 msgid ""
 "Only looks right under a program that drives it, or with I/O changes off."
-msgstr "이를 구동하는 프로그램에서 사용하거나 I/O 변경을 끈 경우에만 올바르게 표시됩니다."
+msgstr ""
+"이를 구동하는 프로그램에서 사용하거나 I/O 변경을 끈 경우에만 올바르게 표시됩"
+"니다."
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "Only scale by whole-number factors for crisp pixels."
+msgstr ""
 
 #. TRANSLATION: libretro/fceumm
 msgctxt "game_options"
@@ -21556,7 +22519,7 @@ msgctxt "game_options"
 msgid "OpenGL (Compute shader)"
 msgstr "OpenGL (컴퓨트 셰이더)"
 
-#. TRANSLATION: azahar, libretro/vitaquake2, scummvm, uzdoom, xemu-chihiro, ...
+#. TRANSLATION: arcadeduck, azahar, libretro/vitaquake2, scummvm, xemu-chihiro, ...
 msgctxt "game_options"
 msgid "OpenGL (Default)"
 msgstr "OpenGL (기본)"
@@ -21576,6 +22539,11 @@ msgctxt "game_options"
 msgid "OpenGL ES"
 msgstr "OpenGL ES"
 
+#. TRANSLATION: uzdoom
+msgctxt "game_options"
+msgid "OpenGL ES (Default)"
+msgstr ""
+
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
 msgid "OpenGL builds only. Applies on restart."
@@ -21586,7 +22554,9 @@ msgctxt "game_options"
 msgid ""
 "OpenGL is a work in progress and may draw incomplete pictures. Applies on "
 "restart."
-msgstr "OpenGL은 개발 중이며 불완전한 화면이 그려질 수 있습니다. 다시 시작할 때 적용됩니다."
+msgstr ""
+"OpenGL은 개발 중이며 불완전한 화면이 그려질 수 있습니다. 다시 시작할 때 적용"
+"됩니다."
 
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
@@ -21703,12 +22673,16 @@ msgctxt "game_options"
 msgid ""
 "Output rotation independent of xrandr or framebuffer settings. Moonlight "
 "Embedded only."
-msgstr "xrandr 또는 프레임버퍼 설정과 무관한 출력 회전입니다. Moonlight Embedded만 해당합니다."
+msgstr ""
+"xrandr 또는 프레임버퍼 설정과 무관한 출력 회전입니다. Moonlight Embedded만 해"
+"당합니다."
 
 #. TRANSLATION: azahar
 msgctxt "game_options"
 msgid "Overclock emulated 3DS CPU to improve framerates or run 60 FPS mods."
-msgstr "에뮬레이트된 3DS CPU를 오버클럭하여 프레임 속도를 개선하거나 60 FPS 모드를 실행합니다."
+msgstr ""
+"에뮬레이트된 3DS CPU를 오버클럭하여 프레임 속도를 개선하거나 60 FPS 모드를 실"
+"행합니다."
 
 #. TRANSLATION: libretro/snes9x, libretro/snes9x_next
 msgctxt "game_options"
@@ -22195,6 +23169,11 @@ msgctxt "game_options"
 msgid "PHYSICAL KEYBOARD LAYOUT"
 msgstr "물리적 키보드 배열"
 
+#. TRANSLATION: libretro/zesarpcw
+msgctxt "game_options"
+msgid "PHYSICAL KEYBOARD MAPPING"
+msgstr ""
+
 #. TRANSLATION: openjkdf2
 msgctxt "game_options"
 msgid "PICKUP WEAPON"
@@ -22334,6 +23313,11 @@ msgstr "포인터 X 속도"
 msgctxt "game_options"
 msgid "POINTER Y SPEED"
 msgstr "포인터 Y 속도"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "PORT"
+msgstr ""
 
 #. TRANSLATION: libretro/amiberry, libretro/blastem
 msgctxt "game_options"
@@ -22515,7 +23499,9 @@ msgctxt "game_options"
 msgid ""
 "Pace the GPU like the real cabinet instead of running it uncapped. Needs GPU "
 "boost."
-msgstr "GPU를 제한 없이 실행하는 대신 실제 캐비닛처럼 속도를 맞춥니다. GPU 부스트가 필요합니다."
+msgstr ""
+"GPU를 제한 없이 실행하는 대신 실제 캐비닛처럼 속도를 맞춥니다. GPU 부스트가 "
+"필요합니다."
 
 #. TRANSLATION: opengoal
 msgctxt "game_options"
@@ -22532,6 +23518,11 @@ msgstr "패들 컨트롤"
 msgctxt "game_options"
 msgid "Paddle can only be used in port 2."
 msgstr "패들은 포트 2에서만 사용할 수 있습니다."
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Paddle movement"
+msgstr ""
 
 #. TRANSLATION: libretro/vice_x128, libretro/vice_x64, libretro/vice_x64sc, libretro/vice_xplus4, libretro/vice_xscpu64, ...
 msgctxt "game_options"
@@ -22578,6 +23569,11 @@ msgctxt "game_options"
 msgid "Palm m515 / Palm OS 4.1 (Default)"
 msgstr "Palm m515 / Palm OS 4.1 (기본값)"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Pan positional game sounds across the stereo channels."
+msgstr ""
+
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid "Panama"
@@ -22593,7 +23589,9 @@ msgctxt "game_options"
 msgid ""
 "ParaLLEl is only available on x86 and the Raspberry Pi 5, CXD4 on x86_64 and "
 "the Raspberry Pi 5."
-msgstr "ParaLLEl은 x86 및 Raspberry Pi 5에서만, CXD4는 x86_64 및 Raspberry Pi 5에서만 사용할 수 있습니다."
+msgstr ""
+"ParaLLEl은 x86 및 Raspberry Pi 5에서만, CXD4는 x86_64 및 Raspberry Pi 5에서"
+"만 사용할 수 있습니다."
 
 #. TRANSLATION: libretro/mupen64plus-next
 msgctxt "game_options"
@@ -22605,7 +23603,9 @@ msgctxt "game_options"
 msgid ""
 "ParaLLEl-RDP is only available on x86_64. Angrylion is only available on x86 "
 "and the Raspberry Pi 5."
-msgstr "ParaLLEl-RDP는 x86_64에서만 사용할 수 있습니다. Angrylion은 x86 및 Raspberry Pi 5에서만 사용할 수 있습니다."
+msgstr ""
+"ParaLLEl-RDP는 x86_64에서만 사용할 수 있습니다. Angrylion은 x86 및 Raspberry "
+"Pi 5에서만 사용할 수 있습니다."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -22622,7 +23622,9 @@ msgctxt "game_options"
 msgid ""
 "Part of the host texture memory budget (in megabytes) reserved for render-to-"
 "texture targets."
-msgstr "호스트 텍스처 메모리 예산 중 텍스처 렌더링 대상용으로 예약된 부분(메가바이트)입니다."
+msgstr ""
+"호스트 텍스처 메모리 예산 중 텍스처 렌더링 대상용으로 예약된 부분(메가바이트)"
+"입니다."
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
 msgctxt "game_options"
@@ -22632,7 +23634,8 @@ msgstr "부분적"
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
 msgid "Pass custom cheats argument directly to mupen64plus using --cheats."
-msgstr "--cheats를 사용하여 사용자 지정 치트 인수를 mupen64plus에 직접 전달합니다."
+msgstr ""
+"--cheats를 사용하여 사용자 지정 치트 인수를 mupen64plus에 직접 전달합니다."
 
 #. TRANSLATION: libretro/puae, libretro/puae2021
 msgctxt "game_options"
@@ -22747,7 +23750,9 @@ msgstr "삼각형당 (기본)"
 #. TRANSLATION: libretro/zcdi
 msgctxt "game_options"
 msgid "Per disc save file, or one NVRAM per BIOS shared by every disc."
-msgstr "디스크별 저장 파일 또는 모든 디스크가 공유하는 BIOS별 NVRAM 하나를 사용합니다."
+msgstr ""
+"디스크별 저장 파일 또는 모든 디스크가 공유하는 BIOS별 NVRAM 하나를 사용합니"
+"다."
 
 #. TRANSLATION: flycast
 msgctxt "game_options"
@@ -22794,19 +23799,28 @@ msgctxt "game_options"
 msgid ""
 "Percentage of left stick movement ignored near center. Raise this if you "
 "experience stick drift."
-msgstr "중앙 부근에서 무시되는 왼쪽 스틱 움직임의 비율입니다. 스틱 드리프트가 발생하면 값을 높이세요."
+msgstr ""
+"중앙 부근에서 무시되는 왼쪽 스틱 움직임의 비율입니다. 스틱 드리프트가 발생하"
+"면 값을 높이세요."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid ""
 "Percentage of right stick movement ignored near center. Raise this if you "
 "experience stick drift."
-msgstr "중앙 부근에서 무시되는 오른쪽 스틱 움직임의 비율입니다. 스틱 드리프트가 발생하면 값을 높이세요."
+msgstr ""
+"중앙 부근에서 무시되는 오른쪽 스틱 움직임의 비율입니다. 스틱 드리프트가 발생"
+"하면 값을 높이세요."
 
 #. TRANSLATION: libretro/anygm, shared
 msgctxt "game_options"
 msgid "Performance"
 msgstr "성능"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Performance (50%)"
+msgstr ""
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -22843,6 +23857,14 @@ msgctxt "game_options"
 msgid "Picks the BIOS (cdi200.rom NTSC, cdi220b.rom PAL) and frame timing."
 msgstr "BIOS(cdi200.rom NTSC, cdi220b.rom PAL)와 프레임 타이밍을 선택합니다."
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Picture height sent to friends. The width follows the screen's shape, never "
+"above the game's own size. Higher needs a higher stream quality and a faster "
+"upload."
+msgstr ""
+
 #. TRANSLATION: dsperate
 msgctxt "game_options"
 msgid "Picture in picture"
@@ -22853,7 +23875,9 @@ msgctxt "game_options"
 msgid ""
 "Picture of the console around the game, taken from the Android EKA2L1 screen "
 "profile of that name in roms/ngage/EKA2L1/android/profiles."
-msgstr "roms/ngage/EKA2L1/android/profiles에 있는 같은 이름의 Android EKA2L1 화면 프로필에서 가져온, 게임 주위의 콘솔 그림입니다."
+msgstr ""
+"roms/ngage/EKA2L1/android/profiles에 있는 같은 이름의 Android EKA2L1 화면 프"
+"로필에서 가져온, 게임 주위의 콘솔 그림입니다."
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -22900,7 +23924,9 @@ msgctxt "game_options"
 msgid ""
 "Planet Harriers, NASCAR and Star Wars Racer have extra sound for the back of "
 "the cabinet."
-msgstr "Planet Harriers, NASCAR, Star Wars Racer는 캐비닛 뒤쪽용 추가 사운드가 있습니다."
+msgstr ""
+"Planet Harriers, NASCAR, Star Wars Racer는 캐비닛 뒤쪽용 추가 사운드가 있습니"
+"다."
 
 #. TRANSLATION: iortcw
 msgctxt "game_options"
@@ -22912,10 +23938,22 @@ msgctxt "game_options"
 msgid "Play a coin drop sound effect when an insert coin button is pressed"
 msgstr "동전 넣기 버튼을 눌렀을 때 동전 떨어지는 사운드 효과 재생"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid ""
+"Play a sound when firing in the Shooting Game. The original console fires "
+"silently."
+msgstr ""
+
 #. TRANSLATION: hurrican
 msgctxt "game_options"
 msgid "Play custom user level."
 msgstr "사용자 지정 레벨을 플레이합니다."
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Play sounds during the menu previews."
+msgstr ""
 
 #. TRANSLATION: libretro/jumpnbump
 msgctxt "game_options"
@@ -22931,6 +23969,14 @@ msgstr "여러 화면에서 이 게임 재생 (가능한 경우)"
 msgctxt "game_options"
 msgid "Play time for Campus Challenge '92 and PowerFest '94."
 msgstr "Campus Challenge '92 및 PowerFest '94의 플레이 시간입니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Play together over the network, up to 4 machines each with the game. Host "
+"opens a session, Join connects to a host. The F1 menu's Coop tab shows the "
+"address to give your friends."
+msgstr ""
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -22961,6 +24007,13 @@ msgstr "플레이어 1 & 2"
 msgctxt "game_options"
 msgid "Player 1 Only"
 msgstr "플레이어 1만"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Player 1 mouse. Pointer aims where the mouse points, relative moves the aim "
+"like a camera. Off with light guns."
+msgstr ""
 
 #. TRANSLATION: libretro/quicknes
 msgctxt "game_options"
@@ -23017,12 +24070,21 @@ msgctxt "game_options"
 msgid ""
 "Playing the gun games on a gamepad, the crosshair goes where the stick "
 "points and comes back to the centre at rest, instead of moving like a mouse."
-msgstr "게임패드로 건 게임을 플레이할 때, 조준선이 마우스처럼 이동하는 대신 스틱이 가리키는 곳으로 이동하고 놓으면 중앙으로 돌아옵니다."
+msgstr ""
+"게임패드로 건 게임을 플레이할 때, 조준선이 마우스처럼 이동하는 대신 스틱이 가"
+"리키는 곳으로 이동하고 놓으면 중앙으로 돌아옵니다."
 
 #. TRANSLATION: armsx2, pcsx2
 msgctxt "game_options"
 msgid "Playstation 2 wheel type"
 msgstr "플레이스테이션 2 핸들 유형"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid ""
+"Plugs a camera into a free USB port for EyeToy games. Uses the first webcam "
+"and its microphone."
+msgstr ""
 
 #. TRANSLATION: bigpemu
 msgctxt "game_options"
@@ -23049,6 +24111,11 @@ msgctxt "game_options"
 msgid "Pointer"
 msgstr "포인터"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Pointer (Default)"
+msgstr ""
+
 #. TRANSLATION: eden, libretro/anygm, libretro/dosbox_pure, xenia-edge
 msgctxt "game_options"
 msgid "Poland"
@@ -23069,7 +24136,7 @@ msgctxt "game_options"
 msgid "Poll"
 msgstr "폴링"
 
-#. TRANSLATION: libretro/amiberry, libretro/mednafen_psx, libretro/supafaust, libretro/vice_x128, libretro/vice_x64, ...
+#. TRANSLATION: libretro/amiberry, libretro/mednafen_psx, libretro/pcsx2, libretro/supafaust, libretro/vice_x128, ...
 msgctxt "game_options"
 msgid "Port 1"
 msgstr "포트 1"
@@ -23084,7 +24151,7 @@ msgctxt "game_options"
 msgid "Port 1+2"
 msgstr "포트 1+2"
 
-#. TRANSLATION: libretro/amiberry, libretro/mednafen_psx, libretro/supafaust, libretro/vice_x128, libretro/vice_x64, ...
+#. TRANSLATION: libretro/amiberry, libretro/mednafen_psx, libretro/pcsx2, libretro/supafaust, libretro/vice_x128, ...
 msgctxt "game_options"
 msgid "Port 2"
 msgstr "포트 2"
@@ -23094,7 +24161,9 @@ msgctxt "game_options"
 msgid ""
 "Port offset for adhoc connections. Increase if running multiple instances on "
 "the same network."
-msgstr "애드혹 연결의 포트 오프셋입니다. 같은 네트워크에서 여러 인스턴스를 실행하는 경우 값을 높이세요."
+msgstr ""
+"애드혹 연결의 포트 오프셋입니다. 같은 네트워크에서 여러 인스턴스를 실행하는 "
+"경우 값을 높이세요."
 
 #. TRANSLATION: libretro/kronos, libretro/pcsx_rearmed, libretro/yabasanshiro
 msgctxt "game_options"
@@ -23115,6 +24184,11 @@ msgstr "포트2"
 msgctxt "game_options"
 msgid "Portrait"
 msgstr "세로화면"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "Ports 1 and 2"
+msgstr ""
 
 #. TRANSLATION: eden, libretro/anygm, libretro/dosbox_pure, xenia-edge
 msgctxt "game_options"
@@ -23166,7 +24240,9 @@ msgctxt "game_options"
 msgid ""
 "Post-processing filter applied after rendering. CAS adds sharpening only. "
 "FSR upscales from a lower resolution for better performance."
-msgstr "렌더링 후 적용되는 후처리 필터입니다. CAS는 선명도만 높이고, FSR은 더 나은 성능을 위해 낮은 해상도에서 확대합니다."
+msgstr ""
+"렌더링 후 적용되는 후처리 필터입니다. CAS는 선명도만 높이고, FSR은 더 나은 성"
+"능을 위해 낮은 해상도에서 확대합니다."
 
 #. TRANSLATION: libretro/potator
 msgctxt "game_options"
@@ -23251,6 +24327,13 @@ msgstr "N 키를 눌러 '초보자' 또는 '아니요'를 선택"
 msgctxt "keys_files"
 msgid "Press the Y key for 'Yes'"
 msgstr "Y 키를 눌러 '예'를 선택"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid ""
+"Presses the controller's ANALOG button, for games that boot in digital mode "
+"and wait for it."
+msgstr ""
 
 #. TRANSLATION: cannonball
 msgctxt "game_options"
@@ -23431,6 +24514,13 @@ msgctxt "game_options"
 msgid "Push Up to Climb"
 msgstr "위로 밀어 오르기"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Pushing the stick up moves the aim down, flight style. Applies to every "
+"player; the F1 menu sets it per player."
+msgstr ""
+
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
 msgid "QUAD RENDERING"
@@ -23450,6 +24540,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "Qatar"
 msgstr "카타르"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Quality (67%)"
+msgstr ""
 
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
@@ -23490,6 +24585,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "R3 (Default)"
 msgstr "R3 (기본값)"
+
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "RADIKAL BIKERS CABINET"
+msgstr ""
 
 #. TRANSLATION: libretro/vice_x128, libretro/vice_x64, libretro/vice_x64sc
 msgctxt "game_options"
@@ -23586,6 +24686,11 @@ msgctxt "game_options"
 msgid "REAL-TIME CLOCK"
 msgstr "실시간 시계"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "REBOUND BEHAVIOUR"
+msgstr ""
+
 #. TRANSLATION: libretro/pocketsnes
 msgctxt "game_options"
 msgid "REDUCE SLOWDOWN (HACK)"
@@ -23656,7 +24761,7 @@ msgctxt "game_options"
 msgid "RENDER MODE"
 msgstr "렌더 모드"
 
-#. TRANSLATION: cgenius, flycast, yabasanshiro
+#. TRANSLATION: cgenius, flycast, gaelco-loader, yabasanshiro
 msgctxt "game_options"
 msgid "RENDER RESOLUTION"
 msgstr "렌더 해상도"
@@ -23691,7 +24796,7 @@ msgctxt "game_options"
 msgid "RENDERER MODE"
 msgstr "렌더러 모드"
 
-#. TRANSLATION: armsx2, dolphin, duckstation, eden, lichii, ...
+#. TRANSLATION: arcadeduck, armsx2, dolphin, duckstation, eden, ...
 msgctxt "game_options"
 msgid "RENDERING"
 msgstr "렌더링"
@@ -23706,7 +24811,7 @@ msgctxt "game_options"
 msgid "RENDERING MODE"
 msgstr "렌더링 모드"
 
-#. TRANSLATION: armsx2, azahar, dolphin, duckstation, eden, ...
+#. TRANSLATION: arcadeduck, armsx2, azahar, dolphin, duckstation, ...
 msgctxt "game_options"
 msgid "RENDERING RESOLUTION"
 msgstr "렌더링 해상도"
@@ -23770,6 +24875,16 @@ msgstr "되감기 메모리"
 msgctxt "game_options"
 msgid "RF"
 msgstr "RF"
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "RF FILTER"
+msgstr ""
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "RF SIGNAL QUALITY"
+msgstr ""
 
 #. TRANSLATION: libretro/genesisplusgx-wide, libretro/smsplus, libretro/snes9x, libretro/snes9x_next, libretro/stella, ...
 msgctxt "game_options"
@@ -23840,6 +24955,11 @@ msgstr "ROC"
 msgctxt "game_options"
 msgid "ROK"
 msgstr "ROK"
+
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "ROLLING EXTREME CABINET"
+msgstr ""
 
 #. TRANSLATION: libretro/gearsystem, libretro/mame, mame
 msgctxt "game_options"
@@ -23951,6 +25071,11 @@ msgctxt "game_options"
 msgid "RUMBLE EFFECTS"
 msgstr "진동 효과"
 
+#. TRANSLATION: libretro/melondsds
+msgctxt "game_options"
+msgid "RUMBLE INTENSITY"
+msgstr ""
+
 #. TRANSLATION: shared
 msgctxt "game_options"
 msgid "RUMBLE LEVEL"
@@ -23960,6 +25085,11 @@ msgstr "진동 수준"
 msgctxt "game_options"
 msgid "RUMBLE MODE"
 msgstr "진동 모드"
+
+#. TRANSLATION: libretro/melondsds
+msgctxt "game_options"
+msgid "RUMBLE MOTORS"
+msgstr ""
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -24001,6 +25131,11 @@ msgctxt "game_options"
 msgid "Raise it if the sound crackles."
 msgstr ""
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Raises the game's sound above the cabinet's own volume settings."
+msgstr ""
+
 #. TRANSLATION: libretro/blastem, libretro/hatari
 msgctxt "game_options"
 msgid "Random"
@@ -24010,6 +25145,11 @@ msgstr "무작위"
 msgctxt "game_options"
 msgid "Random Values"
 msgstr "무작위 값"
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Random every 15 seconds"
+msgstr ""
 
 #. TRANSLATION: libretro/nestopia
 msgctxt "game_options"
@@ -24024,7 +25164,8 @@ msgstr "CD 이미지를 실제 드라이브보다 빠르게 읽습니다."
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid "Reads color buffer memory into CPU space. Required by some titles."
-msgstr "컬러 버퍼 메모리를 CPU 공간으로 읽어 들입니다. 일부 타이틀에 필요합니다."
+msgstr ""
+"컬러 버퍼 메모리를 CPU 공간으로 읽어 들입니다. 일부 타이틀에 필요합니다."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -24100,7 +25241,9 @@ msgstr "정확도는 떨어지지만 로드 시간을 줄입니다."
 msgctxt "game_options"
 msgid ""
 "Reduce stutter while shaders compile. May cause brief graphical glitches."
-msgstr "셰이더를 컴파일하는 동안 끊김을 줄입니다. 잠깐 그래픽 결함이 생길 수 있습니다."
+msgstr ""
+"셰이더를 컴파일하는 동안 끊김을 줄입니다. 잠깐 그래픽 결함이 생길 수 있습니"
+"다."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -24126,7 +25269,9 @@ msgstr "입력 지연을 줄입니다. 시스템 요구 사양이 매우 높습�
 msgctxt "game_options"
 msgid ""
 "Reduces polygon fighting. Needs PGXP corrections and a hardware renderer."
-msgstr "폴리곤 깜박임(z-fighting)을 줄입니다. PGXP 보정과 하드웨어 렌더러가 필요합니다."
+msgstr ""
+"폴리곤 깜박임(z-fighting)을 줄입니다. PGXP 보정과 하드웨어 렌더러가 필요합니"
+"다."
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -24157,6 +25302,11 @@ msgstr "에뮬레이트할 SNES의 지역/유형입니다."
 msgctxt "game_options"
 msgid "Regular Bilinear"
 msgstr "주기적인 이중선형"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Relative"
+msgstr ""
 
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
@@ -24253,12 +25403,21 @@ msgctxt "game_options"
 msgid "Removes the original object slot limit. Applies on restart."
 msgstr "원래의 오브젝트 슬롯 제한을 제거합니다. 다시 시작할 때 적용됩니다."
 
+#. TRANSLATION: wine
+msgctxt "game_options"
+msgid ""
+"Render 3dfx Glide games with Vulkan. With D7VK on, a 3dfx card is reported "
+"so games like GTA2 offer Glide."
+msgstr ""
+
 #. TRANSLATION: libretro/parallel_n64
 msgctxt "game_options"
 msgid ""
 "Render at a multiple of the N64 resolution. Only applies to the Angrylion "
 "and Parallel plugins. Angrylion stops at 4x."
-msgstr "N64 해상도의 배수로 렌더링합니다. Angrylion 및 Parallel 플러그인에만 적용됩니다. Angrylion은 4배까지만 지원합니다."
+msgstr ""
+"N64 해상도의 배수로 렌더링합니다. Angrylion 및 Parallel 플러그인에만 적용됩니"
+"다. Angrylion은 4배까지만 지원합니다."
 
 #. TRANSLATION: libretro/virtualjaguar
 msgctxt "game_options"
@@ -24277,14 +25436,18 @@ msgctxt "game_options"
 msgid ""
 "Render target emulation method. Accuracy handles more pixel formats "
 "correctly but costs more performance, especially with overdraw-heavy games."
-msgstr "렌더 타겟 에뮬레이션 방식입니다. 정확도 우선은 더 많은 픽셀 형식을 올바르게 처리하지만, 특히 오버드로가 많은 게임에서 성능 비용이 더 큽니다."
+msgstr ""
+"렌더 타겟 에뮬레이션 방식입니다. 정확도 우선은 더 많은 픽셀 형식을 올바르게 "
+"처리하지만, 특히 오버드로가 많은 게임에서 성능 비용이 더 큽니다."
 
 #. TRANSLATION: libretro/azahar
 msgctxt "game_options"
 msgid ""
 "Render the 3DS screens at a higher resolution. Higher values improve visual "
 "quality but significantly impact performance."
-msgstr "3DS 화면을 더 높은 해상도로 렌더링합니다. 값이 높을수록 시각적 품질이 향상되지만 성능에 큰 영향을 줍니다."
+msgstr ""
+"3DS 화면을 더 높은 해상도로 렌더링합니다. 값이 높을수록 시각적 품질이 향상되"
+"지만 성능에 큰 영향을 줍니다."
 
 #. TRANSLATION: libretro/mame078plus
 msgctxt "game_options"
@@ -24301,7 +25464,9 @@ msgctxt "game_options"
 msgid ""
 "Renders at a higher or lower resolution than the display. Higher values look "
 "better but cost a lot of performance."
-msgstr "디스플레이보다 높거나 낮은 해상도로 렌더링합니다. 값이 높을수록 보기 좋지만 성능 비용이 큽니다."
+msgstr ""
+"디스플레이보다 높거나 낮은 해상도로 렌더링합니다. 값이 높을수록 보기 좋지만 "
+"성능 비용이 큽니다."
 
 #. TRANSLATION: wine
 msgctxt "game_options"
@@ -24409,14 +25574,18 @@ msgctxt "game_options"
 msgid ""
 "Resolution used by the game. Defaults to the current screen resolution. "
 "Values below 640 x 480 are raised by the game."
-msgstr "게임에서 사용하는 해상도입니다. 기본값은 현재 화면 해상도입니다. 640 x 480 미만의 값은 게임에서 높여 줍니다."
+msgstr ""
+"게임에서 사용하는 해상도입니다. 기본값은 현재 화면 해상도입니다. 640 x 480 미"
+"만의 값은 게임에서 높여 줍니다."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
 msgid ""
 "Response of a stick's travel. Full deflection is always full lock, under "
 "100% the middle of the travel does less, over it does more."
-msgstr "스틱 이동에 대한 반응 곡선입니다. 끝까지 기울이면 항상 최대 조향이며, 100% 미만이면 중간 구간의 반응이 작고 초과하면 더 큽니다."
+msgstr ""
+"스틱 이동에 대한 반응 곡선입니다. 끝까지 기울이면 항상 최대 조향이며, 100% 미"
+"만이면 중간 구간의 반응이 작고 초과하면 더 큽니다."
 
 #. TRANSLATION: hypseus-singe
 msgctxt "game_options"
@@ -24427,6 +25596,11 @@ msgstr "싱글 스프라이트에서 블렌드모드 윤곽선을 복원합니�
 msgctxt "game_options"
 msgid "Restored Wii VC"
 msgstr "복원된 Wii VC"
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Restrict the games to the features of the original consoles."
+msgstr ""
 
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
@@ -24570,6 +25744,11 @@ msgctxt "game_options"
 msgid "Rotate 90"
 msgstr "90° 회전"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Rotate the previewed game while the game selector is idle."
+msgstr ""
+
 #. TRANSLATION: flycast
 msgctxt "game_options"
 msgid "Rotate the screen with the emulator."
@@ -24625,7 +25804,9 @@ msgctxt "game_options"
 msgid ""
 "Rounds to the nearest whole divisor of the display refresh rate, so 40 needs "
 "a 120 Hz display."
-msgstr "디스플레이 주사율의 가장 가까운 약수로 반올림하므로, 40은 120 Hz 디스플레이가 필요합니다."
+msgstr ""
+"디스플레이 주사율의 가장 가까운 약수로 반올림하므로, 40은 120 Hz 디스플레이"
+"가 필요합니다."
 
 #. TRANSLATION: libretro/x1
 msgctxt "game_options"
@@ -24672,14 +25853,25 @@ msgctxt "game_options"
 msgid ""
 "Run the game inside gamescope, so its resolution and refresh changes never "
 "reach the display."
-msgstr "게임을 gamescope 안에서 실행하여 해상도와 주사율 변경이 디스플레이에 전달되지 않게 합니다."
+msgstr ""
+"게임을 gamescope 안에서 실행하여 해상도와 주사율 변경이 디스플레이에 전달되"
+"지 않게 합니다."
 
 #. TRANSLATION: libretro/odin
 msgctxt "game_options"
 msgid ""
 "Run the next frame on a thread of its own. Faster, with one more frame of "
 "latency."
-msgstr "다음 프레임을 별도의 스레드에서 실행합니다. 더 빠르지만 지연이 한 프레임 늘어납니다."
+msgstr ""
+"다음 프레임을 별도의 스레드에서 실행합니다. 더 빠르지만 지연이 한 프레임 늘어"
+"납니다."
+
+#. TRANSLATION: libretro/gearsystem
+msgctxt "game_options"
+msgid ""
+"Run two linked Game Gears side by side. Controllers 1 and 2 control screens "
+"1 and 2."
+msgstr ""
 
 #. TRANSLATION: libretro/gearsystem
 msgctxt "game_options"
@@ -24719,7 +25911,9 @@ msgctxt "game_options"
 msgid ""
 "Runs VU1 emulation on a separate thread to improve performance on multi-core "
 "CPUs. May cause issues in some games."
-msgstr "멀티코어 CPU에서 성능을 높이기 위해 VU1 에뮬레이션을 별도의 스레드에서 실행합니다. 일부 게임에서 문제가 생길 수 있습니다."
+msgstr ""
+"멀티코어 CPU에서 성능을 높이기 위해 VU1 에뮬레이션을 별도의 스레드에서 실행합"
+"니다. 일부 게임에서 문제가 생길 수 있습니다."
 
 #. TRANSLATION: libretro/anygm, libretro/dosbox_pure, xenia-edge
 msgctxt "game_options"
@@ -24826,7 +26020,7 @@ msgctxt "game_options"
 msgid "SCALER MODE"
 msgstr "스케일러 모드"
 
-#. TRANSLATION: shared
+#. TRANSLATION: arcadeduck, shared
 msgctxt "game_options"
 msgid "SCALING"
 msgstr "크기 조절"
@@ -25141,6 +26335,11 @@ msgctxt "game_options"
 msgid "SHARE MAME ARTWORK"
 msgstr "마메 아트워크 공유"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "SHOOTING FIRE SOUND"
+msgstr ""
+
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid "SHOW ACHIEVEMENT MESSAGES"
@@ -25165,6 +26364,11 @@ msgstr "치트 메뉴 표시"
 msgctxt "game_options"
 msgid "SHOW CROSSHAIRS"
 msgstr "조준선 표시"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "SHOW FPS"
+msgstr ""
 
 #. TRANSLATION: libretro/quicknes
 msgctxt "game_options"
@@ -25211,7 +26415,7 @@ msgctxt "game_options"
 msgid "SHOW MENU AT START"
 msgstr "시작 시 메뉴 표시"
 
-#. TRANSLATION: dolphin, duckstation, melonds
+#. TRANSLATION: arcadeduck, dolphin, duckstation, melonds
 msgctxt "game_options"
 msgid "SHOW ON-SCREEN DISPLAY MESSAGES"
 msgstr "화면 디스플레이 메시지 표시"
@@ -25301,6 +26505,11 @@ msgctxt "game_options"
 msgid "SKIP BIOS INTRO"
 msgstr "BIOS 인트로 건너뛰기"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "SKIP BOOT CHECKS"
+msgstr ""
+
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
 msgid "SKIP BUFFER EFFECTS"
@@ -25361,7 +26570,7 @@ msgctxt "game_options"
 msgid "SLOW MOTION DEATH"
 msgstr "슬로우 모션 데스"
 
-#. TRANSLATION: eden, lichii
+#. TRANSLATION: eden, lichii, openraven
 msgctxt "game_options"
 msgid "SMAA"
 msgstr "SMAA (향상된 서브픽셀 형태학적 안티에일리어싱)"
@@ -25691,6 +26900,11 @@ msgctxt "game_options"
 msgid "STEERING RESPONSE"
 msgstr "조향 반응"
 
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "STEREO"
+msgstr ""
+
 #. TRANSLATION: libretro/amiberry
 msgctxt "game_options"
 msgid "STEREO SEPARATION"
@@ -25700,6 +26914,16 @@ msgstr "스테레오 분리"
 msgctxt "game_options"
 msgid "STEREO SOUND"
 msgstr "스트레오 사운드"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "STICK AIM SPEED"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "STICK AIMING"
+msgstr ""
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -25720,6 +26944,21 @@ msgstr "스틱 감도"
 msgctxt "game_options"
 msgid "STORE FILES IN MEMORY"
 msgstr "파일을 메모리에 저장"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "STREAM PORT"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "STREAM QUALITY"
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "STREAM RESOLUTION"
+msgstr ""
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -25806,6 +27045,11 @@ msgctxt "game_options"
 msgid "SUPPORT GAME MASTER"
 msgstr "GAME MASTER 지원"
 
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "SURF PLANET CABINET"
+msgstr ""
+
 #. TRANSLATION: keisho
 msgctxt "game_options"
 msgid "SURROUND"
@@ -25886,7 +27130,7 @@ msgctxt "game_options"
 msgid "SYSTEM LOCK-UPS"
 msgstr "시스템 멈춤"
 
-#. TRANSLATION: xemu
+#. TRANSLATION: libretro/pcsx2, xemu
 msgctxt "game_options"
 msgid "SYSTEM MEMORY"
 msgstr "시스템 메모리"
@@ -25944,7 +27188,8 @@ msgstr "콘텐츠별 차이 저장"
 #. TRANSLATION: libretro/vemulator
 msgctxt "game_options"
 msgid "Save changes back to .bin flash images. Applies on restart."
-msgstr "변경 사항을 .bin 플래시 이미지에 다시 저장합니다. 다시 시작할 때 적용됩니다."
+msgstr ""
+"변경 사항을 .bin 플래시 이미지에 다시 저장합니다. 다시 시작할 때 적용됩니다."
 
 #. TRANSLATION: libretro/anybor, libretro/anygm
 msgctxt "game_options"
@@ -25961,19 +27206,30 @@ msgctxt "game_options"
 msgid ""
 "Scale Mode 7 graphics at a higher resolution. Higher values require more GPU "
 "power."
-msgstr "Mode 7 그래픽을 더 높은 해상도로 확대합니다. 값이 높을수록 더 많은 GPU 성능이 필요합니다."
+msgstr ""
+"Mode 7 그래픽을 더 높은 해상도로 확대합니다. 값이 높을수록 더 많은 GPU 성능"
+"이 필요합니다."
 
 #. TRANSLATION: etlegacy
 msgctxt "game_options"
 msgid "Scale input sensitivity while using weapon zoom."
 msgstr "무기 줌을 사용하는 동안 입력 감도를 조절합니다."
 
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid ""
+"Scale the game to the desktop resolution, letterboxed to keep its aspect "
+"ratio. Off runs at the game's native size."
+msgstr ""
+
 #. TRANSLATION: corsixth
 msgctxt "game_options"
 msgid ""
 "Scale the user interface for higher resolution displays. Values too large "
 "for the screen resolution are reduced by the game."
-msgstr "고해상도 디스플레이에 맞게 사용자 인터페이스 크기를 조절합니다. 화면 해상도에 비해 너무 큰 값은 게임에서 줄여 줍니다."
+msgstr ""
+"고해상도 디스플레이에 맞게 사용자 인터페이스 크기를 조절합니다. 화면 해상도"
+"에 비해 너무 큰 값은 게임에서 줄여 줍니다."
 
 #. TRANSLATION: xemu
 msgctxt "game_options"
@@ -26050,6 +27306,11 @@ msgctxt "game_options"
 msgid "Screen Resolution (Default)"
 msgstr "화면 해상도 (기본)"
 
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "Screen Shape"
+msgstr ""
+
 #. TRANSLATION: vpinball
 msgctxt "game_options"
 msgid "Screen inclination (degree)"
@@ -26075,7 +27336,9 @@ msgctxt "game_options"
 msgid ""
 "Seconds a texture should be unused before it is eligible for deletion when "
 "above the soft limit."
-msgstr "소프트 제한을 초과했을 때 텍스처가 삭제 대상이 되기까지 사용되지 않아야 하는 시간(초)입니다."
+msgstr ""
+"소프트 제한을 초과했을 때 텍스처가 삭제 대상이 되기까지 사용되지 않아야 하는 "
+"시간(초)입니다."
 
 #. TRANSLATION: hurrican
 msgctxt "game_options"
@@ -26107,7 +27370,9 @@ msgctxt "game_options"
 msgid ""
 "Sega Rally and Daytona USA only. The light centring spring of their wheel "
 "panel, in percent of Sega Rally's strongest force. Auto is 20%."
-msgstr "Sega Rally와 Daytona USA 전용입니다. 휠 패널의 가벼운 중앙 복귀 스프링 세기이며, Sega Rally의 최대 힘에 대한 백분율입니다. 자동은 20%입니다."
+msgstr ""
+"Sega Rally와 Daytona USA 전용입니다. 휠 패널의 가벼운 중앙 복귀 스프링 세기이"
+"며, Sega Rally의 최대 힘에 대한 백분율입니다. 자동은 20%입니다."
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded, libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -26134,14 +27399,18 @@ msgctxt "game_options"
 msgid ""
 "Select CPU scheduler mode. RPCS3 Alternative Scheduler can improve frame "
 "pacing on ARM big.LITTLE architectures."
-msgstr "CPU 스케줄러 모드를 선택합니다. RPCS3 대체 스케줄러는 ARM big.LITTLE 아키텍처에서 프레임 페이싱을 개선할 수 있습니다."
+msgstr ""
+"CPU 스케줄러 모드를 선택합니다. RPCS3 대체 스케줄러는 ARM big.LITTLE 아키텍처"
+"에서 프레임 페이싱을 개선할 수 있습니다."
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
 msgid ""
 "Select a boot disk or hard drive if needed. Floppy boot disks need a two-"
 "drive model, not the Mac LC 3."
-msgstr "필요한 경우 부팅 디스크나 하드 드라이브를 선택합니다. 플로피 부팅 디스크에는 Mac LC 3이 아닌 두 개의 드라이브가 있는 모델이 필요합니다."
+msgstr ""
+"필요한 경우 부팅 디스크나 하드 드라이브를 선택합니다. 플로피 부팅 디스크에는 "
+"Mac LC 3이 아닌 두 개의 드라이브가 있는 모델이 필요합니다."
 
 #. TRANSLATION: libretro/ep128emu
 msgctxt "game_options"
@@ -26264,7 +27533,8 @@ msgstr ""
 #. TRANSLATION: libretro/bsnes, libretro/bsnes_hd
 msgctxt "game_options"
 msgid "Select the SGB BIOS. Requires SGB1.sfc or SGB2.sfc in the bios folder."
-msgstr "SGB BIOS를 선택합니다. bios 폴더에 SGB1.sfc 또는 SGB2.sfc가 필요합니다."
+msgstr ""
+"SGB BIOS를 선택합니다. bios 폴더에 SGB1.sfc 또는 SGB2.sfc가 필요합니다."
 
 #. TRANSLATION: xroar
 msgctxt "game_options"
@@ -26276,7 +27546,9 @@ msgctxt "game_options"
 msgid ""
 "Select the amount of RAM. MC-10 has 4K by default, expandable to 20K with a "
 "16K expansion module."
-msgstr "RAM 용량을 선택합니다. MC-10은 기본 4K이며 16K 확장 모듈로 20K까지 확장할 수 있습니다."
+msgstr ""
+"RAM 용량을 선택합니다. MC-10은 기본 4K이며 16K 확장 모듈로 20K까지 확장할 수 "
+"있습니다."
 
 #. TRANSLATION: libretro/stella
 msgctxt "game_options"
@@ -26369,7 +27641,9 @@ msgctxt "game_options"
 msgid ""
 "Select whether to emulate the original 3DS or New 3DS. New 3DS has "
 "additional CPU power and memory, required for some games."
-msgstr "원본 3DS 또는 New 3DS 중 에뮬레이트할 기종을 선택합니다. New 3DS는 일부 게임에 필요한 추가 CPU 성능과 메모리를 갖추고 있습니다."
+msgstr ""
+"원본 3DS 또는 New 3DS 중 에뮬레이트할 기종을 선택합니다. New 3DS는 일부 게임"
+"에 필요한 추가 CPU 성능과 메모리를 갖추고 있습니다."
 
 #. TRANSLATION: libretro/dosbox_pure
 msgctxt "game_options"
@@ -26401,7 +27675,9 @@ msgctxt "game_options"
 msgid ""
 "Send the cabinet's lamps and drive board over the network to tools like MAME "
 "Hooker."
-msgstr "캐비닛의 램프와 드라이브 보드 신호를 MAME Hooker 같은 도구로 네트워크를 통해 전송합니다."
+msgstr ""
+"캐비닛의 램프와 드라이브 보드 신호를 MAME Hooker 같은 도구로 네트워크를 통해 "
+"전송합니다."
 
 #. TRANSLATION: libretro/dice
 msgctxt "game_options"
@@ -26494,7 +27770,9 @@ msgctxt "game_options"
 msgid ""
 "Set the 3DS system region. Auto-select will choose based on the game. Some "
 "games are region-locked and require matching regions."
-msgstr "3DS 시스템 지역을 설정합니다. 자동 선택은 게임에 따라 선택합니다. 일부 게임은 지역이 잠겨 있어 일치하는 지역이 필요합니다."
+msgstr ""
+"3DS 시스템 지역을 설정합니다. 자동 선택은 게임에 따라 선택합니다. 일부 게임"
+"은 지역이 잠겨 있어 일치하는 지역이 필요합니다."
 
 #. TRANSLATION: linuxloader
 msgctxt "game_options"
@@ -26572,14 +27850,18 @@ msgctxt "game_options"
 msgid ""
 "Set the renderer accuracy level for Vulkan. High accuracy may improve "
 "visuals but reduce performance."
-msgstr "Vulkan 렌더러의 정확도 수준을 설정합니다. 정확도가 높으면 화질이 향상될 수 있지만 성능이 저하될 수 있습니다."
+msgstr ""
+"Vulkan 렌더러의 정확도 수준을 설정합니다. 정확도가 높으면 화질이 향상될 수 있"
+"지만 성능이 저하될 수 있습니다."
 
 #. TRANSLATION: libretro/azahar
 msgctxt "game_options"
 msgid ""
 "Set the system language for the emulated 3DS. This affects in-game text "
 "language when supported."
-msgstr "에뮬레이트된 3DS의 시스템 언어를 설정합니다. 지원되는 경우 게임 내 텍스트 언어에 영향을 줍니다."
+msgstr ""
+"에뮬레이트된 3DS의 시스템 언어를 설정합니다. 지원되는 경우 게임 내 텍스트 언"
+"어에 영향을 줍니다."
 
 #. TRANSLATION: vita3k
 msgctxt "game_options"
@@ -26595,7 +27877,8 @@ msgstr "목표 FPS를 설정합니다(FPS 제한기가 활성화된 경우에만
 msgctxt "game_options"
 msgid ""
 "Set the vertical blank frequency. Use 120 for high refresh rate displays."
-msgstr "수직 블랭크 주파수를 설정합니다. 고주사율 디스플레이에는 120을 사용하세요."
+msgstr ""
+"수직 블랭크 주파수를 설정합니다. 고주사율 디스플레이에는 120을 사용하세요."
 
 #. TRANSLATION: linuxloader
 msgctxt "game_options"
@@ -26607,7 +27890,9 @@ msgctxt "game_options"
 msgid ""
 "Set to maintain the aspect ratio (4:3) in games like Sega Race TV and "
 "Primeval Hunt."
-msgstr "Sega Race TV, Primeval Hunt 같은 게임에서 화면비(4:3)를 유지하도록 설정합니다."
+msgstr ""
+"Sega Race TV, Primeval Hunt 같은 게임에서 화면비(4:3)를 유지하도록 설정합니"
+"다."
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -26668,7 +27953,7 @@ msgctxt "game_options"
 msgid "Shared"
 msgstr "공유"
 
-#. TRANSLATION: nanoboyadvance
+#. TRANSLATION: gaelco-loader, nanoboyadvance
 msgctxt "game_options"
 msgid "Sharp"
 msgstr "선명"
@@ -26718,6 +28003,11 @@ msgctxt "game_options"
 msgid "Sharp MZ-80K cassettes"
 msgstr "Sharp MZ-80K 카세트"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Sharp edge smoothing."
+msgstr ""
+
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
 msgid "Sharpen"
@@ -26731,14 +28021,22 @@ msgstr "더 선명하게"
 #. TRANSLATION: libretro/odin, odin
 msgctxt "game_options"
 msgid "Sharpen textures seen at an angle. The original board has none."
-msgstr "비스듬히 보이는 텍스처를 선명하게 합니다. 원본 보드에는 없는 기능입니다."
+msgstr ""
+"비스듬히 보이는 텍스처를 선명하게 합니다. 원본 보드에는 없는 기능입니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Sharpening applied after FSR 2."
+msgstr ""
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
 msgid ""
 "Sharpness reduction when using FSR. Lower = sharper, higher = softer (0.0 to "
 "2.0). Default 0.2."
-msgstr "FSR 사용 시 선명도 감소량입니다. 낮을수록 선명하고 높을수록 부드럽습니다(0.0~2.0). 기본값 0.2."
+msgstr ""
+"FSR 사용 시 선명도 감소량입니다. 낮을수록 선명하고 높을수록 부드럽습니다"
+"(0.0~2.0). 기본값 0.2."
 
 #. TRANSLATION: catacomb.keys
 msgctxt "keys_files"
@@ -26805,6 +28103,12 @@ msgctxt "game_options"
 msgid "Show Crosshair with lightsaber."
 msgstr "십자선을 광선검으로 표시합니다."
 
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid ""
+"Show a crosshair for each lightgun. Automatic follows the gun's own setting."
+msgstr ""
+
 #. TRANSLATION: libretro/stella
 msgctxt "game_options"
 msgid "Show a crosshair for lightgun games."
@@ -26834,6 +28138,13 @@ msgstr "초당 프레임 수 오버레이를 표시합니다."
 msgctxt "game_options"
 msgid "Show games that use the VCE black and white mode in grayscale."
 msgstr "VCE 흑백 모드를 사용하는 게임을 회색조로 표시합니다."
+
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid ""
+"Show more of the game to the sides without stretching it. Turns off bezels "
+"and CRT filters."
+msgstr ""
 
 #. TRANSLATION: dolphin
 msgctxt "game_options"
@@ -26886,7 +28197,8 @@ msgstr "메뉴바를 표시 또는 숨김"
 msgctxt "game_options"
 msgid ""
 "Shows the in-game timer and disables anything that would invalidate a run."
-msgstr "게임 내 타이머를 표시하고 기록을 무효화할 수 있는 모든 것을 비활성화합니다."
+msgstr ""
+"게임 내 타이머를 표시하고 기록을 무효화할 수 있는 모든 것을 비활성화합니다."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -26943,7 +28255,7 @@ msgctxt "game_options"
 msgid "Shunt 9"
 msgstr "션트 9"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, openraven
 msgctxt "game_options"
 msgid "Side by Side"
 msgstr "좌우 배치"
@@ -27123,6 +28435,18 @@ msgctxt "game_options"
 msgid "Sirius/Atari (2x 1-button Digital, II+ Only)"
 msgstr "시리우스/아타리 (2배 1버튼 디지털, II+ 전용)"
 
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "Sit Down"
+msgstr ""
+
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid ""
+"Sit Down steers with the seat and brakes with the pedals, and has no "
+"handlebar motor, so the controller doesn't rumble."
+msgstr ""
+
 #. TRANSLATION: duckstation, eduke32, iortcw, libretro/gambatte, libretro/mednafen_psx, ...
 msgctxt "game_options"
 msgid "Skip"
@@ -27200,12 +28524,14 @@ msgstr "오디오 언더런이 발생하려 할 때 프레임을 건너뜁니다
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
 msgid "Skip pixels too faint to see, trading faint detail for speed."
-msgstr "보이지 않을 만큼 희미한 픽셀을 건너뛰어 희미한 디테일을 속도와 맞바꿉니다."
+msgstr ""
+"보이지 않을 만큼 희미한 픽셀을 건너뛰어 희미한 디테일을 속도와 맞바꿉니다."
 
 #. TRANSLATION: libretro/armsx2
 msgctxt "game_options"
 msgid "Skip the BIOS boot animation, may cause default language issues."
-msgstr "BIOS 부팅 애니메이션을 건너뜁니다. 기본 언어 문제가 발생할 수 있습니다."
+msgstr ""
+"BIOS 부팅 애니메이션을 건너뜁니다. 기본 언어 문제가 발생할 수 있습니다."
 
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
@@ -27245,6 +28571,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "Skips the Peach and Castle intro when starting a new game."
 msgstr "새 게임을 시작할 때 Peach와 성 인트로를 건너뜁니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Skips the cabinet's file test and gun calibration at start."
+msgstr ""
 
 #. TRANSLATION: libretro/mrboom
 msgctxt "game_options"
@@ -27296,7 +28627,7 @@ msgctxt "game_options"
 msgid "Slovenian"
 msgstr "슬로베니아어"
 
-#. TRANSLATION: libretro/freej2me
+#. TRANSLATION: libretro/freej2me, openraven
 msgctxt "game_options"
 msgid "Slow"
 msgstr "느림"
@@ -27330,7 +28661,9 @@ msgstr "더 작음"
 msgctxt "game_options"
 msgid ""
 "Smaller audio chunks. May crackle in coprocessor games. Applies on restart."
-msgstr "더 작은 오디오 청크입니다. 코프로세서 게임에서 지직거릴 수 있습니다. 재시작 시 적용됩니다."
+msgstr ""
+"더 작은 오디오 청크입니다. 코프로세서 게임에서 지직거릴 수 있습니다. 재시작 "
+"시 적용됩니다."
 
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
@@ -27415,7 +28748,9 @@ msgstr "원본 75Hz 대신 60Hz 디스플레이에서 더 부드럽게 움직입
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
 msgid "Smooths jagged edges. Vulkan only, unsupported levels fall back to off."
-msgstr "들쭉날쭉한 가장자리를 부드럽게 합니다. Vulkan 전용이며 지원되지 않는 수준은 끄기로 대체됩니다."
+msgstr ""
+"들쭉날쭉한 가장자리를 부드럽게 합니다. Vulkan 전용이며 지원되지 않는 수준은 "
+"끄기로 대체됩니다."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -27475,7 +28810,7 @@ msgctxt "game_options"
 msgid "Soften the hash sound effect from some games."
 msgstr "일부 게임의 해시 사운드 효과를 부드럽게합니다."
 
-#. TRANSLATION: armsx2, awgl, azahar, duckstation, gametank-emulator, ...
+#. TRANSLATION: arcadeduck, armsx2, awgl, azahar, duckstation, ...
 msgctxt "game_options"
 msgid "Software"
 msgstr "소프트웨어"
@@ -27560,6 +28895,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "Sony DS"
 msgstr "소니 DS"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "Sony EyeToy"
+msgstr ""
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded
 msgctxt "game_options"
@@ -27785,6 +29125,11 @@ msgctxt "game_options"
 msgid "Square pixel"
 msgstr "정사각형 픽셀"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Squeezed"
+msgstr ""
+
 #. TRANSLATION: libretro/amiberry, libretro/emuscv, libretro/geargrafx, libretro/supermodel, vita3k, ...
 msgctxt "game_options"
 msgid "Standard"
@@ -27902,6 +29247,11 @@ msgid ""
 "gp32166m.bin)."
 msgstr "게임을 바로 시작하거나 GP32 펌웨어 메뉴를 거칩니다(gp32166m.bin 필요)."
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Start without coins. Off makes Select insert a coin."
+msgstr ""
+
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
 msgid "Starts RPCS3 with the main Qt GUI active."
@@ -27916,6 +29266,11 @@ msgstr "정적 해석기"
 msgctxt "keys_files"
 msgid "Stats"
 msgstr "상태"
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Stay on the launched game instead of returning to the game selector."
+msgstr ""
 
 #. TRANSLATION: dolphin
 msgctxt "game_options"
@@ -27957,7 +29312,9 @@ msgctxt "game_options"
 msgid ""
 "Stick travel about centre that reads as centre, in percent. Raise it for a "
 "stick that no longer settles at rest."
-msgstr "중앙으로 인식되는 스틱의 중앙 주변 이동량(백분율)입니다. 정지 상태에서 중앙에 안정되지 않는 스틱은 값을 높이세요."
+msgstr ""
+"중앙으로 인식되는 스틱의 중앙 주변 이동량(백분율)입니다. 정지 상태에서 중앙"
+"에 안정되지 않는 스틱은 값을 높이세요."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -27991,17 +29348,39 @@ msgctxt "game_options"
 msgid ""
 "Streams textures to the GPU concurrently. Can improve framerate consistency "
 "on Vulkan."
-msgstr "텍스처를 GPU로 동시에 스트리밍합니다. Vulkan에서 프레임레이트 일관성을 개선할 수 있습니다."
+msgstr ""
+"텍스처를 GPU로 동시에 스트리밍합니다. Vulkan에서 프레임레이트 일관성을 개선"
+"할 수 있습니다."
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "Strength of the CRT filter's aperture grille."
+msgstr ""
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "Strength of the CRT filter's glow around bright areas."
+msgstr ""
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "Strength of the CRT filter's scanlines."
+msgstr ""
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
 msgid "Strength of the rumble, in percent of the pad's motors. Auto is 50%."
 msgstr "패드 모터 기준 진동 세기(백분율)입니다. 자동은 50%입니다."
 
-#. TRANSLATION: demul, hypseus-singe, keisho, redream, shared, ...
+#. TRANSLATION: demul, gaelco-loader, hypseus-singe, keisho, redream, ...
 msgctxt "game_options"
 msgid "Stretch"
 msgstr "늘리기"
+
+#. TRANSLATION: arcadeduck
+msgctxt "game_options"
+msgid "Stretch To Fill"
+msgstr ""
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -28013,7 +29392,9 @@ msgctxt "game_options"
 msgid ""
 "Stretch the menu & game to the full width of the display. Enable widescreen "
 "also for better in game rendering."
-msgstr "메뉴와 게임을 디스플레이 전체 너비로 늘립니다. 게임 내 렌더링을 개선하려면 와이드스크린도 활성화하세요."
+msgstr ""
+"메뉴와 게임을 디스플레이 전체 너비로 늘립니다. 게임 내 렌더링을 개선하려면 와"
+"이드스크린도 활성화하세요."
 
 #. TRANSLATION: cemu
 msgctxt "game_options"
@@ -28059,6 +29440,11 @@ msgstr "엄격 (가장 정확)"
 msgctxt "game_options"
 msgid "Strong"
 msgstr "강함"
+
+#. TRANSLATION: libretro/melondsds
+msgctxt "game_options"
+msgid "Strong Only"
+msgstr ""
 
 #. TRANSLATION: opengoal
 msgctxt "game_options"
@@ -28150,7 +29536,9 @@ msgctxt "game_options"
 msgid ""
 "Supersample Mode 7 before scaling for smoother edges. Higher values require "
 "more GPU power."
-msgstr "가장자리를 더 부드럽게 하기 위해 확대 전에 Mode 7을 슈퍼샘플링합니다. 값이 높을수록 GPU 성능이 더 필요합니다."
+msgstr ""
+"가장자리를 더 부드럽게 하기 위해 확대 전에 Mode 7을 슈퍼샘플링합니다. 값이 높"
+"을수록 GPU 성능이 더 필요합니다."
 
 #. TRANSLATION: bigpemu
 msgctxt "game_options"
@@ -28271,7 +29659,15 @@ msgstr "화면 찢어짐을 막기 위해 프레임을 디스플레이와 동기
 msgctxt "game_options"
 msgid ""
 "Sync to the display refresh to prevent tearing. Disable for VRR displays."
-msgstr "찢어짐을 방지하기 위해 디스플레이 주사율에 동기화합니다. VRR 디스플레이에서는 비활성화하세요."
+msgstr ""
+"찢어짐을 방지하기 위해 디스플레이 주사율에 동기화합니다. VRR 디스플레이에서"
+"는 비활성화하세요."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Sync to the screen to stop tearing. Adaptive only tears when a frame is late."
+msgstr ""
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -28359,6 +29755,11 @@ msgctxt "game_options"
 msgid "System requirements at native; (RAM|VRAM)."
 msgstr "원본 시스템 요구 사항; (램|V램)."
 
+#. TRANSLATION: libretro/cap32
+msgctxt "game_options"
+msgid "TAPE LOADING SPEED"
+msgstr ""
+
 #. TRANSLATION: libretro/theodore
 msgctxt "game_options"
 msgid "TAPE WRITE PROTECTION"
@@ -28378,6 +29779,13 @@ msgstr "대상 언어"
 msgctxt "game_options"
 msgid "TATTOO CORNER"
 msgstr "문신 코너"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"TCP port of the stream page. Over the internet the router must pass it to "
+"this machine."
+msgstr ""
 
 #. TRANSLATION: libretro/mrboom
 msgctxt "game_options"
@@ -28439,7 +29847,7 @@ msgctxt "game_options"
 msgid "TEXTURE FILTER"
 msgstr "텍스처 필터"
 
-#. TRANSLATION: armsx2, duckstation, dxx-rebirth, eden, libretro/armsx2, ...
+#. TRANSLATION: arcadeduck, armsx2, duckstation, dxx-rebirth, eden, ...
 msgctxt "game_options"
 msgid "TEXTURE FILTERING"
 msgstr "텍스처 필터링"
@@ -28658,6 +30066,13 @@ msgstr ""
 msgctxt "game_options"
 msgid "TOGGLE FAST FORWARD"
 msgstr "빨리 감기 전환"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid ""
+"TOOL mode gives 128MB EE RAM and 8MB IOP RAM, only for software that needs "
+"it."
+msgstr ""
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -29049,22 +30464,33 @@ msgstr ""
 
 #. TRANSLATION: odin
 msgctxt "game_options"
-msgid "The cabinet has a bass speaker. 4 Speakers plays it from the back."
-msgstr "캐비닛에 베이스 스피커가 있습니다. 4 스피커는 후면에서 재생합니다."
+msgid "The cabinet Gaelco built, or the kit Atari sold."
+msgstr ""
+
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid ""
+"The cabinet has a bass speaker, or seat speakers. 4 Speakers plays them from "
+"the back."
+msgstr ""
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
 msgid ""
 "The cabinet's region. If a game does not support it, the first region it "
 "does support is used, checking Export, then USA, then Japan."
-msgstr "캐비닛의 지역입니다. 게임이 지원하지 않으면 지원하는 첫 번째 지역이 사용되며, Export, USA, Japan 순으로 확인합니다."
+msgstr ""
+"캐비닛의 지역입니다. 게임이 지원하지 않으면 지원하는 첫 번째 지역이 사용되"
+"며, Export, USA, Japan 순으로 확인합니다."
 
 #. TRANSLATION: odin
 msgctxt "game_options"
 msgid ""
 "The controller rumbles as the moving platform tilts, or with the Vibrator's "
 "seat motor."
-msgstr "움직이는 플랫폼이 기울어질 때 또는 Vibrator의 시트 모터와 함께 컨트롤러가 진동합니다."
+msgstr ""
+"움직이는 플랫폼이 기울어질 때 또는 Vibrator의 시트 모터와 함께 컨트롤러가 진"
+"동합니다."
 
 #. TRANSLATION: libretro/melondsds, melonds
 msgctxt "game_options"
@@ -29091,7 +30517,9 @@ msgctxt "game_options"
 msgid ""
 "The game's own drive board forces, its springs, friction and impacts, on "
 "wheels that support it."
-msgstr "지원하는 휠에서 게임 자체 드라이브 보드의 힘(스프링, 마찰, 충격)을 구현합니다."
+msgstr ""
+"지원하는 휠에서 게임 자체 드라이브 보드의 힘(스프링, 마찰, 충격)을 구현합니"
+"다."
 
 #. TRANSLATION: armsx2, libretro/armsx2, libretro/pcsx2, pcsx2, pcsx2x6, ...
 msgctxt "game_options"
@@ -29122,10 +30550,18 @@ msgctxt "game_options"
 msgid "The official BIOS gives the best compatibility."
 msgstr "공식 BIOS가 가장 좋은 호환성을 제공합니다."
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"The original 2-player cabinet, or the 4-player cabinet shown on one screen."
+msgstr ""
+
 #. TRANSLATION: libretro/odin
 msgctxt "game_options"
 msgid "The renderer. Needs RetroArch's Vulkan or OpenGL Core video driver."
-msgstr "렌더러입니다. RetroArch의 Vulkan 또는 OpenGL Core 비디오 드라이버가 필요합니다."
+msgstr ""
+"렌더러입니다. RetroArch의 Vulkan 또는 OpenGL Core 비디오 드라이버가 필요합니"
+"다."
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -29135,12 +30571,18 @@ msgstr "렌더러입니다. Vulkan이 실패하면 Odin은 OpenGL로 대체됩�
 #. TRANSLATION: shared
 msgctxt "game_options"
 msgid "The resolution the game sees. Gamescope scales it to the display."
-msgstr "게임이 인식하는 해상도입니다. Gamescope가 디스플레이에 맞게 확대합니다."
+msgstr ""
+"게임이 인식하는 해상도입니다. Gamescope가 디스플레이에 맞게 확대합니다."
 
 #. TRANSLATION: dsperate
 msgctxt "game_options"
 msgid "The screen shown in single, picture in picture and dominant layouts."
 msgstr "단일, 화면 속 화면, 주 화면 레이아웃에 표시되는 화면입니다."
+
+#. TRANSLATION: libretro/gearsystem
+msgctxt "game_options"
+msgid "The system to hear, or both mixed at half volume."
+msgstr ""
 
 #. TRANSLATION: libretro/melondsds
 msgctxt "game_options"
@@ -29602,6 +31044,13 @@ msgctxt "game_options"
 msgid "UDP Tunnel"
 msgstr "UDP 터널"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"UDP port. The host's router must pass it to the host; joiners use the same "
+"number."
+msgstr ""
+
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
 msgid "UI KEYS"
@@ -29631,6 +31080,11 @@ msgstr "업스케일 필터"
 msgctxt "game_options"
 msgid "UPSCALE SHARPNESS"
 msgstr "업스케일 선명도"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "UPSCALER"
+msgstr ""
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -29666,6 +31120,11 @@ msgstr "미국"
 msgctxt "game_options"
 msgid "USA (Default)"
 msgstr "미국 (기본)"
+
+#. TRANSLATION: libretro/pcsx2
+msgctxt "game_options"
+msgid "USB CAMERA"
+msgstr ""
 
 #. TRANSLATION: libretro/panda3ds
 msgctxt "game_options"
@@ -29937,6 +31396,11 @@ msgctxt "game_options"
 msgid "Ultra"
 msgstr "울트라"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Ultra Performance (33%)"
+msgstr ""
+
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
 msgid "Ultra Smooth (120)"
@@ -29957,7 +31421,9 @@ msgctxt "game_options"
 msgid ""
 "Underclocking CPU target speed can achieve full-speed gameplay on low-power "
 "or ARM systems."
-msgstr "CPU 목표 속도를 언더클럭하면 저전력 또는 ARM 시스템에서 최고 속도로 게임을 플레이할 수 있습니다."
+msgstr ""
+"CPU 목표 속도를 언더클럭하면 저전력 또는 ARM 시스템에서 최고 속도로 게임을 플"
+"레이할 수 있습니다."
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -29994,7 +31460,7 @@ msgctxt "game_options"
 msgid "Universe BIOS is not compatible with cheats."
 msgstr "유니버스 바이오스는 치트와 호환되지 않습니다."
 
-#. TRANSLATION: duckstation, vpinball
+#. TRANSLATION: duckstation, libretro/opera, vpinball
 msgctxt "game_options"
 msgid "Unlimited"
 msgstr "제한 없음"
@@ -30068,6 +31534,11 @@ msgctxt "game_options"
 msgid "Upright"
 msgstr "업라이트"
 
+#. TRANSLATION: odin
+msgctxt "game_options"
+msgid "Upright (Default)"
+msgstr ""
+
 #. TRANSLATION: vpinball
 msgctxt "game_options"
 msgid ""
@@ -30082,7 +31553,8 @@ msgctxt "game_options"
 msgid ""
 "Upright is played standing, with no seat motor, so the controller doesn't "
 "rumble."
-msgstr "업라이트는 서서 플레이하며 시트 모터가 없어 컨트롤러가 진동하지 않습니다."
+msgstr ""
+"업라이트는 서서 플레이하며 시트 모터가 없어 컨트롤러가 진동하지 않습니다."
 
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
@@ -30309,7 +31781,8 @@ msgstr ""
 #. TRANSLATION: gametank-emulator
 msgctxt "game_options"
 msgid "Use the software renderer when the hardware one misbehaves."
-msgstr "하드웨어 렌더러가 제대로 작동하지 않을 때 소프트웨어 렌더러를 사용합니다."
+msgstr ""
+"하드웨어 렌더러가 제대로 작동하지 않을 때 소프트웨어 렌더러를 사용합니다."
 
 #. TRANSLATION: libretro/dice
 msgctxt "game_options"
@@ -30323,7 +31796,8 @@ msgstr ""
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
 msgid "Use the tuned GPU emulation. Off falls back to the stock one."
-msgstr "튜닝된 GPU 에뮬레이션을 사용합니다. 끄면 기본 에뮬레이션으로 대체됩니다."
+msgstr ""
+"튜닝된 GPU 에뮬레이션을 사용합니다. 끄면 기본 에뮬레이션으로 대체됩니다."
 
 #. TRANSLATION: libretro/melondsds
 msgctxt "game_options"
@@ -30516,7 +31990,7 @@ msgctxt "game_options"
 msgid "VGA (TT/Falcon)"
 msgstr ""
 
-#. TRANSLATION: libretro/odin, odin
+#. TRANSLATION: libretro/colortvgame, libretro/odin, odin
 msgctxt "game_options"
 msgid "VIBRATION"
 msgstr "진동"
@@ -30555,6 +32029,11 @@ msgstr "비디오"
 msgctxt "game_options"
 msgid "VIDEO BORDER SIZE"
 msgstr "비디오 테두리 크기"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "VIDEO ENCODER"
+msgstr ""
 
 #. TRANSLATION: cgenius, nanoboyadvance
 msgctxt "game_options"
@@ -30716,12 +32195,17 @@ msgctxt "game_options"
 msgid "VOICE"
 msgstr "음성"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "VOLUME BOOST"
+msgstr ""
+
 #. TRANSLATION: openmohaa
 msgctxt "game_options"
 msgid "VOLUMETRIC SMOKE"
 msgstr "체적 연기"
 
-#. TRANSLATION: armsx2, azahar, bigpemu, bstone, cannonball, ...
+#. TRANSLATION: arcadeduck, armsx2, azahar, bigpemu, bstone, ...
 msgctxt "game_options"
 msgid "VSYNC"
 msgstr "수직동기화"
@@ -30786,6 +32270,11 @@ msgctxt "game_options"
 msgid "Vertical Sync"
 msgstr "수직 동기화"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Very Fast"
+msgstr ""
+
 #. TRANSLATION: cannonball, libretro/cannonball
 msgctxt "game_options"
 msgid "Very Hard"
@@ -30806,14 +32295,23 @@ msgctxt "game_options"
 msgid ""
 "Vibrate the controller as the original board does for effects. Needs a "
 "controller that supports vibration."
-msgstr "원본 보드처럼 효과에 맞춰 컨트롤러를 진동시킵니다. 진동을 지원하는 컨트롤러가 필요합니다."
+msgstr ""
+"원본 보드처럼 효과에 맞춰 컨트롤러를 진동시킵니다. 진동을 지원하는 컨트롤러"
+"가 필요합니다."
 
 #. TRANSLATION: libretro/odin
 msgctxt "game_options"
 msgid ""
 "Vibrate the controller as the original cabinet does. Needs a controller that "
 "supports vibration."
-msgstr "원본 캐비닛처럼 컨트롤러를 진동시킵니다. 진동을 지원하는 컨트롤러가 필요합니다."
+msgstr ""
+"원본 캐비닛처럼 컨트롤러를 진동시킵니다. 진동을 지원하는 컨트롤러가 필요합니"
+"다."
+
+#. TRANSLATION: libretro/colortvgame
+msgctxt "game_options"
+msgid "Vibrate the controller on hits, shots and crashes."
+msgstr ""
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -30849,6 +32347,12 @@ msgstr "비디오 게임 음악 파일"
 msgctxt "game_options"
 msgid "Video Technology Socrates cartridges"
 msgstr "비디오 테크놀로지 소크라테스 카트리지"
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"Video bit rate. Lower it if friends' picture stutters on a slow connection."
+msgstr ""
 
 #. TRANSLATION: libretro/o2em
 msgctxt "game_options"
@@ -30915,7 +32419,7 @@ msgctxt "game_options"
 msgid "Vsync"
 msgstr "수직동기화"
 
-#. TRANSLATION: armsx2, azahar, cemu, dolphin, duckstation, ...
+#. TRANSLATION: arcadeduck, armsx2, azahar, cemu, dolphin, ...
 msgctxt "game_options"
 msgid "Vulkan"
 msgstr "Vulkan"
@@ -31080,7 +32584,7 @@ msgctxt "game_options"
 msgid "WHEELS"
 msgstr "핸들"
 
-#. TRANSLATION: theforceengine, xenia-edge
+#. TRANSLATION: odin, theforceengine, xenia-edge
 msgctxt "game_options"
 msgid "WIDESCREEN"
 msgstr "와이드스크린"
@@ -31095,6 +32599,11 @@ msgctxt "game_options"
 msgid "WIDESCREEN EXTRA COLUMNS"
 msgstr "와이드스크린 추가 열"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "WIDESCREEN FIX"
+msgstr ""
+
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
 msgid "WIDESCREEN HACK"
@@ -31104,6 +32613,11 @@ msgstr "와이드스크린 핵"
 msgctxt "game_options"
 msgid "WIDESCREEN HACK (GLITCHY)"
 msgstr "와이드 스크린 해킹 (결함)"
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid "WIDESCREEN HUD"
+msgstr ""
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -31200,6 +32714,11 @@ msgctxt "game_options"
 msgid "Walkers World"
 msgstr ""
 
+#. TRANSLATION: libretro/melondsds
+msgctxt "game_options"
+msgid "Weak Only"
+msgstr ""
+
 #. TRANSLATION: mohaa.keys
 msgctxt "keys_files"
 msgid "Weapon drop"
@@ -31235,7 +32754,9 @@ msgctxt "game_options"
 msgid ""
 "Wheel travel about centre that reads as centre, in percent. Most wheels want "
 "none."
-msgstr "중앙으로 인식되는 휠의 중앙 주변 이동량(백분율)입니다. 대부분의 휠은 필요하지 않습니다."
+msgstr ""
+"중앙으로 인식되는 휠의 중앙 주변 이동량(백분율)입니다. 대부분의 휠은 필요하"
+"지 않습니다."
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -31274,7 +32795,9 @@ msgctxt "game_options"
 msgid ""
 "Where the picture's black sits on Model 1 and 2, or its overall level on "
 "Model 3. Lower is darker. Auto is 50%."
-msgstr "Model 1과 2에서는 화면의 검은색 기준점, Model 3에서는 전체 밝기 수준입니다. 낮을수록 어둡습니다. 자동은 50%입니다."
+msgstr ""
+"Model 1과 2에서는 화면의 검은색 기준점, Model 3에서는 전체 밝기 수준입니다. "
+"낮을수록 어둡습니다. 자동은 50%입니다."
 
 #. TRANSLATION: libretro/freeintv
 msgctxt "game_options"
@@ -31286,14 +32809,24 @@ msgctxt "game_options"
 msgid ""
 "Which cores the emulator may run on. Fast cores keeps it off the slow "
 "efficiency cores of a big.LITTLE CPU, for emulators bound by a single thread."
-msgstr "에뮬레이터를 실행할 수 있는 코어를 선택합니다. 빠른 코어는 단일 스레드에 의존하는 에뮬레이터를 위해 big.LITTLE CPU의 느린 효율 코어를 사용하지 않게 합니다."
+msgstr ""
+"에뮬레이터를 실행할 수 있는 코어를 선택합니다. 빠른 코어는 단일 스레드에 의존"
+"하는 에뮬레이터를 위해 big.LITTLE CPU의 느린 효율 코어를 사용하지 않게 합니"
+"다."
+
+#. TRANSLATION: libretro/melondsds
+msgctxt "game_options"
+msgid "Which of the controller's motors the Rumble Pak drives."
+msgstr ""
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
 msgid ""
 "Which rectangle the frame is fit into. 16:9 widens the 3D into the sides, "
 "experimental. OpenGL/Vulkan only on Model 1 and 2."
-msgstr "프레임이 맞춰지는 사각형을 선택합니다. 16:9는 3D를 양옆으로 넓히며 실험적입니다. Model 1과 2에서는 OpenGL/Vulkan만 해당합니다."
+msgstr ""
+"프레임이 맞춰지는 사각형을 선택합니다. 16:9는 3D를 양옆으로 넓히며 실험적입니"
+"다. Model 1과 2에서는 OpenGL/Vulkan만 해당합니다."
 
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
@@ -31320,6 +32853,23 @@ msgctxt "game_options"
 msgid "White Cross (Default)"
 msgstr "하얀 십자 (기본값)"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Wide"
+msgstr ""
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid ""
+"Widen the 3D view to 16:9 or to the screen's own shape, or stretch the "
+"original 4:3 picture to fill the screen."
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Wider"
+msgstr ""
+
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
 msgid "Widescreen"
@@ -31344,6 +32894,16 @@ msgstr "와이드스크린 + 와이드 배경"
 msgctxt "game_options"
 msgid "Widescreen or the original 4:3 view."
 msgstr "와이드스크린 또는 원본 4:3 화면입니다."
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid "Widest"
+msgstr ""
+
+#. TRANSLATION: libretro/pcsx_rearmed
+msgctxt "game_options"
+msgid "Width only"
+msgstr ""
 
 #. TRANSLATION: dolphin, libretro/dolphin, libretro/parallel_gx1
 msgctxt "game_options"
@@ -31422,6 +32982,34 @@ msgctxt "game_options"
 msgid "Wimpy"
 msgstr "Wimpy"
 
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"With HDR on, how far fire, sun and flashes go above white. 0.5 is the game's "
+"own curve, 0 looks like SDR."
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"With HDR on, the brightness of menus, HUD and mid-tones in nits. 203 is the "
+"HDR standard; raise it in a bright room."
+msgstr ""
+
+#. TRANSLATION: openraven
+msgctxt "game_options"
+msgid ""
+"With HDR on, your screen's peak brightness in nits. Highlights never go "
+"above it."
+msgstr ""
+
+#. TRANSLATION: gaelco-loader
+msgctxt "game_options"
+msgid ""
+"With a wider aspect ratio, move the speed, time and map out to the screen's "
+"edges, or keep them in the centre as on the cabinet."
+msgstr ""
+
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
 msgid "Without Status Bar"
@@ -31437,7 +33025,9 @@ msgctxt "game_options"
 msgid ""
 "Write debug-level runtime logging to the batocera launch log. Useful when a "
 "game will not boot."
-msgstr "디버그 수준의 런타임 로그를 batocera 실행 로그에 기록합니다. 게임이 부팅되지 않을 때 유용합니다."
+msgstr ""
+"디버그 수준의 런타임 로그를 batocera 실행 로그에 기록합니다. 게임이 부팅되지 "
+"않을 때 유용합니다."
 
 #. TRANSLATION: libretro/panda3ds
 msgctxt "game_options"
@@ -31454,9 +33044,10 @@ msgctxt "game_options"
 msgid ""
 "Writes depth buffer values to VM memory. Fixes occlusion issues in some "
 "games."
-msgstr "깊이 버퍼 값을 VM 메모리에 기록합니다. 일부 게임의 가림 문제를 해결합니다."
+msgstr ""
+"깊이 버퍼 값을 VM 메모리에 기록합니다. 일부 게임의 가림 문제를 해결합니다."
 
-#. TRANSLATION: libretro/dice, libretro/ep128emu
+#. TRANSLATION: libretro/dice, libretro/ep128emu, libretro/zesarpcw
 msgctxt "game_options"
 msgid "X"
 msgstr "X"
@@ -31516,7 +33107,7 @@ msgctxt "game_options"
 msgid "XWayland (Default)"
 msgstr "XWayland (기본)"
 
-#. TRANSLATION: libretro/dice, libretro/ep128emu
+#. TRANSLATION: libretro/dice, libretro/ep128emu, libretro/zesarpcw
 msgctxt "game_options"
 msgid "Y"
 msgstr "Y"
@@ -32010,7 +33601,9 @@ msgctxt "game_options"
 msgid ""
 "paraLLEl-GS is the accurate renderer and needs the Vulkan graphics API. "
 "Software runs on the CPU."
-msgstr "paraLLEl-GS는 정확한 렌더러이며 Vulkan 그래픽 API가 필요합니다. 소프트웨어는 CPU에서 실행됩니다."
+msgstr ""
+"paraLLEl-GS는 정확한 렌더러이며 Vulkan 그래픽 API가 필요합니다. 소프트웨어는 "
+"CPU에서 실행됩니다."
 
 #. TRANSLATION: dosbox
 msgctxt "game_options"
@@ -32162,7 +33755,7 @@ msgctxt "game_options"
 msgid "wii-vc"
 msgstr ""
 
-#. TRANSLATION: duckstation
+#. TRANSLATION: arcadeduck, duckstation
 msgctxt "game_options"
 msgid "xBR (Very Slow)"
 msgstr "xBR (매우 느림)"
@@ -32217,10 +33810,6 @@ msgstr "노란색/파란색"
 #~ msgctxt "game_options"
 #~ msgid "100%(native)"
 #~ msgstr "100%(원본)"
-
-#~ msgctxt "game_options"
-#~ msgid "1000 (Default)"
-#~ msgstr "1000 (기본)"
 
 #~ msgctxt "game_options"
 #~ msgid "100ms (Default)"
@@ -33108,10 +34697,6 @@ msgstr "노란색/파란색"
 #~ msgstr "FSYNC"
 
 #~ msgctxt "game_options"
-#~ msgid "FULLSCREEN"
-#~ msgstr "전체화면"
-
-#~ msgctxt "game_options"
 #~ msgid ""
 #~ "FULLSCREEN gives you a top-down view on the playfield. For cabinet use or "
 #~ "multi-window on desktop."
@@ -33130,10 +34715,6 @@ msgstr "노란색/파란색"
 #~ msgctxt "game_options"
 #~ msgid "Final image filtering."
 #~ msgstr "최종 이미지 필터링."
-
-#~ msgctxt "game_options"
-#~ msgid "Fit Screen"
-#~ msgstr "화면 맞추기"
 
 #~ msgctxt "game_options"
 #~ msgid ""
@@ -33989,6 +35570,10 @@ msgstr "노란색/파란색"
 #~ msgctxt "game_options"
 #~ msgid "The New 3DS has a faster processor, ZL/ZR buttons and a C-stick."
 #~ msgstr "새로운 3DS에는 더 빠른 프로세서, ZL / ZR 버튼, C 스틱이 있습니다."
+
+#~ msgctxt "game_options"
+#~ msgid "The cabinet has a bass speaker. 4 Speakers plays it from the back."
+#~ msgstr "캐비닛에 베이스 스피커가 있습니다. 4 스피커는 후면에서 재생합니다."
 
 #~ msgctxt "game_options"
 #~ msgid "The image will be softer which could help with aliasing."

@@ -6,11 +6,11 @@
 # Version: Commits on Jun 01, 2026
 TEKWAR_VERSION = 20260603
 TEKWAR_SITE = https://github.com/jonof/jftekwar.git
-TEKWAR_EMULATOR_INFO = etekwar.emulator.yml
-TEKWAR_DEPENDENCIES = sdl2 sdl2_image
 TEKWAR_SITE_METHOD = git
 TEKWAR_GIT_SUBMODULES = YES
 TEKWAR_LICENSE = GPL-3.0
+TEKWAR_DEPENDENCIES = sdl2 sdl2_image
+TEKWAR_EMULATOR_INFO = etekwar.emulator.yml
 
 define TEKWAR_BUILD_CMDS
 	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/Makefile

@@ -1,8 +1,8 @@
 diff --git a/libretro/main.c b/libretro/main.c
-index e8077df5c..f189c4eb0 100644
+index 43e3ca6..7aa6778 100644
 --- a/libretro/main.c
 +++ b/libretro/main.c
-@@ -2359,7 +2359,7 @@ void retro_init(void)
+@@ -2532,7 +2532,7 @@ void retro_init(void)
  
  		memset(&results, 0, sizeof(results));
  
@@ -11,3 +11,16 @@ index e8077df5c..f189c4eb0 100644
  		if (FileSystem_FindFiles(bios_dir, "*", FILESYSTEM_FIND_FILES, &results))
  		{
  			u32 version, region;
+diff --git a/pcsx2/Pcsx2Config.c b/pcsx2/Pcsx2Config.c
+index 3721b5e..19aba8c 100644
+--- a/pcsx2/Pcsx2Config.c
++++ b/pcsx2/Pcsx2Config.c
+@@ -323,7 +323,7 @@ void emu_folders_load_config(const char* memcards)
+ 	struct EmuFoldersData* f = &EmuFolders;
+ 	/* The only folder a core option sets is the memory cards'; the rest
+ 	 * are their defaults under DataRoot. */
+-	SetFolder(f->Bios, sizeof(f->Bios), f->DataRoot, "bios");
++	SetFolder(f->Bios, sizeof(f->Bios), f->DataRoot, "/userdata/bios/ps2");
+ 	SetFolder(f->MemoryCards, sizeof(f->MemoryCards), f->DataRoot, (memcards && memcards[0]) ? memcards : "memcards");
+ 	SetFolder(f->Cheats, sizeof(f->Cheats), f->DataRoot, "cheats");
+ 	SetFolder(f->CheatsWS, sizeof(f->CheatsWS), f->DataRoot, "cheats_ws");

@@ -3,19 +3,18 @@
 # libretro-gpsp
 #
 ################################################################################
-# Version: Commits on Sept 19, 2026
-LIBRETRO_GPSP_VERSION = 5819380c2ffb0900219d700a382ee68c464ebb99
+# Version: Commits on Dec 13, 2026
+LIBRETRO_GPSP_VERSION = 0cc75527568f843f2723ba7543a119bae70dceb8
 LIBRETRO_GPSP_SITE = $(call github,libretro,gpsp,$(LIBRETRO_GPSP_VERSION))
 LIBRETRO_GPSP_LICENSE = GPL-2.0
-LIBRETRO_GPSP_DEPENDENCIES += retroarch
 LIBRETRO_GPSP_EMULATOR_INFO = gpsp.libretro.core.yml
 
 ifeq ($(BR2_aarch64),y)
-    LIBRETRO_GPSP_PLATFORM = arm64
+LIBRETRO_GPSP_PLATFORM = arm64
 else ifeq ($(BR2_arm),y)
-    LIBRETRO_GPSP_PLATFORM = arm
+LIBRETRO_GPSP_PLATFORM = arm
 else
-    LIBRETRO_GPSP_PLATFORM = unix
+LIBRETRO_GPSP_PLATFORM = unix
 endif
 
 define LIBRETRO_GPSP_BUILD_CMDS

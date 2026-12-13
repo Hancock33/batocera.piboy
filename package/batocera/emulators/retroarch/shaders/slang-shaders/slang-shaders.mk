@@ -3,8 +3,8 @@
 # slang-shaders
 #
 ################################################################################
-# Version: Commits on Dec 04, 2026
-SLANG_SHADERS_VERSION = 04d615b86b236e391a12306cb5feefc68d408e3c
+# Version: Commits on Dec 11, 2026
+SLANG_SHADERS_VERSION = 4227936b46c9f5a843e28031e449689c7a4df585
 SLANG_SHADERS_SITE = $(call github,libretro,slang-shaders,$(SLANG_SHADERS_VERSION))
 SLANG_SHADERS_LICENSE = GPL
 
@@ -21,6 +21,7 @@ define SLANG_SHADERS_INSTALL_TARGET_CMDS
 		INSTALLDIR=$(TARGET_DIR)/usr/share/batocera/shaders install
 endef
 
+ifeq ($(BR2_PACKAGE_BATOCERA_SHADERS),y)
 define SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 	# Some shaders got the .slan(g) variants moved
 	mkdir -p $(TARGET_DIR)/usr/share/batocera/shaders/interpolation/shaders
@@ -31,8 +32,6 @@ define SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/handheld/*.slangp $(TARGET_DIR)/usr/share/batocera/shaders/handheld/
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/scalehq/*.slangp 	$(TARGET_DIR)/usr/share/batocera/shaders/scalehq/
 endef
-
-ifeq ($(BR2_PACKAGE_BATOCERA_SHADERS),y)
 SLANG_SHADERS_POST_INSTALL_TARGET_HOOKS = SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 endif
 

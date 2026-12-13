@@ -1,0 +1,84 @@
+Load Batocera .hd and .gemdos hard disks as content, so they need no link in the system folder.
+
+--- a/core/core.c
++++ b/core/core.c
+@@ -34,7 +34,7 @@
+ #define CORE_VERSION   "v1.1 " SHORTHASH " " __DATE__ " " __TIME__;
+ 
+ // make sure this matches ../info/hatarib.info
+-static const char* const CORE_FILE_EXTENSIONS = "st|msa|dim|stx|ipf|ctr|m3u|m3u8|zip|zst|gz|acsi|ahd|vhd|scsi|shd|ide|gem";
++static const char* const CORE_FILE_EXTENSIONS = "st|msa|dim|stx|ipf|ctr|m3u|m3u8|zip|zst|gz|acsi|ahd|vhd|scsi|shd|ide|gem|hd|gemdos";
+ 
+ // serialization quirks
+ const uint64_t QUIRKS = RETRO_SERIALIZATION_QUIRK_ENDIAN_DEPENDENT;
+@@ -1013,7 +1013,7 @@
+ 	{
+ 		static const struct retro_system_content_info_override CONTENT_OVERRIDE[] = {
+ 			{ "m3u|m3u8", true, false },
+-			{ "acsi|ahd|vhd|scsi|shd|ide|gem", true, false },
++			{ "acsi|ahd|vhd|scsi|shd|ide|gem|hd|gemdos", true, false },
+ 			{ "zip", true, false }, // when using block_extract, fullpath is required to read the ZIP
+ 			{ NULL, false, false },
+ 		};
+--- a/core/core_config.c
++++ b/core/core_config.c
+@@ -1082,6 +1082,10 @@
+ 		return false;
+ 	}
+ 
++	// Batocera - type from the hatarib_hardtype option
++	if (ht < 0 && !cfg_read_int("hatarib_hardtype",&ht))
++		ht = 4;
++
+ 	// GemDOS or IDE can alter their type from the core options menu
+ 	if (ht == 0) // GemDOS 8-bit filenames
+ 	{
+--- a/core/core_disk.c
++++ b/core/core_disk.c
+@@ -13,7 +13,7 @@
+ 
+ #define M3U_EXTENSIONS "m3u\0" "m3u8\0" "\0"
+ #define DISK_EXTENSIONS "st\0" "msa\0" "dim\0" "stx\0" "ipf\0" "ctr\0" "raw\0" "\0"
+-#define HD_EXTENSIONS "acsi\0" "ahd\0" "vhd\0" "scsi\0" "shd\0" "ide\0" "gem\0" "\0"
++#define HD_EXTENSIONS "acsi\0" "ahd\0" "vhd\0" "scsi\0" "shd\0" "ide\0" "gem\0" "hd\0" "gemdos\0" "\0"
+ #define ZIP_EXTENSIONS "zip\0" "zst\0" "\0"
+ #define GZ_EXTENSIONS "gz\0" "\0"
+ #define STX_EXTENSIONS "stx\0" "\0"
+@@ -21,6 +21,8 @@
+ #define HD_SCSI_EXTENSIONS "scsi\0" "shd\0" "\0"
+ #define HD_IDE_EXTENSIONS "ide\0" "\0"
+ #define HD_GEM_EXTENSIONS "gem\0" "\0"
++#define HD_GEMDIR_EXTENSIONS "gemdos\0" "\0" // Batocera - folder loaded directly
++#define HD_OPTION_EXTENSIONS "hd\0" "\0" // Batocera - type from the hatarib_hardtype option
+ #define STX_SAVE_EXT "wd1772"
+ 
+ struct disk_image
+@@ -687,6 +689,17 @@
+ 		path = "";
+ 	}
+ 
++	// Batocera - .gemdos is the folder itself, .hd takes its type from the core option
++	if (has_extension(ext,HD_GEMDIR_EXTENSIONS))
++	{
++		char gemdos_path[2048];
++		strcpy_trunc(gemdos_path, path, sizeof(gemdos_path));
++		strcat_trunc(gemdos_path, "/", sizeof(gemdos_path));
++		return core_config_hard_content(gemdos_path,0);
++	}
++	if (has_extension(ext,HD_OPTION_EXTENSIONS))
++		return core_config_hard_content(path,-1);
++
+ 	int ht = -1;
+ 	if      (has_extension(ext,HD_GEM_EXTENSIONS )) ht = 0; // GemDOS
+ 	else if (has_extension(ext,HD_ACSI_EXTENSIONS)) ht = 2; // ACSI
+--- a/info/hatarib.info
++++ b/info/hatarib.info
+@@ -3,7 +3,7 @@
+ categories = "Emulator"
+ authors = "Brad Smith|Hatari: Nicolas Pomarède et al."
+ corename = "hatarib"
+-supported_extensions = "st|msa|dim|stx|ipf|ctr|m3u|m3u8|zip|zst|gz|acsi|ahd|vhd|scsi|shd|ide|gem"
++supported_extensions = "st|msa|dim|stx|ipf|ctr|m3u|m3u8|zip|zst|gz|acsi|ahd|vhd|scsi|shd|ide|gem|hd|gemdos"
+ license = "GPLv2"
+ permissions = ""
+ display_version = "v1.1"

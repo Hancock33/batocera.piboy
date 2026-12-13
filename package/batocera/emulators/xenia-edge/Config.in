@@ -20,6 +20,6 @@ config BR2_PACKAGE_XENIA_EDGE
 
 	  https://github.com/has207/xenia-edge
 
-comment "xenia-edge needs X.org and OpenGL"
+comment "xenia-edge needs X.org with an OpenGL backend"
 	depends on BR2_x86_64 || BR2_aarch64
 	depends on !BR2_PACKAGE_XORG7 || !BR2_PACKAGE_HAS_LIBGL

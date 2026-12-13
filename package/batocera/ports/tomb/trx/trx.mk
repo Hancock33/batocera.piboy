@@ -8,10 +8,11 @@ TRX_VERSION = trx-1.12
 TRX_SITE = $(call github,LostArtefacts,TRX,$(TRX_VERSION))
 TRX_LICENSE = GPL-3.0
 TRX_LICENSE_FILES = COPYING.md
+TRX_DEPENDENCIES = ffmpeg libglew pcre2 sdl2 uthash
+TRX_EMULATOR_INFO = trx.emulator.yml
+
 TRX_SUPPORTS_IN_SOURCE_BUILD = NO
 TRX_SUBDIR = src
-TRX_EMULATOR_INFO = trx.emulator.yml
-TRX_DEPENDENCIES = ffmpeg libglew pcre2 sdl2 uthash
 
 TRX_CONF_OPTS = -Dstaticdeps=false
 

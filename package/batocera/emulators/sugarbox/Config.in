@@ -5,4 +5,5 @@ config BR2_PACKAGE_SUGARBOX
 
 	help
 	  SugarBox - Amstrad CPC emulator
+
 	  https://github.com/Tom1975/SugarboxV2

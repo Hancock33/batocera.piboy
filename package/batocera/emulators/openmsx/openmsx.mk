@@ -7,7 +7,8 @@
 OPENMSX_VERSION = RELEASE_22_0
 OPENMSX_SITE = $(call github,openMSX,openMSX,$(OPENMSX_VERSION))
 OPENMSX_LICENSE = GPL-2.0
-OPENMSX_DEPENDENCIES = freetype libogg libpng libtheora libvorbis sdl2 sdl2_ttf tcl zlib
+OPENMSX_DEPENDENCIES = freetype libogg libpng libtheora libvorbis
+OPENMSX_DEPENDENCIES += sdl2 sdl2_ttf tcl zlib
 OPENMSX_EMULATOR_INFO = openmsx.emulator.yml
 
 OPENMSX_CONF_ENV += $(TARGET_CONFIGURE_OPTS) \

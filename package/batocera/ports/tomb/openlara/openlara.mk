@@ -6,9 +6,9 @@
 # Version: Commits on Jul 26, 2026
 OPENLARA_VERSION = 3b268ca4bf986c380f44a26ffd9218bf6d376249
 OPENLARA_SITE = $(call github,XProger,OpenLara,$(OPENLARA_VERSION))
-OPENLARA_EMULATOR_INFO = openlara.emulator.yml
-OPENLARA_DEPENDENCIES = openal sdl2 zlib
 OPENLARA_LICENSE = GPL-2.0
+OPENLARA_DEPENDENCIES = openal sdl2 zlib
+OPENLARA_EMULATOR_INFO = openlara.emulator.yml
 
 define OPENLARA_BUILD_CMDS
 	$(TARGET_CXX) -D_SDL2_OPENGL -std=c++11 `$(HOST_DIR)/bin/pkg-config sdl2 --cflags` $(TARGET_OPTIMIZATION) -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections \

@@ -5,11 +5,10 @@
 ################################################################################
 # Version: Commits on Jun 07, 2026
 SIKKMOD_VERSION = 8dd804c33eed764ef96887dd7f1f42f64eebd7f8
-SIKKMOD_SITE = $(call github,dhewm,dhewm3-sdk,$(SIKKMOD_VERSION))
 SIKKMOD_BRANCH = sikkmod
+SIKKMOD_SITE = $(call github,dhewm,dhewm3-sdk,$(SIKKMOD_VERSION))
 SIKKMOD_LICENSE = GPL-3.0
 SIKKMOD_LICENSE_FILES = COPYING.txt
-
 SIKKMOD_DEPENDENCIES = dhewm3
 
 define SIKKMOD_INSTALL_TARGET_CMDS

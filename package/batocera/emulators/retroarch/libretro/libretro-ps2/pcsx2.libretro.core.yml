@@ -32,6 +32,40 @@ custom_features:
     choices:
       Disabled: disabled
       Enabled: enabled
+  lr_pcsx2_system_memory:
+    submenu: SYSTEM
+    prompt: SYSTEM MEMORY
+    description: TOOL mode gives 128MB EE RAM and 8MB IOP RAM, only for software that needs it.
+    choices:
+      32MB: 32MB
+      128MB + 8MB IOP (TOOL): 128MB + 8MB IOP (TOOL)
+  lr_pcsx2_usb_camera:
+    submenu: SYSTEM
+    prompt: USB CAMERA
+    description: Plugs a camera into a free USB port for EyeToy games. Uses the first webcam and its microphone.
+    choices:
+      'OFF': disabled
+      Sony EyeToy: eyetoy
+      Konami Capture Eye: capture_eye
+  lr_pcsx2_multitap:
+    submenu: CONTROLS
+    prompt: MULTITAP
+    description: Each multitap takes four pads. Only games that support the multitap use it.
+    choices:
+      'OFF': disabled
+      Port 1: port 1
+      Port 2: port 2
+      Ports 1 and 2: ports 1 and 2
+  lr_pcsx2_analog_combo:
+    submenu: CONTROLS
+    prompt: ANALOG BUTTON COMBO
+    description: Presses the controller's ANALOG button, for games that boot in digital mode and wait for it.
+    choices:
+      'OFF': disabled
+      L1 + R1 + Select: L1 + R1 + Select
+      L1 + R1 + Start: L1 + R1 + Start
+      L1 + R1 + L3 + R3: L1 + R1 + L3 + R3
+      L3 + R3: L3 + R3
   lr_pcsx2_renderer:
     submenu: GRAPHICS
     prompt: RENDERER

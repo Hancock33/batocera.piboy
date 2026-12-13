@@ -3,13 +3,14 @@
 # applewin
 #
 ################################################################################
-# Version: Commits on Nov 20, 2026
-APPLEWIN_VERSION = 6e6df2cb7503af105422a01cfa08a0ebc48486a3
+# Version: Commits on Dec 12, 2026
+APPLEWIN_VERSION = 47ba8817d34384a34b5b66948dc811998950e9f7
 APPLEWIN_SITE = https://github.com/audetto/AppleWin.git
 APPLEWIN_SITE_METHOD = git
 APPLEWIN_GIT_SUBMODULES = YES
 APPLEWIN_LICENSE = GPL-2.0
-APPLEWIN_DEPENDENCIES = host-xxd libpcap sdl2 sdl2_image slirp
+APPLEWIN_DEPENDENCIES = libpcap sdl2 sdl2_image slirp
+APPLEWIN_DEPENDENCIES += host-xxd
 APPLEWIN_EMULATOR_INFO = applewin.emulator.yml applewin.libretro.core.yml
 
 APPLEWIN_SUPPORTS_IN_SOURCE_BUILD = NO

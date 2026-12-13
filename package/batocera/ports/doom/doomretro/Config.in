@@ -10,5 +10,5 @@ config BR2_PACKAGE_DOOMRETRO
 
 	  www.doomretro.com
 
-comment "BR2_PACKAGE_DOOMRETRO needs a toolchain w/ C++"
+comment "doomretro needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

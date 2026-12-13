@@ -7,7 +7,8 @@
 GSPLUS_VERSION = dc1835d62bb485f69faf3fd50a2550629393ee38
 GSPLUS_SITE = $(call github,applemu,gsplus,$(GSPLUS_VERSION))
 GSPLUS_LICENSE = GPL-2.0
-GSPLUS_DEPENDENCIES = sdl2 libpcap host-re2c readline freetype sdl2_image
+GSPLUS_DEPENDENCIES = freetype libpcap readline sdl2 sdl2_image
+GSPLUS_DEPENDENCIES += host-re2c
 GSPLUS_EMULATOR_INFO = gsplus.emulator.yml
 
 define GSPLUS_INSTALL_TARGET_CMDS

@@ -5,8 +5,8 @@
 ################################################################################
 # Version: Commits on Dec 23, 2025
 ROCKCHIP_RGA_VERSION = 57a1067a246c71fa6c9a355d1668884fda155dd5
-ROCKCHIP_RGA_SITE = $(call github,JeffyCN,mirrors,$(ROCKCHIP_RGA_VERSION))
 ROCKCHIP_RGA_BRANCH = linux-rga-multi
+ROCKCHIP_RGA_SITE = $(call github,JeffyCN,mirrors,$(ROCKCHIP_RGA_VERSION))
 
 # RK3326 needs the older rockchip-rga for it's 4.4 kernel
 ifeq ($(BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_4_4),y)

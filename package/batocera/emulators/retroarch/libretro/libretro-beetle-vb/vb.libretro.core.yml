@@ -29,6 +29,7 @@ custom_features:
       yellow/blue: yellow & blue
 file_extensions:
   - vb
+  - vboy
   - zip
   - 7z
 systems:

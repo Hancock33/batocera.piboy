@@ -9,8 +9,10 @@ ECWOLF_SITE = https://github.com/ECWolfEngine/ECWolf.git
 ECWOLF_SITE_METHOD = git
 ECWOLF_GIT_SUBMODULES = YES
 ECWOLF_LICENSE = Non-commercial
-ECWOLF_DEPENDENCIES = host-ecwolf sdl2 sdl2_mixer sdl2_net zlib bzip2 jpeg
+ECWOLF_DEPENDENCIES = bzip2 jpeg sdl2 sdl2_mixer sdl2_net zlib
+ECWOLF_DEPENDENCIES += host-ecwolf
 ECWOLF_EMULATOR_INFO = ecwolf.emulator.yml
+
 ECWOLF_SUPPORTS_IN_SOURCE_BUILD = YES
 
 HOST_ECWOLF_CONF_OPTS += -DTOOLS_ONLY=ON

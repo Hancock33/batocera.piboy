@@ -12,11 +12,11 @@ config BR2_PACKAGE_KEISHO
 	select BR2_PACKAGE_VULKAN_VALIDATIONLAYERS if BR2_PACKAGE_BATOCERA_VULKAN
 
 	help
-	  A Sega Model 1, 2 and 3 arcade emulator with software, OpenGL and
-	  optional Vulkan rendering backends.
+	  A Sega Model 1, 2 and 3 arcade emulator with software, OpenGL
+	  and optional Vulkan rendering backends.
 
 	  https://github.com/Keisho-Emu/Keisho
 
-comment "keisho needs udev /dev management, a toolchain w/ C++ and OpenGL or OpenGL ES"
+comment "keisho needs udev /dev management, an OpenGL or OpenGL ES backend and a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_PACKAGE_HAS_UDEV || \
 		(!BR2_PACKAGE_HAS_LIBGL && !BR2_PACKAGE_HAS_LIBGLES)

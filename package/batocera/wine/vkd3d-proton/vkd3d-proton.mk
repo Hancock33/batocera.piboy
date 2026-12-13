@@ -9,7 +9,6 @@ VKD3D_PROTON_SOURCE = vkd3d-proton-$(patsubst v%,%,$(VKD3D_PROTON_VERSION)).tar.
 VKD3D_PROTON_SITE = https://github.com/HansKristian-Work/vkd3d-proton/releases/download/$(VKD3D_PROTON_VERSION)
 VKD3D_PROTON_LICENSE = LGPL-2.1+
 VKD3D_PROTON_LICENSE_FILES = LICENSE
-
 VKD3D_PROTON_DEPENDENCIES = host-zstd
 
 define VKD3D_PROTON_EXTRACT_CMDS

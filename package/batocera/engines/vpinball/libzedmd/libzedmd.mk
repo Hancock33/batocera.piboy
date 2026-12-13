@@ -3,19 +3,21 @@
 # libzedmd
 #
 ################################################################################
-# Version: Commits on Jun 01, 2026
-LIBZEDMD_VERSION = v0.11.0
+# Version: Commits on Nov 24, 2026
+LIBZEDMD_VERSION = v0.12.0
 LIBZEDMD_SITE = $(call github,PPUC,libzedmd,$(LIBZEDMD_VERSION))
 LIBZEDMD_LICENSE = GPL-3.0
 LIBZEDMD_LICENSE_FILES = LICENSE
 LIBZEDMD_DEPENDENCIES = cargs libframeutil libserialport sockpp
+
 LIBZEDMD_SUPPORTS_IN_SOURCE_BUILD = NO
 LIBZEDMD_INSTALL_STAGING = YES
 
 LIBZEDMD_CONF_OPTS += $(VPINBALL_COMMON_CONF_OPTS)
 
 ifeq ($(BR2_aarch64),y)
-LIBZEDMD_DEPENDENCIES += host-pkgconf libgpiod2
+LIBZEDMD_DEPENDENCIES += libgpiod2
+LIBZEDMD_DEPENDENCIES += host-pkgconf
 endif
 
 define LIBZEDMD_INSTALL_TOOLS

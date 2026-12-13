@@ -1,10 +1,10 @@
 Poll faster in the theme downloader loop
 
 diff --git a/es-app/src/ApiSystem.cpp b/es-app/src/ApiSystem.cpp
-index b673e27..36e56df 100644
+index 2f780bc..72453e7 100644
 --- a/es-app/src/ApiSystem.cpp
 +++ b/es-app/src/ApiSystem.cpp
-@@ -1135,7 +1135,7 @@ bool ApiSystem::downloadGitRepository(const std::string& url, const std::string&
+@@ -1183,7 +1183,7 @@ bool ApiSystem::downloadGitRepository(const std::string& url, const std::string&
  			}
  		}
  
