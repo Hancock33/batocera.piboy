@@ -17,7 +17,7 @@ ifeq ($(BR2_PACKAGE_LIBGLU),y)
 DOSBOX_DEPENDENCIES += libglu
 endif
 
-DOSBOX_CONF_OPTS =	--enable-core-inline \
+DOSBOX_CONF_OPTS = --enable-core-inline \
 					--enable-dynrec \
 					--enable-unaligned_memory \
 					--with-sdl-prefix="$(STAGING_DIR)/usr"
