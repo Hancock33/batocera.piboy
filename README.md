@@ -36,6 +36,13 @@ Emulators|[duckstation](http://github.com/stenzek/duckstation)|ff25cd12b5ac4ba22
 Emulators|[opencdi](http://github.com/sigsantilio/opencdi)|v0.4.5|Dec 13, 2026
 Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46524|Dec 13, 2026
 Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|033d896b31b332b8749fc1c8906ed1ed72c4d29c|Dec 13, 2026
+Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.2|Dec 13, 2026
+Kodi|[kodi_resource_language_de_de](https://mirrors.kodi.tv/addons/piers/resource.language.de_de)|11.0.114|Dec 13, 2026
+Kodi|[kodi_resource_language_es_es](https://mirrors.kodi.tv/addons/piers/resource.language.es_es)|11.0.111|Dec 13, 2026
+Kodi|[kodi_resource_language_fr_fr](https://mirrors.kodi.tv/addons/piers/resource.language.fr_fr)|11.0.112|Dec 13, 2026
+Kodi|[kodi_resource_language_it_it](https://mirrors.kodi.tv/addons/piers/resource.language.it_it)|11.0.114|Dec 13, 2026
+Kodi|[kodi_resource_language_sv_se](https://mirrors.kodi.tv/addons/piers/resource.language.sv_se)|11.0.107|Dec 13, 2026
+Kodi|[kodi_resource_language_tr_tr](https://mirrors.kodi.tv/addons/piers/resource.language.tr_tr)|11.0.99|Dec 13, 2026
 Ports|[fallout2-ce](http://github.com/fallout2-ce/fallout2-ce)|da0ed024208ba6cdd9edd1b64aa68dbd4e2cfd2c|Dec 13, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|e6a867449f83b5cdbd0745a4c37deee74b2accb4|Dec 13, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|6204fe43ccde805ba6c82becaae958c85e62470a|Dec 13, 2026
@@ -44,6 +51,7 @@ Ports|[doomretro](http://github.com/bradharding/doomretro)|dadfe737af2c428a85812
 Emulators|[libretro-anybor](http://github.com/retrodiv/AnyBOR-libretro)|0d3fda4c8100a12610c7160f8f69f5098ed247ab|Dec 13, 2026
 Emulators|[libretro-armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261213|Dec 13, 2026
 Emulators|[libretro-atari800](http://github.com/libretro/libretro-atari800)|6c14dd2444c6a575fb90304a7385df43bc0109de|Dec 13, 2026
+Emulators|[libretro-beetle-psx](http://github.com/libretro/beetle-psx-libretro)|7bbe84b8e4369b25d9f20efebdb82fe6731291eb|Dec 13, 2026
 Emulators|[libretro-beetle-saturn](http://github.com/libretro/beetle-saturn-libretro)|dd157f305b18a18828757f8e7dd8cd44dbae9b88|Dec 13, 2026
 Emulators|[libretro-bsnes-jg](http://github.com/libretro/bsnes-jg)|afe3caa5b73d3ce85e6bf4af5e2a85940ed76eba|Dec 13, 2026
 Emulators|[libretro-dolphin](https://github.com/libretro/dolphin.git)|255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0|Dec 13, 2026
@@ -95,7 +103,6 @@ Gpu|[gl4es](http://github.com/ptitSeb/gl4es)|c32ca4a966f8d9bb846d02c6c59f2b5689b
 Libraries|[libfreeimage](http://github.com/toxieainc/freeimage)|83518b2ad1d03c46274531cc28cd262bc19f59dc|Dec 11, 2026
 Utils|[fdupes](http://github.com/adrianlopezroche/fdupes)|v2.5.2|Dec 11, 2026
 Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|de039e359425e5540d2e491d88c4751bb4151818|Dec 11, 2026
-Emulators|[libretro-beetle-psx](http://github.com/libretro/beetle-psx-libretro)|fc934583efbb799a79ff90c952e8d9740fc1f1ac|Dec 11, 2026
 Emulators|[libretro-odin](https://github.com/WizzardSK/odin-libretro.git)|2c586b133627c1bedefb0c5e96de3d59e2eb41dc|Dec 11, 2026
 Emulators|[libretro-panda3ds](https://github.com/wheremyfoodat/Panda3DS.git)|0e9550ec072e9236edb883349f97b96d60a24822|Dec 11, 2026
 Emulators|[libretro-theodore](https://github.com/Zlika/theodore.git)|6cf9500623c8e096ec411e783976a7ed35f1e062|Dec 11, 2026
@@ -260,15 +267,9 @@ Utils|[batocera-onscreen-keyboard](http://github.com/jjsullivan5196/wvkbd)|v0.21
 Emulators|[libretro-freej2me](http://github.com/TASEmulators/freej2me-plus)|1.53|Nov 15, 2026
 Emulators|[libretro-melonds](http://github.com/libretro/melonds)|4081e8358e66f1ea11879560be6b813dfeaab75a|Nov 15, 2026
 Hardware|[pironman5](http://github.com/sunfounder/pironman5)|v1.3.22-test4|Nov 14, 2026
-Kodi|[kodi_resource_language_de_de](https://mirrors.kodi.tv/addons/piers/resource.language.de_de)|11.0.113|Nov 14, 2026
 Kodi|[kodi_resource_language_el_gr](https://mirrors.kodi.tv/addons/piers/resource.language.el_gr)|11.0.85|Nov 14, 2026
-Kodi|[kodi_resource_language_es_es](https://mirrors.kodi.tv/addons/piers/resource.language.es_es)|11.0.110|Nov 14, 2026
 Kodi|[kodi_resource_language_eu_es](https://mirrors.kodi.tv/addons/piers/resource.language.eu_es)|11.0.82|Nov 14, 2026
-Kodi|[kodi_resource_language_fr_fr](https://mirrors.kodi.tv/addons/piers/resource.language.fr_fr)|11.0.111|Nov 14, 2026
-Kodi|[kodi_resource_language_it_it](https://mirrors.kodi.tv/addons/piers/resource.language.it_it)|11.0.113|Nov 14, 2026
 Kodi|[kodi_resource_language_pt_br](https://mirrors.kodi.tv/addons/piers/resource.language.pt_br)|11.0.110|Nov 14, 2026
-Kodi|[kodi_resource_language_sv_se](https://mirrors.kodi.tv/addons/piers/resource.language.sv_se)|11.0.106|Nov 14, 2026
-Kodi|[kodi_resource_language_tr_tr](https://mirrors.kodi.tv/addons/piers/resource.language.tr_tr)|11.0.98|Nov 14, 2026
 Kodi|[kodi_resource_language_zh_cn](https://mirrors.kodi.tv/addons/piers/resource.language.zh_cn)|11.0.105|Nov 14, 2026
 Ports|[freedroid](http://github.com/ReinhardPrix/FreedroidClassic)|d031e4ed4c8a7d50c8d86ef07a1c303811c902f1|Nov 14, 2026
 Gpu|[nvidia-open-driver](https://us.download.nvidia.com/XFree86/Linux-x86)|620.85.02|Nov 14, 2026
@@ -333,7 +334,6 @@ Libraries|[kddockwidgets](http://github.com/KDAB/KDDockWidgets)|v2.5.1|Oct 23, 2
 Core|[batocera-settings](http://github.com/batocera-linux/mini_settings)|0.0.6|Oct 21, 2026
 Python|[python-adafruit-circuitpython-typing](https://files.pythonhosted.org/packages/9e/13/b66acdc7439bc8c03650d01d7f5a01f1a73d4a3cbde7e4d9ac8996dcb1b8)|1.13.0|Oct 20, 2026
 Utils|[wtype](http://github.com/atx/wtype)|v0.5|Oct 20, 2026
-Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.1|Oct 18, 2026
 Wine|[gxvk](https://github.com/CkNoSFeRaTU/gxvk/releases)|v0.1|Oct 17, 2026
 Emulators|[libretro-vecx](http://github.com/libretro/libretro-vecx)|dccff5402a16d1ea7c112095a8e42632bf149506|Oct 17, 2026
 Ports|[cdogs](http://github.com/cxong/cdogs-sdl)|2.5.0|Oct 16, 2026
