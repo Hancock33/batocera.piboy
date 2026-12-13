@@ -133,14 +133,14 @@ class TestReadBuild:
 
         assert _read_build(_PROJECT) is None
 
-    def test_rejects_a_marker_without_a_release(self, game: str) -> None:
-        assert _read_build(self._built(game, release='')) is None
+    def test_reads_a_marker_without_a_release_as_unversioned(self, game: str) -> None:
+        assert _read_build(self._built(game, release='')) == (game, '')
 
-    def test_rejects_a_marker_from_before_releases_were_recorded(self, game: str) -> None:
+    def test_reads_a_marker_from_before_releases_were_recorded_as_unversioned(self, game: str) -> None:
         _write(_PROJECT / 'opengoal-build.json', f'{{"game": "{game}", "pc_kernel_version": "0x1000a00040000"}}')
         _write(_PROJECT / 'out' / game / 'iso' / 'KERNEL.CGO')
 
-        assert _read_build(_PROJECT) is None
+        assert _read_build(_PROJECT) == (game, '')
 
 
 class TestGameDataTarget:
