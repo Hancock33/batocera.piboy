@@ -35,6 +35,7 @@ endif
 if  BR2_PACKAGE_BATOCERA_TARGET_QCS6490 || \
     BR2_PACKAGE_BATOCERA_TARGET_SM4450  || \
     BR2_PACKAGE_BATOCERA_TARGET_SM6115  || \
+    BR2_PACKAGE_BATOCERA_TARGET_SM7675  || \
     BR2_PACKAGE_BATOCERA_TARGET_SM8250  || \
     BR2_PACKAGE_BATOCERA_TARGET_SM8550  || \
     BR2_PACKAGE_BATOCERA_TARGET_SM8650  || \
@@ -59,6 +60,7 @@ if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY      || \
     BR2_PACKAGE_BATOCERA_TARGET_QCS6490         || \
     BR2_PACKAGE_BATOCERA_TARGET_SM4450          || \
     BR2_PACKAGE_BATOCERA_TARGET_SM6115           || \
+    BR2_PACKAGE_BATOCERA_TARGET_SM7675          || \
     BR2_PACKAGE_BATOCERA_TARGET_SM8250          || \
     BR2_PACKAGE_BATOCERA_TARGET_SM8550          || \
     BR2_PACKAGE_BATOCERA_TARGET_SM8650          || \
@@ -349,6 +351,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_LIBDRM
     select BR2_PACKAGE_BATOCERA_DRMINFO                     if  BR2_PACKAGE_LIBDRM
     select BR2_PACKAGE_LIRC_TOOLS                           if !BR2_PACKAGE_BATOCERA_TARGET_SM8550      && \
+                                                               !BR2_PACKAGE_BATOCERA_TARGET_SM7675      && \
                                                                !BR2_PACKAGE_BATOCERA_TARGET_SM8250      && \
                                                                !BR2_PACKAGE_BATOCERA_TARGET_H700        # lirc (remote control)
     select BR2_PACKAGE_LIBCEC                               # libcec
@@ -551,6 +554,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SDM845          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM6115          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM4450          || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650          || \
@@ -657,6 +661,7 @@ config BR2_TARGET_BATOCERA_IMAGES
     default "qualcomm/qcs6490/dragonq6a"                                                                                                                                                       if  BR2_PACKAGE_BATOCERA_TARGET_QCS6490
     default "qualcomm/sm4450"                                                                                                                                                                  if  BR2_PACKAGE_BATOCERA_TARGET_SM4450
     default "qualcomm/sm6115"                                                                                                                                                                  if  BR2_PACKAGE_BATOCERA_TARGET_SM6115
+    default "qualcomm/sm7675"                                                                                                                                                                  if  BR2_PACKAGE_BATOCERA_TARGET_SM7675
     default "qualcomm/sm8250"                                                                                                                                                                  if  BR2_PACKAGE_BATOCERA_TARGET_SM8250
     default "qualcomm/sm8550"                                                                                                                                                                  if  BR2_PACKAGE_BATOCERA_TARGET_SM8550
     default "qualcomm/sm8650"                                                                                                                                                                  if  BR2_PACKAGE_BATOCERA_TARGET_SM8650
@@ -791,6 +796,9 @@ config BR2_PACKAGE_BATOCERA_TARGET_SM4450
 config BR2_PACKAGE_BATOCERA_TARGET_SM6115
     bool "sm6115"
 
+config BR2_PACKAGE_BATOCERA_TARGET_SM7675
+    bool "sm7675"
+
 config BR2_PACKAGE_BATOCERA_TARGET_SM8250
     bool "sm8250"
 
@@ -848,6 +856,7 @@ config BR2_BATOCERA_ARCH
     default "sdm845"                                        if  BR2_PACKAGE_BATOCERA_TARGET_SDM845
     default "sm4450"                                        if  BR2_PACKAGE_BATOCERA_TARGET_SM4450
     default "sm6115"                                        if  BR2_PACKAGE_BATOCERA_TARGET_SM6115
+    default "sm7675"                                        if  BR2_PACKAGE_BATOCERA_TARGET_SM7675
     default "sm8250"                                        if  BR2_PACKAGE_BATOCERA_TARGET_SM8250
     default "sm8550"                                        if  BR2_PACKAGE_BATOCERA_TARGET_SM8550
     default "sm8650"                                        if  BR2_PACKAGE_BATOCERA_TARGET_SM8650
@@ -872,6 +881,7 @@ config BR2_BATOCERA_GPU
     default "adreno-630"                                    if  BR2_PACKAGE_BATOCERA_TARGET_SDM845
     default "adreno-643"                                    if  BR2_PACKAGE_BATOCERA_TARGET_QCS6490
     default "adreno-650"                                    if  BR2_PACKAGE_BATOCERA_TARGET_SM8250
+    default "adreno-735"                                    if  BR2_PACKAGE_BATOCERA_TARGET_SM7675
     default "adreno-740"                                    if  BR2_PACKAGE_BATOCERA_TARGET_SM8550
     default "adreno-750"                                    if  BR2_PACKAGE_BATOCERA_TARGET_SM8650
     default "adreno-830"                                    if  BR2_PACKAGE_BATOCERA_TARGET_SM8750
@@ -1083,6 +1093,7 @@ config BR2_PACKAGE_BATOCERA_ARCADE_SYSTEMS
     select BR2_PACKAGE_ODIN                                 if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SDM845      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_QCS6490     || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650      || \
@@ -1171,6 +1182,7 @@ config BR2_PACKAGE_BATOCERA_HANDHELD_SYSTEMS
 
     # Sony PS Vita
     select BR2_PACKAGE_VITA3K                               if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650
@@ -1305,6 +1317,7 @@ config BR2_PACKAGE_BATOCERA_PORTS_SYSTEMS
 
     # The Force Engine - Requires OpenGL 3.3 or later
     select BR2_PACKAGE_THEFORCEENGINE                       if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650
@@ -1429,7 +1442,8 @@ config BR2_PACKAGE_BATOCERA_COMPUTER_SYSTEMS
 
     # CLK - Oric Atmos and other old computers (requires OpenGL 3.2 or higher)
     select BR2_PACKAGE_CLK                                  if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_TARGET_SM8550  || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_SM8250      || BR2_PACKAGE_BATOCERA_TARGET_QCS6490
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM8250      || BR2_PACKAGE_BATOCERA_TARGET_QCS6490 || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675
 
     # Colour Computer (Tandy TRS-80)
     select BR2_PACKAGE_XROAR                                if  BR2_PACKAGE_HAS_LIBGL                      # Xroar requires OpenGL
@@ -1471,6 +1485,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
                                                                 BR2_PACKAGE_BATOCERA_TARGET_S922X       || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_A3GEN2      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_BCM2712     || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250
 
     # Dreamcast
@@ -1542,6 +1557,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
 
     # Microsoft XBOX
     select BR2_PACKAGE_XEMU                                 if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8750
@@ -1553,6 +1569,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
 
     # Microsoft Xbox 360
     select BR2_PACKAGE_XENIA_EDGE                           if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8750
@@ -1565,6 +1582,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
 
     # Sony PS3
     select BR2_PACKAGE_RPCS3                                if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8750
@@ -1575,6 +1593,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
 
     # Wii U
     select BR2_PACKAGE_CEMU                                 if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650     || \
@@ -1583,6 +1602,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
     # Pinball
     select BR2_PACKAGE_VPINBALL                             if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_RK3588          || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650          || \
@@ -1609,6 +1629,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
                                                                 BR2_PACKAGE_BATOCERA_TARGET_QUALCOMM_SMXXXX_PLATFORM
 
     select BR2_PACKAGE_BIGPEMU                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY      || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8550          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650          || \
