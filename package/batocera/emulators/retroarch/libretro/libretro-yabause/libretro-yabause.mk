@@ -3,8 +3,8 @@
 # libretro-yabause
 #
 ################################################################################
-# Version: Commits on May 30, 2026
-LIBRETRO_YABAUSE_VERSION = 8926b0c6c347f8c5c755911ddb0ac695420ffbf8
+# Version: Commits on Dec 13, 2026
+LIBRETRO_YABAUSE_VERSION = 80f30ebb54f5799b5eab577cef4fffb94c9f5ece
 LIBRETRO_YABAUSE_SITE = $(call github,libretro,yabause,$(LIBRETRO_YABAUSE_VERSION))
 LIBRETRO_YABAUSE_LICENSE = GPL
 LIBRETRO_YABAUSE_EMULATOR_INFO = yabause.libretro.core.yml

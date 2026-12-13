@@ -3,8 +3,8 @@
 # opencdi
 #
 ################################################################################
-# Version: Commits on Dec 07, 2026
-OPENCDI_VERSION = v0.4.4
+# Version: Commits on Dec 13, 2026
+OPENCDI_VERSION = v0.4.5
 OPENCDI_SITE = $(call github,sigsantilio,opencdi,$(OPENCDI_VERSION))
 OPENCDI_LICENSE = MIT
 OPENCDI_LICENSE_FILES = LICENSE
