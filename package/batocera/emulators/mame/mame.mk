@@ -43,8 +43,8 @@ define MAME_INSTALL_TARGET_CMDS
 	# Copy blank disk image(s)
 	$(INSTALL) -m 0644 -D $(MAME_PKGDIR)/blank.fmtowns $(TARGET_DIR)/usr/share/mame/blank.fmtowns
 
-	# Copy coin drop plugin
-	cp -R -u $(MAME_PKGDIR)/coindrop $(TARGET_DIR)/usr/bin/mame/plugins
+	# Copy coin drop and coin limit plugins
+	cp -R -u $(MAME_PKGDIR)/coindrop $(MAME_PKGDIR)/coinlimit $(TARGET_DIR)/usr/bin/mame/plugins
 
 	# Copy data plugin information
 	cp -R $(MAME_PKGDIR)/dats			$(TARGET_DIR)/usr/bin/mame/

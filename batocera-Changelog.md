@@ -58,6 +58,7 @@
 - Lightguns ordered (by emulationstation gun name in menu, by usb syspath, then by event name)
 - Lightguns color attribution when possible (sinden)
 - Xenia Edge 2x and 3x vertical resolution choices (1280x1440 and 1280x2160), lighter upscales than 2x for mid-range GPUs
+- Xbased, a new original Xbox emulator
 - RomM support: libraries can be synced, with roms and metadata transparently downloaded to Batocera. Saves for libretro cores are supported but require at least RomM 5.5 as they're following the channels/snapshots model.
 ### Fixed
 - 8BitDo M30, Pro 2 and other wired controllers for Xbox were taken by the xpad driver instead of xone, losing their LED and profiles
@@ -174,6 +175,7 @@
 - SM8550 and SM8650 AYN and AYANEO handhelds no longer poll the CPU temperatures for unused fan trip points
 - Steam exit hotkey closes the game through batocera-steam-exit
 - Support file gathers more information for a wider array of devices
+- TRX (Tomb Raider I, II & III) is only included on x86_64 and Qualcomm boards, as it needs OpenGL 3.3
 - The menu entry to unlock the UI is hidden when kiosk or kid mode is forced from the command line
 - There is now a Graphics Card frontend developer option to choose the GPU for rendering
 - WASM4 supports .zip roms

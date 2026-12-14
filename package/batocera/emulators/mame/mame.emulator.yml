@@ -1950,6 +1950,12 @@ systems:
         choices:
           Enabled: 1
           Disabled (Default): 0
+      coinlimit:
+        group: ADVANCED OPTIONS
+        prompt: COIN LIMIT PLUGIN
+        description: Maximum number of coins per player (or limit × slots for shared-credit boards)
+        preset: sliderauto
+        preset_parameters: 1 100 1
       use_mouse:
         group: ADVANCED OPTIONS
         prompt: ENABLE MOUSE
@@ -1988,6 +1994,12 @@ systems:
         choices:
           Enabled: 1
           Disabled (Default): 0
+      coinlimit:
+        group: ADVANCED OPTIONS
+        prompt: COIN LIMIT PLUGIN
+        description: Maximum number of coins per player (or limit × slots for shared-credit boards)
+        preset: sliderauto
+        preset_parameters: 1 100 1
   - name: loopy
     file_extensions:
       add:

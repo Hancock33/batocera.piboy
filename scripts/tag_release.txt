@@ -82,6 +82,7 @@ shaderc.mk
 shadps4.mk
 sonic3-air.mk
 spirv-llvm-translator.mk
+spirv-reflect.mk
 swh-plugins.mk
 tekwar.mk
 theforceengine.mk
@@ -93,7 +94,10 @@ vkquake2.mk
 wine-custom.mk
 wine-mono.mk
 x86-64-level.mk
+xbased.mk
 xbox-xcloud-client.mk
 xemu.mk
 xxd.mk
 ymir.mk
+zycore-c.mk
+zydis.mk
