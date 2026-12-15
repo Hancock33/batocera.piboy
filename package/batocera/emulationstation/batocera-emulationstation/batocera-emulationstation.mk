@@ -3,13 +3,13 @@
 # batocera-emulationstation
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-BATOCERA_EMULATIONSTATION_VERSION = 35538a9889c2c6f77b3ab14c741304fe33f1124b
+# Version: Commits on Dec 14, 2026
+BATOCERA_EMULATIONSTATION_VERSION = 33f8a666093d6ec6ed51b4209876b009d4955d5f
 BATOCERA_EMULATIONSTATION_SITE = https://github.com/batocera-linux/batocera-emulationstation
 BATOCERA_EMULATIONSTATION_SITE_METHOD = git
 BATOCERA_EMULATIONSTATION_GIT_SUBMODULES = YES
-BATOCERA_EMULATIONSTATION_LICENSE = MIT, Apache-2.0
-BATOCERA_EMULATIONSTATION_DEPENDENCIES = alsa-lib batocera-es-system freetype libcurl libfreeimage libfribidi
+BATOCERA_EMULATIONSTATION_LICENSE = MIT, Apache-2.0, BSD-3-Clause
+BATOCERA_EMULATIONSTATION_DEPENDENCIES = alsa-lib batocera-es-system freetype libcurl libfribidi
 BATOCERA_EMULATIONSTATION_DEPENDENCIES += pugixml rapidjson sdl2 sdl2_mixer vlc
 BATOCERA_EMULATIONSTATION_DEPENDENCIES += host-gettext
 

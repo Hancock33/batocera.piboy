@@ -384,6 +384,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_BATOCERA_MUSICD                      if  BR2_PACKAGE_BATOCERA_SPLASH_MPV # internet radio and plex music for es, played by mpv
     select BR2_PACKAGE_RCLONE                               if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY && !BR2_PACKAGE_BATOCERA_LITE # sync files in the cloud (require x86_64)
     select BR2_PACKAGE_BTOP                                 # htop alternative
+    select BR2_PACKAGE_BTOP_GPU
     select BR2_PACKAGE_MOKUTIL                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY     # mokutil machine owner key utility
     select BR2_PACKAGE_CRYPTSETUP                           # LUKS encrypted volume userland support
     select BR2_PACKAGE_CLEVIS                               # Automated decryption policy framework
@@ -2199,6 +2200,11 @@ config BR2_PACKAGE_BATOCERA_SDL3
     select BR2_PACKAGE_SDL3_X11                             if  BR2_PACKAGE_XORG7
     select BR2_PACKAGE_SDL3_KMSDRM                          if  BR2_PACKAGE_HAS_LIBGBM
     select BR2_PACKAGE_SDL3_WAYLAND                         if  BR2_PACKAGE_BATOCERA_WAYLAND
+    select BR2_PACKAGE_LIBAVIF                              # sdl3_image
+    select BR2_PACKAGE_TIFF                                 # sdl3_image
+    select BR2_PACKAGE_WEBP                                 # sdl3_image
+    select BR2_PACKAGE_WEBP_DEMUX                           # sdl3_image
+    select BR2_PACKAGE_WEBP_MUX                             # sdl3_image
 
 config BR2_PACKAGE_BATOCERA_WAYLAND
     bool "batocera.linux wayland packages selection"

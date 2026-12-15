@@ -42,6 +42,7 @@ PIPEWIRE_FFMPEG_PLUGINS_CONF_OPTS = \
 	-Dflatpak=disabled \
 	-Dgstreamer=disabled \
 	-Dlibsystemd=disabled \
+	-Dlogind=disabled \
 	-Dsystemd-system-service=disabled \
 	-Dsystemd-user-service=disabled \
 	-Davahi=disabled \
