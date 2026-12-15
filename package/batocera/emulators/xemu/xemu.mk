@@ -31,8 +31,11 @@ ifeq ($(BR2_x86_x86_64_v3),y)
 XEMU_CONF_OPTS += --x86-version=3
 endif
 
+# meson needs cmake for the bundled glslang subproject
+# give it buildroot's cmake toolchain so lookups stay in staging, not host
 define XEMU_CONFIGURE_CMDS
-	cd $(@D) && $(TARGET_CONFIGURE_OPTS) SSL_CERT_DIR=/etc/ssl/certs ./configure $(XEMU_CONF_OPTS)
+	printf "[properties]\ncmake_toolchain_file = '%s'\ncmake_defaults = false\n" $(HOST_DIR)/share/buildroot/toolchainfile.cmake > $(@D)/configs/meson/linux.txt
+	cd $(@D) && $(TARGET_CONFIGURE_OPTS) SSL_CERT_DIR=/etc/ssl/certs CMAKE=$(BR2_CMAKE) ./configure $(XEMU_CHIHIRO_CONF_OPTS)
 endef
 
 define XEMU_BUILD_CMDS
