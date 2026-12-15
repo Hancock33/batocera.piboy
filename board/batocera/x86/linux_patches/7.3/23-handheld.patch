@@ -16148,12 +16148,13 @@ diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
 index 8f90e5ffebd4..11aa73d6df74 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -2962,6 +2962,8 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+@@ -2962,7 +2962,9 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
  	struct conn_params *params;
  	u8 num_entries = 0;
  	bool pend_conn, pend_report;
 +	struct hci_conn_params *conn_params;
 +	bool wakeable;
+ 	bool resolve = true;
  	u8 filter_policy;
  	size_t i, n;
  	int err;
