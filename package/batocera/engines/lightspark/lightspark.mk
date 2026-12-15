@@ -3,8 +3,8 @@
 # lightspark
 #
 ################################################################################
-# Version: Commits on Dec 09, 2026
-LIGHTSPARK_VERSION = 80517860061d42da3c3029c76cb1d35e3a8ba41b
+# Version: Commits on Dec 13, 2026
+LIGHTSPARK_VERSION = 51ae44d0946e9229b1c19d688c754900d5d40aea
 LIGHTSPARK_SITE = $(call github,lightspark,lightspark,$(LIGHTSPARK_VERSION))
 LIGHTSPARK_LICENSE = LGPL-3.0
 LIGHTSPARK_DEPENDENCIES = cairo ffmpeg freetype jpeg libcurl

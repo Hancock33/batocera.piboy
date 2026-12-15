@@ -3,8 +3,8 @@
 # libretro-vice
 #
 ################################################################################
-# Version: Commits on Nov 09, 2026
-LIBRETRO_VICE_VERSION = 76cde0b2cc4e52106618f2cc5d9d1112d9205c89
+# Version: Commits on Dec 14, 2026
+LIBRETRO_VICE_VERSION = cd72607de795d70fee50b77b8ada053c7847ef55
 LIBRETRO_VICE_SITE = $(call github,sonninnos,libretro-vice,$(LIBRETRO_VICE_VERSION))
 LIBRETRO_VICE_LICENSE = GPL-2.0
 LIBRETRO_VICE_EMULATOR_INFO = vice_x128.libretro.core.yml vice_x64.libretro.core.yml vice_x64sc.libretro.core.yml vice_xpet.libretro.core.yml vice_xplus4.libretro.core.yml vice_xscpu64.libretro.core.yml vice_xvic.libretro.core.yml

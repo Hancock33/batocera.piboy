@@ -3,8 +3,8 @@
 # libretro-freeintv
 #
 ################################################################################
-# Version: Commits on Nov 28, 2026
-LIBRETRO_FREEINTV_VERSION = 23fdc03330c31dc7c866ef216a74baf25e4095e5
+# Version: Commits on Dec 15, 2026
+LIBRETRO_FREEINTV_VERSION = 73d7dc863e0cadc798c0cdf110901dd0a0ed8c36
 LIBRETRO_FREEINTV_SITE = $(call github,libretro,freeintv,$(LIBRETRO_FREEINTV_VERSION))
 LIBRETRO_FREEINTV_LICENSE = GPL-3.0
 LIBRETRO_FREEINTV_EMULATOR_INFO = freeintv.libretro.core.yml

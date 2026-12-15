@@ -15,8 +15,8 @@
 # ymir
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-YMIR_VERSION = v0.4.2
+# Version: Commits on Dec 14, 2026
+YMIR_VERSION = v0.4.3
 YMIR_SITE = https://github.com/ymir-emu/Ymir
 YMIR_SITE_METHOD = git
 YMIR_GIT_SUBMODULES = YES

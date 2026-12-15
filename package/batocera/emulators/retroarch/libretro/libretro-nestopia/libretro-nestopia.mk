@@ -3,8 +3,8 @@
 # libretro-nestopia
 #
 ################################################################################
-# Version: Commits on Dec 09, 2026
-LIBRETRO_NESTOPIA_VERSION = 42058b8d0dd3f1cad84dce3ada9cc42724b57e69
+# Version: Commits on Dec 13, 2026
+LIBRETRO_NESTOPIA_VERSION = d071ee07c39b5501bb7de5122beae05e11649fc6
 LIBRETRO_NESTOPIA_SITE = $(call github,libretro,nestopia,$(LIBRETRO_NESTOPIA_VERSION))
 LIBRETRO_NESTOPIA_LICENSE = GPL-2.0
 LIBRETRO_NESTOPIA_EMULATOR_INFO = nestopia.libretro.core.yml

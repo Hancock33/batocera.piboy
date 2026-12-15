@@ -3,8 +3,8 @@
 # liblcf
 #
 ################################################################################
-# Version: Commits on Aug 03, 2026
-LIBLCF_VERSION = 6854310c3432e553fd4ae672ce861899c80c3bd0
+# Version: Commits on Dec 15, 2026
+LIBLCF_VERSION = 98460e4ff509fd0cc29cc2e60d6c6fd92cbb4c77
 LIBLCF_SITE = $(call github,EasyRPG,liblcf,$(LIBLCF_VERSION))
 LIBLCF_LICENSE = MIT
 LIBLCF_DEPENDENCIES = expat icu inih

@@ -3,8 +3,8 @@
 # libretro-pcsx
 #
 ################################################################################
-# Version: Commits on Dec 07, 2026
-LIBRETRO_PCSX_VERSION = 739260736b4d6ab22921ffd2391762476199c434
+# Version: Commits on Dec 13, 2026
+LIBRETRO_PCSX_VERSION = e18c57469424764a191275868fa292da5899cb42
 LIBRETRO_PCSX_SITE = $(call github,libretro,pcsx_rearmed,$(LIBRETRO_PCSX_VERSION))
 LIBRETRO_PCSX_LICENSE = GPL-2.0
 LIBRETRO_PCSX_EMULATOR_INFO = pcsx_rearmed.libretro.core.yml

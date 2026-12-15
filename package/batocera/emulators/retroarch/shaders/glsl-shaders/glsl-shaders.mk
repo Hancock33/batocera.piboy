@@ -3,8 +3,8 @@
 # glsl-shaders
 #
 ################################################################################
-# Version: Commits on Nov 12, 2026
-GLSL_SHADERS_VERSION = a35069864b4bf30f8c8e740d57206543fb7e745e
+# Version: Commits on Dec 13, 2026
+GLSL_SHADERS_VERSION = 69d34290a8bb300764b7fcf4171c820874c6e09a
 GLSL_SHADERS_SITE = $(call github,libretro,glsl-shaders,$(GLSL_SHADERS_VERSION))
 GLSL_SHADERS_LICENSE = GPL
 

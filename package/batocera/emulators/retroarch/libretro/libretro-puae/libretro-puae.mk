@@ -3,8 +3,8 @@
 # libretro-puae
 #
 ################################################################################
-# Version: Commits on Dec 02, 2026
-LIBRETRO_PUAE_VERSION = f239f06419b39829881cd3b4d4511ea4a54df4a3
+# Version: Commits on Dec 14, 2026
+LIBRETRO_PUAE_VERSION = cf9ae8b26fdb9a8c81f49cb4cc2345df9e758c53
 LIBRETRO_PUAE_SITE = $(call github,sonninnos,libretro-uae,$(LIBRETRO_PUAE_VERSION))
 LIBRETRO_PUAE_LICENSE = GPL-2.0
 LIBRETRO_PUAE_EMULATOR_INFO = puae.libretro.core.yml

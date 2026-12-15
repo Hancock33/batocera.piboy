@@ -3,8 +3,8 @@
 # libretro-doublecherrygb
 #
 ################################################################################
-# Version: Commits on Dec 10, 2026
-LIBRETRO_DOUBLECHERRYGB_VERSION = 054a95bef19247c14202102583f574f14129f7b3
+# Version: Commits on Dec 15, 2026
+LIBRETRO_DOUBLECHERRYGB_VERSION = 933d70a5f844b51520f0d243b1e8ded4e9f4b28e
 LIBRETRO_DOUBLECHERRYGB_SITE = https://github.com/TimOelrichs/doublecherryGB-libretro.git
 LIBRETRO_DOUBLECHERRYGB_SITE_METHOD = git
 LIBRETRO_DOUBLECHERRYGB_GIT_SUBMODULES = YES

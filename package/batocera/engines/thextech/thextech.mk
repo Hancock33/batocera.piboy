@@ -3,8 +3,8 @@
 # thextech
 #
 ################################################################################
-# Version: Commits on Oct 25, 2026
-THEXTECH_VERSION = v1.7.4.2-hotfix
+# Version: Commits on Dec 13, 2026
+THEXTECH_VERSION = v1.7.4.3
 THEXTECH_SITE = https://github.com/TheXTech/TheXTech
 THEXTECH_SITE_METHOD = git
 THEXTECH_GIT_SUBMODULES = YES

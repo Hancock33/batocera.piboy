@@ -3,14 +3,14 @@
 # rpi-eeprom
 #
 ################################################################################
-# Version: Commits on Dec 02, 2026
-RPI_EEPROM_VERSION = 47a606a66c49b27ab0b2e0eeb94b83af7c2dfb0b
+# Version: Commits on Dec 15, 2026
+RPI_EEPROM_VERSION = 01cbc9fa3889bcfdd2ec934a283d87c7b2813c54
 RPI_EEPROM_SITE = $(call github,raspberrypi,rpi-eeprom,$(RPI_EEPROM_VERSION))
 RPI_EEPROM_LICENSE = BSD-3-Clause
 RPI_EEPROM_DEPENDENCIES = rpi-utils
 
-RPI_EEPROM_RPI4_VERSION = 2026-11-17
-RPI_EEPROM_RPI5_VERSION = 2026-11-29
+RPI_EEPROM_RPI4_VERSION = 2026-12-15
+RPI_EEPROM_RPI5_VERSION = 2026-12-15
 
 RPI_EEPROM_RPI4_FW_DIR = $(TARGET_DIR)/lib/firmware/raspberrypi/bootloader-2711/default
 RPI_EEPROM_RPI5_FW_DIR = $(TARGET_DIR)/lib/firmware/raspberrypi/bootloader-2712/default
