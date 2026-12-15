@@ -46,11 +46,14 @@ Firmwares|[rpi-utils](http://github.com/raspberrypi/utils)|0042bc493d71c86f15c50
 Ports|[fallout2-ce](http://github.com/fallout2-ce/fallout2-ce)|2577e1ccd20c73825318dc4435dd580ca0ae03ed|Dec 15, 2026
 Ports|[jazz2-native](http://github.com/deathkiller/jazz2-native)|988d1a106d32651fa1cbd6a5b7ec8c032f0ffdbf|Dec 15, 2026
 Ports|[taradino](http://github.com/fabiangreffrath/taradino)|2b5503c46520af5e18064365724e20cefb3953c4|Dec 15, 2026
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261215|Dec 15, 2026
 Controllers|[sdl2-gamecontrollerdb](http://github.com/mdqinc/SDL_GameControllerDB)|b16969c7388b62429cc7e6da7d1a4c93891d85e4|Dec 15, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|9665c82bc4e23a770ffaea3f17efca5d5153530c|Dec 15, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|f3df56e68cc92089a21b4066f902d7a1b4b39c50|Dec 15, 2026
 Engines|[easyrpg-player](http://github.com/EasyRPG/Player)|79bf7b00b9a7dc1d349f220b017f868f6f718375|Dec 15, 2026
 Engines|[liblcf](http://github.com/EasyRPG/liblcf)|98460e4ff509fd0cc29cc2e60d6c6fd92cbb4c77|Dec 15, 2026
+Engines|[libpinmame](http://github.com/vpinball/pinmame)|596c12cd4f70b9e945a74da59d6a0425f137ead0|Dec 15, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|246c9ecb3dfcee2268534d04b43ee725d607a859|Dec 15, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|643fc5d3adf76565dd8ece430d2af37d06d90da4|Dec 15, 2026
 Ports|[vkquake](http://github.com/Novum/vkQuake)|1.38.0|Dec 15, 2026
 Emulators|[libretro-anybor](http://github.com/retrodiv/AnyBOR-libretro)|adf5b65a2849d2e0a9daf44153913fc4ac34ea98|Dec 15, 2026
@@ -73,7 +76,6 @@ Emulators|[libretro-stella](http://github.com/stella-emu/stella)|39a6ac64f67d49f
 Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|bc383ffa2a0529ebdf072114a5e4dc7969c1ab64|Dec 15, 2026
 Emulators|[applewin](https://github.com/audetto/AppleWin.git)|f02b748cd8ff07e4bd01837c3eb7e3a097878246|Dec 14, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261214|Dec 14, 2026
-Emulators|[clk](https://github.com/TomHarte/CLK)|2026-10-14|Dec 14, 2026
 Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|a33da0457293a4eafff6f7f2aabd86c739f4b58c|Dec 14, 2026
 Emulators|[hatari](http://github.com/hatari/hatari)|bc1f67ac4fac567a450318dadef2196fab322fd0|Dec 14, 2026
 Emulators|[pcsx2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6.git)|v0.3.2|Dec 14, 2026
@@ -85,6 +87,7 @@ Network|[aic8800](http://github.com/radxa-pkg/aic8800)|5.0+git20260123.5f7be68d-
 Ports|[catacombgl](http://github.com/ArnoAnsems/CatacombGL)|8b70ada0be3cca55d10ed1318df11ec827b24bd2|Dec 14, 2026
 Ports|[dxx-rebirth](http://github.com/dxx-rebirth/dxx-rebirth)|5bdea2b5a41e71a9e5315ed559f1b2021e1c0a98|Dec 14, 2026
 Ports|[omf2097](http://github.com/omf2097/openomf)|3bff4f52c2a5c90f356a91d1110e8344488df138|Dec 14, 2026
+Engines|[bgfx](https://github.com/bkaradzic/bgfx.cmake.git)|v1.176.9687-626|Dec 14, 2026
 Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|bb625328c70ebaaa562ae0dbfc75626d2b9c025e|Dec 14, 2026
 Emulators|[libretro-81](http://github.com/libretro/81-libretro)|23d3c04f6b0ad608a70a6a958aa2164952a35444|Dec 14, 2026
 Emulators|[libretro-armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261214|Dec 14, 2026
@@ -138,10 +141,8 @@ Ports|[nblood](http://github.com/NBlood/NBlood)|r14397|Dec 12, 2026
 Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|ff2d6b2b4161f3ee6783864f774f267fd6a0c5cc|Dec 12, 2026
 Utils|[shadps4-qtlauncher](https://github.com/shadps4-emu/shadps4-qtlauncher.git)|77f474e451028bb06db0e8e27f8a570e2ee58b4c|Dec 12, 2026
 Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|12.0rc2|Dec 12, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261212|Dec 12, 2026
 Engines|[libdmdutil](http://github.com/vpinball/libdmdutil)|120d0ca20339cc581c435ebfa5a8cee88b1cb522|Dec 12, 2026
 Engines|[libserum](http://github.com/PPUC/libserum)|v3.0.0|Dec 12, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|5d29c2989ffd965390d79b289bf8607bce76441b|Dec 12, 2026
 Ports|[uzdoom](https://github.com/UZDoom/UZDoom.git)|e80264406d2f6d6f4995a387dd2e39aabaa350d2|Dec 12, 2026
 Emulators|[libretro-flycast](https://github.com/flyinghead/flycast.git)|3ca60892cc2d852cec41a49f9398ec0cf22ed15b|Dec 12, 2026
 Emulators|[sugarbox](https://github.com/Tom1975/SugarboxV2.git)|29d47adf8ec08b071b87249ecf42fa6a8f01b8a7|Dec 11, 2026
@@ -156,13 +157,13 @@ Emulators|[melonds](http://github.com/melonDS-emu/melonDS)|068ef39083b4983819ee4
 Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|33afa21ffc9df88724b54fe610661dff569353ef|Dec 10, 2026
 Ports|[devilutionx](https://github.com/diasurgical/devilutionX.git)|080011e4c8ae82d07c943fa92561e26d920cae28|Dec 10, 2026
 Controllers|[umtool](http://github.com/katie-snow/Ultimarc-linux)|8585b7c5c74058aade9e5af753af887d751eed0d|Dec 10, 2026
-Engines|[bgfx](https://github.com/bkaradzic/bgfx.cmake.git)|v1.175.9682-625|Dec 10, 2026
 Engines|[libaltsound](http://github.com/vpinball/libaltsound)|ce69a7c370660a0b49bb2857f23142684f3980bc|Dec 10, 2026
 Engines|[libdof](http://github.com/jsm174/libdof)|cecb98b5248e511cece8a14d0a825ec0b66369c7|Dec 10, 2026
 Ports|[sonic-mania](https://github.com/RSDKModding/Sonic-Mania-Decompilation)|a6daef9262660291bcb52571c52eb57bf19ee60c|Dec 10, 2026
 Emulators|[libretro-blastem](http://github.com/libretro/blastem)|b910633a2564a167939891c1c66b8b8de0c6f22f|Dec 10, 2026
 Emulators|[libretro-parallel-n64](http://github.com/libretro/parallel-n64)|df52ac47ba39cc9708ce493cd046950d8a51c886|Dec 10, 2026
 Audio|[cubeb](http://github.com/mozilla/cubeb)|a68c2574424a06f2058936b3e9aaca0c6cc655d3|Dec 09, 2026
+Emulators|[clk](https://github.com/TomHarte/CLK)|2026-12-10|Dec 09, 2026
 Emulators|[openraven](http://github.com/wuzzy450/OpenRaven)|v1.1.5|Dec 09, 2026
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0|Dec 09, 2026
 Network|[uwe5622](http://github.com/armbian/uwe5622)|42f2b31c8e10364213c3b284f87e8ae0fe70dd39|Dec 09, 2026
@@ -185,7 +186,6 @@ Utils|[syncthing](http://github.com/syncthing/syncthing)|v2.2.0|Dec 08, 2026
 Wine|[dxvk](https://github.com/doitsujin/dxvk/releases)|v3.2.1|Dec 08, 2026
 Controllers|[logi-wheel](http://github.com/mescon/logitech-trueforce-linux-driver)|v0.43.6|Dec 08, 2026
 Controllers|[logitech-trueforce](http://github.com/mescon/logitech-trueforce-linux-driver)|v0.43.6|Dec 08, 2026
-Engines|[libpinmame](http://github.com/vpinball/pinmame)|c6fb2f38680e3288108f417063ceedd1282686b0|Dec 08, 2026
 Ports|[openjkdf2](https://github.com/shinyquagsire23/OpenJKDF2.git)|08ebbaa0e5b0c25f57972802c9965fd0e89f379c|Dec 07, 2026
 Python|[python-hidapi](https://files.pythonhosted.org/packages/c0/9a/ee9ba032dd4461652ed0e4b58db9da04a6747f79a5841a0c0fc5ae1def67)|0.16.0|Dec 07, 2026
 Controllers|[xone](http://github.com/dlundqvist/xone)|80d3cfa58ecef6324110281f17b01abd40393601|Dec 07, 2026

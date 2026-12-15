@@ -76,7 +76,7 @@ Emulators|[azahar](https://github.com/azahar-emu/azahar.git)|2128.0-alpha1|Dec 1
 Emulators|[batocera-bezel](http://github.com/batocera-linux/batocera-bezel)|96c8f8650ff8c8d324c611621643751c1226de68|Sept 25, 2026
 Emulators|[bigpemu](https://www.richwhitehouse.com/jaguar/builds)|v1221|May 10, 2026
 Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|fa7a265e0370d7d740917b1b5a23bae7978133c4|Dec 04, 2026
-Emulators|[clk](https://github.com/TomHarte/CLK)|2026-10-14|Dec 14, 2026
+Emulators|[clk](https://github.com/TomHarte/CLK)|2026-12-10|Dec 09, 2026
 Emulators|[common-shaders](http://github.com/libretro/common-shaders)|9c0d839a19651dffc9898da7673574a20fb39415|Apr 11, 2026
 Emulators|[demul]()|demul_251220|Dec 11, 2025 (v0.7 BUILD 251220)
 Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|a33da0457293a4eafff6f7f2aabd86c739f4b58c|Dec 14, 2026
@@ -295,7 +295,7 @@ Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|3d294faf327680c
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
 Emulators|[yabasanshiro](https://github.com/Hancock33/yabause.git)|bdbede9fca8ca77693f2e1c51c61d3511282585f|May 21, 2024
 Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.3|Dec 14, 2026
-Engines|[bgfx](https://github.com/bkaradzic/bgfx.cmake.git)|v1.175.9682-625|Dec 10, 2026
+Engines|[bgfx](https://github.com/bkaradzic/bgfx.cmake.git)|v1.176.9687-626|Dec 14, 2026
 Engines|[cargs](http://github.com/likle/cargs)|v1.2.0|Jun 19, 2024
 Engines|[easyrpg-player](http://github.com/EasyRPG/Player)|79bf7b00b9a7dc1d349f220b017f868f6f718375|Dec 15, 2026
 Engines|[gametank-emulator](https://github.com/clydeshaffer/GameTankEmulator)|fe1fff3b3e9c8cd4e294e622bd571ac41e5b40f5|Dec 03, 2026
@@ -307,7 +307,7 @@ Engines|[libframeutil](http://github.com/ppuc/libframeutil)|aa2a26dc8e852cff710e
 Engines|[libfreeimage](http://github.com/toxieainc/freeimage)|83518b2ad1d03c46274531cc28cd262bc19f59dc|Dec 11, 2026
 Engines|[liblcf](http://github.com/EasyRPG/liblcf)|98460e4ff509fd0cc29cc2e60d6c6fd92cbb4c77|Dec 15, 2026
 Engines|[libmysofa](http://github.com/hoene/libmysofa)|648eed03472e6720a1ea45d1a1f86c4efb569ff9|Sept 08, 2026
-Engines|[libpinmame](http://github.com/vpinball/pinmame)|c6fb2f38680e3288108f417063ceedd1282686b0|Dec 08, 2026
+Engines|[libpinmame](http://github.com/vpinball/pinmame)|596c12cd4f70b9e945a74da59d6a0425f137ead0|Dec 15, 2026
 Engines|[libpupdmd](http://github.com/PPUC/libpupdmd)|64f98eab4713d6c20e11dc552a3147e6de90635d|Sept 09, 2026
 Engines|[libserum](http://github.com/PPUC/libserum)|v3.0.0|Dec 12, 2026
 Engines|[libspatialaudio](http://github.com/videolan/libspatialaudio)|d149ed9744fd399b835c6f2920511f8cbcfce5ea|Jul 01, 2026
@@ -326,7 +326,7 @@ Engines|[sockpp](http://github.com/fpagliughi/sockpp)|v1.0.0|Dec 17, 2023
 Engines|[solarus-engine](http://gitlab.com/solarus-games/solarus)|v2.1.4|Sept 08, 2026
 Engines|[thextech](https://github.com/TheXTech/TheXTech)|v1.7.4.3|Dec 13, 2026
 Engines|[tic80](https://github.com/nesbox/TIC-80.git)|3f80fb39cdb07e1d4d71ec631edae0b6dc94dd21|Dec 13, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|5d29c2989ffd965390d79b289bf8607bce76441b|Dec 12, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|246c9ecb3dfcee2268534d04b43ee725d607a859|Dec 15, 2026
 Firmwares|[alllinuxfirmwares](https://www.kernel.org/pub/linux/kernel/firmware)|20261124|Nov 24, 2026
 Firmwares|[broadcom-bt-firmware](https://github.com/winterheart/broadcom-bt-firmware.git)|v12.0.1.1105_p5|Jul 29, 2026
 Firmwares|[extralinuxfirmwares](http://github.com/batocera-linux/extralinuxfirmwares)|e9c1d95f2d707ddd7bb0ef9e4711914de3cb60c2|May 10, 2024
@@ -604,5 +604,5 @@ Wine|[vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton/releases)|
 Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|12.0rc2|Dec 12, 2026
 Wine|[wine-mono](https://github.com/wine-mono/wine-mono/releases)|wine-mono-11.3.0|Aug 13, 2026
 Wine|[wine-proton](http://github.com/CachyOS/wine-cachyos)|cachyos-11.0-20261203-proton-dev|Dec 03, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261212|Dec 12, 2026
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261215|Dec 15, 2026
 Wine|[winetricks](http://github.com/Winetricks/winetricks)|f3890f670867b5ffbc3938726db45c0f7d16c8ba|Aug 10, 2026
