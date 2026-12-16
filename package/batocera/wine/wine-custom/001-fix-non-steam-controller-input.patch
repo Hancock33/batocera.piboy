@@ -1,5 +1,5 @@
 diff --git a/loader/wine.inf.in b/loader/wine.inf.in
-index 567e35a7..d562c1d1 100644
+index 215febd..ee44b8e 100644
 --- a/loader/wine.inf.in
 +++ b/loader/wine.inf.in
 @@ -71,7 +71,8 @@ AddReg=\
@@ -22,7 +22,7 @@ index 567e35a7..d562c1d1 100644
  
  [Wow64Install.ntx86]
  Needs=BaseWow64Install
-@@ -1581,3 +1583,9 @@ InfFiles  = 17
+@@ -1611,3 +1613,9 @@ InfFiles  = 17
  NlsFiles  = 11
  SortFiles = 10,globalization\sorting
  WinmdFiles = 11,winmetadata
