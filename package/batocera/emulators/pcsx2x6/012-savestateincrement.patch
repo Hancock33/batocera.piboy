@@ -1,8 +1,8 @@
 diff --git a/pcsx2/Config.h b/pcsx2/Config.h
-index 8f9994fda..aadb74fd6 100644
+index 0780a77..7580b86 100644
 --- a/pcsx2/Config.h
 +++ b/pcsx2/Config.h
-@@ -1390,6 +1390,7 @@ struct Pcsx2Config
+@@ -1398,6 +1398,7 @@ struct Pcsx2Config
  		UseSavestateSelector : 1,
  		InhibitScreensaver : 1,
  		BackupSavestate : 1,
@@ -11,10 +11,10 @@ index 8f9994fda..aadb74fd6 100644
  		UseSystemLocaleFormat : 1, // presents OS time format instead of yyyy-MM-dd HH:mm:ss for manual RTC
  
 diff --git a/pcsx2/Pcsx2Config.cpp b/pcsx2/Pcsx2Config.cpp
-index cb532a1a3..fa8a76251 100644
+index 97500c1..9f4b6ad 100644
 --- a/pcsx2/Pcsx2Config.cpp
 +++ b/pcsx2/Pcsx2Config.cpp
-@@ -1976,6 +1976,7 @@ Pcsx2Config::Pcsx2Config()
+@@ -1979,6 +1979,7 @@ Pcsx2Config::Pcsx2Config()
  	EnableDiscordPresence = false;
  	ManuallySetRealTimeClock = false;
  	UseSystemLocaleFormat = false;
@@ -22,7 +22,7 @@ index cb532a1a3..fa8a76251 100644
  
  	// To be moved to FileMemoryCard pluign (someday)
  	for (uint slot = 0; slot < 8; ++slot)
-@@ -2018,6 +2019,7 @@ void Pcsx2Config::LoadSaveCore(SettingsWrapper& wrap)
+@@ -2021,6 +2022,7 @@ void Pcsx2Config::LoadSaveCore(SettingsWrapper& wrap)
  	SettingsWrapBitBool(EnableDiscordPresence);
  	SettingsWrapBitBool(InhibitScreensaver);
  	SettingsWrapBitBool(HostFs);
@@ -31,10 +31,10 @@ index cb532a1a3..fa8a76251 100644
  	SettingsWrapBitBool(BackupSavestate);
  
 diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
-index 1461a51d8..2f7bd801b 100644
+index 6fd6347..db47f78 100644
 --- a/pcsx2/VMManager.cpp
 +++ b/pcsx2/VMManager.cpp
-@@ -2375,6 +2375,12 @@ void VMManager::SaveState(
+@@ -2408,6 +2408,12 @@ void VMManager::SaveState(
  
  void VMManager::SaveStateToSlot(s32 slot, bool zip_on_thread, std::function<void(const std::string&)> error_callback)
  {

@@ -9,10 +9,10 @@ Subject: [PATCH 3/4] GSCapture: Depcreate `pix_fmts` with
  1 file changed, 27 insertions(+), 14 deletions(-)
 
 diff --git a/pcsx2/GS/GSCapture.cpp b/pcsx2/GS/GSCapture.cpp
-index 827a4a75bcb69..d0b5f8e57355c 100644
+index a0868a6..2fff440 100644
 --- a/pcsx2/GS/GSCapture.cpp
 +++ b/pcsx2/GS/GSCapture.cpp
-@@ -67,6 +67,7 @@ extern "C" {
+@@ -68,6 +68,7 @@ extern "C" {
  	X(avcodec_receive_packet) \
  	X(avcodec_parameters_from_context) \
  	X(avcodec_get_hw_config) \
@@ -20,7 +20,7 @@ index 827a4a75bcb69..d0b5f8e57355c 100644
  	X(av_codec_iterate) \
  	X(av_packet_alloc) \
  	X(av_packet_free) \
-@@ -454,14 +455,16 @@ bool GSCapture::BeginCapture(float fps, GSVector2i recommendedResolution, float
+@@ -458,14 +459,16 @@ bool GSCapture::BeginCapture(float fps, GSVector2i recommendedResolution, float
  		// Default to NV12 if not overridden by the user
  		const AVPixelFormat preferred_sw_pix_fmt = GSConfig.VideoCaptureFormat.empty() ? AV_PIX_FMT_NV12 : static_cast<AVPixelFormat>(std::stoi(GSConfig.VideoCaptureFormat));
  		AVPixelFormat sw_pix_fmt = preferred_sw_pix_fmt;
@@ -42,7 +42,7 @@ index 827a4a75bcb69..d0b5f8e57355c 100644
  					break;
  				}
  			}
-@@ -686,18 +689,26 @@ bool GSCapture::BeginCapture(float fps, GSVector2i recommendedResolution, float
+@@ -692,18 +695,26 @@ bool GSCapture::BeginCapture(float fps, GSVector2i recommendedResolution, float
  #endif
  
  		bool supports_format = false;
@@ -74,7 +74,7 @@ index 827a4a75bcb69..d0b5f8e57355c 100644
  			s_swr_context = wrap_swr_alloc();
  			if (!s_swr_context)
  			{
-@@ -1532,16 +1543,18 @@ GSCapture::FormatList GSCapture::GetVideoFormatList(const char* codec)
+@@ -1613,16 +1624,18 @@ GSCapture::FormatList GSCapture::GetVideoFormatList(const char* codec)
  		return ret;
  	}
  
@@ -97,4 +97,3 @@ index 827a4a75bcb69..d0b5f8e57355c 100644
  	}
  
  	return ret;
-

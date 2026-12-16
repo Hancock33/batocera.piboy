@@ -1,8 +1,8 @@
 diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
-index 7df13b52e..0438814c3 100644
+index 670d9df..e0d7a4a 100644
 --- a/pcsx2/VMManager.cpp
 +++ b/pcsx2/VMManager.cpp
-@@ -2196,6 +2196,9 @@ void VMManager::DoSaveState(const char* filename, s32 slot_for_message, bool zip
+@@ -2229,6 +2229,9 @@ void VMManager::DoSaveState(const char* filename, s32 slot_for_message, bool zip
  			std::move(elist), std::move(screenshot), filename, slot_for_message, std::move(error_callback));
  	}
  

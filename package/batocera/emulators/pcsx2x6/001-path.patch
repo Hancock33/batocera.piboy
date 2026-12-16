@@ -1,8 +1,8 @@
 diff --git a/pcsx2/Pcsx2Config.cpp b/pcsx2/Pcsx2Config.cpp
-index b1ecbcc78..cb532a1a3 100644
+index 9a7619e..97500c1 100644
 --- a/pcsx2/Pcsx2Config.cpp
 +++ b/pcsx2/Pcsx2Config.cpp
-@@ -2307,18 +2307,18 @@ bool EmuFolders::SetDataDirectory(Error* error)
+@@ -2310,18 +2310,18 @@ bool EmuFolders::SetDataDirectory(Error* error)
  
  void EmuFolders::SetDefaults(SettingsInterface& si)
  {
@@ -32,7 +32,7 @@ index b1ecbcc78..cb532a1a3 100644
  	si.SetStringValue("Folders", "DebuggerLayouts", "debuggerlayouts");
  	si.SetStringValue("Folders", "DebuggerSettings", "debuggersettings");
  }
-@@ -2333,20 +2333,20 @@ static std::string LoadPathFromSettings(SettingsInterface& si, const std::string
+@@ -2336,20 +2336,20 @@ static std::string LoadPathFromSettings(SettingsInterface& si, const std::string
  
  void EmuFolders::LoadConfig(SettingsInterface& si)
  {
