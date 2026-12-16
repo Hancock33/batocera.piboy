@@ -2,5 +2,7 @@ config BR2_PACKAGE_RPIGPIOSWITCH
 	bool "rpigpioswitch"
 	select BR2_PACKAGE_LIBGPIOD2 if BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_10
 	select BR2_PACKAGE_LIBGPIOD2_TOOLS if BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_10
+	help
+	  Raspberry Pi power switch and case scripts, and GPIO inputs.
 
 comment "RPi powerdevices and GPIO inputs"

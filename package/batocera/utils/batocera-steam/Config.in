@@ -1,4 +1,5 @@
 config BR2_PACKAGE_BATOCERA_STEAM
 	bool "batocera-steam"
-
 	select BR2_PACKAGE_FLATPAK
+	help
+	  Scripts to install, update and launch Steam through Flatpak.

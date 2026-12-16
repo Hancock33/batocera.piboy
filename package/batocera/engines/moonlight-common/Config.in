@@ -1,2 +1,4 @@
 config BR2_PACKAGE_MOONLIGHT_COMMON
 	bool "moonlight-common"
+	help
+	  Emulator information shared by the Moonlight packages.
