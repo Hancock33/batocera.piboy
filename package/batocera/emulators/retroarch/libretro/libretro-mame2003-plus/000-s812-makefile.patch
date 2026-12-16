@@ -1,10 +1,9 @@
 diff --git a/Makefile b/Makefile
-index b8b0a912..efab0c62 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -261,6 +261,29 @@ else ifeq ($(platform), classic_armv7_a7)
- 		endif
- 	endif
+@@ -312,6 +312,29 @@ else ifeq ($(platform), s812)
+ 	ARM = 1
+ 	HAVE_ARMv6 = 1
  
 +# Amlogic S812
 +else ifeq ($(platform), s812)

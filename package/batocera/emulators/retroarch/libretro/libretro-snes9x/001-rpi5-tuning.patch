@@ -1,8 +1,7 @@
 diff --git a/libretro/Makefile b/libretro/Makefile
-index dcdfb963f7..fbe9081285 100644
 --- a/libretro/Makefile
 +++ b/libretro/Makefile
-@@ -79,6 +79,8 @@ ifneq (,$(findstring unix,$(platform)))
+@@ -81,6 +81,8 @@ ifneq (,$(findstring unix,$(platform)))
  	 CXXFLAGS += -marm -mcpu=cortex-a53 -mfpu=neon-fp-armv8 -mfloat-abi=hard
       else ifneq (,$(findstring rpi4_64,$(platform)))
  	 CXXFLAGS += -march=armv8-a+crc+simd -mtune=cortex-a72

@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index 61b02a94..2950071c 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -215,6 +215,15 @@ else ifneq (,$(findstring unix,$(platform)))
+@@ -214,6 +214,15 @@ else ifneq (,$(findstring unix,$(platform)))
           HAVE_NEON = 0
           HAVE_OPENGL = 0
           GLES = 0

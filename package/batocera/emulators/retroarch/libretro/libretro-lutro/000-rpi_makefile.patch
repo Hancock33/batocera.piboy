@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index 79ebe5e..4f1ec5f 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -84,6 +84,35 @@ ifeq ($(platform), unix)
+@@ -85,6 +85,35 @@ ifeq ($(platform), unix)
      SHARED := -shared -Wl,--no-as-needed,--no-undefined
      LUA_SYSCFLAGS := -DLUA_USE_POSIX
      LDFLAGS += -Wl,-E

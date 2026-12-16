@@ -1,8 +1,7 @@
 diff --git a/yabause/src/libretro/libretro.c b/yabause/src/libretro/libretro.c
-index 1984d3790..b43bc4449 100644
 --- a/yabause/src/libretro/libretro.c
 +++ b/yabause/src/libretro/libretro.c
-@@ -1596,35 +1596,21 @@ bool retro_load_game(const struct retro_game_info *info)
+@@ -1611,35 +1611,21 @@ bool retro_load_game(const struct retro_game_info *info)
  
     check_variables();
  

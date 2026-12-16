@@ -1,8 +1,7 @@
 diff --git a/Makefile.libretro b/Makefile.libretro
-index e4c4e83c01..249df65b9c 100644
 --- a/Makefile.libretro
 +++ b/Makefile.libretro
-@@ -320,6 +320,16 @@ else ifeq ($(platform), rpi4_64)
+@@ -332,6 +332,16 @@ else ifeq ($(platform), rpi4_64)
          CFLAGS += -fomit-frame-pointer -ffast-math
          HAVE_NEON = 1
  

@@ -1,6 +1,7 @@
+diff --git a/src/citra_libretro/core_settings.cpp b/src/citra_libretro/core_settings.cpp
 --- a/src/citra_libretro/core_settings.cpp
 +++ b/src/citra_libretro/core_settings.cpp
-@@ -920,7 +920,7 @@
+@@ -960,7 +960,7 @@ static Settings::TextureFilter GetTextureFilter(const std::string& name) {
          return Settings::TextureFilter::Bicubic;
      if (name == "ScaleForce")
          return Settings::TextureFilter::ScaleForce;

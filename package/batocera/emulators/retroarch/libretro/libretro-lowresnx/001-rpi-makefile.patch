@@ -1,8 +1,7 @@
 diff --git a/platform/LibRetro/Makefile b/platform/LibRetro/Makefile
-index 6c822b402b..47808a1767 100644
 --- a/platform/LibRetro/Makefile
 +++ b/platform/LibRetro/Makefile
-@@ -316,6 +316,46 @@ else ifeq ($(platform), rpi2)
+@@ -317,6 +317,46 @@ else ifeq ($(platform), rpi2)
  	CXXFLAGS += -marm -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -funsafe-math-optimizations
  	CXXFLAGS += -fomit-frame-pointer -fstrict-aliasing -ffast-math
  

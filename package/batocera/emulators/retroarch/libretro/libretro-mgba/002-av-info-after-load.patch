@@ -1,5 +1,4 @@
 diff --git a/src/platform/libretro/libretro.c b/src/platform/libretro/libretro.c
-index 12e7913..825b3fe 100644
 --- a/src/platform/libretro/libretro.c
 +++ b/src/platform/libretro/libretro.c
 @@ -97,6 +97,7 @@ static size_t camStride;
@@ -26,7 +25,7 @@ index 12e7913..825b3fe 100644
  	mCoreConfigDeinit(&core->config);
  	core->deinit(core);
  	mappedMemoryFree(data, dataSize);
-@@ -1251,6 +1254,10 @@ static void _postAudioBuffer(struct mAVStream* stream, struct mAudioBuffer* buff
+@@ -1250,6 +1253,10 @@ static void _postAudioBuffer(struct mAVStream* stream, struct mAudioBuffer* buff
  
  static void _audioRateChanged(struct mAVStream* stream, unsigned rate) {
  	UNUSED(stream);

@@ -1,10 +1,9 @@
 diff --git a/Makefile b/Makefile
-index ec23f49..0d8fb89 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -48,6 +48,32 @@ ifeq ($(platform), unix)
-    LDFLAGS += -shared -Wl,--version-script=$(CORE_DIR)/libretro/link.T -Wl,--gc-sections
-    fpic = -fPIC
+@@ -62,6 +62,32 @@ else ifneq (,$(findstring rpi4,$(platform)))
+    CFLAGS += -DARM -DALIGN_DWORD
+    CXXFLAGS += $(CFLAGS)
  
 + # Raspberry Pi
 + else ifneq (,$(findstring rpi,$(platform)))

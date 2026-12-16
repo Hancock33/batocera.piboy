@@ -1,9 +1,9 @@
-diff -Naur virtualjaguar-libretro-2069160f316d09a2713286bd9bf4d5c2805bd143.orig/Makefile virtualjaguar-libretro-2069160f316d09a2713286bd9bf4d5c2805bd143/Makefile
---- virtualjaguar-libretro-2069160f316d09a2713286bd9bf4d5c2805bd143.orig/Makefile	2021-03-14 10:30:48.000000000 +0000
-+++ virtualjaguar-libretro-2069160f316d09a2713286bd9bf4d5c2805bd143/Makefile	2021-06-12 23:04:20.686060149 +0100
-@@ -57,7 +57,14 @@
- 	else
- 		SHARED := -shared -Wl,--no-undefined -Wl,--version-script=link.T
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -317,7 +317,14 @@ ifeq ($(platform), unix)
+ 		SHARED := -shared -Wl,--no-undefined -Wl,--version-script=$(LINK_SCRIPT)
+ 		GC_STYLE := gnu
  	endif
 -
 +	

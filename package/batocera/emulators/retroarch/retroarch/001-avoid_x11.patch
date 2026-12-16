@@ -1,8 +1,7 @@
 diff --git a/gfx/common/x11_common.c b/gfx/common/x11_common.c
-index 224e29a175..9b1768bee2 100644
 --- a/gfx/common/x11_common.c
 +++ b/gfx/common/x11_common.c
-@@ -898,22 +898,10 @@ static void x11_handle_key_event(unsigned keycode, XEvent *event,
+@@ -901,22 +901,10 @@ static void x11_handle_key_event(unsigned keycode, XEvent *event,
           char keybuf[32];
  
           keybuf[0] = '\0';
@@ -25,7 +24,7 @@ index 224e29a175..9b1768bee2 100644
        }
        else
           keysym = XLookupKeysym(&event->xkey,
-@@ -2483,12 +2471,13 @@ bool x11_presentable(void *data)
+@@ -2514,12 +2502,13 @@ bool x11_presentable(void *data)
  
  bool x11_has_focus(void *data)
  {
@@ -41,7 +40,7 @@ index 224e29a175..9b1768bee2 100644
  }
  
  bool x11_connect(void)
-@@ -2583,9 +2572,7 @@ void x11_update_title(void *data)
+@@ -2612,9 +2601,7 @@ void x11_update_title(void *data)
  
  bool x11_input_ctx_new(bool true_full)
  {

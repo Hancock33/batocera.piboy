@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index bffc254..b1d8d9a 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -56,6 +56,29 @@ ifneq (,$(findstring unix,$(platform)))
+@@ -61,6 +61,29 @@ ifneq (,$(findstring unix,$(platform)))
  	SHARED := -shared -Wl,-version-script=$(LIBRETRO_DIR)/link.T -Wl,-no-undefined
  	FRONTEND_SUPPORTS_XRGB8888 = 1
  

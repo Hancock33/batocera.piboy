@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index fed5ce1..8a1e021 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -145,6 +145,27 @@ else ifneq ($(findstring Haiku,$(shell uname -s)),)
+@@ -164,6 +164,27 @@ else ifneq ($(findstring Haiku,$(shell uname -s)),)
    else
      CXX   ?= g++
    endif

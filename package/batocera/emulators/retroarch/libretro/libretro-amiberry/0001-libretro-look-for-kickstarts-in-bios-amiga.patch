@@ -4,9 +4,7 @@ Batocera keeps them in bios/amiga/. Search it before the system directory
 itself, for the model's Kickstart and for the CD32 and CDTV extended ROMs,
 add it to the ROM paths, and accept the file names batocera-systems checks
 (kick34005.A500, kick40060.CD32.ext...) as well as the usual ones.
-
 diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
-index eed12c1..2a0d84d 100644
 --- a/libretro/libretro.cpp
 +++ b/libretro/libretro.cpp
 @@ -1802,14 +1802,14 @@ static bool find_kickstart_in_system_dir(const char* model, char* out, size_t ou
@@ -86,7 +84,7 @@ index eed12c1..2a0d84d 100644
  		}
  	}
  
-@@ -4565,6 +4572,12 @@ static void core_entry(void)
+@@ -4573,6 +4580,12 @@ static void core_entry(void)
  		push_rom_path(primary_rom_path);
  		if (rom_path_value != primary_rom_path)
  			push_rom_path(rom_path_value);
