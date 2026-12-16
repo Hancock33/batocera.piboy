@@ -3,7 +3,7 @@
 # libretro-zesarpcw
 #
 ################################################################################
-# Version: Commits on Oct 3, 2026
+# Version: Commits on Oct 03, 2026
 LIBRETRO_ZESARPCW_VERSION = 23af8913c0ff22b9d89646ca9f98660db17f0057
 LIBRETRO_ZESARPCW_SITE = $(call github,retrodiv,ZEsarPCW-libretro,$(LIBRETRO_ZESARPCW_VERSION))
 LIBRETRO_ZESARPCW_LICENSE = GPL-3.0, MIT

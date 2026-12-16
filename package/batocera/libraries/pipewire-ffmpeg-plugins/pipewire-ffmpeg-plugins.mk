@@ -72,8 +72,7 @@ PIPEWIRE_FFMPEG_PLUGINS_CONF_OPTS += -Dpw-cat=enabled -Dpw-cat-ffmpeg=enabled -D
 PIPEWIRE_FFMPEG_PLUGINS_DEPENDENCIES += libsndfile
 
 define PIPEWIRE_FFMPEG_PLUGINS_INSTALL_PW_CAT
-	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/src/tools/pw-cat \
-		$(TARGET_DIR)/usr/bin/pw-cat
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/src/tools/pw-cat $(TARGET_DIR)/usr/bin/pw-cat
 endef
 PIPEWIRE_FFMPEG_PLUGINS_POST_INSTALL_TARGET_HOOKS += PIPEWIRE_FFMPEG_PLUGINS_INSTALL_PW_CAT
 else
@@ -81,10 +80,8 @@ PIPEWIRE_FFMPEG_PLUGINS_CONF_OPTS += -Dpw-cat=disabled -Dpw-cat-ffmpeg=disabled 
 endif
 
 define PIPEWIRE_FFMPEG_PLUGINS_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/spa-0.2/ffmpeg \
-		$(@D)/buildroot-build/spa/plugins/ffmpeg/libspa-ffmpeg.so
-	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/spa-0.2/videoconvert \
-		$(@D)/buildroot-build/spa/plugins/videoconvert/libspa-videoconvert.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/spa-0.2/ffmpeg $(@D)/buildroot-build/spa/plugins/ffmpeg/libspa-ffmpeg.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/spa-0.2/videoconvert $(@D)/buildroot-build/spa/plugins/videoconvert/libspa-videoconvert.so
 endef
 
 $(eval $(meson-package))

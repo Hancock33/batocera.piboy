@@ -20,11 +20,9 @@ endef
 define OPENRAVEN_INSTALL_TARGET_CMDS
 	mkdir -p $(TARGET_DIR)/usr/lib/openraven/presets $(TARGET_DIR)/usr/lib/openraven/lib
 	$(INSTALL) -m 0755 $(@D)/openraven/rio2pad.so $(@D)/openraven/ravengfx.so $(TARGET_DIR)/usr/lib/openraven/
-	$(INSTALL) -m 0644 $(@D)/openraven/graphics.default.ini $(@D)/openraven/halo_asound.conf \
-		$(TARGET_DIR)/usr/lib/openraven/
+	$(INSTALL) -m 0644 $(@D)/openraven/graphics.default.ini $(@D)/openraven/halo_asound.conf $(TARGET_DIR)/usr/lib/openraven/
 	$(INSTALL) -m 0644 $(@D)/openraven/presets/*.ini $(TARGET_DIR)/usr/lib/openraven/presets/
-	$(INSTALL) -m 0755 $(@D)/openraven/extralibs/libfmod.so.10 $(@D)/openraven/extralibs/libfmodstudio.so.10 \
-		$(TARGET_DIR)/usr/lib/openraven/lib/
+	$(INSTALL) -m 0755 $(@D)/openraven/extralibs/libfmod.so.10 $(@D)/openraven/extralibs/libfmodstudio.so.10 $(TARGET_DIR)/usr/lib/openraven/lib/
 	# the game links liblapack.so.3, which OpenBLAS provides
 	ln -sf ../../libopenblas.so.0 $(TARGET_DIR)/usr/lib/openraven/lib/liblapack.so.3
 endef

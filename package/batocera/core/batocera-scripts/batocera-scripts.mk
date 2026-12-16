@@ -82,8 +82,7 @@ endif
 
 ifneq ($(BATOCERA_SCRIPTS_MOUSE_TYPE),)
 define BATOCERA_SCRIPTS_INSTALL_MOUSE
-	$(INSTALL) -D -m 0755 $(BATOCERA_SCRIPTS_SRC)/batocera-mouse.$(BATOCERA_SCRIPTS_MOUSE_TYPE) \
-		$(TARGET_DIR)/usr/bin/batocera-mouse
+	$(INSTALL) -D -m 0755 $(BATOCERA_SCRIPTS_SRC)/batocera-mouse.$(BATOCERA_SCRIPTS_MOUSE_TYPE) $(TARGET_DIR)/usr/bin/batocera-mouse
 endef
 BATOCERA_SCRIPTS_POST_INSTALL_TARGET_HOOKS += BATOCERA_SCRIPTS_INSTALL_MOUSE
 endif
@@ -91,8 +90,7 @@ endif
 # PiBoy replaces the generic batocera-info
 ifeq ($(BR2_PACKAGE_XPI_GAMECON_RPI),y)
 define BATOCERA_SCRIPTS_INSTALL_GAMECON_RPI
-	$(INSTALL) -D -m 0755 $(BATOCERA_SCRIPTS_SRC)/batocera-info.piboy \
-		$(TARGET_DIR)/usr/bin/batocera-info
+	$(INSTALL) -D -m 0755 $(BATOCERA_SCRIPTS_SRC)/batocera-info.piboy $(TARGET_DIR)/usr/bin/batocera-info
 endef
 BATOCERA_SCRIPTS_POST_INSTALL_TARGET_HOOKS += BATOCERA_SCRIPTS_INSTALL_GAMECON_RPI
 endif
@@ -120,12 +118,9 @@ endif
 define BATOCERA_SCRIPTS_INSTALL_TARGET_CMDS
 	$(foreach f,$(BATOCERA_SCRIPTS_BIN),
 		$(INSTALL) -D -m 0755 $(BATOCERA_SCRIPTS_SRC)/$(f) $(TARGET_DIR)/usr/bin/$(notdir $(f)))
-	$(INSTALL) -D -m 0644 $(BATOCERA_SCRIPTS_SRC)/bluetooth/bluezutils.py \
-		$(TARGET_DIR)/usr/lib/python$(PYTHON3_VERSION_MAJOR)/bluezutils.py
-	$(INSTALL) -D -m 0755 $(BATOCERA_SCRIPTS_SRC)/95battery-led \
-		$(TARGET_DIR)/etc/pm/sleep.d/95battery-led
-	$(INSTALL) -D -m 0644 $(BATOCERA_SCRIPTS_PKGDIR)/rules/80-switch-screen.rules \
-		$(TARGET_DIR)/etc/udev/rules.d/80-switch-screen.rules
+	$(INSTALL) -D -m 0644 $(BATOCERA_SCRIPTS_SRC)/bluetooth/bluezutils.py $(TARGET_DIR)/usr/lib/python$(PYTHON3_VERSION_MAJOR)/bluezutils.py
+	$(INSTALL) -D -m 0755 $(BATOCERA_SCRIPTS_SRC)/95battery-led $(TARGET_DIR)/etc/pm/sleep.d/95battery-led
+	$(INSTALL) -D -m 0644 $(BATOCERA_SCRIPTS_PKGDIR)/rules/80-switch-screen.rules $(TARGET_DIR)/etc/udev/rules.d/80-switch-screen.rules
 	ln -sf /usr/bin/batocera-xtract $(TARGET_DIR)/usr/bin/file-roller
 endef
 

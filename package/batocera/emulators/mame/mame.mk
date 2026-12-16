@@ -36,9 +36,7 @@ define MAME_INSTALL_TARGET_CMDS
 	tar -xf $(DL_DIR)/$(MAME_DL_SUBDIR)/$(MAME_SOURCE) -C $(TARGET_DIR)
 
 	# Copy extra bgfx shaders
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/bin/mame/bgfx/chains \
-		$(MAME_PKGDIR)/crt-geom-deluxe-rgb.json \
-		$(MAME_PKGDIR)/crt-geom-deluxe-composite.json
+	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/bin/mame/bgfx/chains $(MAME_PKGDIR)/crt-geom-deluxe-rgb.json $(MAME_PKGDIR)/crt-geom-deluxe-composite.json
 
 	# Copy blank disk image(s)
 	$(INSTALL) -m 0644 -D $(MAME_PKGDIR)/blank.fmtowns $(TARGET_DIR)/usr/share/mame/blank.fmtowns

@@ -36,9 +36,7 @@ define AMIBERRY_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/amiberry $(TARGET_DIR)/usr/bin/amiberry
 
 	# Copy AROS (open source alternative BIOS)
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/amiga \
-		$(@D)/buildroot-build/roms/aros-ext.bin \
-		$(@D)/buildroot-build/roms/aros-rom.bin
+	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/amiga $(@D)/buildroot-build/roms/aros-ext.bin $(@D)/buildroot-build/roms/aros-rom.bin
 
 	# Copy data and whdboot folders
 	mkdir -p $(TARGET_DIR)/usr/share/amiberry

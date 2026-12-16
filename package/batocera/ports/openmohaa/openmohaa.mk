@@ -31,10 +31,7 @@ OPENMOHAA_CONF_OPTS += -DUSE_INTERNAL_LIBS=ON
 # We just want the client
 define OPENMOHAA_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/openmohaa
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin/openmohaa \
-		$(@D)/buildroot-build/openmohaa \
-		$(@D)/buildroot-build/code/client/cgame/cgame.so \
-		$(@D)/buildroot-build/code/server/fgame/game.so
+	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin/openmohaa $(@D)/buildroot-build/openmohaa $(@D)/buildroot-build/code/client/cgame/cgame.so $(@D)/buildroot-build/code/server/fgame/game.so
 endef
 
 define OPENMOHAA_EVMAPY

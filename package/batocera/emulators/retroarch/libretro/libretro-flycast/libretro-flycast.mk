@@ -49,8 +49,7 @@ LIBRETRO_FLYCAST_CONF_OPTS += -DUSE_VULKAN=OFF
 endif
 
 define LIBRETRO_FLYCAST_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/flycast_libretro.so \
-		$(TARGET_DIR)/usr/lib/libretro/flycast_libretro.so
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/flycast_libretro.so $(TARGET_DIR)/usr/lib/libretro/flycast_libretro.so
 endef
 
 $(eval $(cmake-package))

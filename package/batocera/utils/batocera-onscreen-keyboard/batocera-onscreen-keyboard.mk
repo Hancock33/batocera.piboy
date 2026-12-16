@@ -25,12 +25,10 @@ endef
 
 define BATOCERA_ONSCREEN_KEYBOARD_INSTALL_TARGET_CMDS
 	# Install the keyboard binary to libexec (helper binary)
-	$(INSTALL) -D -m 0755 $(@D)/wvkbd-mobintl \
-		$(TARGET_DIR)/usr/libexec/onscreen-keyboard/wvkbd-mobintl
+	$(INSTALL) -D -m 0755 $(@D)/wvkbd-mobintl $(TARGET_DIR)/usr/libexec/onscreen-keyboard/wvkbd-mobintl
 
 	# Install the main toggle script (user-facing)
-	$(INSTALL) -D -m 0755 $(BATOCERA_ONSCREEN_KEYBOARD_PKGDIR)/sources/onscreen-keyboard \
-		$(TARGET_DIR)/usr/bin/onscreen-keyboard
+	$(INSTALL) -D -m 0755 $(BATOCERA_ONSCREEN_KEYBOARD_PKGDIR)/sources/onscreen-keyboard $(TARGET_DIR)/usr/bin/onscreen-keyboard
 
 	# Install the toggle alias for Control Centre compatibility
 	ln -sf onscreen-keyboard $(TARGET_DIR)/usr/bin/onscreen-keyboard-toggle
@@ -38,8 +36,7 @@ define BATOCERA_ONSCREEN_KEYBOARD_INSTALL_TARGET_CMDS
 	# Install assets directory
 	mkdir -p $(TARGET_DIR)/usr/share/onscreen-keyboard
 
-	$(INSTALL) -D -m 0755 $(BATOCERA_ONSCREEN_KEYBOARD_PKGDIR)/sources/touchscreen-detect.py \
-		$(TARGET_DIR)/usr/bin/touchscreen-detect
+	$(INSTALL) -D -m 0755 $(BATOCERA_ONSCREEN_KEYBOARD_PKGDIR)/sources/touchscreen-detect.py $(TARGET_DIR)/usr/bin/touchscreen-detect
 endef
 
 $(eval $(generic-package))

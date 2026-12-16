@@ -15,11 +15,8 @@ DSP56300_INSTALL_TARGET = NO
 DSP56300_CARGO_BUILD_OPTS = -p dsp56300-emu-ffi
 
 define DSP56300_INSTALL_STAGING_CMDS
-	$(INSTALL) -D -m 0644 \
-		$(@D)/target/$(RUSTC_TARGET_NAME)/release/libdsp56300_emu_ffi.a \
-		$(STAGING_DIR)/usr/lib/libdsp56300_emu_ffi.a
-	$(INSTALL) -D -m 0644 $(@D)/crates/emu-ffi/include/dsp56300.h \
-		$(STAGING_DIR)/usr/include/dsp56300.h
+	$(INSTALL) -D -m 0644 $(@D)/target/$(RUSTC_TARGET_NAME)/release/libdsp56300_emu_ffi.a $(STAGING_DIR)/usr/lib/libdsp56300_emu_ffi.a
+	$(INSTALL) -D -m 0644 $(@D)/crates/emu-ffi/include/dsp56300.h $(STAGING_DIR)/usr/include/dsp56300.h
 	mkdir -p $(STAGING_DIR)/usr/lib/pkgconfig
 	printf '%s\n' \
 		'prefix=/usr' \

@@ -24,9 +24,7 @@ define HOST_SERIOUSSAM_BUILD_CMDS
 endef
 
 define HOST_SERIOUSSAM_INSTALL_CMDS
-	$(INSTALL) -m 0755 -D -t $(HOST_DIR)/bin \
-		$(HOST_SERIOUSSAM_BUILDDIR)/SamTFE/Sources/ecc \
-		$(HOST_SERIOUSSAM_BUILDDIR)/SamTSE/Sources/ecc-se
+	$(INSTALL) -m 0755 -D -t $(HOST_DIR)/bin $(HOST_SERIOUSSAM_BUILDDIR)/SamTFE/Sources/ecc $(HOST_SERIOUSSAM_BUILDDIR)/SamTSE/Sources/ecc-se
 endef
 
 ifeq ($(BR2_PACKAGE_BATOCERA_BCM27XX),y)
@@ -40,10 +38,7 @@ define SERIOUSSAM_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/share/game_assets/samtfe
 	mkdir -p $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
 	cp -av $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/Debug/* $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin \
-		$(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-ded \
-		$(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-mkfont \
-		$(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam
+	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-ded $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-mkfont $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam
 	$(TARGET_STRIP) $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin/*
 	ln -sf /userdata/roms/ports/serioussam/SamTFE/1_00.gro				$(TARGET_DIR)/usr/share/game_assets/samtfe
 	ln -sf /userdata/roms/ports/serioussam/SamTFE/1_00c.gro				$(TARGET_DIR)/usr/share/game_assets/samtfe

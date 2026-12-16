@@ -93,10 +93,8 @@ define NVIDIA580_LEGACY_DRIVER_INSTALL_GL_DEV
 	$(SED) 's:__GENERATED_BY__:Buildroot:' $(STAGING_DIR)/usr/lib/libGL.la
 	$(SED) 's:__LIBGL_PATH__:/usr/lib:' $(STAGING_DIR)/usr/lib/libGL.la
 	$(SED) 's:-L[^[:space:]]\+::' $(STAGING_DIR)/usr/lib/libGL.la
-	$(INSTALL) -D -m 0644 $(NVIDIA580_LEGACY_DRIVER_PKGDIR)/gl.pc \
-		$(STAGING_DIR)/usr/lib/pkgconfig/gl.pc
-	$(INSTALL) -D -m 0644 $(NVIDIA580_LEGACY_DRIVER_PKGDIR)/egl.pc \
-		$(STAGING_DIR)/usr/lib/pkgconfig/egl.pc
+	$(INSTALL) -D -m 0644 $(NVIDIA580_LEGACY_DRIVER_PKGDIR)/gl.pc $(STAGING_DIR)/usr/lib/pkgconfig/gl.pc
+	$(INSTALL) -D -m 0644 $(NVIDIA580_LEGACY_DRIVER_PKGDIR)/egl.pc $(STAGING_DIR)/usr/lib/pkgconfig/egl.pc
 endef
 
 # Those libraries are 'private' libraries requiring an agreement with
@@ -253,11 +251,9 @@ endef
 define NVIDIA580_LEGACY_DRIVER_INSTALL_TARGET_CMDS
 	$(call NVIDIA580_LEGACY_DRIVER_INSTALL_LIBS,$(TARGET_DIR))
 	$(call NVIDIA580_LEGACY_DRIVER_INSTALL_32,$(TARGET_DIR))
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_drv.so \
-		$(TARGET_DIR)/usr/lib/xorg/modules/drivers/nvidia580_legacy_drv.so
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_drv.so $(TARGET_DIR)/usr/lib/xorg/modules/drivers/nvidia580_legacy_drv.so
 	$(foreach p,$(NVIDIA580_LEGACY_DRIVER_PROGS), \
-		$(INSTALL) -D -m 0755 $(@D)/$(p) \
-			$(TARGET_DIR)/usr/bin/$(p)
+		$(INSTALL) -D -m 0755 $(@D)/$(p) $(TARGET_DIR)/usr/bin/$(p)
 	)
 	$(NVIDIA580_LEGACY_DRIVER_INSTALL_KERNEL_MODULE)
 
@@ -265,30 +261,21 @@ define NVIDIA580_LEGACY_DRIVER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/nvidia-modprobe $(TARGET_DIR)/usr/bin/nvidia-modprobe
 
 # batocera install files needed by Vulkan
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_layers.json \
-		$(TARGET_DIR)/usr/share/vulkan/implicit_layer.d/nvidia580_legacy_layers.json
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_layers.json $(TARGET_DIR)/usr/share/vulkan/implicit_layer.d/nvidia580_legacy_layers.json
 
 # batocera install files needed by libglvnd etc
-	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json \
-		$(TARGET_DIR)/usr/share/glvnd/egl_vendor.d/10_nvidia580_legacy.json
-	$(INSTALL) -D -m 0644 $(@D)/10_nvidia_wayland.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json
-	$(INSTALL) -D -m 0644 $(@D)/15_nvidia_gbm.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json
-	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xcb.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json
-	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xlib.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json
+	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json $(TARGET_DIR)/usr/share/glvnd/egl_vendor.d/10_nvidia580_legacy.json
+	$(INSTALL) -D -m 0644 $(@D)/10_nvidia_wayland.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json
+	$(INSTALL) -D -m 0644 $(@D)/15_nvidia_gbm.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json
+	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xcb.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json
+	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xlib.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json
 
 	mkdir -p $(TARGET_DIR)/usr/share/nvidia
 	mkdir -p $(TARGET_DIR)/usr/share/nvidia/X11
-	$(INSTALL) -D -m 0644 $(@D)/nvidia-drm-outputclass.conf \
-		$(TARGET_DIR)/usr/share/nvidia/X11/10-nvidia580-legacy-drm-outputclass.conf
-	$(INSTALL) -D -m 0644 $(@D)/nvidia-application-profiles-$(NVIDIA580_LEGACY_DRIVER_VERSION)-rc \
-		$(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA580_LEGACY_DRIVER_VERSION)-rc
+	$(INSTALL) -D -m 0644 $(@D)/nvidia-drm-outputclass.conf $(TARGET_DIR)/usr/share/nvidia/X11/10-nvidia580-legacy-drm-outputclass.conf
+	$(INSTALL) -D -m 0644 $(@D)/nvidia-application-profiles-$(NVIDIA580_LEGACY_DRIVER_VERSION)-rc $(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA580_LEGACY_DRIVER_VERSION)-rc
 
-	$(INSTALL) -D -m 0644 $(@D)/libglxserver_nvidia.so.$(NVIDIA580_LEGACY_DRIVER_VERSION) \
-		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.$(NVIDIA580_LEGACY_DRIVER_VERSION)
+	$(INSTALL) -D -m 0644 $(@D)/libglxserver_nvidia.so.$(NVIDIA580_LEGACY_DRIVER_VERSION) $(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.$(NVIDIA580_LEGACY_DRIVER_VERSION)
 	ln -sf libglxserver_nvidia.so.$(NVIDIA580_LEGACY_DRIVER_VERSION) \
 		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so
 	ln -sf libglxserver_nvidia.so.$(NVIDIA580_LEGACY_DRIVER_VERSION) \
@@ -299,12 +286,10 @@ endef
 ifeq ($(BR2_x86_64),y)
 define NVIDIA580_LEGACY_DRIVER_VULKANJSON_X86_64
 	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json \
-		$(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.x86_64.json
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.x86_64.json
 	$(SED) s+'"library_path": "libGLX_nvidia'+'"library_path": "/usr/lib/libGLX_nvidia'+ \
 		$(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.x86_64.json
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json \
-		$(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.i686.json
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.i686.json
 	$(SED) s+'"library_path": "libGLX_nvidia'+'"library_path": "/lib32/libGLX_nvidia'+ \
 		$(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.i686.json
 endef
@@ -313,8 +298,7 @@ endif
 ifeq ($(BR2_i686),y)
 define NVIDIA580_LEGACY_DRIVER_VULKANJSON_X86
 	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json \
-		$(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.i686.json
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.i686.json
 endef
 NVIDIA580_LEGACY_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA580_LEGACY_DRIVER_VULKANJSON_X86
 endif

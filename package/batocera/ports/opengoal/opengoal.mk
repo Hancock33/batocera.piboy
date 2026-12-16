@@ -35,10 +35,7 @@ define OPENGOAL_INSTALL_TARGET_CMDS
 	mkdir -p $(OPENGOAL_TARGET)/data/decompiler
 	mkdir -p $(OPENGOAL_TARGET)/data/game/graphics/opengl_renderer
 
-	$(INSTALL) -D -m 0755 -t $(OPENGOAL_TARGET) \
-		$(@D)/buildroot-build/game/gk \
-		$(@D)/buildroot-build/goalc/goalc \
-		$(@D)/buildroot-build/decompiler/extractor
+	$(INSTALL) -D -m 0755 -t $(OPENGOAL_TARGET) $(@D)/buildroot-build/game/gk $(@D)/buildroot-build/goalc/goalc $(@D)/buildroot-build/decompiler/extractor
 
 	echo '$(OPENGOAL_VERSION)' > $(OPENGOAL_TARGET)/version
 

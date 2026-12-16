@@ -31,9 +31,7 @@ define DXX_REBIRTH_BUILD_CMDS
 endef
 
 define DXX_REBIRTH_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin \
-		$(@D)/build/d1x-rebirth/d1x-rebirth \
-		$(@D)/build/d2x-rebirth/d2x-rebirth
+	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(@D)/build/d1x-rebirth/d1x-rebirth $(@D)/build/d2x-rebirth/d2x-rebirth
 endef
 
 define DXX_REBIRTH_EVMAPY

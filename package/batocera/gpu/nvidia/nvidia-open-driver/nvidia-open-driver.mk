@@ -93,10 +93,8 @@ define NVIDIA_OPEN_DRIVER_INSTALL_GL_DEV
 	$(SED) 's:__GENERATED_BY__:Buildroot:' $(STAGING_DIR)/usr/lib/libGL.la
 	$(SED) 's:__LIBGL_PATH__:/usr/lib:' $(STAGING_DIR)/usr/lib/libGL.la
 	$(SED) 's:-L[^[:space:]]\+::' $(STAGING_DIR)/usr/lib/libGL.la
-	$(INSTALL) -D -m 0644 $(NVIDIA_OPEN_DRIVER_PKGDIR)/gl.pc \
-	    $(STAGING_DIR)/usr/lib/pkgconfig/gl.pc
-	$(INSTALL) -D -m 0644 $(NVIDIA_OPEN_DRIVER_PKGDIR)/egl.pc \
-	    $(STAGING_DIR)/usr/lib/pkgconfig/egl.pc
+	$(INSTALL) -D -m 0644 $(NVIDIA_OPEN_DRIVER_PKGDIR)/gl.pc $(STAGING_DIR)/usr/lib/pkgconfig/gl.pc
+	$(INSTALL) -D -m 0644 $(NVIDIA_OPEN_DRIVER_PKGDIR)/egl.pc $(STAGING_DIR)/usr/lib/pkgconfig/egl.pc
 endef
 
 # Those libraries are 'private' libraries requiring an agreement with
@@ -227,11 +225,9 @@ endef
 define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 	$(call NVIDIA_OPEN_DRIVER_INSTALL_LIBS,$(TARGET_DIR))
 	$(call NVIDIA_OPEN_DRIVER_INSTALL_32,$(TARGET_DIR))
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_drv.so \
-		$(TARGET_DIR)/usr/lib/xorg/modules/drivers/nvidia_production_drv.so
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_drv.so $(TARGET_DIR)/usr/lib/xorg/modules/drivers/nvidia_production_drv.so
 	$(foreach p,$(NVIDIA_OPEN_DRIVER_PROGS), \
-		$(INSTALL) -D -m 0755 $(@D)/$(p) \
-			$(TARGET_DIR)/usr/bin/$(p)
+		$(INSTALL) -D -m 0755 $(@D)/$(p) $(TARGET_DIR)/usr/bin/$(p)
 	)
 	$(NVIDIA_OPEN_DRIVER_INSTALL_KERNEL_MODULE)
 
@@ -239,22 +235,15 @@ define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/nvidia-modprobe $(TARGET_DIR)/usr/bin/nvidia-modprobe
 
 # batocera install files needed by Vulkan
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_layers.json \
-		$(TARGET_DIR)/usr/share/vulkan/implicit_layer.d/nvidia_production_layers.json
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_layers.json $(TARGET_DIR)/usr/share/vulkan/implicit_layer.d/nvidia_production_layers.json
 
 # batocera install files needed by libglvnd etc
-	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json \
-		$(TARGET_DIR)/usr/share/glvnd/egl_vendor.d/10_nvidia_production.json
-	$(INSTALL) -D -m 0644 $(@D)/09_nvidia_wayland2.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/09_nvidia_wayland2.json
-	$(INSTALL) -D -m 0644 $(@D)/10_nvidia_wayland.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json
-	$(INSTALL) -D -m 0644 $(@D)/15_nvidia_gbm.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json
-	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xcb.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json
-	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xlib.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json
+	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json $(TARGET_DIR)/usr/share/glvnd/egl_vendor.d/10_nvidia_production.json
+	$(INSTALL) -D -m 0644 $(@D)/09_nvidia_wayland2.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/09_nvidia_wayland2.json
+	$(INSTALL) -D -m 0644 $(@D)/10_nvidia_wayland.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json
+	$(INSTALL) -D -m 0644 $(@D)/15_nvidia_gbm.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json
+	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xcb.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json
+	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xlib.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json
 
 # batocera NGX core for wine, linked into prefixes by batocera-wine
 	$(INSTALL) -D -m 0644 $(@D)/_nvngx.dll $(TARGET_DIR)/usr/lib/nvidia/wine/_nvngx.dll
@@ -263,13 +252,10 @@ define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 
 	mkdir -p $(TARGET_DIR)/usr/share/nvidia
 	mkdir -p $(TARGET_DIR)/usr/share/nvidia/X11
-	$(INSTALL) -D -m 0644 $(@D)/nvidia-drm-outputclass.conf \
-		$(TARGET_DIR)/usr/share/nvidia/X11/10-nvidia-production-drm-outputclass.conf
-	$(INSTALL) -D -m 0644 $(@D)/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc \
-		$(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc
+	$(INSTALL) -D -m 0644 $(@D)/nvidia-drm-outputclass.conf $(TARGET_DIR)/usr/share/nvidia/X11/10-nvidia-production-drm-outputclass.conf
+	$(INSTALL) -D -m 0644 $(@D)/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc $(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc
 
-	$(INSTALL) -D -m 0644 $(@D)/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \
-		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION)
+	$(INSTALL) -D -m 0644 $(@D)/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) $(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION)
 	ln -sf libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \
 		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so
 	ln -sf libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \

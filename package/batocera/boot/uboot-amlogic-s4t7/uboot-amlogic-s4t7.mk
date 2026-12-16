@@ -31,16 +31,14 @@ define UBOOT_AMLOGIC_S4T7_BUILD_CMDS
 		rm -rf fip/_tmp "staging/$$board"; \
 		bash fip/mk_script.sh "$$board" "$$PWD"; \
 		test -s fip/_tmp/u-boot.bin.sd.bin.signed; \
-		$(INSTALL) -D -m 0644 fip/_tmp/u-boot.bin.sd.bin.signed \
-			"staging/$$board/u-boot.bin.sd.bin.signed"; \
+		$(INSTALL) -D -m 0644 fip/_tmp/u-boot.bin.sd.bin.signed "staging/$$board/u-boot.bin.sd.bin.signed"; \
 	done
 endef
 
 define UBOOT_AMLOGIC_S4T7_INSTALL_IMAGES_CMDS
 	set -e; \
 	for board in $(UBOOT_AMLOGIC_S4T7_BOARDS); do \
-		$(INSTALL) -D -m 0644 "$(@D)/staging/$$board/u-boot.bin.sd.bin.signed" \
-			"$(BINARIES_DIR)/uboot-amlogic-s4t7/$$board/u-boot.bin.sd.bin.signed"; \
+		$(INSTALL) -D -m 0644 "$(@D)/staging/$$board/u-boot.bin.sd.bin.signed" "$(BINARIES_DIR)/uboot-amlogic-s4t7/$$board/u-boot.bin.sd.bin.signed"; \
 	done
 endef
 

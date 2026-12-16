@@ -278,36 +278,29 @@ endif
 define BATOCERA_DESKTOPAPPS_INSTALL_TARGET_CMDS
 	# scripts (Install as executable 0755)
 	$(foreach f,$(BATOCERA_DESKTOPAPPS_SCRIPTS),\
-		$(INSTALL) -D -m 0755 $(BATOCERA_DESKTOPAPPS_PKGDIR)/scripts/$(f) \
-			$(TARGET_DIR)/usr/bin/$(f)$(sep))
+		$(INSTALL) -D -m 0755 $(BATOCERA_DESKTOPAPPS_PKGDIR)/scripts/$(f) $(TARGET_DIR)/usr/bin/$(f)$(sep))
 
 	# apps (Install as data 0644)
 	$(foreach f,$(BATOCERA_DESKTOPAPPS_APPS),\
-		$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/apps/$(f) \
-			$(TARGET_DIR)/usr/share/applications/$(f)$(sep))
+		$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/apps/$(f) $(TARGET_DIR)/usr/share/applications/$(f)$(sep))
 
 	# default-mime types
-	$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/mime/defaults.list \
-		$(TARGET_DIR)/usr/share/applications/defaults.list
+	$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/mime/defaults.list $(TARGET_DIR)/usr/share/applications/defaults.list
 
 	# icons
 	$(foreach f,$(BATOCERA_DESKTOPAPPS_ICONS),\
-		$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/icons/$(f) \
-			$(TARGET_DIR)/usr/share/icons/batocera/$(f)$(sep))
+		$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/icons/$(f) $(TARGET_DIR)/usr/share/icons/batocera/$(f)$(sep))
 
 	# context menu actions
 	$(foreach f,$(BATOCERA_DESKTOPAPPS_ACTIONS),\
-		$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/contextactions/$(f) \
-			$(TARGET_DIR)/usr/share/file-manager/actions/$(f)$(sep))
+		$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/contextactions/$(f) $(TARGET_DIR)/usr/share/file-manager/actions/$(f)$(sep))
 
 	# toolbox (Install as executable 0755)
 	$(foreach f,$(BATOCERA_DESKTOPAPPS_TOOLBOX),\
-		$(INSTALL) -D -m 0755 $(BATOCERA_DESKTOPAPPS_PKGDIR)/toolbox/$(f) \
-			$(TARGET_DIR)/usr/share/file-manager/actions/toolbox/$(f)$(sep))
+		$(INSTALL) -D -m 0755 $(BATOCERA_DESKTOPAPPS_PKGDIR)/toolbox/$(f) $(TARGET_DIR)/usr/share/file-manager/actions/toolbox/$(f)$(sep))
 
 	# menu
-	$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/menu/batocera-applications.menu \
-		$(TARGET_DIR)/etc/xdg/menus/batocera-applications.menu
+	$(INSTALL) -D -m 0644 $(BATOCERA_DESKTOPAPPS_PKGDIR)/menu/batocera-applications.menu $(TARGET_DIR)/etc/xdg/menus/batocera-applications.menu
 endef
 
 $(eval $(generic-package))

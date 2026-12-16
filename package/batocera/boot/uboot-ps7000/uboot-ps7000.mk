@@ -3,7 +3,7 @@
 # uboot-ps7000
 #
 ################################################################################
-# Version: Commits on Sep 16, 2021
+# Version: Commits on Sept 16, 2021
 UBOOT_PS7000_VERSION = e2c76fb6b0f89c5385273b3a83fbd2ce16903396
 UBOOT_PS7000_SITE = $(call github,rk3128-cfw,caesar-u-boot,$(UBOOT_PS7000_VERSION))
 UBOOT_PS7000_LICENSE = GPL-2.0

@@ -3,7 +3,7 @@
 # firmware-orangepi
 #
 ################################################################################
-# Version: Commits on Sep 28, 2026
+# Version: Commits on Sept 28, 2026
 FIRMWARE_ORANGEPI_VERSION = dc163b0ed2e0272d9ee31977a0e0a04884f0ae61
 FIRMWARE_ORANGEPI_SITE = $(call github,orangepi-xunlong,firmware,$(FIRMWARE_ORANGEPI_VERSION))
 FIRMWARE_ORANGEPI_LICENSE = PROPRIETARY

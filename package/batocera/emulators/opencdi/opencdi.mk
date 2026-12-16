@@ -18,8 +18,7 @@ OPENCDI_CARGO_MODE = $(if $(BR2_ENABLE_DEBUG),debug,release)
 OPENCDI_BIN_DIR = target/$(RUSTC_TARGET_NAME)/$(OPENCDI_CARGO_MODE)
 
 define OPENCDI_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 $(@D)/$(OPENCDI_BIN_DIR)/opencdi \
-		$(TARGET_DIR)/usr/bin/opencdi
+	$(INSTALL) -D -m 0755 $(@D)/$(OPENCDI_BIN_DIR)/opencdi $(TARGET_DIR)/usr/bin/opencdi
 endef
 
 $(eval $(cargo-package))

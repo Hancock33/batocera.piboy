@@ -18,8 +18,7 @@ define CS16_CLIENT_INSTALL_TARGET_CMDS
 	mkdir -p $(TARGET_DIR)/usr/lib/xash3d/hlsdk/cstrike $(TARGET_DIR)/usr/share/xash3d/cstrike
 	cp -r $(@D)/bato-install/cstrike/cl_dlls $(@D)/bato-install/cstrike/dlls \
 		$(TARGET_DIR)/usr/lib/xash3d/hlsdk/cstrike/
-	$(INSTALL) -m 0644 -D $(@D)/bato-install/cstrike/extras.pk3 \
-		$(TARGET_DIR)/usr/share/xash3d/cstrike/extras.pk3
+	$(INSTALL) -m 0644 -D $(@D)/bato-install/cstrike/extras.pk3 $(TARGET_DIR)/usr/share/xash3d/cstrike/extras.pk3
 endef
 
 $(eval $(cmake-package))

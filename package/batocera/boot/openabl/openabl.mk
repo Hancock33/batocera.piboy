@@ -91,10 +91,8 @@ define OPENABL_BUILD_CMDS
 endef
 
 define OPENABL_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0644 $(@D)/build/out/$(OPENABL_IMAGE) \
-		$(TARGET_DIR)/usr/share/bootloader/openabl/$(OPENABL_IMAGE)
-	$(INSTALL) -D -m 0644 $(@D)/build/out/$(OPENABL_IMAGE).sha256 \
-		$(TARGET_DIR)/usr/share/bootloader/openabl/$(OPENABL_IMAGE).sha256
+	$(INSTALL) -D -m 0644 $(@D)/build/out/$(OPENABL_IMAGE) $(TARGET_DIR)/usr/share/bootloader/openabl/$(OPENABL_IMAGE)
+	$(INSTALL) -D -m 0644 $(@D)/build/out/$(OPENABL_IMAGE).sha256 $(TARGET_DIR)/usr/share/bootloader/openabl/$(OPENABL_IMAGE).sha256
 	echo $(OPENABL_VERSION) > $(TARGET_DIR)/usr/share/bootloader/openabl/version
 	$(INSTALL) -D -m 0755 $(OPENABL_PKGDIR)/updateabl $(TARGET_DIR)/usr/bin/updateabl
 endef

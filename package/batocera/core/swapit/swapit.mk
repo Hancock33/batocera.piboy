@@ -3,7 +3,7 @@
 # swapit
 #
 ################################################################################
-# Version.: Commits on May 27, 2020
+# Version: Commits on May 27, 2020
 SWAPIT_VERSION = 1
 SWAPIT_SOURCE =
 SWAPIT_LICENSE = GPL-3.0+

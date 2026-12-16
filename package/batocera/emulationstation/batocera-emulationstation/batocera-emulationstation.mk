@@ -117,10 +117,8 @@ define BATOCERA_EMULATIONSTATION_RESOURCES
 	$(foreach d,$(BATOCERA_EMULATIONSTATION_RESOURCES_DIRS),\
 		$(INSTALL) -m 0644 -D -t $(BATOCERA_EMULATIONSTATION_SHARE)/resources/$(d) $(@D)/resources/$(d)/*.*$(sep))
 	$(INSTALL) -m 0755 -d $(BATOCERA_EMULATIONSTATION_SHARE)/resources/services
-	$(INSTALL) -m 0644 -D $(BATOCERA_EMULATIONSTATION_PKGDIR)/resources/loading.jpg \
-		$(BATOCERA_EMULATIONSTATION_SHARE)/resources/loading.jpg
-	$(INSTALL) -m 0644 -D $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/core/batocera-splash/images/logo.png \
-		$(BATOCERA_EMULATIONSTATION_SHARE)/resources/logo.png
+	$(INSTALL) -m 0644 -D $(BATOCERA_EMULATIONSTATION_PKGDIR)/resources/loading.jpg $(BATOCERA_EMULATIONSTATION_SHARE)/resources/loading.jpg
+	$(INSTALL) -m 0644 -D $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/core/batocera-splash/images/logo.png $(BATOCERA_EMULATIONSTATION_SHARE)/resources/logo.png
 
 	# ID3v2 lib
 	$(INSTALL) -m 0644 -D $(@D)/libid3v2lib.so $(TARGET_DIR)/usr/lib/libid3v2lib.so
@@ -172,9 +170,7 @@ define BATOCERA_EMULATIONSTATION_WAYLAND_LABWC
 	$(INSTALL) -D -m 0755 $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/S14labwc $(TARGET_DIR)/etc/init.d/S14labwc
 	$(INSTALL) -D -m 0755 $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/labwc-launch $(TARGET_DIR)/usr/bin/labwc-launch
 	$(INSTALL) -D -m 0644 $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/rc.xml $(TARGET_DIR)/usr/share/labwc/rc.xml
-	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/share/labwc \
-		$(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/autostart \
-		$(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/autostart_*
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/share/labwc $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/autostart $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/autostart_*
 endef
 
 define BATOCERA_EMULATIONSTATION_BOOT
