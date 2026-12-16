@@ -2,5 +2,11 @@ jit_x64.h uses CHAR_BIT without including <climits>; newer C++ headers no longer
 
 --- a/externals/teakra/src/jit_x64.h
 +++ b/externals/teakra/src/jit_x64.h
-@@ -0,0 +1 @@
+@@ -3,6 +3,7 @@
+ #include <array>
+ #include <atomic>
+ #include <bitset>
 +#include <climits>
+ #include <exception>
+ #include <cstring>
+ #include <deque>
