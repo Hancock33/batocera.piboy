@@ -17,7 +17,7 @@ PCSX2_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
 PCSX2_DEPENDENCIES += host-clang
 PCSX2_EMULATOR_INFO = pcsx2.emulator.yml
 
-PCSX2_HASH = cf68d519363259a07ac114a8aecb4bf9080fcd50
+PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
 PCSX2_SUPPORTS_IN_SOURCE_BUILD = NO
 
 PCSX2_GIT_TAG_HI = $(word 1,$(PCSX2_VERSION_PARTS))
