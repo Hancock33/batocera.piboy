@@ -1,0 +1,19 @@
+Qt forces -fPIC onto its consumers on Linux. Add it to every target so
+qt_common is built with the same flags as the module targets it imports;
+otherwise CMake gives it conflicting module maps and clang crashes.
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -217,6 +217,12 @@
+         endif()
+     endif()
+
++    # Batocera - Qt forces -fPIC onto consumers on Linux, so match it everywhere
++    # otherwise qt_common gets conflicting module maps and clang crashes
++    if (ENABLE_QT AND LINUX)
++        add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:-fPIC>)
++    endif()
++
+     # GCC bugs
+     if (CXX_GCC)
+         # These diagnostics would be great if they worked, but are just completely broken
