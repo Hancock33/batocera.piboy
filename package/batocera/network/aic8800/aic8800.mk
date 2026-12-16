@@ -45,7 +45,7 @@ AIC8800_USB_SYMBOLS = aicwf_prealloc_txq_alloc btchr_external_write \
 	get_adap_test get_fw_path get_testmode
 
 define AIC8800_USB_RENAME
-	sed -i 's/^MODULE_NAME = aic8800_fdrv$$/MODULE_NAME = aic8800_fdrv_usb/' \
+	$(SED) 's/^MODULE_NAME = aic8800_fdrv$$/MODULE_NAME = aic8800_fdrv_usb/' \
 	    $(@D)/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/Makefile
 	find $(@D)/src/USB/driver_fw/drivers -name '*.[ch]' -exec sed -i \
 	    $(foreach s,$(AIC8800_USB_SYMBOLS),-e 's/\<$(s)\>/aicusb_$(s)/g') {} +

@@ -83,12 +83,12 @@ endef
 
 define SERIOUSSAM_CP_WEAPONS
 	cp -vfr $(@D)/SamTFE/Sources/Entities/PlayerWeapons_old.es $(@D)/SamTFE/Sources/Entities/PlayerWeapons.es
-	sed -i "s|add_compile_options(-march=native)|#add_compile_options(-march=native)|" $(@D)/SamTFE/Sources/CMakeLists.txt
+	$(SED) "s|add_compile_options(-march=native)|#add_compile_options(-march=native)|" $(@D)/SamTFE/Sources/CMakeLists.txt
 	cp -vfr $(@D)/SamTSE/Sources/Entities/PlayerWeapons_old.es $(@D)/SamTSE/Sources/Entities/PlayerWeapons.es
-	sed -i "s|add_compile_options(-march=native)|#add_compile_options(-march=native)|" $(@D)/SamTSE/Sources/CMakeLists.txt
+	$(SED) "s|add_compile_options(-march=native)|#add_compile_options(-march=native)|" $(@D)/SamTSE/Sources/CMakeLists.txt
 
-	sed -i '/RPATH_SETTINGS/d' $(@D)/SamTFE/Sources/CMakeLists.txt
-	sed -i '/RPATH_SETTINGS/d' $(@D)/SamTSE/Sources/CMakeLists.txt
+	$(SED) '/RPATH_SETTINGS/d' $(@D)/SamTFE/Sources/CMakeLists.txt
+	$(SED) '/RPATH_SETTINGS/d' $(@D)/SamTSE/Sources/CMakeLists.txt
 endef
 SERIOUSSAM_POST_EXTRACT_HOOKS += SERIOUSSAM_CP_WEAPONS
 

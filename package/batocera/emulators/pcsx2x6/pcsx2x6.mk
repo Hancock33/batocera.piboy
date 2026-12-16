@@ -71,8 +71,8 @@ endif
 
 # Fill in the version info upstream takes from git, RetroAchievements needs it
 define PCSX2X6_SET_BUILD_VERSION
-	sed -i \
-		-e 's|GIT_TAGGED_COMMIT|1|' \
+	$(SED) \
+		's|GIT_TAGGED_COMMIT|1|' \
 		-e 's|GIT_TAG_HI|$(PCSX2X6_GIT_TAG_HI)|' \
 		-e 's|GIT_TAG_MID|$(PCSX2X6_GIT_TAG_MID)|' \
 		-e 's|GIT_TAG_LO|$(PCSX2X6_GIT_TAG_LO)|' \

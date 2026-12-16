@@ -90,7 +90,7 @@ LIBRETRO_PPSSPP_CONF_OPTS += -DCMAKE_C_FLAGS="$(LIBRETRO_PPSSPP_TARGET_CFLAGS)"
 LIBRETRO_PPSSPP_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(LIBRETRO_PPSSPP_TARGET_CFLAGS)"
 
 define LIBRETRO_PPSSPP_UPDATE_INCLUDES
-	sed -i 's/unknown/"$(shell echo $(LIBRETRO_PPSSPP_VERSION) | cut -c 1-7)"/g' $(@D)/git-version.cmake
+	$(SED) 's/unknown/"$(shell echo $(LIBRETRO_PPSSPP_VERSION) | cut -c 1-7)"/g' $(@D)/git-version.cmake
 	$(SED) "s+/opt/vc+$(STAGING_DIR)/usr+g" $(@D)/CMakeLists.txt
 endef
 

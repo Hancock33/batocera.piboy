@@ -56,7 +56,7 @@ define BATOCERA_ES_SYSTEM_BUILD_PO_FILES
 		$(2)/batocera-es-system.pot --no-location --keyword=_
 
 	# remove the pot creation date always changing
-	sed -i '/^"POT-Creation-Date: /d' $(2)/batocera-es-system.pot
+	$(SED) '/^"POT-Creation-Date: /d' $(2)/batocera-es-system.pot
 
 	# Merge translations and validate them
 	for PO in $(2)/*/batocera-es-system.po; do \
