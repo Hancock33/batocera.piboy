@@ -1,0 +1,6 @@
+jit_x64.h uses CHAR_BIT without including <climits>; newer C++ headers no longer pull it in.
+
+--- a/externals/teakra/src/jit_x64.h
++++ b/externals/teakra/src/jit_x64.h
+@@ -0,0 +1 @@
++#include <climits>
