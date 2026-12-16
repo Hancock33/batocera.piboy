@@ -1,16 +1,3 @@
-diff --git a/src/core/core.cpp b/src/core/core.cpp
-index f1450378d..d7768ffed 100644
---- a/src/core/core.cpp
-+++ b/src/core/core.cpp
-@@ -761,7 +761,7 @@ bool Core::ProcessStartup(Error* error)
-   // so we have to initialize it here.
-   Achievements::ProcessStartup();
- 
--#ifdef __linux__
-+#if 0 // Batocera installs DuckStation to /usr/bin/duckstation.
-   // Running DuckStation out of /usr is not supported and makes no sense.
-   if (std::memcmp(EmuFolders::AppRoot.data(), "/usr/", 5) == 0)
-     return false;
 diff --git a/src/core/system.cpp b/src/core/system.cpp
 index c49a02df2..a3cb973f6 100644
 --- a/src/core/system.cpp
