@@ -42,15 +42,15 @@ define MAME_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D $(MAME_PKGDIR)/blank.fmtowns $(TARGET_DIR)/usr/share/mame/blank.fmtowns
 
 	# Copy coin drop and coin limit plugins
-	cp -R -u $(MAME_PKGDIR)/coindrop $(MAME_PKGDIR)/coinlimit $(TARGET_DIR)/usr/bin/mame/plugins
+	cp -ru $(MAME_PKGDIR)/coindrop $(MAME_PKGDIR)/coinlimit $(TARGET_DIR)/usr/bin/mame/plugins
 
 	# Copy data plugin information
-	cp -R $(MAME_PKGDIR)/dats			$(TARGET_DIR)/usr/bin/mame/
-	cp -R $(MAME_PKGDIR)/history			$(TARGET_DIR)/usr/bin/mame/
+	cp -r $(MAME_PKGDIR)/dats			$(TARGET_DIR)/usr/bin/mame/
+	cp -r $(MAME_PKGDIR)/history			$(TARGET_DIR)/usr/bin/mame/
 
 	# Copy user -autoboot_command overrides (batocera.linux/batocera.linux#11706)
 	$(INSTALL) -d $(MAME_CONF_INIT)/autoload
-	cp -R $(MAME_PKGDIR)/autoload			$(MAME_CONF_INIT)
+	cp -r $(MAME_PKGDIR)/autoload			$(MAME_CONF_INIT)
 endef
 
 # Systems that share the generic MAME evmapy mapping

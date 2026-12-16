@@ -30,7 +30,7 @@ define LIBRETRO_SUPERMODEL_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/supermodel/Config
 	$(INSTALL) -D $(@D)/supermodel_libretro*.so $(TARGET_DIR)/usr/lib/libretro/supermodel_libretro.so
 	$(INSTALL) -D $(@D)/supermodel_libretro.info $(TARGET_DIR)/usr/share/libretro/info/supermodel_libretro.info
-	cp -avr $(@D)/Config/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/supermodel/Config
+	cp -a $(@D)/Config/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/supermodel/Config
 endef
 
 $(eval $(generic-package))

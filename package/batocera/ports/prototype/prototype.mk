@@ -18,7 +18,7 @@ define PROTOTYPE_INSTALL_TARGET_CMDS
 	touch $(TARGET_DIR)/usr/share/emulationstation/ports/prototype/Prototype.game
 	cp -a  $(PROTOTYPE_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/prototype
 	# game data
-	cp -av $(@D)/Data $(TARGET_DIR)/usr/share/prototype
+	cp -a $(@D)/Data $(TARGET_DIR)/usr/share/prototype
 	# evmap config
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(PROTOTYPE_PKGDIR)/prototype.keys
 endef

@@ -19,7 +19,7 @@ define SIMCOUPE_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 -D $(@D)/simcoupe $(TARGET_DIR)/usr/bin/simcoupe
 	cp -d $(@D)/_deps/saasound-build/libSAASound* $(TARGET_DIR)/usr/lib/
 	$(INSTALL) -d $(TARGET_DIR)$(SIMCOUPE_BIOS_AND_RESOURCES)
-	cp -R $(@D)/Resource/* $(TARGET_DIR)$(SIMCOUPE_BIOS_AND_RESOURCES)
+	cp -r $(@D)/Resource/* $(TARGET_DIR)$(SIMCOUPE_BIOS_AND_RESOURCES)
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(SIMCOUPE_PKGDIR)/samcoupe.keys
 endef
 

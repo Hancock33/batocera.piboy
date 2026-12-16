@@ -58,7 +58,7 @@ define LIBRETRO_MAME_SRC_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame
 	$(INSTALL) -D $(@D)/mame_libretro.so $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro/mame_libretro.so
 	$(HOST_DIR)/bin/llvm-strip $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro/mame_libretro.so
-	cp -R $(@D)/hash $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame/
+	cp -r $(@D)/hash $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame/
 
 	# Pack (root-owned, streamed straight into xz) and publish
 	set -o pipefail; \

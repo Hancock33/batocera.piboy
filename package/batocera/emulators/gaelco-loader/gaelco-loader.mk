@@ -43,8 +43,8 @@ GAELCO_LOADER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 
 define GAELCO_LOADER_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/gaelco-loader
-	cp -fv $(GAELCO_LOADER_BUILDDIR)/gaelco $(TARGET_DIR)/usr/bin/gaelco-loader/
-	cp -fv $(GAELCO_LOADER_BUILDDIR)/gaelco-preload.so $(TARGET_DIR)/usr/bin/gaelco-loader/
+	cp -f $(GAELCO_LOADER_BUILDDIR)/gaelco $(TARGET_DIR)/usr/bin/gaelco-loader/
+	cp -f $(GAELCO_LOADER_BUILDDIR)/gaelco-preload.so $(TARGET_DIR)/usr/bin/gaelco-loader/
 endef
 endif
 

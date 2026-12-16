@@ -27,7 +27,7 @@ VPINBALL_CONF_OPTS += -DVPX_SHADERC=$(HOST_DIR)/bin/shaderc
 define VPINBALL_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/vpinball
 	$(INSTALL) -D -m 0755 $(VPINBALL_BUILDDIR)/VPinballX_BGFX $(TARGET_DIR)/usr/bin/vpinball/VPinballX_BGFX
-	cp -R $(VPINBALL_BUILDDIR)/assets $(VPINBALL_BUILDDIR)/plugins $(VPINBALL_BUILDDIR)/scripts $(TARGET_DIR)/usr/bin/vpinball/
+	cp -r $(VPINBALL_BUILDDIR)/assets $(VPINBALL_BUILDDIR)/plugins $(VPINBALL_BUILDDIR)/scripts $(TARGET_DIR)/usr/bin/vpinball/
 	$(INSTALL) -D -m 0755 $(VPINBALL_PKGDIR)/batocera-vpx-scraper.py $(TARGET_DIR)/usr/bin/batocera-vpx-scraper
 	$(INSTALL) -D -m 0644 $(VPINBALL_PKGDIR)/vpinball.keys $(TARGET_DIR)/usr/share/evmapy/vpinball.keys
 endef

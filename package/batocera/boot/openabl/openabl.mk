@@ -64,7 +64,7 @@ OPENABL_ENV = $(TARGET_MAKE_ENV) PATH=$(@D)/bin:$(BR_PATH) \
 # Qualcomm's code is warning-clean only on upstream's older clang.
 define OPENABL_APPLY_ABL_PATCH
 	$(APPLY_PATCHES) $(@D)/build/edk2 $(@D)/Abl openabl.patch
-	cp -R $(@D)/Abl/QcomModulePkg/. $(@D)/build/edk2/QcomModulePkg/
+	cp -r $(@D)/Abl/QcomModulePkg/. $(@D)/build/edk2/QcomModulePkg/
 	$(SED) 's/^\(DEFINE CLANG35_WARNING_OVERRIDES *=[^\r]*\)/\1 -Wno-error/' \
 		$(@D)/build/edk2/BaseTools/Conf/tools_def.template
 endef

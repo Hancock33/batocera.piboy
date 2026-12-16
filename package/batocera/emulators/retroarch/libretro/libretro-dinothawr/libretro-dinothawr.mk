@@ -20,7 +20,7 @@ endef
 define LIBRETRO_DINOTHAWR_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/dinothawr_libretro.so $(TARGET_DIR)/usr/lib/libretro/dinothawr_libretro.so
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/dinothawr/dinothawr
-	cp -R $(@D)/dinothawr/* $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/dinothawr/dinothawr
+	cp -r $(@D)/dinothawr/* $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/dinothawr/dinothawr
 endef
 
 $(eval $(generic-package))

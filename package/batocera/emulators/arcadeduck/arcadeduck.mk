@@ -49,9 +49,9 @@ ARCADEDUCK_BUILD_ENV += ARCADEDUCK_CI_BUILD=420
 define ARCADEDUCK_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/arcadeduck
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/arcadeduck-qt $(TARGET_DIR)/usr/bin/arcadeduck/arcadeduck-qt
-	cp -R $(@D)/buildroot-build/bin/resources $(TARGET_DIR)/usr/bin/arcadeduck/
+	cp -r $(@D)/buildroot-build/bin/resources $(TARGET_DIR)/usr/bin/arcadeduck/
 	if [ -d $(@D)/buildroot-build/bin/translations ]; then \
-		cp -R $(@D)/buildroot-build/bin/translations $(TARGET_DIR)/usr/bin/arcadeduck/; \
+		cp -r $(@D)/buildroot-build/bin/translations $(TARGET_DIR)/usr/bin/arcadeduck/; \
 	fi
 	rm -f $(TARGET_DIR)/usr/bin/arcadeduck/resources/gamecontrollerdb.txt
 endef

@@ -17,15 +17,15 @@ MALI_G52_PROVIDES = libegl libgbm libgles libmali
 
 define MALI_G52_INSTALL_STAGING_CMDS
 	$(INSTALL) -d $(STAGING_DIR)/usr/lib/pkgconfig
-	cp -R $(@D)/etc/* $(STAGING_DIR)/etc/
-	cp -R $(@D)/usr/include/* $(STAGING_DIR)/usr/include/
-	cp -R $(@D)/usr/lib/aarch64-linux-gnu/* $(STAGING_DIR)/usr/lib/
+	cp -r $(@D)/etc/* $(STAGING_DIR)/etc/
+	cp -r $(@D)/usr/include/* $(STAGING_DIR)/usr/include/
+	cp -r $(@D)/usr/lib/aarch64-linux-gnu/* $(STAGING_DIR)/usr/lib/
 endef
 
 define MALI_G52_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/lib/pkgconfig
-	cp -R $(@D)/etc/* $(TARGET_DIR)/etc/
-	cp -R $(@D)/usr/lib/aarch64-linux-gnu/* $(TARGET_DIR)/usr/lib/
+	cp -r $(@D)/etc/* $(TARGET_DIR)/etc/
+	cp -r $(@D)/usr/lib/aarch64-linux-gnu/* $(TARGET_DIR)/usr/lib/
 endef
 
 #MALI_G52_GPU = bifrost-g52

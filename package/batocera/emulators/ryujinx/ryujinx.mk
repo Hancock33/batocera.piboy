@@ -31,7 +31,7 @@ endef
 define RYUJINX_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/ryujinx
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/ryujinx
-	cp -avr $(@D)/publish/* $(TARGET_DIR)/usr/bin/ryujinx
+	cp -a $(@D)/publish/* $(TARGET_DIR)/usr/bin/ryujinx
 	rm -rf   $(TARGET_DIR)/usr/bin/ryujinx/{libSDL3.so,libav*,libglfw*}
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/mime $(@D)/publish/mime/Ryujinx.xml
 endef

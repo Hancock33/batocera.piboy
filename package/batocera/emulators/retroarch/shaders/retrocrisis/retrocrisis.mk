@@ -19,7 +19,7 @@ define RETROCRISIS_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/share/batocera/shaders/retrocrisis
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders
 	#cp -ar $(@D)/shaders/shaders_slang/retro* $(TARGET_DIR)/usr/share/batocera/shaders/retrocrisis
-	cp -ar $(@D)/retro* $(TARGET_DIR)/usr/share/batocera/shaders/retrocrisis
+	cp -a $(@D)/retro* $(TARGET_DIR)/usr/share/batocera/shaders/retrocrisis
 endef
 
 $(eval $(generic-package))

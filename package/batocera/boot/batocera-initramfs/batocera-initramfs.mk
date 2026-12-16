@@ -56,7 +56,7 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_JH7110),y)
 define BATOCERA_INITRAMFS_RISCV_EARLY_FIRMWARE
 	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)
-	cp -R $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/starfive/jh7110/initrd/* $(BATOCERA_INITRAMFS_ROOT)/
+	cp -r $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/starfive/jh7110/initrd/* $(BATOCERA_INITRAMFS_ROOT)/
 endef
 BATOCERA_INITRAMFS_PRE_INSTALL_IMAGES_HOOKS += BATOCERA_INITRAMFS_RISCV_EARLY_FIRMWARE
 endif
@@ -95,7 +95,7 @@ ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8250),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SM8250_EARLY_FIRMWARE
 	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/
-	cp -R $(ALLLINUXFIRMWARES_DIR)/qcom/sm8250/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/
+	cp -r $(ALLLINUXFIRMWARES_DIR)/qcom/sm8250/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/
 	mv $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/Thundercomm/RB5/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/
 	rm -rf $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/Thundercomm
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/a650_sqe.fw $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
@@ -110,7 +110,7 @@ define BATOCERA_INITRAMFS_SM8550_EARLY_FIRMWARE
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/sm8550/*         $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8550/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/a740_sqe.fw      $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/gmu_gen70200.bin $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
-	cp -R $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/qualcomm/sm8550/fsoverlay/lib/firmware/qcom/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
+	cp -r $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/qualcomm/sm8550/fsoverlay/lib/firmware/qcom/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 endef
 BATOCERA_INITRAMFS_PRE_INSTALL_IMAGES_HOOKS += BATOCERA_INITRAMFS_SM8550_EARLY_FIRMWARE
 endif
@@ -119,10 +119,10 @@ ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8650),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SM8650_EARLY_FIRMWARE
 	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8650/
-	cp -R $(ALLLINUXFIRMWARES_DIR)/qcom/sm8650/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8650/
+	cp -r $(ALLLINUXFIRMWARES_DIR)/qcom/sm8650/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8650/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/gen70900_* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/gmu_gen70900.bin $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
-	cp -R $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/qualcomm/sm8650/fsoverlay/lib/firmware/qcom/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
+	cp -r $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/qualcomm/sm8650/fsoverlay/lib/firmware/qcom/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 endef
 BATOCERA_INITRAMFS_PRE_INSTALL_IMAGES_HOOKS += BATOCERA_INITRAMFS_SM8650_EARLY_FIRMWARE
 endif
@@ -143,7 +143,7 @@ define BATOCERA_INITRAMFS_H700_EARLY_FIRMWARE
 	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/rtw88
 	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/panels
 	cp $(ALLLINUXFIRMWARES_DIR)/rtw88/rtw8821c_fw.bin $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/rtw88/
-	cp -R $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/allwinner/h700/fsoverlay/lib/firmware/panels/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/panels
+	cp -r $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/allwinner/h700/fsoverlay/lib/firmware/panels/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/panels
 endef
 BATOCERA_INITRAMFS_PRE_INSTALL_IMAGES_HOOKS += BATOCERA_INITRAMFS_H700_EARLY_FIRMWARE
 endif

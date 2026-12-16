@@ -33,7 +33,7 @@ endif
 
 define EKA2L1_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/eka2l1
-	cp -R $(@D)/buildroot-build/bin/* $(TARGET_DIR)/usr/bin/eka2l1/
+	cp -r $(@D)/buildroot-build/bin/* $(TARGET_DIR)/usr/bin/eka2l1/
 	$(INSTALL) -D -m 0644 $(EKA2L1_PKGDIR)/batocera-pad.keys $(TARGET_DIR)/usr/bin/eka2l1/batocera-pad.keys
 endef
 

@@ -31,7 +31,7 @@ define APPLEWIN_INSTALL_TARGET_CMDS
 	# standalone core
 	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/sa2 $(TARGET_DIR)/usr/bin/applewin
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/applewin
-	cp -R $(@D)/resource/* $(TARGET_DIR)/usr/share/applewin/
+	cp -r $(@D)/resource/* $(TARGET_DIR)/usr/share/applewin/
 	rm -f $(TARGET_DIR)/usr/share/applewin/resource.h
 endef
 

@@ -19,7 +19,7 @@ endif
 
 define BATOCERA_SHADERS_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/bezel/Mega_Bezel/Presets
-	cp -R $(BATOCERA_SHADERS_PKGDIR)/presets-batocera/* $(TARGET_DIR)/usr/share/batocera/shaders/bezel/Mega_Bezel/Presets
+	cp -r $(BATOCERA_SHADERS_PKGDIR)/presets-batocera/* $(TARGET_DIR)/usr/share/batocera/shaders/bezel/Mega_Bezel/Presets
 
 	# general
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/configs

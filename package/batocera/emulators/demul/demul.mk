@@ -20,7 +20,7 @@ endef
 define DEMUL_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/demul
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/demul
-	cp -av $(@D)/* $(TARGET_DIR)/usr/bin/demul
+	cp -a $(@D)/* $(TARGET_DIR)/usr/bin/demul
 
 	# copy evmapy configs
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(DEMUL_PKGDIR)/*.keys

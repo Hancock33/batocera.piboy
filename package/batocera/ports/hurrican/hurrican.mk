@@ -20,8 +20,8 @@ HURRICAN_CONF_OPTS += -DRENDERER=GLES2
 define HURRICAN_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/hurrican/
 	$(INSTALL) -m 0755 -D $(@D)/Hurrican/buildroot-build/hurrican $(TARGET_DIR)/usr/bin/hurrican
-	cp -avr $(@D)/Hurrican/data $(TARGET_DIR)/usr/share/hurrican/
-	cp -avr $(@D)/Hurrican/lang $(TARGET_DIR)/usr/share/hurrican/
+	cp -a $(@D)/Hurrican/data $(TARGET_DIR)/usr/share/hurrican/
+	cp -a $(@D)/Hurrican/lang $(TARGET_DIR)/usr/share/hurrican/
 	rm -rf $(TARGET_DIR)/usr/share/hurrican/data/textures/pvr
 	# install media
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/hurrican

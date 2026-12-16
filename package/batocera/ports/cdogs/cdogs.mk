@@ -30,12 +30,12 @@ define CDOGS_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/cdogs
 	rm -rf $(TARGET_DIR)/usr/share/cdogs
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/cdogs
-	cp -pa $(@D)/data	  $(TARGET_DIR)/usr/share/cdogs
-	cp -pa $(@D)/dogfights $(TARGET_DIR)/usr/share/cdogs
-	cp -pa $(@D)/graphics  $(TARGET_DIR)/usr/share/cdogs
-	cp -pa $(@D)/missions  $(TARGET_DIR)/usr/share/cdogs
-	cp -pa $(@D)/music	 $(TARGET_DIR)/usr/share/cdogs
-	cp -pa $(@D)/sounds	$(TARGET_DIR)/usr/share/cdogs
+	cp -a $(@D)/data	  $(TARGET_DIR)/usr/share/cdogs
+	cp -a $(@D)/dogfights $(TARGET_DIR)/usr/share/cdogs
+	cp -a $(@D)/graphics  $(TARGET_DIR)/usr/share/cdogs
+	cp -a $(@D)/missions  $(TARGET_DIR)/usr/share/cdogs
+	cp -a $(@D)/music	 $(TARGET_DIR)/usr/share/cdogs
+	cp -a $(@D)/sounds	$(TARGET_DIR)/usr/share/cdogs
 	cp -a  $(CDOGS_PKGDIR)/media/*	$(TARGET_DIR)/usr/share/emulationstation/ports/cdogs/
 endef
 

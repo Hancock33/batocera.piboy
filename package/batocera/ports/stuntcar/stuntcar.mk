@@ -15,9 +15,9 @@ STUNTCAR_CONF_OPTS += -DSTUNT_SDL2=ON
 define STUNTCAR_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/stuntcar
 	$(INSTALL) -m 0754 -D $(@D)/stuntcarracer $(TARGET_DIR)/usr/share/stuntcar/stuntcar
-	cp -av $(@D)/Bitmap $(TARGET_DIR)/usr/share/stuntcar/
-	cp -av $(@D)/Sounds $(TARGET_DIR)/usr/share/stuntcar/
-	cp -av $(@D)/Tracks $(TARGET_DIR)/usr/share/stuntcar/
+	cp -a $(@D)/Bitmap $(TARGET_DIR)/usr/share/stuntcar/
+	cp -a $(@D)/Sounds $(TARGET_DIR)/usr/share/stuntcar/
+	cp -a $(@D)/Tracks $(TARGET_DIR)/usr/share/stuntcar/
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/stuntcar $(@D)/DejaVuSans-Bold.ttf
 	# install media
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/stuntcar

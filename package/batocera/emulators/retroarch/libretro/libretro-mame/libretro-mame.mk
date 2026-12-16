@@ -26,7 +26,7 @@ define LIBRETRO_MAME_INSTALL_TARGET_CMDS
 
 	# Copy coin drop and coin limit plugins
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/mame/
-	cp -R -u $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/coindrop $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/coinlimit $(TARGET_DIR)/usr/bin/mame/plugins
+	cp -ru $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/coindrop $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/coinlimit $(TARGET_DIR)/usr/bin/mame/plugins
 endef
 
 $(eval $(generic-package))

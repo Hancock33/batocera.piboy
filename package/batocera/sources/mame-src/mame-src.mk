@@ -124,7 +124,7 @@ define MAME_SRC_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 -D -t $(MAME_SRC_DIST_DIR)/usr/bin/mame $(@D)/mame $(addprefix $(@D)/,$(MAME_SRC_TOOLS))
 	$(HOST_DIR)/bin/llvm-strip $(addprefix $(MAME_SRC_DIST_DIR)/usr/bin/mame/,mame $(MAME_SRC_TOOLS))
 	cp $(@D)/{COPYING,README.md,uismall.bdf} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/{artwork,bgfx,hash,hlsl,ini,keymaps,language,plugins,roms,samples,web} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
+	cp -r $(@D)/{artwork,bgfx,hash,hlsl,ini,keymaps,language,plugins,roms,samples,web} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
 
 	# Delete .po translation files
 	find $(MAME_SRC_DIST_DIR)/usr/bin/mame/language -name "*.po" -type f -delete
