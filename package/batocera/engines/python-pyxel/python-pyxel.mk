@@ -3,8 +3,8 @@
 # python-pyxel
 #
 ################################################################################
-# Version: Commits on Dec 14, 2026
-PYTHON_PYXEL_VERSION = v3.0.7
+# Version: Commits on Dec 16, 2026
+PYTHON_PYXEL_VERSION = v3.0.8
 PYTHON_PYXEL_SITE = $(call github,kitao,pyxel,$(PYTHON_PYXEL_VERSION))
 PYTHON_PYXEL_LICENSE = MIT
 PYTHON_PYXEL_DEPENDENCIES = evmapy sdl2

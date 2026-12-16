@@ -3,8 +3,8 @@
 # stuntcar
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-STUNTCAR_VERSION = 8ce9b34178495829eacd4df5e0375843b507dcee
+# Version: Commits on Dec 16, 2026
+STUNTCAR_VERSION = d900f5e38f19975341279497bc1b7481f4b7693f
 STUNTCAR_SITE = $(call github,ptitSeb,stuntcarremake,$(STUNTCAR_VERSION))
 STUNTCAR_LICENSE = GPL-2.0
 STUNTCAR_DEPENDENCIES = openal sdl2 sdl2_mixer sdl2_ttf

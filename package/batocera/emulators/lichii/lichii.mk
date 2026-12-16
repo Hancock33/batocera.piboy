@@ -3,8 +3,8 @@
 # lichii
 #
 ################################################################################
-# Version: Commits on Dec 15, 2026
-LICHII_VERSION = 75f858962d44e4ca6874b39ed042bdfec8e8a637
+# Version: Commits on Dec 16, 2026
+LICHII_VERSION = c3a83ebd27b3b6129df3b5824beb6f8170e3eb03
 LICHII_SITE = https://github.com/zortos293/Lichii.git
 LICHII_SITE_METHOD = git
 LICHII_LICENSE = GPL-3.0+

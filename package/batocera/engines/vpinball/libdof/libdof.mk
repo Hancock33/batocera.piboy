@@ -3,8 +3,8 @@
 # libdof
 #
 ################################################################################
-# Version: Commits on Dec 10, 2026
-LIBDOF_VERSION = cecb98b5248e511cece8a14d0a825ec0b66369c7
+# Version: Commits on Dec 14, 2026
+LIBDOF_VERSION = c4db107afe9912a3c79169620a7758b2113de8dd
 LIBDOF_SITE = $(call github,jsm174,libdof,$(LIBDOF_VERSION))
 LIBDOF_LICENSE = BSD-3-Clause
 LIBDOF_LICENSE_FILES = LICENSE

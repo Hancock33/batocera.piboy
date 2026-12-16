@@ -3,8 +3,8 @@
 # rpi-eeprom
 #
 ################################################################################
-# Version: Commits on Dec 15, 2026
-RPI_EEPROM_VERSION = 01cbc9fa3889bcfdd2ec934a283d87c7b2813c54
+# Version: Commits on Dec 16, 2026
+RPI_EEPROM_VERSION = 21f50c3f080d2429ecb0d29f5a428ebb6c234dc8
 RPI_EEPROM_SITE = $(call github,raspberrypi,rpi-eeprom,$(RPI_EEPROM_VERSION))
 RPI_EEPROM_LICENSE = BSD-3-Clause
 RPI_EEPROM_DEPENDENCIES = rpi-utils

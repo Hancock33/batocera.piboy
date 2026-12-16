@@ -3,8 +3,8 @@
 # spirv-reflect
 #
 ################################################################################
-# Version: Commits on Sept 14, 2026
-SPIRV_REFLECT_VERSION = vulkan-sdk-1.4.363.0
+# Version: Commits on Dec 04, 2026
+SPIRV_REFLECT_VERSION = vulkan-sdk-1.4.370.0
 SPIRV_REFLECT_SITE = $(call github,KhronosGroup,SPIRV-Reflect,$(SPIRV_REFLECT_VERSION))
 SPIRV_REFLECT_LICENSE = Apache-2.0
 SPIRV_REFLECT_LICENSE_FILES = LICENSE
