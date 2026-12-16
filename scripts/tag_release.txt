@@ -22,6 +22,7 @@ ecm.mk
 firmware-radxa.mk
 flatpak.mk
 fsuae.mk
+glslang.mk
 gtk-layer-shell.mk
 hcl.mk
 ikemen.mk
@@ -81,6 +82,7 @@ sf_rpi_status.mk
 shaderc.mk
 shadps4.mk
 sonic3-air.mk
+spirv-cross.mk
 spirv-llvm-translator.mk
 spirv-reflect.mk
 swh-plugins.mk
@@ -91,6 +93,8 @@ trx.mk
 vice.mk
 vkquake.mk
 vkquake2.mk
+vulkan-utility-libraries.mk
+vulkan-validationlayers.mk
 wine-custom.mk
 wine-mono.mk
 x86-64-level.mk

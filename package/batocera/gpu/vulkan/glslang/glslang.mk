@@ -3,8 +3,8 @@
 # glslang
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-GLSLANG_VERSION = 16.7.0
+# Version: Commits on Dec 01, 2026
+GLSLANG_VERSION = vulkan-sdk-1.4.370.0
 GLSLANG_SITE = $(call github,KhronosGroup,glslang,$(GLSLANG_VERSION))
 GLSLANG_LICENSE = BSD-3-Clause, BSD-2-Clause, MIT, Apache-2.0, GPL-3.0+ with Bison exception
 GLSLANG_LICENSE_FILES = LICENSE.txt
