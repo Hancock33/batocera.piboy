@@ -43,7 +43,7 @@ endef
 define LIBRETRO_CRAFT_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/craft_libretro.so $(TARGET_DIR)/usr/lib/libretro/craft_libretro.so
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/craft
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/craft
 	cp -a  $(LIBRETRO_CRAFT_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/craft/
 endef
 

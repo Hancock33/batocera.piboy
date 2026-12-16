@@ -54,8 +54,8 @@ endef
 
 define LIBRETRO_MAME_SRC_INSTALL_TARGET_CMDS
 	rm -rf $(LIBRETRO_MAME_SRC_DIST_DIR)
-	mkdir -p $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro
-	mkdir -p $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame
+	$(INSTALL) -d $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro
+	$(INSTALL) -d $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame
 	$(INSTALL) -D $(@D)/mame_libretro.so $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro/mame_libretro.so
 	$(HOST_DIR)/bin/llvm-strip $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro/mame_libretro.so
 	cp -R $(@D)/hash $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame/

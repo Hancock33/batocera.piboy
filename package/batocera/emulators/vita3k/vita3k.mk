@@ -34,7 +34,7 @@ VITA3K_CONF_OPTS += -DXXH_X86DISPATCH_ALLOW_AVX=OFF
 endif
 
 define VITA3K_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/vita3k/
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/vita3k/
 	cp -R $(@D)/buildroot-build/bin/* $(TARGET_DIR)/usr/bin/vita3k/
 endef
 

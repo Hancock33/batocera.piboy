@@ -22,26 +22,26 @@ BATOCERA_SYSTEM_BUILD_ID =
 endif
 define BATOCERA_SYSTEM_INSTALL_TARGET_CMDS
 	# version/arch
-	mkdir -p $(TARGET_DIR)/usr/share/batocera
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera
 	echo -n "$(BATOCERA_ARCH)" > $(TARGET_DIR)/usr/share/batocera/batocera.arch
 	echo $(BATOCERA_SYSTEM_VERSION)$(BATOCERA_SYSTEM_BUILD_ID) $(BATOCERA_SYSTEM_DATE_TIME) > $(TARGET_DIR)/usr/share/batocera/batocera.version
 
 	# datainit
 	$(INSTALL) -D -m 0644 $(BATOCERA_SYSTEM_PKGDIR)/batocera.conf $(TARGET_DIR)/usr/share/batocera/datainit/system/batocera.conf
 	# sysconfigs (default batocera.conf for boards)
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/sysconfigs
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/sysconfigs
 	if test -d $(BATOCERA_SYSTEM_PKGDIR)/sysconfigs/$(BATOCERA_ARCH); then \
 		cp -pr $(BATOCERA_SYSTEM_PKGDIR)/sysconfigs/$(BATOCERA_ARCH)/* \
 			$(TARGET_DIR)/usr/share/batocera/sysconfigs; \
 	fi
 
 	# mounts
-	mkdir -p $(TARGET_DIR)/boot $(TARGET_DIR)/overlay $(TARGET_DIR)/userdata
+	$(INSTALL) -d $(TARGET_DIR)/boot $(TARGET_DIR)/overlay $(TARGET_DIR)/userdata
 
 	# variables
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/etc/profile.d $(BATOCERA_SYSTEM_PKGDIR)/xdg.sh $(BATOCERA_SYSTEM_PKGDIR)/dbus.sh
 	# list of modules that doesnt like suspend
-	mkdir -p $(TARGET_DIR)/etc/pm/config.d
+	$(INSTALL) -d $(TARGET_DIR)/etc/pm/config.d
 	echo 'SUSPEND_MODULES="rtw88_8822ce"' > $(TARGET_DIR)/etc/pm/config.d/config
 endef
 

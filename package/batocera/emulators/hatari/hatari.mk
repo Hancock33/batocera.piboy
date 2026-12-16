@@ -14,7 +14,7 @@ HATARI_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 
 define HATARI_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 -D $(@D)/src/hatari $(TARGET_DIR)/usr/bin/hatari
-	mkdir -p $(TARGET_DIR)/usr/share/hatari
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/hatari
 endef
 
 $(eval $(cmake-package))

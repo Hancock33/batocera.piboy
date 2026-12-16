@@ -131,7 +131,7 @@ define BATOCERA_SPLASH_ANNOTATE
 endef
 
 define BATOCERA_SPLASH_INSTALL_IMAGE
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/splash
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/splash
 	$(call BATOCERA_SPLASH_ANNOTATE,logo.png,30,+50+1020,logo-version.png)
 endef
 

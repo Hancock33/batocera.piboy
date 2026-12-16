@@ -32,7 +32,7 @@ MAME_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/mame/
 
 define MAME_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/mame
-	mkdir -p $(TARGET_DIR)/usr/bin/mame
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/mame
 	tar -xf $(DL_DIR)/$(MAME_DL_SUBDIR)/$(MAME_SOURCE) -C $(TARGET_DIR)
 
 	# Copy extra bgfx shaders
@@ -49,7 +49,7 @@ define MAME_INSTALL_TARGET_CMDS
 	cp -R $(MAME_PKGDIR)/history			$(TARGET_DIR)/usr/bin/mame/
 
 	# Copy user -autoboot_command overrides (batocera.linux/batocera.linux#11706)
-	mkdir -p $(MAME_CONF_INIT)/autoload
+	$(INSTALL) -d $(MAME_CONF_INIT)/autoload
 	cp -R $(MAME_PKGDIR)/autoload			$(MAME_CONF_INIT)
 endef
 

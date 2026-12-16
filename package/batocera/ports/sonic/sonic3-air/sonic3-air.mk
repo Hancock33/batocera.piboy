@@ -22,7 +22,7 @@ SONIC3_AIR_CONF_OPTS += -DUSE_DISCORD=OFF
 
 define SONIC3_AIR_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/sonic3-air
-	mkdir -p $(TARGET_DIR)/usr/bin/sonic3-air
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/sonic3-air
 	# copy binary
 	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin/sonic3-air $(@D)/Oxygen/sonic3air/sonic3air_linux
 	# copy config files
@@ -34,7 +34,7 @@ define SONIC3_AIR_INSTALL_TARGET_CMDS
 	cp -r $(@D)/Oxygen/sonic3air/saves $(TARGET_DIR)/usr/bin/sonic3-air
 	# engine data, found by the game as ../oxygenengine relative to the binary
 	rm -rf $(TARGET_DIR)/usr/bin/oxygenengine
-	mkdir -p $(TARGET_DIR)/usr/bin/oxygenengine
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/oxygenengine
 	cp -r $(@D)/Oxygen/oxygenengine/data $(TARGET_DIR)/usr/bin/oxygenengine
 endef
 

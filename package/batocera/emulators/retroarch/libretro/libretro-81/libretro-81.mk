@@ -27,7 +27,7 @@ define LIBRETRO_81_BUILD_CMDS
 endef
 
 define LIBRETRO_81_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/evmapy
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/evmapy
 	$(INSTALL) -D $(@D)/81_libretro.so $(TARGET_DIR)/usr/lib/libretro/81_libretro.so
 	$(INSTALL) -D -t $(TARGET_DIR)/usr/share/evmapy/ $(LIBRETRO_81_PKGDIR)/zx81.keys
 endef

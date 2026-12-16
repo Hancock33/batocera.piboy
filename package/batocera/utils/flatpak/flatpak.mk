@@ -52,7 +52,7 @@ endif
 
 define FLATPAK_INSTALL_SCRIPTS
 	$(INSTALL) -D -m 0755 $(FLATPAK_PKGDIR)/batocera-flatpak-update $(TARGET_DIR)/usr/bin/batocera-flatpak-update
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/hooks
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/hooks
 	ln -sf /usr/bin/batocera-flatpak-update $(TARGET_DIR)/usr/share/emulationstation/hooks/preupdate-gamelists-flatpak
 	ln -sf /usr/bin/batocera-steam-update   $(TARGET_DIR)/usr/share/emulationstation/hooks/preupdate-gamelists-steam
 endef

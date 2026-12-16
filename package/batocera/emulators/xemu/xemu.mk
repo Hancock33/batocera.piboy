@@ -44,7 +44,7 @@ endef
 
 define XEMU_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/build/qemu-system-i386 $(TARGET_DIR)/usr/bin/xemu
-	mkdir -p $(TARGET_DIR)/usr/share/xemu/data
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/xemu/data
 	cp $(@D)/data/* $(TARGET_DIR)/usr/share/xemu/data/
 	cp $(XEMU_DL_DIR)/xbox_hdd.qcow2 $(TARGET_DIR)/usr/share/xemu/data/
 endef

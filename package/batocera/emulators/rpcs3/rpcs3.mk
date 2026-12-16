@@ -73,7 +73,7 @@ endef
 
 # RPCS3 looks for its .qm files in Qt's TranslationsPath
 define RPCS3_INSTALL_TRANSLATIONS
-	mkdir -p $(TARGET_DIR)/usr/share/qt6/translations
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/qt6/translations
 	$(TAR) -xzf $(RPCS3_DL_DIR)/$(RPCS3_TRANSLATIONS_VERSION).tar.gz -C $(TARGET_DIR)/usr/share/qt6/translations --strip-components=2 --wildcards '*/qm/*.qm'
 endef
 

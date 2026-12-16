@@ -270,8 +270,8 @@ define NVIDIA580_LEGACY_DRIVER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xcb.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json
 	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xlib.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json
 
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia/X11
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia/X11
 	$(INSTALL) -D -m 0644 $(@D)/nvidia-drm-outputclass.conf $(TARGET_DIR)/usr/share/nvidia/X11/10-nvidia580-legacy-drm-outputclass.conf
 	$(INSTALL) -D -m 0644 $(@D)/nvidia-application-profiles-$(NVIDIA580_LEGACY_DRIVER_VERSION)-rc $(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA580_LEGACY_DRIVER_VERSION)-rc
 
@@ -285,7 +285,7 @@ endef
 
 ifeq ($(BR2_x86_64),y)
 define NVIDIA580_LEGACY_DRIVER_VULKANJSON_X86_64
-	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/vulkan/nvidia
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.x86_64.json
 	$(SED) s+'"library_path": "libGLX_nvidia'+'"library_path": "/usr/lib/libGLX_nvidia'+ \
 		$(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.x86_64.json
@@ -297,15 +297,15 @@ NVIDIA580_LEGACY_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA580_LEGACY_DRIVER_VUL
 endif
 ifeq ($(BR2_i686),y)
 define NVIDIA580_LEGACY_DRIVER_VULKANJSON_X86
-	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/vulkan/nvidia
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia580_legacy_icd.i686.json
 endef
 NVIDIA580_LEGACY_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA580_LEGACY_DRIVER_VULKANJSON_X86
 endif
 
 define NVIDIA580_LEGACY_DRIVER_RENAME_KERNEL_MODULES
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia/modules
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia/modules
 	# rename the kernel modules to avoid conflict
 	mv -f $(TARGET_DIR)/lib/modules/$(LINUX_VERSION_PROBED)/updates/nvidia.ko \
 		$(TARGET_DIR)/usr/share/nvidia/modules/nvidia580-legacy.ko

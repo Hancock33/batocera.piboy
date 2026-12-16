@@ -12,7 +12,7 @@ EVMAPY_LICENSE_FILES = LICENSE
 EVMAPY_SETUP_TYPE = setuptools
 
 define EVMAPY_INSTALL_SCRIPTS
-	mkdir -p $(TARGET_DIR)/usr/share/evmapy
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/evmapy
 	$(INSTALL) -D -m 0755 $(EVMAPY_PKGDIR)/batocera-evmapy $(TARGET_DIR)/usr/bin/batocera-evmapy
 endef
 

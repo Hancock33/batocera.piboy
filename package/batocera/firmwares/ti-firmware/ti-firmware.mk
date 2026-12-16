@@ -12,7 +12,7 @@ TI_FIRMWARE_DEPENDENCIES = alllinuxfirmwares
 TI_FIRMWARE_TARGET_CP_DIR = $(TARGET_DIR)/lib/firmware/ti/tas2781/
 
 define TI_FIRMWARE_INSTALL_TARGET_CMDS
-	mkdir -p $(TI_FIRMWARE_TARGET_CP_DIR)
+	$(INSTALL) -d $(TI_FIRMWARE_TARGET_CP_DIR)
 	cp -a $(TI_FIRMWARE_PKGDIR)/*.bin $(TI_FIRMWARE_TARGET_CP_DIR)
 	ln -sf /lib/firmware/ti/tas2781/TAS2XXX1EB30.bin $(TARGET_DIR)/lib/firmware/TAS2XXX1EB3.bin
 	ln -sf /lib/firmware/ti/tas2781/TAS2XXX1EB30.bin $(TARGET_DIR)/lib/firmware/TAS2XXX1EB30.bin

@@ -72,8 +72,8 @@ endef
 IORTCW_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/rtcw/main
 
 define IORTCW_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/rtcw
-	mkdir -p $(TARGET_DIR)/usr/bin/rtcw/main
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/rtcw
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/rtcw/main
 	# Single player
 	$(INSTALL) -D $(@D)/SP/build/release-linux-$(IORTCW_ARCH)/iowolfsp.$(IORTCW_ARCH)	$(TARGET_DIR)/usr/bin/rtcw/iowolfsp
 	$(INSTALL) -D $(@D)/SP/build/release-linux-$(IORTCW_ARCH)/main/*.so 				$(TARGET_DIR)/usr/bin/rtcw/main/

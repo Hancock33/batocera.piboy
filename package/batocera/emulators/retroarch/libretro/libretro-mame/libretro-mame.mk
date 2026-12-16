@@ -18,14 +18,14 @@ define LIBRETRO_MAME_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/lib/libretro/mame_libretro.so
 	tar -xf $(DL_DIR)/$(LIBRETRO_MAME_DL_SUBDIR)/$(LIBRETRO_MAME_SOURCE) -C $(TARGET_DIR)
 
-	mkdir -p $(TARGET_DIR)/usr/share/lr-mame
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/lr-mame
 	ln -sf /usr/bin/mame/hash $(TARGET_DIR)/usr/share/lr-mame/hash
 
-	mkdir -p $(TARGET_DIR)/usr/share/mame
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/mame
 	cp $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/blank.fmtowns $(TARGET_DIR)/usr/share/mame/blank.fmtowns
 
 	# Copy coin drop and coin limit plugins
-	mkdir -p $(TARGET_DIR)/usr/bin/mame/
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/mame/
 	cp -R -u $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/coindrop $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/coinlimit $(TARGET_DIR)/usr/bin/mame/plugins
 endef
 

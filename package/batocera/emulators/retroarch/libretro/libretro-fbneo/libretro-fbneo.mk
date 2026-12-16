@@ -51,7 +51,7 @@ define LIBRETRO_FBNEO_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/src/burner/libretro/fbneo_libretro.so $(TARGET_DIR)/usr/lib/libretro/fbneo_libretro.so
 
 	# Bios
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/fbneo/samples
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/fbneo/samples
 	$(INSTALL) -D $(@D)/metadata/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/fbneo
 
 	# Need to think of another way to use these files.

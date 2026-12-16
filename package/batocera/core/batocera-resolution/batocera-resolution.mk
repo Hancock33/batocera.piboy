@@ -37,7 +37,7 @@ endif
 
 ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
 define BATOCERA_RESOLUTION_INSTALL_XORG
-	mkdir -p $(TARGET_DIR)/etc/X11/xorg.conf.d
+	$(INSTALL) -d $(TARGET_DIR)/etc/X11/xorg.conf.d
 	cp -prn $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/x86/fsoverlay/etc/X11/xorg.conf.d/20-amdgpu.conf $(TARGET_DIR)/etc/X11/xorg.conf.d/20-amdgpu.conf
 endef
 BATOCERA_RESOLUTION_POST_INSTALL_TARGET_HOOKS += BATOCERA_RESOLUTION_INSTALL_XORG

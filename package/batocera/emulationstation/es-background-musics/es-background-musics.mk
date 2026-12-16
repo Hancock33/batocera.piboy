@@ -11,7 +11,7 @@ ES_BACKGROUND_MUSICS_DEPENDENCIES = freedroid
 
 define ES_BACKGROUND_MUSICS_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/share/batocera/music
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/music
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/music
 	#cp -R $(ES_BACKGROUND_MUSICS_PKGDIR)/music/* $(TARGET_DIR)/usr/share/batocera/music/
 	cd $(TARGET_DIR)/usr/share/freedroid/sound && \
 	for f in *.mod; do \

@@ -27,7 +27,7 @@ endif
 
 define DOSBOX_STAGING_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/dosbox-staging $(TARGET_DIR)/usr/bin/dosbox-staging
-	mkdir -p $(TARGET_DIR)/usr/share/dosbox-staging
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/dosbox-staging
 	rsync -a --exclude='meson.build' --exclude='.git*' $(@D)/resources/ $(TARGET_DIR)/usr/share/dosbox-staging/
 endef
 

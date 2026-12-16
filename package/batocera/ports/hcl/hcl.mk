@@ -15,11 +15,11 @@ HCL_SUPPORTS_IN_SOURCE_BUILD = NO
 HCL_CONF_OPTS += -DUSE_SDL2=ON
 
 define HCL_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/hcl
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/hcl
 	cp -pvr $(@D)/data $(TARGET_DIR)/usr/share/hcl/
 	$(INSTALL) -m 0754 -D $(@D)/buildroot-build/hcl $(TARGET_DIR)/usr/bin/hcl
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/hcl
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/hcl
 	cp -a  $(HCL_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/hcl/
 endef
 

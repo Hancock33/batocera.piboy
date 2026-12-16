@@ -24,7 +24,7 @@ CANNONBALL_CONF_OPTS += -DTARGET=$(CANNONBALL_TARGET)
 
 define CANNONBALL_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 -D $(@D)/cmake/buildroot-build/cannonball $(TARGET_DIR)/usr/bin/cannonball
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/cannonball/res
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/cannonball/res
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/cannonball $(@D)/cmake/buildroot-build/res/tilemap.bin $(@D)/cmake/buildroot-build/res/tilepatch.bin
 	$(INSTALL) -m 0644 -D $(@D)/cmake/buildroot-build/config.xml $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/cannonball/config_help.txt
 endef

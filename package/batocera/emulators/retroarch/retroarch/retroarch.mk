@@ -170,11 +170,11 @@ endef
 define RETROARCH_INSTALL_TARGET_CMDS
 	$(MAKE) CXX="$(TARGET_CXX)" -C $(@D) DESTDIR=$(TARGET_DIR) install
 
-	mkdir -p $(TARGET_DIR)/usr/share/video_filters
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/video_filters
 	cp $(@D)/gfx/video_filters/*.so $(TARGET_DIR)/usr/share/video_filters
 	cp $(@D)/gfx/video_filters/*.filt $(TARGET_DIR)/usr/share/video_filters
 
-	mkdir -p $(TARGET_DIR)/usr/share/audio_filters
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/audio_filters
 	cp $(@D)/libretro-common/audio/dsp_filters/*.so $(TARGET_DIR)/usr/share/audio_filters
 	cp $(@D)/libretro-common/audio/dsp_filters/*.dsp $(TARGET_DIR)/usr/share/audio_filters
 endef

@@ -36,7 +36,7 @@ endif
 
 # default saves for model2/ and model3/
 define KEISHO_INSTALL_NVRAM
-	mkdir -p $(TARGET_DIR)/usr/share/keisho/nvram
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/keisho/nvram
 	$(TAR) -xJf $(KEISHO_PKGDIR)/nvram.tar.xz -C $(TARGET_DIR)/usr/share/keisho/nvram
 endef
 

@@ -11,7 +11,7 @@ DOLPHINCROSSHAIRSPACK_LICENSE_FILES = LICENSE
 
 define DOLPHINCROSSHAIRSPACK_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/share/DolphinCrosshairsPack
-	mkdir -p $(TARGET_DIR)/usr/share/DolphinCrosshairsPack
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/DolphinCrosshairsPack
 	cp -a $(@D)/Crosshair*/Load/Textures/* $(TARGET_DIR)/usr/share/DolphinCrosshairsPack
 endef
 

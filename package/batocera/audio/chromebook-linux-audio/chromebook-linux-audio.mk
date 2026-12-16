@@ -14,7 +14,7 @@ CHROMEBOOK_LINUX_AUDIO_DEPENDENCIES += alllinuxfirmwares alsa-ucm-conf alsa-util
 
 define CHROMEBOOK_LINUX_AUDIO_INSTALL_TARGET_CMDS
 	# AMD firmware
-	mkdir -p $(TARGET_DIR)/lib/firmware/amd/sof/community $(TARGET_DIR)/lib/firmware/amd/sof-tplg
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/amd/sof/community $(TARGET_DIR)/lib/firmware/amd/sof-tplg
 	rsync -a $(@D)/blobs/mdn/fw $(TARGET_DIR)/lib/firmware/amd/sof/community
 	rsync -a $(@D)/blobs/mdn/tplg $(TARGET_DIR)/lib/firmware/amd/sof-tplg
 	# Wireplumber configs

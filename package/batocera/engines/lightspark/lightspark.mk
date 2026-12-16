@@ -38,7 +38,7 @@ LIGHTSPARK_DEPENDENCIES += libgles
 endif
 define LIGHTSPARK_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/$(LIGHTSPARK_ARCH)/Release/bin/lightspark $(TARGET_DIR)/usr/bin/lightspark
-	mkdir -p $(TARGET_DIR)/usr/lib
+	$(INSTALL) -d $(TARGET_DIR)/usr/lib
 	cp -pr $(@D)/buildroot-build/$(LIGHTSPARK_ARCH)/Release/lib/* $(TARGET_DIR)/usr/lib/
 endef
 

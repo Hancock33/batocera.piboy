@@ -11,7 +11,7 @@ LIBRETRO_CORE_INFO_LICENSE = MIT
 LIBRETRO_CORE_INFO_TARGET = $(TARGET_DIR)/usr/share/libretro/info
 
 define LIBRETRO_CORE_INFO_INSTALL_TARGET_CMDS
-	mkdir -p $(LIBRETRO_CORE_INFO_TARGET)
+	$(INSTALL) -d $(LIBRETRO_CORE_INFO_TARGET)
 	cp $(@D)/dist/info/*.info $(LIBRETRO_CORE_INFO_TARGET)
 	# batocera core names
 	mv $(LIBRETRO_CORE_INFO_TARGET)/bsnes_hd_beta_libretro.info $(LIBRETRO_CORE_INFO_TARGET)/bsnes_hd_libretro.info

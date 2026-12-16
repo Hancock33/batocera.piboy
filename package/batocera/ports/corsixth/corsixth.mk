@@ -17,7 +17,7 @@ CORSIXTH_CONF_OPTS += -DWITH_LUAJIT=OFF
 CORSIXTH_CONF_OPTS += -DWITH_UPDATE_CHECK=OFF
 
 define CORSIXTH_INSTALL_EVMAPY
-	mkdir -p $(TARGET_DIR)/usr/share/corsix-th
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/corsix-th
 	ln -sf /usr/lib/lua/lfs.so $(TARGET_DIR)/usr/share/corsix-th
 	ln -sf /usr/lib/lua/lpeg.so $(TARGET_DIR)/usr/share/corsix-th
 	# evmap config

@@ -13,14 +13,14 @@ SDLPOP_EMULATOR_INFO = sdlpop.emulator.yml
 SDLPOP_SUBDIR = src
 
 define SDLPOP_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/SDLPoP
-	mkdir -p $(TARGET_DIR)/usr/share/SDLPoP/cfg
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/SDLPoP
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/SDLPoP/cfg
 	$(INSTALL) -m 0755 $(@D)/prince -D $(TARGET_DIR)/usr/bin/SDLPoP
 	$(INSTALL) -m 0644 -D $(@D)/SDLPoP.ini $(TARGET_DIR)/usr/share/SDLPoP/cfg/SDLPoP.ini
 	echo "# Blank cfg file for advanced configuration" > $(TARGET_DIR)/usr/share/SDLPoP/cfg/SDLPoP.cfg
 	cp -pr $(@D)/data $(TARGET_DIR)/usr/share/SDLPoP/
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/sdlpop
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/sdlpop
 	cp -a  $(SDLPOP_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/sdlpop/
 endef
 

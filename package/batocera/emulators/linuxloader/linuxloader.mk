@@ -37,7 +37,7 @@ LINUXLOADER_POST_PATCH_HOOKS += LINUXLOADER_FIX_CMAKELISTS
 LINUXLOADER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC) -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
 
 define LINUXLOADER_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/linuxloader/extralibs
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/linuxloader/extralibs
 
 	# Main binaries & libraries built by CMake
 	cp -fv $(LINUXLOADER_BUILDDIR)/linuxloader $(TARGET_DIR)/usr/bin/linuxloader/

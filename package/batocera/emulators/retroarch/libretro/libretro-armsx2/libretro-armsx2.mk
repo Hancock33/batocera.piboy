@@ -66,7 +66,7 @@ LIBRETRO_ARMSX2_CONF_OPTS += -DUSE_VULKAN=OFF
 endif
 
 define LIBRETRO_ARMSX2_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
 	$(INSTALL) -D $(@D)/buildroot-build/bin/armsx2_libretro.so $(TARGET_DIR)/usr/lib/libretro/armsx2_libretro.so
 	$(INSTALL) -D $(@D)/armsx2_libretro.info $(TARGET_DIR)/usr/share/libretro/info/armsx2_libretro.info
 	cp -pr $(@D)/bin/resources $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
@@ -74,7 +74,7 @@ endef
 
 LIBRETRO_ARMSX2_POST_INSTALL_TARGET_HOOKS += LIBRETRO_ARMSX2_PATCHES
 define LIBRETRO_ARMSX2_PATCHES
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
 	curl -L https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip
 endef
 

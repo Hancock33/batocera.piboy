@@ -117,8 +117,8 @@ endef
 
 define MAME_SRC_INSTALL_TARGET_CMDS
 	rm -rf $(MAME_SRC_DIST_DIR)
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/ctrlr
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/{legal,man,swlist}
+	$(INSTALL) -d $(MAME_SRC_DIST_DIR)/usr/bin/mame/ctrlr
+	$(INSTALL) -d $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/{legal,man,swlist}
 
 	# Install binaries and default distro
 	$(INSTALL) -m 0755 -D -t $(MAME_SRC_DIST_DIR)/usr/bin/mame $(@D)/mame $(addprefix $(@D)/,$(MAME_SRC_TOOLS))

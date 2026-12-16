@@ -25,7 +25,7 @@ $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_ANY,scanlines.
 
 define HYPSEUS_SINGE_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 -D $(@D)/src/buildroot-build/hypseus $(TARGET_DIR)/usr/bin/hypseus
-	mkdir -p $(TARGET_DIR)/usr/share/hypseus-singe
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/hypseus-singe
 
 	# copy support files
 	cp -pr $(@D)/pics $(TARGET_DIR)/usr/share/hypseus-singe

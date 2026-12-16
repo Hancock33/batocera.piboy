@@ -37,7 +37,7 @@ define BATOCERA_AUDIO_INSTALL_TARGET_CMDS
 	# pipewire-pulse policy
 	$(INSTALL) -D -m 0644 $(BATOCERA_AUDIO_PKGDIR)/pulseaudio-system.conf $(TARGET_DIR)/etc/dbus-1/system.d/pulseaudio-system.conf
 	# pipewire-alsa
-	mkdir -p $(TARGET_DIR)/etc/alsa/conf.d
+	$(INSTALL) -d $(TARGET_DIR)/etc/alsa/conf.d
 	ln -sf /usr/share/alsa/alsa.conf.d/50-pipewire.conf $(TARGET_DIR)/etc/alsa/conf.d/50-pipewire.conf
 	ln -sf /usr/share/alsa/alsa.conf.d/99-pipewire-default.conf $(TARGET_DIR)/etc/alsa/conf.d/99-pipewire-default.conf
 	# pipewire-media-session config: disable dbus device reservation

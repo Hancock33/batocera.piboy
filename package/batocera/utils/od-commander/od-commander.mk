@@ -18,10 +18,10 @@ OD_COMMANDER_CONF_OPTS += -DCMDR_GAMEPAD_PARENT=ControllerButton::B
 define OD_COMMANDER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/commander $(TARGET_DIR)/usr/bin/od-commander
 	rm -rf $(TARGET_DIR)/usr/share/commander/res
-	mkdir -p $(TARGET_DIR)/usr/share/commander
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/commander
 	cp -r $(@D)/res $(TARGET_DIR)/usr/share/commander/res
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/od-commander
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/od-commander
 	cp -a $(OD_COMMANDER_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/od-commander/
 endef
 

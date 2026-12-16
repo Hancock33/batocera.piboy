@@ -20,7 +20,7 @@ TOUCHHLE_CARGO_MODE = $(if $(BR2_ENABLE_DEBUG),debug,release)
 TOUCHHLE_BIN_DIR = target/$(RUSTC_TARGET_NAME)/$(TOUCHHLE_CARGO_MODE)
 
 define TOUCHHLE_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/touchhle/touchHLE_apps
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/touchhle/touchHLE_apps
 	$(INSTALL) -D -m 0755 $(@D)/$(TOUCHHLE_BIN_DIR)/touchHLE $(TARGET_DIR)/usr/bin/touchHLE
 	$(INSTALL) -D -m 0644 $(@D)/touchHLE_default_options.txt $(TARGET_DIR)/usr/share/touchhle/touchHLE_default_options.txt
 	$(INSTALL) -D -m 0644 $(@D)/touchHLE_options.txt         $(TARGET_DIR)/usr/share/touchhle/touchHLE_options.txt

@@ -72,7 +72,7 @@ endef
 
 # Download and copy PCSX2 patches.zip to BIOS folder (ARMSX2 shares the PS2 game database)
 define ARMSX2_PATCHES
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
 	$(HOST_DIR)/bin/curl -L \
 		https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip -o \
 		$(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip

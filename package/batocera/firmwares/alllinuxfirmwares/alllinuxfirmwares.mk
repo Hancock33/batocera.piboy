@@ -145,7 +145,7 @@ ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/amlogic
 endif
 
 define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/lib/firmware
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware
 
 	# Exclude defined directories
 	rm -rf $(ALLLINUXFIRMWARES_REMOVE_DIRS)
@@ -207,7 +207,7 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		sed -r -e '/^Link: (.+) -> (.+)$$/!d; s//\1 \2/' $(@D)/WHENCE | \
 		while read -r f d; do \
 			if test -f "$$(readlink -m "$$(dirname "$$f")/$${d}")"; then \
-				mkdir -p "$$(dirname "$$f")" && \
+				$(INSTALL) -d "$$(dirname "$$f")" && \
 				ln -sf "$$d" "$$f" || exit 1; \
 			fi ; \
 		done

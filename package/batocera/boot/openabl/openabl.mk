@@ -71,7 +71,7 @@ endef
 OPENABL_POST_PATCH_HOOKS += OPENABL_APPLY_ABL_PATCH
 
 define OPENABL_BUILD_CMDS
-	mkdir -p $(@D)/bin $(@D)/build/edk2/QcomModulePkg/Prebuilt/OpenAblMenu $(@D)/build/out
+	$(INSTALL) -d $(@D)/bin $(@D)/build/edk2/QcomModulePkg/Prebuilt/OpenAblMenu $(@D)/build/out
 	ln -sf $(HOST_DIR)/bin/clang.br_real $(@D)/bin/clang
 	ln -sf $(TARGET_LD) $(@D)/bin/aarch64-linux-gnu-ld
 	$(OPENABL_ENV) $(MAKE) -C $(@D) LD=lld-link PYTHON=$(HOST_DIR)/bin/python3 \

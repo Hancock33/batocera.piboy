@@ -13,7 +13,7 @@ SRB2KART_EMULATOR_INFO = srb2kart.emulator.yml
 SRB2KART_SUPPORTS_IN_SOURCE_BUILD = NO
 
 define SRB2KART_ASSETS
-	mkdir -p $(@D)/assets/installer
+	$(INSTALL) -d $(@D)/assets/installer
 	cp -avr /home/lee/srb2kart/* $(@D)/assets/installer
 	$(SED) 's/-Wno-trigraphs//g' $(@D)/src/CMakeLists.txt
 endef

@@ -14,7 +14,7 @@ define ROSHAMBO_CASE_BUILD_CMDS
 	(cd $(@D) && $(HOST_DIR)/bin/python -m compileall R64)
 
 	# Ensure build directory is used instead of the read-only package directory
-	mkdir -p $(@D)/roshambo-build
+	$(INSTALL) -d $(@D)/roshambo-build
 	cp $(ROSHAMBO_CASE_PKGDIR)/roshambo-case.py $(@D)/roshambo-build/
 
 	# Run compilation inside the build directory
@@ -22,7 +22,7 @@ define ROSHAMBO_CASE_BUILD_CMDS
 endef
 
 define ROSHAMBO_CASE_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/lib/python$(PYTHON3_VERSION_MAJOR)/site-packages/R64
+	$(INSTALL) -d $(TARGET_DIR)/usr/lib/python$(PYTHON3_VERSION_MAJOR)/site-packages/R64
 	cp -r $(@D)/R64/* $(TARGET_DIR)/usr/lib/python$(PYTHON3_VERSION_MAJOR)/site-packages/R64
 
 	$(INSTALL) -D -m 0755 $(ROSHAMBO_CASE_PKGDIR)/S14roshambo $(TARGET_DIR)/etc/init.d/S14roshambo

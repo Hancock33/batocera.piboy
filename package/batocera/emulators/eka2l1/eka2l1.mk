@@ -32,7 +32,7 @@ EKA2L1_DEPENDENCIES += xlib_libX11
 endif
 
 define EKA2L1_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/eka2l1
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/eka2l1
 	cp -R $(@D)/buildroot-build/bin/* $(TARGET_DIR)/usr/bin/eka2l1/
 	$(INSTALL) -D -m 0644 $(EKA2L1_PKGDIR)/batocera-pad.keys $(TARGET_DIR)/usr/bin/eka2l1/batocera-pad.keys
 endef

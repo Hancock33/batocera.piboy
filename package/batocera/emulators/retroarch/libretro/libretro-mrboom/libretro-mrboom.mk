@@ -22,7 +22,7 @@ define LIBRETRO_MRBOOM_BUILD_CMDS
 endef
 
 define LIBRETRO_MRBOOM_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/mrboom
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/mrboom
 	$(INSTALL) -D $(@D)/mrboom_libretro.so $(TARGET_DIR)/usr/lib/libretro/mrboom_libretro.so
 	cp -a  $(LIBRETRO_MRBOOM_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/mrboom/
 endef

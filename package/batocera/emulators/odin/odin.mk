@@ -27,7 +27,7 @@ ODIN_CONF_OPTS += -DODIN_GLES=ON
 endif
 
 define ODIN_INSTALL_NVRAM
-	mkdir -p $(TARGET_DIR)/usr/share/odin/nvram
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/odin/nvram
 	$(TAR) -xJf $(ODIN_PKGDIR)/nvram.tar.xz -C $(TARGET_DIR)/usr/share/odin/nvram
 endef
 

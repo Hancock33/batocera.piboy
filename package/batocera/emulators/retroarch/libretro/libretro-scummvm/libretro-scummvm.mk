@@ -55,7 +55,7 @@ LIBRETRO_SCUMMVM_MAKE_OPTS += USE_SYSTEM_vorbis=1
 LIBRETRO_SCUMMVM_MAKE_OPTS += USE_SYSTEM_z=1
 
 define LIBRETRO_SCUMMVM_CLONE_AND_INIT
-	mkdir -p $(@D)/backends/platform/libretro/deps/$(1)
+	$(INSTALL) -d $(@D)/backends/platform/libretro/deps/$(1)
 	git -C $(@D)/backends/platform/libretro/deps/$(1) init
 	git -C $(@D)/backends/platform/libretro/deps/$(1) remote add origin https://github.com/libretro/$(1)
 	git -C $(@D)/backends/platform/libretro/deps/$(1) fetch --depth 1 origin $(2)

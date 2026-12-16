@@ -250,8 +250,8 @@ define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/nvngx.dll $(TARGET_DIR)/usr/lib/nvidia/wine/nvngx.dll
 	$(INSTALL) -D -m 0644 $(@D)/nvngx_dlssg.dll $(TARGET_DIR)/usr/lib/nvidia/wine/nvngx_dlssg.dll
 
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia/X11
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia/X11
 	$(INSTALL) -D -m 0644 $(@D)/nvidia-drm-outputclass.conf $(TARGET_DIR)/usr/share/nvidia/X11/10-nvidia-production-drm-outputclass.conf
 	$(INSTALL) -D -m 0644 $(@D)/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc $(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc
 
@@ -262,14 +262,14 @@ define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.1
 
 # firmware
-	mkdir -p $(TARGET_DIR)/lib/firmware/nvidia/$(NVIDIA_OPEN_DRIVER_VERSION)
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/nvidia/$(NVIDIA_OPEN_DRIVER_VERSION)
 	$(INSTALL) -D -m 0644 $(@D)/firmware/* $(TARGET_DIR)/lib/firmware/nvidia/$(NVIDIA_OPEN_DRIVER_VERSION)
 
 endef
 
 ifeq ($(BR2_x86_64),y)
 define NVIDIA_OPEN_DRIVER_VULKANJSON_X86_64
-	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/vulkan/nvidia
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.x86_64.json
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.i686.json
 	$(SED) s+'"library_path": "libGLX_nvidia'+'"library_path": "/usr/lib/libGLX_nvidia'+ $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.x86_64.json
@@ -279,7 +279,7 @@ NVIDIA_OPEN_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA_OPEN_DRIVER_VULKANJSON_X8
 endif
 ifeq ($(BR2_i686),y)
 define NVIDIA_OPEN_DRIVER_VULKANJSON_X86
-	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/vulkan/nvidia
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.i686.json
 endef
 NVIDIA_OPEN_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA_OPEN_DRIVER_VULKANJSON_X86
@@ -287,8 +287,8 @@ endif
 
 # keep a copy of the production driver for legacy -> production migrations
 define NVIDIA_OPEN_DRIVER_RENAME_KERNEL_MODULES
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia/modules
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia/modules
 	# rename the kernel modules to avoid conflict
 	cp $(TARGET_DIR)/lib/modules/$(LINUX_VERSION_PROBED)/updates/nvidia.ko \
 		$(TARGET_DIR)/usr/share/nvidia/modules/nvidia-production.ko
@@ -303,7 +303,7 @@ define NVIDIA_OPEN_DRIVER_RENAME_KERNEL_MODULES
 endef
 
 define NVIDIA_OPEN_DRIVER_COPY_JSON
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia
 	cp -f $(@D)/supported-gpus/supported-gpus.json $(TARGET_DIR)/usr/share/nvidia/supported-gpus.json
 endef
 

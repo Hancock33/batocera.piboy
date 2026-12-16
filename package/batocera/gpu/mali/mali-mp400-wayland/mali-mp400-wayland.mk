@@ -14,7 +14,7 @@ MALI_MP400_WAYLAND_INSTALL_STAGING = YES
 MALI_MP400_WAYLAND_PROVIDES = libegl libgles libmali
 
 define MALI_MP400_WAYLAND_INSTALL_STAGING_CMDS
-	mkdir -p $(STAGING_DIR)/usr/lib/pkgconfig
+	$(INSTALL) -d $(STAGING_DIR)/usr/lib/pkgconfig
 
 	cp $(@D)/lib/arm-linux-gnueabihf/libmali-utgard-400-r7p0-r1p1-wayland.so \
 		$(STAGING_DIR)/usr/lib/libmali.so
@@ -43,7 +43,7 @@ define MALI_MP400_WAYLAND_INSTALL_STAGING_CMDS
 endef
 
 define MALI_MP400_WAYLAND_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/lib
+	$(INSTALL) -d $(TARGET_DIR)/usr/lib
 
 	cp $(@D)/lib/arm-linux-gnueabihf/libmali-utgard-400-r7p0-r1p1-wayland.so \
 		$(TARGET_DIR)/usr/lib/libmali.so

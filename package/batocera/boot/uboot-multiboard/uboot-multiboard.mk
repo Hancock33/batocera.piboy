@@ -74,7 +74,7 @@ endef
 
 define UBOOT_MULTIBOARD_INSTALL_IMAGES_CMDS
 	$(foreach board,$(UBOOT_MULTIBOARD_CONFIGS),\
-		mkdir -p $(BINARIES_DIR)/uboot-multiboard/$(board)$(sep)\
+		$(INSTALL) -d $(BINARIES_DIR)/uboot-multiboard/$(board)$(sep)\
 		$(foreach bin,$(UBOOT_MULTIBOARD_BINARIES),\
 			cp -f $(@D)/build-$(board)/$(bin) \
 				$(BINARIES_DIR)/uboot-multiboard/$(board)/$(sep)))

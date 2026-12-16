@@ -35,7 +35,7 @@ define LIBRETRO_AMIBERRY_INSTALL_TARGET_CMDS
 
 	# run-time files
 	rm -rf $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot
-	mkdir -p $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/save-data
+	$(INSTALL) -d $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/save-data
 	cp -r $(@D)/whdboot/game-data $(@D)/whdboot/save-data $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/
 	unzip -q -o $(@D)/whdboot/boot-data.zip -d $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/save-data
 endef

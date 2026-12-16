@@ -47,7 +47,7 @@ ARCADEDUCK_BUILD_ENV += ARCADEDUCK_CI_BUILD=420
 
 # resources and translations are found next to the binary
 define ARCADEDUCK_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/arcadeduck
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/arcadeduck
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/arcadeduck-qt $(TARGET_DIR)/usr/bin/arcadeduck/arcadeduck-qt
 	cp -R $(@D)/buildroot-build/bin/resources $(TARGET_DIR)/usr/bin/arcadeduck/
 	if [ -d $(@D)/buildroot-build/bin/translations ]; then \

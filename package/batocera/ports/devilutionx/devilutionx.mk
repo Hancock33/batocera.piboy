@@ -26,7 +26,7 @@ DEVILUTIONX_CONF_OPTS += -DUSE_LD_MOLD=ON
 DEVILUTIONX_CONF_OPTS += -DUSE_SDL3=ON
 
 define DEVILUTIONX_INSTALL_TARGET_ASSETS
-	mkdir -p $(TARGET_DIR)/usr/bin/diablo
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/diablo
 	mv $(TARGET_DIR)/usr/bin/devilutionx	$(TARGET_DIR)/usr/bin/diablo
 	cp -a $(@D)/buildroot-build/assets		$(TARGET_DIR)/usr/bin/diablo
 endef

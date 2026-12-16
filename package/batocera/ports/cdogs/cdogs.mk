@@ -27,9 +27,9 @@ CDOGS_CONF_OPTS += -DBUILD_TESTING=OFF
 
 define CDOGS_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/buildroot-build/src/cdogs-sdl $(TARGET_DIR)/usr/bin/cdogs
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/cdogs
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/cdogs
 	rm -rf $(TARGET_DIR)/usr/share/cdogs
-	mkdir -p $(TARGET_DIR)/usr/share/cdogs
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/cdogs
 	cp -pa $(@D)/data	  $(TARGET_DIR)/usr/share/cdogs
 	cp -pa $(@D)/dogfights $(TARGET_DIR)/usr/share/cdogs
 	cp -pa $(@D)/graphics  $(TARGET_DIR)/usr/share/cdogs

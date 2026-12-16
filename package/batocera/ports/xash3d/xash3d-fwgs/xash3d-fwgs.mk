@@ -41,7 +41,7 @@ endif
 endif
 
 define XASH3D_FWGS_EXTRACT_GL4ES
-	mkdir -p $(@D)/3rdparty/gl4es/gl4es
+	$(INSTALL) -d $(@D)/3rdparty/gl4es/gl4es
 	$(TAR) -xf $(XASH3D_FWGS_DL_DIR)/$(XASH3D_FWGS_GL4ES_VERSION).tar.gz --strip-components=1 -C $(@D)/3rdparty/gl4es/gl4es
 endef
 

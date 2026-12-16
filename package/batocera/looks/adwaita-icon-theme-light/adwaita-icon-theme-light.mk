@@ -15,8 +15,8 @@ ADWAITA_ICON_THEME_LIGHT_DEPENDENCIES = host-intltool host-libgtk3 host-librsvg
 ADWAITA_ICON_THEME_LIGHT_INSTALL_STAGING = YES
 
 define ADWAITA_ICON_THEME_LIGHT_REDUCE
-	mkdir -p $(STAGING_DIR)/usr/share/icons/Adwaita/cursors
-	mkdir -p $(TARGET_DIR)/usr/share/icons/Adwaita/cursors
+	$(INSTALL) -d $(STAGING_DIR)/usr/share/icons/Adwaita/cursors
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/icons/Adwaita/cursors
 	rm -rf $(@D)/Adwaita/96x96
 	rm -rf $(@D)/Adwaita/256x256
 	rm -rf $(@D)/Adwaita/512x512

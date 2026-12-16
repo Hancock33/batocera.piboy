@@ -34,7 +34,7 @@ define BATOCERA_ONSCREEN_KEYBOARD_INSTALL_TARGET_CMDS
 	ln -sf onscreen-keyboard $(TARGET_DIR)/usr/bin/onscreen-keyboard-toggle
 
 	# Install assets directory
-	mkdir -p $(TARGET_DIR)/usr/share/onscreen-keyboard
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/onscreen-keyboard
 
 	$(INSTALL) -D -m 0755 $(BATOCERA_ONSCREEN_KEYBOARD_PKGDIR)/sources/touchscreen-detect.py $(TARGET_DIR)/usr/bin/touchscreen-detect
 endef

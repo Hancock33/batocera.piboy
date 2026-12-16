@@ -19,7 +19,7 @@ NV2A_VSH_CPU_CONF_OPTS += -Dnv2a_vsh_cpu_UNIT_TEST=OFF
 
 # no install rules upstream
 define NV2A_VSH_CPU_INSTALL_STAGING_CMDS
-	mkdir -p $(STAGING_DIR)/usr/include/nv2a_vsh_cpu
+	$(INSTALL) -d $(STAGING_DIR)/usr/include/nv2a_vsh_cpu
 	$(INSTALL) -m 0644 $(@D)/src/*.h $(STAGING_DIR)/usr/include/nv2a_vsh_cpu/
 	$(INSTALL) -m 0644 $(@D)/buildroot-build/*.a $(STAGING_DIR)/usr/lib/
 endef

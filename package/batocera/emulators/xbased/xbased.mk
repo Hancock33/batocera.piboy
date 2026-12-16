@@ -24,7 +24,7 @@ XBASED_CONF_OPTS += -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld -lstdc++"
 XBASED_CONF_OPTS += -DXBASED_SYSTEM_LIBS=ON
 
 define XBASED_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/xbased
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/xbased
 	$(INSTALL) -m 0755 $(@D)/native/buildroot-build/xbased $(TARGET_DIR)/usr/bin/xbased/
 	cp -pr $(addprefix $(@D)/native/buildroot-build/,cheats fonts mods shaders) $(TARGET_DIR)/usr/bin/xbased/
 endef

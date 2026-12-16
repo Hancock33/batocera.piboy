@@ -28,7 +28,7 @@ SUPERTUX2_CONF_OPTS += -DSUPERTUX_PCH=OFF
 
 define SUPERTUX2_INSTALL_TARGET_CMDS
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
 	touch $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2/SuperTux2.game
 	cp -a $(SUPERTUX2_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
 	ln -sf /userdata/roms/ports/supertux2 $(TARGET_DIR)/usr/share/supertux2

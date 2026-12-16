@@ -49,7 +49,7 @@ HOST_BGFX_EXTRA_DOWNLOADS = $(BGFX_EXTRA_DOWNLOADS)
 
 define BGFX_USE_FORK
 	rm -rf $(@D)/bgfx
-	mkdir -p $(@D)/bgfx
+	$(INSTALL) -d $(@D)/bgfx
 	$(TAR) -xzf $(BGFX_DL_DIR)/$(BGFX_FORK_SHA).tar.gz --strip-components=1 -C $(@D)/bgfx
 endef
 BGFX_POST_EXTRACT_HOOKS += BGFX_USE_FORK

@@ -31,7 +31,7 @@ define XENIA_EDGE_EXTRACT_SLANG
 		exit 1; \
 	fi
 	rm -rf $(@D)/.slang
-	mkdir -p $(@D)/.slang/$(XENIA_EDGE_SLANG_VERSION)
+	$(INSTALL) -d $(@D)/.slang/$(XENIA_EDGE_SLANG_VERSION)
 	$(TAR) -xzf $(XENIA_EDGE_DL_DIR)/$(XENIA_EDGE_SLANG_SOURCE) \
 		-C $(@D)/.slang/$(XENIA_EDGE_SLANG_VERSION)
 endef
@@ -46,8 +46,8 @@ endef
 
 define XENIA_EDGE_POST_PROCESS
 	# get the latest patches
-	rm -rf $(TARGET_DIR)/usr/bin/xenia-edge/patches && mkdir -p $(TARGET_DIR)/usr/bin/xenia-edge/patches
-	rm -rf $(@D)/temp && mkdir -p $(@D)/temp
+	rm -rf $(TARGET_DIR)/usr/bin/xenia-edge/patches && $(INSTALL) -d $(TARGET_DIR)/usr/bin/xenia-edge/patches
+	rm -rf $(@D)/temp && $(INSTALL) -d $(@D)/temp
 	( cd $(@D)/temp && git init && \
 	  git remote add origin https://github.com/xenia-canary/game-patches.git && \
 	  git config core.sparsecheckout true && \

@@ -58,10 +58,10 @@ define CEMU_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 -D $(@D)/bin/$(CEMU_BINARY) $(TARGET_DIR)/usr/bin/cemu/cemu
 	$(INSTALL) -m 0755 -D $(CEMU_PKGDIR)/get-audio-device $(TARGET_DIR)/usr/bin/cemu/get-audio-device
 	# game profiles, shared fonts and translations are read from <prefix>/share/Cemu
-	mkdir -p $(TARGET_DIR)/usr/share/Cemu
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/Cemu
 	cp -pr $(@D)/bin/gameProfiles $(@D)/bin/resources $(TARGET_DIR)/usr/share/Cemu/
 	# placeholder keys.txt, see 002-fix-keys-path.patch
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/cemu
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/cemu
 	touch $(TARGET_DIR)/usr/share/batocera/datainit/bios/cemu/keys.txt
 endef
 

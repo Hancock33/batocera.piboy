@@ -11,10 +11,10 @@ PROTOTYPE_DEPENDENCIES = sdl2 sdl2_mixer
 PROTOTYPE_EMULATOR_INFO = prototype.emulator.yml
 
 define PROTOTYPE_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/prototype
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/prototype
 	$(INSTALL) -m 0755 $(@D)/prototype $(TARGET_DIR)/usr/bin/prototype
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/prototype
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/prototype
 	touch $(TARGET_DIR)/usr/share/emulationstation/ports/prototype/Prototype.game
 	cp -a  $(PROTOTYPE_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/prototype
 	# game data

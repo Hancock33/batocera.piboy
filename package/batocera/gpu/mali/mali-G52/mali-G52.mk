@@ -16,14 +16,14 @@ MALI_G52_INSTALL_STAGING = YES
 MALI_G52_PROVIDES = libegl libgbm libgles libmali
 
 define MALI_G52_INSTALL_STAGING_CMDS
-	mkdir -p $(STAGING_DIR)/usr/lib/pkgconfig
+	$(INSTALL) -d $(STAGING_DIR)/usr/lib/pkgconfig
 	cp -R $(@D)/etc/* $(STAGING_DIR)/etc/
 	cp -R $(@D)/usr/include/* $(STAGING_DIR)/usr/include/
 	cp -R $(@D)/usr/lib/aarch64-linux-gnu/* $(STAGING_DIR)/usr/lib/
 endef
 
 define MALI_G52_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/lib/pkgconfig
+	$(INSTALL) -d $(TARGET_DIR)/usr/lib/pkgconfig
 	cp -R $(@D)/etc/* $(TARGET_DIR)/etc/
 	cp -R $(@D)/usr/lib/aarch64-linux-gnu/* $(TARGET_DIR)/usr/lib/
 endef

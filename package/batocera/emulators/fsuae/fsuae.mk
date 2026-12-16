@@ -28,12 +28,12 @@ define FSUAE_INSTALL_EVMAPY
 endef
 
 define FSUAE_INSTALL_INPUT_DATA
-	mkdir -p $(TARGET_DIR)/usr/share/fs-uae/input
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/fs-uae/input
 	cp -r $(@D)/share/fs-uae/input/* $(TARGET_DIR)/usr/share/fs-uae/input/
 endef
 
 define FSUAE_INSTALL_THEME
-	mkdir -p $(TARGET_DIR)/usr/share/fs-uae/fsemu-classic
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/fs-uae/fsemu-classic
 	cp -r $(FSUAE_PKGDIR)/fsemu-classic/* \
 		$(TARGET_DIR)/usr/share/fs-uae/fsemu-classic/
 endef

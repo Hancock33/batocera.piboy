@@ -56,7 +56,7 @@ endif
 ifeq ($(BR2_PACKAGE_AIC8800_SDIO),y)
 # the SDIO driver looks in a per-chip subdirectory
 define AIC8800_FIRMWARE_ETC_SDIO
-	mkdir -p $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO
 	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800/      $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
 	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800D80/   $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
 	cp -rf $(@D)/src/SDIO/driver_fw/fw/aic8800D80N/  $(TARGET_DIR)/lib/firmware/aic8800_fw/SDIO/
@@ -69,7 +69,7 @@ AIC8800_POST_INSTALL_TARGET_HOOKS = AIC8800_FIRMWARE_ETC_SDIO
 endif
 ifeq ($(BR2_PACKAGE_AIC8800_USB),y)
 define AIC8800_FIRMWARE_ETC_USB
-	mkdir -p $(TARGET_DIR)/lib/firmware/aic8800_fw/USB
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/aic8800_fw/USB
 	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800/      $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
 	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800D80/   $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/
 	cp -rf $(@D)/src/USB/driver_fw/fw/aic8800D80X2/ $(TARGET_DIR)/lib/firmware/aic8800_fw/USB/

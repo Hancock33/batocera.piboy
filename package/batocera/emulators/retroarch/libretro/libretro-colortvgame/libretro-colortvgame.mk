@@ -15,7 +15,7 @@ LIBRETRO_COLORTVGAME_SUPPORTS_IN_SOURCE_BUILD = NO
 define LIBRETRO_COLORTVGAME_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/buildroot-build/colortvgame_libretro.so $(TARGET_DIR)/usr/lib/libretro/colortvgame_libretro.so
 	$(INSTALL) -D -m 0644 $(@D)/colortvgame_libretro.info $(TARGET_DIR)/usr/share/libretro/info/colortvgame_libretro.info
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/roms/colortvgame
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/roms/colortvgame
 	cp $(@D)/content/*.ctg $(TARGET_DIR)/usr/share/batocera/datainit/roms/colortvgame/
 	cp -r $(LIBRETRO_COLORTVGAME_PKGDIR)/roms/. \
 		$(TARGET_DIR)/usr/share/batocera/datainit/roms/colortvgame/

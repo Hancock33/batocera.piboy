@@ -14,7 +14,7 @@ define XPI_GAMECON_RPI_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(XPI_GAMECON_RPI_PKGDIR)/piboy_powerswitch.rules $(TARGET_DIR)/etc/udev/rules.d/60-piboy_powerswitch.rules
 	$(INSTALL) -D -m 0754 $(XPI_GAMECON_RPI_PKGDIR)/piboy_keys $(TARGET_DIR)/usr/bin/piboy_keys
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/system $(XPI_GAMECON_RPI_PKGDIR)/piboy-fan.conf $(XPI_GAMECON_RPI_PKGDIR)/piboy-led.conf $(XPI_GAMECON_RPI_PKGDIR)/piboy-power.conf
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/roms
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/roms
 	cp -pr $(XPI_GAMECON_RPI_PKGDIR)/roms/piboy $(TARGET_DIR)/usr/share/batocera/datainit/roms
 endef
 

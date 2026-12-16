@@ -9,7 +9,7 @@ BATOCERA_USERDATAINIT_SOURCE =
 BATOCERA_USERDATAINIT_LICENSE = GPL
 
 define BATOCERA_USERDATAINIT_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera
 	rsync -a $(BATOCERA_USERDATAINIT_PKGDIR)/datainit/ $(TARGET_DIR)/usr/share/batocera/datainit/
 endef
 

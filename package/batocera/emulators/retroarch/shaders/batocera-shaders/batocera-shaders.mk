@@ -18,11 +18,11 @@ BATOCERA_SHADERS_SETS = sharp-bilinear-simple retro scanlines enhanced curvature
 endif
 
 define BATOCERA_SHADERS_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/shaders/bezel/Mega_Bezel/Presets
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/bezel/Mega_Bezel/Presets
 	cp -R $(BATOCERA_SHADERS_PKGDIR)/presets-batocera/* $(TARGET_DIR)/usr/share/batocera/shaders/bezel/Mega_Bezel/Presets
 
 	# general
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/shaders/configs
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/configs
 	cp $(BATOCERA_SHADERS_DIRIN)/rendering-defaults.yml           $(TARGET_DIR)/usr/share/batocera/shaders/configs/
 
 	if test -e $(BATOCERA_SHADERS_DIRIN)/rendering-defaults-$(BATOCERA_GPU).yml; then \
@@ -31,7 +31,7 @@ define BATOCERA_SHADERS_INSTALL_TARGET_CMDS
 
 	# sets
 	for set in $(BATOCERA_SHADERS_SETS); do \
-		mkdir -p $(TARGET_DIR)/usr/share/batocera/shaders/configs/$$set; \
+		$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/configs/$$set; \
 		cp $(BATOCERA_SHADERS_DIRIN)/$$set/rendering-defaults.yml $(TARGET_DIR)/usr/share/batocera/shaders/configs/$$set/; \
 		if test -e $(BATOCERA_SHADERS_DIRIN)/$$set/rendering-defaults-$(BATOCERA_GPU).yml; then \
 			cp $(BATOCERA_SHADERS_DIRIN)/$$set/rendering-defaults-$(BATOCERA_GPU).yml $(TARGET_DIR)/usr/share/batocera/shaders/configs/$$set/rendering-defaults-arch.yml; \

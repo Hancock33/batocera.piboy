@@ -39,7 +39,7 @@ define AMIBERRY_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/amiga $(@D)/buildroot-build/roms/aros-ext.bin $(@D)/buildroot-build/roms/aros-rom.bin
 
 	# Copy data and whdboot folders
-	mkdir -p $(TARGET_DIR)/usr/share/amiberry
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/amiberry
 	cp -pr $(@D)/buildroot-build/whdboot $(TARGET_DIR)/usr/share/amiberry/
 	cp -pr $(@D)/buildroot-build/data $(TARGET_DIR)/usr/share/amiberry/
 endef

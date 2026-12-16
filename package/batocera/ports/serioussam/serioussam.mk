@@ -36,7 +36,7 @@ define SERIOUSSAM_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(SERIOUSSAM_PKGDIR)/*.keys
 	# TFE Assets
 	rm -rf $(TARGET_DIR)/usr/share/game_assets/samtfe
-	mkdir -p $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
 	cp -av $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/Debug/* $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
 	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-ded $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-mkfont $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam
 	$(TARGET_STRIP) $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin/*
@@ -53,7 +53,7 @@ define SERIOUSSAM_INSTALL_TARGET_CMDS
 
 	# TSE Assets
 	rm -rf $(TARGET_DIR)/usr/share/game_assets/samtse
-	mkdir -p $(TARGET_DIR)/usr/share/game_assets/samtse/Bin
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/game_assets/samtse/Bin
 	# copy assets
 	cp -av $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/Debug/*				$(TARGET_DIR)/usr/share/game_assets/samtse/Bin
 	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/share/game_assets/samtse/Bin $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/serioussamse-mkfont

@@ -17,7 +17,7 @@ define LIBRETRO_2048_BUILD_CMDS
 endef
 
 define LIBRETRO_2048_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/2048
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/2048
 	$(INSTALL) -D $(@D)/2048_libretro.so $(TARGET_DIR)/usr/lib/libretro/2048_libretro.so
 	cp -a  $(LIBRETRO_2048_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/2048/
 endef

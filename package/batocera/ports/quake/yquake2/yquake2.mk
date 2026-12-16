@@ -46,7 +46,7 @@ YQUAKE2_CONF_OPTS += -DVK_RENDERER=ON
 endif
 
 define YQUAKE2_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/yquake2/baseq2
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/yquake2/baseq2
 	$(INSTALL) -D $(@D)/release/quake2                 $(TARGET_DIR)/usr/bin/yquake2/
 	$(INSTALL) -D -m 0644 $(@D)/release/ref_*.so       $(TARGET_DIR)/usr/bin/yquake2/
 	$(INSTALL) -D -m 0644 $(@D)/release/baseq2/game.so $(TARGET_DIR)/usr/bin/yquake2/baseq2/

@@ -37,7 +37,7 @@ define VKQUAKE3_BUILD_CMDS
 endef
 
 define VKQUAKE3_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/quake3
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/quake3
 	$(INSTALL) -D $(@D)/build/release-linux-$(VKQUAKE3_ARCH)/ioquake3.$(VKQUAKE3_ARCH)             $(TARGET_DIR)/usr/bin/quake3/ioquake3
 	$(INSTALL) -D $(@D)/build/release-linux-$(VKQUAKE3_ARCH)/renderer_opengl1_$(VKQUAKE3_ARCH).so  $(TARGET_DIR)/usr/bin/quake3/
 	$(INSTALL) -D $(@D)/build/release-linux-$(VKQUAKE3_ARCH)/renderer_opengl2_$(VKQUAKE3_ARCH).so  $(TARGET_DIR)/usr/bin/quake3/

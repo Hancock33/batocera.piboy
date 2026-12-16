@@ -55,7 +55,7 @@ endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_JH7110),y)
 define BATOCERA_INITRAMFS_RISCV_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)
 	cp -R $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/starfive/jh7110/initrd/* $(BATOCERA_INITRAMFS_ROOT)/
 endef
 BATOCERA_INITRAMFS_PRE_INSTALL_IMAGES_HOOKS += BATOCERA_INITRAMFS_RISCV_EARLY_FIRMWARE
@@ -64,7 +64,7 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SDM845),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SDM845_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sdm845/
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sdm845/
 	cp -r $(ALLLINUXFIRMWARES_DIR)/qcom/sdm845/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sdm845/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/a630*  $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 endef
@@ -74,7 +74,7 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM4450),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SM4450_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm4450
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm4450
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/a630_sqe.fw $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 	cp $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/qualcomm/sm4450/fsoverlay/lib/firmware/qcom/sm4450/a613_zap.mbn $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm4450/
 endef
@@ -84,7 +84,7 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM6115),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SM6115_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm6115/mangmi
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm6115/mangmi
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/a630_sqe.fw $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 	cp $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/qualcomm/sm6115/fsoverlay/lib/firmware/qcom/sm6115/mangmi/a610_zap.mbn $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm6115/mangmi/
 endef
@@ -94,7 +94,7 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8250),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SM8250_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/
 	cp -R $(ALLLINUXFIRMWARES_DIR)/qcom/sm8250/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/
 	mv $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/Thundercomm/RB5/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/
 	rm -rf $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8250/Thundercomm
@@ -106,7 +106,7 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8550),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SM8550_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8550/
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8550/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/sm8550/*         $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8550/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/a740_sqe.fw      $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/gmu_gen70200.bin $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
@@ -118,7 +118,7 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8650),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SM8650_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8650/
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8650/
 	cp -R $(ALLLINUXFIRMWARES_DIR)/qcom/sm8650/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8650/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/gen70900_* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/gmu_gen70900.bin $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
@@ -130,7 +130,7 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8750),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_SM8750_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8750/
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8750/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/sm8750/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/sm8750/
 	cp $(ALLLINUXFIRMWARES_DIR)/qcom/gen80000_* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/qcom/
 endef
@@ -140,8 +140,8 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_H700),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_H700_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/rtw88
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/panels
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/rtw88
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/panels
 	cp $(ALLLINUXFIRMWARES_DIR)/rtw88/rtw8821c_fw.bin $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/rtw88/
 	cp -R $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/allwinner/h700/fsoverlay/lib/firmware/panels/* $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/panels
 endef
@@ -151,21 +151,21 @@ endif
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3576),y)
 BATOCERA_INITRAMFS_DEPENDENCIES += alllinuxfirmwares
 define BATOCERA_INITRAMFS_RK3576_EARLY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/rtw89
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/rtw89
 	cp $(ALLLINUXFIRMWARES_DIR)/rtw89/rtw8852b_fw*.bin $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/rtw89/
 endef
 BATOCERA_INITRAMFS_PRE_INSTALL_IMAGES_HOOKS += BATOCERA_INITRAMFS_RK3576_EARLY_FIRMWARE
 endif
 
 define BATOCERA_INITRAMFS_REGULATORY_FIRMWARE
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)/lib/firmware
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)/lib/firmware
 	cp $(WIRELESS_REGDB_DIR)/regulatory.db $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/
 	cp $(WIRELESS_REGDB_DIR)/regulatory.db.p7s $(BATOCERA_INITRAMFS_ROOT)/lib/firmware/
 endef
 BATOCERA_INITRAMFS_PRE_INSTALL_IMAGES_HOOKS += BATOCERA_INITRAMFS_REGULATORY_FIRMWARE
 
 define BATOCERA_INITRAMFS_INSTALL_IMAGES_CMDS
-	mkdir -p $(BATOCERA_INITRAMFS_ROOT)
+	$(INSTALL) -d $(BATOCERA_INITRAMFS_ROOT)
 	cp $(BATOCERA_INITRAMFS_PKGDIR)/init $(BATOCERA_INITRAMFS_ROOT)/init
 	$(BATOCERA_INITRAMFS_MAKE_ENV) $(MAKE) $(BATOCERA_INITRAMFS_MAKE_OPTS) -C $(@D) install
 	(cd $(BATOCERA_INITRAMFS_ROOT) && find . | cpio -H newc -o > $(BINARIES_DIR)/initrd)

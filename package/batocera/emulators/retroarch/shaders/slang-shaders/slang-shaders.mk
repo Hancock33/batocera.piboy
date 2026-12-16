@@ -16,7 +16,7 @@ define SLANG_SHADERS_BUILD_CMDS
 endef
 
 define SLANG_SHADERS_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/shaders
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders
 	$(MAKE) CXX="$(TARGET_CXX)" -C $(@D) \
 		INSTALLDIR=$(TARGET_DIR)/usr/share/batocera/shaders install
 endef
@@ -24,8 +24,8 @@ endef
 ifeq ($(BR2_PACKAGE_BATOCERA_SHADERS),y)
 define SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 	# Some shaders got the .slan(g) variants moved
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/shaders/interpolation/shaders
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/shaders/scalehq
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/interpolation/shaders
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/scalehq
 	cd $(TARGET_DIR)/usr/share/batocera/shaders/ && cp -f pixel-art-scaling/sharp-bilinear-simple.slangp ./interpolation/ && \
 		cp -f pixel-art-scaling/shaders/sharp-bilinear-simple.slang ./interpolation/shaders/
 	# slang equivalents of glsl-only presets used by the shader sets

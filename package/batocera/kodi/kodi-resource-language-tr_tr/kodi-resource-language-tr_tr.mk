@@ -16,7 +16,7 @@ endef
 
 define KODI_RESOURCE_LANGUAGE_TR_TR_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/share/kodi/addons/$(KODI_RESOURCE_LANGUAGE_TR_TR_PLUGINNAME)
-	mkdir -p $(TARGET_DIR)/usr/share/kodi/addons
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/kodi/addons
 	cp -r $(@D)/$(KODI_RESOURCE_LANGUAGE_TR_TR_PLUGINNAME) $(TARGET_DIR)/usr/share/kodi/addons/
 endef
 

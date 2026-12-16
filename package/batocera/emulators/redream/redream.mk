@@ -16,7 +16,7 @@ REDREAM_SOURCE = redream.x86_64-linux-v$(REDREAM_VERSION).tar.gz
 endif
 
 define REDREAM_EXTRACT_CMDS
-	mkdir -p $(@D)/target && cd $(@D)/target && \
+	$(INSTALL) -d $(@D)/target && cd $(@D)/target && \
 		tar xf $(DL_DIR)/$(REDREAM_DL_SUBDIR)/$(REDREAM_SOURCE)
 endef
 

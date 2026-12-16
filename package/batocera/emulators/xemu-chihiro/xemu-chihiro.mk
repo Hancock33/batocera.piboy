@@ -42,9 +42,9 @@ endef
 
 define XEMU_CHIHIRO_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/build/qemu-system-i386 $(TARGET_DIR)/usr/bin/xemu-chihiro
-	mkdir -p $(TARGET_DIR)/usr/share/xemu-chihiro/data
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/xemu-chihiro/data
 	cp $(@D)/data/* $(TARGET_DIR)/usr/share/xemu-chihiro/data/
-	mkdir -p $(TARGET_DIR)/usr/share/xemu-chihiro/crosshairs
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/xemu-chihiro/crosshairs
 	cp -f $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/linuxloader/crosshairs/*.png $(TARGET_DIR)/usr/share/xemu-chihiro/crosshairs/
 endef
 

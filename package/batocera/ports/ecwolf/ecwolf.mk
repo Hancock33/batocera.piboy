@@ -28,8 +28,8 @@ endef
 ECWOLF_PRE_CONFIGURE_HOOKS += ECWOLF_CROSS
 
 define ECWOLF_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin
-	mkdir -p $(TARGET_DIR)/usr/share/ecwolf
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/ecwolf
 	$(INSTALL) -D -m 0755 $(@D)/ecwolf $(TARGET_DIR)/usr/share/ecwolf/ecwolf
 	$(TARGET_STRIP) $(TARGET_DIR)/usr/share/ecwolf/ecwolf
 	$(INSTALL) -m 0644 -D $(@D)/ecwolf.pk3 $(TARGET_DIR)/usr/share/ecwolf/ecwolf.pk3

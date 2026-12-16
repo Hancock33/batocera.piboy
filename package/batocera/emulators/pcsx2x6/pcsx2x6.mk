@@ -101,7 +101,7 @@ endef
 # Game patches, shipped in the bios folder. -f makes a failed download fail the
 # build instead of saving the error page as patches.zip.
 define PCSX2X6_INSTALL_PATCHES
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6
 	curl -fsSL --retry 3 -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6/patches.zip \
 		https://github.com/PS2Homebrew-arcade/pcsx2x6_patches/releases/download/latest/patches.zip
 endef

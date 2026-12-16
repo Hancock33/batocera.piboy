@@ -30,7 +30,7 @@ define LIBRETRO_CAP32_BUILD_CMDS
 endef
 
 define LIBRETRO_CAP32_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/evmapy
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/evmapy
 	$(INSTALL) -D $(@D)/cap32_libretro.so $(TARGET_DIR)/usr/lib/libretro/cap32_libretro.so
 	cp -f $(LIBRETRO_CAP32_PKGDIR)/amstradcpc.keys $(TARGET_DIR)/usr/share/evmapy/
 endef

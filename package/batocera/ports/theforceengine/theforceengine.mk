@@ -31,7 +31,7 @@ endif
 THEFORCEENGINE_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/theforceengine/
 
 define THEFORCEENGINE_INSTALL_TARGET_CMDS
-	mkdir -p $(THEFORCEENGINE_CONF_INIT)
+	$(INSTALL) -d $(THEFORCEENGINE_CONF_INIT)
 	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/theforceengine $(TARGET_DIR)/usr/bin/theforceengine
 	rsync -arv --exclude 'CMakeLists.txt' $(@D)/TheForceEngine/Mods $(THEFORCEENGINE_CONF_INIT)
 	rsync -arv $(@D)/TheForceEngine/Captions      $(THEFORCEENGINE_CONF_INIT)
