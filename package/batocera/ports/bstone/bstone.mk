@@ -17,9 +17,9 @@ BSTONE_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 BSTONE_CONF_OPTS += -DCMAKE_INSTALL_PREFIX="/usr/bin"
 
 define BSTONE_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/src/bstone/bstone $(TARGET_DIR)/usr/bin/bstone
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/src/bstone/bstone $(TARGET_DIR)/usr/bin/bstone
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(BSTONE_PKGDIR)/bstone.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(BSTONE_PKGDIR)/bstone.keys
 endef
 
 $(eval $(cmake-package))

@@ -15,7 +15,7 @@ define XBOX_XCLOUD_CLIENT_EXTRACT_CMDS
 endef
 
 define XBOX_XCLOUD_CLIENT_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0754 -D $(@D)/$(XBOX_XCLOUD_CLIENT_SOURCE) $(TARGET_DIR)/usr/bin/greenlight
+	$(INSTALL) -D -m 0754 $(@D)/$(XBOX_XCLOUD_CLIENT_SOURCE) $(TARGET_DIR)/usr/bin/greenlight
 endef
 
 $(eval $(generic-package))

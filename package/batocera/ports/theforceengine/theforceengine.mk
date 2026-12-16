@@ -32,7 +32,7 @@ THEFORCEENGINE_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/system/conf
 
 define THEFORCEENGINE_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(THEFORCEENGINE_CONF_INIT)
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/theforceengine $(TARGET_DIR)/usr/bin/theforceengine
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/theforceengine $(TARGET_DIR)/usr/bin/theforceengine
 	rsync -arv --exclude 'CMakeLists.txt' $(@D)/TheForceEngine/Mods $(THEFORCEENGINE_CONF_INIT)
 	rsync -arv $(@D)/TheForceEngine/Captions      $(THEFORCEENGINE_CONF_INIT)
 	rsync -arv $(@D)/TheForceEngine/Documentation $(THEFORCEENGINE_CONF_INIT)
@@ -44,11 +44,11 @@ define THEFORCEENGINE_INSTALL_TARGET_CMDS
 endef
 
 define THEFORCEENGINE_PATCH_ZIP
-	$(INSTALL) -m 0644 -D -t $(THEFORCEENGINE_CONF_INIT)/Mods $(THEFORCEENGINE_DL_DIR)/$(THEFORCEENGINE_PATCH_SOURCE)
+	$(INSTALL) -D -m 0644 -t $(THEFORCEENGINE_CONF_INIT)/Mods $(THEFORCEENGINE_DL_DIR)/$(THEFORCEENGINE_PATCH_SOURCE)
 endef
 
 define THEFORCEENGINE_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(THEFORCEENGINE_PKGDIR)/theforceengine.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(THEFORCEENGINE_PKGDIR)/theforceengine.keys
 endef
 
 THEFORCEENGINE_POST_INSTALL_TARGET_HOOKS += THEFORCEENGINE_PATCH_ZIP

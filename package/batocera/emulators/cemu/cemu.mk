@@ -55,8 +55,8 @@ endif
 CEMU_BINARY = Cemu_$(call LOWERCASE,$(CMAKE_TARGET_BUILD_TYPE))
 
 define CEMU_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/bin/$(CEMU_BINARY) $(TARGET_DIR)/usr/bin/cemu/cemu
-	$(INSTALL) -m 0755 -D $(CEMU_PKGDIR)/get-audio-device $(TARGET_DIR)/usr/bin/cemu/get-audio-device
+	$(INSTALL) -D -m 0755 $(@D)/bin/$(CEMU_BINARY) $(TARGET_DIR)/usr/bin/cemu/cemu
+	$(INSTALL) -D -m 0755 $(CEMU_PKGDIR)/get-audio-device $(TARGET_DIR)/usr/bin/cemu/get-audio-device
 	# game profiles, shared fonts and translations are read from <prefix>/share/Cemu
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/Cemu
 	cp -pr $(@D)/bin/gameProfiles $(@D)/bin/resources $(TARGET_DIR)/usr/share/Cemu/

@@ -121,7 +121,7 @@ define MAME_SRC_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/{legal,man,swlist}
 
 	# Install binaries and default distro
-	$(INSTALL) -m 0755 -D -t $(MAME_SRC_DIST_DIR)/usr/bin/mame $(@D)/mame $(addprefix $(@D)/,$(MAME_SRC_TOOLS))
+	$(INSTALL) -D -m 0755 -t $(MAME_SRC_DIST_DIR)/usr/bin/mame $(@D)/mame $(addprefix $(@D)/,$(MAME_SRC_TOOLS))
 	$(HOST_DIR)/bin/llvm-strip $(addprefix $(MAME_SRC_DIST_DIR)/usr/bin/mame/,mame $(MAME_SRC_TOOLS))
 	cp $(@D)/{COPYING,README.md,uismall.bdf} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
 	cp -r $(@D)/{artwork,bgfx,hash,hlsl,ini,keymaps,language,plugins,roms,samples,web} $(MAME_SRC_DIST_DIR)/usr/bin/mame/

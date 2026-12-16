@@ -3,8 +3,7 @@
 # uboot-amlogic-s4t7
 #
 ################################################################################
-
-# Branch: khadas-vims-v2019.01-mainline, Commit date: Mar 25, 2026 (please update when updating commit ref)
+# Version: Commits on Mar 25, 2026 (branch khadas-vims-v2019.01-mainline)
 UBOOT_AMLOGIC_S4T7_VERSION = a7b06ca0498f2da0faf14e75148b5075c84d7381
 UBOOT_AMLOGIC_S4T7_SITE = "https://github.com/khadas/u-boot.git"
 UBOOT_AMLOGIC_S4T7_SITE_METHOD = git

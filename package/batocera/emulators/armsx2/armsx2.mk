@@ -63,7 +63,7 @@ ARMSX2_CONF_OPTS += -DUSE_VULKAN=OFF
 endif
 
 define ARMSX2_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/bin/armsx2-qt $(TARGET_DIR)/usr/armsx2/bin/armsx2-qt
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/armsx2-qt $(TARGET_DIR)/usr/armsx2/bin/armsx2-qt
 	cp -pr  $(@D)/bin/resources $(TARGET_DIR)/usr/armsx2/bin/
 	cp -pr  $(@D)/buildroot-build/bin/translations $(TARGET_DIR)/usr/armsx2/bin/
 	# use our SDL config

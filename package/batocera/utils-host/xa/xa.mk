@@ -13,7 +13,7 @@ define HOST_XA_BUILD_CMDS
 endef
 
 define HOST_XA_INSTALL_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/xa $(HOST_DIR)/bin/xa
+	$(INSTALL) -D -m 0755 $(@D)/xa $(HOST_DIR)/bin/xa
 endef
 
 $(eval $(host-generic-package))

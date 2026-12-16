@@ -68,7 +68,7 @@ endef
 RPCS3_POST_INSTALL_TARGET_HOOKS += RPCS3_INSTALL_RPCS3_EXIT
 
 define RPCS3_INSTALL_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(RPCS3_PKGDIR)/*.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(RPCS3_PKGDIR)/*.keys
 endef
 
 # RPCS3 looks for its .qm files in Qt's TranslationsPath

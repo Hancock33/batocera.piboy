@@ -24,7 +24,7 @@ $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,graphics.hypseus-s
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_ANY,scanlines.hypseus-singe.emulator.yml))
 
 define HYPSEUS_SINGE_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/src/buildroot-build/hypseus $(TARGET_DIR)/usr/bin/hypseus
+	$(INSTALL) -D -m 0755 $(@D)/src/buildroot-build/hypseus $(TARGET_DIR)/usr/bin/hypseus
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/hypseus-singe
 
 	# copy support files
@@ -34,7 +34,7 @@ define HYPSEUS_SINGE_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0644 -t $(TARGET_DIR)/usr/share/hypseus-singe $(@D)/doc/*.ini
 
 	#evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(HYPSEUS_SINGE_PKGDIR)/*.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(HYPSEUS_SINGE_PKGDIR)/*.keys
 endef
 
 $(eval $(cmake-package))

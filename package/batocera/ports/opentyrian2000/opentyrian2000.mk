@@ -28,7 +28,7 @@ define OPENTYRIAN2000_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/opentyrian
 	cp -a  $(OPENTYRIAN2000_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/opentyrian/
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(OPENTYRIAN2000_PKGDIR)/opentyrian.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENTYRIAN2000_PKGDIR)/opentyrian.keys
 endef
 
 $(eval $(generic-package))

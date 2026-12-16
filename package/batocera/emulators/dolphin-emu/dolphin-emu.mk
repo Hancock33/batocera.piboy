@@ -77,7 +77,7 @@ endef
 
 define DOLPHIN_EMU_INI
 	# copy extra triforce ini files - force overwrite
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/dolphin-emu/Sys/GameSettings $(DOLPHIN_EMU_PKGDIR)/ini/*.ini
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/dolphin-emu/Sys/GameSettings $(DOLPHIN_EMU_PKGDIR)/ini/*.ini
 	cd $(TARGET_DIR)/usr/bin && ln -sf dolphin-emu dolphin-emu.desktopconfig
 endef
 

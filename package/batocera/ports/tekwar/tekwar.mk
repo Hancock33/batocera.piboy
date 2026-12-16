@@ -23,10 +23,10 @@ endef
 define TEKWAR_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(@D)/tekwar -D $(TARGET_DIR)/usr/bin/etekwar
 	# make rom path
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/etekwar $(@D)/rsrc/*.dat
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/etekwar $(@D)/rsrc/*.dat
 
 	# evmap config
-	$(INSTALL) -m 0644 -D $(TEKWAR_PKGDIR)/tekwar.keys $(TARGET_DIR)/usr/share/evmapy/etekwar.keys
+	$(INSTALL) -D -m 0644 $(TEKWAR_PKGDIR)/tekwar.keys $(TARGET_DIR)/usr/share/evmapy/etekwar.keys
 endef
 
 $(eval $(generic-package))

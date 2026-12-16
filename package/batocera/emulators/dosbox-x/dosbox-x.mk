@@ -21,7 +21,7 @@ DOSBOX_X_CONF_OPTS = --enable-core-inline \
 					--with-sdl2-prefix="$(STAGING_DIR)/usr"
 
 define DOSBOX_X_CONFIGURE_CONFIG
-	$(INSTALL) -m 0644 -D $(@D)/dosbox-x.reference.conf $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/dosbox/dosboxx.conf
+	$(INSTALL) -D -m 0644 $(@D)/dosbox-x.reference.conf $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/dosbox/dosboxx.conf
 endef
 
 DOSBOX_X_POST_INSTALL_TARGET_HOOKS += DOSBOX_X_CONFIGURE_CONFIG

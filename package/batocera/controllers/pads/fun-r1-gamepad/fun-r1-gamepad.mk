@@ -13,8 +13,8 @@ define FUN_R1_GAMEPAD_BUILD_CMDS
 endef
 
 define FUN_R1_GAMEPAD_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/fun_r1_gamepad $(TARGET_DIR)/usr/bin/fun_r1_gamepad
-	$(INSTALL) -m 0755 -D $(FUN_R1_GAMEPAD_PKGDIR)/S31funr1gamepad $(TARGET_DIR)/etc/init.d/S31funr1gamepad
+	$(INSTALL) -D -m 0755 $(@D)/fun_r1_gamepad $(TARGET_DIR)/usr/bin/fun_r1_gamepad
+	$(INSTALL) -D -m 0755 $(FUN_R1_GAMEPAD_PKGDIR)/S31funr1gamepad $(TARGET_DIR)/etc/init.d/S31funr1gamepad
 endef
 
 $(eval $(generic-package))

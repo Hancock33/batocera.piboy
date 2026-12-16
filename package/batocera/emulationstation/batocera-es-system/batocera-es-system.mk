@@ -67,16 +67,16 @@ define BATOCERA_ES_SYSTEM_BUILD_PO_FILES
 endef
 
 define BATOCERA_ES_SYSTEM_INSTALL_STAGING_CMDS
-	$(INSTALL) -m 0644 -D $(@D)/es_external_translations.h $(STAGING_DIR)/usr/share/batocera-es-system/es_external_translations.h
-	$(INSTALL) -m 0644 -D $(@D)/es_keys_translations.h $(STAGING_DIR)/usr/share/batocera-es-system/es_keys_translations.h
+	$(INSTALL) -D -m 0644 $(@D)/es_external_translations.h $(STAGING_DIR)/usr/share/batocera-es-system/es_external_translations.h
+	$(INSTALL) -D -m 0644 $(@D)/es_keys_translations.h $(STAGING_DIR)/usr/share/batocera-es-system/es_keys_translations.h
 	cp -pr $(@D)/locales $(STAGING_DIR)/usr/share/batocera-es-system
 endef
 
 define BATOCERA_ES_SYSTEM_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D $(@D)/es_systems.cfg $(TARGET_DIR)/usr/share/emulationstation/es_systems.cfg
-	$(INSTALL) -m 0644 -D $(@D)/es_features.cfg $(TARGET_DIR)/usr/share/emulationstation/es_features.cfg
-	$(INSTALL) -m 0644 -D $(@D)/es_savestates.cfg $(TARGET_DIR)/usr/share/emulationstation/es_savestates.cfg
-	$(INSTALL) -m 0644 -D $(@D)/savestates.json $(TARGET_DIR)/usr/share/batocera/launch/savestates.json
+	$(INSTALL) -D -m 0644 $(@D)/es_systems.cfg $(TARGET_DIR)/usr/share/emulationstation/es_systems.cfg
+	$(INSTALL) -D -m 0644 $(@D)/es_features.cfg $(TARGET_DIR)/usr/share/emulationstation/es_features.cfg
+	$(INSTALL) -D -m 0644 $(@D)/es_savestates.cfg $(TARGET_DIR)/usr/share/emulationstation/es_savestates.cfg
+	$(INSTALL) -D -m 0644 $(@D)/savestates.json $(TARGET_DIR)/usr/share/batocera/launch/savestates.json
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit
 	$(INSTALL) -d $(@D)/roms  # in case there is no rom
 	cp -pr $(@D)/roms $(TARGET_DIR)/usr/share/batocera/datainit/

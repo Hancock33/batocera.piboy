@@ -16,9 +16,9 @@ AVP_CONF_OPTS += -DCMAKE_C_FLAGS="$(TARGET_CFLAGS) -Wno-implicit-function-declar
 AVP_CONF_OPTS += -DOPENGL_TYPE=AUTO
 
 define AVP_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0754 -D $(@D)/buildroot-build/avp $(TARGET_DIR)/usr/bin/avp
+	$(INSTALL) -D -m 0754 $(@D)/buildroot-build/avp $(TARGET_DIR)/usr/bin/avp
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(AVP_PKGDIR)/avp.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(AVP_PKGDIR)/avp.keys
 endef
 
 $(eval $(cmake-package))

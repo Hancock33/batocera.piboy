@@ -17,7 +17,7 @@ HCL_CONF_OPTS += -DUSE_SDL2=ON
 define HCL_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/hcl
 	cp -pr $(@D)/data $(TARGET_DIR)/usr/share/hcl/
-	$(INSTALL) -m 0754 -D $(@D)/buildroot-build/hcl $(TARGET_DIR)/usr/bin/hcl
+	$(INSTALL) -D -m 0754 $(@D)/buildroot-build/hcl $(TARGET_DIR)/usr/bin/hcl
 	# install media
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/hcl
 	cp -a  $(HCL_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/hcl/

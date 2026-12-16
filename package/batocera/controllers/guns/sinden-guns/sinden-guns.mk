@@ -18,20 +18,20 @@ define SINDEN_GUNS_EXTRACT_CMDS
 endef
 
 define SINDEN_GUNS_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D $(SINDEN_GUNS_PKGDIR)/99-sinden.rules $(TARGET_DIR)/etc/udev/rules.d/99-sinden.rules
-	$(INSTALL) -m 0644 -D $(SINDEN_GUNS_PKGDIR)/uvcvideo.conf $(TARGET_DIR)/etc/modprobe.d/uvcvideo.conf
-	$(INSTALL) -m 0755 -D $(SINDEN_GUNS_PKGDIR)/virtual-sindenlightgun-add $(TARGET_DIR)/usr/bin/virtual-sindenlightgun-add
-	$(INSTALL) -m 0755 -D $(SINDEN_GUNS_PKGDIR)/virtual-sindenlightgun-remap $(TARGET_DIR)/usr/bin/virtual-sindenlightgun-remap
+	$(INSTALL) -D -m 0644 $(SINDEN_GUNS_PKGDIR)/99-sinden.rules $(TARGET_DIR)/etc/udev/rules.d/99-sinden.rules
+	$(INSTALL) -D -m 0644 $(SINDEN_GUNS_PKGDIR)/uvcvideo.conf $(TARGET_DIR)/etc/modprobe.d/uvcvideo.conf
+	$(INSTALL) -D -m 0755 $(SINDEN_GUNS_PKGDIR)/virtual-sindenlightgun-add $(TARGET_DIR)/usr/bin/virtual-sindenlightgun-add
+	$(INSTALL) -D -m 0755 $(SINDEN_GUNS_PKGDIR)/virtual-sindenlightgun-remap $(TARGET_DIR)/usr/bin/virtual-sindenlightgun-remap
 
-	$(INSTALL) -m 0644 -D $(SINDEN_GUNS_PKGDIR)/LightgunMono.exe.config.template $(TARGET_DIR)/usr/share/sinden/LightgunMono.exe.config
+	$(INSTALL) -D -m 0644 $(SINDEN_GUNS_PKGDIR)/LightgunMono.exe.config.template $(TARGET_DIR)/usr/share/sinden/LightgunMono.exe.config
 
-	$(INSTALL) -m 0644 -D $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/LightgunMono.exe $(TARGET_DIR)/usr/share/sinden/LightgunMono.exe
-	$(INSTALL) -m 0644 -D $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/AForge.Math.dll $(TARGET_DIR)/usr/share/sinden/AForge.Math.dll
-	$(INSTALL) -m 0644 -D $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/AForge.dll $(TARGET_DIR)/usr/share/sinden/AForge.dll
-	$(INSTALL) -m 0644 -D $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/AForge.Imaging.dll $(TARGET_DIR)/usr/share/sinden/AForge.Imaging.dll
-	#$(INSTALL) -m 0644 -D $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/libSdlInterface.so	$(TARGET_DIR)/usr/share/sinden/libSdlInterface.so
-	#$(INSTALL) -m 0644 -D $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/libCameraInterface.so $(TARGET_DIR)/usr/share/sinden/libCameraInterface.so
-	$(INSTALL) -m 0644 -D $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/License.txt $(TARGET_DIR)/usr/share/sinden/License.txt
+	$(INSTALL) -D -m 0644 $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/LightgunMono.exe $(TARGET_DIR)/usr/share/sinden/LightgunMono.exe
+	$(INSTALL) -D -m 0644 $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/AForge.Math.dll $(TARGET_DIR)/usr/share/sinden/AForge.Math.dll
+	$(INSTALL) -D -m 0644 $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/AForge.dll $(TARGET_DIR)/usr/share/sinden/AForge.dll
+	$(INSTALL) -D -m 0644 $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/AForge.Imaging.dll $(TARGET_DIR)/usr/share/sinden/AForge.Imaging.dll
+	#$(INSTALL) -D -m 0644 $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/libSdlInterface.so	$(TARGET_DIR)/usr/share/sinden/libSdlInterface.so
+	#$(INSTALL) -D -m 0644 $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/libCameraInterface.so $(TARGET_DIR)/usr/share/sinden/libCameraInterface.so
+	$(INSTALL) -D -m 0644 $(@D)/$(SINDEN_GUNS_ARCHIVE_DIR_PLAYER1)/License.txt $(TARGET_DIR)/usr/share/sinden/License.txt
 endef
 
 $(eval $(generic-package))

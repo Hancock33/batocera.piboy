@@ -45,7 +45,7 @@ define XEMU_CHIHIRO_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/xemu-chihiro/data
 	cp $(@D)/data/* $(TARGET_DIR)/usr/share/xemu-chihiro/data/
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/xemu-chihiro/crosshairs
-	cp -f $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/linuxloader/crosshairs/*.png $(TARGET_DIR)/usr/share/xemu-chihiro/crosshairs/
+	cp -f $(LINUXLOADER_PKGDIR)/crosshairs/*.png $(TARGET_DIR)/usr/share/xemu-chihiro/crosshairs/
 endef
 
 define XEMU_CHIHIRO_VERSION_DETAILS
@@ -59,7 +59,7 @@ XEMU_CHIHIRO_SUBPROJECTS = SPIRV-Reflect VulkanMemoryAllocator berkeley-softfloa
 XEMU_CHIHIRO_SUBPROJECTS += genconfig glslang imgui implot keycodemapdb nv2a_vsh_cpu tomlplusplus volk xxhash
 
 define XEMU_CHIHIRO_GET_SUBPROJECTS
-	$(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/xemu/fetch-subprojects.sh \
+	$(XEMU_PKGDIR)/fetch-subprojects.sh \
 		$(@D) $(XEMU_CHIHIRO_DL_DIR)/subprojects $(XEMU_CHIHIRO_SUBPROJECTS)
 endef
 

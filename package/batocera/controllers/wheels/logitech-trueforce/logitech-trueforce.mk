@@ -19,7 +19,7 @@ LOGITECH_TRUEFORCE_LICENSE_FILES = COPYING
 LOGITECH_TRUEFORCE_MODULE_SUBDIRS = mainline
 
 define LOGITECH_TRUEFORCE_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D $(@D)/udev/70-logitech-trueforce.rules $(TARGET_DIR)/etc/udev/rules.d/70-logitech-trueforce.rules
+	$(INSTALL) -D -m 0644 $(@D)/udev/70-logitech-trueforce.rules $(TARGET_DIR)/etc/udev/rules.d/70-logitech-trueforce.rules
 endef
 
 $(eval $(kernel-module))

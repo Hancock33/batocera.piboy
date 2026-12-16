@@ -20,7 +20,7 @@ define TRX_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/trx
 	rm -rf $(TARGET_DIR)/usr/bin/TRX
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/trx
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin/trx $(@D)/src/buildroot-build/TRX
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin/trx $(@D)/src/buildroot-build/TRX
 	cp -rf $(@D)/data/trx/ship/* $(TARGET_DIR)/usr/bin/trx/
 endef
 

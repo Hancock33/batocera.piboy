@@ -35,7 +35,7 @@ ifeq ($(BR2_PACKAGE_LIBRETRO_DOLPHIN),)
 define LIBRETRO_PARALLEL_GX1_SYS_FOLDER
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys/GameSettings
 	cp -r $(@D)/Data/Sys/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys
-	cp -pr $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/dolphin-emu/ini/*.ini $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys/GameSettings
+	cp -pr $(DOLPHIN_EMU_PKGDIR)/ini/*.ini $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys/GameSettings
 endef
 
 LIBRETRO_PARALLEL_GX1_POST_INSTALL_TARGET_HOOKS += LIBRETRO_PARALLEL_GX1_SYS_FOLDER

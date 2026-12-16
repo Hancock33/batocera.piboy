@@ -31,7 +31,7 @@ OPENJK_CONF_OPTS += -DBuildMPCGame=OFF
 OPENJK_CONF_OPTS += -DBuildMPUI=OFF
 
 define OPENJK_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(OPENJK_PKGDIR)/openjk.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENJK_PKGDIR)/openjk.keys
 endef
 
 OPENJK_POST_INSTALL_TARGET_HOOKS += OPENJK_EVMAPY

@@ -29,7 +29,7 @@ define APPLEWIN_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/buildroot-build/source/frontends/libretro/applewin_libretro.so $(TARGET_DIR)/usr/lib/libretro/applewin_libretro.so
 	$(INSTALL) -D -m 0644 $(@D)/buildroot-build/source/frontends/libretro/applewin_libretro.info $(TARGET_DIR)/usr/share/libretro/info/applewin_libretro.info
 	# standalone core
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/sa2 $(TARGET_DIR)/usr/bin/applewin
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/sa2 $(TARGET_DIR)/usr/bin/applewin
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/applewin
 	cp -r $(@D)/resource/* $(TARGET_DIR)/usr/share/applewin/
 	rm -f $(TARGET_DIR)/usr/share/applewin/resource.h

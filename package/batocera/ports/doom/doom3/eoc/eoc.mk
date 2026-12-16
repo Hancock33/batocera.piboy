@@ -12,7 +12,7 @@ EOC_LICENSE_FILES = COPYING.txt
 EOC_DEPENDENCIES = dhewm3
 
 define EOC_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/eoc*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/eoc*.so
 endef
 
 $(eval $(cmake-package))

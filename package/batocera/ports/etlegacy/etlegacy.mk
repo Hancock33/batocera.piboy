@@ -52,8 +52,8 @@ ETLEGACY_CONF_OPTS += -DARM=ON
 endif
 
 define ETLEGACY_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/etlegacy $(@D)/buildroot-build/legacy/legacy_*-dirty.pk3
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/etl $(TARGET_DIR)/usr/bin/etl
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/etlegacy $(@D)/buildroot-build/legacy/legacy_*-dirty.pk3
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/etl $(TARGET_DIR)/usr/bin/etl
 endef
 
 $(eval $(cmake-package))

@@ -92,12 +92,12 @@ define MUPEN64PLUS_CORE_INSTALL_STAGING_CMDS
 endef
 
 define MUPEN64PLUS_CORE_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib $(@D)/projects/unix/libmupen64plus.so.2.0.0
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/mupen64plus $(@D)/data/mupen64plus.ini $(@D)/data/mupencheat.txt
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib $(@D)/projects/unix/libmupen64plus.so.2.0.0
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/mupen64plus $(@D)/data/mupen64plus.ini $(@D)/data/mupencheat.txt
 	ln -sf /usr/share/fonts/dejavu/DejaVuSans.ttf $(TARGET_DIR)/usr/share/mupen64plus/font.ttf
 
 	# input.xml
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/mupen64 $(MUPEN64PLUS_CORE_PKGDIR)/controllers/input.xml
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/mupen64 $(MUPEN64PLUS_CORE_PKGDIR)/controllers/input.xml
 endef
 
 define MUPEN64PLUS_CORE_CROSS_FIXUP

@@ -12,7 +12,7 @@ AWGL_EMULATOR_INFO = awgl.emulator.yml
 
 define AWGL_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(@D)/rawgl -D $(TARGET_DIR)/usr/bin/awgl
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(AWGL_PKGDIR)/awgl.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(AWGL_PKGDIR)/awgl.keys
 endef
 
 $(eval $(cmake-package))

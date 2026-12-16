@@ -33,10 +33,10 @@ endif
 
 define AMIBERRY_INSTALL_TARGET_CMDS
 	# install binary
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/amiberry $(TARGET_DIR)/usr/bin/amiberry
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/amiberry $(TARGET_DIR)/usr/bin/amiberry
 
 	# Copy AROS (open source alternative BIOS)
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/amiga $(@D)/buildroot-build/roms/aros-ext.bin $(@D)/buildroot-build/roms/aros-rom.bin
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/amiga $(@D)/buildroot-build/roms/aros-ext.bin $(@D)/buildroot-build/roms/aros-rom.bin
 
 	# Copy data and whdboot folders
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/amiberry
@@ -45,7 +45,7 @@ define AMIBERRY_INSTALL_TARGET_CMDS
 endef
 
 define AMIBERRY_EVMAP
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(AMIBERRY_PKGDIR)/controllers/*.amiberry.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(AMIBERRY_PKGDIR)/controllers/*.amiberry.keys
 endef
 
 AMIBERRY_POST_INSTALL_TARGET_HOOKS = AMIBERRY_EVMAP

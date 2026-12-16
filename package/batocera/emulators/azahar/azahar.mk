@@ -62,11 +62,11 @@ AZAHAR_CONF_OPTS += -DENABLE_VULKAN=OFF
 endif
 
 define AZAHAR_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/bin/Release/azahar $(TARGET_DIR)/usr/bin/azahar
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/Release/azahar $(TARGET_DIR)/usr/bin/azahar
 endef
 
 define AZAHAR_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(AZAHAR_PKGDIR)/3ds.azahar.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(AZAHAR_PKGDIR)/3ds.azahar.keys
 endef
 
 AZAHAR_POST_INSTALL_TARGET_HOOKS = AZAHAR_EVMAPY

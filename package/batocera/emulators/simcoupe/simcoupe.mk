@@ -16,11 +16,11 @@ SIMCOUPE_BIOS_AND_RESOURCES = /usr/share/simcoupe
 SIMCOUPE_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 
 define SIMCOUPE_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/simcoupe $(TARGET_DIR)/usr/bin/simcoupe
+	$(INSTALL) -D -m 0755 $(@D)/simcoupe $(TARGET_DIR)/usr/bin/simcoupe
 	cp -d $(@D)/_deps/saasound-build/libSAASound* $(TARGET_DIR)/usr/lib/
 	$(INSTALL) -d $(TARGET_DIR)$(SIMCOUPE_BIOS_AND_RESOURCES)
 	cp -r $(@D)/Resource/* $(TARGET_DIR)$(SIMCOUPE_BIOS_AND_RESOURCES)
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(SIMCOUPE_PKGDIR)/samcoupe.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(SIMCOUPE_PKGDIR)/samcoupe.keys
 endef
 
 $(eval $(cmake-package))

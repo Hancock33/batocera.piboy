@@ -13,7 +13,7 @@ LINUXLOADER_EMULATOR_INFO = linuxloader.emulator.yml
 ifeq ($(BR2_x86_64),y)
 LINUXLOADER_DEPENDENCIES += dmidecode ossp wine-x86
 define LINUXLOADER_CROSSHAIRS
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/bin32/linuxloader/crosshairs $(LINUXLOADER_PKGDIR)/crosshairs/*
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/bin32/linuxloader/crosshairs $(LINUXLOADER_PKGDIR)/crosshairs/*
 endef
 
 LINUXLOADER_POST_INSTALL_TARGET_HOOKS += LINUXLOADER_CROSSHAIRS

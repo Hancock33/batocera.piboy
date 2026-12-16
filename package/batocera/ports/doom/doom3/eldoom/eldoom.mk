@@ -12,7 +12,7 @@ ELDOOM_LICENSE_FILES = COPYING.txt
 ELDOOM_DEPENDENCIES = dhewm3
 
 define ELDOOM_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/eldoom*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/eldoom*.so
 endef
 
 $(eval $(cmake-package))

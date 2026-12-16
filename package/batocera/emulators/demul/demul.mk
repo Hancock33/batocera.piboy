@@ -23,7 +23,7 @@ define DEMUL_INSTALL_TARGET_CMDS
 	cp -a $(@D)/* $(TARGET_DIR)/usr/bin/demul
 
 	# copy evmapy configs
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(DEMUL_PKGDIR)/*.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(DEMUL_PKGDIR)/*.keys
 
 	# copy modified pad ini file for 2 players
 	$(INSTALL) -m 0644 -t $(TARGET_DIR)/usr/bin/demul $(DEMUL_PKGDIR)/padDemul.ini

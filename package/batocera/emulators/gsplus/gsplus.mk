@@ -12,9 +12,9 @@ GSPLUS_DEPENDENCIES += host-re2c
 GSPLUS_EMULATOR_INFO = gsplus.emulator.yml
 
 define GSPLUS_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/bin/GSplus $(TARGET_DIR)/usr/bin/GSplus
-	$(INSTALL) -m 0755 -D $(@D)/bin/libx_readline.so $(TARGET_DIR)/usr/lib/libx_readline.so
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(GSPLUS_PKGDIR)/apple2gs.gsplus.keys
+	$(INSTALL) -D -m 0755 $(@D)/bin/GSplus $(TARGET_DIR)/usr/bin/GSplus
+	$(INSTALL) -D -m 0755 $(@D)/bin/libx_readline.so $(TARGET_DIR)/usr/lib/libx_readline.so
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(GSPLUS_PKGDIR)/apple2gs.gsplus.keys
 	cd $(TARGET_DIR)/usr/share/evmapy && ln -sf apple2gs.gsplus.keys apple2.gsplus.keys
 endef
 

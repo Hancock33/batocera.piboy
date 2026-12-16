@@ -12,7 +12,7 @@ SIKKMOD_LICENSE_FILES = COPYING.txt
 SIKKMOD_DEPENDENCIES = dhewm3
 
 define SIKKMOD_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/sikkmod*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/sikkmod*.so
 endef
 
 $(eval $(cmake-package))

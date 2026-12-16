@@ -24,7 +24,7 @@ FSUAE_MAKE_OPTS += \
 	LDFLAGS_FOR_BUILD="$(HOST_LDFLAGS)"
 
 define FSUAE_INSTALL_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(FSUAE_PKGDIR)/*.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(FSUAE_PKGDIR)/*.keys
 endef
 
 define FSUAE_INSTALL_INPUT_DATA

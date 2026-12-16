@@ -24,7 +24,7 @@ define BATOCERA_DRMINFO_BUILD_CMDS
 endef
 
 define BATOCERA_DRMINFO_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/batocera-drminfo $(TARGET_DIR)/usr/bin/batocera-drminfo
+	$(INSTALL) -D -m 0755 $(@D)/batocera-drminfo $(TARGET_DIR)/usr/bin/batocera-drminfo
 endef
 
 $(eval $(generic-package))

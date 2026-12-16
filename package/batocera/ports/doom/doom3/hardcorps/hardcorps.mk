@@ -12,7 +12,7 @@ HARDCORPS_LICENSE_FILES = COPYING.txt
 HARDCORPS_DEPENDENCIES = dhewm3
 
 define HARDCORPS_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/hardcorps*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/hardcorps*.so
 endef
 
 $(eval $(cmake-package))

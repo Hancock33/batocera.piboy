@@ -20,7 +20,7 @@ define PROTOTYPE_INSTALL_TARGET_CMDS
 	# game data
 	cp -a $(@D)/Data $(TARGET_DIR)/usr/share/prototype
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(PROTOTYPE_PKGDIR)/prototype.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(PROTOTYPE_PKGDIR)/prototype.keys
 endef
 
 $(eval $(cmake-package))

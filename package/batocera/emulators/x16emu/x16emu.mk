@@ -30,7 +30,7 @@ endef
 define X16EMU_BIOS
 	$(INSTALL) -d $(@D)/bios
 	cd $(@D)/bios && unzip -x -o $(DL_DIR)/$(X16EMU_DL_SUBDIR)/$(X16EMU_BIOS_SOURCE)
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/commanderx16 $(@D)/bios/rom.bin
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/commanderx16 $(@D)/bios/rom.bin
 endef
 
 X16EMU_POST_INSTALL_TARGET_HOOKS += X16EMU_BIOS

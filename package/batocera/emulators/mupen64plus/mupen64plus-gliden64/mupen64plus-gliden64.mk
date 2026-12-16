@@ -37,8 +37,8 @@ MUPEN64PLUS_GLIDEN64_CONF_OPTS += -DCRC_ARMV8=ON
 endif
 
 define MUPEN64PLUS_GLIDEN64_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/src/plugin/Release/mupen64plus-video-GLideN64.so $(TARGET_DIR)/usr/lib/mupen64plus/mupen64plus-video-gliden64.so
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/mupen64plus $(@D)/ini/*
+	$(INSTALL) -D -m 0755 $(@D)/src/plugin/Release/mupen64plus-video-GLideN64.so $(TARGET_DIR)/usr/lib/mupen64plus/mupen64plus-video-gliden64.so
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/mupen64plus $(@D)/ini/*
 endef
 
 $(eval $(cmake-package))

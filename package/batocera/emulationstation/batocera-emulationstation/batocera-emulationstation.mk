@@ -79,7 +79,7 @@ endif
 # override with BATOCERA_EMULATIONSTATION_KEYS_FILE=/path/to/keys.txt
 # (full path: this is expanded at parse time, before _PKGDIR is set)
 BATOCERA_EMULATIONSTATION_KEYS_FILE ?= $(firstword $(wildcard \
-	$(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulationstation/batocera-emulationstation/keys.txt \
+	$(BATOCERA_EMULATIONSTATION_PKGDIR)/keys.txt \
 	/home/lee/keys.txt))
 BATOCERA_EMULATIONSTATION_KEYS = SCREENSCRAPER_DEV_LOGIN GAMESDB_APIKEY CHEEVOS_DEV_LOGIN HFS_DEV_LOGIN
 
@@ -115,23 +115,23 @@ BATOCERA_EMULATIONSTATION_RESOURCES_DIRS = . help flags battery shaders shaders/
 
 define BATOCERA_EMULATIONSTATION_RESOURCES
 	$(foreach d,$(BATOCERA_EMULATIONSTATION_RESOURCES_DIRS),\
-		$(INSTALL) -m 0644 -D -t $(BATOCERA_EMULATIONSTATION_SHARE)/resources/$(d) $(@D)/resources/$(d)/*.*$(sep))
+		$(INSTALL) -D -m 0644 -t $(BATOCERA_EMULATIONSTATION_SHARE)/resources/$(d) $(@D)/resources/$(d)/*.*$(sep))
 	$(INSTALL) -m 0755 -d $(BATOCERA_EMULATIONSTATION_SHARE)/resources/services
-	$(INSTALL) -m 0644 -D $(BATOCERA_EMULATIONSTATION_PKGDIR)/resources/loading.jpg $(BATOCERA_EMULATIONSTATION_SHARE)/resources/loading.jpg
-	$(INSTALL) -m 0644 -D $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/core/batocera-splash/images/logo.png $(BATOCERA_EMULATIONSTATION_SHARE)/resources/logo.png
+	$(INSTALL) -D -m 0644 $(BATOCERA_EMULATIONSTATION_PKGDIR)/resources/loading.jpg $(BATOCERA_EMULATIONSTATION_SHARE)/resources/loading.jpg
+	$(INSTALL) -D -m 0644 $(BATOCERA_SPLASH_PKGDIR)/images/logo.png $(BATOCERA_EMULATIONSTATION_SHARE)/resources/logo.png
 
 	# ID3v2 lib
-	$(INSTALL) -m 0644 -D $(@D)/libid3v2lib.so $(TARGET_DIR)/usr/lib/libid3v2lib.so
+	$(INSTALL) -D -m 0644 $(@D)/libid3v2lib.so $(TARGET_DIR)/usr/lib/libid3v2lib.so
 
 	# default configs
 	$(INSTALL) -m 0755 -d $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/emulationstation
-	$(INSTALL) -m 0644 -D $(BATOCERA_EMULATIONSTATION_PKGDIR)/controllers/es_input.cfg $(BATOCERA_EMULATIONSTATION_SHARE)/es_input.cfg
+	$(INSTALL) -D -m 0644 $(BATOCERA_EMULATIONSTATION_PKGDIR)/controllers/es_input.cfg $(BATOCERA_EMULATIONSTATION_SHARE)/es_input.cfg
 
 	# hooks
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/batocera-preupdate-gamelists-hook
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/batocera-preupdate-gamelists-hook
 
 	# RomM install scripts
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/romm/batocera-romm-ps3-install
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/romm/batocera-romm-ps3-install
 endef
 
 ### S31emulationstation

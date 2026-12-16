@@ -23,7 +23,7 @@ MELONDS_CONF_OPTS += -DENABLE_WAYLAND=OFF
 endif
 
 define MELONDS_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/melonDS $(TARGET_DIR)/usr/bin/melonDS
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/melonDS $(TARGET_DIR)/usr/bin/melonDS
 endef
 
 $(eval $(cmake-package))

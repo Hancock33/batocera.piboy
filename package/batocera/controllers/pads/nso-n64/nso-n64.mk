@@ -9,8 +9,8 @@ NSO_N64_SOURCE =
 NSO_N64_LICENSE = GPL
 
 define NSO_N64_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D $(NSO_N64_PKGDIR)/99-nso-n64-joystick.rules $(TARGET_DIR)/etc/udev/rules.d/99-nso-n64-joystick.rules
-	$(INSTALL) -m 0755 -D $(NSO_N64_PKGDIR)/nso-n64-calibration.sh $(TARGET_DIR)/usr/bin/nso-n64-calibration.sh
+	$(INSTALL) -D -m 0644 $(NSO_N64_PKGDIR)/99-nso-n64-joystick.rules $(TARGET_DIR)/etc/udev/rules.d/99-nso-n64-joystick.rules
+	$(INSTALL) -D -m 0755 $(NSO_N64_PKGDIR)/nso-n64-calibration.sh $(TARGET_DIR)/usr/bin/nso-n64-calibration.sh
 endef
 
 $(eval $(generic-package))

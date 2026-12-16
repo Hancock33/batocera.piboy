@@ -31,11 +31,11 @@ define DXX_REBIRTH_BUILD_CMDS
 endef
 
 define DXX_REBIRTH_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(@D)/build/d1x-rebirth/d1x-rebirth $(@D)/build/d2x-rebirth/d2x-rebirth
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin $(@D)/build/d1x-rebirth/d1x-rebirth $(@D)/build/d2x-rebirth/d2x-rebirth
 endef
 
 define DXX_REBIRTH_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(DXX_REBIRTH_PKGDIR)/dxx-rebirth.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(DXX_REBIRTH_PKGDIR)/dxx-rebirth.keys
 endef
 
 DXX_REBIRTH_POST_INSTALL_TARGET_HOOKS += DXX_REBIRTH_EVMAPY
