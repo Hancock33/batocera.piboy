@@ -2,4 +2,5 @@ config BR2_PACKAGE_BATOCERA_BATTERY_CHECKER
 	bool "batocera-battery-checker"
 	depends on BR2_PACKAGE_BATOCERA_RESOLUTION
 	help
-	  Service that flashes a warning on screen when the battery drops below 30%.
+	  Service that flashes a warning on screen when the battery
+	  drops below 30%.
