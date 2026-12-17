@@ -16,7 +16,7 @@ $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,sega-ar
 
 define LIBRETRO_MAME_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/lib/libretro/mame_libretro.so
-	tar -xf $(DL_DIR)/$(LIBRETRO_MAME_DL_SUBDIR)/$(LIBRETRO_MAME_SOURCE) -C $(TARGET_DIR)
+	$(TAR) -xf $(DL_DIR)/$(LIBRETRO_MAME_DL_SUBDIR)/$(LIBRETRO_MAME_SOURCE) -C $(TARGET_DIR)
 
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/lr-mame
 	ln -sf /usr/bin/mame/hash $(TARGET_DIR)/usr/share/lr-mame/hash

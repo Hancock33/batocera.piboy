@@ -11,14 +11,14 @@ ROSHAMBO_CASE_DEPENDENCIES = python3
 ROSHAMBO_CASE_DEPENDENCIES += host-python3
 
 define ROSHAMBO_CASE_BUILD_CMDS
-	(cd $(@D) && $(HOST_DIR)/bin/python -m compileall R64)
+	(cd $(@D) && $(HOST_DIR)/bin/python3 -m compileall R64)
 
 	# Ensure build directory is used instead of the read-only package directory
 	$(INSTALL) -d $(@D)/roshambo-build
 	cp $(ROSHAMBO_CASE_PKGDIR)/roshambo-case.py $(@D)/roshambo-build/
 
 	# Run compilation inside the build directory
-	(cd $(@D)/roshambo-build && $(HOST_DIR)/bin/python -m compileall roshambo-case.py)
+	(cd $(@D)/roshambo-build && $(HOST_DIR)/bin/python3 -m compileall roshambo-case.py)
 endef
 
 define ROSHAMBO_CASE_INSTALL_TARGET_CMDS

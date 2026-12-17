@@ -10,7 +10,7 @@ BATOCERA_CONTROLCENTER_DEPENDENCIES = host-gettext host-python3
 
 define BATOCERA_CONTROLCENTER_BUILD_CMDS
 	# update translation files
-	$(HOST_DIR)/bin/python $(BATOCERA_CONTROLCENTER_PKGDIR)/getpot.py $(BATOCERA_CONTROLCENTER_PKGDIR)/controlcenter.xml $(BATOCERA_CONTROLCENTER_PKGDIR)/locales/controlcenter.pot
+	$(HOST_DIR)/bin/python3 $(BATOCERA_CONTROLCENTER_PKGDIR)/getpot.py $(BATOCERA_CONTROLCENTER_PKGDIR)/controlcenter.xml $(BATOCERA_CONTROLCENTER_PKGDIR)/locales/controlcenter.pot
 	$(BATOCERA_CONTROLCENTER_PKGDIR)/updatepo.sh update $(BATOCERA_CONTROLCENTER_PKGDIR)/locales
 endef
 

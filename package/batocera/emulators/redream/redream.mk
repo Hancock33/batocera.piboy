@@ -17,7 +17,7 @@ endif
 
 define REDREAM_EXTRACT_CMDS
 	$(INSTALL) -d $(@D)/target && cd $(@D)/target && \
-		tar xf $(DL_DIR)/$(REDREAM_DL_SUBDIR)/$(REDREAM_SOURCE)
+		$(TAR) xf $(DL_DIR)/$(REDREAM_DL_SUBDIR)/$(REDREAM_SOURCE)
 endef
 
 define REDREAM_INSTALL_TARGET_CMDS

@@ -82,7 +82,7 @@ define MONO_SRC_INSTALL_TARGET_CMDS
 
 	# Pack (root-owned, streamed straight into xz) and publish
 	set -o pipefail; \
-	tar -C $(MONO_SRC_DIST_DIR) --owner=0 --group=0 --numeric-owner -cf - . | \
+	$(TAR) -C $(MONO_SRC_DIST_DIR) --owner=0 --group=0 --numeric-owner -cf - . | \
 		xz -T0 -7 -v > $(@D)/$(MONO_SRC_TARBALL)
 	mv $(@D)/$(MONO_SRC_TARBALL) /mnt/smb/
 	rm -rf $(MONO_SRC_DIST_DIR)

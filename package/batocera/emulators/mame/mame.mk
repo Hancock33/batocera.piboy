@@ -33,7 +33,7 @@ MAME_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/mame/
 define MAME_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/mame
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/mame
-	tar -xf $(DL_DIR)/$(MAME_DL_SUBDIR)/$(MAME_SOURCE) -C $(TARGET_DIR)
+	$(TAR) -xf $(DL_DIR)/$(MAME_DL_SUBDIR)/$(MAME_SOURCE) -C $(TARGET_DIR)
 
 	# Copy extra bgfx shaders
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/bin/mame/bgfx/chains $(MAME_PKGDIR)/crt-geom-deluxe-rgb.json $(MAME_PKGDIR)/crt-geom-deluxe-composite.json

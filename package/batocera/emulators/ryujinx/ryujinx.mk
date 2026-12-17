@@ -39,7 +39,7 @@ endef
 define RYUJINX_DOTNET_INSTALL
 	rm -rf $(HOST_DIR)/dotnet
 	mkdir $(HOST_DIR)/dotnet
-	tar -xf $(RYUJINX_DL_DIR)/$(RYUJINX_DOTNET_FILE) -C $(HOST_DIR)/dotnet
+	$(TAR) -xf $(RYUJINX_DL_DIR)/$(RYUJINX_DOTNET_FILE) -C $(HOST_DIR)/dotnet
 	rm -rf $(HOME)/.local/share/NuGet
 	rm -rf $(HOME)/.nuget/packages
 	rm -rf /tmp/NuGetScratch*

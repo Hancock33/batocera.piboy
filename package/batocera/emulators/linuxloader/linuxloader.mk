@@ -46,7 +46,7 @@ define LINUXLOADER_INSTALL_TARGET_CMDS
 
 	# Extract and copy repo bundled libraries
 	if [ -f $(@D)/libs/linux_x86/Cg-3.1.zip ]; then \
-		unzip -o $(@D)/libs/linux_x86/Cg-3.1.zip -d $(TARGET_DIR)/usr/bin/linuxloader/extralibs/; \
+		$(UNZIP) -o $(@D)/libs/linux_x86/Cg-3.1.zip -d $(TARGET_DIR)/usr/bin/linuxloader/extralibs/; \
 	fi
 	cp -f $(@D)/libs/linux_x86/libCg.so $(TARGET_DIR)/usr/bin/linuxloader/extralibs/libCg2.so
 	cp -f $(@D)/libs/linux_x86/libopenal.so.0 $(TARGET_DIR)/usr/bin/linuxloader/extralibs/

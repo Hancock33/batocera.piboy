@@ -74,7 +74,7 @@ define MUPEN64PLUS_CORE_BUILD_CMDS
 		CROSS_COMPILE="$(STAGING_DIR)/usr/bin/" \
 		AS="$(HOST_DIR)/bin/nasm" \
 		PREFIX="$(STAGING_DIR)/usr" \
-		PKG_CONFIG="$(HOST_DIR)/bin/pkg-config" \
+		PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY)" \
 		HOST_CPU="$(MUPEN64PLUS_HOST_CPU)" \
 		-C $(@D)/projects/unix all $(MUPEN64PLUS_PARAMS) \
 		OPTFLAGS="$(TARGET_CXXFLAGS) -Wno-implicit-function-declaration -Wno-int-conversion"
@@ -84,7 +84,7 @@ define MUPEN64PLUS_CORE_INSTALL_STAGING_CMDS
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" \
 		CROSS_COMPILE="$(STAGING_DIR)/usr/bin/" \
 		PREFIX="$(STAGING_DIR)/usr" \
-		PKG_CONFIG="$(HOST_DIR)/bin/pkg-config" \
+		PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY)" \
 		HOST_CPU="$(MUPEN64PLUS_HOST_CPU)" \
 		INSTALL="/usr/bin/install" \
 		INSTALL_STRIP_FLAG="" \

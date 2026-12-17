@@ -39,7 +39,7 @@ define LIBRETRO_MAME_SRC_BUILD_CMDS
 	LDFLAGS="$(TARGET_LDFLAGS) --sysroot=$(STAGING_DIR)" \
 	PATH="$(HOST_DIR)/bin:$$PATH" \
 	PKG_CONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
-	PKG_CONFIG="$(HOST_DIR)/bin/pkg-config --define-prefix" \
+	PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY) --define-prefix" \
 	SYSROOT="$(STAGING_DIR)" \
 		$(MAKE) -j$(LIBRETRO_MAME_SRC_JOBS) -C $(@D)/ -f Makefile.libretro \
 		$(LIBRETRO_MAME_SRC_EXTRA_ARGS) \
@@ -62,7 +62,7 @@ define LIBRETRO_MAME_SRC_INSTALL_TARGET_CMDS
 
 	# Pack (root-owned, streamed straight into xz) and publish
 	set -o pipefail; \
-	tar -C $(LIBRETRO_MAME_SRC_DIST_DIR) --owner=0 --group=0 --numeric-owner -cf - . | \
+	$(TAR) -C $(LIBRETRO_MAME_SRC_DIST_DIR) --owner=0 --group=0 --numeric-owner -cf - . | \
 		xz -T0 -7 -v > $(@D)/$(LIBRETRO_MAME_SRC_TARBALL)
 	mv $(@D)/$(LIBRETRO_MAME_SRC_TARBALL) /mnt/smb/
 	rm -rf $(LIBRETRO_MAME_SRC_DIST_DIR)

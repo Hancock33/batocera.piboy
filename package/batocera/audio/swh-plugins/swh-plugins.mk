@@ -16,7 +16,7 @@ SWH_PLUGINS_LADSPA = sc4_1882 fast_lookahead_limiter_1913
 define SWH_PLUGINS_BUILD_CMDS
 	touch $(@D)/config.h
 	$(foreach p,$(SWH_PLUGINS_LADSPA), \
-		cd $(@D) && perl ./makestub.pl $(p).xml > $(p).c$(sep))
+		cd $(@D) && $(PERL) ./makestub.pl $(p).xml > $(p).c$(sep))
 	cd $(@D) && $(TARGET_CC) $(TARGET_CFLAGS) $(TARGET_LDFLAGS) -fPIC -shared -I. \
 		sc4_1882.c util/db.c util/rms.c -lm -o sc4_1882.so
 	cd $(@D) && $(TARGET_CC) $(TARGET_CFLAGS) $(TARGET_LDFLAGS) -fPIC -shared -I. \
