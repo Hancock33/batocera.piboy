@@ -1,4 +1,5 @@
 config BR2_PACKAGE_CEMU_COMMON
 	bool "cemu-common"
+
 	help
 	  Emulator information shared by the Cemu packages.

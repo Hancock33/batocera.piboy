@@ -1,4 +1,5 @@
 config BR2_PACKAGE_STEAMDECKGUN
 	bool "steamdeckgun"
+
 	help
 	  udev rules and scripts to use the Steam Deck as a light gun.

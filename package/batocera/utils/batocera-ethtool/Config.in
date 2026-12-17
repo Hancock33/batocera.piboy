@@ -1,5 +1,6 @@
 config BR2_PACKAGE_BATOCERA_ETHTOOL
 	bool "batocera-ethtool"
 	select BR2_PACKAGE_ETHTOOL
+
 	help
 	  udev rule to enable Wake-on-LAN on Ethernet interfaces.

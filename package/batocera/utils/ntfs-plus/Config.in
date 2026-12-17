@@ -4,6 +4,7 @@ config BR2_PACKAGE_NTFS_PLUS
 	depends on BR2_TOOLCHAIN_HAS_THREADS
 	depends on BR2_USE_MMU
 	depends on !BR2_STATIC_LIBS
+
 	help
 	  NTFS filesystem userspace utilities
 
@@ -16,11 +17,13 @@ config BR2_PACKAGE_NTFS_PLUS_ENCRYPTED
 	depends on BR2_PACKAGE_LIBGPG_ERROR_ARCH_SUPPORTS # libgcrypt
 	select BR2_PACKAGE_GNUTLS
 	select BR2_PACKAGE_LIBGCRYPT
+
 	help
 	  Enable support for NTFS encrypted volumes.
 
 config BR2_PACKAGE_NTFS_PLUS_NTFSPROGS
 	bool "ntfsprogs"
+
 	help
 	  Install NTFS utilities.
 

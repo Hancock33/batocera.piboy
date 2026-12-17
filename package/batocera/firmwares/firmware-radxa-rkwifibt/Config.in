@@ -1,5 +1,6 @@
 config BR2_PACKAGE_FIRMWARE_RADXA_RKWIFIBT
 	bool "firmware-radxa-rkwifibt"
+
 	help
 	  Wi-Fi and Bluetooth firmware for Radxa Rockchip boards.
 

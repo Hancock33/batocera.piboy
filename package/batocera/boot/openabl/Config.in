@@ -2,6 +2,7 @@ config BR2_PACKAGE_OPENABL
 	bool "openabl"
 	depends on BR2_aarch64
 	select BR2_PACKAGE_PV
+
 	help
 	  Qualcomm's Android Bootloader (ABL) with a graphical boot menu
 	  and standard Linux boot, built for the board's chipset.
@@ -14,6 +15,7 @@ if BR2_PACKAGE_OPENABL
 config BR2_PACKAGE_OPENABL_STANDARD_BOOT
 	bool "standard boot"
 	default y
+
 	help
 	  UEFI boot manager, Boot Loader Specification entries, unified
 	  kernel images, extlinux.conf and the card boot logo. Without
@@ -21,6 +23,7 @@ config BR2_PACKAGE_OPENABL_STANDARD_BOOT
 
 config BR2_PACKAGE_OPENABL_DEBUG
 	bool "debug build"
+
 	help
 	  Adds a Debug section to the boot menu.
 

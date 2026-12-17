@@ -1,6 +1,7 @@
 config BR2_PACKAGE_EOC
 	bool "eoc"
 	select BR2_PACKAGE_DHEWM3
+
 	help
 	  HeXen: Edge Of Chaos, a mod for Dhewm3.
 

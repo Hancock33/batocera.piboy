@@ -12,6 +12,7 @@ config BR2_PACKAGE_OPENRAVEN
 	select BR2_PACKAGE_WIRELESS_TOOLS
 	select BR2_PACKAGE_WIRELESS_TOOLS_LIB
 	select BR2_PACKAGE_XLIB_LIBX11
+
 	help
 	  A loader for the Halo: Fireteam Raven arcade game (v3.11)
 

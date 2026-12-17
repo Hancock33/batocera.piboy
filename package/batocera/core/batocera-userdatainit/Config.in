@@ -1,4 +1,5 @@
 config BR2_PACKAGE_BATOCERA_USERDATAINIT
 	bool "batocera-userdatainit"
+
 	help
 	  Default files used to initialise /userdata on first boot.

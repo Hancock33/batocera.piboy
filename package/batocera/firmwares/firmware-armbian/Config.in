@@ -10,6 +10,7 @@ config BR2_PACKAGE_FIRMWARE_ARMBIAN
 config BR2_PACKAGE_FIRMWARE_ARMBIAN_FILES
 	string "files to install"
 	depends on BR2_PACKAGE_FIRMWARE_ARMBIAN
+
 	help
 	  Space-separated paths in the repository to install.
 	  Leave empty to install the whole repository.
