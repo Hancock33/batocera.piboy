@@ -23,7 +23,7 @@ OPENJKDF2_GIT_SUBMODULES = YES
 OPENJKDF2_LICENSE = GPL-2.0, MIT
 OPENJKDF2_LICENSE_FILES = LICENSE.txt
 OPENJKDF2_DEPENDENCIES += gamenetworkingsockets libcurl libfreeglut libglew libgtk3 libpng openal
-OPENJKDF2_DEPENDENCIES += physfs protobuf python3 sdl2 sdl2_mixer zlib
+OPENJKDF2_DEPENDENCIES += physfs protobuf python3 sdl3 sdl3_mixer zlib
 OPENJKDF2_DEPENDENCIES += host-clang host-python-cog
 OPENJKDF2_EMULATOR_INFO = openjkdf2.emulator.yml
 
@@ -31,7 +31,8 @@ OPENJKDF2_SUPPORTS_IN_SOURCE_BUILD = NO
 
 OPENJKDF2_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 OPENJKDF2_CONF_OPTS += -DCMAKE_EXE_LINKER_FLAGS="-Wl,-O1,--as-needed -fuse-ld=mold -lm -lstdc++"
-OPENJKDF2_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_CFLAGS) -I$(STAGING_DIR)/usr/include/SDL2 -I$(STAGING_DIR)/usr/include/GameNetworkingSockets"
+OPENJKDF2_CONF_OPTS += -DCMAKE_C_FLAGS="$(TARGET_CFLAGS) -I$(STAGING_DIR)/usr/include/SDL3 -I$(STAGING_DIR)/usr/include/SDL3_mixer"
+OPENJKDF2_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_CXXFLAGS) -I$(STAGING_DIR)/usr/include/SDL3 -I$(STAGING_DIR)/usr/include/SDL3_mixer -I$(STAGING_DIR)/usr/include/GameNetworkingSockets"
 OPENJKDF2_CONF_OPTS += -DCMAKE_INSTALL_PREFIX="/usr/bin"
 OPENJKDF2_CONF_OPTS += -DPLAT_LINUX_64=ON
 # Avoid building libraries set crosscompiling off, although we are...

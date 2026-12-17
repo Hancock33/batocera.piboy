@@ -3,8 +3,8 @@
 # omf2097
 #
 ################################################################################
-# Version: Commits on Dec 14, 2026
-OMF2097_VERSION = 3bff4f52c2a5c90f356a91d1110e8344488df138
+# Version: Commits on Dec 17, 2026
+OMF2097_VERSION = fdd3f5627fda3c2b6f35f8e6dcff88e2b393abab
 OMF2097_SITE = $(call github,omf2097,openomf,$(OMF2097_VERSION))
 OMF2097_LICENSE = MIT
 OMF2097_DEPENDENCIES = enet libconfuse libminiupnpc sdl2 sdl2_mixer

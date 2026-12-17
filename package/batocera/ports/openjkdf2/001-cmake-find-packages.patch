@@ -1,64 +1,17 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 74471362..17c91178 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -210,8 +210,23 @@ include_directories(
-     ${PROJECT_SOURCE_DIR}/src/external/nativefiledialog-extended
- )
- 
-+find_package(PkgConfig REQUIRED)
-+
- if(TARGET_USE_SDL2)
--    include_directories(${SDL_INCLUDE_DIRS} ${SDL_MIXER_INCLUDE_DIRS})
-+	pkg_check_modules(SDL2 REQUIRED sdl2)
-+	pkg_check_modules(SDL2_mixer REQUIRED SDL2_mixer)
-+
-+	if (SDL2_FOUND)
-+		message(STATUS "Found SDL2: ${SDL2_LIBRARIES}")
-+	else()
-+		message(FATAL_ERROR "SDL2 not found!")
-+	endif()
-+
-+	if (SDL2_mixer_FOUND)
-+		message(STATUS "Found SDL2_mixer: ${SDL2_mixer_LIBRARIES}")
-+	else()
-+		message(FATAL_ERROR "SDL2_mixer not found!")
-+	endif()
- endif()
- 
- if(TARGET_USE_OPENAL AND NOT OPENAL_COMPILING_FROM_SRC)
-@@ -308,6 +323,19 @@ endif()
+@@ -308,6 +308,12 @@ endif()
  add_dependencies(sith_engine generate_globals)
  plat_specific_deps()
  
 +if(TARGET_USE_PHYSFS)
++    find_package(PkgConfig REQUIRED)
 +    pkg_check_modules(PHYSFS REQUIRED physfs)
-+    message(STATUS "Looking for system-installed PhysFS 3.2.0")
-+    find_package(PhysFS 3.2.0 REQUIRED)
-+
-+    if(PhysFS_FOUND)
-+        message(STATUS "Found PhysFS: ${PhysFS_LIBRARIES}")
-+        add_compile_definitions(PLATFORM_PHYSFS)
-+    else()
-+        message(FATAL_ERROR "PhysFS 3.2.0 not found on the system. Please install it.")
-+    endif()
++    add_compile_definitions(PLATFORM_PHYSFS)
 +endif()
 +
  if(TARGET_ANDROID)
      add_library(${BIN_NAME} SHARED ${GAME_MAIN_SOURCE_FILES})
      target_link_libraries(${BIN_NAME} PRIVATE ${SDL2_COMMON_LIBS} sith_engine)
-@@ -322,7 +350,14 @@ elseif(TARGET_HOOKS)
-     target_link_libraries(${BIN_NAME}_kvm PRIVATE  ${SDL2_COMMON_LIBS} sith_engine)
- else()
-     add_executable(${BIN_NAME} ${GAME_MAIN_SOURCE_FILES})
--    target_link_libraries(${BIN_NAME} PRIVATE ${SDL2_COMMON_LIBS} sith_engine)
-+    target_link_libraries(${BIN_NAME} PRIVATE sith_engine)
-+
-+    if(SDL2_FOUND)
-+        target_link_libraries(${BIN_NAME} PRIVATE ${SDL2_LIBRARIES})
-+    endif()
-+    if(SDL2_mixer_FOUND)
-+        target_link_libraries(${BIN_NAME} PRIVATE ${SDL2_mixer_LIBRARIES})
-+    endif()
- 
-     # OPENJKDF2_FORCE_ASAN=1 applies ASAN to just the game code
-     # (sith_engine object lib + this exe), not the vendored deps — avoids a full
