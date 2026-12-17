@@ -1,8 +1,7 @@
 diff --git a/SpaceCadetPinball/pch.h b/SpaceCadetPinball/pch.h
-index 281dfd1..b970c00 100644
 --- a/SpaceCadetPinball/pch.h
 +++ b/SpaceCadetPinball/pch.h
-@@ -95,13 +95,14 @@ inline FILE* fopenu(const char* path, const char* opt)
+@@ -121,13 +121,14 @@ inline FILE* fopenu(const char* path, const char* opt)
  #endif
  
  // Platform specific data paths not found in SDL

@@ -1,5 +1,4 @@
 diff --git a/bin/windows/vpx/src/backtrace.c b/bin/windows/vpx/src/backtrace.c
-index 4bbe88bbe9..921072ad6b 100644
 --- a/bin/windows/vpx/src/backtrace.c
 +++ b/bin/windows/vpx/src/backtrace.c
 @@ -531,7 +531,7 @@ exception_filter(LPEXCEPTION_POINTERS info)
@@ -12,10 +11,9 @@ index 4bbe88bbe9..921072ad6b 100644
      if (logfd) {
          time_t curtime;
 diff --git a/src/common/platform/posix/sdl/i_main.cpp b/src/common/platform/posix/sdl/i_main.cpp
-index 08f8a6667c..10c581502f 100644
 --- a/src/common/platform/posix/sdl/i_main.cpp
 +++ b/src/common/platform/posix/sdl/i_main.cpp
-@@ -216,23 +216,7 @@ int main (int argc, char **argv)
+@@ -210,23 +210,7 @@ int main (int argc, char **argv)
  
  	Args = new FArgs(argc, argv);
  
@@ -41,7 +39,6 @@ index 08f8a6667c..10c581502f 100644
  	I_StartupJoysticks();
  
 diff --git a/src/common/platform/posix/unix/i_specialpaths.cpp b/src/common/platform/posix/unix/i_specialpaths.cpp
-index 20ee214623..8fe732f76a 100644
 --- a/src/common/platform/posix/unix/i_specialpaths.cpp
 +++ b/src/common/platform/posix/unix/i_specialpaths.cpp
 @@ -59,52 +59,16 @@ DEFGETPATH(Config, "XDG_CONFIG_HOME", "$HOME/config/settings");
@@ -121,7 +118,6 @@ index 20ee214623..8fe732f76a 100644
  
  //===========================================================================
 diff --git a/src/gameconfigfile.cpp b/src/gameconfigfile.cpp
-index de67174ba3..932e3ed1fd 100644
 --- a/src/gameconfigfile.cpp
 +++ b/src/gameconfigfile.cpp
 @@ -142,7 +142,7 @@ static void CollectDefaultSearchPaths()

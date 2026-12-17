@@ -1,8 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index ab69e72b9..e2a34711c 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -376,8 +376,10 @@ if (HAVE_VULKAN)
+@@ -383,8 +383,10 @@ if (HAVE_VULKAN)
  	add_subdirectory( libraries/ZVulkan )
  endif()
  

@@ -1,23 +1,20 @@
 diff --git a/StuntCarRacer.cpp b/StuntCarRacer.cpp
-index 161a63c..9980675 100644
 --- a/StuntCarRacer.cpp
 +++ b/StuntCarRacer.cpp
-@@ -1414,13 +1414,7 @@ static void HandleTrackMenu( CDXUTTextHelper &txtHelper )
- 	// output instructions
- 	const D3DSURFACE_DESC *pd3dsdBackBuffer = DXUTGetBackBufferSurfaceDesc();
- 	txtHelper.SetInsertionPos( x, static_cast<int>(pd3dsdBackBuffer->Height-15*8*textScale) );
--	txtHelper.DrawFormattedTextLine( L"Current track - " STRING, (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
--#ifdef __EMSCRIPTEN__
--	txtHelper.DrawTextLine( L"Arrow keys to move, Enter or Space to choose" );
--#else
--	txtHelper.DrawTextLine( L"Arrow keys to move, Enter or Space to choose, Escape to quit" );
--#endif
+@@ -1515,11 +1515,7 @@ static void HandleTrackMenu( CDXUTTextHelper &txtHelper )
+ 			keyPress = '\0';
+ 		return;
+ 		}
+-	if (page == MENU_MAIN)
+-		txtHelper.DrawTextLine( L"Arrow keys to move, Enter or Space to choose" );
+-	else
+-		txtHelper.DrawTextLine( L"Arrow keys to move, Enter or Space to choose, Escape to go back" );
 -	txtHelper.DrawTextLine( L"Or '1' to '8', then 'S' to select.  'L' to switch Super League On/Off" );
-+	txtHelper.DrawFormattedTextLine( L"Current track - " STRING L".  Press 'Start' to select", (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
++	txtHelper.DrawTextLine( L"Press 'Start' to select" );
  
  	if ((keyPress >= firstMenuOption) && (keyPress <= lastMenuOption))
  		{
-@@ -1457,20 +1451,11 @@ static void HandleTrackPreview( CDXUTTextHelper &txtHelper )
+@@ -1558,20 +1554,11 @@ static void HandleTrackPreview( CDXUTTextHelper &txtHelper )
  	float textScale = GetTextScale();
  	DrawMenuRows( txtHelper, static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(15*8*textScale), static_cast<int>(15*textScale), 0 );
  	txtHelper.SetInsertionPos( static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-15*9*textScale) );

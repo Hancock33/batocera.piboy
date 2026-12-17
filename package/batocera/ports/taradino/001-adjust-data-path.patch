@@ -1,8 +1,7 @@
 diff --git a/rott/rt_datadir.c b/rott/rt_datadir.c
-index fdd868a..9fb2e20 100644
 --- a/rott/rt_datadir.c
 +++ b/rott/rt_datadir.c
-@@ -255,7 +255,7 @@ static void AddXdgDirs(void)
+@@ -254,7 +254,7 @@ static void AddXdgDirs(void)
  		env = tmp_env;
  	}
  
@@ -11,7 +10,7 @@ index fdd868a..9fb2e20 100644
  	free(tmp_env);
  
  	env = getenv("XDG_DATA_DIRS");
-@@ -264,7 +264,7 @@ static void AddXdgDirs(void)
+@@ -263,7 +263,7 @@ static void AddXdgDirs(void)
  		env = "/usr/local/share:/usr/share";
  	}
  

@@ -1,8 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 5565bfdda..ab69e72b9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -59,6 +59,8 @@ list( APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake )
+@@ -66,6 +66,8 @@ list( APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake )
  include( FindPackageHandleStandardArgs )
  
  # Support cross compiling
@@ -11,7 +10,7 @@ index 5565bfdda..ab69e72b9 100644
  option( FORCE_CROSSCOMPILE "Turn on cross compiling." NO )
  if( FORCE_CROSSCOMPILE )
  	set( CMAKE_CROSSCOMPILING TRUE )
-@@ -445,8 +447,10 @@ endif()
+@@ -452,8 +454,10 @@ endif()
  add_subdirectory( libraries/lzma )
  add_subdirectory( libraries/miniz )
  add_subdirectory( tools )

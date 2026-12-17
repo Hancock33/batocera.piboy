@@ -1,8 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index b57379753..fab5d4c6b 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -97,6 +97,8 @@ include( FindPackageHandleStandardArgs )
+@@ -110,6 +110,8 @@ include( FindPackageHandleStandardArgs )
  include( CheckSourceCompiles )
  
  # Support cross compiling
@@ -11,7 +10,7 @@ index b57379753..fab5d4c6b 100644
  option( FORCE_CROSSCOMPILE "Turn on cross compiling." NO )
  if( FORCE_CROSSCOMPILE )
  	set( CMAKE_CROSSCOMPILING TRUE )
-@@ -295,7 +297,9 @@ endmacro()
+@@ -308,7 +310,9 @@ endmacro()
  option( NO_OPENAL "Disable OpenAL sound support" OFF )
  
  find_package( BZip2 )
@@ -22,7 +21,7 @@ index b57379753..fab5d4c6b 100644
  
  include( FindPkgConfig )
  if( PkgConfig_FOUND )
-@@ -503,37 +507,39 @@ elseif(GIT_FOUND)
+@@ -516,37 +520,39 @@ elseif(GIT_FOUND)
  	endforeach()
  endif()
  
@@ -92,7 +91,7 @@ index b57379753..fab5d4c6b 100644
  endif()
  
  if( BZIP2_FOUND AND NOT FORCE_INTERNAL_BZIP2 )
-@@ -546,31 +552,33 @@ else()
+@@ -559,31 +565,33 @@ else()
  	set( BZIP2_LIBRARY bz2 )
  endif()
  
@@ -149,7 +148,7 @@ index b57379753..fab5d4c6b 100644
  
  set( LZMA_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libraries/lzma/C" )
  
-@@ -585,26 +593,40 @@ if( NOT CMAKE_CROSSCOMPILING )
+@@ -598,26 +606,40 @@ if( NOT CMAKE_CROSSCOMPILING )
  endif()
  
  # Install the entire docs directory in the distributed zip package

@@ -1,8 +1,7 @@
 diff --git a/lib/VCMIDirs.cpp b/lib/VCMIDirs.cpp
-index b6e7aeb06..778f91e99 100644
 --- a/lib/VCMIDirs.cpp
 +++ b/lib/VCMIDirs.cpp
-@@ -542,7 +542,7 @@ bfs::path VCMIDirsXDG::userDataPath() const
+@@ -545,7 +545,7 @@ bfs::path VCMIDirsXDG::userDataPath() const
  	if((homeDir = getenv("XDG_DATA_HOME")))
  		return bfs::path(homeDir) / "vcmi";
  	else if((homeDir = getenv("HOME")))
@@ -11,8 +10,8 @@ index b6e7aeb06..778f91e99 100644
  	else
  		return ".";
  }
-@@ -566,7 +566,7 @@ bfs::path VCMIDirsXDG::userConfigPath() const
- 	
+@@ -569,7 +569,7 @@ bfs::path VCMIDirsXDG::userConfigPath() const
+ 
  	tempResult = getenv("HOME");
  	if (tempResult)
 -		return bfs::path(tempResult) / ".config" / "vcmi";

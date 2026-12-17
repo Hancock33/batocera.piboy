@@ -1,5 +1,4 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 5e946ede..0c77a574 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -14,6 +14,8 @@ if(NOT CMAKE_BUILD_TYPE)
@@ -44,7 +43,7 @@ index 5e946ede..0c77a574 100644
  
  # build tree-sitter parser
  include_directories(third-party/tree-sitter/tree-sitter/lib/include)
-@@ -292,16 +306,22 @@ build_third_party_lib(libco libco)
+@@ -289,16 +303,22 @@ build_third_party_lib(libco libco)
  build_third_party_lib(zstd libzstd_static)
  
  # build SDL

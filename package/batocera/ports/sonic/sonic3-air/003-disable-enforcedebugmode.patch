@@ -1,8 +1,7 @@
 diff --git a/Oxygen/sonic3air/config.json b/Oxygen/sonic3air/config.json
-index 493d61c4..a89abf16 100644
 --- a/Oxygen/sonic3air/config.json
 +++ b/Oxygen/sonic3air/config.json
-@@ -22,7 +22,7 @@
+@@ -27,7 +27,7 @@
  	"DevMode":
  	{
  		// For infos on dev mode (developer mode) see Oxygen Handbook in "bonus/oxygenengine" folder

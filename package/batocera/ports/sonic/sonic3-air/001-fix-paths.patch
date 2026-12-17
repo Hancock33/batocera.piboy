@@ -1,8 +1,7 @@
 diff --git a/Oxygen/oxygenengine/source/oxygen/application/EngineMain.cpp b/Oxygen/oxygenengine/source/oxygen/application/EngineMain.cpp
-index b8894bda..eb2afa87 100644
 --- a/Oxygen/oxygenengine/source/oxygen/application/EngineMain.cpp
 +++ b/Oxygen/oxygenengine/source/oxygen/application/EngineMain.cpp
-@@ -501,7 +501,7 @@ void EngineMain::loadConfigJson()
+@@ -541,7 +541,7 @@ void EngineMain::loadConfigJson()
  	#if (defined(PLATFORM_MAC) || defined(PLATFORM_IOS)) && defined(ENDUSER)
  		config.loadConfiguration(config.mGameDataPath + L"/config.json");
  	#else
@@ -12,7 +11,6 @@ index b8894bda..eb2afa87 100644
  	}
  }
 diff --git a/Oxygen/oxygenengine/source/oxygen/resources/ResourcesCache.cpp b/Oxygen/oxygenengine/source/oxygen/resources/ResourcesCache.cpp
-index 99993c48..41f418b3 100644
 --- a/Oxygen/oxygenengine/source/oxygen/resources/ResourcesCache.cpp
 +++ b/Oxygen/oxygenengine/source/oxygen/resources/ResourcesCache.cpp
 @@ -64,7 +64,7 @@ bool ResourcesCache::loadRom()
@@ -25,7 +23,6 @@ index 99993c48..41f418b3 100644
  			if (loaded)
  				break;
 diff --git a/Oxygen/oxygenserver/source/oxygenserver/main_server.cpp b/Oxygen/oxygenserver/source/oxygenserver/main_server.cpp
-index 3fbe40bd..fe7bcd99 100644
 --- a/Oxygen/oxygenserver/source/oxygenserver/main_server.cpp
 +++ b/Oxygen/oxygenserver/source/oxygenserver/main_server.cpp
 @@ -138,7 +138,7 @@ int main(int argc, char** argv)

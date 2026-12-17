@@ -1,8 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 9e5e19d5..10b9351c 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -176,8 +176,23 @@ include_directories(
+@@ -210,8 +210,23 @@ include_directories(
      ${PROJECT_SOURCE_DIR}/src/external/nativefiledialog-extended
  )
  
@@ -27,8 +26,8 @@ index 9e5e19d5..10b9351c 100644
  endif()
  
  if(TARGET_USE_OPENAL AND NOT OPENAL_COMPILING_FROM_SRC)
-@@ -241,6 +256,19 @@ endif()
- add_library(sith_engine OBJECT ${ENGINE_SOURCE_FILES})
+@@ -308,6 +323,19 @@ endif()
+ add_dependencies(sith_engine generate_globals)
  plat_specific_deps()
  
 +if(TARGET_USE_PHYSFS)
@@ -47,7 +46,7 @@ index 9e5e19d5..10b9351c 100644
  if(TARGET_ANDROID)
      add_library(${BIN_NAME} SHARED ${GAME_MAIN_SOURCE_FILES})
      target_link_libraries(${BIN_NAME} PRIVATE ${SDL2_COMMON_LIBS} sith_engine)
-@@ -255,7 +283,14 @@ elseif(TARGET_HOOKS)
+@@ -322,7 +350,14 @@ elseif(TARGET_HOOKS)
      target_link_libraries(${BIN_NAME}_kvm PRIVATE  ${SDL2_COMMON_LIBS} sith_engine)
  else()
      add_executable(${BIN_NAME} ${GAME_MAIN_SOURCE_FILES})
@@ -61,5 +60,5 @@ index 9e5e19d5..10b9351c 100644
 +        target_link_libraries(${BIN_NAME} PRIVATE ${SDL2_mixer_LIBRARIES})
 +    endif()
  
-     if(TARGET_BUILD_TESTS AND TARGET_MACOS)
-         if(NOT EXPERIMENTAL_FIXED_POINT)
+     # OPENJKDF2_FORCE_ASAN=1 applies ASAN to just the game code
+     # (sith_engine object lib + this exe), not the vendored deps — avoids a full

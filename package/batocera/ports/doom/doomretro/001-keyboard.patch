@@ -1,17 +1,16 @@
 diff --git a/src/m_config.h b/src/m_config.h
-index 2961a5bd2..b5c943de9 100644
 --- a/src/m_config.h
 +++ b/src/m_config.h
-@@ -1291,7 +1291,7 @@ enum
+@@ -1326,7 +1326,7 @@ enum
  
  #define CONTROLLERALWAYSRUN_DEFAULT             0
  #define CONTROLLERAUTOMAP_DEFAULT               CONTROLLER_BACK
 -#define CONTROLLERBACK_DEFAULT                  0
 +#define CONTROLLERBACK_DEFAULT                  CONTROLLER_DPAD_DOWN
  #define CONTROLLERBFG9000_DEFAULT               0
- #define CONTROLLERCHAINGUN_DEFAULT              0
- #define CONTROLLERCHAINSAW_DEFAULT              0
-@@ -1301,12 +1301,12 @@ enum
+ #define CONTROLLERCALAMITYBLADE_DEFAULT         0
+ #define CONTROLLERINCINERATOR_DEFAULT           0
+@@ -1338,12 +1338,12 @@ enum
  #define CONTROLLERFIRE_DEFAULT                  CONTROLLER_RIGHT_TRIGGER
  #define CONTROLLERFISTS_DEFAULT                 0
  #define CONTROLLERFOLLOWMODE_DEFAULT            0
@@ -27,7 +26,7 @@ index 2961a5bd2..b5c943de9 100644
  #define CONTROLLERLOOKCENTER_DEFAULT            0
  #define CONTROLLERLOOKDOWN_DEFAULT              0
  #define CONTROLLERLOOKUP_DEFAULT                0
-@@ -1319,10 +1319,10 @@ enum
+@@ -1356,10 +1356,10 @@ enum
  #define CONTROLLERPREVWEAPON_DEFAULT            CONTROLLER_LEFT_SHOULDER
  #define CONTROLLERQUICKMELEE_DEFAULT            0
  #define CONTROLLERQUICKSWITCH_DEFAULT           0

@@ -1,8 +1,7 @@
 diff --git a/src/supertux/main.cpp b/src/supertux/main.cpp
-index e8200a1ee..1b00392df 100644
 --- a/src/supertux/main.cpp
 +++ b/src/supertux/main.cpp
-@@ -724,8 +724,8 @@ Main::launch_game(const CommandLineArguments& args)
+@@ -727,8 +727,8 @@ Main::launch_game(const CommandLineArguments& args)
      {
        m_screen_manager->push_screen(std::make_unique<TitleScreen>(*m_savegame, g_config->is_christmas()));
  

@@ -1,5 +1,4 @@
 diff --git a/src/glbapi.cpp b/src/glbapi.cpp
-index cc3500d..476269f 100644
 --- a/src/glbapi.cpp
 +++ b/src/glbapi.cpp
 @@ -9,6 +9,7 @@
@@ -27,7 +26,6 @@ index cc3500d..476269f 100644
 \ No newline at end of file
 +}
 diff --git a/src/loadsave.cpp b/src/loadsave.cpp
-index 78b2edc..73de059 100644
 --- a/src/loadsave.cpp
 +++ b/src/loadsave.cpp
 @@ -47,8 +47,8 @@ int map_item = -1;
@@ -68,7 +66,7 @@ index 78b2edc..73de059 100644
          {
              if (pos == -1)
                  pos = loop;
-@@ -1014,9 +1014,9 @@ RAP_InitLoadSave(
+@@ -1008,9 +1008,9 @@ RAP_InitLoadSave(
      cdflag = 0;
  
      if(!access("setup.ini", 0))
@@ -80,7 +78,7 @@ index 78b2edc..73de059 100644
  
      return cdpath;
  #endif // _WIN32 || __linux__ || __APPLE__
-@@ -1133,4 +1133,4 @@ RAP_CheckFileInPath(
+@@ -1127,4 +1127,4 @@ RAP_CheckFileInPath(
          return 1;
      else
          return 0;
@@ -88,7 +86,6 @@ index 78b2edc..73de059 100644
 \ No newline at end of file
 +}
 diff --git a/src/prefapi.cpp b/src/prefapi.cpp
-index faab246..df2c2e6 100644
 --- a/src/prefapi.cpp
 +++ b/src/prefapi.cpp
 @@ -2,6 +2,7 @@
@@ -100,7 +97,6 @@ index faab246..df2c2e6 100644
  #ifdef _WIN32
  #include <io.h>
 diff --git a/src/rap.cpp b/src/rap.cpp
-index 1e64e10..0e220a2 100644
 --- a/src/rap.cpp
 +++ b/src/rap.cpp
 @@ -33,6 +33,7 @@
@@ -109,9 +105,9 @@ index 1e64e10..0e220a2 100644
  #include "entypes.h"
 +#include "rap.h"
  
- #ifdef _WIN32
- #include <io.h>
-@@ -211,8 +212,8 @@ ShutDown(
+ #ifdef BUILD_WITH_SETUP
+ #include "setup/se_main.h"
+@@ -215,8 +216,8 @@ ShutDown(
  {
      char* mem;
  
@@ -122,7 +118,7 @@ index 1e64e10..0e220a2 100644
  
      //IPT_DeInit();
      //DMX_DeInit();
-@@ -1256,6 +1257,18 @@ RAP_InitMem(
+@@ -1260,6 +1261,18 @@ RAP_InitMem(
      GLB_UseVM();
  }
  
@@ -141,7 +137,7 @@ index 1e64e10..0e220a2 100644
  /***************************************************************************
  main() -
   ***************************************************************************/
-@@ -1321,26 +1334,13 @@ main(
+@@ -1333,26 +1346,13 @@ main(
      
      cur_diff = 0;
  
@@ -171,7 +167,7 @@ index 1e64e10..0e220a2 100644
      {
          gameflag[2] = 1;
          gameflag[3] = 1;
-@@ -1357,17 +1357,15 @@ main(
+@@ -1369,17 +1369,15 @@ main(
              numfiles++;
      }
  
@@ -195,7 +191,7 @@ index 1e64e10..0e220a2 100644
      EXIT_Install(ShutDown);
      
      // ================================================
-@@ -1414,10 +1412,10 @@ main(
+@@ -1426,10 +1424,10 @@ main(
      // ================================================
  
      if (access(RAP_SetupFilename(), 0))
@@ -209,7 +205,6 @@ index 1e64e10..0e220a2 100644
      fflush(stdout);
      KBD_Install();
 diff --git a/src/rap.h b/src/rap.h
-index 33b1b8b..6db7c67 100644
 --- a/src/rap.h
 +++ b/src/rap.h
 @@ -173,3 +173,4 @@ void RAP_LoadMap(void);

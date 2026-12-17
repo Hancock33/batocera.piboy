@@ -1,8 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index e34eb281e..b87d505de 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -12,9 +12,9 @@ SET(GAMES_SHAREDIR "${APPDIR}" CACHE PATH "Game data root dir")
+@@ -11,9 +11,9 @@ SET(GAMES_SHAREDIR "${APPDIR}" CACHE PATH "Game data root dir")
  SET(DOCDIR ${DATADIR} CACHE PATH "Docs destination")
  ELSE(WIN32)
  SET(SHAREDIR "/usr/share" CACHE PATH "System share dir location")

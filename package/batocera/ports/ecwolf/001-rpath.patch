@@ -1,8 +1,7 @@
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index 0ccede1..0d3ea5a 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -339,8 +339,8 @@ set_target_properties(engine PROPERTIES
+@@ -343,8 +343,8 @@ set_target_properties(engine PROPERTIES
  	OUTPUT_NAME "${ENGINE_BINARY_NAME}"
  	RUNTIME_OUTPUT_DIRECTORY "${OUTPUT_DIR}"
  	# On Linux look for any libraries we link against in the executable directory.
@@ -12,4 +11,4 @@ index 0ccede1..0d3ea5a 100644
 +	#BUILD_WITH_INSTALL_RPATH ON
  )
  
- # Install
+ # Windows console wrapper
