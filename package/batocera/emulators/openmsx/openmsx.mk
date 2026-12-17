@@ -21,7 +21,7 @@ OPENMSX_CONF_ENV += $(TARGET_CONFIGURE_OPTS) \
 				PREFIX="$(STAGING_DIR)" \
 				SYSROOT="$(STAGING_DIR)" \
 				PKG_CONFIG="$(STAGING_DIR)/usr/bin/pkg-config" \
-				PYTHON="$(HOST_DIR)/bin/python" \
+				PYTHON="$(HOST_DIR)/bin/python3" \
 				PATH="$(STAGING_DIR)/usr/bin:$(HOST_DIR)/bin:$(HOST_DIR)/sbin:$(PATH)" \
 				TCL_CONFIG="$(STAGING_DIR)/usr/lib" LD_FOR_BUILD="$(TARGET_CROSS)ld"
 
