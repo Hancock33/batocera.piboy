@@ -1,48 +1,42 @@
 diff --git a/StuntCarRacer.cpp b/StuntCarRacer.cpp
-index c143ba4..5f2fce2 100755
+index 161a63c..9980675 100644
 --- a/StuntCarRacer.cpp
 +++ b/StuntCarRacer.cpp
-@@ -1213,8 +1214,7 @@ static void HandleTrackMenu( CDXUTTextHelper &txtHelper )
+@@ -1414,13 +1414,7 @@ static void HandleTrackMenu( CDXUTTextHelper &txtHelper )
  	// output instructions
  	const D3DSURFACE_DESC *pd3dsdBackBuffer = DXUTGetBackBufferSurfaceDesc();
- 	txtHelper.SetInsertionPos( static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-15*8*textScale) );
--	txtHelper.DrawFormattedTextLine( L"Current track - " STRING L".  Press 'S' to select, Escape to quit", (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
--	txtHelper.DrawTextLine( L"'L' to switch Super League On/Off");
+ 	txtHelper.SetInsertionPos( x, static_cast<int>(pd3dsdBackBuffer->Height-15*8*textScale) );
+-	txtHelper.DrawFormattedTextLine( L"Current track - " STRING, (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
+-#ifdef __EMSCRIPTEN__
+-	txtHelper.DrawTextLine( L"Arrow keys to move, Enter or Space to choose" );
+-#else
+-	txtHelper.DrawTextLine( L"Arrow keys to move, Enter or Space to choose, Escape to quit" );
+-#endif
+-	txtHelper.DrawTextLine( L"Or '1' to '8', then 'S' to select.  'L' to switch Super League On/Off" );
 +	txtHelper.DrawFormattedTextLine( L"Current track - " STRING L".  Press 'Start' to select", (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
  
- 	if (((keyPress >= firstMenuOption) && (keyPress <= lastMenuOption)) || (keyPress == LEAGUEMENU))
+ 	if ((keyPress >= firstMenuOption) && (keyPress <= lastMenuOption))
  		{
-@@ -1272,19 +1272,10 @@ static void HandleTrackPreview( CDXUTTextHelper &txtHelper )
- 	const D3DSURFACE_DESC *pd3dsdBackBuffer = DXUTGetBackBufferSurfaceDesc();
+@@ -1457,20 +1451,11 @@ static void HandleTrackPreview( CDXUTTextHelper &txtHelper )
  	float textScale = GetTextScale();
+ 	DrawMenuRows( txtHelper, static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(15*8*textScale), static_cast<int>(15*textScale), 0 );
  	txtHelper.SetInsertionPos( static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-15*9*textScale) );
 -	txtHelper.DrawFormattedTextLine( L"Selected track - " STRING L".  Press 'S' to start game", (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
--	txtHelper.DrawTextLine( L"'M' for track menu, Escape to quit");
--	txtHelper.DrawTextLine( L"(Press F4 to change scenery, F9 / F10 to adjust frame rate)" );
+-	txtHelper.DrawTextLine( L"'M' or Escape for track menu");
+-	txtHelper.DrawTextLine( L"(Press F4 to change scenery, F9 / F10 for game speed)" );
 +	txtHelper.DrawFormattedTextLine( L"Selected track - " STRING L".  Press 'Start' to start game", (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
++	txtHelper.DrawTextLine( L"'Select' for track menu");
  
  	txtHelper.SetInsertionPos( static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-15*6*textScale) );
  	txtHelper.DrawTextLine( L"Keyboard controls during game :-" );
 -	#if defined(PANDORA) || defined(PYRA)
 -	txtHelper.DrawTextLine( L"  DPad = Steer, (X) = Accelerate, (B) = Brake, (R) = Nitro" );
 -	#else
--	txtHelper.DrawTextLine( L"  Arrow left = Steer left, Arrow right = Steer right, Space = Accelerate, Arrow Down = Brake" );
+-	txtHelper.DrawTextLine( L"  Arrow left = Steer left, Arrow right = Steer right" );
+-	txtHelper.DrawTextLine( L"  Arrow up = Accelerate, Arrow down = Brake, Space = Boost" );
 -	#endif
 -	txtHelper.DrawTextLine( L"  R = Point car in opposite direction, P = Pause, O = Unpause" );
--	txtHelper.DrawTextLine( L"  M = Back to track menu, Escape = Quit" );
+-	txtHelper.DrawTextLine( L"  M = Back to track menu, Escape = Pause menu" );
  
  	if (keyPress == STARTMENU)
  		{
-@@ -1426,10 +1417,10 @@ void RenderText( double fTime )
- 					txtHelperLarge.SetInsertionPos( static_cast<int>((250+(wideScreen?80:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-25*13*textScale) );
- 					txtHelperLarge.DrawTextLine( L"GAME OVER" );
- 					txtHelperLarge.SetInsertionPos( static_cast<int>((132+(wideScreen?80:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-25*11*textScale) );
--					txtHelperLarge.DrawTextLine( L"Press 'M' for track menu" );
-+					txtHelperLarge.DrawTextLine( L"Press 'Select' for track menu" );
- #else
- 					txtHelperLarge.SetInsertionPos( static_cast<int>((124+(wideScreen?80:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-25*12*textScale) );
--					txtHelperLarge.DrawTextLine( L"GAME OVER: Press 'M' for track menu" );
-+					txtHelperLarge.DrawTextLine( L"GAME OVER: Press 'Select' for track menu" );
- #endif
- 				}
- 				else
