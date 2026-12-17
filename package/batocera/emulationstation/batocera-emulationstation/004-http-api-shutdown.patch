@@ -1,7 +1,7 @@
 Add a /shutdown endpoint to the HTTP API
 
 diff --git a/es-app/src/services/HttpServerThread.cpp b/es-app/src/services/HttpServerThread.cpp
-index 05388ff..2f04aa9 100644
+index 79f8975..853e358 100644
 --- a/es-app/src/services/HttpServerThread.cpp
 +++ b/es-app/src/services/HttpServerThread.cpp
 @@ -41,6 +41,7 @@ Misc APIS
@@ -12,7 +12,7 @@ index 05388ff..2f04aa9 100644
  GET  /quit
  GET  /emukill
  GET  /reloadgames
-@@ -275,6 +276,14 @@ void HttpServerThread::run()
+@@ -305,6 +306,14 @@ void HttpServerThread::run()
  		Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT);
  	});
  

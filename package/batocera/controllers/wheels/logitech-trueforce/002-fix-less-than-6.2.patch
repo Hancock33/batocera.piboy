@@ -1,8 +1,8 @@
-diff --git a/mainline/hid-logitech-hidpp.c b/mainline/hid-logitech-hidpp.c.new
-index 270a686..a6aa5a0 100644
+diff --git a/mainline/hid-logitech-hidpp.c b/mainline/hid-logitech-hidpp.c
+index 7daaac5..4f3b672 100644
 --- a/mainline/hid-logitech-hidpp.c
-+++ b/mainline/hid-logitech-hidpp.c.new
-@@ -42,8 +42,8 @@
++++ b/mainline/hid-logitech-hidpp.c
+@@ -45,8 +45,8 @@
   * Kernel compatibility macros
   */
  
@@ -13,10 +13,10 @@ index 270a686..a6aa5a0 100644
  #define usb_set_wireless_status(intf, status) do { } while (0)
  #define USB_WIRELESS_STATUS_CONNECTED 0
  #define USB_WIRELESS_STATUS_DISCONNECTED 1
-diff --git a/mainline/dd-lg4ff.c b/mainline/dd-lg4ff.c.new
-index afd9d7c..00428b4 100644
+diff --git a/mainline/dd-lg4ff.c b/mainline/dd-lg4ff.c
+index db340df..e4ed5b6 100644
 --- a/mainline/dd-lg4ff.c
-+++ b/mainline/dd-lg4ff.c.new
++++ b/mainline/dd-lg4ff.c
 @@ -9,6 +9,7 @@
  
  #include <linux/bitops.h>

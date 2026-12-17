@@ -1,5 +1,5 @@
 diff --git a/cmake/AddCompilationFlags.cmake b/cmake/AddCompilationFlags.cmake
-index 5afd80c73..0852cf8fb 100644
+index 5afd80c..0852cf8 100644
 --- a/cmake/AddCompilationFlags.cmake
 +++ b/cmake/AddCompilationFlags.cmake
 @@ -30,7 +30,7 @@ endif()

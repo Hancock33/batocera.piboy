@@ -1,5 +1,5 @@
 diff --git a/3rdparty/minimp3/minimp3.h b/3rdparty/minimp3/minimp3.h
-index 3220ae1a85b..66858415c36 100644
+index 3220ae1..6685841 100644
 --- a/3rdparty/minimp3/minimp3.h
 +++ b/3rdparty/minimp3/minimp3.h
 @@ -84,6 +84,10 @@ int mp3dec_decode_frame(mp3dec_t *dec, const uint8_t *mp3, int mp3_bytes, mp3d_s
@@ -32,7 +32,7 @@ index 3220ae1a85b..66858415c36 100644
      {
          float a = left[i];
 diff --git a/makefile b/makefile
-index 640bd101500..47f34566903 100644
+index fe983b8..84a0f2c 100644
 --- a/makefile
 +++ b/makefile
 @@ -33,6 +33,7 @@
@@ -99,10 +99,10 @@ index 640bd101500..47f34566903 100644
  PARAMS += --NO_USE_PORTAUDIO='$(NO_USE_PORTAUDIO)'
  endif
 diff --git a/scripts/genie.lua b/scripts/genie.lua
-index 86844d7f1cb..f2e7fdd8452 100644
+index fa4a5bb..1ee005c 100644
 --- a/scripts/genie.lua
 +++ b/scripts/genie.lua
-@@ -205,6 +205,16 @@ newoption {
+@@ -191,6 +191,16 @@ newoption {
  	description = "AR replacement",
  }
  
@@ -119,7 +119,7 @@ index 86844d7f1cb..f2e7fdd8452 100644
  newoption {
  	trigger = "TOOLCHAIN",
  	description = "Toolchain prefix"
-@@ -410,6 +420,11 @@ newoption {
+@@ -396,6 +406,11 @@ newoption {
  	description = "Target machine platform (x86,arm,...)",
  }
  
@@ -132,10 +132,10 @@ index 86844d7f1cb..f2e7fdd8452 100644
  	trigger = "DEBUG_DIR",
  	description = "Default directory for debugger.",
 diff --git a/scripts/src/3rdparty.lua b/scripts/src/3rdparty.lua
-index d95b0c41c57..3452dfec2e9 100644
+index 2d0cfe3..8d11dc1 100644
 --- a/scripts/src/3rdparty.lua
 +++ b/scripts/src/3rdparty.lua
-@@ -1455,8 +1455,13 @@ end
+@@ -1436,8 +1436,13 @@ end
  		MAME_DIR .. "3rdparty/bx/include",
  		MAME_DIR .. "3rdparty/bimg/include",
  		MAME_DIR .. "3rdparty/bgfx/3rdparty/directx-headers/include/directx",
@@ -152,10 +152,10 @@ index d95b0c41c57..3452dfec2e9 100644
  	configuration { "android-*"}
  		buildoptions {
 diff --git a/scripts/src/osd/modules.lua b/scripts/src/osd/modules.lua
-index 3b6cede81a7..f1104f2204e 100644
+index 97022e9..4b1de66 100644
 --- a/scripts/src/osd/modules.lua
 +++ b/scripts/src/osd/modules.lua
-@@ -303,11 +303,16 @@ function osdmodulesbuild()
+@@ -290,11 +290,16 @@ function osdmodulesbuild()
  		MAME_DIR .. "3rdparty/bgfx/examples/common",
  		MAME_DIR .. "3rdparty/bgfx/include",
  		MAME_DIR .. "3rdparty/bgfx/3rdparty",
@@ -174,7 +174,7 @@ index 3b6cede81a7..f1104f2204e 100644
  		defines {
  			"NO_USE_PORTAUDIO",
 diff --git a/scripts/toolchain.lua b/scripts/toolchain.lua
-index 5a17324b76e..bb5e32b9a33 100644
+index 14a374c..ed200e5 100644
 --- a/scripts/toolchain.lua
 +++ b/scripts/toolchain.lua
 @@ -139,7 +139,11 @@ function toolchain(_buildDir, _subDir)
@@ -190,7 +190,7 @@ index 5a17324b76e..bb5e32b9a33 100644
  			location (_buildDir .. "projects/" .. _subDir .. "/".. _ACTION .. "-linux")
  		end
  
-@@ -352,6 +356,18 @@ function toolchain(_buildDir, _subDir)
+@@ -347,6 +351,18 @@ function toolchain(_buildDir, _subDir)
  	configuration { "linux-gcc", "x64", "Debug" }
  		targetdir (_buildDir .. "linux_gcc" .. "/bin/x64/Debug")
  
@@ -209,7 +209,7 @@ index 5a17324b76e..bb5e32b9a33 100644
  	configuration { "linux-clang", "x32" }
  		objdir (_buildDir .. "linux_clang" .. "/obj")
  		buildoptions {
-@@ -598,10 +614,17 @@ function strip()
+@@ -593,10 +609,17 @@ function strip()
  		}
  
  	configuration { "linux-*" }

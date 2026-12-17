@@ -11,10 +11,10 @@ a punct_bitmap argument from 6.3 to 6.8.
  2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/tty-sdio/tty.c b/tty-sdio/tty.c
-index d637a7c..b61415e 100644
+index 0552e6e..fc41bac 100644
 --- a/tty-sdio/tty.c
 +++ b/tty-sdio/tty.c
-@@ -467,7 +467,7 @@ static  int sdio_data_transmit(uint8_t *data, size_t count)
+@@ -475,7 +475,7 @@ static  int sdio_data_transmit(uint8_t *data, size_t count)
  	return mtty_write(NULL, data, count);
  }
  
@@ -24,7 +24,7 @@ index d637a7c..b61415e 100644
  				 size_t count)
  #else
 diff --git a/unisocwifi/cmdevt.c b/unisocwifi/cmdevt.c
-index 33d417a..05d2170 100644
+index 9aa1d02..605eca7 100644
 --- a/unisocwifi/cmdevt.c
 +++ b/unisocwifi/cmdevt.c
 @@ -3323,6 +3323,8 @@ static void sprdwl_event_chan_changed(struct sprdwl_vif *vif, u8 *data, u16 len)

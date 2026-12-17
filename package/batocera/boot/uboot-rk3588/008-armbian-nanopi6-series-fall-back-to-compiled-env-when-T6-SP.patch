@@ -10,10 +10,10 @@ Subject: nanopi6-series: fall back to compiled env when T6 SPI flash is absent
 diff --git a/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c b/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c
 --- a/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c
 +++ b/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c
-@@ -95,8 +95,17 @@ enum env_location env_get_location(enum env_operation op, int prio)
+@@ -97,8 +97,17 @@ enum env_location env_get_location(enum env_operation op, int prio)
  	(void)op;
  	model = get_board_model();
-
+ 
 +	/*
 +	 * T6-LTS-Plus units without a populated SPI NOR chip fail this read
 +	 * silently and end up with an empty environment - kernel_addr_r,
@@ -26,9 +26,6 @@ diff --git a/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c 
  	if (is_t6(model))
 -		return prio == 0 ? ENVL_SPI_FLASH : ENVL_UNKNOWN;
 +		return prio == 0 ? ENVL_SPI_FLASH : prio == 1 ? ENVL_NOWHERE : ENVL_UNKNOWN;
-
+ 
  	return prio == 0 ? ENVL_NOWHERE : ENVL_UNKNOWN;
  }
---
-2.43.0
-

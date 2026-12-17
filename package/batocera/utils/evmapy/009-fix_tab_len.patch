@@ -1,8 +1,8 @@
 diff --git a/evmapy/multiplexer.py b/evmapy/multiplexer.py
-index 99aaf06..308c311 100644
+index eae53b4..2d95262 100644
 --- a/evmapy/multiplexer.py
 +++ b/evmapy/multiplexer.py
-@@ -624,7 +624,7 @@ class Multiplexer(object):
+@@ -236,7 +236,7 @@ class Multiplexer(object):
              # Calculate time until the next delayed action triggers
              now = time.time()
              timeout = 0
@@ -11,7 +11,7 @@ index 99aaf06..308c311 100644
                  timeout = max(timeout, (self._delayed[0]['when'] - now) * 1000)
  
              mouse_timeout = self._mouse_timeout(now)
-@@ -709,7 +709,7 @@ class Multiplexer(object):
+@@ -321,7 +321,7 @@ class Multiplexer(object):
  
          :returns: None
          """

@@ -10,8 +10,8 @@ Subject: nanopi6-series: make misc_init_r() tolerant of OTP read failure
 diff --git a/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c b/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c
 --- a/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c
 +++ b/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c
-@@ -207,3 +207,39 @@ int board_fit_config_name_match(const char *name)
-
+@@ -209,3 +209,39 @@ int board_fit_config_name_match(const char *name)
+ 
  	return -EINVAL;
  }
 +
@@ -50,6 +50,3 @@ diff --git a/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c 
 +	return 0;
 +}
 +#endif /* CONFIG_MISC_INIT_R */
---
-2.43.0
-

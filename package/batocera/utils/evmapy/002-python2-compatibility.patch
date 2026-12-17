@@ -1,5 +1,5 @@
 diff --git a/evmapy/config.py b/evmapy/config.py
-index 6539fa7..4a929d6 100644
+index 6539fa7..98e8be7 100644
 --- a/evmapy/config.py
 +++ b/evmapy/config.py
 @@ -45,16 +45,13 @@ class ConfigError(Exception):
@@ -20,7 +20,7 @@ index 6539fa7..4a929d6 100644
          else:
              self.error = str(reason)
  
-@@ -359,13 +359,13 @@ def validate_parameters(config):
+@@ -362,13 +359,13 @@ def validate_parameters(config):
                          "unknown %s parameter '%s'" % (level, param)
                      )
                  valid_types = evmapy.util.as_list(valid[param])

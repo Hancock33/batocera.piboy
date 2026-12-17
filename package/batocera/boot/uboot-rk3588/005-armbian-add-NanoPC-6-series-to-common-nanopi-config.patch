@@ -23,10 +23,10 @@ new file mode 100644
 diff --git a/arch/arm/dts/rk3588s-nanopi6-series-u-boot.dtsi b/arch/arm/dts/rk3588s-nanopi6-series-u-boot.dtsi
 --- a/arch/arm/dts/rk3588s-nanopi6-series-u-boot.dtsi
 +++ b/arch/arm/dts/rk3588s-nanopi6-series-u-boot.dtsi
-@@ -18,6 +18,12 @@
+@@ -18,7 +18,13 @@
  	bootph-some-ram;
  };
-
+ 
 +&fspim1_pins {
 +	bootph-pre-ram;
 +	bootph-some-ram;
@@ -36,6 +36,7 @@ diff --git a/arch/arm/dts/rk3588s-nanopi6-series-u-boot.dtsi b/arch/arm/dts/rk35
 +	pinctrl-1 = <&fspim1_pins>;
  	flash@0 {
  		bootph-pre-ram;
+ 		bootph-some-ram;
 diff --git a/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c b/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c
 --- a/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c
 +++ b/board/friendlyelec/nanopi6-series-rk3588s/nanopi6-series-rk3588s.c

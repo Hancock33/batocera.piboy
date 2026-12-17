@@ -1,9 +1,9 @@
 diff --git a/src/pins/tpm2/meson.build b/src/pins/tpm2/meson.build
-index ec01dcf..e30917b 100644
+index 1963d65..2d8389c 100644
 --- a/src/pins/tpm2/meson.build
 +++ b/src/pins/tpm2/meson.build
 @@ -3,9 +3,6 @@ cmds = ['tpm2_createprimary', ['tpm2_pcrread', 'tpm2_pcrlist'],
-         'tpm2_unseal']
+         'tpm2_startauthsession', 'tpm2_policypcr', 'tpm2_unseal']
  
  all = true
 -foreach cmd : cmds

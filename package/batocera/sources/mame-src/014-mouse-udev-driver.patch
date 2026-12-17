@@ -227,10 +227,10 @@ index 225ba88..2d54e66 100644
  MODULE_DEFINITION(LIGHTGUN_UDEV, udev_lightgun_module)
 +MODULE_DEFINITION(MOUSEINPUT_UDEV, udev_mouse_module)
 diff --git a/src/osd/modules/lib/osdobj_common.cpp b/src/osd/modules/lib/osdobj_common.cpp
-index 683fe3f..532647b 100644
+index a950a4c..5f489a1 100644
 --- a/src/osd/modules/lib/osdobj_common.cpp
 +++ b/src/osd/modules/lib/osdobj_common.cpp
-@@ -319,6 +319,7 @@ void osd_common_t::register_options()
+@@ -309,6 +309,7 @@ void osd_common_t::register_options()
  	REGISTER_MODULE(m_mod_man, MOUSEINPUT_RAWINPUT);
  	REGISTER_MODULE(m_mod_man, MOUSEINPUT_DINPUT);
  	REGISTER_MODULE(m_mod_man, MOUSEINPUT_WIN32);

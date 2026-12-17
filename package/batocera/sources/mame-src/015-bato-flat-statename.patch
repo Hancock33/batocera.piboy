@@ -1,7 +1,7 @@
 diff --git a/src/emu/machine.h b/src/emu/machine.h
 --- a/src/emu/machine.h
 +++ b/src/emu/machine.h
-@@ -203,6 +203,7 @@
+@@ -203,6 +203,7 @@ public:
  	std::string describe_context() const;
  	std::string compose_saveload_filename(std::string &&base_filename, const char **searchpath = nullptr);
  	std::string get_statename(const char *statename_opt) const;
@@ -12,7 +12,7 @@ diff --git a/src/emu/machine.h b/src/emu/machine.h
 diff --git a/src/emu/machine.cpp b/src/emu/machine.cpp
 --- a/src/emu/machine.cpp
 +++ b/src/emu/machine.cpp
-@@ -638,6 +638,20 @@
+@@ -613,6 +613,20 @@ std::string running_machine::get_statename(const char *option) const
  }
  
  
@@ -33,7 +33,7 @@ diff --git a/src/emu/machine.cpp b/src/emu/machine.cpp
  //-------------------------------------------------
  //  compose_saveload_filename - composes a filename
  //  for state loading/saving
-@@ -662,9 +676,17 @@
+@@ -637,9 +651,17 @@ std::string running_machine::compose_saveload_filename(std::string &&filename, c
  			*searchpath = options().state_directory();
  
  		// take into account the statename option
@@ -57,7 +57,7 @@ diff --git a/src/emu/machine.cpp b/src/emu/machine.cpp
 diff --git a/src/frontend/mame/ui/state.cpp b/src/frontend/mame/ui/state.cpp
 --- a/src/frontend/mame/ui/state.cpp
 +++ b/src/frontend/mame/ui/state.cpp
-@@ -160,6 +160,7 @@
+@@ -160,6 +160,7 @@ void menu_load_save_state_base::populate()
  
  	// open the state directory
  	osd::directory::ptr dir = osd::directory::open(state_directory());
@@ -65,7 +65,7 @@ diff --git a/src/frontend/mame/ui/state.cpp b/src/frontend/mame/ui/state.cpp
  
  	// create a separate vector, so we can add sorted entries to the menu
  	std::vector<const file_entry *> m_entries_vec;
-@@ -175,6 +176,12 @@
+@@ -175,6 +176,12 @@ void menu_load_save_state_base::populate()
  			{
  				// get the file name of the entry
  				std::string file_name(core_filename_extract_base(entry->name, true));
@@ -78,7 +78,7 @@ diff --git a/src/frontend/mame/ui/state.cpp b/src/frontend/mame/ui/state.cpp
  
  				// try translating it
  				std::string visible_name = get_visible_name(file_name);
-@@ -388,9 +395,8 @@
+@@ -388,9 +395,8 @@ bool menu_load_save_state_base::handle_keys(uint32_t flags, int &iptkey)
  		{
  			// try to remove the file
  			std::string const filename(util::path_concat(
@@ -90,7 +90,7 @@ diff --git a/src/frontend/mame/ui/state.cpp b/src/frontend/mame/ui/state.cpp
  			std::error_condition const err(osd_file::remove(filename));
  			if (err)
  			{
-@@ -528,6 +534,8 @@
+@@ -528,6 +534,8 @@ const menu_load_save_state_base::file_entry &menu_load_save_state_base::file_ent
  
  std::string menu_load_save_state_base::state_directory() const
  {

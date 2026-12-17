@@ -12,7 +12,7 @@
  #define __noclone	__attribute__((__noclone__))
 --- a/include/u-boot/rsa.h
 +++ b/include/u-boot/rsa.h
-@@ -82,7 +82,7 @@
+@@ -82,7 +82,7 @@ static inline int rsa_add_verify_data(struct image_sign_info *info,
  }
  #endif
  
@@ -23,7 +23,7 @@
   *
 --- a/lib/rsa/rsa-sign.c
 +++ b/lib/rsa/rsa-sign.c
-@@ -416,7 +417,7 @@
+@@ -417,7 +417,7 @@ static int rsa_sign_with_key(RSA *rsa, struct checksum_algo *checksum_algo,
  		goto err_create;
  	}
  	EVP_MD_CTX_init(context);
@@ -34,7 +34,7 @@
  	}
 --- a/tools/Makefile
 +++ b/tools/Makefile
-@@ -94,7 +94,7 @@
+@@ -94,7 +94,7 @@ ROCKCHIP_OBS = lib/rc4.o rkcommon.o rkimage.o rknand.o rksd.o rkspi.o
  # common objs for dumpimage and mkimage
  dumpimage-mkimage-objs := aisimage.o \
  			atmelimage.o \
@@ -43,7 +43,7 @@
  			common/bootm.o \
  			lib/crc32.o \
  			default_image.o \
-@@ -127,7 +127,10 @@
+@@ -127,7 +127,10 @@ dumpimage-mkimage-objs := aisimage.o \
  			$(LIBFDT_OBJS) \
  			gpimage.o \
  			gpimage-common.o \
@@ -55,7 +55,7 @@
  
  dumpimage-objs := $(dumpimage-mkimage-objs) dumpimage.o
  mkimage-objs   := $(dumpimage-mkimage-objs) mkimage.o
-@@ -155,7 +158,6 @@
+@@ -155,7 +158,6 @@ HOSTCFLAGS_kwbimage.o += -DCONFIG_KWB_SECURE
  endif
  
  # MXSImage needs LibSSL
@@ -63,7 +63,7 @@
  HOSTLOADLIBES_mkimage += \
  	$(shell pkg-config --libs libssl libcrypto 2> /dev/null || echo "-lssl -lcrypto")
  
-@@ -166,7 +168,6 @@
+@@ -166,7 +168,6 @@ HOSTCFLAGS_mxsimage.o += -Wno-deprecated-declarations
  HOSTCFLAGS_image-sig.o += -Wno-deprecated-declarations
  HOSTCFLAGS_rsa-sign.o += -Wno-deprecated-declarations
  endif
@@ -71,7 +71,7 @@
  
  HOSTCFLAGS_fit_image.o += -DMKIMAGE_DTC=\"$(CONFIG_MKIMAGE_DTC_PATH)\"
  
-@@ -216,7 +217,7 @@
+@@ -216,7 +217,7 @@ HOSTCFLAGS_sha1.o := -pedantic
  HOSTCFLAGS_sha256.o := -pedantic
  
  quiet_cmd_wrap = WRAP    $@
@@ -80,7 +80,7 @@
  
  $(obj)/lib/%.c $(obj)/common/%.c $(obj)/env/%.c:
  	$(call cmd,wrap)
-@@ -259,7 +260,9 @@
+@@ -259,7 +260,9 @@ HOST_EXTRACFLAGS += -include $(srctree)/include/compiler.h \
  		-I$(srctree)/tools \
  		-DUSE_HOSTCC \
  		-D__KERNEL_STRICT_NAMES \

@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 3d6b3e11..c02ada88 100644
+index cbabb7b..a102b6d 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -1321,6 +1321,7 @@ endif()
+@@ -1665,6 +1665,7 @@ endif()
  
  if(THEXTECH_BUILD_GL_ES_MODERN)
      target_compile_definitions(thextech PRIVATE -DTHEXTECH_BUILD_GL_ES_MODERN)
@@ -10,11 +10,11 @@ index 3d6b3e11..c02ada88 100644
  endif()
  
  if(THEXTECH_BUILD_GL_DESKTOP_MODERN OR THEXTECH_BUILD_GL_ES_MODERN)
-@@ -1333,6 +1334,7 @@ endif()
+@@ -1677,6 +1678,7 @@ endif()
  
  if(THEXTECH_BUILD_GL_ES_LEGACY)
      target_compile_definitions(thextech PRIVATE -DTHEXTECH_BUILD_GL_ES_LEGACY)
 +    target_link_libraries(thextech PRIVATE EGL GLESv1_CM)
  endif()
  
- if(THEXTECH_ENABLE_NEW_USER_PATHS)
+ if(THEXTECH_ENABLE_WIP_FEATURES)

@@ -1,9 +1,9 @@
 diff --git a/pyproject.toml b/pyproject.toml
-index 8f59e6ca3a..93ef9c3a13 100644
+index 326e438..86067cf 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -28,11 +28,11 @@ dependencies = [
- ]
+@@ -18,11 +18,11 @@ classifiers = [
+ dynamic = ["version"]
  
  [tool.setuptools]
 -packages = ["pm_auto"]

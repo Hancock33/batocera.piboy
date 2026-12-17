@@ -11,7 +11,7 @@ selected display.
 
 --- a/src/renderer/Window.cpp
 +++ b/src/renderer/Window.cpp
-@@ -78,7 +78,13 @@
+@@ -121,7 +121,13 @@ Window::Window(const string& title, const Settings& settings, VPXWindowId window
     // Both fullscreen and windowed modes are anchored to a user selected display
     const string configuredDisplay = settings.GetWindow_Display((int)m_windowId);
     const DisplayConfig selectedDisplay = GetDisplayConfig(configuredDisplay);
@@ -26,7 +26,7 @@ selected display.
     {
        PLOGI << "No display configured. Using display \"" << selectedDisplay.displayId << "\".";
     }
-@@ -171,6 +177,15 @@
+@@ -219,6 +225,15 @@ Window::Window(const string& title, const Settings& settings, VPXWindowId window
           if (0 <= yn && yn + m_height <= selectedDisplay.videomode.height)
              wnd_y = selectedDisplay.top + yn;
        }

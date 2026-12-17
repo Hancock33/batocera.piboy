@@ -1,6 +1,6 @@
 --- a/src/steamcompmgr.cpp
 +++ b/src/steamcompmgr.cpp
-@@ -1193,6 +1193,38 @@
+@@ -1210,6 +1210,38 @@ static gamescope::ConCommand cc_scaling_sharpness( "scaling_sharpness", "Set the
  	g_nPendingUpscaleSharpness = clamp( *onSharpness, 0, 20 );
  });
  
@@ -39,7 +39,7 @@
  static void ApplyPendingUpscaleSettings()
  {
  	int32_t nSharpness = g_nPendingUpscaleSharpness.exchange( -1 );
-@@ -1203,7 +1235,11 @@
+@@ -1220,7 +1252,11 @@ static void ApplyPendingUpscaleSettings()
  	if ( nFilter >= 0 )
  		g_wantedUpscaleFilter = GamescopeUpscaleFilter( nFilter );
  
@@ -52,7 +52,7 @@
  		hasRepaint = true;
  }
  
-@@ -1310,6 +1346,20 @@
+@@ -1329,6 +1365,20 @@ gamescope::ConCommand cc_debug_set_fps_limit( "debug_set_fps_limit", "Set refres
  	steamcompmgr_set_app_refresh_cycle_override( GetBackend()->GetScreenType(), nFps, true, true );
  });
  

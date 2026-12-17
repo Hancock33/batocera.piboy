@@ -60,7 +60,7 @@ diff --git a/arch/arm/mach-rockchip/rk3588/Kconfig b/arch/arm/mach-rockchip/rk35
  config TARGET_NOVA_RK3588
  	bool "Indiedroid Nova RK3588"
  	help
-@@ -425,6 +430,7 @@ source "board/friendlyelec/cm3588-nas-rk3588/Kconfig"
+@@ -432,6 +437,7 @@ source "board/friendlyelec/cm3588-nas-rk3588/Kconfig"
  source "board/friendlyelec/nanopc-t6-rk3588/Kconfig"
  source "board/friendlyelec/nanopi-r6c-rk3588s/Kconfig"
  source "board/friendlyelec/nanopi-r6s-rk3588s/Kconfig"

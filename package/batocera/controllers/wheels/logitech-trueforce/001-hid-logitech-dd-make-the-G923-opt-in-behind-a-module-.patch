@@ -19,10 +19,10 @@ when the probe returns -ENODEV.
  1 file changed, 37 insertions(+)
 
 diff --git a/mainline/hid-logitech-hidpp.c b/mainline/hid-logitech-hidpp.c
-index e563258..270a686 100644
+index a911627..7daaac5 100644
 --- a/mainline/hid-logitech-hidpp.c
 +++ b/mainline/hid-logitech-hidpp.c
-@@ -158,6 +158,27 @@ module_param(disable_tap_to_click, bool, 0644);
+@@ -203,6 +203,27 @@ module_param(disable_tap_to_click, bool, 0644);
  MODULE_PARM_DESC(disable_tap_to_click,
  	"Disable Tap-To-Click mode reporting for touchpads (only on the K400 currently).");
  
@@ -50,7 +50,7 @@ index e563258..270a686 100644
  /*
   * inject_pid: append a USB HID PID (Physical Input Device, Usage Page 0x0F)
   * output collection to interface 0's report descriptor on RS50 / G Pro
-@@ -15521,6 +15542,17 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -19684,6 +19705,17 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
  	int ret;
  	unsigned int connect_mask = HID_CONNECT_DEFAULT | HID_CONNECT_DRIVER;
  
@@ -68,7 +68,7 @@ index e563258..270a686 100644
  	/* report_fixup needs drvdata to be set before we call hid_parse */
  	hidpp = devm_kzalloc(&hdev->dev, sizeof(*hidpp), GFP_KERNEL);
  	if (!hidpp)
-@@ -16070,6 +16102,11 @@ static const struct hid_device_id hidpp_devices[] = {
+@@ -20330,6 +20362,11 @@ static const struct hid_device_id hidpp_devices[] = {
  	{ /* Logitech RS50 Direct Drive Wheel (PlayStation/PC) over USB */
  	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_RS50),
  		.driver_data = HIDPP_QUIRK_CLASS_G920 | HIDPP_QUIRK_DD_FFB },

@@ -1,8 +1,8 @@
 diff --git a/src/core/InputEvent.cpp b/src/core/InputEvent.cpp
-index ef9c8d4..4a2ba6e 100644
+index 2acfdf2..28ccf2c 100644
 --- a/src/core/InputEvent.cpp
 +++ b/src/core/InputEvent.cpp
-@@ -218,13 +218,26 @@ void InputEvent::initialize(const Arguments& args) {
+@@ -216,13 +216,26 @@ void InputEvent::initialize(const Arguments& args) {
    }
  
    //Add joypads to the joy list
@@ -34,7 +34,7 @@ index ef9c8d4..4a2ba6e 100644
      }
    }
  
-@@ -314,9 +327,11 @@ std::unique_ptr<InputEvent> InputEvent::get_event() {
+@@ -312,9 +325,11 @@ std::unique_ptr<InputEvent> InputEvent::get_event() {
        case SDL_JOYBUTTONDOWN:
        {
          jbuttons_pressed.insert(internal_event.jbutton.button);

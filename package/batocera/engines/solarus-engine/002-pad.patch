@@ -1,8 +1,8 @@
 diff --git a/include/solarus/core/Savegame.h b/include/solarus/core/Savegame.h
-index 910d99f..8177ad1 100644
+index f668b47..cd61eec 100644
 --- a/include/solarus/core/Savegame.h
 +++ b/include/solarus/core/Savegame.h
-@@ -108,6 +108,7 @@ class SOLARUS_API Savegame: public ExportableToLua {
+@@ -121,6 +121,7 @@ class SOLARUS_API Savegame: public ExportableToLua {
      bool is_set(const std::string& key) const;
      void unset(const std::string& key);
  
@@ -11,10 +11,10 @@ index 910d99f..8177ad1 100644
      void set_default_keyboard_controls();
      void set_default_joypad_controls();
 diff --git a/src/core/Savegame.cpp b/src/core/Savegame.cpp
-index 29ef124..d6ca5bb 100644
+index 68e759a..48ef298 100644
 --- a/src/core/Savegame.cpp
 +++ b/src/core/Savegame.cpp
-@@ -95,6 +95,47 @@ Savegame::Savegame(MainLoop& main_loop, const std::string& file_name):
+@@ -99,6 +99,47 @@ Savegame::Savegame(MainLoop& main_loop, const std::string& file_name):
    // at this point, but is needed by initialize() when calling item scripts.
  }
  
@@ -62,9 +62,9 @@ index 29ef124..d6ca5bb 100644
  /**
   * \brief Initializes the data from the file or from initial values if the file
   * does not exist.
-@@ -160,6 +160,8 @@ void Savegame::initialize() {
-     empty = false;
-     import_from_file();
+@@ -126,6 +167,8 @@ bool Savegame::initialize() {
+       return false;
+     }
    }
 +  
 +  loadPadFromIni(); // set batocera pad config

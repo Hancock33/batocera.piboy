@@ -1,6 +1,6 @@
 --- a/src/Backends/WaylandBackend.cpp
 +++ b/src/Backends/WaylandBackend.cpp
-@@ -1801,7 +1801,7 @@
+@@ -1810,7 +1810,7 @@ namespace gamescope
  	}
      void CWaylandPlane::LibDecor_Frame_Close( libdecor_frame *pFrame )
      {
@@ -11,7 +11,7 @@
      {
 --- a/src/steamcompmgr.cpp
 +++ b/src/steamcompmgr.cpp
-@@ -947,6 +947,20 @@
+@@ -959,6 +959,20 @@ void close_virtual_connector_key(gamescope::VirtualConnectorKey_t eKey)
  	s_KeysToClose.push_back( eKey );
  }
  
@@ -32,7 +32,7 @@
  struct ignore {
  	struct ignore	*next;
  	unsigned long	sequence;
-@@ -10323,6 +10337,30 @@
+@@ -11074,6 +11088,30 @@ steamcompmgr_main(int argc, char **argv)
  		}
  #endif
  
@@ -65,7 +65,7 @@
  			std::unique_lock lock{ s_KeysToCloseMutex };
 --- a/src/steamcompmgr.hpp
 +++ b/src/steamcompmgr.hpp
-@@ -141,6 +141,7 @@
+@@ -139,6 +139,7 @@ extern uint32_t inputCounter;
  extern uint64_t g_lastWinSeq;
  
  void nudge_steamcompmgr( void );

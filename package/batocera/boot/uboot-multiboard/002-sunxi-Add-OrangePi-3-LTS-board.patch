@@ -15,7 +15,7 @@ Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
 --- a/arch/arm/dts/Makefile
 +++ b/arch/arm/dts/Makefile
-@@ -645,6 +645,7 @@ dtb-$(CONFIG_MACH_SUN50I_H5) += \
+@@ -635,6 +635,7 @@ dtb-$(CONFIG_MACH_SUN50I_H5) += \
  dtb-$(CONFIG_MACH_SUN50I_H6) += \
  	sun50i-h6-beelink-gs1.dtb \
  	sun50i-h6-orangepi-3.dtb \
