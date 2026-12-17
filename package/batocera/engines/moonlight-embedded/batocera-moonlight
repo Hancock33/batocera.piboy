@@ -12,7 +12,7 @@ moonlight_fps="60"
 moonlight_mapping="$moonlight_config_dir/mapping.conf"
 moonlight_keydir="$moonlight_config_dir/keydir"
 moonlight_gamesnames="$moonlight_config_dir/gamelist.txt"
-SEPERATOR=";"
+SEPARATOR=";"
 
 listGames() {
   batocera-moonlight list 2>/dev/null | grep '^[0-9][0-9.]' | cut -d '.' -f 1- | sed 's/^[0-9]*\. //'
@@ -25,13 +25,13 @@ createRomLinks () {
   listGames | while read line
   do
     filename=$(echo $line | sed 's/[^ A-Za-z0-9._-]/-/g')
-    echo "$filename$SEPERATOR$line" >> $moonlight_gamesnames
+    echo "$filename$SEPARATOR$line" >> $moonlight_gamesnames
     touch "$moonlight_romsdir/${filename}.moonlight"
   done
 }
 
 findRealGameName () {
-  grep "$*" $moonlight_gamesnames | cut -d "$SEPERATOR" -f 2
+  grep "$*" $moonlight_gamesnames | cut -d "$SEPARATOR" -f 2
 }
 
 scrape () {

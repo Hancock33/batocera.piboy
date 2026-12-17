@@ -62,5 +62,5 @@ class Kronos(GLCoreOverrideMixin, RACore):
         core_options.set('kronos_multitap_port1', port1)
         core_options.set('kronos_multitap_port2', port2)
 
-        # BIOS langauge
+        # BIOS language
         core_options.set_from_config('kronos_language_id', default='English')

@@ -48,7 +48,7 @@ list_archive () {
         *) return 12
     esac
 
-    # Just output for CLI as list - usefull for further scripting
+    # Just output for CLI as list - useful for further scripting
     if [[ "${#2}" -le 2 ]]; then
         case "${2}" in
             l) # List files

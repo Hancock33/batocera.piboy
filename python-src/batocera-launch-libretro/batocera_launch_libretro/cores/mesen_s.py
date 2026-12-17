@@ -35,7 +35,7 @@ class MesenS(SquashFSMixin, RACore):
     gun_mapping: ClassVar = {'default': {'device': 262, 'p2': 0}}
 
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
-        # Force appropriate Game Boy mode for the system (unless overriden)
+        # Force appropriate Game Boy mode for the system (unless overridden)
         gbmodel = self.config.get('mesen-s_gbmodel')
         if gbmodel is None:
             if self.system == 'sgb':

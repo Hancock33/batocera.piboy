@@ -5091,7 +5091,7 @@ msgstr ""
 #. TRANSLATION: libretro/quicknes
 msgctxt "game_options"
 msgid "AUDIO EQUALIZER PRESET"
-msgstr ""
+msgstr "AUDIO EQUALISER PRESET"
 
 #. TRANSLATION: libretro/genesisplusgx-wide, libretro/o2em, libretro/pocketsnes, libretro/prosystem
 msgctxt "game_options"
@@ -8169,7 +8169,7 @@ msgstr "COLOUR FILTER"
 #. TRANSLATION: libretro/mednafen_lynx
 msgctxt "game_options"
 msgid "COLOR FORMAT"
-msgstr ""
+msgstr "COLOUR FORMAT"
 
 #. TRANSLATION: theforceengine
 msgctxt "game_options"
@@ -8189,7 +8189,7 @@ msgstr "COLOUR PALETTE (2D)"
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
 msgid "COLORED LIGHTING (SOFTWARE)"
-msgstr ""
+msgstr "COLOURED LIGHTING (SOFTWARE)"
 
 #. TRANSLATION: libretro/81, libretro/gambatte
 msgctxt "game_options"
@@ -8676,7 +8676,7 @@ msgstr ""
 #. TRANSLATION: libretro/gearsystem
 msgctxt "game_options"
 msgid "CROSSHAIR COLOR"
-msgstr ""
+msgstr "CROSSHAIR COLOUR"
 
 #. TRANSLATION: openjkdf2
 msgctxt "game_options"
@@ -9136,7 +9136,7 @@ msgstr "Centre"
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
 msgid "Center (Default)"
-msgstr ""
+msgstr "Centre (Default)"
 
 #. TRANSLATION: etlegacy
 msgctxt "game_options"
@@ -10082,7 +10082,7 @@ msgstr ""
 #. TRANSLATION: libretro/sameboy
 msgctxt "game_options"
 msgid "Correct Color Curves"
-msgstr ""
+msgstr "Correct Colour Curves"
 
 #. TRANSLATION: nanoboyadvance
 msgctxt "game_options"
@@ -10552,7 +10552,7 @@ msgstr ""
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
 msgid "DIGITIZED SOUND EFFECTS VOLUME"
-msgstr ""
+msgstr "DIGITISED SOUND EFFECTS VOLUME"
 
 #. TRANSLATION: libretro/dice
 msgctxt "game_options"
@@ -10957,7 +10957,7 @@ msgstr ""
 #. TRANSLATION: libretro/eduke32
 msgctxt "game_options"
 msgid "Dark Gray"
-msgstr ""
+msgstr "Dark Grey"
 
 #. TRANSLATION: libretro/eduke32, libretro/melondsds
 msgctxt "game_options"
@@ -11234,22 +11234,22 @@ msgstr ""
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
 msgid "Digitized Only"
-msgstr ""
+msgstr "Digitised Only"
 
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
 msgid "Digitized, Adlib"
-msgstr ""
+msgstr "Digitised, Adlib"
 
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
 msgid "Digitized, Adlib, Speaker (Default)"
-msgstr ""
+msgstr "Digitised, Adlib, Speaker (Default)"
 
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
 msgid "Digitized, Speaker"
-msgstr ""
+msgstr "Digitised, Speaker"
 
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
@@ -15293,7 +15293,7 @@ msgstr ""
 #. TRANSLATION: libretro/sameboy
 msgctxt "game_options"
 msgid "GBC COLOR CORRECTION"
-msgstr ""
+msgstr "GBC COLOUR CORRECTION"
 
 #. TRANSLATION: libretro/jollycv
 msgctxt "game_options"
@@ -16881,7 +16881,7 @@ msgstr ""
 #. TRANSLATION: libretro/mu
 msgctxt "game_options"
 msgid "IGNORE INVALID BEHAVIOR"
-msgstr ""
+msgstr "IGNORE INVALID BEHAVIOUR"
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -18222,7 +18222,7 @@ msgstr ""
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
 msgid "LCD BACKLIGHT COLOR"
-msgstr ""
+msgstr "LCD BACKLIGHT COLOUR"
 
 #. TRANSLATION: libretro/pokemini
 msgctxt "game_options"
@@ -19374,7 +19374,7 @@ msgstr ""
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
 msgid "MIDI SYNTHESIZERS"
-msgstr ""
+msgstr "MIDI SYNTHESISERS"
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6, theforceengine
 msgctxt "game_options"
@@ -22873,7 +22873,7 @@ msgstr ""
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
 msgid "POINTER CLICK COLOR"
-msgstr ""
+msgstr "POINTER CLICK COLOUR"
 
 #. TRANSLATION: libretro/tic80
 msgctxt "game_options"
@@ -22883,12 +22883,12 @@ msgstr ""
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
 msgid "POINTER INNER COLOR"
-msgstr ""
+msgstr "POINTER INNER COLOUR"
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
 msgid "POINTER OUTLINE COLOR"
-msgstr ""
+msgstr "POINTER OUTLINE COLOUR"
 
 #. TRANSLATION: libretro/tic80
 msgctxt "game_options"
@@ -22988,7 +22988,7 @@ msgstr ""
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
 msgid "PRELOAD DIGITIZED SOUNDS"
-msgstr ""
+msgstr "PRELOAD DIGITISED SOUNDS"
 
 #. TRANSLATION: shadps4
 msgctxt "game_options"
@@ -23961,7 +23961,7 @@ msgstr ""
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
 msgid "Progressive (Fine Center)"
-msgstr ""
+msgstr "Progressive (Fine Centre)"
 
 #. TRANSLATION: xroar
 msgctxt "game_options"
@@ -24197,7 +24197,7 @@ msgstr ""
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
 msgid "RANDOMIZE TRAFFIC PATTERNS"
-msgstr ""
+msgstr "RANDOMISE TRAFFIC PATTERNS"
 
 #. TRANSLATION: libretro/x1
 msgctxt "game_options"
@@ -24477,7 +24477,7 @@ msgstr ""
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
 msgid "RGB / Color (Default)"
-msgstr ""
+msgstr "RGB / Colour (Default)"
 
 #. TRANSLATION: libretro/hatarib
 msgctxt "game_options"
@@ -27638,7 +27638,7 @@ msgstr ""
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
 msgid "Show games that use the VCE black and white mode in grayscale."
-msgstr ""
+msgstr "Show games that use the VCE black and white mode in greyscale."
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -31579,7 +31579,7 @@ msgstr ""
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
 msgid "VIRTUAL KEYBOARD COLORS"
-msgstr ""
+msgstr "VIRTUAL KEYBOARD COLOURS"
 
 #. TRANSLATION: libretro/zesarpcw
 msgctxt "game_options"

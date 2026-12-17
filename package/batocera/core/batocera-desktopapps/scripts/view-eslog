@@ -55,7 +55,7 @@ done
 
 # else show tabs, left sided, close button or create support file
 yad --tab-pos=left --notebook \
-    --text-align=center --text="BATOCERA 1og Viewer\nOS ver. $(batocera-version)" \
+    --text-align=center --text="BATOCERA Log Viewer\nOS ver. $(batocera-version)" \
     --button="Create support file...":5 \
     --button="Close":0 \
     --key=$KEY "${TABS[@]}" &>/dev/null

@@ -119,7 +119,7 @@ def get_input_definition(
         # workarounds for issue #6892
         # Modified because right stick to buttons was not working after the workaround
         # Creates a blank, only modifies if the button exists in the pad.
-        # Button assigment modified - blank "OR" gets removed by MAME if the button is undefined.
+        # Button assignment modified - blank "OR" gets removed by MAME if the button is undefined.
         for direction in ['a', 'b', 'x', 'y']:
             button_directions[direction] = ''
             if direction in controller.inputs and controller.inputs[direction].type == 'button':

@@ -40,7 +40,7 @@ do_help() {
     echo
     echo "batocera-upgrade-torrent --add-from-http" >&2
     echo "    [--board board_name]" >&2
-    echo "    download last stable version of boot.tar.xz via http server and share it via torrent (usefull when there is no seed)" >&2
+    echo "    download last stable version of boot.tar.xz via http server and share it via torrent (useful when there is no seed)" >&2
     echo "batocera-upgrade-torrent --add-from-torrent" >&2
     echo "    [--board board_name]" >&2
     echo "    download last stable version of boot.tar.xz.torrent and share it via torrent" >&2

@@ -387,7 +387,7 @@ case "${MODE}" in
 
         # Network mounts
         # no fallback required, mounted on the share
-        mountDevicesOrNetwork > /tmp/mountDevicesOrNetwork.log 2> /tmp/mountDevicesOrNetwork.err # could be usefull to debug
+        mountDevicesOrNetwork > /tmp/mountDevicesOrNetwork.log 2> /tmp/mountDevicesOrNetwork.err # could be useful to debug
     ;;
     "INTERNAL"|*)
         if ! batocera-mount "${INTERNALDEVICETYPE}" 1 "${INTERNALDEVICE}" /userdata

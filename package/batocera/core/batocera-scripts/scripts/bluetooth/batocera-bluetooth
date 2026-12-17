@@ -289,7 +289,7 @@ do_trust_device() {
         if [ -e /var/run/bt_cancel ]; then
             rm -f /var/run/bt_cancel
             stop_bt_agent
-            echo "Pairing canceled"
+            echo "Pairing cancelled"
             sleep 1.5 # for toast notification
             return 0
         fi
