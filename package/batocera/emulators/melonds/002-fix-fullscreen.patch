@@ -1,8 +1,8 @@
 diff --git a/src/frontend/qt_sdl/Window.cpp b/src/frontend/qt_sdl/Window.cpp
-index 9b3ab95c..aaf351ba 100755
+index 92189a5..54c1fa8 100644
 --- a/src/frontend/qt_sdl/Window.cpp
 +++ b/src/frontend/qt_sdl/Window.cpp
-@@ -703,6 +703,12 @@ MainWindow::MainWindow(int id, EmuInstance* inst, QWidget* parent) :
+@@ -657,6 +657,12 @@ MainWindow::MainWindow(int id, EmuInstance* inst, QWidget* parent) :
          // if the window was closed in fullscreen do not restore this
          setWindowState(windowState() & ~Qt::WindowFullScreen);
      }

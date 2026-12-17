@@ -1,8 +1,8 @@
 diff --git a/src/core/settings.cpp b/src/core/settings.cpp
-index 0daf19adc..399715b32 100644
+index c865ef5..9f5a1d9 100644
 --- a/src/core/settings.cpp
 +++ b/src/core/settings.cpp
-@@ -2990,22 +2990,22 @@ std::string EmuFolders::LoadPathFromSettings(const SettingsInterface& si, const
+@@ -2992,22 +2992,22 @@ std::string EmuFolders::LoadPathFromSettings(const SettingsInterface& si, const
  
  void EmuFolders::LoadConfig(const SettingsInterface& si)
  {
@@ -37,7 +37,7 @@ index 0daf19adc..399715b32 100644
    UserResources = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "UserResources", "resources");
    Videos = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Videos", "videos");
  
-@@ -3032,22 +3032,21 @@ void EmuFolders::LoadConfig(const SettingsInterface& si)
+@@ -3034,22 +3034,21 @@ void EmuFolders::LoadConfig(const SettingsInterface& si)
  void EmuFolders::Save(SettingsInterface& si)
  {
    // convert back to relative

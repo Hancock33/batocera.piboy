@@ -1,7 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -465,7 +465,9 @@
+@@ -465,7 +465,9 @@ if (NOT SDL2_image_FOUND)
  endif()
  find_package(iir REQUIRED)
  find_package(PNG REQUIRED)
@@ -15,7 +15,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
 --- a/src/gui/CMakeLists.txt
 +++ b/src/gui/CMakeLists.txt
-@@ -17,5 +17,5 @@
+@@ -17,5 +17,5 @@ target_sources(libdosboxcommon PRIVATE
  )
  
  target_link_libraries(libdosboxcommon PRIVATE
@@ -26,7 +26,7 @@ diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
 diff --git a/src/gui/render/shader.cpp b/src/gui/render/shader.cpp
 --- a/src/gui/render/shader.cpp
 +++ b/src/gui/render/shader.cpp
-@@ -203,4 +203,11 @@
+@@ -227,4 +227,11 @@ void Shader::SetUniform3f(const std::string& name, const float val1,
  	}
  }
  

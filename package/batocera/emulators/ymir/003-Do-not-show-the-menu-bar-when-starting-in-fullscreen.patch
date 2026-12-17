@@ -12,10 +12,10 @@ Start the timer as already expired and ignore invalid mouse positions.
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/apps/ymir-sdl3/src/app/app.cpp b/apps/ymir-sdl3/src/app/app.cpp
-index c1c0e5f..1444aa3 100644
+index 81d6560..525f131 100644
 --- a/apps/ymir-sdl3/src/app/app.cpp
 +++ b/apps/ymir-sdl3/src/app/app.cpp
-@@ -1305,7 +1305,7 @@ void App::RunEmulator() {
+@@ -1309,7 +1309,7 @@ void App::RunEmulator() {
      m_context.saturn.instance->Reset(true);
  
      auto t = clk::now();
@@ -24,7 +24,7 @@ index c1c0e5f..1444aa3 100644
  
      // Start emulator thread
      StartEmulatorThread();
-@@ -2142,6 +2142,10 @@ void App::RunEmulator() {
+@@ -2146,6 +2146,10 @@ void App::RunEmulator() {
                  return false;
              }
  

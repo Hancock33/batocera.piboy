@@ -1,8 +1,8 @@
 diff --git a/src/frontend/qt_sdl/Config.cpp b/src/frontend/qt_sdl/Config.cpp
-index 09a9ca1a..5d035223 100644
+index 27f0767..5f043f7 100644
 --- a/src/frontend/qt_sdl/Config.cpp
 +++ b/src/frontend/qt_sdl/Config.cpp
-@@ -205,6 +205,17 @@ LegacyEntry LegacyFile[] =
+@@ -206,6 +206,17 @@ LegacyEntry LegacyFile[] =
      {"ScreenAspectTop",0, "Window0.ScreenAspectTop", true},
      {"ScreenAspectBot",0, "Window0.ScreenAspectBot", true},
  
@@ -21,10 +21,10 @@ index 09a9ca1a..5d035223 100644
      {"ScreenUseGL",         1, "Screen.UseGL", false},
      {"ScreenVSync",         1, "Screen.VSync", false},
 diff --git a/src/frontend/qt_sdl/Window.cpp b/src/frontend/qt_sdl/Window.cpp
-index aaf351b..40f2e7a 100644
+index 54c1fa8..c986459 100644
 --- a/src/frontend/qt_sdl/Window.cpp
 +++ b/src/frontend/qt_sdl/Window.cpp
-@@ -259,7 +259,7 @@ MainWindow::MainWindow(int id, EmuInstance* inst, QWidget* parent) :
+@@ -221,7 +221,7 @@ MainWindow::MainWindow(int id, EmuInstance* inst, QWidget* parent) :
  
      showOSD = windowCfg.GetBool("ShowOSD");
  
@@ -33,7 +33,7 @@ index aaf351b..40f2e7a 100644
      setAttribute(Qt::WA_DeleteOnClose);
      setAcceptDrops(true);
      setFocusPolicy(Qt::ClickFocus);
-@@ -859,6 +859,8 @@ void MainWindow::closeEvent(QCloseEvent* event)
+@@ -811,6 +811,8 @@ void MainWindow::closeEvent(QCloseEvent* event)
      // emuInstance may be deleted
      // prevent use after free from us
      emuInstance = nullptr;
@@ -43,10 +43,10 @@ index aaf351b..40f2e7a 100644
  }
  
 diff --git a/src/frontend/qt_sdl/main.cpp b/src/frontend/qt_sdl/main.cpp
-index ad6eca91..adca2b9c 100644
+index c7f9787..fca2fe1 100644
 --- a/src/frontend/qt_sdl/main.cpp
 +++ b/src/frontend/qt_sdl/main.cpp
-@@ -391,7 +391,11 @@ int main(int argc, char** argv)
+@@ -421,7 +421,11 @@ int main(int argc, char** argv)
          win->preloadROMs(dsfile, gbafile, options->boot);
  
          if (options->fullscreen)

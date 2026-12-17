@@ -419,7 +419,7 @@ index 3bfcf17..b470741 100644
      }
  }
 diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
-index 345fc35..7e35987 100644
+index 56f1946..6626311 100644
 --- a/native/CMakeLists.txt
 +++ b/native/CMakeLists.txt
 @@ -1,5 +1,5 @@
@@ -526,7 +526,7 @@ index 345fc35..7e35987 100644
  
  add_library(xbased_native STATIC
    ${NC_PLATFORM_SOURCES}
-@@ -169,7 +211,8 @@ target_include_directories(xbased_native PUBLIC "${NC_REPO}")
+@@ -170,7 +212,8 @@ target_include_directories(xbased_native PUBLIC "${NC_REPO}")
  target_include_directories(xbased_native PRIVATE ${NC_XXHASH_DIR})
  # hw/xbox/hle/core/xbe.c here as in the host tests (hle_pure.h: the C library alone)
  target_compile_definitions(xbased_native PRIVATE HLE_HOST_TEST)
@@ -534,9 +534,9 @@ index 345fc35..7e35987 100644
 +# Zydis: the translator's, and the guest code the mods fit (app/mod_fit.c) on every host
 +target_link_libraries(xbased_native PUBLIC nc_zydis xbased_hle xbased_apu nc_slirp ${NC_SYS_LIBS} z)
  target_compile_options(xbased_native PRIVATE -Wall -Wno-unused-parameter)
- target_sources(xbased_native PRIVATE core/chd_image.c core/fold_image.c core/nbd_image.c core/ram_image.c)
+ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold_image.c core/nbd_image.c core/ram_image.c)
  
-@@ -265,13 +308,37 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/app_win.cmake")
+@@ -266,13 +309,37 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/app_win.cmake")
  #   cputest: the translator (cpu/cpu_x86.cpp) against the host processor,
  #   32-bit code run in compatibility mode and translated, results compared
  #   (tests/native/cpu/cputest.cpp)
@@ -576,7 +576,7 @@ index 345fc35..7e35987 100644
  endif()
  # The translator's diagnostics in the app itself (NC_SMC_CHECK): off, and
  # never in a release; -DXBASED_CPU_DIAG=ON for a build to investigate a title.
-@@ -297,7 +364,7 @@ if(WIN32)
+@@ -298,7 +365,7 @@ if(WIN32)
    if(TARGET xbased)
      nc_win_compat(xbased)
    endif()
@@ -643,10 +643,10 @@ index 73219c7..83724d7 100644
  }
  
 diff --git a/native/app/win_main.c b/native/app/win_main.c
-index 763380c..b106a6d 100644
+index 0291a25..cdd662b 100644
 --- a/native/app/win_main.c
 +++ b/native/app/win_main.c
-@@ -664,6 +664,7 @@ static void *core_thread(void *arg)
+@@ -698,6 +698,7 @@ static void *core_thread(void *arg)
  {
      nc_win_thread_name("vcpu");
      nc_win_thread_priority(1);
@@ -791,10 +791,10 @@ index 54a6006..7f6546e 100644
 +    sched_setaffinity(0, sizeof(fast), &fast);
 +}
 diff --git a/native/compat/win/include/nc_win_posix.h b/native/compat/win/include/nc_win_posix.h
-index 77f39e5..ca830c4 100644
+index dd3fc11..3fe139f 100644
 --- a/native/compat/win/include/nc_win_posix.h
 +++ b/native/compat/win/include/nc_win_posix.h
-@@ -71,6 +71,8 @@ int nc_gettid(void);
+@@ -72,6 +72,8 @@ int nc_gettid(void);
  /* The calling thread's priority: -1 below normal, 0 normal, 1 above, 2 the
   * highest a normal process gets (THREAD_PRIORITY_HIGHEST). */
  void nc_win_thread_priority(int level);
@@ -804,7 +804,7 @@ index 77f39e5..ca830c4 100644
  
  #define _SC_PAGESIZE 30
 diff --git a/native/compat/win/win.c b/native/compat/win/win.c
-index 873c94a..d295a87 100644
+index 4e1435a..1faaa1b 100644
 --- a/native/compat/win/win.c
 +++ b/native/compat/win/win.c
 @@ -279,6 +279,10 @@ void nc_win_thread_priority(int level)
@@ -1383,10 +1383,10 @@ index 95d6613..3ddd76e 100644
  /* nc_mmio_access's store may run again (nc_mmio_retry); one was asked for */
  static __thread bool t_retry_ok, t_retry;
 diff --git a/native/core/vm.c b/native/core/vm.c
-index 0920cd8..3e1b021 100644
+index 24bada4..f74844b 100644
 --- a/native/core/vm.c
 +++ b/native/core/vm.c
-@@ -78,10 +78,16 @@ bool nc_vm_init(NcVm *vm, uint32_t ram_size)
+@@ -89,10 +89,16 @@ bool nc_vm_init(NcVm *vm, uint32_t ram_size)
      }
      vm->ram_size = ram_size;
  #else
@@ -13864,10 +13864,10 @@ index 7f96679..5157985 100644
                      usleep(HELD_NAP_US);
                  }
 diff --git a/native/dev/nv2a.c b/native/dev/nv2a.c
-index a2349d2..8cc9101 100644
+index 14d3331..bc1c047 100644
 --- a/native/dev/nv2a.c
 +++ b/native/dev/nv2a.c
-@@ -1295,6 +1295,8 @@ static void spin_until(uint64_t until)
+@@ -1307,6 +1307,8 @@ static void spin_until(uint64_t until)
      while (now_ns() < until) {
  #if defined(__x86_64__) || defined(__i386__)
          __builtin_ia32_pause();
@@ -13893,10 +13893,10 @@ index c1c5f52..ceadf6c 100644
      uint32_t v;
      if (g_nc_idle_waiting) {
 diff --git a/native/kernel/ex.c b/native/kernel/ex.c
-index 42220fd..bfe81b0 100644
+index 7d9a239..6e07ac5 100644
 --- a/native/kernel/ex.c
 +++ b/native/kernel/ex.c
-@@ -1445,7 +1445,11 @@ static uint64_t KeStallExecutionProcessor(NcKernel *k, NcFrame *f, const uint32_
+@@ -1511,7 +1511,11 @@ static uint64_t KeStallExecutionProcessor(NcKernel *k, NcFrame *f, const uint32_
              const struct timespec nap = {0, (long)(until - now - 200000u)};
              nanosleep(&nap, NULL);      /* the long ones mostly asleep: the host's other threads run */
          } else {
@@ -13909,10 +13909,10 @@ index 42220fd..bfe81b0 100644
      }
      nc_ke_time_stale();                 /* the call's cached time is past */
 diff --git a/native/kernel/ke.c b/native/kernel/ke.c
-index afb4d7e..486b59f 100644
+index 2c1a34e..a1bb929 100644
 --- a/native/kernel/ke.c
 +++ b/native/kernel/ke.c
-@@ -1322,6 +1322,14 @@ static uint64_t KeDelayExecutionThread(NcKernel *k, NcFrame *f, const uint32_t *
+@@ -1327,6 +1327,14 @@ static uint64_t KeDelayExecutionThread(NcKernel *k, NcFrame *f, const uint32_t *
              nc_irq_idle_wait(0, 20000);
              nc_ke_update_time(k);
          } else {

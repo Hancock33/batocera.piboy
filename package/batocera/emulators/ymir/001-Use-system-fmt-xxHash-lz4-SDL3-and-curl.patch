@@ -16,7 +16,7 @@ directly rather than through pkg-config.
  2 files changed, 15 insertions(+), 21 deletions(-)
 
 diff --git a/apps/ymir-sdl3/CMakeLists.txt b/apps/ymir-sdl3/CMakeLists.txt
-index def8dbc..6b772c1 100644
+index 66cee7b..248e7e6 100644
 --- a/apps/ymir-sdl3/CMakeLists.txt
 +++ b/apps/ymir-sdl3/CMakeLists.txt
 @@ -559,7 +559,7 @@ target_link_libraries(ymir-sdl3 PRIVATE
@@ -29,7 +29,7 @@ index def8dbc..6b772c1 100644
      dr_libs::dr_libs
  )
 diff --git a/vendor/CMakeLists.txt b/vendor/CMakeLists.txt
-index 1f64d96..ad40062 100644
+index e65e0ec..a5d47fc 100644
 --- a/vendor/CMakeLists.txt
 +++ b/vendor/CMakeLists.txt
 @@ -35,19 +35,23 @@ message(STATUS "Adding vendored libraries")
@@ -64,7 +64,7 @@ index 1f64d96..ad40062 100644
  # libchdr - https://github.com/rtissera/libchdr
  message(STATUS "==> libchdr")
  add_subdirectory(libchdr)
-@@ -74,22 +78,14 @@ endif ()
+@@ -80,22 +84,14 @@ endif ()
  # Other dependencies
  
  if (NOT Ymir_LIBRARY_ONLY)
@@ -89,7 +89,7 @@ index 1f64d96..ad40062 100644
      # discord-rpc - https://github.com/discord/discord-rpc
      # - Via myMCpp / PCSX2
      message(STATUS "==> discord-rpc")
-@@ -101,10 +97,8 @@ endif ()
+@@ -107,10 +103,8 @@ endif ()
  if (MSVC)
      set_target_properties(chdr-lzma PROPERTIES FOLDER Vendored)
      set_target_properties(chdr-static PROPERTIES FOLDER Vendored)

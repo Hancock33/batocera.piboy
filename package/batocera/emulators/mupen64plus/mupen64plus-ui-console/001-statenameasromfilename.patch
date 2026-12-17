@@ -1,8 +1,8 @@
 diff --git a/src/main.c b/src/main.c
-index 04a46f0..313527e 100644
+index 678fa1c..74f8472 100644
 --- a/src/main.c
 +++ b/src/main.c
-@@ -1025,6 +1025,14 @@ int main(int argc, char *argv[])
+@@ -1026,6 +1026,14 @@ int main(int argc, char *argv[])
      }
      fclose(fPtr);
  
