@@ -1,8 +1,8 @@
 diff --git a/pcsx2/ImGui/ImGuiFullscreen.cpp b/pcsx2/ImGui/ImGuiFullscreen.cpp
-index 268979d..ed9e155 100644
+index b3d4bcf..64ffe5b 100644
 --- a/pcsx2/ImGui/ImGuiFullscreen.cpp
 +++ b/pcsx2/ImGui/ImGuiFullscreen.cpp
-@@ -3167,6 +3167,10 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
+@@ -3176,6 +3176,10 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
  	const u32 toast_title_color = IM_COL32(0xff, 0xff, 0xff, 255);
  	const u32 toast_text_color = IM_COL32(0xff, 0xff, 0xff, 255);
  
@@ -13,7 +13,7 @@ index 268979d..ed9e155 100644
  	for (u32 index = 0; index < static_cast<u32>(s_notifications.size());)
  	{
  		Notification& notif = s_notifications[index];
-@@ -3203,7 +3207,10 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
+@@ -3212,7 +3216,10 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
  			min_width);
  		const float box_height =
  			std::max((vertical_padding * 2.0f) + ImCeil(title_size.y) + vertical_spacing + ImCeil(text_size.y), min_height);

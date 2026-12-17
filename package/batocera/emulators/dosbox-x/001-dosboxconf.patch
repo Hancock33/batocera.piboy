@@ -1,8 +1,8 @@
 diff --git a/src/gui/sdlmain.cpp b/src/gui/sdlmain.cpp
-index c500868b2..4417f9842 100644
+index bbe1db7..dcb7a14 100644
 --- a/src/gui/sdlmain.cpp
 +++ b/src/gui/sdlmain.cpp
-@@ -931,7 +931,7 @@ const char *modifier;
+@@ -1015,7 +1015,7 @@ const char *modifier;
  #elif defined(HAIKU)
  #define DEFAULT_CONFIG_FILE             "~/config/settings/dosbox-x/dosbox-x.conf"
  #else /*linux freebsd*/
@@ -12,10 +12,10 @@ index c500868b2..4417f9842 100644
  
  #if C_SET_PRIORITY
 diff --git a/src/misc/cross.cpp b/src/misc/cross.cpp
-index 2ba476994..b4375352e 100644
+index 7c25a23..6dee88d 100644
 --- a/src/misc/cross.cpp
 +++ b/src/misc/cross.cpp
-@@ -194,7 +194,7 @@ std::string Cross::GetPlatformConfigDir()
+@@ -219,7 +219,7 @@ std::string Cross::GetPlatformConfigDir()
          ? xdg_conf_home
          : "~/.config";
  
@@ -24,7 +24,7 @@ index 2ba476994..b4375352e 100644
      ResolveHomedir(dir);
  #endif
  
-@@ -216,7 +216,7 @@ std::string Cross::GetPlatformConfigName()
+@@ -241,7 +241,7 @@ std::string Cross::GetPlatformConfigName()
  #elif defined(OS2) && defined(C_SDL2)
  #define DEFAULT_CONFIG_FILE "dosbox-x-" PACKAGE_VERSION ".conf"
  #else /* linux, freebsd */
@@ -33,7 +33,7 @@ index 2ba476994..b4375352e 100644
  #endif
  
      name = DEFAULT_CONFIG_FILE;
-@@ -250,7 +250,7 @@ std::string Cross::CreatePlatformConfigDir()
+@@ -275,7 +275,7 @@ std::string Cross::CreatePlatformConfigDir()
      const char* xdg_conf_home = getenv("XDG_CONFIG_HOME");
      const std::string conf_home =
          (xdg_conf_home && xdg_conf_home[0] == '/') ? xdg_conf_home : "~/.config";

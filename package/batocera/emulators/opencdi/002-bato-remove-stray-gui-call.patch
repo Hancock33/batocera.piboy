@@ -1,7 +1,7 @@
 diff --git a/src/main.rs b/src/main.rs
 --- a/src/main.rs
 +++ b/src/main.rs
-@@ -2005,7 +2005,6 @@ impl App {
+@@ -2053,7 +2053,6 @@ impl App {
                      save_bool_preference("auto_boot_disc", self.auto_boot_disc);
                      #[cfg(target_os = "windows")]
                      gui::update_auto_boot_menu(self.auto_boot_disc);

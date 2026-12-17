@@ -1,8 +1,8 @@
 diff --git a/src/include/options.h b/src/include/options.h
-index d52e1535..78d5f00d 100644
+index 65c19fe..7554280 100644
 --- a/src/include/options.h
 +++ b/src/include/options.h
-@@ -1436,7 +1436,7 @@ struct amiberry_options
+@@ -1496,7 +1496,7 @@ struct amiberry_options
  	bool default_auto_crop = false;
  	int default_width = 720;
  	int default_height = 568;

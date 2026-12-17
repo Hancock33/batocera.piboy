@@ -1,8 +1,8 @@
 diff --git a/meson.build b/meson.build
-index 1c3f5e6be..2396911fd 100644
+index c1a9b55..4c1900e 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -537,7 +537,7 @@ libiir_dep = dependency(
+@@ -601,7 +601,7 @@ libiir_dep = dependency(
  
  opus_dep = dependency(
      'opusfile',

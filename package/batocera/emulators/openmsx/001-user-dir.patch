@@ -1,8 +1,8 @@
 diff --git a/src/file/FileOperations.cc b/src/file/FileOperations.cc
-index 5d8093d558..3c213f4eb3 100644
+index 9d243ec..f4bb87e 100644
 --- a/src/file/FileOperations.cc
 +++ b/src/file/FileOperations.cc
-@@ -430,7 +430,7 @@ const string& getUserOpenMSXDir()
+@@ -425,7 +425,7 @@ const std::string& getUserOpenMSXDir()
  		// via SDL_AndroidGetExternalStorageState
  		return strCat(SDL_AndroidGetExternalStoragePath(), "/openMSX");
  #else

@@ -1,8 +1,8 @@
 diff --git a/ui/xui/main.cc b/ui/xui/main.cc
-index db84ed658d..96a229cc70 100644
+index 2c8c1fa..c6d6067 100644
 --- a/ui/xui/main.cc
 +++ b/ui/xui/main.cc
-@@ -520,19 +520,6 @@ void xemu_hud_update(void)
+@@ -521,19 +521,6 @@ void xemu_hud_update(void)
      if (!ImGui::IsWindowFocused(ImGuiFocusedFlags_AnyWindow) &&
          !g_scene_mgr.IsDisplayingScene()) {
  
@@ -22,7 +22,7 @@ index db84ed658d..96a229cc70 100644
          if (HotkeyPressed(g_config.input.hotkeys.lightgun_mode)) {
              g_config.chihiro.settings.lightgun_mode =
                  !g_config.chihiro.settings.lightgun_mode;
-@@ -542,8 +529,7 @@ void xemu_hud_update(void)
+@@ -543,8 +530,7 @@ void xemu_hud_update(void)
              g_scene_mgr.PushScene(g_main_menu);
          } else if (HotkeyPressed(g_config.input.hotkeys.quick_menu)) {
              g_scene_mgr.PushScene(g_popup_menu);

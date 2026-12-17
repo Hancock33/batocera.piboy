@@ -1,8 +1,8 @@
 diff --git a/src/file/FilePool.cc b/src/file/FilePool.cc
-index 99175f2d42..a6aa346305 100644
+index 055d893..d86e1de 100644
 --- a/src/file/FilePool.cc
 +++ b/src/file/FilePool.cc
-@@ -20,7 +20,9 @@ namespace openmsx {
+@@ -24,7 +24,9 @@ namespace openmsx {
  
  	for (const auto& p : systemFileContext().getPaths()) {
  		result.addListElement(

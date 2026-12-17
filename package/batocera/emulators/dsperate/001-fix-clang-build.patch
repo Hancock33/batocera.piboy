@@ -21,10 +21,10 @@ index 74fdc73..8cd87fa 100644
      default: {
        dst[x++] = cd;
 diff --git a/src/core/gpu/render3d.cpp b/src/core/gpu/render3d.cpp
-index 5900b57..34b91f0 100644
+index 9a46982..1cb569c 100644
 --- a/src/core/gpu/render3d.cpp
 +++ b/src/core/gpu/render3d.cpp
-@@ -1365,7 +1365,7 @@ void Renderer3D::span_texels(const Shade& sh, SpanBuf& sb, s32 ca, s32 cb) const
+@@ -1400,7 +1400,7 @@ void Renderer3D::span_texels(const Shade& sh, SpanBuf& sb, s32 ca, s32 cb) const
    u32* col = sb.tcol + off; u32* alp = sb.talp + off;
    // Only the live groups of the pass plane (see live_runs): a dead group's
    // texels are never read, by the shader (which skips it too) or the resolve.
@@ -34,12 +34,12 @@ index 5900b57..34b91f0 100644
      live_runs(sb.pass + off, n, [&](u32 k, u32 len) {
        const u32 len4 = (len + 3) & ~3u;
 diff --git a/src/frontend/sdl/display.h b/src/frontend/sdl/display.h
-index 038bb8c..7b52c7f 100644
+index 9ac0722..9c85dce 100644
 --- a/src/frontend/sdl/display.h
 +++ b/src/frontend/sdl/display.h
-@@ -14,6 +14,7 @@
- 
- #include <SDL2/SDL.h>
+@@ -16,6 +16,7 @@
+ #include <algorithm>
+ #include <atomic>
  
 +#include <algorithm>
  #include <memory>
