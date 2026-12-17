@@ -3,8 +3,8 @@
 # cemu
 #
 ################################################################################
-# Version: Commits on Dec 04, 2026
-CEMU_VERSION = fa7a265e0370d7d740917b1b5a23bae7978133c4
+# Version: Commits on Dec 17, 2026
+CEMU_VERSION = 2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13
 CEMU_SITE = https://github.com/cemu-project/Cemu.git
 CEMU_SITE_METHOD = git
 CEMU_GIT_SUBMODULES = YES
