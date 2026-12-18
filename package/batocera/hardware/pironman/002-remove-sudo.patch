@@ -1,5 +1,5 @@
 diff --git a/pironman/main.py b/pironman/main.py
-index c219f17bbe..2e18aa3bf6 100644
+index c219f17..2e18aa3 100644
 --- a/pironman/main.py
 +++ b/pironman/main.py
 @@ -81,8 +81,8 @@ config = ConfigParser()

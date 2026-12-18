@@ -1,6 +1,8 @@
+diff --git a/libfsemu/src/ml/input.c b/libfsemu/src/ml/input.c
+index 91cdb94a1..5e46f2bd5 100644
 --- a/libfsemu/src/ml/input.c
 +++ b/libfsemu/src/ml/input.c
-@@ -203,7 +203,7 @@
+@@ -203,7 +203,7 @@ void fs_ml_input_init()
  {
      FS_ML_INIT_ONCE;
  
@@ -9,7 +11,7 @@
  
      fs_log("[INPUT] fs_ml_input_init\n");
  
-@@ -336,6 +336,15 @@
+@@ -336,6 +336,15 @@ void fs_ml_input_init()
          }
  
          g_fs_ml_sdl_joystick_index_map[instance_id] = k;
@@ -25,9 +27,11 @@
          k += 1;
      }
  
+diff --git a/libfsemu/src/ml/sdl.c b/libfsemu/src/ml/sdl.c
+index f6f5030ab..57fa212ac 100644
 --- a/libfsemu/src/ml/sdl.c
 +++ b/libfsemu/src/ml/sdl.c
-@@ -886,6 +886,32 @@
+@@ -886,6 +886,32 @@ static void on_resize(int width, int height)
      g_fs_ml_video_height = height;
  }
  
@@ -60,7 +64,7 @@
  int fs_ml_event_loop(void)
  {
      // printf("fs_ml_event_loop\n");
-@@ -1034,6 +1060,25 @@
+@@ -1034,6 +1060,25 @@ int fs_ml_event_loop(void)
              new_event->key.keysym.mod = event.key.keysym.mod;
              new_event->key.state = event.key.state;
          }
@@ -86,7 +90,7 @@
          else if (event.type == SDL_JOYBUTTONDOWN) {
              if (g_fs_log_input) {
                  fs_log("SDL_JOYBUTTONDOWN which %d button %d state %d\n",
-@@ -1171,6 +1216,7 @@
+@@ -1171,6 +1216,7 @@ int fs_ml_event_loop(void)
              fs_ml_post_event(new_event);
          }
      }

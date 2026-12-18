@@ -1,4 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 2f4d9df2..d2f945ab 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -564,8 +564,7 @@ endif()

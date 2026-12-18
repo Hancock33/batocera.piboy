@@ -1,5 +1,8 @@
 jit_x64.h uses CHAR_BIT without including <climits>; newer C++ headers no longer pull it in.
 
+Submodule externals/teakra contains modified content
+diff --git a/externals/teakra/src/jit_x64.h b/externals/teakra/src/jit_x64.h
+index aa28e57..47713e0 100644
 --- a/externals/teakra/src/jit_x64.h
 +++ b/externals/teakra/src/jit_x64.h
 @@ -3,6 +3,7 @@

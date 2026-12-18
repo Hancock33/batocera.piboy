@@ -1,5 +1,6 @@
+Submodule external/ffmpeg contains modified content
 diff --git a/external/ffmpeg/CMakeLists.txt b/external/ffmpeg/CMakeLists.txt
-index 5737d0be..28e9dfe0 100644
+index 5737d0b..28e9dfe 100644
 --- a/external/ffmpeg/CMakeLists.txt
 +++ b/external/ffmpeg/CMakeLists.txt
 @@ -49,6 +49,8 @@ execute_process(

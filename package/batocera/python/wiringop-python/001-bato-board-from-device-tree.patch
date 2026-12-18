@@ -1,9 +1,12 @@
 Derive the board when neither /etc/orangepi-release nor /etc/armbian-release
 exists, from the first device-tree compatible, e.g. xunlong,orangepi-4a.
 
+Submodule wiringOP contains modified content
+diff --git a/wiringOP/wiringPi/wiringPi.c b/wiringOP/wiringPi/wiringPi.c
+index 5218bd8..6ec1e0d 100644
 --- a/wiringOP/wiringPi/wiringPi.c
 +++ b/wiringOP/wiringPi/wiringPi.c
-@@ -2824,6 +2824,33 @@
+@@ -3025,6 +3025,33 @@ void piGpioLayoutOops (const char *why)
  	exit (EXIT_FAILURE) ;
  }
  
@@ -37,7 +40,7 @@ exists, from the first device-tree compatible, e.g. xunlong,orangepi-4a.
  void piBoardId (int * model)
  {
  	FILE *cpuFd ;
-@@ -2833,14 +2860,16 @@
+@@ -3034,14 +3061,16 @@ void piBoardId (int * model)
  	unsigned int i = 0;
  
  	if ((cpuFd = fopen ("/etc/orangepi-release", "r")) == NULL)

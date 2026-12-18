@@ -8,9 +8,12 @@ on it. GCC rejects this as incompatible-pointer-types, so the build fails.
 Use MZ_FILE_STAT(), as the stat() call at the top of the same function
 already does.
 
+Submodule vendor/zip contains modified content
+diff --git a/vendor/zip/src/zip.c b/vendor/zip/src/zip.c
+index e4d228a..7b83c99 100644
 --- a/vendor/zip/src/zip.c
 +++ b/vendor/zip/src/zip.c
-@@ -208,7 +208,7 @@
+@@ -208,7 +208,7 @@ static int zip_mkpath(char *path, size_t pos) {
          *p = '/';
        }
  

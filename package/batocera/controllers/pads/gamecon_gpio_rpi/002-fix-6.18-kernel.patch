@@ -1,7 +1,7 @@
-diff --git a/gamecon_gpio_rpi.c b/gamecon_gpio_rpi.c.new
+diff --git a/gamecon_gpio_rpi.c b/gamecon_gpio_rpi.c
 index 687d639..37ebbb6 100644
 --- a/gamecon_gpio_rpi.c
-+++ b/gamecon_gpio_rpi.c.new
++++ b/gamecon_gpio_rpi.c
 @@ -37,6 +37,20 @@
  #include <linux/slab.h>
  #include <linux/ioport.h>

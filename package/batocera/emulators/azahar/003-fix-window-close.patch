@@ -1,5 +1,5 @@
 diff --git a/src/citra_qt/citra_qt.cpp b/src/citra_qt/citra_qt.cpp
-index 06c7fca..144eb69 100644
+index 06c7fcac3..144eb6931 100644
 --- a/src/citra_qt/citra_qt.cpp
 +++ b/src/citra_qt/citra_qt.cpp
 @@ -2830,6 +2830,8 @@ void GMainWindow::OnStopGame() {

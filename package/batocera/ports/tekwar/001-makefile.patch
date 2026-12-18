@@ -1,7 +1,8 @@
 diff --git a/Makefile b/Makefile
+index 6d026ff..6a14df3 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -28,7 +28,8 @@
+@@ -28,7 +28,8 @@ USE_ASM ?= 1
  RELEASE ?= 1
  
  # Path where game data is installed
@@ -11,7 +12,7 @@ diff --git a/Makefile b/Makefile
  
  ##
  ##
-@@ -121,8 +122,8 @@
+@@ -121,8 +122,8 @@ ifeq ($(PLATFORM),DARWIN)
  endif
  
  ifeq ($(RENDERTYPE),SDL)
@@ -22,7 +23,7 @@ diff --git a/Makefile b/Makefile
  
  	ifeq (1,$(HAVE_GTK))
  		OURCFLAGS+= $(GTKCONFIG_CFLAGS)
-@@ -148,7 +149,7 @@
+@@ -148,7 +149,7 @@ endif
  
  # TARGETS
  .PHONY: clean veryclean all
@@ -31,10 +32,12 @@ diff --git a/Makefile b/Makefile
  
  include Makefile.deps
  
+Submodule jfaudiolib contains modified content
 diff --git a/jfaudiolib/Makefile b/jfaudiolib/Makefile
+index 8b68585..94f9b31 100644
 --- a/jfaudiolib/Makefile
 +++ b/jfaudiolib/Makefile
-@@ -38,7 +38,7 @@
+@@ -38,7 +38,7 @@ else
    JFAUDIOLIB_LDFLAGS+= -framework Foundation
   endif
   ifneq (0,$(JFAUDIOLIB_HAVE_SDL))
@@ -44,9 +47,10 @@ diff --git a/jfaudiolib/Makefile b/jfaudiolib/Makefile
     JFAUDIOLIB_CPPFLAGS+= -DUSE_SDLMIXER
     SOURCES+= src/driver_sdlmixer.c
 diff --git a/jfaudiolib/Makefile.shared b/jfaudiolib/Makefile.shared
+index 16a448b..e19df23 100644
 --- a/jfaudiolib/Makefile.shared
 +++ b/jfaudiolib/Makefile.shared
-@@ -27,7 +27,7 @@
+@@ -27,7 +27,7 @@ else
   endif
   ifneq (,$(shell $(SDL2CONFIG) --version))
    JFAUDIOLIB_HAVE_SDL=2
@@ -55,10 +59,12 @@ diff --git a/jfaudiolib/Makefile.shared b/jfaudiolib/Makefile.shared
   endif
   ifeq (yes,$(shell $(PKGCONFIG) --exists alsa && echo yes))
    JFAUDIOLIB_HAVE_ALSA=1
+Submodule jfbuild contains modified content
 diff --git a/jfbuild/Makefile.shared b/jfbuild/Makefile.shared
+index 118e8b0..eb8fdc2 100644
 --- a/jfbuild/Makefile.shared
 +++ b/jfbuild/Makefile.shared
-@@ -84,8 +84,8 @@
+@@ -84,8 +84,8 @@ endif
  
  ifeq ($(RENDERTYPE),SDL)
  	ifneq ($(SDL2CONFIG),)

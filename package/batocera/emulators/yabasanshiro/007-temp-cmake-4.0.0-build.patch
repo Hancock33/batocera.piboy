@@ -23,7 +23,7 @@ index 5b78adf4..100e3fbf 100644
  #-------------------------------------------------------------------------------
  #add local find scripts to CMAKE path
 diff --git a/yabause/src/CMakeLists.txt b/yabause/src/CMakeLists.txt
-index 239b6e8b..c2058ff7 100644
+index 5d2f7267..549af997 100644
 --- a/yabause/src/CMakeLists.txt
 +++ b/yabause/src/CMakeLists.txt
 @@ -6,7 +6,7 @@ include (CheckCSourceCompiles)
@@ -82,7 +82,7 @@ index d1df1b2b..fc1f872b 100644
  add_executable(m68kmake m68kmake.c)
  
 diff --git a/yabause/src/retro_arena/CMakeLists.txt b/yabause/src/retro_arena/CMakeLists.txt
-index a4e05ad7..e3a80d78 100644
+index f74e8e8c..12386efd 100644
 --- a/yabause/src/retro_arena/CMakeLists.txt
 +++ b/yabause/src/retro_arena/CMakeLists.txt
 @@ -74,7 +74,7 @@ add_executable(yabause-retro-arena ${yabause_ra_SOURCES})

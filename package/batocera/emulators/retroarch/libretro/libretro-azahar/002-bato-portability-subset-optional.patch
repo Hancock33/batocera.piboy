@@ -1,5 +1,6 @@
 Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use when the headers have it.
 diff --git a/src/citra_libretro/libretro_vk.cpp b/src/citra_libretro/libretro_vk.cpp
+index aedf7ef98..839e4f561 100644
 --- a/src/citra_libretro/libretro_vk.cpp
 +++ b/src/citra_libretro/libretro_vk.cpp
 @@ -115,7 +115,9 @@ bool CreateVulkanDevice(struct retro_vulkan_context* context, VkInstance instanc
@@ -13,6 +14,7 @@ diff --git a/src/citra_libretro/libretro_vk.cpp b/src/citra_libretro/libretro_vk
          enabled_exts, available_exts, VK_EXT_CUSTOM_BORDER_COLOR_EXTENSION_NAME);
      const bool has_index_type_uint8 = AddExtensionIfAvailable(
 diff --git a/src/video_core/renderer_vulkan/vk_instance.cpp b/src/video_core/renderer_vulkan/vk_instance.cpp
+index faf4cc97c..a27e2adc3 100644
 --- a/src/video_core/renderer_vulkan/vk_instance.cpp
 +++ b/src/video_core/renderer_vulkan/vk_instance.cpp
 @@ -396,7 +396,10 @@ void Instance::CreateAttribTable() {

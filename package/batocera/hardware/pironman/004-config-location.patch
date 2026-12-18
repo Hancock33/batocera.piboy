@@ -1,5 +1,5 @@
 diff --git a/bin/pironman b/bin/pironman
-index a351c41f94..7a1e18bd24 100644
+index a351c41..7a1e18b 100644
 --- a/bin/pironman
 +++ b/bin/pironman
 @@ -16,9 +16,6 @@
@@ -22,7 +22,7 @@ index a351c41f94..7a1e18bd24 100644
  # echo $main
  # echo 'config file:'$CONF
 diff --git a/pironman/app_info.py b/pironman/app_info.py
-index db95856c5f..3267eb8c44 100644
+index db95856..3267eb8 100644
 --- a/pironman/app_info.py
 +++ b/pironman/app_info.py
 @@ -9,4 +9,4 @@ except:

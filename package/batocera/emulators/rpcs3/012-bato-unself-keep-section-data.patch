@@ -1,3 +1,5 @@
+diff --git a/rpcs3/Crypto/unself.h b/rpcs3/Crypto/unself.h
+index 42b77a15a..e2026013d 100644
 --- a/rpcs3/Crypto/unself.h
 +++ b/rpcs3/Crypto/unself.h
 @@ -566,12 +566,37 @@ private:

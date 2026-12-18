@@ -18,6 +18,8 @@ Combined patch on top of RPCS3 v0.0.41:
 - debounced auto-save of the USIO SRAM (calibration/settings) shortly after
   the game writes it, since Batocera exits skip the device destructor.
 ---
+diff --git a/rpcs3/Emu/Cell/lv2/sys_fs.cpp b/rpcs3/Emu/Cell/lv2/sys_fs.cpp
+index d905c68db..e1fea77ff 100644
 --- a/rpcs3/Emu/Cell/lv2/sys_fs.cpp
 +++ b/rpcs3/Emu/Cell/lv2/sys_fs.cpp
 @@ -14,6 +14,7 @@
@@ -28,7 +30,7 @@ Combined patch on top of RPCS3 v0.0.41:
  
  #include <span>
  #include <shared_mutex>
-@@ -2011,6 +2012,18 @@
+@@ -2011,6 +2012,18 @@ error_code sys_fs_stat(ppu_thread& ppu, vm::cptr<char> path, vm::ptr<CellFsStat>
  		return CELL_OK;
  	}
  
@@ -47,9 +49,11 @@ Combined patch on top of RPCS3 v0.0.41:
  	if (local_path.empty())
  	{
  		// This syscall can be used by games and VSH to test the presence of dev_usb000 ~ dev_usb127
+diff --git a/rpcs3/Emu/Cell/lv2/sys_usbd.cpp b/rpcs3/Emu/Cell/lv2/sys_usbd.cpp
+index 29d68cbdb..6b5ba8da5 100644
 --- a/rpcs3/Emu/Cell/lv2/sys_usbd.cpp
 +++ b/rpcs3/Emu/Cell/lv2/sys_usbd.cpp
-@@ -126,6 +126,7 @@
+@@ -126,6 +126,7 @@ public:
  	// LDDs handling functions
  	bool add_ldd(std::string_view product, u16 id_vendor, u16 id_product_min, u16 id_product_max);
  	bool remove_ldd(std::string_view product);
@@ -57,7 +61,7 @@ Combined patch on top of RPCS3 v0.0.41:
  
  	// Pipe functions
  	u32 open_pipe(u32 device_handle, u8 endpoint);
-@@ -796,6 +797,7 @@
+@@ -796,6 +797,7 @@ void usb_handler_thread::transfer_complete(struct libusb_transfer* transfer)
  
  bool usb_handler_thread::add_ldd(std::string_view product, u16 id_vendor, u16 id_product_min, u16 id_product_max)
  {
@@ -65,7 +69,7 @@ Combined patch on top of RPCS3 v0.0.41:
  	if (ldds.try_emplace(std::string(product), UsbLdd{id_vendor, id_product_min, id_product_max}).second)
  	{
  		for (const auto& dev : usb_devices)
-@@ -805,8 +807,13 @@
+@@ -805,8 +807,13 @@ bool usb_handler_thread::add_ldd(std::string_view product, u16 id_vendor, u16 id
  
  			if (dev->device._device.idVendor == id_vendor && dev->device._device.idProduct >= id_product_min && dev->device._device.idProduct <= id_product_max)
  			{
@@ -79,7 +83,7 @@ Combined patch on top of RPCS3 v0.0.41:
  		}
  
  		return true;
-@@ -837,6 +844,11 @@
+@@ -837,6 +844,11 @@ bool usb_handler_thread::remove_ldd(std::string_view product)
  	return false;
  }
  
@@ -91,7 +95,7 @@ Combined patch on top of RPCS3 v0.0.41:
  u32 usb_handler_thread::open_pipe(u32 device_handle, u8 endpoint)
  {
  	open_pipes.emplace(pipe_counter, UsbPipe{handled_devices[device_handle].second, endpoint});
-@@ -968,7 +980,7 @@
+@@ -968,7 +980,7 @@ void usb_handler_thread::connect_usb_device(std::shared_ptr<usb_device> dev, boo
  {
  	if (update_usb_devices)
  		usb_devices.push_back(dev);
@@ -100,7 +104,7 @@ Combined patch on top of RPCS3 v0.0.41:
  	if (!dev->is_attachable())
  	{
  		sys_usbd.trace("USB device(VID=0x%04x, PID=0x%04x) is not attachable, skipping connection", dev->device._device.idVendor, dev->device._device.idProduct);
-@@ -1167,6 +1179,16 @@
+@@ -1167,6 +1179,16 @@ void handle_hotplug_event(bool connected, bool source_is_libusb)
  	}
  }
  
@@ -117,7 +121,7 @@ Combined patch on top of RPCS3 v0.0.41:
  error_code sys_usbd_initialize(ppu_thread& ppu, vm::ptr<u32> handle)
  {
  	ppu.state += cpu_flag::wait;
-@@ -1343,7 +1365,7 @@
+@@ -1343,7 +1365,7 @@ error_code sys_usbd_register_ldd(ppu_thread& ppu, u32 handle, vm::cptr<char> s_p
  	{
  		{"cellUsbPspcm", {0x054C, 0x01CB, 0x01CB}},
  		{"guncon3", {0x0B9A, 0x0800, 0x0800}},
@@ -126,13 +130,17 @@ Combined patch on top of RPCS3 v0.0.41:
  	};
  
  	if (const auto iterator = predefined_ldds.find(product); iterator != predefined_ldds.end())
+diff --git a/rpcs3/Emu/Cell/lv2/sys_usbd.h b/rpcs3/Emu/Cell/lv2/sys_usbd.h
+index 970395a66..a13be26d6 100644
 --- a/rpcs3/Emu/Cell/lv2/sys_usbd.h
 +++ b/rpcs3/Emu/Cell/lv2/sys_usbd.h
-@@ -94,3 +94,4 @@
+@@ -94,3 +94,4 @@ void connect_usb_controller(u8 index, input::product_type);
  void reconnect_usb(u32 assigned_number);
  void set_usb_device_attached(usb_device* dev, bool attached);
  void handle_hotplug_event(bool connected, bool source_is_libusb);
 +bool is_usb_ldd_registered(std::string_view product);
+diff --git a/rpcs3/Emu/Io/evdev_gun_handler.cpp b/rpcs3/Emu/Io/evdev_gun_handler.cpp
+index f598c27e4..c6b8aa5a6 100644
 --- a/rpcs3/Emu/Io/evdev_gun_handler.cpp
 +++ b/rpcs3/Emu/Io/evdev_gun_handler.cpp
 @@ -13,6 +13,8 @@
@@ -144,7 +152,7 @@ Combined patch on top of RPCS3 v0.0.41:
  LOG_CHANNEL(evdev_log, "evdev");
  
  constexpr usz max_devices = 8;
-@@ -126,6 +128,11 @@
+@@ -126,6 +128,11 @@ f32 evdev_gun_handler::get_axis_y(u32 gunno) const
  	return get_axis(gunno, ABS_Y);
  }
  
@@ -156,7 +164,7 @@ Combined patch on top of RPCS3 v0.0.41:
  void evdev_gun_handler::poll(u32 index)
  {
  	if (!m_is_init || index >= m_devices.size())
-@@ -157,9 +164,37 @@
+@@ -157,9 +164,37 @@ void evdev_gun_handler::poll(u32 index)
  			{
  			case EV_KEY:
  				gun.buttons[evt.code] = evt.value;
@@ -195,7 +203,7 @@ Combined patch on top of RPCS3 v0.0.41:
  				break;
  			default:
  				break;
-@@ -201,9 +236,18 @@
+@@ -201,9 +236,18 @@ bool evdev_gun_handler::init()
  		return false;
  	}
  
@@ -216,7 +224,7 @@ Combined patch on top of RPCS3 v0.0.41:
  		udev_enumerate_add_match_subsystem(enumerate, "input");
  		udev_enumerate_scan_devices(enumerate);
  		udev_list_entry* devs = udev_enumerate_get_list_entry(enumerate);
-@@ -237,7 +281,6 @@
+@@ -237,7 +281,6 @@ bool evdev_gun_handler::init()
  
  		for (const event_udev_entry& entry : sorted_devices)
  		{
@@ -224,7 +232,7 @@ Combined patch on top of RPCS3 v0.0.41:
  			const char* name = udev_list_entry_get_name(entry.item);
  			evdev_log.notice("Lightgun: found device %s", name);
  
-@@ -256,54 +299,75 @@
+@@ -256,54 +299,75 @@ bool evdev_gun_handler::init()
  				continue;
  			}
  
@@ -263,7 +271,7 @@ Combined patch on top of RPCS3 v0.0.41:
 -						break;
 +						gun.axis[ABS_X].value = (gun.axis[ABS_X].min + gun.axis[ABS_X].max) / 2;
 +						gun.axis[ABS_Y].value = (gun.axis[ABS_Y].min + gun.axis[ABS_Y].max) / 2;
-+					}
+ 					}
 +					is_valid = true;
 +				}
 +				else if (relative && has_key && has_rel)
@@ -277,7 +285,7 @@ Combined patch on top of RPCS3 v0.0.41:
 +						gun.axis[code].min = 0;
 +						gun.axis[code].max = range;
 +						gun.axis[code].value = range / 2;
- 					}
++					}
 +					is_valid = true;
  				}
  
@@ -326,6 +334,8 @@ Combined patch on top of RPCS3 v0.0.41:
  
  	m_is_init = true;
  	return true;
+diff --git a/rpcs3/Emu/Io/evdev_gun_handler.h b/rpcs3/Emu/Io/evdev_gun_handler.h
+index 568845b2e..7d173a10e 100644
 --- a/rpcs3/Emu/Io/evdev_gun_handler.h
 +++ b/rpcs3/Emu/Io/evdev_gun_handler.h
 @@ -2,6 +2,8 @@
@@ -337,7 +347,7 @@ Combined patch on top of RPCS3 v0.0.41:
  #include "Utilities/mutex.h"
  
  enum class gun_button
-@@ -32,6 +34,7 @@
+@@ -32,6 +34,7 @@ public:
  	int get_button(u32 gunno, gun_button button) const;
  	f32 get_axis_x(u32 gunno) const;
  	f32 get_axis_y(u32 gunno) const;
@@ -345,7 +355,7 @@ Combined patch on top of RPCS3 v0.0.41:
  
  	void poll(u32 index);
  
-@@ -53,8 +56,21 @@
+@@ -53,8 +56,21 @@ private:
  	struct evdev_gun
  	{
  		struct libevdev* device = nullptr;
@@ -367,6 +377,8 @@ Combined patch on top of RPCS3 v0.0.41:
  	};
  
  	std::vector<evdev_gun> m_devices;
+diff --git a/rpcs3/Emu/Io/usio.cpp b/rpcs3/Emu/Io/usio.cpp
+index 28d779460..db819f342 100644
 --- a/rpcs3/Emu/Io/usio.cpp
 +++ b/rpcs3/Emu/Io/usio.cpp
 @@ -7,9 +7,81 @@
@@ -451,7 +463,7 @@ Combined patch on top of RPCS3 v0.0.41:
  template <>
  void fmt_class_string<usio_btn>::format(std::string& out, u64 arg)
  {
-@@ -67,6 +139,9 @@
+@@ -67,6 +139,9 @@ usb_device_usio::usb_device_usio(const std::array<u8, 7>& location)
  {
  	// Initialize dependencies
  	g_fxo->need<usio_memory>();
@@ -461,7 +473,7 @@ Combined patch on top of RPCS3 v0.0.41:
  
  	device = UsbDescriptorNode(USB_DESCRIPTOR_DEVICE,
  		UsbDeviceDescriptor{
-@@ -76,8 +151,8 @@
+@@ -76,8 +151,8 @@ usb_device_usio::usb_device_usio(const std::array<u8, 7>& location)
  			.bDeviceProtocol    = 0xff,
  			.bMaxPacketSize0    = 0x8,
  			.idVendor           = 0x0b9a,
@@ -472,7 +484,7 @@ Combined patch on top of RPCS3 v0.0.41:
  			.iManufacturer      = 0x01,
  			.iProduct           = 0x02,
  			.iSerialNumber      = 0x00,
-@@ -124,6 +199,11 @@
+@@ -124,6 +199,11 @@ usb_device_usio::usb_device_usio(const std::array<u8, 7>& location)
  			.wMaxPacketSize   = 0x0008,
  			.bInterval        = 16}));
  
@@ -484,7 +496,7 @@ Combined patch on top of RPCS3 v0.0.41:
  	load_backup();
  }
  
-@@ -316,6 +396,227 @@
+@@ -316,6 +396,227 @@ void usb_device_usio::translate_input_taiko()
  	std::memcpy(response.data() + 16, &m_io_status[0].coin_counter, sizeof(u16));
  }
  
@@ -712,7 +724,7 @@ Combined patch on top of RPCS3 v0.0.41:
  void usb_device_usio::translate_input_tekken()
  {
  	std::lock_guard lock(pad::g_pad_mutex);
-@@ -337,7 +638,7 @@
+@@ -337,7 +638,7 @@ void usb_device_usio::translate_input_tekken()
  		}
  
  		const usz player_index = player % 2;
@@ -721,7 +733,7 @@ Combined patch on top of RPCS3 v0.0.41:
  		const usz io_index = player / 2;
  		auto& status = m_io_status[io_index];
  		auto& input = digital_input[io_index];
-@@ -355,11 +656,21 @@
+@@ -355,11 +656,21 @@ void usb_device_usio::translate_input_tekken()
  					status.test_key_pressed = value.pressed;
  					break;
  				case usio_btn::coin:
@@ -748,7 +760,7 @@ Combined patch on top of RPCS3 v0.0.41:
  					break;
  				case usio_btn::service:
  					if (player_index == 0 && value.pressed)
-@@ -368,7 +679,7 @@
+@@ -368,7 +679,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::enter:
  					if (value.pressed)
  					{
@@ -757,7 +769,7 @@ Combined patch on top of RPCS3 v0.0.41:
  						if (player == 0)
  							digital_input_lm |= 0x800;
  					}
-@@ -376,7 +687,7 @@
+@@ -376,7 +687,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::up:
  					if (value.pressed)
  					{
@@ -766,7 +778,7 @@ Combined patch on top of RPCS3 v0.0.41:
  						if (player == 0)
  							digital_input_lm |= 0x200;
  					}
-@@ -384,7 +695,7 @@
+@@ -384,7 +695,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::down:
  					if (value.pressed)
  					{
@@ -775,7 +787,7 @@ Combined patch on top of RPCS3 v0.0.41:
  						if (player == 0)
  							digital_input_lm |= 0x400;
  					}
-@@ -392,7 +703,7 @@
+@@ -392,7 +703,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::left:
  					if (value.pressed)
  					{
@@ -784,7 +796,7 @@ Combined patch on top of RPCS3 v0.0.41:
  						if (player == 0)
  							digital_input_lm |= 0x2000;
  					}
-@@ -400,7 +711,7 @@
+@@ -400,7 +711,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::right:
  					if (value.pressed)
  					{
@@ -793,7 +805,7 @@ Combined patch on top of RPCS3 v0.0.41:
  						if (player == 0)
  							digital_input_lm |= 0x4000;
  					}
-@@ -408,26 +719,26 @@
+@@ -408,26 +719,26 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::tekken_button1: // or "2D / 3D Switch" button for shooter games
  					if (value.pressed)
  					{
@@ -825,7 +837,7 @@ Combined patch on top of RPCS3 v0.0.41:
  					break;
  				case usio_btn::card_tapping:
  					if (value.pressed)
-@@ -506,8 +817,14 @@
+@@ -506,8 +817,14 @@ void usb_device_usio::translate_input_tekken()
  
  	for (usz i = 0; i < 2; i++)
  	{
@@ -842,7 +854,7 @@ Combined patch on top of RPCS3 v0.0.41:
  	}
  
  	std::memcpy(response.data(), &digital_input_lm, sizeof(u16));
-@@ -595,6 +912,9 @@
+@@ -595,6 +912,9 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
  		case usio_reg::set_expansion_mode:
  		{
  			usio_log.trace("SetExpansionMode: 0x%04X", get_u16("SetExpansionMode"));
@@ -852,7 +864,7 @@ Combined patch on top of RPCS3 v0.0.41:
  			break;
  		}
  		case usio_reg::set_hopper_request_0:
-@@ -603,6 +923,7 @@
+@@ -603,6 +923,7 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
  		case usio_reg::set_hopper_request_3:
  		{
  			usio_log.trace("SetHopperRequest(Hopper: %d, Request: 0x%04X)", (reg - static_cast<u16>(usio_reg::set_hopper_request_0)) / usio_hopper_stride, get_u16("SetHopperRequest"));
@@ -860,7 +872,7 @@ Combined patch on top of RPCS3 v0.0.41:
  			break;
  		}
  		case usio_reg::set_hopper_limit_0:
-@@ -613,6 +934,12 @@
+@@ -613,6 +934,12 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
  			usio_log.trace("SetHopperLimit(Hopper: %d, Limit: 0x%04X)", (reg - static_cast<u16>(usio_reg::set_hopper_limit_0)) / usio_hopper_stride, get_u16("SetHopperLimit"));
  			break;
  		}
@@ -873,7 +885,7 @@ Combined patch on top of RPCS3 v0.0.41:
  		case usio_reg::card_reader_0_status:
  		case usio_reg::card_reader_0_unk:
  		case usio_reg::card_reader_1_status:
-@@ -637,7 +964,10 @@
+@@ -637,7 +964,10 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
  		auto& memory = g_fxo->get<usio_memory>().backup_memory;
  		const usz addr_end = reg + data.size();
  		if (data.size() > 0 && page < usio_memory::page_count && addr_end <= usio_memory::page_size)
@@ -884,7 +896,7 @@ Combined patch on top of RPCS3 v0.0.41:
  		else
  			usio_log.error("Usio sram invalid write operation(page: 0x%02X, addr: 0x%04X, size: 0x%04X, data: %s)", page, reg, data.size(), fmt::buf_to_hexstring(data.data(), data.size()));
  	}
-@@ -662,6 +992,88 @@
+@@ -662,6 +992,88 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
  			// Purpose seems related to connectivity check
  			response = {0x00, 0x00, 0x00, 0x00, 0x74, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x7E, 0x00, 0x7E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
  			write_to_ptr<le_t<u16>>(response, 0, static_cast<u16>(get_timestamp() / 1000));
@@ -973,7 +985,7 @@ Combined patch on top of RPCS3 v0.0.41:
  			break;
  		}
  		case usio_reg::card_reader_0_status:
-@@ -674,8 +1086,13 @@
+@@ -674,8 +1086,13 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
  		}
  		case usio_reg::input_tekken:
  		{
@@ -989,7 +1001,7 @@ Combined patch on top of RPCS3 v0.0.41:
  			break;
  		}
  		case usio_reg::input_taiko:
-@@ -687,9 +1104,11 @@
+@@ -687,9 +1104,11 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
  		case usio_reg::firmware_info_0:
  		case usio_reg::firmware_info_1:
  		{
@@ -1002,7 +1014,7 @@ Combined patch on top of RPCS3 v0.0.41:
  			constexpr std::array<u8, 0x180> info {0x4E, 0x42, 0x47, 0x49, 0x2E, 0x3B, 0x55, 0x53, 0x49, 0x4F, 0x30, 0x31, 0x3B, 0x56, 0x65, 0x72, 0x31, 0x2E, 0x30, 0x30, 0x3B, 0x4A, 0x50, 0x4E, 0x2C, 0x4D, 0x75, 0x6C, 0x74, 0x69, 0x70, 0x75, 0x72, 0x70, 0x6F, 0x73, 0x65, 0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x50, 0x50, 0x47, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4E, 0x42, 0x47, 0x49, 0x31, 0x3B, 0x55, 0x53, 0x49, 0x4F, 0x30, 0x31, 0x3B, 0x56, 0x65, 0x72, 0x31, 0x2E, 0x30, 0x30, 0x3B, 0x4A, 0x50, 0x4E, 0x2C, 0x4D, 0x75, 0x6C, 0x74, 0x69, 0x70, 0x75, 0x72, 0x70, 0x6F, 0x73, 0x65, 0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x50, 0x50, 0x47, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x13, 0x00, 0x30, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03, 0x02, 0x00, 0x08, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x03, 0x00, 0x75, 0x6C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4E, 0x42, 0x47, 0x49, 0x32, 0x3B, 0x55, 0x53, 0x49, 0x4F, 0x30, 0x31, 0x3B, 0x56, 0x65, 0x72, 0x31, 0x2E, 0x30, 0x30, 0x3B, 0x4A, 0x50, 0x4E, 0x2C, 0x4D, 0x75, 0x6C, 0x74, 0x69, 0x70, 0x75, 0x72, 0x70, 0x6F, 0x73, 0x65, 0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x50, 0x50, 0x47, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x13, 0x00, 0x30, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03, 0x02, 0x00, 0x08, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x03, 0x00, 0x75, 0x6C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
  			response = {info.begin() + (reg - static_cast<u16>(usio_reg::firmware_info_0)), info.end()};
  			break;
-@@ -768,6 +1187,17 @@
+@@ -768,6 +1187,17 @@ void usb_device_usio::interrupt_transfer(u32 buf_size, u8* buf, u32 endpoint, Us
  
  	is_used = true;
  
@@ -1020,9 +1032,11 @@ Combined patch on top of RPCS3 v0.0.41:
  	switch (static_cast<usio_endpoint>(endpoint))
  	{
  	case usio_endpoint::command_out:
+diff --git a/rpcs3/Emu/Io/usio.h b/rpcs3/Emu/Io/usio.h
+index 5bf0002a8..805298eb6 100644
 --- a/rpcs3/Emu/Io/usio.h
 +++ b/rpcs3/Emu/Io/usio.h
-@@ -21,6 +21,7 @@
+@@ -21,6 +21,7 @@ private:
  	void save_backup();
  	void translate_input_taiko();
  	void translate_input_tekken();
@@ -1030,7 +1044,7 @@ Combined patch on top of RPCS3 v0.0.41:
  	void emulate_card_reader(std::vector<u8>& buf, u16 reg);
  	void tap_card(usz player);
  	void usio_write(u8 channel, u16 reg, std::vector<u8>& data);
-@@ -32,6 +33,33 @@
+@@ -32,6 +33,33 @@ private:
  	const std::string usio_backup_path = rpcs3::utils::get_hdd1_dir() + "/caches/usiobackup.bin";
  	static constexpr const char usio_card_path[] = "%s/caches/usio_card_p%d.bin";
  	std::vector<u8> response;
@@ -1064,9 +1078,11 @@ Combined patch on top of RPCS3 v0.0.41:
 +	bool m_backup_dirty = false;
 +	u64 m_backup_save_time = 0;
  };
+diff --git a/rpcs3/Emu/Io/usio_types.h b/rpcs3/Emu/Io/usio_types.h
+index b1a793b3a..f1fd27ff6 100644
 --- a/rpcs3/Emu/Io/usio_types.h
 +++ b/rpcs3/Emu/Io/usio_types.h
-@@ -49,6 +49,7 @@
+@@ -49,6 +49,7 @@ enum class usio_reg : u16
  	card_reader_0_unk    = 0x008D, // Written, but ignored
  	card_reader_1_status = 0x0090,
  	card_reader_1_unk    = 0x009D,
@@ -1074,7 +1090,7 @@ Combined patch on top of RPCS3 v0.0.41:
  	input_tekken         = 0x1000, // Possibly the input block of I/O board 0 rather than game specific
  	input_taiko          = 0x1080, // Possibly the input block of I/O board 1 rather than game specific
  	firmware_info_0      = 0x1800, // Reads start at (reg - firmware_info_0) into the info block
-@@ -78,8 +79,10 @@
+@@ -78,8 +79,10 @@ struct usio_io_status
  	bool test_on = false;
  	bool test_key_pressed = false;
  	bool coin_key_pressed = false;

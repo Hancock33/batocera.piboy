@@ -1,5 +1,5 @@
 diff --git a/db9_gpio_rpi.c b/db9_gpio_rpi.c
-index b0276e9433..b9ccc713ad 100644
+index b0276e9..b9ccc71 100644
 --- a/db9_gpio_rpi.c
 +++ b/db9_gpio_rpi.c
 @@ -31,6 +31,8 @@

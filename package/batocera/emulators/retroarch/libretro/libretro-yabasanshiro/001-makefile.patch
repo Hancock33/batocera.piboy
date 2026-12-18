@@ -1,5 +1,5 @@
 diff --git a/_phaenon/yabause/src/libretro/Makefile b/_phaenon/yabause/src/libretro/Makefile
-index 08785729a..bde13f566 100644
+index c25b7d598..9d8a84d14 100644
 --- a/_phaenon/yabause/src/libretro/Makefile
 +++ b/_phaenon/yabause/src/libretro/Makefile
 @@ -147,6 +147,52 @@ else ifneq (,$(findstring rockpro64,$(platform)))

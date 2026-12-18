@@ -755,7 +755,7 @@ function pironman5_start()
     # ensure i2c is running
     modprobe i2c_dev
     # start
-    /usr/bin/pironman5 start --background -cp /userdata/system/configs/pironman5/config.json
+    /usr/bin/pironman5 start &
 }
 
 function pironman5_stop()

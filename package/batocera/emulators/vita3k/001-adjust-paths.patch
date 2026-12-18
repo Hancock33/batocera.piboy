@@ -1,5 +1,5 @@
 diff --git a/vita3k/app/src/app_init.cpp b/vita3k/app/src/app_init.cpp
-index cc476da..a391cd7 100644
+index cc476dadd..a391cd74d 100644
 --- a/vita3k/app/src/app_init.cpp
 +++ b/vita3k/app/src/app_init.cpp
 @@ -298,11 +298,7 @@ bool init_paths(Root &root_paths) {

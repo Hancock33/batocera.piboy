@@ -1,7 +1,7 @@
-diff --git a/Makefile.am b/Makefile.am.new
-index 234a66e..93d10a9 100644
+diff --git a/Makefile.am b/Makefile.am
+index 234a66e32..93d10a986 100644
 --- a/Makefile.am
-+++ b/Makefile.am.new
++++ b/Makefile.am
 @@ -108,12 +108,7 @@ bin_PROGRAMS = \
  dist_doc_DATA = README COPYING
  

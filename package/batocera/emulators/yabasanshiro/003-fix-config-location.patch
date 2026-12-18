@@ -1,5 +1,5 @@
 diff --git a/yabause/src/retro_arena/Preference.cpp b/yabause/src/retro_arena/Preference.cpp
-index 1108c84..8101a95 100644
+index 1108c843..8101a95c 100644
 --- a/yabause/src/retro_arena/Preference.cpp
 +++ b/yabause/src/retro_arena/Preference.cpp
 @@ -17,7 +17,7 @@ Preference::Preference( const std::string & filename ){
@@ -12,7 +12,7 @@ index 1108c84..8101a95 100644
    this->filename = home_dir + input_trace_filename + ".config";
  
 diff --git a/yabause/src/retro_arena/main.cpp b/yabause/src/retro_arena/main.cpp
-index 2fd9a11..b6d514c 100644
+index 2fd9a119..b6d514c1 100644
 --- a/yabause/src/retro_arena/main.cpp
 +++ b/yabause/src/retro_arena/main.cpp
 @@ -75,7 +75,7 @@ static char last_state_filename[256] = "\0";

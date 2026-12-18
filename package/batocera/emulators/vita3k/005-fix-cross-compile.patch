@@ -1,5 +1,6 @@
+Submodule external/xxHash contains modified content
 diff --git a/external/xxHash/cmake_unofficial/CMakeLists.txt b/external/xxHash/cmake_unofficial/CMakeLists.txt
-index 89242ec6..d55a725a 100644
+index 89242ec..d55a725 100644
 --- a/external/xxHash/cmake_unofficial/CMakeLists.txt
 +++ b/external/xxHash/cmake_unofficial/CMakeLists.txt
 @@ -76,9 +76,9 @@ CMAKE_HOST_SYSTEM_INFORMATION(RESULT PLATFORM QUERY OS_PLATFORM)

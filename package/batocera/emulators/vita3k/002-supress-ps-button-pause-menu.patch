@@ -1,5 +1,5 @@
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
-index 32c0269..3e21672 100644
+index 32c02693d..3e2167217 100644
 --- a/vita3k/gui-qt/src/main_window.cpp
 +++ b/vita3k/gui-qt/src/main_window.cpp
 @@ -1433,7 +1433,7 @@ void MainWindow::on_stop_triggered() {
