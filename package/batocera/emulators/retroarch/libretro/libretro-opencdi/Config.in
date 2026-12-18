@@ -1,0 +1,10 @@
+config BR2_PACKAGE_LIBRETRO_OPENCDI
+	bool "libretro-opencdi"
+	depends on BR2_PACKAGE_HOST_RUSTC_TARGET_ARCH_SUPPORTS
+	select BR2_PACKAGE_HOST_RUSTC
+
+	help
+	  A Philips CD-i emulator written in Rust, with Digital Video
+	  Cartridge (FMV) support, as a libretro core.
+
+	  https://github.com/sigsantilio/opencdi

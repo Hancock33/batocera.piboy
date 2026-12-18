@@ -1,0 +1,66 @@
+custom_features:
+  # System
+  opencdi_core_autoplay:
+    group: SYSTEM
+    prompt: AUTO START DISC
+    description: Click PLAY CD-I in the console menu once it is ready.
+    choices:
+      On (Default): 'on'
+      'Off': 'off'
+  opencdi_core_dvc:
+    group: SYSTEM
+    prompt: DIGITAL VIDEO CARTRIDGE
+    description: Fit the DVC for FMV titles when vmpega.rom (or impega.rom) is found.
+    choices:
+      Auto (Default): auto
+      'Off': 'off'
+  opencdi_core_mono4:
+    group: SYSTEM
+    prompt: CONSOLE
+    description: The CD-i 490 is experimental and needs cdi490a.zip.
+    choices:
+      CD-i 220 (Default): 'off'
+      CD-i 490: 'on'
+  opencdi_core_region:
+    group: SYSTEM
+    prompt: VIDEO STANDARD
+    choices:
+      Auto (Default): auto
+      PAL: pal
+      NTSC: ntsc
+  opencdi_core_nvram_mode:
+    group: SYSTEM
+    prompt: NVRAM STORAGE
+    description: Per disc save file, or one NVRAM shared by every disc.
+    choices:
+      Per Disc (Default): per_game
+      Shared: shared
+  # Video
+  opencdi_core_deinterlace:
+    group: VIDEO
+    prompt: DEINTERLACING
+    description: Smooth interlaced FMV and still images.
+    choices:
+      Off (Default): 'off'
+      'On': 'on'
+  opencdi_core_video_levels:
+    group: VIDEO
+    prompt: VIDEO LEVELS
+    choices:
+      Studio (Default): studio
+      Full: full
+  opencdi_core_crosshair:
+    group: VIDEO
+    prompt: LIGHTGUN CROSSHAIR
+    choices:
+      Off (Default): 'off'
+      Auto: auto
+      Always: always
+file_extensions:
+  - chd
+  - cue
+  - bin
+  - iso
+  - m3u
+systems:
+  - cdi
