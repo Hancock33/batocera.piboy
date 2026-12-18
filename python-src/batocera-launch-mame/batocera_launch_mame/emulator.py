@@ -445,7 +445,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
                     bootDisk = f'/userdata/bios/{boot_disk}.chd'
                 args.extend([bootType, bootDisk])
 
-            # Alternate ROM type for systems with mutiple media (ie cassette & floppy)
+            # Alternate ROM type for systems with multiple media (ie cassette & floppy)
             # Mac will auto change floppy 1 to 2 if a boot disk is enabled
             # Only one drive on FMTMarty
             if self.system != 'macintosh':

@@ -28,7 +28,7 @@ settingsWlan="$(/usr/bin/batocera-settings-get -f "$BATOCONF" wifi.enabled)"
 # lets the user allow for dynamic hostname configuration from DHCP, by
 # setting the system.hostname setting to a blank empty string.
 batocera_hostname() {
-    echo "$(date -u): starting initial hostname configuraton" > /tmp/hostname.log
+    echo "$(date -u): starting initial hostname configuration" > /tmp/hostname.log
     settings_hostname="$(/usr/bin/batocera-settings-get -f "$BATOCONF" system.hostname)"
     if [ -n "$settings_hostname" ]; then
         echo "Setting initial hostname from system.hostname: ${settings_hostname}" >> /tmp/hostname.log

@@ -23,7 +23,7 @@
 # image is needed afterwards.
 #
 
-# Works only if PCManFM process is detected and if an argument is setted
+# Works only if PCManFM process is detected and if an argument is set
 pgrep -x pcmanfm >/dev/null && [[ -n "$1" ]] || { echo "error: No instance of PCManFM found... exit now!"; exit 1; }
 
 Squash_Game() {

@@ -497,7 +497,7 @@ done
 
 case "${ACTION}" in
     # initialize the host as a seed after a http download (required when there is no seeder)
-    # always add the lastest version whatever is installed locally
+    # always add the latest version whatever is installed locally
     "--add-from-http")
 	check_space || exit 1
 	check_www 0 || exit 1

@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
 if [ "$USER" != "root" ]; then
-    echo "This script must be runned as root user."
+    echo "This script must be run as root user."
     exit 1
 fi
 

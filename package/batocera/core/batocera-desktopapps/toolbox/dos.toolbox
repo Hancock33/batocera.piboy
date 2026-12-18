@@ -18,7 +18,7 @@
 # 25.01.2026 cyperghost aka crcerror
 #
 
-# Works only if PCManFM process is detected and if an argument is setted
+# Works only if PCManFM process is detected and if an argument is set
 pgrep -x pcmanfm >/dev/null && [[ -n "$1" ]] || { echo "error: No instance of PCManFM found... exit now!"; exit 1; }
 
 Setup_Fonts() {
@@ -49,7 +49,7 @@ Autorun_From_Dir() {
 Autorun_From_File() {
   local p1 p2
   p1=$(grep -Po '/dos/.*\.(pc|PC|dos|DOS)\K.*' <<< "$1") || { echo  "error: Path '$1' is an invalid roms/dosbox path" | yad --text-info --wrap --fontname="${f[2]}"; }
-  p2="${1/$p1}" # p1: get dir from first dir inside .pc dir; p2: Substract from path --> path for dosbox.bat
+  p2="${1/$p1}" # p1: get dir from first dir inside .pc dir; p2: Subtract from path --> path for dosbox.bat
   printf '%s\n%s\n%s\n%s' "@echo off" "REM created with BATOCERA dos.toolbox" "cd .${p1}" "${2}" > "$p2/dosbox.bat"
 }
 

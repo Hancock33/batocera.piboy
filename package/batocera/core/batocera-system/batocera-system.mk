@@ -40,7 +40,7 @@ define BATOCERA_SYSTEM_INSTALL_TARGET_CMDS
 
 	# variables
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/etc/profile.d $(BATOCERA_SYSTEM_PKGDIR)/xdg.sh $(BATOCERA_SYSTEM_PKGDIR)/dbus.sh
-	# list of modules that doesnt like suspend
+	# list of modules that don't like suspend
 	$(INSTALL) -d $(TARGET_DIR)/etc/pm/config.d
 	echo 'SUSPEND_MODULES="rtw88_8822ce"' > $(TARGET_DIR)/etc/pm/config.d/config
 endef

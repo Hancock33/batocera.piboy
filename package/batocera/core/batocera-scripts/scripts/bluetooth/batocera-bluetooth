@@ -183,7 +183,7 @@ do_devlist() {
 
     take_bt_lock || { echo "A bluetooth scan is already running" >&2 ; return 1 ; }
 
-    # clean any remining previous info
+    # clean any remaining previous info
     : > /var/run/bt_device || { release_bt_lock ; return 1 ; }
 
     # tell listing mode

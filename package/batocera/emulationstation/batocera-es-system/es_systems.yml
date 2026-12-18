@@ -154,7 +154,7 @@ macintosh:
                         Boot disks are from MAME's software lists, floppy images need to be extracted and renamed.
                         It is recommended to use a hard drive option if available, System 6.0.8 if not.
                         From mac_flop:
-                        macos3.img = sytem tools.img from sys30.zip
+                        macos3.img = system tools.img from sys30.zip
                         macos608.img = system tools.img from sys608.zip
                         From mac_hdflop:
                         macos701 = disk tools.img from sys701.zip
@@ -169,7 +169,7 @@ macintosh:
                         Os discos de inicialização são das listas de software do MAME, as imagens de disquete precisam ser extraídas e renomeadas.
                         Recomenda-se usar uma opção de disco rígido, se disponível, caso contrário use System 6.0.8.
                         De mac_flop:
-                        macos3.img = sytem tools.img do arquivo sys30.zip
+                        macos3.img = system tools.img do arquivo sys30.zip
                         macos608.img = system tools.img do arquivo sys608.zip
                         De mac_hdflop:
                         macos701 = disk tools.img do arquivo sys701.zip
@@ -2713,7 +2713,7 @@ sm64:
                         Data File Setup
                         ---------------------
 
-                        A prior copy of the game is required to extract the assets, the data assests can be extracted from
+                        A prior copy of the game is required to extract the assets, the data assets can be extracted from
 
                         sm64.eu.z64 sha1: 4ac5721683d0e0b6bbb561b58a71740845dceea9
                         sm64.jp.z64 sha1: 8a20a5c83d6ceb0f0506cfc9fa20d8f438cafe51
@@ -3286,7 +3286,7 @@ flatpak:
                         Search app from Repo : flatpak search xmoto
                         Install app from Repo : flatpak install xmoto
                         List your apps : flatpak list
-                        Remove intalled app : flatpak remove xmoto
+                        Remove installed app : flatpak remove xmoto
                         then, run batocera-flatpak-update to update the roms directory according to your installed applications.
   comment_br:           |
                         Jogue jogos (e execute programas) disponíveis em https://flathub.org.
@@ -3787,7 +3787,7 @@ rott:
                         You should include DARKWAR.WAD, DARKWAR.RTL, DARKWAR.RTC & REMOTE1.RTS as a minimum.
                         File names can be upper or lower case.
                         Then create the file `Rise of the Triad.game`. This will enable EmulationStation to launch the game.
-                        You do not need to enable the joystick or gamepad as compatiblity doesn't work well yet.
+                        You do not need to enable the joystick or gamepad as compatibility doesn't work well yet.
                         We have mapped the controller to keyboard events as a result.
                         For more info: https://wiki.batocera.org/systems:taradino
   comment_fr:           |
@@ -3993,8 +3993,8 @@ traider:
   group:                ports
   path:                 /userdata/roms/ports/traider
   comment_en:           |
-                        The origianl Tomb Raider files should go in this rom folder from your previous Windows installation.
-                        You can safetly remove .exe & .dll files which are not necessary for TR1X to run the game.
+                        The original Tomb Raider files should go in this rom folder from your previous Windows installation.
+                        You can safely remove .exe & .dll files which are not necessary for TR1X to run the game.
                         We highly recommend your folders are in lowercase to ensure call files are accounted for.
                         Then create a launcher file with a .croft extension.
                         i.e. Tomb Raider.croft
@@ -5156,7 +5156,7 @@ sonicretro:
                         The APK can be extracted the same way. If you're using the Steam version, the Data.rsdk is in the game's folder.
                         The rsdk and videos folder should be in a folder named [Game Name].scd - ie "Sonic CD.scd"
 
-                        For Sonic Mania, you can use the files from the Stream version. Testsed with version 1.06.0503
+                        For Sonic Mania, you can use the files from the Stream version. Tested with version 1.06.0503
                         The Data.rsdk should be in a folder named [Game Name].som - ie "Sonic Mania.som"
 
                         For Sonic Nexus, you will need the Data.bin from https://info.sonicretro.org/images/1/19/Nexus2008PC.zip

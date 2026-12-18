@@ -305,7 +305,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
             if keys_file.exists()
         ]
 
-        # merge conditionnally on the global hotkeys file until it is set everywhere
+        # merge conditionally on the global hotkeys file until it is set everywhere
         keys_file = EVMAPY_SHARE_DIR / 'hotkeys.keys'
         user_keys_file = CONFIGS / 'hotkeys.keys'  # prefer the custom one
 
@@ -688,7 +688,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
             elif mapped in known_button_names:
                 return trigger_mapping[trigger]
 
-        return trigger  # no tranformation
+        return trigger  # no transformation
 
     def __trigger_mapper_mode(self, trigger: str | list[str], /) -> Literal['any'] | None:
         if isinstance(trigger, list):

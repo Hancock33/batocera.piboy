@@ -115,7 +115,7 @@ then
 	if ! test -e "/var/run/sinden/p${PARENTHASH}"
 	then
     	    cp -pr /usr/share/sinden "/var/run/sinden/p${PARENTHASH}" || unlockAndExit 1
-	    # mono-service seems to be needed (otherwise, udev won't release, and at batocera statup, it takes long)
+	    # mono-service seems to be needed (otherwise, udev won't release, and at batocera startup, it takes long)
 	    # but mono-service seems to want a distinguish exe name
 	    mv "/var/run/sinden/p${PARENTHASH}/LightgunMono.exe" "/var/run/sinden/p${PARENTHASH}/LightgunMono-${PARENTHASH}.exe" || unlockAndExit 1
 	    mv "/var/run/sinden/p${PARENTHASH}/LightgunMono.exe.config" "${CONFIGFILE}" || unlockAndExit 1

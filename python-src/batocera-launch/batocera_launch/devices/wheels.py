@@ -297,7 +297,7 @@ async def configure_wheels(
             ):
                 controller.physical_index = device.joystick_index  # save the physical device for ffb
 
-    # reorder players to priorize wheel pads
+    # reorder players to prioritise wheel pads
     controllers_new: ControllerList = []
     nplayer = 1
     for controller in controllers:

@@ -47,7 +47,7 @@ class MelonDSDS(AssociatedMouseMixin, RACore):
         core_options.set_from_config('melonds_show_cursor', 'melondsds_cursor', default='timeout')
         core_options.set_from_config('melonds_cursor_timeout', 'melondsds_cursor_timeout', default='3')
         core_options.set_from_config('melonds_touch_mode', 'melondsds_touchmode', default='auto')
-        # set 1 screen for now top/botton
+        # set 1 screen for now top/bottom
         core_options.set('melonds_number_of_screen_layouts', '1')
         core_options.set('melonds_screen_gap', '0')
         core_options.set('melonds_screen_layout1', 'top-bottom')

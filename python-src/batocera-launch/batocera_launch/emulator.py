@@ -529,7 +529,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
             return None
 
         if bezel is None:
-            # no bezel, generate a transparent one for the tatoo/gun borders ... and so on
+            # no bezel, generate a transparent one for the tattoo/gun borders ... and so on
             overlay_png_path = Path('/tmp/bezel_transhud_black.png')
             overlay_info_path = Path('/tmp/bezel_transhud_black.info')
 
@@ -586,7 +586,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
             )
 
         if self.guns_borders_size is None:
-            # the screen and bezel ratio must be approximatly the same
+            # the screen and bezel ratio must be approximately the same
             if abs(screen_ratio - bezel_ratio) > max_ratio_delta:
                 _logger.debug(
                     'screen ratio (%(screen_ratio)s) is too far from the bezel one (%(bezel_ratio)s) : %(screen_ratio)s - %(bezel_ratio)s > %(max_ratio_delta)s',

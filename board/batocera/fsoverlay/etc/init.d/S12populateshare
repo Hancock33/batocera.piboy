@@ -40,7 +40,7 @@ done
 #
 # the user can't delete any directory, otherwise, it will recreate it, with link inside
 # the user can delete links and add its own files
-# to reset the directory or update it, the user has to remove the directory (we are unable to differenciate new files from batocera.linux update from a file removed by the user)
+# to reset the directory or update it, the user has to remove the directory (we are unable to differentiate new files from batocera.linux update from a file removed by the user)
 for DIR in roms roms/mame/mame2003
 do
     if mkdir -p "$OUT""/""$DIR"

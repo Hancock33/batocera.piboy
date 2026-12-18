@@ -1373,7 +1373,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                         stretch=bezel_stretch,
                     )
                 except Exception as e:
-                    _logger.debug('Failed to create the adapated image: %s', e)
+                    _logger.debug('Failed to create the adapted image: %s', e)
                     return
 
             overlay_png_file = output_png_file  # replace by the new file (recreated or cached in /tmp)

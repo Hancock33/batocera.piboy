@@ -20,7 +20,7 @@
 # Icon view-eslog.png created with icon.kitchen
 
 
-# user added logs to /userdata/system/user-logs.txt - use absolute pathes
+# user added logs to /userdata/system/user-logs.txt - use absolute paths
 # strings that contains # will be ignored
 i=/userdata/system/user-logs.txt
 [[ -e "$i" ]] && readarray -t LOGS < <(grep -v -E "^[[:space:]*]|[#]|^[[:space:]]*$" "$i")

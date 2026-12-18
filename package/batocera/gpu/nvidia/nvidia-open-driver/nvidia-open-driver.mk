@@ -26,7 +26,7 @@ NVIDIA_OPEN_DRIVER_DEPENDENCIES += libglvnd mesa3d xlib_libX11 xlib_libXext
 
 # NVIDIA_OPEN_DRIVER_PROVIDES = libgl libegl libgles
 
-# batocera modified to suport the vendor-neutral "dispatching" API/ABI
+# batocera modified to support the vendor-neutral "dispatching" API/ABI
 #   https://github.com/aritger/linux-opengl-abi-proposal/blob/master/linux-opengl-abi-proposal.txt
 #batocera generic GL libraries are provided by libglvnd
 #batocera only vendor version are installed

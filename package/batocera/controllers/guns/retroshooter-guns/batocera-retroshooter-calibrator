@@ -22,7 +22,7 @@ import time
 import binascii
 
 if len(sys.argv) != 3:
-    print("mising device argument")
+    print("missing device argument")
     exit(1)
 
 bCalibration = ecodes.BTN_1

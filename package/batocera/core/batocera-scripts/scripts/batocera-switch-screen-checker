@@ -126,7 +126,7 @@ case "$1" in
     "--switch")
 	shift
 
-	# hum, explode the $1 parameter to $2 and $3 if all is passed to $1 as a single parameter (to be removed if bcc can call with several paramters)
+	# hum, explode the $1 parameter to $2 and $3 if all is passed to $1 as a single parameter (to be removed if bcc can call with several parameters)
 	test -z "$2" -a -z "$3" && set -- $1
 
 	SWITCH_SCREEN1=$1

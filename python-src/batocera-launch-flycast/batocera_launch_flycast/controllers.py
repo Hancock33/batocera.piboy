@@ -185,7 +185,7 @@ def generate_controller_config(
 
             if 'left' in input.name or 'up' in input.name:
                 config.set(section, option, f'{code}:{var}')
-                # becase we only take one axis input
+                # because we only take one axis input
                 # now have to write the joy-right & joy-down manually
                 # we use the same code number but positive axis
                 option = f'bind{analog_bind}'

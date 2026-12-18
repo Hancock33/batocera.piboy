@@ -59,7 +59,7 @@ stopWineServer() {
     #kill all process with wineprefix as envvar if wineserver is still not stopped
     declare -a PIDS
 
-    # find all process with wineprefix environement
+    # find all process with wineprefix environment
     for PID in $(ps -e -o pid=); do
         if grep -z "WINEPREFIX=${WINEPOINT}" "/proc/$PID/environ" 2>/dev/null; then
             PIDS+=("$PID")
@@ -148,7 +148,7 @@ setPrefixArch(){
         # Missing key, perform further checks and perform a fresh install with createOrUpdatePrefix()
         if [[ ${ENABLE_WIN32} == 1 && ! -d "${1}" ]]; then
             if [[ ${SUPPORTS_WIN32} -eq 1 ]]; then
-                export WINEARCH=win32; val="ENABLE WIN32 in ES setted 'win32'"
+                export WINEARCH=win32; val="ENABLE WIN32 in ES set to 'win32'"
             else
                 val="win64 (ENABLE WIN32 ignored - runner '${WINE_VERSION}' has no true win32 mode; 32-bit apps still run via wow64)"
             fi
@@ -162,7 +162,7 @@ setPrefixArch(){
             val=win64
         fi
     fi
-    echo "${FUNCNAME[0]}: Environment Prefix setted -> $val"
+    echo "${FUNCNAME[0]}: Environment Prefix set -> $val"
 }
 
 # Wait $1s (0: no limit) for the wineserver of $2 (default: the running game prefix)
@@ -1058,7 +1058,7 @@ createAutorunCmd() {
     local i; local ii
 
     #Improved version of creating a CMD-file - the FILTER array can handle RegEx like * and ? - grep strips every line with a #-literal
-    #Using RexEx extensions from user created files, ~/../roms/windows_installers is prefered over ~/../saves/windows_installers
+    #Using RexEx extensions from user created files, ~/../roms/windows_installers is preferred over ~/../saves/windows_installers
     i="/userdata/roms/windows_installers/autorun-regex.txt"
     ii="/userdata/saves/windows_installers/autorun-regex.txt"
     [[ -e "$i" ]] || { [[ -e "$ii" ]] && i="$ii"; } && { dos2unix -k -q "$i"; readarray -t AUTORUN_FILTER < <(grep -v -E "^[[:space:]*]|[#]|^[[:space:]]*$" "$i"); }
@@ -1096,7 +1096,7 @@ createAutorunCmd() {
 }
 
 install_exe_msi() {
-    #We need to select annother install type for MSI
+    #We need to select another install type for MSI
     #ROMBASEDIR is here /userdata/roms/windows_installer and ROMGAMENAME is the executable only
     GAMEEXT="$1"
     GAMENAME="$2"
@@ -1286,7 +1286,7 @@ init_wine() {
 ###### MAIN #######
 trap stopWineServer SIGHUP SIGINT SIGTERM
 
-#Init WINE Folders and Extension only if parameters are correct and a system is setted
+#Init WINE Folders and Extension only if parameters are correct and a system is set
 [[ -z "${SYSTEM}" ]] && SYSTEM="~NO SYSTEM~"
 [[ -z "${ACTION}" ]] && ACTION="~NO ACTION~"
 

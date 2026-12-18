@@ -24,7 +24,7 @@ import hashlib
 import math
 
 if len(sys.argv) != 2 and len(sys.argv) != 3:
-    print("mising device argument")
+    print("missing device argument")
     exit(1)
 
 if len(sys.argv) == 3:

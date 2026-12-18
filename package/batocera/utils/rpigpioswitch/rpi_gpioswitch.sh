@@ -65,7 +65,7 @@ powerdevices=(
 #dialog for selecting your switch or power device
 function powerdevice_dialog()
 {
-    local switch cmd button #dialog variabels
+    local switch cmd button #dialog variables
     local currentswitch #show current switch
 
     currentswitch="$(/usr/bin/batocera-settings-get system.power.switch)"
@@ -170,7 +170,7 @@ function mausberry_config()
 function onoffshim_start()
 {
     #------ CONFIG SECTION ------
-    #Check if dtooverlay is setted in /boot/config
+    #Check if dtooverlay is set in /boot/config
     #This is needed to do proper restarts/shutdowns
     if ! grep -q "^dtoverlay=gpio-poweroff,gpiopin=$2,active_low=1,input=1" "/boot/config.txt"; then
         mount -o remount,rw /boot
@@ -215,7 +215,7 @@ function onoffshim_config()
 function powerhat_start()
 {
     #------ CONFIG SECTION ------
-    #Check if dtooverlay is setted in /boot/config.txt
+    #Check if dtooverlay is set in /boot/config.txt
     #This is needed to do proper restarts/shutdowns
     # (GPIO18 default)
     if ! grep -q "^dtoverlay=gpio-poweroff,gpiopin=$1,active_low=0" "/boot/config.txt"; then
@@ -327,7 +327,7 @@ function pin56_config()
 function retroflag_start()
 {
     #------ CONFIG SECTION ------
-    #Check if dtoverlay is setted in /boot/config -- Do this arch related!
+    #Check if dtoverlay is set in /boot/config -- Do this arch related!
     if ! grep -q "^dtoverlay=RetroFlag_pw_io.dtbo" "/boot/config.txt"; then
         mount -o remount,rw /boot
         echo "# Overlay setup for proper powercut, needed for Retroflag cases" >> "/boot/config.txt"

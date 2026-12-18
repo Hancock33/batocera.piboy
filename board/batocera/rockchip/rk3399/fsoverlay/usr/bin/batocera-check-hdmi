@@ -35,5 +35,5 @@ do
 	on_hdmi_change "${NEW_HDMISTATUS}"
 	CURRENT_HDMISTATUS=${NEW_HDMISTATUS}
     fi
-    sleep 5 # check every 5s, unfortunatly, there is no event
+    sleep 5 # check every 5s, unfortunately, there is no event
 done

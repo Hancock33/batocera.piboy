@@ -9,7 +9,7 @@ rs_current() {
     grep -E "^[^ ]* /userdata " /proc/mounts | sed -e s+'^\([^ ]*\) .*$'+'\1'+
 }
 
-# hum, i'm very carefull
+# hum, i'm very careful
 # and i'm looking only in /media/usb
 # while it could be mounting over the batocera subdirectory or something else
 # we try to use an existing mount point because ntfs-3g doesn't support multiple mount points
@@ -41,7 +41,7 @@ rs_fix_min_dates() {
   # the problem :
   # files having date 1970 on ext4 cannot correctly synchronized on fat ;-(
   # rsync based on date on a rpi having no network is a problem, mainly on fat but not only for fat;-()
-  # i suggest to disable the sync feature is no correct date is available (thus no network), but i'm not sure people would undertand
+  # i suggest to disable the sync feature is no correct date is available (thus no network), but i'm not sure people would understand
 
   # one idea is to force the rpi to 1980 instead of 1970 at startup : done
   # a file created a startup each time at t+60s for example even if different will however not be saved

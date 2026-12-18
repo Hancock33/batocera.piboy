@@ -2185,7 +2185,7 @@ config BR2_PACKAGE_BATOCERA_LINUX_FIRMWARES
     # radxa firmware
     select BR2_PACKAGE_FIRMWARE_RADXA                       if BR2_PACKAGE_BATOCERA_TARGET_RK3568
 
-    # broadcom bluetooth firware
+    # broadcom bluetooth firmware
     select BR2_PACKAGE_BROADCOM_BT_FIRMWARE                 if  BR2_PACKAGE_BATOCERA_TARGET_X86_ANY
 
 config BR2_PACKAGE_BATOCERA_SDL2
