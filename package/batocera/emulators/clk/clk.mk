@@ -3,8 +3,8 @@
 # clk
 #
 ################################################################################
-# Version: Commits on Dec 09, 2026
-CLK_VERSION = 2026-12-10
+# Version: Commits on Dec 17, 2026
+CLK_VERSION = 2026-12-17
 CLK_SITE = https://github.com/TomHarte/CLK
 CLK_SITE_METHOD = git
 CLK_LICENSE = MIT

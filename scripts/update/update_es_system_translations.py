@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Merge batocera-es-system.pot into every locale and machine-translate missing strings.
+
+Requires: pip install polib deep-translator
+
+Engines: google (default, free, rate limited), mymemory (free, ~5000 words a day,
+more with --email), deepl and libre (need --api-key or DEEPL_API_KEY / LIBRE_API_KEY).
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import polib
+from deep_translator import DeeplTranslator, GoogleTranslator, LibreTranslator, MyMemoryTranslator
+
+LOCALES_DIR = Path(__file__).resolve().parents[2] / 'package/batocera/emulationstation/batocera-es-system/locales'
+POT_NAME = 'batocera-es-system.pot'
+PO_NAME = 'batocera-es-system.po'
+
+# locale folder -> Google Translate language code
+LANG_MAP = {
+    'ar': 'ar',
+    'ca': 'ca',
+    'cs_CZ': 'cs',
+    'de': 'de',
+    'en_GB': None,  # source language, nothing to translate
+    'es': 'es',
+    'es_MX': 'es',
+    'eu_ES': 'eu',
+    'fi_FI': 'fi',
+    'fr': 'fr',
+    'gl_ES': 'gl',
+    'hu': 'hu',
+    'id_ID': 'id',
+    'it': 'it',
+    'ja_JP': 'ja',
+    'ko': 'ko',
+    'nb_NO': 'no',
+    'nl': 'nl',
+    'pl': 'pl',
+    'pt_BR': 'pt',
+    'pt_PT': 'pt',
+    'ro_RO': 'ro',
+    'ru_RU': 'ru',
+    'sk_SK': 'sk',
+    'sv_SE': 'sv',
+    'tr': 'tr',
+    'uk_UA': 'uk',
+    'vi_VN': 'vi',
+    'zh_CN': 'zh-CN',
+    'zh_TW': 'zh-TW',
+}
+
+FORMAT_RE = re.compile(r'%[-+ #0]*\d*(?:\.\d+)?[sdifuxXc%]|\{[^}]*\}')
+NUMBER_RE = re.compile(r'[-+]?\d+')
+REQUEST_DELAY = 0.3
+# give up on a locale after this many strings fail in a row (blocked or out of quota)
+MAX_FAILURES = 5
+
+Key = tuple[str | None, str]
+
+
+def load_blacklist() -> set[str]:
+    path = LOCALES_DIR / 'blacklisted-words.txt'
+    if not path.exists():
+        return set()
+    return {line.strip() for line in path.read_text(encoding='utf-8').splitlines() if line.strip()}
+
+
+def needs_translation(text: str, blacklist: set[str]) -> bool:
+    if text in blacklist:
+        return False
+    # nothing translatable: numbers, units, symbols, format specifiers only
+    return re.search(r'[^\W\d_]{3,}', FORMAT_RE.sub('', text)) is not None
+
+
+def same_placeholders(source: str, translated: str) -> bool:
+    if sorted(FORMAT_RE.findall(source)) != sorted(FORMAT_RE.findall(translated)):
+        return False
+    # numbers (with their sign) must survive translation
+    return sorted(NUMBER_RE.findall(source)) == sorted(NUMBER_RE.findall(translated))
+
+
+def msgmerge(path: Path, pot: Path) -> None:
+    # same command as BATOCERA_ES_SYSTEM_BUILD_PO_FILES in batocera-es-system.mk
+    subprocess.run(['msgmerge', '-q', '-s', '-U', '--backup=none', '--no-fuzzy-matching', str(path), str(pot)], check=True)
+
+
+def make_translator(engine: str, lang: str, locale: str, api_key: str | None, email: str | None):
+    if engine == 'mymemory':
+        # MyMemory wants a region, e.g. fr-FR
+        target = locale.replace('_', '-') if '_' in locale else f'{lang}-{lang.upper()}'
+        return MyMemoryTranslator(source='en-GB', target=target, email=email)
+    if engine == 'deepl':
+        key = api_key or os.environ.get('DEEPL_API_KEY')
+        return DeeplTranslator(api_key=key, source='en', target=lang.split('-')[0], use_free_api=True)
+    if engine == 'libre':
+        key = api_key or os.environ.get('LIBRE_API_KEY')
+        return LibreTranslator(source='en', target=lang.split('-')[0], api_key=key)
+    return GoogleTranslator(source='en', target=lang)
+
+
+def machine_translate(translator, texts: list[str], locale: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    failures = 0
+    for n, source in enumerate(texts, 1):
+        text = None
+        for attempt in range(2):
+            try:
+                text = translator.translate(source)
+                break
+            except Exception as exc:
+                print(f'{locale}: retry {attempt + 1}: {exc}', file=sys.stderr)
+                time.sleep(10 * (attempt + 1))
+        time.sleep(REQUEST_DELAY)
+        if text is None:
+            failures += 1
+            if failures >= MAX_FAILURES:
+                print(f'{locale}: {failures} failures in a row, giving up', file=sys.stderr)
+                break
+            continue
+        failures = 0
+        if same_placeholders(source, text):
+            # keep the original's leading/trailing whitespace (e.g. " 3.54 MHz")
+            lead = source[: len(source) - len(source.lstrip())]
+            trail = source[len(source.rstrip()) :]
+            out[source] = f'{lead}{text.strip()}{trail}'
+        if n % 50 == 0 or n == len(texts):
+            print(f'{locale}: {n}/{len(texts)}')
+    return out
+
+
+def write_translations(path: Path, translations: dict[Key, str], fuzzy: bool) -> None:
+    """Fill empty msgstr lines in place, leaving the rest of the file byte-for-byte unchanged."""
+    lines = path.read_text(encoding='utf-8').split('\n')
+    out: list[str] = []
+    block_start = 0
+    msgctxt: str | None = None
+    msgid = ''
+    field = None
+
+    for i, line in enumerate(lines):
+        if line == '':
+            block_start = len(out) + 1
+            msgctxt, msgid, field = None, '', None
+        elif line.startswith('msgctxt "'):
+            field, msgctxt = 'msgctxt', polib.unescape(line[9:-1])
+        elif line.startswith('msgid "'):
+            field, msgid = 'msgid', polib.unescape(line[7:-1])
+        elif line.startswith('"') and field:
+            value = polib.unescape(line[1:-1])
+            if field == 'msgctxt':
+                msgctxt = (msgctxt or '') + value
+            elif field == 'msgid':
+                msgid += value
+        elif line == 'msgstr ""' and (i + 1 == len(lines) or not lines[i + 1].startswith('"')):
+            text = translations.get((msgctxt, msgid))
+            if text is not None:
+                entry = polib.POEntry(msgid=msgid, msgstr=text)
+                out.extend(entry._str_field('msgstr', '', '', text, 78))
+                if fuzzy:
+                    flags = next((j for j in range(block_start, len(out)) if out[j].startswith('#, ')), None)
+                    if flags is None:
+                        first = next(j for j in range(block_start, len(out)) if not out[j].startswith('#'))
+                        out.insert(first, '#, fuzzy')
+                    elif 'fuzzy' not in out[flags]:
+                        out[flags] += ', fuzzy'
+                continue
+        else:
+            field = None
+        out.append(line)
+
+    with path.open('w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(out))
+
+
+def process_locale(path: Path, args: argparse.Namespace, merge: bool, blacklist: set[str]) -> None:
+    locale = path.parent.name
+    if merge:
+        msgmerge(path, LOCALES_DIR / POT_NAME)
+
+    po = polib.pofile(str(path), encoding='utf-8')
+    pending = [e for e in po if not e.obsolete and not e.msgstr and not e.msgid_plural and needs_translation(e.msgid, blacklist)]
+    print(f'{locale}: {len(pending)} untranslated')
+
+    if locale not in LANG_MAP:
+        print(f'{locale}: no language mapping, skipping', file=sys.stderr)
+        return
+    lang = LANG_MAP[locale]
+    if not lang or args.no_translate or args.dry_run or not pending:
+        return
+
+    if args.limit is not None:
+        pending = pending[: args.limit]
+    translator = make_translator(args.engine, lang, locale, args.api_key, args.email)
+    found = machine_translate(translator, sorted({e.msgid for e in pending}), locale)
+    translations = {(e.msgctxt, e.msgid): found[e.msgid] for e in pending if e.msgid in found}
+    write_translations(path, translations, args.fuzzy)
+    print(f'{locale}: translated {len(translations)}, skipped {len(pending) - len(translations)}')
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('langs', nargs='*', help='locale folders to process (default: all)')
+    parser.add_argument('--no-merge', action='store_true', help='do not run msgmerge against the .pot')
+    parser.add_argument('--no-translate', action='store_true', help='only merge the .pot, do not translate')
+    parser.add_argument('--fuzzy', action='store_true', help='mark machine translations as fuzzy for review')
+    parser.add_argument('--limit', type=int, help='translate at most N strings per locale')
+    parser.add_argument('--engine', choices=['google', 'mymemory', 'deepl', 'libre'], default='google')
+    parser.add_argument('--api-key', help='API key for deepl or libre')
+    parser.add_argument('--email', help='email for a higher MyMemory daily quota')
+    parser.add_argument('-j', '--jobs', type=int, default=4, help='locales to process at once (default: 4)')
+    parser.add_argument('--dry-run', action='store_true', help='only report untranslated counts')
+    args = parser.parse_args()
+
+    blacklist = load_blacklist()
+    merge = not args.no_merge and not args.dry_run
+    if merge and shutil.which('msgmerge') is None:
+        print('msgmerge (gettext) not found, skipping merge; use --no-merge to silence', file=sys.stderr)
+        merge = False
+
+    po_files = sorted(LOCALES_DIR.glob(f'*/{PO_NAME}'))
+    if args.langs:
+        po_files = [p for p in po_files if p.parent.name in args.langs]
+
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        # list() re-raises any exception from a worker
+        list(pool.map(lambda path: process_locale(path, args, merge, blacklist), po_files))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

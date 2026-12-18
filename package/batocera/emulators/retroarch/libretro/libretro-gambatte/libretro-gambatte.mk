@@ -3,8 +3,8 @@
 # libretro-gambatte
 #
 ################################################################################
-# Version: Commits on Dec 14, 2026
-LIBRETRO_GAMBATTE_VERSION = c29be25df4e65241cb91830f138e2ef93a4cbdbd
+# Version: Commits on Dec 18, 2026
+LIBRETRO_GAMBATTE_VERSION = c0d68b5558324305da54bd5d1a31af66c4b0bf5a
 LIBRETRO_GAMBATTE_SITE = $(call github,libretro,gambatte-libretro,$(LIBRETRO_GAMBATTE_VERSION))
 LIBRETRO_GAMBATTE_LICENSE = GPL-2.0
 LIBRETRO_GAMBATTE_EMULATOR_INFO = gambatte.libretro.core.yml
