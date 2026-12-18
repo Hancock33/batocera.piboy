@@ -79,7 +79,7 @@ then
     done
 fi
 
-# directories / files to copy when initializing the user data
+# directories / files to copy when initialising the user data
 #
 # NO UPDATE IS POSSIBLE ON THESE DIRECTORIES WHEN batocera.linux IS UPDATED
 #

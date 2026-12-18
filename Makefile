@@ -67,7 +67,7 @@ MESSAGE = printf '$(TERM_BOLD)>>> $(if $*,$*: ,)%b$(TERM_RESET)\n' $$'$(call str
 # END helper macros
 
 # Clear the user defconfig file at the start before including
-# the user's makefile customizations
+# the user's makefile customisations
 $(file >$(USER_DEFCONFIG),)
 
 -include $(LOCAL_MK)
@@ -260,7 +260,7 @@ CCACHE_DIR_INITIALIZED = $(CCACHE_DIR)/.stamp_initialized
 DL_DIR_INITIALIZED = $(DL_DIR)/.stamp_initialized
 TARGET_OUTPUT_DIR_INITIALIZED = $(TARGET_OUTPUT_DIR_PATTERN)/.stamp_initialized
 
-# Stamp pattern rules for initializing directories, ensuring they are
+# Stamp pattern rules for initialising directories, ensuring they are
 # only created once and can be used as dependencies for sequencing
 .PRECIOUS: %/.stamp_initialized
 %/.stamp_initialized:

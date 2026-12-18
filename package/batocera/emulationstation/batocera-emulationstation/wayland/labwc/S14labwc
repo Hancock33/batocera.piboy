@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# This script initializes the Labwc configuration.
+# This script initialises the Labwc configuration.
 # It copies default config files and then immediately modifies rc.xml
 # with video output settings and the correct touchscreen configuration,
 # ensuring labwc starts in a known-good state.
@@ -11,7 +11,7 @@ DEST_DIR="/userdata/system/.config/labwc"
 start() {
 	display_log="/userdata/system/logs/display.log"
 	mkdir -p "$(dirname "$display_log")"
-	echo "Initializing Labwc configuration..." >"$display_log"
+	echo "Initialising Labwc configuration..." >"$display_log"
 	mkdir -p "$DEST_DIR"
 	for file in rc.xml autostart; do
 		echo "Copying default $file to $DEST_DIR..." >>"$display_log"

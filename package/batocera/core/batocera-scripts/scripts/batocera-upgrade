@@ -275,7 +275,7 @@ do_update() {
 
     # backup boot files
     # all these files doesn't exist on non rpi platform, so, we have to test them
-    # don't put the boot.ini file while it's not really to be customized
+    # don't put the boot.ini file while it's not really to be customised
     upgmsg "Backing up config files ..." 0.5
     local BOOTFILES="config.txt batocera-boot.conf"
     for BOOTFILE in ${BOOTFILES}

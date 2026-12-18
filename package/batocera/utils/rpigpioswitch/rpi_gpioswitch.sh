@@ -848,7 +848,7 @@ function powerboard_start() {
         fi
     fi
 
-    echo "*** Powerboard hat initialization completed ***"
+    echo "*** Powerboard hat initialisation completed ***"
 }
 
 function powerboard_stop()
@@ -938,7 +938,7 @@ function wm8960audiohat_start() {
         return 1
     }
 
-    echo "*** WM8960 audio hat initialization completed ***"
+    echo "*** WM8960 audio hat initialisation completed ***"
     echo "*** If you're seeing this message you should reboot your device ***"
 }
 

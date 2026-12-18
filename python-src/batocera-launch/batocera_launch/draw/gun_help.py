@@ -136,7 +136,7 @@ def _png_to_png_with_texts(
                 x = round(text['x'] * img_width)
                 y = round(text['y'] * img_height)
 
-                # color
+                # colour
                 color = 'black'
                 if 'color' in data:
                     color = data['color']
@@ -179,7 +179,7 @@ def generate_gun_help(use_guns: bool, guns: Guns, metadata: Mapping[str, str], r
 
     customize_texts = any(key.startswith('gun_') for key in metadata)
 
-    # if we use the image without any customization, copy the backup
+    # if we use the image without any customisation, copy the backup
     # cache file to the destination
     if (use_guns or guns) and not customize_texts and _GUN_HELP_CACHE_PATH.exists():
         shutil.copyfile(_GUN_HELP_CACHE_PATH, _GUN_HELP_PATH)
@@ -215,7 +215,7 @@ def generate_gun_help(use_guns: bool, guns: Guns, metadata: Mapping[str, str], r
 
     # replace data in texts
     if 'texts' in data:
-        # if we customize text, we reset replacements by the ones in the metadata (and
+        # if we customise text, we reset replacements by the ones in the metadata (and
         # an empty string if it doesn't exist in the metadata)
         replacements = (
             {key: metadata.get(f'gun_{key.lower()}', '') for key in _DEFAULT_REPLACEMENTS}
@@ -230,6 +230,6 @@ def generate_gun_help(use_guns: bool, guns: Guns, metadata: Mapping[str, str], r
     _png_to_png_with_texts(gun_overlay_png, _GUN_HELP_PATH, data, height=int(resolution.height * _IMG_RATIO))
 
     if not customize_texts:
-        # cache the file since it hasn't been customized
+        # cache the file since it hasn't been customised
         shutil.copyfile(_GUN_HELP_PATH, _GUN_HELP_CACHE_PATH)
         _logger.info('caching file to: %s', _GUN_HELP_CACHE_PATH)

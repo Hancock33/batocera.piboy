@@ -32,7 +32,7 @@ def _run(session_type: str, /) -> int:
 
 
 def main() -> int:
-    # Force GDK backend selection before initializing GTK/GDK modules
+    # Force GDK backend selection before initialising GTK/GDK modules
     session_type = os.environ.get('XDG_SESSION_TYPE', 'x11').lower()
 
     if 'wayland' in session_type:

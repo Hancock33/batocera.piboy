@@ -62,7 +62,7 @@ async def bezel_overlay(bezel: Path | None, resolution: Resolution, /) -> AsyncG
                 stderr=asyncio.subprocess.DEVNULL,
             )
 
-            # Give the window a moment to initialize and check if it crashed
+            # Give the window a moment to initialise and check if it crashed
             await asyncio.sleep(0.3)
 
             if overlay_proc.returncode is not None:
@@ -90,7 +90,7 @@ async def bezel_overlay(bezel: Path | None, resolution: Resolution, /) -> AsyncG
                         )
                     )
         except Exception:
-            _logger.exception('Could not initialize standalone bezel overlay')
+            _logger.exception('Could not initialise standalone bezel overlay')
 
     try:
         yield

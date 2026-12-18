@@ -464,7 +464,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
     ### BACKGLASS ###
     if which batocera-backglass; then
         if [ -n "${settings_output2}" ]; then
-            # Initialize offsets to 0
+            # Initialise offsets to 0
             BGOFFSETX=0
             BGOFFSETY=0
 

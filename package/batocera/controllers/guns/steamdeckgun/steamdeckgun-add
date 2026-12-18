@@ -7,7 +7,7 @@ reportOnceConfigurationAvailable() {
     STARTFILE="/var/run/virtual-events.started"
     LOADERFILE="/var/run/virtual-events.waiting"
 
-    test -e "${STARTFILE}" && return # normal behavior
+    test -e "${STARTFILE}" && return # normal behaviour
     echo "steamdeckgun ${ACTION} ${DEVNAME} ${DEVPATH} steamdeckgun-add" >> "${LOADERFILE}"
     exit 0
 }

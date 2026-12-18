@@ -81,8 +81,8 @@ try:
             if poll.poll(1000):
                 if calibration_mode:
                     ###
-                    # 1.              to center       : '\xaa\x66'
-                    # 2. center point to top left     : '\xaa\xb1'
+                    # 1.              to centre       : '\xaa\x66'
+                    # 2. centre point to top left     : '\xaa\xb1'
                     # 3. top left     to right bottom : '\xaa\xb2'
                     # 4. right bottom to right top    : '\xaa\xb3'
                     # 5. right top                    : '\xaa\xb4'

@@ -9,7 +9,7 @@ import urllib.parse
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-# --- COLORS ---
+# --- COLOURS ---
 RESET = "\033[0m"
 RED = "\033[1;31m"
 GREEN = "\033[1;32m"
@@ -421,7 +421,7 @@ def gitlab_tag_info(repo, tag):
     return ""
 
 
-# --- SPECIALIZED WEBSITES ---
+# --- SPECIALISED WEBSITES ---
 
 def richwhitehouse_latest():
     html = fetch_url('https://www.richwhitehouse.com/jaguar/index.php?content=download')
@@ -940,7 +940,7 @@ def get_pkg_versions(pkg, props):
     net_version = ""
     cur_version_display = cur_version_raw
 
-    # Normalize/redirect legacy sites (e.g. rtkit upstream mirror to freedesktop gitlab)
+    # Normalise/redirect legacy sites (e.g. rtkit upstream mirror to freedesktop gitlab)
     if "0pointer.net" in site or "git.0pointer.net" in site:
         site = "https://gitlab.freedesktop.org/pipewire/rtkit"
 

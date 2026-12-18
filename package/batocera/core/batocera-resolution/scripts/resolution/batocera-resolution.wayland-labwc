@@ -699,7 +699,7 @@ case "${ACTION}" in
 
     "repositionOutputs")
         # This function arranges the specified outputs.
-        # For the top-bottom devices (i.e. AYN_Thor), it stacks them vertically, centering them.
+        # For the top-bottom devices (i.e. AYN_Thor), it stacks them vertically, centring them.
         # For all other models, it arranges them horizontally.
         DISPLAY_POSITION=$1
         shift

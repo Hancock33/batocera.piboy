@@ -264,7 +264,7 @@ def main():
         while True:
             if gun.iscalibrate():
                 # button calibration pressed
-                # set to center the pointer
+                # set to centre the pointer
                 if egun.calibrated == 1:
                     # reset values
                     cal.minX_dev = cal.minY_dev = -32766
@@ -275,7 +275,7 @@ def main():
                     print("Calibrate")
                     egun.set_event(ecodes.EV_KEY, ecodes.KEY_CONFIG, 1)
                     egun.calibrated = 0
-                    # pos to center
+                    # pos to centre
                     points = cal.get_calibration_points()
                     egun.moveTargetTo(points,gun)
                     cal.increment_calibration_step()

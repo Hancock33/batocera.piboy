@@ -490,7 +490,7 @@ class Duckstation(Emulator):
                 else:
                     settings.set(section, 'A', f'{pointer}/RightButton')
 
-            # Crosshairs - BGR color code. Player 1 red; player 2 blue.
+            # Crosshairs - BGR colour code. Player 1 red; player 2 blue.
             settings.set(section, 'CrosshairScale', self.config.get('duckstation_crosshair', '0'))
             settings.set(section, 'CrosshairColor', '0000FF' if player == 1 else 'FF0000')
 

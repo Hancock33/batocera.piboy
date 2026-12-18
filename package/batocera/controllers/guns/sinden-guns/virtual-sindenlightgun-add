@@ -53,7 +53,7 @@ reportOnceConfigurationAvailable() {
     STARTFILE="/var/run/virtual-events.started"
     LOADERFILE="/var/run/virtual-events.waiting"
 
-    test -e "${STARTFILE}" && return # normal behavior
+    test -e "${STARTFILE}" && return # normal behaviour
     echo "sindengun ${ACTION} ${DEVNAME} ${DEVPATH} virtual-sindenlightgun-add" >> "${LOADERFILE}"
     exit 0
 }
@@ -84,10 +84,10 @@ then
 
     EVPRODUCTID=$(evsieve-decode-virtual-address --reserve-product-id-for-key "/sys${PARENT}")
 
-    # sinden lightguns colors
+    # sinden lightguns colours
     SUFFIXNAME=
     test "${ID_MODEL_ID}" = "0f38" && SUFFIXNAME=" BLACK"
-    test "${ID_MODEL_ID}" = "0f39" && SUFFIXNAME=" P2" # The PlayerB is meant to be if you order 2 of the same color that you can use a different ID
+    test "${ID_MODEL_ID}" = "0f39" && SUFFIXNAME=" P2" # The PlayerB is meant to be if you order 2 of the same colour that you can use a different ID
     test "${ID_MODEL_ID}" = "0f01" && SUFFIXNAME=" BLUE"
     test "${ID_MODEL_ID}" = "0f02" && SUFFIXNAME=" RED"
 

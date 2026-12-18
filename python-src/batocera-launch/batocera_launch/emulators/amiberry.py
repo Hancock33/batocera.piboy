@@ -605,7 +605,7 @@ class Amiberry(Emulator):
                 args.append('-s')
                 args.append('amiberry.scaling_method=-1')
 
-        # display vertical centering
+        # display vertical centring
         args.append('-s')
         args.append('gfx_center_vertical=smart')
 

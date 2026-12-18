@@ -345,7 +345,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
 
         self.write_control_config(config_path, mess_model, special_controller, custom_cfg)
 
-        # If user provided a custom cmd file at the default location, use that as the customized commandArray
+        # If user provided a custom cmd file at the default location, use that as the customised commandArray
         if (default_custom_cmd_filepath := Path(f'{self.rom}.cmd')).is_file():
             args = default_custom_cmd_filepath.read_text().splitlines()  # pyright: ignore[reportAssignmentType]
 

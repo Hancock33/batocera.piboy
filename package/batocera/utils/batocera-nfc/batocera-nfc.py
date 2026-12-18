@@ -153,5 +153,5 @@ while True:
         print("reader failed with (" + str(e) + ")")
     finally:
         NFC_AVAILABLE.unlink(missing_ok=True) # reading is no more available
-    time.sleep(3) # avoid looping in case of strange behavior
+    time.sleep(3) # avoid looping in case of strange behaviour
 ### end ###

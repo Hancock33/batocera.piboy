@@ -188,7 +188,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
         we_initialized_sdl = False
         try:
             if not sdl3.was_init(sdl3.InitFlags.JOYSTICK):
-                _logger.info('>>> SDL3 joystick subsystem not initialized. Initializing it now.')
+                _logger.info('>>> SDL3 joystick subsystem not initialised. Initialising it now.')
                 sdl3.init(sdl3.InitFlags.JOYSTICK)
                 we_initialized_sdl = True
             else:
@@ -196,7 +196,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
                     '>>> SDL3 joystick subsystem already initialized by host (emulator). Will not re-initialize.'
                 )
         except Exception as e:
-            _logger.error('FATAL: Could not initialize SDL3 for controller monitoring: %s', e)
+            _logger.error('FATAL: Could not initialise SDL3 for controller monitoring: %s', e)
             ready.set()
             return
 

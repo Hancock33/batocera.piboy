@@ -11,7 +11,7 @@ set -euo pipefail
 # Fallback to interactive mode (0) if not defined
 NON_INTERACTIVE="${NON_INTERACTIVE:-0}"
 
-# Normalize non-interactive value to a strict integer (0 or 1)
+# Normalise non-interactive value to a strict integer (0 or 1)
 if [ "$NON_INTERACTIVE" = "true" ] || [ "$NON_INTERACTIVE" = "yes" ] || [ "$NON_INTERACTIVE" = "1" ]; then
     NON_INTERACTIVE=1
 else

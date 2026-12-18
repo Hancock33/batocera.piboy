@@ -94,7 +94,7 @@ case "${ACTION}" in
         if [ -n "${settings_ssid}" ]; then
             wait_for_ip up
         else
-            sleep 1 # wait 1 second for connman to initialize and start scanning
+            sleep 1 # wait 1 second for connman to initialise and start scanning
         fi
         ;;
     "disable")

@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 @cached_dataclass
 class Potator(RACore):
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
-        # Watara Color Palette
+        # Watara Colour Palette
         core_options.set('potator_palette', self.config.get('watara_palette', 'gameking').lower())
 
         # Watara Ghosting

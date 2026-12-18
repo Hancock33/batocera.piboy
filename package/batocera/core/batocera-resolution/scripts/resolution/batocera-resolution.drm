@@ -79,7 +79,7 @@ f_currentResolution() {
 }
 
 f_minTomaxResolution() {
-	# minimize resolution because of 4K tv
+	# minimise resolution because of 4K tv
 	MWIDTH=$(echo "$1"x | tr -d [[:blank:]] | cut -dx -f1) # the final added x is for compatibility with v29
 	MHEIGHT=$(echo "$1"x | tr -d [[:blank:]] | cut -dx -f2)
 

@@ -44,7 +44,7 @@ def check_interrupt(expected_mode):
     # Check if user selected another mode
     if batoconf("led.mode") != expected_mode:
         return True
-    # Check if color changes are locked/blocked
+    # Check if colour changes are locked/blocked
     try:
         if os.path.exists(BLOCK_FILE):
             with open(BLOCK_FILE, "r") as fp:
@@ -352,7 +352,7 @@ class rgvitaproled(object):
             except Exception:
                 pass
 
-        # Write the active ES color so the joysticks pulse the correct color
+        # Write the active ES colour so the joysticks pulse the correct colour
         r, g, b = batoconf_color()
         b_conf = batoconf("led.brightness") or 255
         for path in [self.left_path, self.right_path]:
@@ -465,7 +465,7 @@ class cubexxled(object):
             return 255
 
     def _get_isolated_color(self):
-        # Grabs the theme color and isolates the single dominant primary channel (R, G, or B)
+        # Grabs the theme colour and isolates the single dominant primary channel (R, G, or B)
         # to prevent rapid, multi-channel flashing on native modes.
         try:
             r, g, b = [int(x) for x in batoconf_color()]
@@ -538,12 +538,12 @@ class cubexxled(object):
         b_conf = self._get_scaled_brightness()
         r, g, b = batoconf_color()
         # Mode 3 is a medium speed native Pulse
-        # pulsing the user's configured ES color
+        # pulsing the user's configured ES colour
         self._write_hardware(3, b_conf, r, g, b)
 
     def turn_off(self):
         self.current_color = "000000"
-        # Turn off by writing custom color mode (1) with 0 brightness/colors
+        # Turn off by writing custom colour mode (1) with 0 brightness/colors
         self._write_hardware(1, 0, 0, 0, 0)
         # Power down the MCU
         try:
@@ -793,7 +793,7 @@ class dual_multiled(object):
     def rainbow_effect(self):
         b_conf = batoconf_brightness()
 
-        # Create a chasing color wheel using quadrant phase-shifting (Rainbow)
+        # Create a chasing colour wheel using quadrant phase-shifting (Rainbow)
         for i in range(0, EFFECT_STEP):
             if check_interrupt("rainbow"):
                 break
@@ -810,7 +810,7 @@ class dual_multiled(object):
                 except Exception:
                     pass
 
-            # Sweep Right Joystick quadrants (synchronized alignment)
+            # Sweep Right Joystick quadrants (synchronised alignment)
             for j, p in enumerate(self.right_paths):
                 val = (float(i) / EFFECT_STEP + float(j) / len(self.right_paths)) % 1.0
                 o = getRainbowRGB(val)
@@ -1081,7 +1081,7 @@ class legiongo_family_led(object):
 
     def set_color (self, rgb):
         if len(rgb) != 6 and rgb not in [ "PULSE", "RAINBOW", "CHROMA", "OFF", "ESCOLOR" ]:
-            print (f'Error Color {rgb} is invalid')
+            print (f'Error Colour {rgb} is invalid')
             return
 
         # Always ensure the LEDs are on, unless explicitly turned off
@@ -1106,7 +1106,7 @@ class legiongo_family_led(object):
                 self.turn_off()
                 return
 
-            # For static colors, set effect to monocolor first
+            # For static colours, set effect to monocolor first
             if DEBUG: print('Set effect to: monocolor')
             self._write_verified(self.effect_file, 'monocolor')
 
@@ -1117,12 +1117,12 @@ class legiongo_family_led(object):
                 r, g, b = rgb[0:2], rgb[2:4], rgb[4:6]
                 out = f'{hex_to_dec(r)} {hex_to_dec(g)} {hex_to_dec(b)}'
 
-            if DEBUG: print (f'Set color to: {out}')
+            if DEBUG: print (f'Set colour to: {out}')
             self._write_verified(self.color_file, out)
 
         except Exception as e:
             if DEBUG:
-                print(f'Error setting Legion Go color: {e}')
+                print(f'Error setting Legion Go colour: {e}')
 
     def get_color (self) -> str:
         try:
@@ -1151,11 +1151,11 @@ class legiongo_family_led(object):
         try:
             if DEBUG: print('Set effect to: monocolor')
             with open (self.effect_file, 'w') as p: p.write('monocolor')
-            if DEBUG: print (f'Set color to: {rgb}')
+            if DEBUG: print (f'Set colour to: {rgb}')
             with open (self.color_file, 'w') as p:
                 p.write(rgb)
         except Exception as e:
-            if DEBUG: print(f"Error setting dec color: {e}")
+            if DEBUG: print(f"Error setting dec colour: {e}")
 
 
     def get_color_dec (self) -> str:
@@ -1312,7 +1312,7 @@ class r36ultraled():
             if rounded_hex in self.modemap:
                 self.set_mode(self.modemap[rounded_hex])
             else:
-                print(f"Unable to translate color {rgb} to a suitable mode. Converted value: {rounded_hex}")
+                print(f"Unable to translate colour {rgb} to a suitable mode. Converted value: {rounded_hex}")
         except ValueError as e:
             print(f"Bad integer conversion: {e}")
 
@@ -1396,7 +1396,7 @@ class rgbled(object):
 
     def set_color (self, rgb):
         if len(rgb) != 6 and rgb not in [ "PULSE", "RAINBOW", "CHROMA", "OFF", "ESCOLOR" ]:
-            print (f'Error Color {rgb} is invalid')
+            print (f'Error Colour {rgb} is invalid')
             return
         if rgb == "PULSE":
             self.pulse_effect()
@@ -1417,7 +1417,7 @@ class rgbled(object):
             r, g, b = rgb[0:2], rgb[2:4], rgb[4:6]
             out = f'{hex_to_dec(r)} {hex_to_dec(g)} {hex_to_dec(b)}'
         if (DEBUG):
-            print (f'Set color to: {out}')
+            print (f'Set colour to: {out}')
         with open (self.base, 'w') as p:
             p.write(out)
 
@@ -1430,7 +1430,7 @@ class rgbled(object):
 
     def set_color_dec (self, rgb):
         if (DEBUG):
-            print (f'Set color to: {rgb}')
+            print (f'Set colour to: {rgb}')
         with open (self.base, 'w') as p:
             p.write(rgb)
 
@@ -1569,7 +1569,7 @@ class pwmled(object):
 
     def set_color (self, rgb):
         if len(rgb) != 6 and rgb not in [ "PULSE", "RAINBOW", "CHROMA", "OFF", "ESCOLOR" ]:
-            print (f'Error Color {rgb} is invalid')
+            print (f'Error Colour {rgb} is invalid')
             return
         if rgb == "PULSE":
             self.pulse_effect()
@@ -1595,7 +1595,7 @@ class pwmled(object):
         b = str(int((int(b_raw)/255.0) * factor * self.period))
 
         if (DEBUG):
-            print (f'Set color to: {r} {g} {b}')
+            print (f'Set colour to: {r} {g} {b}')
         for l in self.led:
             for i in range (0, 12, 3):
                 with open (l + f'/pwm{i}/duty_cycle', 'w') as p:
@@ -1632,7 +1632,7 @@ class pwmled(object):
         b = str(int((int_list[2]/255.0) * factor * self.period))
 
         if (DEBUG):
-            print (f'Set color to: {r} {g} {b}')
+            print (f'Set colour to: {r} {g} {b}')
         for l in self.led:
             for i in range (0, 12, 3):
                 with open (l + f'/pwm{i}/duty_cycle', 'w') as p:
@@ -1759,7 +1759,7 @@ class rg55g1led(object):
 
     def set_color (self, rgb):
         if len(rgb) != 6 and rgb not in [ "PULSE", "RAINBOW", "CHROMA", "OFF", "ESCOLOR" ]:
-            print (f'Error Color {rgb} is invalid')
+            print (f'Error Colour {rgb} is invalid')
             return
         if rgb == "PULSE":
             self.pulse_effect()
@@ -1978,7 +1978,7 @@ class rgbledaddr(object):
         factor = self._get_factor()
         num_segments = 4
 
-        # Create a chasing color wheel using quadrant phase-shifting (Rainbow)
+        # Create a chasing colour wheel using quadrant phase-shifting (Rainbow)
         for i in range(0, EFFECT_STEP):
             if check_interrupt("rainbow"):
                 break
@@ -2022,7 +2022,7 @@ class rgbledaddr(object):
             self.set_color("ESCOLOR")
 
     def pulse_effect(self):
-        # Get the 'base' color from config to pulse against
+        # Get the 'base' colour from config to pulse against
         r_base, g_base, b_base = batoconf_color()
         for i in range(0, EFFECT_STEP):
             if check_interrupt("pulse"):
@@ -2106,7 +2106,7 @@ def getAngleDiff(a, b):
     return (a < b and a+360-b or a-b)
 
 def getRainbowRGB(num):
-    angle = num*360 # num = starting point between 0 and 1 (randomized)
+    angle = num*360 # num = starting point between 0 and 1 (randomised)
     comp = []
     for i in range(0, 3):
         startAngle = ((i+1)*120)%360

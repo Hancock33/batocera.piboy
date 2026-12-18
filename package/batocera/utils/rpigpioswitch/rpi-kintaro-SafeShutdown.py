@@ -56,9 +56,9 @@ class SNES:
                     )
                 }
             )
-            print("GPIO initialized successfully.")
+            print("GPIO initialised successfully.")
         except Exception as e:
-            print(f"Failed to initialize GPIO: {e}")
+            print(f"Failed to initialise GPIO: {e}")
             exit(1)
 
     def handle_gpio_event(self, event_line_offset):

@@ -2,7 +2,7 @@
 #
 # Battery LED status monitor for AYN Odin 3 (Qualcomm LPG Tri-Color LED)
 #
-# Colors & Behaviors:
+# Colours & Behaviours:
 #   Green        = Normal (>20%)
 #   Orange       = Warning (<=20% and >10%) - Mixed Red + Green
 #   Red          = Low battery (<=10%)

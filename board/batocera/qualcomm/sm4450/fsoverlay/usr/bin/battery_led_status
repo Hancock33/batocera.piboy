@@ -2,7 +2,7 @@
 #
 # Battery LED status monitor for Anbernic RG 55G1 and RG 47G1 (3x binary GPIO LEDs)
 #
-# Colors & Behaviors:
+# Colours & Behaviours:
 #   Green        = Normal (>20%)
 #   Orange       = Warning (<=20% and >10%) - Red + Green together
 #   Red          = Low battery (<=10%)

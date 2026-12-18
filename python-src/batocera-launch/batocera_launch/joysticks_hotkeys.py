@@ -262,7 +262,7 @@ def _update_hotkeys(
                     if _is_simple_key(key) and key['trigger'][1] == new_key:
                         # find the default key and append it
                         found = True
-                        print(f'key {new_key} initialized with default value, before reaffecting.', file=sys.stderr)
+                        print(f'key {new_key} initialised with default value, before reaffecting.', file=sys.stderr)
                         if new_keys[new_key] != 'default':
                             key['target'] = [new_keys[new_key]]
                         config['actions_player1'].append(key)

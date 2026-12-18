@@ -52,7 +52,7 @@ class Gun:
 
     def __post_init__(self) -> None:
         if not hasattr(Gun, '_mouse_buttons_to_code'):
-            # delay initialization of the map so we don't have
+            # delay initialisation of the map so we don't have
             # to import evdev until we need it
             import evdev
 

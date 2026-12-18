@@ -209,7 +209,7 @@ class Configuration:
         legacy: dict[str, _ConfigValue] = {}
 
         # find keys and values
-        # analyze lines
+        # analyse lines
         for n, line in enumerate(self.raw):
             matches = _CONF_LINE_PATTERN.match(line)
             if matches:

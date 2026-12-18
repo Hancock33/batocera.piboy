@@ -436,7 +436,7 @@ reg_install() {
     fi
 
     if [[ "${VIRTUAL_DESKTOP}" = 1 ]]; then
-        # Set virtual desktop background color to solid black (RGB: 0 0 0)
+        # Set virtual desktop background colour to solid black (RGB: 0 0 0)
         WINEPREFIX=${WINEPREFIX} ${CMD_PREFIX} "${WINE}" reg add "HKEY_CURRENT_USER\Control Panel\Colors" /v "Background" /t REG_SZ /d "0 0 0" /f &>/dev/null
     fi
 

@@ -692,7 +692,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
     async def set_config(self, custom_config: LibretroConfig, gfx_backend: str, shader_bezel: bool, /) -> None:
         # Basic configuration
 
-        # not aligned behavior on other emus
+        # not aligned behaviour on other emus
         custom_config.set('quit_press_twice', False)
 
         # this option messes everything up on Batocera if ever clicked

@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 
 
-# Clean ANSI coloring helper
+# Clean ANSI colouring helper
 def bold(text: object, /) -> str:
     return f'\033[1m{text!s}\033[0m'
 
@@ -82,7 +82,7 @@ def parse_mk_dependencies(
         if kernel_module_regex.search(content):
             kernel_modules.append(pkg_name)
 
-        # Normalize line continuations (\ followed by newline)
+        # Normalise line continuations (\ followed by newline)
         content = re.sub(r'\\\s*\n', ' ', content)
         lines = content.split('\n')
 
@@ -400,7 +400,7 @@ def get_git_modified_packages(
     config_to_pkg: dict[str, str] = {}
     for pkg_name, mk_path in all_mk_files.items():
         # Preserve the first package for directories containing multiple .mk files,
-        # matching find_package_for_file's previous equal-depth behavior.
+        # matching find_package_for_file's previous equal-depth behaviour.
         package_dirs.setdefault(mk_path.parent.resolve(), pkg_name)
         pkg_upper = pkg_name.upper().replace('-', '_')
         config_to_pkg[pkg_upper] = pkg_name

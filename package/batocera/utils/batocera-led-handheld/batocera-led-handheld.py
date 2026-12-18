@@ -84,7 +84,7 @@ def check_support():
         print("Device unsupported.")
         return None
 
-# Read color from the config file
+# Read colour from the config file
 def read_color(tempval, configlist):
     for curconfig in configlist:
         curpair = curconfig.split("=")
@@ -129,7 +129,7 @@ def load_config(fname: Path) -> list[str]:
         return []
     return newconfig
 
-# Battery led mode levels as battery_threshold=rgb_color, highest first, then the charging and full colors
+# Battery led mode levels as battery_threshold=rgb_color, highest first, then the charging and full colours
 def battery_config() -> tuple[list[str], str, str]:
     levels: list[str] = []
     for value in [batoled.batoconf("led.battery.levels") or "", BATTERY_LEVELS]:
@@ -142,7 +142,7 @@ def battery_config() -> tuple[list[str], str, str]:
     levels.sort(reverse=True)
     return levels, batoled.batoconf("led.battery.charging") or "PULSE", batoled.batoconf("led.battery.full") or "BLINK_00FF00"
 
-# Color of the current battery level, or the charging one while plugged in
+# Colour of the current battery level, or the charging one while plugged in
 def battery_action(level, status, batteryconfig):
     levels, charging, full = batteryconfig
     action = read_color(level, levels) or "OFF"
@@ -159,7 +159,7 @@ def battery_action(level, status, batteryconfig):
         return f"PULSE_{color}" if len(color) == 6 else action
     return plugged
 
-# Check the current battery level and adjust led color
+# Check the current battery level and adjust led colour
 def led_check(led):
     ledconfig = ["100=009900", "15=ESCOLOR", "10=CC3333", "5=FF0000", "3=PULSE"] # Default values when no config file
     tmpconfig = load_config(CONFIG_FILE)
@@ -193,7 +193,7 @@ def led_check(led):
                         bt = '99'
                     block = read_color(bt, ledconfig)
 
-                # Resolve the color block or transition mode dynamically
+                # Resolve the colour block or transition mode dynamically
                 target_action = block
                 if block == "ESCOLOR":
                     if mode == "rainbow":
@@ -220,11 +220,11 @@ def led_check(led):
                 is_software_effect = target_action in ["RAINBOW", "CHROMA", "PULSE"] and batoled.batocera_model() in ["pwm", "rgb", "rgbaddr", "multiled", "dual_multiled", "odin_mono", "rg55g1"]
 
                 # Only write to the hardware if the state has changed, or if it is a software effect that needs looping
-                # a one-shot effect ends on ESCOLOR, the battery mode puts its color back
+                # a one-shot effect ends on ESCOLOR, the battery mode puts its colour back
                 if target_action != last_state or is_software_effect or (mode == "battery" and len(target_action) == 6 and led.get_color() != target_action.upper()):
                     try:
                         if DEBUG:
-                            print(f"Set color to {target_action} for {bt}%")
+                            print(f"Set colour to {target_action} for {bt}%")
                         if color_changes_allowed():
                             led.set_color(target_action)
                             last_state = target_action
@@ -239,7 +239,7 @@ def led_check(led):
             print(f"Error reading battery status: {e}")
             time.sleep(CHECK_INTERVAL)
 
-# Prevent color changes when entering color selection
+# Prevent colour changes when entering colour selection
 def block_color_changes(block):
     with open(BLOCK_FILE, "w+") as fp:
         if block:
