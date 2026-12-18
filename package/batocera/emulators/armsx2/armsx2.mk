@@ -34,7 +34,7 @@ ARMSX2_CONF_OPTS += -DHOST_CACHE_LINE_SIZE=64
 
 # below may not be needed for newer versions
 define ARMSX2_FIX_WHOLE_ARCHIVE
-	find $(@D) -name "CMakeLists.txt" -exec sed -i 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
+	find $(@D) -name "CMakeLists.txt" -exec $(SED) 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
 endef
 ARMSX2_PRE_CONFIGURE_HOOKS += ARMSX2_FIX_WHOLE_ARCHIVE
 

@@ -85,7 +85,7 @@ PCSX2X6_POST_PATCH_HOOKS += PCSX2X6_SET_BUILD_VERSION
 
 # Replace $<LINK_LIBRARY:WHOLE_ARCHIVE,...> with plain linker flags
 define PCSX2X6_FIX_WHOLE_ARCHIVE
-	find $(@D) -name "CMakeLists.txt" -exec sed -i 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
+	find $(@D) -name "CMakeLists.txt" -exec $(SED) 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
 endef
 PCSX2X6_PRE_CONFIGURE_HOOKS += PCSX2X6_FIX_WHOLE_ARCHIVE
 

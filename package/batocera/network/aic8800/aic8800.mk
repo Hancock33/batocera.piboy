@@ -33,7 +33,7 @@ endef
 
 # Fix line ending issues
 define AIC8800_CONVERT_LINE_ENDINGS
-	find $(@D) -type f \( -name "*.c" -o -name "*.h" -o -name "*.patch" \) -exec sed -i 's/\r$$//' {} +
+	find $(@D) -type f \( -name "*.c" -o -name "*.h" -o -name "*.patch" \) -exec $(SED) 's/\r$$//' {} +
 endef
 AIC8800_POST_EXTRACT_HOOKS += AIC8800_CONVERT_LINE_ENDINGS
 
