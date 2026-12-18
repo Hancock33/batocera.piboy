@@ -1,7 +1,7 @@
 diff --git a/configuration.c b/configuration.c
 --- a/configuration.c
 +++ b/configuration.c
-@@ -10098,6 +10098,7 @@ bool config_load_remap(const char *directory_input_remapping,
+@@ -10103,6 +10103,7 @@ bool config_load_remap(const char *directory_input_remapping,
  {
     /* final path for core-specific configuration (prefix+suffix) */
     char core_path[PATH_MAX_LENGTH];
@@ -9,7 +9,7 @@ diff --git a/configuration.c b/configuration.c
     /* final path for game-specific configuration (prefix+suffix) */
     char game_path[PATH_MAX_LENGTH];
     /* final path for content-dir-specific configuration (prefix+suffix) */
-@@ -10121,6 +10122,7 @@ bool config_load_remap(const char *directory_input_remapping,
+@@ -10126,6 +10127,7 @@ bool config_load_remap(const char *directory_input_remapping,
        return false;
  
     core_path[0]    = '\0';
@@ -17,7 +17,7 @@ diff --git a/configuration.c b/configuration.c
     game_path[0]    = '\0';
     content_path[0] = '\0';
  
-@@ -10196,6 +10198,12 @@ bool config_load_remap(const char *directory_input_remapping,
+@@ -10201,6 +10203,12 @@ bool config_load_remap(const char *directory_input_remapping,
           FILE_PATH_REMAP_EXTENSION,
           sizeof(core_path));
  
@@ -30,7 +30,7 @@ diff --git a/configuration.c b/configuration.c
     /* If a core remap file exists, load it. */
     if ((new_conf = config_file_new_from_path_to_string(core_path)))
     {
-@@ -10211,6 +10219,19 @@ bool config_load_remap(const char *directory_input_remapping,
+@@ -10216,6 +10224,19 @@ bool config_load_remap(const char *directory_input_remapping,
        }
     }
  

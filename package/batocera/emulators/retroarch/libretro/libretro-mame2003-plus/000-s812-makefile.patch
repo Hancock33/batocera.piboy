@@ -1,7 +1,7 @@
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -312,6 +312,29 @@ else ifeq ($(platform), s812)
+@@ -306,6 +306,29 @@ else ifeq ($(platform), s812)
  	ARM = 1
  	HAVE_ARMv6 = 1
  

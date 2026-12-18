@@ -1,7 +1,7 @@
 diff --git a/cheevos/cheevos.c b/cheevos/cheevos.c
 --- a/cheevos/cheevos.c
 +++ b/cheevos/cheevos.c
-@@ -509,9 +509,10 @@ static void rcheevos_award_achievement(const rc_client_achievement_t* cheevo)
+@@ -515,9 +515,10 @@ static void rcheevos_award_achievement(const rc_client_achievement_t* cheevo)
        if (shotname)
        {
           const char *path_directory_screenshot = settings->paths.directory_screenshot;

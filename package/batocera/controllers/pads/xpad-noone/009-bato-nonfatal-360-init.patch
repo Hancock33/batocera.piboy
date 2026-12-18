@@ -1,6 +1,6 @@
 --- a/xpad.c
 +++ b/xpad.c
-@@ -2031,9 +2031,11 @@
+@@ -2071,9 +2071,11 @@ static int xpad_start_input(struct usb_xpad *xpad)
  	int error;
  
  	if (xpad->xtype == XTYPE_XBOX360) {

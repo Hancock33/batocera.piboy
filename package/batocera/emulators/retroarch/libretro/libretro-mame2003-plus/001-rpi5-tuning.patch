@@ -1,7 +1,7 @@
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -259,6 +259,17 @@ else ifeq ($(platform), rpi4_64)
+@@ -253,6 +253,17 @@ else ifeq ($(platform), rpi4_64)
  	CXXFLAGS = $(CFLAGS) -fno-rtti -fno-exceptions
  	CPU_ARCH := arm64
  

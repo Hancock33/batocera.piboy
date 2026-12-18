@@ -78,7 +78,7 @@ diff --git a/pkg/sailfishos/retroarch-sailfishos.spec b/pkg/sailfishos/retroarch
 diff --git a/retroarch.c b/retroarch.c
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -8199,7 +8199,7 @@ static void retroarch_print_help(const char *arg0)
+@@ -8215,7 +8215,7 @@ static void retroarch_print_help(const char *arg0)
           "                                 "
           "  $XDG_CONFIG_HOME/retroarch/retroarch.cfg,\n"
           "                                 "
