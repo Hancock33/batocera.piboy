@@ -12,9 +12,9 @@ GAMESCOPE_LICENSE = BSD-2-Clause
 GAMESCOPE_LICENSE_FILES = LICENSE
 
 ifeq ($(BR2_PACKAGE_GAMESCOPE_WSI_LAYER_ONLY),y)
-GAMESCOPE_DEPENDENCIES = glm stb vulkan-headers vulkan-loader wayland wayland-protocols xlib_libX11
+GAMESCOPE_DEPENDENCIES += glm stb vulkan-headers vulkan-loader wayland wayland-protocols xlib_libX11
 
-GAMESCOPE_CONF_OPTS = \
+GAMESCOPE_CONF_OPTS += \
 	-Denable_gamescope=false \
 	-Denable_gamescope_wsi_layer=true \
 	-Dpipewire=disabled \
@@ -22,14 +22,14 @@ GAMESCOPE_CONF_OPTS = \
 	-Denable_zenity=false \
 	-Denable_tests=false
 else
-GAMESCOPE_DEPENDENCIES = batocera-luajit glm hwdata libcap libdecor libdisplay-info libinput libxkbcommon
+GAMESCOPE_DEPENDENCIES += batocera-luajit glm hwdata libcap libdecor libdisplay-info libinput libxkbcommon
 GAMESCOPE_DEPENDENCIES += pixman stb udev vulkan-headers vulkan-loader wayland wayland-protocols
 GAMESCOPE_DEPENDENCIES += wlroots xlib_libX11 xlib_libXcomposite xlib_libXcursor xlib_libXdamage xlib_libXext xlib_libXfixes
 GAMESCOPE_DEPENDENCIES += xlib_libXi xlib_libXmu xlib_libXrender xlib_libXres xlib_libXtst xlib_libXxf86vm xwayland
 GAMESCOPE_DEPENDENCIES += host-glslang
 
 # vkroots is header-only and gamescope refuses to build without its own copy
-GAMESCOPE_CONF_OPTS = \
+GAMESCOPE_CONF_OPTS += \
 	-Ddrm_backend=disabled \
 	-Dsdl2_backend=disabled \
 	-Dpipewire=disabled \

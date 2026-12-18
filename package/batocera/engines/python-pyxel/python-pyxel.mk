@@ -26,7 +26,7 @@ else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3399),y)
 PYTHON_PYXEL_CARGO_TARGET = aarch64-unknown-linux-gnu
 endif
 
-PYTHON_PYXEL_ENV = CARGO_HOME=$(@D) TARGET=$(PYTHON_PYXEL_CARGO_TARGET)
+PYTHON_PYXEL_ENV += CARGO_HOME=$(@D) TARGET=$(PYTHON_PYXEL_CARGO_TARGET)
 
 # upstream's own `make build` stages these into the package dir before running maturin
 define PYTHON_PYXEL_STAGE_PACKAGE_FILES
