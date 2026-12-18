@@ -12,7 +12,7 @@ index 40ea070..d99b97d 100644
  EXTRADLLFLAGS = -Wl,--subsystem,native
  
 diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
-index 4c1112a..82a69e8 100644
+index d3fbc60..b72a77e 100644
 --- a/dlls/ntdll/unix/loader.c
 +++ b/dlls/ntdll/unix/loader.c
 @@ -485,19 +485,7 @@ char *get_alternate_wineloader( WORD machine )
@@ -50,7 +50,7 @@ index 2bbaa6f..3c604cd 100644
  static inline int arch_prctl( int func, void *ptr ) { return syscall( __NR_arch_prctl, func, ptr ); }
  
 diff --git a/dlls/win32u/vulkan.c b/dlls/win32u/vulkan.c
-index 9fd437d..91a5c24 100644
+index b0ae3f0..4006129 100644
 --- a/dlls/win32u/vulkan.c
 +++ b/dlls/win32u/vulkan.c
 @@ -28,6 +28,7 @@
@@ -61,7 +61,7 @@ index 9fd437d..91a5c24 100644
  #include <assert.h>
  
  #include "ntstatus.h"
-@@ -38,6 +39,13 @@
+@@ -39,6 +40,13 @@
  
  WINE_DEFAULT_DEBUG_CHANNEL(vulkan);
  
