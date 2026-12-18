@@ -50,7 +50,7 @@ Ports|[taradino](http://github.com/fabiangreffrath/taradino)|6280eaab5412a2ee861
 Utils|[fastfetch](http://github.com/fastfetch-cli/fastfetch)|2.73.0|Dec 18, 2026
 Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261218|Dec 18, 2026
 Controllers|[xpad-noone](http://github.com/forkymcforkface/xpad-noone)|f5b82c75932dd99d5041e25b6de2a58d3cd2a076|Dec 18, 2026
-Emulators|[retroarch](http://github.com/libretro/RetroArch)|ec90e501e905e7179c9224d7d9d760e9ff6203a6|Dec 18, 2026
+Emulators|[retroarch](http://github.com/libretro/RetroArch)|c3fb0c9377c6cd650becbd4c3a1e06c4b168c242|Dec 18, 2026
 Engines|[libpinmame](http://github.com/vpinball/pinmame)|038d3b04b92d499082fbd99119982bb6aad4e8b4|Dec 18, 2026
 Engines|[vpinball](http://github.com/vpinball/vpinball)|2ff575df39ddf6ec2cda19642b859dd6ea913980|Dec 18, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|a2278442a8346c4eff27f1bc3d903334a13073f8|Dec 18, 2026
@@ -66,7 +66,7 @@ Emulators|[libretro-gambatte](http://github.com/libretro/gambatte-libretro)|c0d6
 Emulators|[libretro-mame2003-plus](http://github.com/libretro/mame2003-plus-libretro)|d2231edba07c03c502f131241aa6a7d5138767b2|Dec 18, 2026
 Emulators|[libretro-mgba](http://github.com/mgba-emu/mgba)|d1ffd5840ab672d51bdbb772d28f761222cfead9|Dec 18, 2026
 Emulators|[libretro-ps2](https://github.com/libretro/parallel-ps2.git)|db29b1d9f7ce6bfa251eb8430122f0182031fd9a|Dec 18, 2026
-Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|99097772f10c7e69e35db35b61d6c7952a12ceb9|Dec 18, 2026
+Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|698551c21af86ca48fb4e42e8a2f1eb229cb921c|Dec 18, 2026
 Ports|[yquake2-rogue](http://github.com/yquake2/rogue)|73e9a8e7c2eec677c650ef03e699d9f3d8fbbdba|Dec 18, 2026
 Ports|[yquake2-xatrix](http://github.com/yquake2/xatrix)|cbf72eaf9ac123633836581cb645d55f664013ec|Dec 18, 2026
 Emulators|[applewin](https://github.com/audetto/AppleWin.git)|b218caa6e7fb941d51a92280d26487cf91e9c5cd|Dec 17, 2026
