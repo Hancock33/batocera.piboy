@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -62,7 +63,10 @@ LANG_MAP = {
 
 FORMAT_RE = re.compile(r'%[-+ #0]*\d*(?:\.\d+)?[sdifuxXc%]|\{[^}]*\}')
 NUMBER_RE = re.compile(r'[-+]?\d+')
+# minimum gap between requests across all jobs (Google allows 5 a second per IP)
 REQUEST_DELAY = 0.3
+_rate_lock = threading.Lock()
+_next_request = 0.0
 # give up on a locale after this many strings fail in a row (blocked or out of quota)
 MAX_FAILURES = 5
 
@@ -109,19 +113,32 @@ def make_translator(engine: str, lang: str, locale: str, api_key: str | None, em
     return GoogleTranslator(source='en', target=lang)
 
 
+def wait_turn() -> None:
+    """Space requests out over every thread, not per locale."""
+    global _next_request
+    with _rate_lock:
+        now = time.monotonic()
+        delay = _next_request - now
+        _next_request = max(now, _next_request) + REQUEST_DELAY
+    if delay > 0:
+        time.sleep(delay)
+
+
 def machine_translate(translator, texts: list[str], locale: str) -> dict[str, str]:
     out: dict[str, str] = {}
     failures = 0
     for n, source in enumerate(texts, 1):
         text = None
-        for attempt in range(2):
+        for attempt in range(3):
+            wait_turn()
             try:
                 text = translator.translate(source)
                 break
             except Exception as exc:
                 print(f'{locale}: retry {attempt + 1}: {exc}', file=sys.stderr)
-                time.sleep(10 * (attempt + 1))
-        time.sleep(REQUEST_DELAY)
+                # back off harder when the server says we are rate limited
+                limited = 'too many requests' in str(exc).lower()
+                time.sleep((60 if limited else 10) * (attempt + 1))
         if text is None:
             failures += 1
             if failures >= MAX_FAILURES:
