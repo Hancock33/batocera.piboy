@@ -328,7 +328,7 @@ Engines|[sockpp](http://github.com/fpagliughi/sockpp)|v1.0.0|Dec 17, 2023
 Engines|[solarus-engine](http://gitlab.com/solarus-games/solarus)|v2.1.4|Sept 08, 2026
 Engines|[thextech](https://github.com/TheXTech/TheXTech)|v1.7.4.3|Dec 13, 2026
 Engines|[tic80](https://github.com/nesbox/TIC-80.git)|3f80fb39cdb07e1d4d71ec631edae0b6dc94dd21|Dec 13, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|dc05f1e37a3c4abb1743edb01698804de6344c1b|Dec 18, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|7c3934a2e7764fd0d372d0e447189b51cd1aa4b1|Dec 19, 2026
 Firmwares|[alllinuxfirmwares](https://www.kernel.org/pub/linux/kernel/firmware)|20261124|Nov 24, 2026
 Firmwares|[broadcom-bt-firmware](https://github.com/winterheart/broadcom-bt-firmware.git)|v12.0.1.1105_p5|Jul 29, 2026
 Firmwares|[extralinuxfirmwares](http://github.com/batocera-linux/extralinuxfirmwares)|e9c1d95f2d707ddd7bb0ef9e4711914de3cb60c2|May 10, 2024
@@ -540,8 +540,8 @@ Python|[python-pydes](http://github.com/twhiteman/pyDes)|e988a5ffc9abb8010fc75db
 Python|[python-pyftdi](http://github.com/eblot/pyftdi)|25d77b02960dd42c018ac7c463b6a5500b95b5b6|Jun 02, 2026
 Python|[python-smbus3](https://files.pythonhosted.org/packages/75/39/4b7fe2b7cfb42a39e5bb4ef2970a3befc0febbf2b5b8ef85fac04ca6dcb3)|0.5.5|Jun 29, 2024
 Python|[wiringop-python](https://github.com/orangepi-xunlong/wiringOP-Python.git)|d5486a94063a2033c6bf0b2a61e7f12602541da4|Nov 12, 2026
-Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|afd935dd6899e4afc5ed72407892fdfdea4b8ac5|Dec 18, 2026
-Sources|[mame-src](http://github.com/mamedev/mame)|mame0289|Jul 30, 2026
+Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|97ba266553f8fde84f014ab6a1d4a284d850023b|Dec 19, 2026
+Sources|[mame-src](http://github.com/mamedev/mame)|72a0bef06e99835d70041e9aba5c4d1463d7a849|Dec 19, 2026
 Sources|[mono-src](https://dl.winehq.org/mono/sources/mono)|6.14.1|Apr 29, 2025
 Toolchain|[toolchain-optional-linaro-aarch64-elf](https://dl.armbian.com/_toolchain)|7.3.1-2018.05|N/A
 Toolchain|[toolchain-optional-xpack-riscv-none-embed](https://dl.armbian.com/_toolchain)|8.3.0-1.2|N/A
@@ -560,7 +560,7 @@ Utils|[fake-hwclock](https://git.einval.com/git/fake-hwclock.git)|v0.15|Jul 12, 
 Utils|[fastfetch](http://github.com/fastfetch-cli/fastfetch)|2.73.0|Dec 18, 2026
 Utils|[fdupes](http://github.com/adrianlopezroche/fdupes)|v2.5.2|Dec 11, 2026
 Utils|[flatpak](https://github.com/flatpak/flatpak/releases)|1.19.4|Nov 24, 2026
-Utils|[gamescope](https://github.com/ValveSoftware/gamescope)|3.17.2|Dec 17, 2026
+Utils|[gamescope](https://github.com/ValveSoftware/gamescope)|3.17.3|Dec 18, 2026
 Utils|[grim](https://git.sr.ht/~emersion/grim/refs/download/v)|1.4.1|Jun 14, 2023
 Utils|[innoextract](http://github.com/dscharrer/innoextract)|6e9e34ed0876014fdb46e684103ef8c3605e382e|Feb 06, 2025
 Utils|[jstest2](https://github.com/Grumbel/sdl-jstest)|fb44667c08aeca839a63bef6464aeade2c2d4e27|Oct 30, 2026

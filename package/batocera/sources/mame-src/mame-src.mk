@@ -3,8 +3,8 @@
 # mame-src
 #
 ################################################################################
-# Version: Commits on Jul 30, 2026
-MAME_SRC_VERSION = mame0289
+# Version: Commits on Dec 19, 2026
+MAME_SRC_VERSION = 72a0bef06e99835d70041e9aba5c4d1463d7a849
 MAME_SRC_SITE = $(call github,mamedev,mame,$(MAME_SRC_VERSION))
 MAME_SRC_LICENSE = MAME
 MAME_SRC_DEPENDENCIES = alsa-lib asio expat flac fontconfig glm
