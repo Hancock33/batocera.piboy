@@ -105,7 +105,7 @@ custom_features:
   swanstation_Controller_ShowCrosshair:
     group: LIGHT GUN
     prompt: SHOW LIGHT GUN CROSSHAIRS
-    description:
+    description: Show the light gun crosshair.
     choices:
       'Off': "false"
       'On': "true"

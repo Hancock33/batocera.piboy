@@ -13,13 +13,13 @@ custom_features:
     prompt: FRAMESKIP
     description: Skip frames to improve performance, at the cost of choppy motion.
     choices:
-      On (default): 1
+      On (Default): 1
       'Off': 0
   rendering_mode:
     prompt: RENDERING MODE
     description: Better performance with hardware rendering.
     choices:
-      Hardware (default): hw
+      Hardware (Default): hw
       Software: sw
       Vsync: vsync
 file_extensions:

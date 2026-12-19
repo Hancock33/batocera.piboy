@@ -101,7 +101,7 @@ custom_features:
   mame_crosshair:
     group: LIGHT GUN
     prompt: CROSSHAIR
-    description:
+    description: Show the light gun crosshair.
     choices:
       Disabled (Default): disabled
       Enabled: enabled
@@ -496,7 +496,7 @@ systems:
         prompt: PCW MODEL
         description: Select model to emulate
         choices:
-          PCW8256 - 256KB (default): pcw8256
+          PCW8256 - 256KB (Default): pcw8256
           PCW8512 - 512KB: pcw8512
           PCW9256 - 256KB: pcw9256
           PCW9512 - 512KB: pcw9512
@@ -596,7 +596,7 @@ systems:
           On at Start: 1
       pergamecfg:
         group: ADVANCED OPTIONS
-        prompt: CUSTOM CONFIG
+        prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
           "On": 1
@@ -620,6 +620,7 @@ systems:
       altmodel:
         group: ADVANCED OPTIONS
         prompt: LYNX MODEL
+        description: Select model to emulate
         choices:
           Lynx 48k: lynx48k
           Lynx 96k: lynx96k
@@ -759,8 +760,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: mc10
     file_extensions:
       add:
@@ -888,7 +889,7 @@ systems:
         prompt: ELECTRON MODEL
         description: Select model to emulate
         choices:
-          Electron w/64k Master RAM Board (default): electron64
+          Electron w/64k Master RAM Board (Default): electron64
           Electron: electron
       altromtype:
         group: ADVANCED OPTIONS
@@ -943,6 +944,7 @@ systems:
           Fujitsu FM-7 disk images: fm7_disk
       altmodel:
         prompt: FM-7 MODEL
+        description: Select model to emulate
         choices:
           FM-7: fm7
           FM-77AV: fm77av
@@ -975,7 +977,6 @@ systems:
         - d88
         - d77
         - iso
-        - chd
         - toc
         - nrg
         - gdi
@@ -1041,7 +1042,7 @@ systems:
           On at Start: 1
       pergamecfg:
         group: ADVANCED OPTIONS
-        prompt: CUSTOM CONFIG
+        prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
           "On": 1
@@ -1172,7 +1173,7 @@ systems:
           On at Start: 1
       pergamecfg:
         group: ADVANCED OPTIONS
-        prompt: CUSTOM CONFIG
+        prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
           "On": 1
@@ -2124,8 +2125,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: enterprise
     file_extensions:
       - bas
@@ -2165,8 +2166,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: pv2000
     file_extensions:
       add:
@@ -2184,8 +2185,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: trs80
     file_extensions:
       - cmd
@@ -2238,8 +2239,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: tvc
     file_extensions:
       - cas
@@ -2314,20 +2315,32 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: hyprscan
     file_extensions:
       add:
-        - 7z
         - cdr
-        - chd
         - cue
         - gdi
         - iso
         - nrg
         - toc
-        - zip
+    custom_features:
+      softList:
+        group: ADVANCED OPTIONS
+        prompt: SOFTWARE LIST
+        description: Use MAME software lists to identify ROM
+        choices:
+          Don't Use (Default): none
+          Mattel HyperScan CD-ROMs: hyperscan
+      pergamecfg:
+        group: ADVANCED OPTIONS
+        prompt: CUSTOM GAME CONFIG
+        description: Enable per-game custom configuration via MAME menu.
+        choices:
+          "On": 1
+          "Off": 0
   - acclaim
   - alphadenshi
   - amcoe

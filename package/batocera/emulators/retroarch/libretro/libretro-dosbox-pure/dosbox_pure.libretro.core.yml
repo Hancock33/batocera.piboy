@@ -96,7 +96,7 @@ custom_features:
     prompt: OS DISK MODIFICATIONS
     description: OS Disk Modifications
     choices:
-      Keep (default): "false"
+      Keep (Default): "false"
       Discard: "true"
       Save Difference Per Content: diff
   pure_savestate:

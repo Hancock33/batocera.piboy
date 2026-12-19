@@ -80,27 +80,27 @@ custom_features:
     description: Use the same art paths as standalone MAME - not recommended if using decorations or shaders.
     choices:
       On (Default): 1
-      'Off': 0
+      "Off": 0
   artworkcrop:
     group: ADVANCED OPTIONS
     prompt: CROP ARTWORK
     description: Crop MAME artwork to maximize the game screen and only fill unused space.
     choices:
       On (Default): 1
-      'Off': 0
+      "Off": 0
   customcfg:
     group: ADVANCED OPTIONS
     prompt: CUSTOM CONFIG
     description: Use a custom MAME config, do not overwrite config on launch.
     choices:
-      'On': 1
+      "On": 1
       Off (Default): 0
   offscreenreload:
     group: LIGHT GUN
     prompt: OFF-SCREEN RELOAD BUTTON
     description: Set gun button 2 to reload.
     choices:
-      'On': 1
+      "On": 1
       Off (Default): 0
 file_extensions:
   - bin
@@ -163,8 +163,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: advision
     custom_features:
       softList:
@@ -179,8 +179,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: apfm1000
     custom_features:
       softList:
@@ -195,8 +195,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: apple2
     file_extensions:
       - nib
@@ -262,8 +262,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: apple2gs
     file_extensions:
       - 2mg
@@ -305,8 +305,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: arcadia
     custom_features:
       softList:
@@ -321,8 +321,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: archimedes
     file_extensions:
       - mfi
@@ -387,8 +387,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: astrocade
     custom_features:
       softList:
@@ -403,8 +403,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: atom
     file_extensions:
       add:
@@ -458,8 +458,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: pcw
     file_extensions:
       - mfi
@@ -488,7 +488,7 @@ systems:
         prompt: PCW MODEL
         description: Select model to emulate
         choices:
-          PCW8256 - 256KB (default): pcw8256
+          PCW8256 - 256KB (Default): pcw8256
           PCW8512 - 512KB: pcw8512
           PCW9256 - 256KB: pcw9256
           PCW9512 - 512KB: pcw9512
@@ -511,8 +511,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: bbcmicro
     file_extensions:
       add:
@@ -601,11 +601,11 @@ systems:
           On at Start: 1
       pergamecfg:
         group: ADVANCED OPTIONS
-        prompt: CUSTOM CONFIG
+        prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: camplynx
     file_extensions:
       - wav
@@ -625,6 +625,7 @@ systems:
       altmodel:
         group: ADVANCED OPTIONS
         prompt: LYNX MODEL
+        description: Select model to emulate
         choices:
           Lynx 48k: lynx48k
           Lynx 96k: lynx96k
@@ -641,8 +642,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: cdi
     file_extensions:
       - chd
@@ -665,8 +666,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: coco
     file_extensions:
       - wav
@@ -713,8 +714,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: dragon64
     file_extensions:
       add:
@@ -764,8 +765,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: mc10
     file_extensions:
       add:
@@ -831,8 +832,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: ctvboy
     custom_features:
       softList:
@@ -847,8 +848,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: electron
     file_extensions:
       add:
@@ -891,7 +892,7 @@ systems:
         prompt: ELECTRON MODEL
         description: Select model to emulate
         choices:
-          Electron w/64k Master RAM Board (default): electron64
+          Electron w/64k Master RAM Board (Default): electron64
           Electron: electron
       altromtype:
         group: ADVANCED OPTIONS
@@ -914,8 +915,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: fm7
     file_extensions:
       - wav
@@ -946,6 +947,7 @@ systems:
           Fujitsu FM-7 disk images: fm7_disk
       altmodel:
         prompt: FM-7 MODEL
+        description: Select model to emulate
         choices:
           FM-7: fm7
           FM-77AV: fm77av
@@ -969,8 +971,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: fmtowns
     file_extensions:
       add:
@@ -978,7 +980,6 @@ systems:
         - d88
         - d77
         - iso
-        - chd
         - toc
         - nrg
         - gdi
@@ -1015,7 +1016,7 @@ systems:
         description: Insert a disk into the floppy drive, a blank will be used if one doesn't exist
         choices:
           Off (Default): 0
-          'On': 1
+          "On": 1
       softList:
         group: ADVANCED OPTIONS
         prompt: SOFTWARE LIST
@@ -1044,11 +1045,11 @@ systems:
           On at Start: 1
       pergamecfg:
         group: ADVANCED OPTIONS
-        prompt: CUSTOM CONFIG
+        prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: gamate
     custom_features:
       softList:
@@ -1063,8 +1064,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: gamecom
     file_extensions:
       add:
@@ -1082,8 +1083,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: gamepock
     custom_features:
       softList:
@@ -1098,8 +1099,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: gmaster
     custom_features:
       softList:
@@ -1114,8 +1115,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: gp32
     file_extensions:
       - smc
@@ -1134,8 +1135,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: laser310
     file_extensions:
       - vz
@@ -1175,11 +1176,11 @@ systems:
           On at Start: 1
       pergamecfg:
         group: ADVANCED OPTIONS
-        prompt: CUSTOM CONFIG
+        prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: mz2000
     file_extensions:
       - mzf
@@ -1218,8 +1219,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: mz2500
     file_extensions:
       - d88
@@ -1263,8 +1264,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: mz700
     file_extensions:
       - mzf
@@ -1293,8 +1294,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: mz800
     file_extensions:
       - mzf
@@ -1323,8 +1324,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: mz80k
     file_extensions:
       - mzf
@@ -1353,8 +1354,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: macintosh
     file_extensions:
       - dsk
@@ -1470,8 +1471,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: megaduck
     custom_features:
       softList:
@@ -1486,8 +1487,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: pdp1
     file_extensions:
       - zip
@@ -1515,8 +1516,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: sc3000
     file_extensions:
       add:
@@ -1558,8 +1559,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: segaai
     file_extensions:
       add:
@@ -1593,8 +1594,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: beena
     custom_features:
       softList:
@@ -1616,8 +1617,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: pv1000
     custom_features:
       softList:
@@ -1632,8 +1633,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: socrates
     custom_features:
       softList:
@@ -1655,8 +1656,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: rx78
     custom_features:
       softList:
@@ -1672,8 +1673,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: sv8000
     custom_features:
       softList:
@@ -1688,8 +1689,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: supracan
     custom_features:
       softList:
@@ -1704,8 +1705,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: ti99
     file_extensions:
       - rpk
@@ -1754,8 +1755,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: tutor
     file_extensions:
       add:
@@ -1787,8 +1788,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: vectrex
     file_extensions:
       add:
@@ -1807,8 +1808,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: vgmplay
     file_extensions:
       - vgm
@@ -1828,8 +1829,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: vsmile
     file_extensions:
       add:
@@ -1849,8 +1850,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: xegs
     file_extensions:
       add:
@@ -1890,8 +1891,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: gameandwatch
     file_extensions:
       - mgw
@@ -2055,8 +2056,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: enterprise
     file_extensions:
       - bas
@@ -2096,8 +2097,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: pv2000
     file_extensions:
       add:
@@ -2115,8 +2116,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: trs80
     file_extensions:
       - cmd
@@ -2169,8 +2170,8 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: tvc
     file_extensions:
       - cas
@@ -2245,20 +2246,32 @@ systems:
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
         choices:
-          'On': 1
-          'Off': 0
+          "On": 1
+          "Off": 0
   - name: hyprscan
     file_extensions:
       add:
-        - 7z
         - cdr
-        - chd
         - cue
         - gdi
         - iso
         - nrg
         - toc
-        - zip
+    custom_features:
+      softList:
+        group: ADVANCED OPTIONS
+        prompt: SOFTWARE LIST
+        description: Use MAME software lists to identify ROM
+        choices:
+          Don't Use (Default): none
+          Mattel HyperScan CD-ROMs: hyperscan
+      pergamecfg:
+        group: ADVANCED OPTIONS
+        prompt: CUSTOM GAME CONFIG
+        description: Enable per-game custom configuration via MAME menu.
+        choices:
+          "On": 1
+          "Off": 0
   - acclaim
   - alphadenshi
   - amcoe
