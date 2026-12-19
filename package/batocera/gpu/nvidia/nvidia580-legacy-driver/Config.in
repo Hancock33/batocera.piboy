@@ -1,13 +1,13 @@
 comment "nvidia580-legacy-driver needs a glibc toolchain"
 #batocera nvidia dropped x86 support
-	depends on BR2_x86_64
 	depends on !BR2_TOOLCHAIN_USES_GLIBC
+	depends on BR2_x86_64
 
 config BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER
 	bool "nvidia580-legacy-driver"
 #batocera nvidia dropped x86 support
-	depends on BR2_x86_64
 	depends on BR2_TOOLCHAIN_USES_GLIBC
+	depends on BR2_x86_64
 
 	help
 	  The binary-only driver blob for NVidia cards.
