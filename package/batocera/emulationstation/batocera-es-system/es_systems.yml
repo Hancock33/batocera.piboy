@@ -660,7 +660,7 @@ mame2003:
   platform:             arcade
 
 midway:
-  name:                 Miday
+  name:                 Midway
   manufacturer:         Arcade
   release:              19XX
   hardware:             arcade
@@ -5508,7 +5508,7 @@ psp:
                         Para mais informações: https://wiki.batocera.org/systems:psp
 
 pspmini:
-  name:                 Sony Playstation Portable Mini
+  name:                 Sony PlayStation Portable Mini
   manufacturer:         Sony
   release:              2004
   hardware:             portable
