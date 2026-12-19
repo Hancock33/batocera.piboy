@@ -61,7 +61,7 @@ custom_features:
       Auto (Default): Auto
       Left: Left
       Right: Right
-      180°: '180'
+      180 Degrees: '180'
       'Off': Disabled
   gearlynx_select_rotation:
     group: DISPLAY
