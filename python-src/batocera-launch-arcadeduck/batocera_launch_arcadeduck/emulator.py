@@ -207,7 +207,7 @@ class ArcadeDuck(Emulator):
         ## [Display]
         settings.set('Display', 'AspectRatio', self.config.get('arcadeduck_ratio', 'Auto (Game Native)'))
         settings.set('Display', 'Scaling', self.config.get('arcadeduck_scaling', 'BilinearSmooth'))
-        settings.set('Display', 'VerticalRotation', self.config.get('arcadeduck_rotation', 'Normal'))
+        settings.set('Display', 'VerticalRotation', self.config.get('arcadeduck_rotation', 'Off'))
         settings.set('Display', 'VSync', self.config.get('arcadeduck_vsync', 'true'))
         settings.set('Display', 'ShowOSDMessages', self.config.get('arcadeduck_osd', 'false'))
         if self.config.get('arcadeduck_ratio') == 'Stretch To Fill':

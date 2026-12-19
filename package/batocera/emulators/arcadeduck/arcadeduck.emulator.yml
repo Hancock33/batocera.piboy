@@ -68,7 +68,7 @@ custom_features:
     prompt: VERTICAL ROTATION (TATE)
     description: Rotates vertical games by 90 degrees. Intended for rotating displays.
     choices:
-      Off (Default): Normal
+      Off (Default): Off
       Rotate 90: Rotate90
       Rotate 270: Rotate270
   arcadeduck_vsync:
