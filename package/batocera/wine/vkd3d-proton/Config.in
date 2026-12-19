@@ -1,5 +1,5 @@
 config BR2_PACKAGE_VKD3D_PROTON
-	bool "vkd3d_proton"
+	bool "vkd3d-proton"
 	depends on BR2_i386 || BR2_x86_64
 	# Wine unconditionally builds shared libraries
 	depends on !BR2_STATIC_LIBS

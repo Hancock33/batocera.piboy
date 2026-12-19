@@ -1,5 +1,5 @@
 config BR2_PACKAGE_FSUAE
-	bool "fs-uae"
+	bool "fsuae"
 	depends on BR2_PACKAGE_LIBGLIB2
 	depends on BR2_PACKAGE_XORG7
 	select BR2_PACKAGE_LIBCAPSIMAGE

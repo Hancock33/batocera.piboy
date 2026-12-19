@@ -1,5 +1,5 @@
 config BR2_PACKAGE_LIBRETRO_FAKE08
-	bool "libretro-retro8"
+	bool "libretro-fake08"
 	depends on BR2_INSTALL_LIBSTDCPP
 
 	help

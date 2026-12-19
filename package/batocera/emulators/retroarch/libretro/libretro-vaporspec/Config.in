@@ -1,5 +1,5 @@
 config BR2_PACKAGE_LIBRETRO_VAPORSPEC
-	bool "libretro-wasm"
+	bool "libretro-vaporspec"
 	depends on BR2_GCC_ENABLE_OPENMP
 	depends on BR2_INSTALL_LIBSTDCPP
 

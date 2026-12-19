@@ -1,5 +1,5 @@
 config BR2_PACKAGE_HLSDK_XASH3D_BSHIFT
-	bool "Xash3D-FWGS Support Libraries for Half-Life: Blue Shift"
+	bool "hlsdk-xash3d-bshift"
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_LIBSODIUM
 	select BR2_PACKAGE_SDL2

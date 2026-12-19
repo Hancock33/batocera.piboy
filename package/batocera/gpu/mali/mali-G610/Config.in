@@ -1,5 +1,5 @@
 config BR2_PACKAGE_MALI_G610
-	bool "mali-G610"
+	bool "mali-g610"
 	depends on BR2_aarch64
 	select BR2_PACKAGE_HAS_LIBEGL
 	select BR2_PACKAGE_HAS_LIBGBM

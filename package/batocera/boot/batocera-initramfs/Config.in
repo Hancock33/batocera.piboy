@@ -1,5 +1,5 @@
 config BR2_PACKAGE_BATOCERA_INITRAMFS
-	bool "Batocera initramfs"
+	bool "batocera-initramfs"
 	select BR2_PACKAGE_HOST_UBOOT_TOOLS
 	select BR2_PACKAGE_LIBXCRYPT
 	select BR2_PACKAGE_WIRELESS_REGDB

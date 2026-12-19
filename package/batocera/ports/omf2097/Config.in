@@ -1,5 +1,5 @@
 config BR2_PACKAGE_OMF2097
-	bool "OMF2097"
+	bool "omf2097"
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_ENET
 	select BR2_PACKAGE_LIBCONFUSE

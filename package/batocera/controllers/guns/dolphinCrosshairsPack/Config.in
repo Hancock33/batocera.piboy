@@ -1,5 +1,5 @@
 config BR2_PACKAGE_DOLPHINCROSSHAIRSPACK
-	bool "dolphinCrosshairsPack"
+	bool "dolphincrosshairspack"
 
 	help
 	  textures to hide crosshair on guns games

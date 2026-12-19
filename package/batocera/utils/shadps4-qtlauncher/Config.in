@@ -1,5 +1,5 @@
 config BR2_PACKAGE_SHADPS4_QTLAUNCHER
-	bool "shadps4_qtlauncher"
+	bool "shadps4-qtlauncher"
 	depends on BR2_PACKAGE_SHADPS4
 	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_13 # C++23
 	select BR2_HOST_CMAKE_AT_LEAST_3_24

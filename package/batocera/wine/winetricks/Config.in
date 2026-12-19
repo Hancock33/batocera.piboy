@@ -1,5 +1,5 @@
 config BR2_PACKAGE_WINETRICKS
-	bool "WINETRICKS"
+	bool "winetricks"
 	depends on BR2_PACKAGE_WINE_CUSTOM
 
 	help

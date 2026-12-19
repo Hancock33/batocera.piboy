@@ -1,5 +1,5 @@
 config BR2_PACKAGE_DESKPIPRO_CASE
-	bool "deskpi-pro-case"
+	bool "deskpipro-case"
 	depends on BR2_PACKAGE_LIRC_TOOLS
 
 	help
