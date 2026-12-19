@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+import shlex
 import shutil
 import stat
 from pathlib import Path
@@ -186,7 +187,8 @@ class Vkquake3(Emulator):
 
         # get the game / mod to launch
         if self.rom.suffix == '.quake3':
-            command_line = str(self.rom.read_text().splitlines()[0].strip().split())
-            args.extend([command_line])
+            lines = self.rom.read_text(encoding='utf-8').splitlines()
+            if lines:
+                args.extend(shlex.split(lines[0]))
 
         return Command(args)
