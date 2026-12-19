@@ -1,0 +1,966 @@
+diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
+index 23ea1f177..88a239e95 100644
+--- a/es-app/CMakeLists.txt
++++ b/es-app/CMakeLists.txt
+@@ -142,6 +142,7 @@ set(ES_HEADERS
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/MixedScraper.h
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.h
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsScraper.h
++	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LaunchBoxScraper.h
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.h    
+ 
+     # Views
+@@ -278,6 +279,7 @@ set(ES_SOURCES
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/MixedScraper.cpp
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.cpp
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsScraper.cpp
++	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LaunchBoxScraper.cpp
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.cpp	
+ 
+     # Views
+diff --git a/es-app/src/scrapers/LaunchBoxScraper.cpp b/es-app/src/scrapers/LaunchBoxScraper.cpp
+new file mode 100644
+index 000000000..8c94c19b0
+--- /dev/null
++++ b/es-app/src/scrapers/LaunchBoxScraper.cpp
+@@ -0,0 +1,864 @@
++#include "scrapers/LaunchBoxScraper.h"
++
++#include "FileData.h"
++#include "Genres.h"
++#include "HttpReq.h"
++#include "Log.h"
++#include "Paths.h"
++#include "PlatformId.h"
++#include "Settings.h"
++#include "SystemData.h"
++#include "utils/FileSystemUtil.h"
++#include "utils/StringUtil.h"
++#include "utils/TimeUtil.h"
++#include "utils/ZipFile.h"
++
++#include <cctype>
++#include <ctime>
++#include <fstream>
++#include <map>
++#include <mutex>
++#include <set>
++#include <sstream>
++#include <unordered_map>
++
++using namespace PlatformIds;
++
++namespace
++{
++	const std::string LAUNCHBOX_METADATA_URL = "https://gamesdb.launchbox-app.com/Metadata.zip";
++	const std::string LAUNCHBOX_IMAGES_URL = "https://images.launchbox-app.com/";
++	const int LAUNCHBOX_REFRESH_DAYS = 30;
++	const int LAUNCHBOX_INDEX_VERSION = 1;
++
++	// Platform names used in the LaunchBox Games Database
++	const std::map<PlatformId, std::string> launchbox_platform_map
++	{
++		{ THREEDO, "3DO Interactive Multiplayer" },
++		{ AMIGA, "Commodore Amiga" },
++		{ AMIGA1200, "Commodore Amiga" },
++		{ AMIGACD32, "Commodore Amiga CD32" },
++		{ AMIGACDTV, "Commodore CDTV" },
++		{ AMSTRAD_CPC, "Amstrad CPC" },
++		{ APPLE_II, "Apple II" },
++		{ APPLE2GS, "Apple IIGS" },
++		{ ARCADE, "Arcade" },
++		{ ATARI_2600, "Atari 2600" },
++		{ ATARI_5200, "Atari 5200" },
++		{ ATARI_7800, "Atari 7800" },
++		{ ATARI_800, "Atari 800" },
++		{ ATARI_JAGUAR, "Atari Jaguar" },
++		{ ATARI_JAGUAR_CD, "Atari Jaguar CD" },
++		{ ATARI_LYNX, "Atari Lynx" },
++		{ ATARI_ST, "Atari ST" },
++		{ ATOMISWAVE, "Sammy Atomiswave" },
++		{ CHANNELF, "Fairchild Channel F" },
++		{ COLECOVISION, "ColecoVision" },
++		{ COMMODORE_64, "Commodore 64" },
++		{ COMMODORE_PLUS4, "Commodore Plus 4" },
++		{ FAMICOM_DISK_SYSTEM, "Nintendo Famicom Disk System" },
++		{ GAME_BOY, "Nintendo Game Boy" },
++		{ GAME_BOY_ADVANCE, "Nintendo Game Boy Advance" },
++		{ GAME_BOY_COLOR, "Nintendo Game Boy Color" },
++		{ GX4000, "Amstrad GX4000" },
++		{ INTELLIVISION, "Mattel Intellivision" },
++		{ MODEL2, "Sega Model 2" },
++		{ MSX, "Microsoft MSX" },
++		{ MSX2, "Microsoft MSX2" },
++		{ NAOMI, "Sega Naomi" },
++		{ NEOGEO, "SNK Neo Geo AES" },
++		{ NEOGEO_CD, "SNK Neo Geo CD" },
++		{ NEOGEO_POCKET, "SNK Neo Geo Pocket" },
++		{ NEOGEO_POCKET_COLOR, "SNK Neo Geo Pocket Color" },
++		{ NINTENDO_3DS, "Nintendo 3DS" },
++		{ NINTENDO_64, "Nintendo 64" },
++		{ NINTENDO_DS, "Nintendo DS" },
++		{ NINTENDO_ENTERTAINMENT_SYSTEM, "Nintendo Entertainment System" },
++		{ NINTENDO_GAMECUBE, "Nintendo GameCube" },
++		{ NINTENDO_SWITCH, "Nintendo Switch" },
++		{ NINTENDO_VIRTUAL_BOY, "Nintendo Virtual Boy" },
++		{ NINTENDO_WII, "Nintendo Wii" },
++		{ NINTENDO_WII_U, "Nintendo Wii U" },
++		{ NOKIA_NGAGE, "Nokia N-Gage" },
++		{ PC, "MS-DOS" },
++		{ PCFX, "NEC PC-FX" },
++		{ PHILIPS_CDI, "Philips CD-i" },
++		{ PICO, "Sega Pico" },
++		{ PLAYSTATION, "Sony Playstation" },
++		{ PLAYSTATION_2, "Sony Playstation 2" },
++		{ PLAYSTATION_3, "Sony Playstation 3" },
++		{ PLAYSTATION_PORTABLE, "Sony PSP" },
++		{ PLAYSTATION_VITA, "Sony Playstation Vita" },
++		{ POKEMINI, "Nintendo Pokemon Mini" },
++		{ SATELLAVIEW, "Nintendo Satellaview" },
++		{ SCUMMVM, "ScummVM" },
++		{ SEGA_32X, "Sega 32X" },
++		{ SEGA_CD, "Sega CD" },
++		{ SEGA_DREAMCAST, "Sega Dreamcast" },
++		{ SEGA_GAME_GEAR, "Sega Game Gear" },
++		{ SEGA_GENESIS, "Sega Genesis" },
++		{ SEGA_MEGA_DRIVE, "Sega Genesis" },
++		{ SEGA_MASTER_SYSTEM, "Sega Master System" },
++		{ SEGA_SATURN, "Sega Saturn" },
++		{ SEGA_SG1000, "Sega SG-1000" },
++		{ SHARP_X1, "Sharp X1" },
++		{ SHARP_X6800, "Sharp X68000" },
++		{ SUPER_NINTENDO, "Super Nintendo Entertainment System" },
++		{ SUPERGRAFX, "PC Engine SuperGrafx" },
++		{ TIGER_GAMECOM, "Tiger Game.com" },
++		{ TURBOGRAFX_16, "NEC TurboGrafx-16" },
++		{ TURBOGRAFX_CD, "NEC TurboGrafx-CD" },
++		{ VECTREX, "GCE Vectrex" },
++		{ VIC20, "Commodore VIC-20" },
++		{ VIDEOPAC_ODYSSEY2, "Magnavox Odyssey 2" },
++		{ WATARA_SUPERVISION, "Watara Supervision" },
++		{ WIN3, "Windows 3.X" },
++		{ WIN95, "Windows" },
++		{ WONDERSWAN, "WonderSwan" },
++		{ WONDERSWAN_COLOR, "WonderSwan Color" },
++		{ XBOX, "Microsoft Xbox" },
++		{ XBOX_360, "Microsoft Xbox 360" },
++		{ ZX_SPECTRUM, "Sinclair ZX Spectrum" },
++		{ ZX81, "Sinclair ZX-81" },
++	};
++
++	std::string getPlatformName(SystemData* system)
++	{
++		if (system == nullptr)
++			return "";
++
++		for (auto platform : system->getPlatformIds())
++		{
++			auto it = launchbox_platform_map.find(platform);
++			if (it != launchbox_platform_map.cend())
++				return it->second;
++		}
++
++		return "";
++	}
++
++	// Lowercase, no region / revision tags, letters and digits only : "The Legend of Zelda (USA) (Rev 1)" -> "legendofzelda"
++	std::string normalizeName(const std::string& name)
++	{
++		std::string ret;
++		int depth = 0;
++
++		for (auto c : name)
++		{
++			if (c == '(' || c == '[')
++				depth++;
++			else if ((c == ')' || c == ']') && depth > 0)
++				depth--;
++			else if (depth == 0 && std::isalnum(static_cast<unsigned char>(c)))
++				ret += (char) std::tolower(static_cast<unsigned char>(c));
++		}
++
++		if (Utils::String::startsWith(ret, "the") && ret.size() > 3)
++			ret = ret.substr(3);
++
++		if (Utils::String::endsWith(ret, "the") && ret.size() > 3)
++			ret = ret.substr(0, ret.size() - 3);
++
++		return ret;
++	}
++
++	std::string xmlUnescape(const std::string& value)
++	{
++		if (value.find('&') == std::string::npos)
++			return value;
++
++		std::string ret;
++		ret.reserve(value.size());
++
++		for (size_t i = 0; i < value.size(); i++)
++		{
++			if (value[i] != '&')
++			{
++				ret += value[i];
++				continue;
++			}
++
++			auto end = value.find(';', i);
++			if (end == std::string::npos || end - i > 10)
++			{
++				ret += value[i];
++				continue;
++			}
++
++			auto entity = value.substr(i + 1, end - i - 1);
++			if (entity == "amp") ret += '&';
++			else if (entity == "lt") ret += '<';
++			else if (entity == "gt") ret += '>';
++			else if (entity == "quot") ret += '"';
++			else if (entity == "apos") ret += '\'';
++			else if (entity.size() > 1 && entity[0] == '#')
++			{
++				unsigned int code = (entity[1] == 'x' || entity[1] == 'X') ? std::stoul("0" + entity.substr(2), nullptr, 16) : std::stoul("0" + entity.substr(1));
++				// UTF-8 encode
++				if (code < 0x80) ret += (char)code;
++				else if (code < 0x800) { ret += (char)(0xC0 | (code >> 6)); ret += (char)(0x80 | (code & 0x3F)); }
++				else if (code < 0x10000) { ret += (char)(0xE0 | (code >> 12)); ret += (char)(0x80 | ((code >> 6) & 0x3F)); ret += (char)(0x80 | (code & 0x3F)); }
++				else { ret += (char)(0xF0 | (code >> 18)); ret += (char)(0x80 | ((code >> 12) & 0x3F)); ret += (char)(0x80 | ((code >> 6) & 0x3F)); ret += (char)(0x80 | (code & 0x3F)); }
++			}
++			else
++			{
++				ret += value.substr(i, end - i + 1);
++			}
++
++			i = end;
++		}
++
++		return ret;
++	}
++
++	// Tabs and newlines are field and record separators in the index files
++	std::string escapeField(const std::string& value)
++	{
++		std::string ret;
++		ret.reserve(value.size());
++
++		for (auto c : value)
++		{
++			if (c == '\\') ret += "\\\\";
++			else if (c == '\n') ret += "\\n";
++			else if (c == '\r') continue;
++			else if (c == '\t') ret += ' ';
++			else ret += c;
++		}
++
++		return ret;
++	}
++
++	std::string unescapeField(const std::string& value)
++	{
++		std::string ret;
++		ret.reserve(value.size());
++
++		for (size_t i = 0; i < value.size(); i++)
++		{
++			if (value[i] == '\\' && i + 1 < value.size())
++			{
++				i++;
++				ret += value[i] == 'n' ? '\n' : value[i];
++			}
++			else
++				ret += value[i];
++		}
++
++		return ret;
++	}
++
++	std::vector<std::string> splitTabs(const std::string& line)
++	{
++		std::vector<std::string> ret;
++		size_t start = 0;
++
++		while (true)
++		{
++			auto pos = line.find('\t', start);
++			if (pos == std::string::npos)
++			{
++				ret.push_back(line.substr(start));
++				break;
++			}
++
++			ret.push_back(line.substr(start, pos - start));
++			start = pos + 1;
++		}
++
++		return ret;
++	}
++
++	struct LaunchBoxImage
++	{
++		std::string type;
++		std::string region;
++		std::string fileName;
++	};
++
++	struct LaunchBoxGame
++	{
++		std::string id;
++		std::string name;
++		std::string releaseDate;
++		std::string releaseYear;
++		std::string developer;
++		std::string publisher;
++		std::string genres;
++		std::string players;
++		std::string rating;
++		std::string video;
++		std::string overview;
++
++		std::vector<LaunchBoxImage> images;
++	};
++
++	// Streams Metadata.xml out of the zip and writes the index files.
++	// The dump has one element per line, except texts with line breaks, which span several lines.
++	class LaunchBoxIndexWriter
++	{
++	public:
++		LaunchBoxIndexWriter(const std::string& path)
++			: mGames(path + "/games.tsv", std::ios::binary), mImages(path + "/images.tsv", std::ios::binary), mNames(path + "/names.tsv", std::ios::binary)
++		{
++		}
++
++		bool isOpen() { return mGames.is_open() && mImages.is_open() && mNames.is_open(); }
++
++		static size_t onData(void* pOpaque, uint64_t file_ofs, const void* pBuf, size_t n)
++		{
++			auto writer = (LaunchBoxIndexWriter*)pOpaque;
++			writer->feed((const char*)pBuf, n);
++			return n;
++		}
++
++		void finish()
++		{
++			if (!mBuffer.empty())
++				processLine(mBuffer);
++
++			mGames.close();
++			mImages.close();
++			mNames.close();
++		}
++
++	private:
++		void feed(const char* data, size_t n)
++		{
++			for (size_t i = 0; i < n; i++)
++			{
++				if (data[i] == '\n')
++				{
++					processLine(mBuffer);
++					mBuffer.clear();
++				}
++				else
++					mBuffer += data[i];
++			}
++		}
++
++		void processLine(const std::string& rawLine)
++		{
++			// Inside a text spanning several lines
++			if (!mOpenTag.empty())
++			{
++				auto close = rawLine.find("</" + mOpenTag + ">");
++				if (close == std::string::npos)
++				{
++					mOpenValue += "\n" + rawLine;
++					return;
++				}
++
++				mOpenValue += "\n" + rawLine.substr(0, close);
++				mFields[mOpenTag] = xmlUnescape(mOpenValue);
++				mOpenTag.clear();
++				mOpenValue.clear();
++				return;
++			}
++
++			auto line = Utils::String::trim(rawLine);
++			if (line.size() < 3 || line[0] != '<')
++				return;
++
++			if (line == "<Game>" || line == "<GameImage>" || line == "<GameAlternateName>")
++			{
++				mElement = line.substr(1, line.size() - 2);
++				mFields.clear();
++				return;
++			}
++
++			if (line[1] == '/')
++			{
++				if (!mElement.empty() && line == "</" + mElement + ">")
++				{
++					writeElement();
++					mElement.clear();
++					mFields.clear();
++				}
++
++				return;
++			}
++
++			if (mElement.empty())
++				return;
++
++			auto tagEnd = line.find('>');
++			if (tagEnd == std::string::npos || line[tagEnd - 1] == '/')
++				return;
++
++			auto tag = line.substr(1, tagEnd - 1);
++			auto close = line.find("</" + tag + ">", tagEnd);
++			if (close == std::string::npos)
++			{
++				mOpenTag = tag;
++				mOpenValue = rawLine.substr(rawLine.find('>') + 1);
++				return;
++			}
++
++			mFields[tag] = xmlUnescape(line.substr(tagEnd + 1, close - tagEnd - 1));
++		}
++
++		std::string field(const char* name)
++		{
++			auto it = mFields.find(name);
++			return it == mFields.cend() ? "" : escapeField(it->second);
++		}
++
++		void writeElement()
++		{
++			if (mElement == "Game")
++			{
++				if (field("DatabaseID").empty() || field("Name").empty() || field("Platform").empty())
++					return;
++
++				mGames << field("Platform") << '\t' << field("DatabaseID") << '\t' << field("Name") << '\t'
++					<< field("ReleaseDate") << '\t' << field("ReleaseYear") << '\t' << field("Developer") << '\t'
++					<< field("Publisher") << '\t' << field("Genres") << '\t' << field("MaxPlayers") << '\t'
++					<< field("CommunityRating") << '\t' << field("VideoURL") << '\t' << field("Overview") << '\n';
++			}
++			else if (mElement == "GameImage")
++			{
++				if (field("DatabaseID").empty() || field("FileName").empty())
++					return;
++
++				mImages << field("DatabaseID") << '\t' << field("Type") << '\t' << field("Region") << '\t' << field("FileName") << '\n';
++			}
++			else if (mElement == "GameAlternateName")
++			{
++				if (field("DatabaseID").empty() || field("AlternateName").empty())
++					return;
++
++				mNames << field("DatabaseID") << '\t' << field("AlternateName") << '\n';
++			}
++		}
++
++		std::ofstream mGames;
++		std::ofstream mImages;
++		std::ofstream mNames;
++
++		std::string mBuffer;
++		std::string mElement;
++		std::string mOpenTag;
++		std::string mOpenValue;
++		std::map<std::string, std::string> mFields;
++	};
++
++	class LaunchBoxDatabase
++	{
++	public:
++		static LaunchBoxDatabase& getInstance()
++		{
++			static LaunchBoxDatabase instance;
++			return instance;
++		}
++
++		// Returns an error message, or an empty string
++		std::string search(const std::string& platform, const std::vector<std::string>& names, bool allowPartial, std::vector<LaunchBoxGame>& found)
++		{
++			std::unique_lock<std::mutex> lock(mLock);
++
++			auto error = ensureIndex();
++			if (!error.empty())
++				return error;
++
++			auto& games = loadPlatform(platform);
++
++			std::set<std::string> ids;
++			for (auto& name : names)
++			{
++				auto key = normalizeName(name);
++				if (key.empty())
++					continue;
++
++				auto range = games.byName.equal_range(key);
++				for (auto it = range.first; it != range.second; ++it)
++					if (ids.insert(it->second).second)
++						found.push_back(games.byId[it->second]);
++			}
++
++			// Manual searches also list games whose name contains the search
++			if (found.empty() && allowPartial)
++			{
++				for (auto& name : names)
++				{
++					auto key = normalizeName(name);
++					if (key.size() < 3)
++						continue;
++
++					for (auto& item : games.byName)
++					{
++						if (found.size() >= 20)
++							break;
++
++						if (item.first.find(key) != std::string::npos && ids.insert(item.second).second)
++							found.push_back(games.byId[item.second]);
++					}
++				}
++			}
++
++			return "";
++		}
++
++	private:
++		struct PlatformGames
++		{
++			std::unordered_map<std::string, LaunchBoxGame> byId;
++			std::multimap<std::string, std::string> byName;
++		};
++
++		LaunchBoxDatabase()
++		{
++			mPath = Paths::getUserEmulationStationPath() + "/launchbox";
++		}
++
++		bool isIndexCurrent()
++		{
++			auto versionFile = mPath + "/index.version";
++			if (!Utils::FileSystem::exists(versionFile, false) || !Utils::FileSystem::exists(mPath + "/games.tsv", false))
++				return false;
++
++			if (Utils::String::trim(Utils::FileSystem::readAllText(versionFile)) != std::to_string(LAUNCHBOX_INDEX_VERSION))
++				return false;
++
++			auto age = time(nullptr) - Utils::FileSystem::getFileModificationDate(versionFile).getTime();
++			return age < LAUNCHBOX_REFRESH_DAYS * 24 * 60 * 60;
++		}
++
++		std::string ensureIndex()
++		{
++			if (mIndexChecked)
++				return "";
++
++			if (isIndexCurrent())
++			{
++				mIndexChecked = true;
++				return "";
++			}
++
++			Utils::FileSystem::createDirectory(mPath);
++
++			auto zipFile = mPath + "/Metadata.zip";
++			auto tmpFile = zipFile + ".tmp";
++			Utils::FileSystem::removeFile(tmpFile);
++
++			LOG(LogInfo) << "LaunchBox : downloading " << LAUNCHBOX_METADATA_URL;
++
++			HttpReq request(LAUNCHBOX_METADATA_URL, tmpFile);
++			if (!request.wait())
++			{
++				Utils::FileSystem::removeFile(tmpFile);
++
++				// Keep using an older index if there is one
++				if (Utils::FileSystem::exists(mPath + "/games.tsv", false))
++				{
++					LOG(LogWarning) << "LaunchBox : download failed, using the existing index";
++					mIndexChecked = true;
++					return "";
++				}
++
++				return "LaunchBox : unable to download the metadata database";
++			}
++
++			Utils::FileSystem::removeFile(zipFile);
++			Utils::FileSystem::renameFile(tmpFile, zipFile);
++
++			LOG(LogInfo) << "LaunchBox : building the index";
++
++			Utils::Zip::ZipFile zip;
++			if (!zip.load(zipFile))
++				return "LaunchBox : unable to open Metadata.zip";
++
++			{
++				LaunchBoxIndexWriter writer(mPath);
++				if (!writer.isOpen())
++					return "LaunchBox : unable to write the index";
++
++				if (!zip.readBuffered("Metadata.xml", &LaunchBoxIndexWriter::onData, &writer))
++					return "LaunchBox : unable to read Metadata.xml";
++
++				writer.finish();
++			}
++
++			// The index holds everything needed : drop the archive to save space
++			Utils::FileSystem::removeFile(zipFile);
++			Utils::FileSystem::writeAllText(mPath + "/index.version", std::to_string(LAUNCHBOX_INDEX_VERSION));
++
++			mPlatforms.clear();
++			mIndexChecked = true;
++
++			LOG(LogInfo) << "LaunchBox : index ready";
++			return "";
++		}
++
++		PlatformGames& loadPlatform(const std::string& platform)
++		{
++			auto it = mPlatforms.find(platform);
++			if (it != mPlatforms.cend())
++				return it->second;
++
++			auto& games = mPlatforms[platform];
++			std::string line;
++
++			std::ifstream gamesFile(mPath + "/games.tsv", std::ios::binary);
++			while (std::getline(gamesFile, line))
++			{
++				if (!Utils::String::startsWith(line, platform + "\t"))
++					continue;
++
++				auto cols = splitTabs(line);
++				if (cols.size() < 12)
++					continue;
++
++				LaunchBoxGame game;
++				game.id = cols[1];
++				game.name = unescapeField(cols[2]);
++				game.releaseDate = cols[3];
++				game.releaseYear = cols[4];
++				game.developer = unescapeField(cols[5]);
++				game.publisher = unescapeField(cols[6]);
++				game.genres = unescapeField(cols[7]);
++				game.players = cols[8];
++				game.rating = cols[9];
++				game.video = cols[10];
++				game.overview = unescapeField(cols[11]);
++
++				games.byName.insert(std::make_pair(normalizeName(game.name), game.id));
++				games.byId[game.id] = game;
++			}
++
++			std::ifstream namesFile(mPath + "/names.tsv", std::ios::binary);
++			while (std::getline(namesFile, line))
++			{
++				auto cols = splitTabs(line);
++				if (cols.size() >= 2 && games.byId.find(cols[0]) != games.byId.cend())
++					games.byName.insert(std::make_pair(normalizeName(unescapeField(cols[1])), cols[0]));
++			}
++
++			std::ifstream imagesFile(mPath + "/images.tsv", std::ios::binary);
++			while (std::getline(imagesFile, line))
++			{
++				auto cols = splitTabs(line);
++				if (cols.size() < 4)
++					continue;
++
++				auto game = games.byId.find(cols[0]);
++				if (game != games.byId.cend())
++					game->second.images.push_back({ cols[1], cols[2], cols[3] });
++			}
++
++			LOG(LogDebug) << "LaunchBox : " << games.byId.size() << " games loaded for " << platform;
++			return games;
++		}
++
++		std::mutex mLock;
++		std::string mPath;
++		bool mIndexChecked = false;
++		std::map<std::string, PlatformGames> mPlatforms;
++	};
++
++	std::string findImage(const LaunchBoxGame& game, const std::vector<std::string>& types)
++	{
++		static const std::vector<std::string> regions = { "", "World", "North America", "United States", "Europe", "United Kingdom", "Japan" };
++
++		for (auto& type : types)
++		{
++			for (auto& region : regions)
++				for (auto& image : game.images)
++					if (image.type == type && image.region == region)
++						return LAUNCHBOX_IMAGES_URL + image.fileName;
++
++			for (auto& image : game.images)
++				if (image.type == type)
++					return LAUNCHBOX_IMAGES_URL + image.fileName;
++		}
++
++		return "";
++	}
++
++	std::vector<std::string> getImageTypes(const std::string& source)
++	{
++		if (source == "ss" || Utils::String::startsWith(source, "mixrbv"))
++			return { "Screenshot - Gameplay", "Screenshot - Game Title" };
++		if (source == "sstitle")
++			return { "Screenshot - Game Title", "Screenshot - Gameplay" };
++		if (source == "box-3D")
++			return { "Box - 3D", "Box - Front" };
++		if (source == "wheel" || source == "wheel-hd" || source == "marquee")
++			return { "Clear Logo", "Arcade - Marquee" };
++		if (source == "fanart")
++			return { "Fanart - Background" };
++
++		return { "Box - Front", "Box - Front - Reconstructed" };
++	}
++
++	ScraperSearchResult toResult(const LaunchBoxGame& game, FileData* file)
++	{
++		ScraperSearchResult result("LaunchBox");
++		if (file != nullptr)
++			result.mdl = file->getMetadata();
++
++		result.mdl.set(MetaDataId::Name, game.name);
++
++		if (!game.overview.empty())
++			result.mdl.set(MetaDataId::Desc, game.overview);
++
++		if (game.releaseDate.size() >= 10)
++			result.mdl.set(MetaDataId::ReleaseDate, Utils::Time::DateTime(Utils::Time::stringToTime(game.releaseDate.substr(0, 10), "%Y-%m-%d")));
++		else if (!game.releaseYear.empty())
++			result.mdl.set(MetaDataId::ReleaseDate, Utils::Time::DateTime(Utils::Time::stringToTime(game.releaseYear, "%Y")));
++
++		if (!game.developer.empty())
++			result.mdl.set(MetaDataId::Developer, game.developer);
++
++		if (!game.publisher.empty())
++			result.mdl.set(MetaDataId::Publisher, game.publisher);
++
++		if (!game.genres.empty())
++		{
++			result.mdl.set(MetaDataId::Genre, Utils::String::replace(game.genres, ";", ", "));
++			Genres::convertGenreToGenreIds(&result.mdl);
++		}
++
++		if (!game.players.empty() && game.players != "0")
++			result.mdl.set(MetaDataId::Players, game.players);
++
++		// LaunchBox ratings go from 0 to 5
++		if (Settings::getInstance()->getBool("ScrapeRatings") && !game.rating.empty())
++		{
++			std::stringstream ss;
++			ss << (Utils::String::toFloat(game.rating) / 5.0f);
++			result.mdl.set(MetaDataId::Rating, ss.str());
++		}
++
++		// Images
++		auto imageSrc = Settings::getInstance()->getString("ScrapperImageSrc");
++		auto image = findImage(game, getImageTypes(imageSrc));
++		if (!image.empty())
++			result.urls[MetaDataId::Image] = ScraperSearchItem(image);
++
++		auto thumbSrc = Settings::getInstance()->getString("ScrapperThumbSrc");
++		if (!thumbSrc.empty() && thumbSrc != imageSrc)
++		{
++			auto thumb = findImage(game, getImageTypes(thumbSrc));
++			if (!thumb.empty())
++				result.urls[MetaDataId::Thumbnail] = ScraperSearchItem(thumb);
++		}
++
++		if (!Settings::getInstance()->getString("ScrapperLogoSrc").empty())
++		{
++			auto logo = findImage(game, { "Clear Logo", "Arcade - Marquee", "Banner" });
++			if (!logo.empty())
++				result.urls[MetaDataId::Marquee] = ScraperSearchItem(logo);
++		}
++
++		if (Settings::getInstance()->getBool("ScrapeTitleShot"))
++		{
++			auto title = findImage(game, { "Screenshot - Game Title" });
++			if (!title.empty())
++				result.urls[MetaDataId::TitleShot] = ScraperSearchItem(title);
++		}
++
++		if (Settings::getInstance()->getBool("ScrapeFanart"))
++		{
++			auto fanart = findImage(game, { "Fanart - Background" });
++			if (!fanart.empty())
++				result.urls[MetaDataId::FanArt] = ScraperSearchItem(fanart);
++		}
++
++		if (Settings::getInstance()->getBool("ScrapeBoxBack"))
++		{
++			auto boxBack = findImage(game, { "Box - Back", "Box - Back - Reconstructed" });
++			if (!boxBack.empty())
++				result.urls[MetaDataId::BoxBack] = ScraperSearchItem(boxBack);
++		}
++
++		if (Settings::getInstance()->getBool("ScrapeCartridge"))
++		{
++			auto cartridge = findImage(game, { "Cart - Front", "Disc" });
++			if (!cartridge.empty())
++				result.urls[MetaDataId::Cartridge] = ScraperSearchItem(cartridge);
++		}
++
++		return result;
++	}
++}
++
++void LaunchBoxScraper::generateRequests(const ScraperSearchParams& params,
++	std::queue<std::unique_ptr<ScraperRequest>>& requests,
++	std::vector<ScraperSearchResult>& results)
++{
++	auto platform = getPlatformName(params.system);
++	if (platform.empty() || params.game == nullptr)
++		return;
++
++	requests.push(std::unique_ptr<ScraperRequest>(new LaunchBoxRequest(results, params, platform)));
++}
++
++bool LaunchBoxScraper::isSupportedPlatform(SystemData* system)
++{
++	return !getPlatformName(system).empty();
++}
++
++const std::set<Scraper::ScraperMediaSource>& LaunchBoxScraper::getSupportedMedias()
++{
++	static std::set<ScraperMediaSource> mdds = { Screenshot, Box2d, Box3d, Marquee, Wheel, FanArt, TitleShot, BoxBack, Cartridge, Ratings };
++	return mdds;
++}
++
++LaunchBoxRequest::LaunchBoxRequest(std::vector<ScraperSearchResult>& resultsWrite, const ScraperSearchParams& params, const std::string& platform)
++	: ScraperRequest(resultsWrite), mThread(nullptr), mDone(false)
++{
++	mGame = params.game;
++	mIsManualScrape = params.isManualScrape;
++	mPlatform = platform;
++	mSearchName = params.nameOverride.empty() ? params.game->getName() : params.nameOverride;
++	mFileName = Utils::FileSystem::getStem(params.game->getPath());
++}
++
++LaunchBoxRequest::~LaunchBoxRequest()
++{
++	if (mThread != nullptr)
++	{
++		mThread->join();
++		delete mThread;
++	}
++}
++
++void LaunchBoxRequest::run()
++{
++	std::vector<LaunchBoxGame> games;
++	mErrorMessage = LaunchBoxDatabase::getInstance().search(mPlatform, { mSearchName, mFileName }, mIsManualScrape, games);
++
++	for (auto& game : games)
++		mPending.push_back(toResult(game, mGame));
++
++	mDone = true;
++}
++
++void LaunchBoxRequest::update()
++{
++	if (mStatus != ASYNC_IN_PROGRESS)
++		return;
++
++	// The first search downloads and indexes the database : keep it off the UI thread
++	if (mThread == nullptr)
++	{
++		mThread = new std::thread(&LaunchBoxRequest::run, this);
++		return;
++	}
++
++	if (!mDone)
++		return;
++
++	if (!mErrorMessage.empty())
++	{
++		LOG(LogError) << mErrorMessage;
++		setError(mErrorMessage);
++		return;
++	}
++
++	for (auto& result : mPending)
++		mResults.push_back(result);
++
++	setStatus(ASYNC_DONE);
++}
+diff --git a/es-app/src/scrapers/LaunchBoxScraper.h b/es-app/src/scrapers/LaunchBoxScraper.h
+new file mode 100644
+index 000000000..9f2210b58
+--- /dev/null
++++ b/es-app/src/scrapers/LaunchBoxScraper.h
+@@ -0,0 +1,50 @@
++#pragma once
++
++#ifndef ES_APP_SCRAPERS_LAUNCHBOX_SCRAPER_H
++#define ES_APP_SCRAPERS_LAUNCHBOX_SCRAPER_H
++
++#include "scrapers/Scraper.h"
++
++#include <atomic>
++#include <memory>
++#include <thread>
++
++// Offline scraper using the LaunchBox Games Database metadata dump.
++// Metadata.zip is downloaded once, indexed to a few tab-separated files,
++// and then searched locally: only images are fetched online.
++class LaunchBoxScraper : public Scraper
++{
++public:
++	void generateRequests(const ScraperSearchParams& params,
++		std::queue<std::unique_ptr<ScraperRequest>>& requests,
++		std::vector<ScraperSearchResult>& results) override;
++
++	bool isSupportedPlatform(SystemData* system) override;
++
++	const std::set<ScraperMediaSource>& getSupportedMedias() override;
++};
++
++class LaunchBoxRequest : public ScraperRequest
++{
++public:
++	LaunchBoxRequest(std::vector<ScraperSearchResult>& resultsWrite, const ScraperSearchParams& params, const std::string& platform);
++	~LaunchBoxRequest();
++
++	void update() override;
++
++private:
++	void run();
++
++	FileData* mGame;
++	bool mIsManualScrape;
++	std::string mPlatform;
++	std::string mSearchName;
++	std::string mFileName;
++
++	std::thread* mThread;
++	std::atomic<bool> mDone;
++	std::vector<ScraperSearchResult> mPending;
++	std::string mErrorMessage;
++};
++
++#endif // ES_APP_SCRAPERS_LAUNCHBOX_SCRAPER_H
+diff --git a/es-app/src/scrapers/Scraper.cpp b/es-app/src/scrapers/Scraper.cpp
+index 83e7cca8d..74a789207 100644
+--- a/es-app/src/scrapers/Scraper.cpp
++++ b/es-app/src/scrapers/Scraper.cpp
+@@ -11,6 +11,7 @@
+ #include "LocalLauncherMetadataScraper.h"
+ #include "MixedScraper.h"
+ #include "LibretroThumbnailsScraper.h"
++#include "LaunchBoxScraper.h"
+ #include "Log.h"
+ #include "Settings.h"
+ #include "SystemData.h"
+@@ -64,6 +65,7 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
+ 	{ "LocalLaunchers", new LocalLauncherMetadataScraper() },
+ 	{ "SteamGridDB", new SteamGridDBScraper() },
+ 	{ "LibretroThumbnails", new LibretroThumbnailsScraper() },
++	{ "LaunchBox", new LaunchBoxScraper() },
+ 	{ "ArcadeDB", new ArcadeDBScraper() }
+ };
+ 
