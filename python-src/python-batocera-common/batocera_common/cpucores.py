@@ -25,7 +25,7 @@ from __future__ import annotations
 import logging
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING, Final, Literal, cast
+from typing import TYPE_CHECKING, Final, Literal
 
 from .key_value_config import KeyValueConfig
 from .paths import BATOCERA_CONF
@@ -48,7 +48,7 @@ _MIN_CORES: Final = 2
 
 
 def cpu_cores_mode(value: str | None, /) -> CpuCoresMode | None:
-    return cast('CpuCoresMode', value) if value in CPU_CORES_MODES else None
+    return value if value in CPU_CORES_MODES else None
 
 
 def _cores() -> list[int]:
@@ -88,7 +88,11 @@ def apply_cpu_cores(mode: CpuCoresMode, /) -> None:
         write_sysfs(CPU_DIR / f'cpu{cpu}' / 'online', '0')
 
     _logger.debug('cpu cores %s: online %s', mode, sorted(keep))
-    write_sysfs(STATE_FILE, mode)
+    try:
+        STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        STATE_FILE.write_text(mode)
+    except OSError:
+        _logger.warning('cannot save the cpu cores mode to %s', STATE_FILE)
 
 
 def current_cpu_cores_mode() -> CpuCoresMode:
