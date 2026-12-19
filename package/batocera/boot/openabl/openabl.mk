@@ -10,7 +10,8 @@ OPENABL_SITE = https://github.com/OpenHandheldCollective/OpenABL/releases/downlo
 OPENABL_LICENSE = GPL-3.0+
 OPENABL_LICENSE_FILES = LICENSE LICENSES.md
 OPENABL_DEPENDENCIES = pv
-OPENABL_DEPENDENCIES += host-clang host-lld host-python-cryptography host-python-fonttools host-python-setuptools host-python3 host-util-linux
+OPENABL_DEPENDENCIES += host-clang host-lld host-python-cryptography host-python-fonttools
+OPENABL_DEPENDENCIES += host-python-setuptools host-python3 host-util-linux
 
 # OpenABL names the SM7750 by its Q7790 part
 OPENABL_CHIPSET = $(if $(filter sm7750,$(BATOCERA_ARCH)),q7790,$(BATOCERA_ARCH))

@@ -93,5 +93,5 @@ endef
 SERIOUSSAM_POST_EXTRACT_HOOKS += SERIOUSSAM_CP_WEAPONS
 
 $(eval $(cmake-package))
-$(eval $(emulator-info-package))
 $(eval $(host-cmake-package))
+$(eval $(emulator-info-package))

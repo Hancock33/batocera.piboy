@@ -6,7 +6,8 @@
 
 HOTKEYGEN_LICENSE = GPL
 HOTKEYGEN_SETUP_TYPE = hatch
-HOTKEYGEN_DEPENDENCIES = python-batocera-common python-dbus-fast python-evdev python-pyudev python-uvloop
+HOTKEYGEN_DEPENDENCIES = python-batocera-common python-dbus-fast python-evdev python-pyudev
+HOTKEYGEN_DEPENDENCIES += python-uvloop
 
 define HOTKEYGEN_INSTALL_CONFIG_FILES
 	$(INSTALL) -D -m 0755 $(@D)/resources/hotkeygen.service $(TARGET_DIR)/etc/init.d/S30hotkeygen

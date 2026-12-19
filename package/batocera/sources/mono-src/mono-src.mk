@@ -8,20 +8,19 @@ MONO_SRC_VERSION = 6.14.1
 MONO_SRC_SOURCE = mono-$(MONO_SRC_VERSION).tar.xz
 MONO_SRC_SITE = https://dl.winehq.org/mono/sources/mono
 MONO_SRC_LICENSE = GPL-2.0 or MIT (compiler, tools), MIT (libs) or commercial
-MONO_SRC_LICENSE_FILES = LICENSE mcs/COPYING \
-	external/Newtonsoft.Json/Tools/7-zip/copying.txt
+MONO_SRC_LICENSE_FILES = LICENSE mcs/COPYING external/Newtonsoft.Json/Tools/7-zip/copying.txt
 MONO_SRC_SELINUX_MODULES = mono
 MONO_SRC_CPE_ID_VENDOR = mono-project
 
 # patching configure.ac
 MONO_SRC_AUTORECONF = YES
 
-MONO_SRC_COMMON_CONF_OPTS = --with-mcs-docs=no \
-	--with-ikvm-native=no \
-	--enable-minimal=profiler,debug \
-	--enable-static \
-	--disable-btls \
-	--disable-system-aot
+MONO_SRC_COMMON_CONF_OPTS = --with-mcs-docs=no
+MONO_SRC_COMMON_CONF_OPTS += --with-ikvm-native=no
+MONO_SRC_COMMON_CONF_OPTS += --enable-minimal=profiler,debug
+MONO_SRC_COMMON_CONF_OPTS += --enable-static
+MONO_SRC_COMMON_CONF_OPTS += --disable-btls
+MONO_SRC_COMMON_CONF_OPTS += --disable-system-aot
 
 # Disable managed code (mcs folder) from building
 MONO_SRC_CONF_OPTS = $(MONO_SRC_COMMON_CONF_OPTS) --disable-mcs-build
@@ -34,9 +33,8 @@ ifeq ($(BR2_PACKAGE_LIBUNWIND),y)
 MONO_SRC_DEPENDENCIES += libunwind
 endif
 
-MONO_SRC_DEPENDENCIES += \
-	host-mono-src \
-	libatomic_ops
+MONO_SRC_DEPENDENCIES += libatomic_ops
+MONO_SRC_DEPENDENCIES += host-mono-src
 
 ## Mono managed
 

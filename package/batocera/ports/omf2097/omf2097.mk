@@ -25,5 +25,5 @@ endef
 OMF2097_POST_INSTALL_TARGET_HOOKS += OMF2097_POST_PROCESS
 
 $(eval $(cmake-package))
-$(eval $(emulator-info-package))
 $(eval $(host-cmake-package))
+$(eval $(emulator-info-package))

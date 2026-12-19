@@ -13,9 +13,9 @@ XBASED_SUBDIR = native
 XBASED_SUPPORTS_IN_SOURCE_BUILD = NO
 XBASED_CMAKE_BACKEND = ninja
 
-XBASED_DEPENDENCIES = host-clang host-lld glslang libchdr nv2a-vsh-cpu sdl3 slirp
-XBASED_DEPENDENCIES += spirv-reflect vulkan-headers vulkan-loader vulkan-sdk
-XBASED_DEPENDENCIES += xxhash zlib zydis
+XBASED_DEPENDENCIES = glslang libchdr nv2a-vsh-cpu sdl3 slirp spirv-reflect vulkan-headers
+XBASED_DEPENDENCIES += vulkan-loader vulkan-sdk xxhash zlib zydis
+XBASED_DEPENDENCIES += host-clang host-lld
 
 XBASED_CONF_OPTS += -DCMAKE_BUILD_TYPE=Release
 XBASED_CONF_OPTS += -DCMAKE_C_COMPILER=$(HOST_DIR)/bin/clang

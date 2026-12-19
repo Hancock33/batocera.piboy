@@ -9,9 +9,10 @@ XEMU_SITE = https://github.com/xemu-project/xemu.git
 XEMU_SITE_METHOD = git
 XEMU_GIT_SUBMODULES = YES
 XEMU_LICENSE = GPL-2.0
-XEMU_DEPENDENCIES = dsp56300 json-for-modern-cpp libcurl libepoxy libglib2 libgtk3
-XEMU_DEPENDENCIES += libpcap libsamplerate pixman sdl3 slirp zlib
-XEMU_DEPENDENCIES += host-cmake host-meson host-pkgconf host-python-distlib host-python-pyyaml host-python3
+XEMU_DEPENDENCIES = dsp56300 json-for-modern-cpp libcurl libepoxy libglib2 libgtk3 libpcap
+XEMU_DEPENDENCIES += libsamplerate pixman sdl3 slirp zlib
+XEMU_DEPENDENCIES += host-cmake host-meson host-pkgconf host-python-distlib host-python-pyyaml
+XEMU_DEPENDENCIES += host-python3
 XEMU_EMULATOR_INFO = xemu.emulator.yml
 
 XEMU_EXTRA_DOWNLOADS = https://github.com/xemu-project/xemu-dashboard/releases/download/v20250806-0635/xbox_hdd.qcow2

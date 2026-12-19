@@ -16,7 +16,9 @@ UBOOT_AMLOGIC_S4T7_INSTALL_TARGET = NO
 # U-Boot and FIP use the bare-metal toolchains listed below.
 UBOOT_AMLOGIC_S4T7_ADD_TOOLCHAIN_DEPENDENCY = NO
 
-UBOOT_AMLOGIC_S4T7_DEPENDENCIES = host-bison host-flex host-openssl host-toolchain-optional-linaro-aarch64-elf host-toolchain-optional-xpack-riscv-none-embed host-xxd host-zip
+UBOOT_AMLOGIC_S4T7_DEPENDENCIES = host-bison host-flex host-openssl
+UBOOT_AMLOGIC_S4T7_DEPENDENCIES += host-toolchain-optional-linaro-aarch64-elf
+UBOOT_AMLOGIC_S4T7_DEPENDENCIES += host-toolchain-optional-xpack-riscv-none-embed host-xxd host-zip
 
 UBOOT_AMLOGIC_S4T7_LICENSE = GPL-2.0+
 

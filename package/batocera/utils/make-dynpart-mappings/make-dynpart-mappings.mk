@@ -9,7 +9,8 @@ MAKE_DYNPART_MAPPINGS_SOURCE = make-dynpart-mappings-$(MAKE_DYNPART_MAPPINGS_VER
 MAKE_DYNPART_MAPPINGS_SITE = https://gitlab.com/flamingradian/make-dynpart-mappings/-/archive/$(MAKE_DYNPART_MAPPINGS_VERSION)
 MAKE_DYNPART_MAPPINGS_LICENSE = GPL-3.0-only
 MAKE_DYNPART_MAPPINGS_LICENSE_FILES = LICENSE
-MAKE_DYNPART_MAPPINGS_DEPENDENCIES = host-pkgconf libmd lvm2 util-linux
+MAKE_DYNPART_MAPPINGS_DEPENDENCIES = libmd lvm2 util-linux
+MAKE_DYNPART_MAPPINGS_DEPENDENCIES += host-pkgconf
 
 # USERSPACE=1 maps the super partition it is given, instead of
 # probing every partition for its PARTLABEL before udev is up

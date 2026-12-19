@@ -9,8 +9,8 @@ UBOOT_MULTIBOARD_SOURCE = u-boot-$(UBOOT_MULTIBOARD_VERSION).tar.bz2
 UBOOT_MULTIBOARD_SITE = https://u-boot.osuosl.org
 UBOOT_MULTIBOARD_LICENSE = GPL-2.0+
 UBOOT_MULTIBOARD_LICENSE_FILES = Licenses/README
-UBOOT_MULTIBOARD_DEPENDENCIES = host-bison host-dtc host-flex host-gnutls host-openssl
-UBOOT_MULTIBOARD_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig host-util-linux
+UBOOT_MULTIBOARD_DEPENDENCIES = host-bison host-dtc host-flex host-gnutls host-openssl host-pkgconf
+UBOOT_MULTIBOARD_DEPENDENCIES += host-python-pyelftools host-python-setuptools host-swig host-util-linux
 
 UBOOT_MULTIBOARD_DL_SUBDIR = uboot
 UBOOT_MULTIBOARD_INSTALL_IMAGES = YES

@@ -7,8 +7,8 @@
 FSUAE_VERSION = v5.0.8
 FSUAE_SITE = $(call github,FrodeSolheim,fs-uae,$(FSUAE_VERSION))
 FSUAE_LICENSE = GPL-2.0
-FSUAE_DEPENDENCIES += libcapsimage libglib2 libmpeg2 libpng openal
-FSUAE_DEPENDENCIES += host-zip sdl2 sdl2_ttf zlib
+FSUAE_DEPENDENCIES += libcapsimage libglib2 libmpeg2 libpng openal sdl2 sdl2_ttf zlib
+FSUAE_DEPENDENCIES += host-zip
 FSUAE_EMULATOR_INFO = fsuae.emulator.yml
 
 FSUAE_AUTORECONF = YES

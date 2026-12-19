@@ -12,13 +12,13 @@ DOSBOX_X_EMULATOR_INFO = dosbox-x.emulator.yml
 
 DOSBOX_X_AUTORECONF = YES
 
-DOSBOX_X_CONF_OPTS = --enable-core-inline \
-					--enable-dynrec \
-					--enable-unaligned_memory \
-					--disable-avcodec \
-					--disable-sdl \
-					--enable-sdl2 \
-					--with-sdl2-prefix="$(STAGING_DIR)/usr"
+DOSBOX_X_CONF_OPTS = --enable-core-inline
+DOSBOX_X_CONF_OPTS += --enable-dynrec
+DOSBOX_X_CONF_OPTS += --enable-unaligned_memory
+DOSBOX_X_CONF_OPTS += --disable-avcodec
+DOSBOX_X_CONF_OPTS += --disable-sdl
+DOSBOX_X_CONF_OPTS += --enable-sdl2
+DOSBOX_X_CONF_OPTS += --with-sdl2-prefix="$(STAGING_DIR)/usr"
 
 define DOSBOX_X_CONFIGURE_CONFIG
 	$(INSTALL) -D -m 0644 $(@D)/dosbox-x.reference.conf $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/dosbox/dosboxx.conf

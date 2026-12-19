@@ -12,11 +12,10 @@ GTK_LAYER_SHELL_DEPENDENCIES = libgtk3 wayland
 
 GTK_LAYER_SHELL_INSTALL_STAGING = YES
 
-GTK_LAYER_SHELL_CONF_OPTS = \
-	-Dintrospection=true \
-	-Dvapi=false \
-	-Dtests=false \
-	-Dexamples=false \
-	-Ddocs=false
+GTK_LAYER_SHELL_CONF_OPTS = -Dintrospection=true
+GTK_LAYER_SHELL_CONF_OPTS += -Dvapi=false
+GTK_LAYER_SHELL_CONF_OPTS += -Dtests=false
+GTK_LAYER_SHELL_CONF_OPTS += -Dexamples=false
+GTK_LAYER_SHELL_CONF_OPTS += -Ddocs=false
 
 $(eval $(meson-package))

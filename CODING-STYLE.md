@@ -1,0 +1,180 @@
+# Coding style: `*.mk` and `Config.in`
+
+Conventions for packages under `package/batocera/`. They follow Buildroot's
+style, with the fork-specific differences listed below. When in doubt, copy
+`package/batocera/emulators/duckstation`, which is used as the example
+throughout.
+
+## `*.mk` files
+
+### Header
+
+```make
+################################################################################
+#
+# duckstation
+#
+################################################################################
+# Version: Commits on Dec 19, 2026
+DUCKSTATION_VERSION = db9e9802afde5bc69f81d604e4974e4b25055d81
+DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
+DUCKSTATION_LICENSE = GPL-2.0
+DUCKSTATION_DEPENDENCIES += boost cpuinfo duckstation-common ecm ffmpeg fmt freetype harfbuzz
+DUCKSTATION_DEPENDENCIES += jpeg libbacktrace libcurl libdrm libevdev libpng libsoundtouch libxkbcommon
+DUCKSTATION_DEPENDENCIES += libzip noto-cjk-fonts plutosvg plutovg qt6base qt6svg qt6tools
+DUCKSTATION_DEPENDENCIES += sdl3 spirv-cross sqlite stenzek-shaderc webp zlib zstd
+DUCKSTATION_DEPENDENCIES += host-clang host-spirv-cross
+DUCKSTATION_EMULATOR_INFO = duckstation.duckstation.core.yml
+
+DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
+```
+
+- 80-column `#` banner with the package name, as in Buildroot.
+- `# Version:` comes right after the banner, with no blank line in between.
+  It is updated with the version bump. Ignore `check-package`'s
+  blank-line-after-header warning.
+
+### Variable block
+
+Order the basic variables like this, one per line, `NAME = value`, with a
+single space on each side of `=` (no alignment padding):
+
+1. `_VERSION`
+2. `_SITE`, `_SITE_METHOD`, `_GIT_SUBMODULES`
+3. `_SOURCE` (keep it even if it equals Buildroot's default: removing it breaks
+   downloads; ignore that `check-package` warning)
+4. `_LICENSE`, `_LICENSE_FILES`
+5. `_DEPENDENCIES` (see below)
+6. `_EMULATOR_INFO` for emulators
+
+Leave a blank line before the next group (build options, conditionals,
+`define` blocks).
+
+### Dependencies
+
+- List dependencies in alphabetical order, at most **8 per line**, and keep
+  each line within **104 characters** (move a name to the next line if
+  needed). When there
+  are more, continue on further `<PKG>_DEPENDENCIES +=` lines (no `\`
+  continuations).
+- Put all `host-*` dependencies on a **line of their own**, after the target
+  dependencies, e.g. `DUCKSTATION_DEPENDENCIES += host-clang host-spirv-cross`.
+  The 8-per-line limit applies to that line too.
+- Dependencies that depend on a Kconfig option go in the matching `ifeq`
+  block, not in the main list.
+
+### Build options
+
+- One option per line, using `+=`:
+
+  ```make
+  DUCKSTATION_CONF_OPTS += -DBUILD_SHARED_LIBS=FALSE
+  DUCKSTATION_CONF_OPTS += -DENABLE_DISCORD_PRESENCE=OFF
+  ```
+
+- Do not use `\` continuation lists for options.
+- Within a block of consecutive `_CONF_OPTS` lines, sort the lines
+  alphabetically by option name (e.g. `-DBUILD_SHARED_LIBS` before
+  `-DCMAKE_INTERPROCEDURAL_OPTIMIZATION` before `-DENABLE_DISCORD_PRESENCE`).
+  A blank line, comment or `ifeq` starts a new block, so lines in an `ifeq`
+  block are sorted on their own.
+- Do not add `-no-pie` to Qt applications: it copy-relocates Qt metaobjects
+  and the GUI segfaults at start.
+
+### Conditionals
+
+```make
+ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
+DUCKSTATION_DEPENDENCIES += qt6wayland
+DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=ON
+else
+DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=OFF
+endif
+```
+
+- Test Kconfig symbols with `ifeq ($(BR2_...),y)`.
+- Lines inside `ifeq`/`else`/`endif` are not indented.
+- A short comment above a conditional explains *why*, not what.
+
+### `define` blocks
+
+```make
+define DUCKSTATION_INSTALL_TARGET_CMDS
+	rm -rf $(TARGET_DIR)/usr/bin/duckstation
+	cp -r $(@D)/buildroot-build/bin $(TARGET_DIR)/usr/bin/duckstation
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/bin/duckstation/resources/fonts $(DUCKSTATION_PKGDIR)/fa-solid-900.ttf
+endef
+```
+
+- Command lines are indented with one tab.
+- Keep each `$(INSTALL) src dest` command on a single line, however long; do
+  not split it with `\`.
+- Use `$(@D)`, `$(<PKG>_PKGDIR)`, `$(TARGET_DIR)`, `$(STAGING_DIR)` rather
+  than hard-coded paths.
+- Name hooks `<PKG>_<WHAT>` and register them with
+  `<PKG>_POST_INSTALL_TARGET_HOOKS += <PKG>_<WHAT>`.
+- Never create symlinks under `/userdata`; copy files or configure paths.
+
+### Footer
+
+The `$(eval ...)` calls end the file, infrastructure first:
+
+```make
+$(eval $(cmake-package))
+$(eval $(emulator-info-package))
+```
+
+Emulators declare their yml with `<PKG>_EMULATOR_INFO` plus
+`$(eval $(emulator-info-package))`. A few older packages use
+`$(eval $(call register,...))`; new packages should not.
+
+### Patches
+
+Name patches `NNN-short-description.patch`, e.g.
+`001-find-active-slot.patch`. Patch in this fork only; nothing is sent
+upstream.
+
+## `Config.in` files
+
+```kconfig
+config BR2_PACKAGE_DUCKSTATION
+	bool "duckstation"
+	select BR2_PACKAGE_BATOCERA_QT6
+	select BR2_PACKAGE_BATOCERA_SDL3
+	select BR2_PACKAGE_BOOST
+	...
+	select BR2_PACKAGE_PLUTOVG
+	select BR2_PACKAGE_QT6WAYLAND      if BR2_PACKAGE_BATOCERA_WAYLAND
+	select BR2_PACKAGE_SPIRV_CROSS
+	...
+	select BR2_PACKAGE_ZSTD
+
+	help
+	  DuckStation - PlayStation 1, aka. PSX Emulator
+
+	  https://github.com/stenzek/duckstation
+```
+
+- Order: `bool` prompt, `depends on`, `select`, blank line, `help`.
+- Attributes are indented with one tab; help text with one tab plus two
+  spaces.
+- The prompt is the package name in lower case.
+- One `select` per line.
+- **`select` lines are sorted alphabetically** by the full symbol name, e.g.
+  `BR2_PACKAGE_BATOCERA_SDL3` comes before `BR2_PACKAGE_BOOST`. Conditional
+  selects sort in place by the selected symbol, not by their condition, so
+  `QT6WAYLAND ... if ...` sits between `PLUTOVG` and `SPIRV_CROSS`.
+- Sort `depends on` lines alphabetically the same way.
+- Put a condition on the same line as its `select`, with `if` padded with
+  spaces into a column.
+- New `select`/`depends on` lines can create recursive dependencies: check
+  with a `batox86` build on the build host.
+- `package/batocera/core/batocera-system/Config.in` is exempt from these
+  rules; leave its layout as it is.
+- Packages used only by the unsupported boards in `configs/unsupported/` are
+  not sourced from the top-level `Config.in` (see `FORK.md`).
+
+## Related
+
+- Emulator/core yml feature labels and choices must be ASCII only, or
+  `xgettext` fails.
