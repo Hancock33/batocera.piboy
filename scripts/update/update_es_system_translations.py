@@ -116,17 +116,27 @@ class DeepL:
         self.headers = {'Authorization': f'DeepL-Auth-Key {key}'}
         self.target = self.TARGETS.get(lang, lang.split('-')[0].upper())
 
+    # DeepL accepts at most 50 texts per request
+    BATCH_SIZE = 50
+
     def translate(self, text: str) -> str:
-        r = requests.post(self.url, headers=self.headers, timeout=30,
-                          json={'text': [text], 'source_lang': 'EN', 'target_lang': self.target})
+        return self.translate_batch([text])[0]
+
+    def translate_batch(self, texts: list[str]) -> list[str]:
+        r = requests.post(self.url, headers=self.headers, timeout=60,
+                          json={'text': texts, 'source_lang': 'EN', 'target_lang': self.target})
         if r.status_code == 403:
             raise RuntimeError('DeepL rejected the API key (403 unauthorized)')
         if r.status_code == 429:
             raise RuntimeError('too many requests')
         if r.status_code == 456:
-            raise RuntimeError('too many requests: DeepL quota exceeded')
+            raise QuotaExceeded('DeepL quota exceeded (free API: 500k characters a month)')
         r.raise_for_status()
-        return r.json()['translations'][0]['text']
+        return [t['text'] for t in r.json()['translations']]
+
+
+class QuotaExceeded(RuntimeError):
+    """The engine's quota is used up: retrying will not help."""
 
 
 def make_translator(engine: str, lang: str, locale: str, api_key: str | None, email: str | None):
@@ -157,7 +167,7 @@ def wait_turn() -> None:
 RATE_LIMIT_HINTS = {
     'google': 'Google Translate refused the request (rate limited or this IP is blocked); try --engine mymemory',
     'mymemory': 'MyMemory quota used up or rate limited for this IP; add --email for a higher daily quota, or wait a day',
-    'deepl': 'DeepL quota exceeded (free API: 500k characters a month)',
+    'deepl': 'DeepL rate limited (429), backing off',
     'libre': 'LibreTranslate rate limited; check your API key and plan',
 }
 
@@ -172,32 +182,44 @@ def describe_error(exc: Exception, engine: str) -> tuple[str, bool]:
 def machine_translate(translator, texts: list[str], locale: str, engine: str) -> dict[str, str]:
     out: dict[str, str] = {}
     failures = 0
-    for n, source in enumerate(texts, 1):
-        text = None
+    # engines with a batch call get several strings per request, the rest one at a time
+    size = getattr(translator, 'BATCH_SIZE', 1)
+    done = 0
+    for start in range(0, len(texts), size):
+        chunk = texts[start : start + size]
+        results = None
         for attempt in range(3):
             wait_turn()
             try:
-                text = translator.translate(source)
+                if size > 1:
+                    results = translator.translate_batch(chunk)
+                else:
+                    results = [translator.translate(chunk[0])]
                 break
+            except QuotaExceeded as exc:
+                print(f'{locale}: {exc}, giving up', file=sys.stderr)
+                return out
             except Exception as exc:
                 message, limited = describe_error(exc, engine)
                 print(f'{locale}: retry {attempt + 1}: {message}', file=sys.stderr)
                 # back off harder when the server says we are rate limited
                 time.sleep((60 if limited else 10) * (attempt + 1))
-        if text is None:
+        if results is None or len(results) != len(chunk):
             failures += 1
             if failures >= MAX_FAILURES:
                 print(f'{locale}: {failures} failures in a row, giving up', file=sys.stderr)
                 break
             continue
         failures = 0
-        if same_placeholders(source, text):
-            # keep the original's leading/trailing whitespace (e.g. " 3.54 MHz")
-            lead = source[: len(source) - len(source.lstrip())]
-            trail = source[len(source.rstrip()) :]
-            out[source] = f'{lead}{text.strip()}{trail}'
-        if n % 50 == 0 or n == len(texts):
-            print(f'{locale}: {n}/{len(texts)}')
+        for source, text in zip(chunk, results):
+            if text and same_placeholders(source, text):
+                # keep the original's leading/trailing whitespace (e.g. " 3.54 MHz")
+                lead = source[: len(source) - len(source.lstrip())]
+                trail = source[len(source.rstrip()) :]
+                out[source] = f'{lead}{text.strip()}{trail}'
+        previous, done = done, start + len(chunk)
+        if done // 50 != previous // 50 or done == len(texts):
+            print(f'{locale}: {done}/{len(texts)}')
     return out
 
 
