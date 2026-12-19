@@ -20,6 +20,7 @@ libserum.mk
 libvni.mk
 libwinevbs.mk
 libzedmd.mk
+lichii.mk
 munt.mk
 noto-cjk-fonts.mk
 openxr-sdk.mk

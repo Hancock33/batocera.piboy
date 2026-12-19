@@ -35,6 +35,7 @@ liblc3.mk
 libldac.mk
 libportmidi.mk
 libretro-gametank.mk
+libretro-opencdi.mk
 libretro-ppsspp.mk
 libretro-scummvm.mk
 libretro-virtualjaguar.mk
