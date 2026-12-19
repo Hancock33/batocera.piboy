@@ -65,7 +65,7 @@ amstradcpc:
   release:              1984
   hardware:             computer
   comment_en:           |
-                        To enable gamepad support, go in RetroArch menu with "Hotkey + B", then switch this option:
+                        To enable gamepad support, open the RetroArch menu with "Hotkey + B", then switch this option:
                         "Quick Menu/Core Input Options/User 1 Device type: Retropad" with "Amstrad Joystick"
   comment_fr:           |
                         Pour activer le gamepad, entrer dans le menu Retroarch avec "Hotkey+B", puis modifiez l'option:
@@ -116,8 +116,8 @@ apple2:
   release:              1977
   hardware:             computer
   comment_en:           |
-                        If your game does not start using LR-Mame. Ensure you choose the right floppy type for the rom extension.
-                        i.e. some extensions require you to choose the 3 1/2 inch floppy drive (Drive 3).
+                        If your game does not start with lr-mame, make sure you choose the right floppy type for the ROM extension.
+                        For example, some extensions require you to choose the 3 1/2 inch floppy drive (Drive 3).
   comment_fr:           |
                         Si votre jeu ne démarre pas avec LR-Mame, assurez-vous de choisir le bon type de disquette pour l'extension de la ROM.
                         Par exemple, certaines extensions nécessitent que vous choisissiez le lecteur de disquette 3 1/2 pouces (Lecteur 3).
@@ -388,7 +388,7 @@ daphne:
   hardware:             arcade
   platform:             alg, daphne, arcade
   comment_en:           |
-                        Daphne supports these specific laser games games only:
+                        Daphne supports these specific laser games only:
                         - Astron Belt
                         - Badlands
                         - Bega's Battle
@@ -409,7 +409,7 @@ daphne:
                         - Super Don Quix-Ote
                         - Thayer's Quest
                         - Us Vs Them
-                        Games should be in a folder names with the .daphne extension.
+                        Games should be in a folder named with the .daphne extension.
                         Supporting ROM files should be in a folder named roms.
                         roms
                         |-- daphne
@@ -1129,8 +1129,8 @@ atarist:
   hardware:             computer
 
   comment_en:           |
-                        To enable GEMDOS support within the non-libretro version of Hatari.
-                        Create a directory within the roms folder that has a .gemdos extension.
+                        To enable GEMDOS support in the standalone (non-libretro) Hatari,
+                        create a directory within the roms folder that has a .gemdos extension.
                         i.e. /userdata/roms/atarist/<drive name>.gemdos
   comment_fr:           |
                         Pour activer le support GEMDOS dans la version non libretro de Hatari.
@@ -1822,7 +1822,7 @@ pygame:
   platform:             pygame
   theme:                pygame
   comment_en:           |
-                        Create your game yourself! Pygame helps you to create games in only some lines. Find a lot of example on internet.
+                        Create your game yourself! Pygame lets you create games in just a few lines. You can find many examples online.
   comment_fr:           |
                         Créez vos jeux vous-même! Pygame vous aide à créer vos propres jeux en quelques lignes de code seulement. Vous trouvez sur internet plein d'exemples et de tutoriaux.
   comment_br:           |
@@ -1921,7 +1921,7 @@ scummvm:
                         Short game names can be found at http://scummvm.org/compatibility/
                         For example, for "Broken Sword" create the file "Broken Sword/sword1.scummvm"
 
-                        If you wish to use Midi ROM's i.e. the MT-32 synth, put you files in /userdata/bios/scummvm/extra
+                        If you wish to use MIDI ROMs, e.g. for the MT-32 synth, put your files in /userdata/bios/scummvm/extra
 
                         For more info: https://wiki.batocera.org/systems:scummvm
   comment_fr:           |
@@ -1973,7 +1973,7 @@ dos:
   theme:                pc
   platform:             pc
   comment_en:           |
-                        Each game (files) must be placed in its own directory having the ".pc .dos" extension.
+                        Each game (files) must be placed in its own directory having the ".pc" or ".dos" extension.
                         In each directory, a dosbox.bat file must contain the command line for launching the game.
 
                         For example:
@@ -2068,7 +2068,7 @@ msx1:
                         RS232.ROM
 
                         - OpenMSX
-                        Various BIOS files for OpenMSX should be in either folder below:
+                        Various BIOS files for OpenMSX should be in one of the folders below:
                         1. userdata/system/configs/openmsx/share/systemroms
                         2. userdata/bios/Machines
                         3. userdata/bios/openmsx
@@ -2137,7 +2137,7 @@ msx2:
                         ## BIOS ##
 
                         - BlueMSX (DEFAULT) :
-                        You must download the BlueMSX standalone version, available to this adresse: http://bluemsx.msxblue.com/rel_download/blueMSXv282full.zip
+                        You must download the BlueMSX standalone version, available at this address: http://bluemsx.msxblue.com/rel_download/blueMSXv282full.zip
                         Then extract the "Databases" and "Machines" folders and add them to the bios folder.
 
                         - FMSX :
@@ -2159,7 +2159,7 @@ msx2:
                         RS232.ROM
 
                         - OpenMSX
-                        Various BIOS files for OpenMSX should be in either folder below:
+                        Various BIOS files for OpenMSX should be in one of the folders below:
                         1. userdata/system/configs/openmsx/share/systemroms
                         2. userdata/bios/Machines
                         3. userdata/bios/openmsx
@@ -2228,7 +2228,7 @@ msx2+:
                         ## BIOS ##
 
                         - BlueMSX (DEFAULT) :
-                        You must download the BlueMSX standalone version, available to this adresse: http://bluemsx.msxblue.com/rel_download/blueMSXv282full.zip
+                        You must download the BlueMSX standalone version, available at this address: http://bluemsx.msxblue.com/rel_download/blueMSXv282full.zip
                         Then extract the "Databases" and "Machines" folders and add them to the bios folder.
 
                         - FMSX :
@@ -2250,7 +2250,7 @@ msx2+:
                         RS232.ROM
 
                         - OpenMSX
-                        Various BIOS files for OpenMSX should be in either folder below:
+                        Various BIOS files for OpenMSX should be in one of the folders below:
                         1. userdata/system/configs/openmsx/share/systemroms
                         2. userdata/bios/Machines
                         3. userdata/bios/openmsx
@@ -2562,8 +2562,7 @@ gamecube:
   platform:             gc
   theme:                gc
   comment_en:           |
-                        To initiate the boot animation and access the BIOS settings.
-                        Please ensure that you have the necessary BIOS file (IPL.bin) available in one of the designated locations:
+                        To see the boot animation and access the BIOS settings, put the BIOS file (IPL.bin) in one of these locations:
 
                         - /userdata/bios/GC/EUR/IPL.bin
                         - /userdata/bios/GC/USA/IPL.bin
@@ -2719,9 +2718,9 @@ sm64:
                         sm64.jp.z64 sha1: 8a20a5c83d6ceb0f0506cfc9fa20d8f438cafe51
                         sm64.us.z64 sha1: 9bef1128717f958171a4afac3ed78ee2bb4e86ce
 
-                        For the EU the assest should be in a folder named [Game Name].e64 - ie "Super Mario 64 (EU).e64"
-                        For the JP the assest should be in a folder named [Game Name].e64 - ie "Super Mario 64 (JP).j64"
-                        For the US the assest should be in a folder named [Game Name].e64 - ie "Super Mario 64 (US).u64"
+                        For the EU the assets should be in a folder named [Game Name].e64 - ie "Super Mario 64 (EU).e64"
+                        For the JP the assets should be in a folder named [Game Name].j64 - ie "Super Mario 64 (JP).j64"
+                        For the US the assets should be in a folder named [Game Name].u64 - ie "Super Mario 64 (US).u64"
 
 snes:
   name:                 Super Nintendo Entertainment System
@@ -2783,7 +2782,7 @@ wii:
                         To use a virtual horizontal wiimote, include ".side." in the filename (for example ".side.iso").
                         You can choose the axis controls among i(nfrared), s(wing), t(ilt) or n(unchuk) :
                         for example, to play mariokart wii, rename it mario_kart.side.ti.iso (to get the tilt on the first axis and infrared on the 2nd one (ti))
-                        for example, to play mario galaxy, rename it mario_galaxy.ni.iso (got get the nunchuk on the first axis and infrared on the 2nd one (ni))
+                        for example, to play mario galaxy, rename it mario_galaxy.ni.iso (to get the nunchuk on the first axis and infrared on the 2nd one (ni))
                         To use custom textures, put them in /userdata/saves/dolphin-emu/Load/Textures/<game id>.
 
                         For more info: https://wiki.batocera.org/systems:wii
@@ -3066,7 +3065,7 @@ cgenius:
                         Commander Genius is a software piece that interprets the Commander Keen and Cosmos the Cosmic Adventure series.
                         Requirements:
 
-                        You need the original DOS game files in a directory under /userdata/roms/cgenius in order to play on Commander Genius games.
+                        You need the original DOS game files in a directory under /userdata/roms/cgenius in order to play them with Commander Genius.
                         Commander Keen Marooned on Mars and Secret of the Oracle are shareware. They can also be downloaded from Commander Genius.
                         Commander Keen The Earth Explodes and Commander Keen: Keen Must Die! are registered versions which can be purchased from 3D Realms or Apogee.
                         Keen 5 and 6 also need to be purchased.
@@ -3075,7 +3074,7 @@ cgenius:
                         You then need to create a .cgenius filename extension in that folder.
                         i.e. /userdata/roms/cgenius/games/Keen1/Commander Keen 1 - Marooned on Mars.cgenius
                         This will be the file that helps launch the game directly but also should be named to make it easier to scrape.
-                        Note: Some 'mods' can also be downloaded via Commander Genius also.
+                        Note: Some 'mods' can also be downloaded via Commander Genius.
 
 craft:
   name:                 Minecraft Clone
@@ -3161,9 +3160,9 @@ dxx-rebirth:
                         DXX-Rebirth contains engines for both games.
                         Each engine works for its respective game without the data from the other, so players who wish to purchase only one game may do so.
 
-                        Put your Descent data files in /userdata/roms/ports/dxx-rebirth in it's own Descent directory.
+                        Put your Descent data files in /userdata/roms/ports/dxx-rebirth in its own Descent directory.
                         Then within that directory, /userdata/roms/ports/dxx-rebirth/Descent add a blank file Descent.d1x.
-                        That file will launch the game and allow your to scrape game information via EmulationStation.
+                        That file will launch the game and allow you to scrape game information via EmulationStation.
 
                         Do the same for Descent 2 however using a blank file Descent2.d2x in /userdata/roms/ports/dxx-rebirth/Descent2 accordingly.
 
@@ -3241,7 +3240,7 @@ fallout1-ce:
                         Copy the contents of your Fallout folder from your Windows installation to your roms folder:
                         /userdata/roms/fallout1
 
-                        Create a blank file called `Fallout.game` this allows for scrapping & helps launch the game via EmulationStation.
+                        Create a blank file called `Fallout.game` this allows for scraping & helps launch the game via EmulationStation.
 
                         Note: This game currently requires a mouse and keyboard to play.
 
@@ -3268,7 +3267,7 @@ fallout2-ce:
                         Copy the contents of your Fallout 2 folder from your Windows installation to your roms folder:
                         /userdata/roms/fallout2
 
-                        Create a blank file called `Fallout 2.game` this allows for scrapping & helps launch the game via EmulationStation.
+                        Create a blank file called `Fallout 2.game` this allows for scraping & helps launch the game via EmulationStation.
 
                         Note: This game currently requires a mouse and keyboard to play.
 
@@ -3745,8 +3744,8 @@ raze:
                         |__ *.ogg (optional; named shadow02.ogg, etc. or track02.ogg, etc.)
                         |__ duke3d.grp (Duke Nukem 3D)
                         |__ dukedc.grp (Duke Nukem 3D: Duke It Out In D.C Expansion)
-                        |__ nwinter.grp (Duke Nukem 3D: Duke Caribbean: Life's a Beach Expansion)
-                        |__ vacation.grp (Duke Nukem 3D: Nuclear Winter Expansion)
+                        |__ nwinter.grp (Duke Nukem 3D: Nuclear Winter Expansion)
+                        |__ vacation.grp (Duke Nukem 3D: Duke Caribbean: Life's a Beach Expansion)
                         |__ worldtour.zip (Duke Nukem 3D: Twentieth Anniversary World Tour Expansion)
                         |__ /def/*
                         |__ /maps/*
@@ -3754,7 +3753,7 @@ raze:
                         |__ /sound/*
                         |__ /textures/*
                         |__ *.art, *.con, *.dmo
-                        |__ nam.grp (NAM/Naplam)
+                        |__ nam.grp (NAM/Napalm)
                         |__ nam.con
                         |__ ww2gi.con
                         |__ ww2gi.grp (WWII GI/World War II GI)
@@ -3770,7 +3769,7 @@ reminiscence:
   group:                ports
   path:                 /userdata/roms/ports/reminiscence
   comment_en:           |
-                        Copy your flashback game into thos folder
+                        Copy your flashback game into this folder
                         Allowed versions
                         - DOS Demo (disk)
                         - DOS Full version (disk)
@@ -3939,10 +3938,10 @@ theforceengine:
                         The Force Engine (TFE) uses the games files from older LucasArts games like `Dark Forces` & soon `Outlaws` in Batocera.
                         To use TFE in Batocera, you need to do the following:
 
-                        1. Install the game you wish to use with The Force Engine in Windows (Steam or GOG receommended)
+                        1. Install the game you wish to use with The Force Engine in Windows (Steam or GOG recommended)
                         2. In this example, go to your C:\GOG folder and copy the `Star Wars - Dark Forces` folder to your roms/theforceengine folder.
                         3. Create an initial file with a tfe extension, like so: `Star Wars - Dark Forces.tfe`.
-                        4. Update you games list in Batocera EmulationStation and the game should be available under `Ports`.
+                        4. Update your games list in Batocera EmulationStation and the game should be available under `Ports`.
 
                         Mods:
 
@@ -3950,7 +3949,7 @@ theforceengine:
                         The mod files should be in zip format only.
                         To launch directly into your mod, create a file in the roms/theforceengine folder with the .tfe extension.
                         Again choose the name which makes sense, i.e. the mod game / level name.
-                        i.e. `Assasssination at Nar Shaddaa.tfe`
+                        i.e. `Assassination at Nar Shaddaa.tfe`
 
                         Then edit the file with the name of the mod zip file only.
                         i.e. aons_modern.zip
@@ -3988,7 +3987,7 @@ themehospital:
                         Grab a copy of your game or get it on GoG.
                         Copy the extracted folder with their contents from your Theme Hospital install (or use innoextract) into `/userdata/roms/ports/themehospital`
                         Create a corsixth.game file into '/userdata/roms/ports/themehospital/'
-                        If you want to listen to non-Theme-Hospital music or use an remastered version of original soundtracks, create a folder MP3 inside '/userdata/roms/corsixth/' and add your MP3 files.
+                        If you want to listen to non-Theme-Hospital music or use an remastered version of original soundtracks, create a folder MP3 inside '/userdata/roms/ports/themehospital/' and add your MP3 files.
                         If you want to change the names of songs ingame, into MP3 folder make a file called names.txt and write the file name on one row, followed by the desired ingame name on the next row.
 
 traider:
@@ -4003,7 +4002,7 @@ traider:
   comment_en:           |
                         The original Tomb Raider files should go in this rom folder from your previous Windows installation.
                         You can safely remove .exe & .dll files which are not necessary for TR1X to run the game.
-                        We highly recommend your folders are in lowercase to ensure call files are accounted for.
+                        We highly recommend your folders are in lowercase to ensure all files are accounted for.
                         Then create a launcher file with a .croft extension.
                         i.e. Tomb Raider.croft
                         This will allow EmulationStation (ES) to launch the game etc.
@@ -4064,11 +4063,11 @@ vpinball:
   release:              2000
   hardware:             pinball
   comment_en:           |
-                        Visual Pinabll X - Standalone
+                        Visual Pinball X - Standalone
                         -----------------------------
 
                         The current version of Visual Pinball supports version 10 (.vpx extension) tables.
-                        Community based tables for can be downloaded from https://www.vpforums.org
+                        Community-based tables can be downloaded from https://www.vpforums.org
 
                         PinMAME
                         -------
@@ -4096,10 +4095,10 @@ vpinball:
                         Music
                         -----
                         /userdata/system/configs/vpinball/music:            VPinball music directory, put your music here.
-                        or in the same folder as your vpx file in it's own 'music' folder.
+                        or in the same folder as your vpx file in its own 'music' folder.
                         The music folder, should be lowercase - i.e. /userdata/roms/vpinball/Kiss/music
   comment_fr:           |
-                        Visual Pinabll X - Standalone
+                        Visual Pinball X - Standalone
                         -----------------------------
 
                         La version actuelle de Visual Pinball prend en charge les tables de la version 10 (extension .vpx).
@@ -4329,13 +4328,13 @@ quake:
                         `/userdata/roms/ports/quake/rogue` for Mission Pack 2
                         Then create the associated ES launch file.
                         i.e. /userdata/roms/ports/quake/Quake Mission Pack 2 - Dissolution of Eternity.quake
-                        If the mission packs are names accordingly then vkQuake or libretro-tyrquake will use the correct .pak automatically.
+                        If the mission packs are named accordingly then vkQuake or libretro-tyrquake will use the correct .pak automatically.
                         Music
                         -----
                         The original Quake had a great soundtrack by Nine Inch Nails.
                         Unfortunately, the Steam version does not come with the soundtrack files (the 2021 re-release music should work out of the box).
                         The GOG-provided files may need to be converted before they are ready for use.
-                        In general, you'll just need to move a "music" folder to the correct location within your installation (.e.g `/userdata/roms/ports/quake/id1/music`).
+                        In general, you'll just need to move a "music" folder to the correct location within your installation (e.g. `/userdata/roms/ports/quake/id1/music`).
                         Mission Pack 1 soundtrack files go inside "hipnotic/music", and Mission Pack 2 soundtrack files go inside "rogue/music".
                         Because the music files are separate to the .pak files you can use your own soundtrack provided they follow the correct naming conventions.
                         The files are named in the pattern "tracknn". i.e. track02.ogg or track02.mp3 etc
@@ -4377,9 +4376,6 @@ quake2:
                         Note: neither yquake2 nor vkQuake2 support the zip or 7zip extensions.
 
                         The libretro vitaquake2 supported mission pack ROMs are: xatrix, rogue, and zaero.
-                        If you have vkQuake2 the additional `smd` ("Slight Mechanical Destruction") pack is supported.
-                        vkQuake2 also supports the Capture the Flag mod using the `ctf` directory.
-                        Note: vkQuake2 does not support the zip or 7zip extensions.
                         For more info: https://wiki.batocera.org/systems:quake2
   comment_fr: |
                         Trouvez la documentation ici : https://wiki.batocera.org/systems:quake2
@@ -4534,7 +4530,7 @@ beena:
                         Successor to the Sega Pico. Cartridge-based educational console.
 
 cave3rd:
-  name:                 Cave CV1000
+  name:                 Sega Cave CV1000
   manufacturer:         Sega
   release:              2004
   hardware:             arcade
@@ -4544,7 +4540,7 @@ cave3rd:
                         ## CAVE CV1000 IMPORTANT INFO ##
                         ---------------------------------
 
-                        You can now play Sega Cave CV1000 games using Mame or Demul (with WINE).
+                        You can now play Cave CV1000 games using Mame or Demul (with WINE).
                         The emulators are still work in progress for Cave CV1000 games so mileage will vary.
                         Zipped roms should be stored in the appropriate cave3rd directory compatible with MAME 0.284 or later.
 
@@ -4576,7 +4572,7 @@ cave3rd:
                         ------------------
 
                         Note: Keyboard required.
-                        You can access the Service Menu using F4 and then use F2 to navigate with F4 to select.
+                        Press F4 to open the Service Menu, then use F2 to move through it and F4 to select.
 
                         ---------------------
                         Demul Compatible ROMs
@@ -4616,7 +4612,7 @@ cave3rd:
 
                         With both MAME and Demul you should be able to play a good collection of games.
 
-                        Enjoy Sega Cave CV1000 games under Linux!
+                        Enjoy Cave CV1000 games under Linux!
 
 
 dreamcast:
@@ -4780,10 +4776,10 @@ lindbergh:
                         Sega Lindbergh requires good knowledge of rom dumps.
                         We strongly recommend you read the wiki before asking for support.
 
-                        To launch a game, create an file name with the .game extension as suggested below in the location where the rom will execute from.
+                        To launch a game, create a file with the .game extension as suggested below in the location where the rom will execute from.
                         Here are the working games and associated extensions at the time of writing:
 
-                        Game                                Filename               Game ID
+                        Game                                Executable             Launch file
                         ----                              | --------             | -------
                         2 Spicy                           | apacheM.elf          | 2spicy.game
                         After Burner Climax (Export)      | abc                  | abclimax.game
@@ -5051,7 +5047,7 @@ naomi2:
                         ------------
 
                         Note: Keyboard required.
-                        You can access the Service Menu using F4 and then use F2 to navigate with F4 to select.
+                        Press F4 to open the Service Menu, then use F2 to move through it and F4 to select.
 
                         Enjoy Naomi 2 games under Linux!
   comment_br:           |
@@ -5059,7 +5055,7 @@ naomi2:
                         ## NAOMI 2 INFORMAÇÕES IMPORTANTES ##
                         ----------------------------------
 
-                        Agora você pode jogar jogos da Sega Cave CV1000 usando o Demul & Wine.
+                        Agora você pode jogar jogos da Cave CV1000 usando o Demul & Wine.
                         Roms devem ser armazenados apropriadamente no diretório cave3rd .
 
                         --------------------------------
@@ -5216,7 +5212,7 @@ sonicretro:
                         The APK can be extracted the same way. If you're using the Steam version, the Data.rsdk is in the game's folder.
                         The rsdk and videos folder should be in a folder named [Game Name].scd - ie "Sonic CD.scd"
 
-                        For Sonic Mania, you can use the files from the Stream version. Tested with version 1.06.0503
+                        For Sonic Mania, you can use the files from the Steam version. Tested with version 1.06.0503
                         The Data.rsdk should be in a folder named [Game Name].som - ie "Sonic Mania.som"
 
                         For Sonic Nexus, you will need the Data.bin from https://info.sonicretro.org/images/1/19/Nexus2008PC.zip
@@ -5226,8 +5222,8 @@ sonicretro:
                         ---------------------
 
                         Batocera will auto-select the port to use based on the folder's extension - sonic2013/rsdk4 for .son folders, soniccd/rsdk3 for
-                        .scd folders and sonicmania/rsdk5 for .som folders. Selecting the wrong emulator will be ignored as the two versions are not compatible.
-                        The options are slightly different between the two, so you may need to manually select the emulator to change them.
+                        .scd folders and sonicmania/rsdk5 for .som folders. Selecting the wrong emulator will be ignored as the ports are not compatible.
+                        The options are slightly different between the ports, so you may need to manually select the emulator to change them.
 
                         The dev menu option is needed to run mods.
 
@@ -5325,7 +5321,7 @@ zx81:
   release:              1981
   hardware:             computer
   comment_en:           |
-                        To enable your gamepad support, go in retroarch menu with "Hotkey+B", then switch this option:
+                        To enable your gamepad support, open the RetroArch menu with "Hotkey+B", then switch this option:
                         "Settings/Input/Input User 1 Binds/User 1 Device type: Retropad" with "Cursor Joystick"
   comment_fr:           |
                         Pour activer le support du gamepad, veuillez entrer dans le menu Retroarch avec "Hotkey+B", puis modifiez l'option:
@@ -5444,9 +5440,9 @@ ps3:
   hardware:             console
   comment_en:           |
                         You must first load the firmware by running rpcs3-config from menu>f1>Applications then File>Install firmware.
-                        PS3 roms are directories must be renamed to end with .ps3.
+                        PS3 game directories must be renamed to end with .ps3.
                         PSN digital games are installed in rpcs3-config, create a text file ending with .psn that contains the game's ID.
-                        First time you load a game, it takes time (a progress bar is visible). It doesn't happen next times.
+                        The first time you load a game it takes a while (a progress bar is shown). Later launches are faster.
 
                         For more info: https://wiki.batocera.org/systems:ps3
   comment_fr:           |
@@ -5469,7 +5465,7 @@ ps4:
   release:              2013
   hardware:             console
   comment_en:           |
-                        PS4 emulation is very experimental & requires a highly specified x86_64 PC.
+                        PS4 emulation is very experimental & requires a high-end x86_64 PC.
                         Ideally your CPU supports the AVX2 instruction set and your GPU must support Vulkan 1.3 or later.
                         You can see this if your system supports both using System Information via EmulationStation.
 
@@ -5487,7 +5483,7 @@ ps4:
                         Example: /userdata/roms/ps4/Bloodborne.ps4
 
                         This .ps4 extension acts as a launcher entry and allows the game to appear correctly in the frontend.
-                        The games eboot.bin launcher file should be in the root of the directory called .ps4 or alongside the .ps4 file.
+                        The game's eboot.bin launcher file should be in the root of the directory called .ps4 or alongside the .ps4 file.
 
                         For more info: https://wiki.batocera.org/systems:ps4
   comment_fr:           |
@@ -5550,14 +5546,14 @@ psvita:
 
                         Game compatibility is here:
                         https://vita3k.org/compatibility.html?lang=en#
-                        3. You must install a game rom via a maidump package format only for now with the .zip extension. vpk packages do not currently work.
+                        3. You must install a game rom via a MaiDump package format only for now with the .zip extension. vpk packages do not currently work.
                         Again via the File menu install the zip file(s) needed.
-                        This will create the ROM which can be cosen from the list - take note of the Game ID.
+                        This will create the ROM which can be chosen from the list - take note of the Game ID.
                         i.e. PCSE00005
                         4. Now in your /userdata/roms/psvita folder ensure the rom has the Game ID embedded in the zip file between square brackets [].
                         i.e. Street Fighter X Tekken (USA) [PCSE00005].zip
                         Alternatively to save space & because the rom is installed in the psvita config directory you can remove the rom zip files.
-                        Just be sure the replace the file with a .psvita extension alternative.
+                        Just be sure to replace the file with a .psvita extension alternative.
                         i.e. Street Fighter X Tekken (USA) [PCSE00005].psvita
 
                         This will enable Emulation Station to see your installed game & launch it via the ES GUI.
@@ -5628,14 +5624,14 @@ coco:
                         2. Cassette (.cas) files autoload as binary (CLOADM:EXEC)
                         3. Disk (.dsk) files autoload based on basename (eg. ZONX.dsk autoloads as LOADM “ZONX”:EXEC)
                         4. BASIC programs autorun if file basename ends with .bas
-                            3a. ALPHAII.BAS.dsk autoloads using RUN “ALPHAII”
-                            3b. GROVER.bas.cas  autoloads using CLOAD:RUN
+                            4a. ALPHAII.BAS.dsk autoloads using RUN “ALPHAII”
+                            4b. GROVER.bas.cas  autoloads using CLOAD:RUN
                         user definable autoload overrides in: `system/configs/mame/autoload/coco_{cass,flop}_autoload.csv`
                         syntax: <romBasename>;<autoload command> (see comments in .csv files for detailed help & examples)
 
                         --------------------------------------------------------------------------------------------------
 
-                        Xroar requires BASIC and DOS ROMs to be in the /usertdata/bios/xroar folder.
+                        Xroar requires BASIC and DOS ROMs to be in the /userdata/bios/xroar folder.
                         The required rom files can be obtained from here: https://colorcomputerarchive.com/repo/ROMs/XRoar
                         Obtain the roms depending on the Machine Type you choose to use.
                         The default is Tandy CoCo 2B (NTSC,T1)
