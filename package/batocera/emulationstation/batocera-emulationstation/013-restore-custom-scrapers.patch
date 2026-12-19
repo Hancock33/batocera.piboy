@@ -341,13 +341,14 @@ index 2419050..a66de8f 100644
  	if (mediaIdx < 0 || mediaIdx > 2)
  		mediaIdx = 1;
  
--	mFilters = std::make_shared< OptionListComponent<FilterFunc> >(mWindow, _("GAMES TO SCRAPE FOR"), false);
--	mFilters->add(_("ALL"), [](FileData*) -> bool { return true; }, mediaIdx == 0);
 +	bool metadataOnlyScraper = scraper->getSupportedMedias().empty();
-+	mFilters->add(_("ALL"), [](FileData*) -> bool { return true; }, metadataOnlyScraper);
-+	mFilters->add(_("GAMES MISSING ANY MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = false; return scraper->hasMissingMedia(g); }, !metadataOnlyScraper);
- 	mFilters->add(_("GAMES MISSING ANY MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = false; return scraper->hasMissingMedia(g); }, mediaIdx == 1);
- 	mFilters->add(_("GAMES MISSING ALL MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = true; return !scraper->hasAnyMedia(g); }, mediaIdx == 2);
+ 	mFilters = std::make_shared< OptionListComponent<FilterFunc> >(mWindow, _("GAMES TO SCRAPE FOR"), false);
+-	mFilters->add(_("ALL"), [](FileData*) -> bool { return true; }, mediaIdx == 0);
+-	mFilters->add(_("GAMES MISSING ANY MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = false; return scraper->hasMissingMedia(g); }, mediaIdx == 1);
++	mFilters->add(_("ALL"), [](FileData*) -> bool { return true; }, metadataOnlyScraper || mediaIdx == 0);
++	mFilters->add(_("GAMES MISSING ANY MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = false; return scraper->hasMissingMedia(g); }, !metadataOnlyScraper && mediaIdx == 1);
+-	mFilters->add(_("GAMES MISSING ALL MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = true; return !scraper->hasAnyMedia(g); }, mediaIdx == 2);
++	mFilters->add(_("GAMES MISSING ALL MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = true; return !scraper->hasAnyMedia(g); }, !metadataOnlyScraper && mediaIdx == 2);
  	addWithLabel(_("GAMES TO SCRAPE FOR"), mFilters);
 @@ -287,6 +288,18 @@ void GuiScraperStart::loadSettingsPage()
  	addSwitch(_("OVERWRITE DESCRIPTIONS"), "ScrapeDescription", true);
