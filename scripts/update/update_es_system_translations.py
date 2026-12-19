@@ -21,7 +21,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import polib
-from deep_translator import DeeplTranslator, GoogleTranslator, LibreTranslator, MyMemoryTranslator
+import requests
+from deep_translator import GoogleTranslator, LibreTranslator, MyMemoryTranslator
 from deep_translator.exceptions import TooManyRequests
 
 LOCALES_DIR = Path(__file__).resolve().parents[2] / 'package/batocera/emulationstation/batocera-es-system/locales'
@@ -100,6 +101,34 @@ def msgmerge(path: Path, pot: Path) -> None:
     subprocess.run(['msgmerge', '-q', '-s', '-U', '--backup=none', '--no-fuzzy-matching', str(path), str(pot)], check=True)
 
 
+class DeepL:
+    """DeepL API client: deep_translator sends the key as auth_key, which DeepL now rejects."""
+
+    # DeepL wants a region for these targets
+    TARGETS = {'pt': 'PT-PT', 'zh-CN': 'ZH-HANS', 'zh-TW': 'ZH-HANT', 'no': 'NB', 'en': 'EN-GB'}
+
+    def __init__(self, key: str | None, lang: str):
+        if not key:
+            raise SystemExit('deepl needs --api-key or DEEPL_API_KEY')
+        # free keys end in :fx and use a different host
+        host = 'api-free.deepl.com' if key.endswith(':fx') else 'api.deepl.com'
+        self.url = f'https://{host}/v2/translate'
+        self.headers = {'Authorization': f'DeepL-Auth-Key {key}'}
+        self.target = self.TARGETS.get(lang, lang.split('-')[0].upper())
+
+    def translate(self, text: str) -> str:
+        r = requests.post(self.url, headers=self.headers, timeout=30,
+                          json={'text': [text], 'source_lang': 'EN', 'target_lang': self.target})
+        if r.status_code == 403:
+            raise RuntimeError('DeepL rejected the API key (403 unauthorized)')
+        if r.status_code == 429:
+            raise RuntimeError('too many requests')
+        if r.status_code == 456:
+            raise RuntimeError('too many requests: DeepL quota exceeded')
+        r.raise_for_status()
+        return r.json()['translations'][0]['text']
+
+
 def make_translator(engine: str, lang: str, locale: str, api_key: str | None, email: str | None):
     if engine == 'mymemory':
         # MyMemory wants a region, e.g. fr-FR
@@ -107,7 +136,7 @@ def make_translator(engine: str, lang: str, locale: str, api_key: str | None, em
         return MyMemoryTranslator(source='en-GB', target=target, email=email)
     if engine == 'deepl':
         key = api_key or os.environ.get('DEEPL_API_KEY')
-        return DeeplTranslator(api_key=key, source='en', target=lang.split('-')[0], use_free_api=True)
+        return DeepL(key, lang)
     if engine == 'libre':
         key = api_key or os.environ.get('LIBRE_API_KEY')
         return LibreTranslator(source='en', target=lang.split('-')[0], api_key=key)
