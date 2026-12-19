@@ -3,8 +3,8 @@
 
 Requires: pip install polib deep-translator
 
-Engines: google (default, free, rate limited), mymemory (free, ~5000 words a day,
-more with --email), deepl and libre (need --api-key or DEEPL_API_KEY / LIBRE_API_KEY).
+Engines: mymemory (default, free, ~5000 words a day, more with --email), google (free,
+often blocked), deepl and libre (need --api-key or DEEPL_API_KEY / LIBRE_API_KEY).
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ from pathlib import Path
 
 import polib
 from deep_translator import DeeplTranslator, GoogleTranslator, LibreTranslator, MyMemoryTranslator
+from deep_translator.exceptions import TooManyRequests
 
 LOCALES_DIR = Path(__file__).resolve().parents[2] / 'package/batocera/emulationstation/batocera-es-system/locales'
 POT_NAME = 'batocera-es-system.pot'
@@ -124,7 +125,22 @@ def wait_turn() -> None:
         time.sleep(delay)
 
 
-def machine_translate(translator, texts: list[str], locale: str) -> dict[str, str]:
+RATE_LIMIT_HINTS = {
+    'google': 'Google Translate refused the request (rate limited or this IP is blocked); try --engine mymemory',
+    'mymemory': 'MyMemory quota used up or rate limited for this IP; add --email for a higher daily quota, or wait a day',
+    'deepl': 'DeepL quota exceeded (free API: 500k characters a month)',
+    'libre': 'LibreTranslate rate limited; check your API key and plan',
+}
+
+
+def describe_error(exc: Exception, engine: str) -> tuple[str, bool]:
+    """Return a readable message and whether it was a rate limit."""
+    if isinstance(exc, TooManyRequests) or 'too many requests' in str(exc).lower():
+        return RATE_LIMIT_HINTS.get(engine, f'{engine}: too many requests'), True
+    return str(exc), False
+
+
+def machine_translate(translator, texts: list[str], locale: str, engine: str) -> dict[str, str]:
     out: dict[str, str] = {}
     failures = 0
     for n, source in enumerate(texts, 1):
@@ -135,9 +151,9 @@ def machine_translate(translator, texts: list[str], locale: str) -> dict[str, st
                 text = translator.translate(source)
                 break
             except Exception as exc:
-                print(f'{locale}: retry {attempt + 1}: {exc}', file=sys.stderr)
+                message, limited = describe_error(exc, engine)
+                print(f'{locale}: retry {attempt + 1}: {message}', file=sys.stderr)
                 # back off harder when the server says we are rate limited
-                limited = 'too many requests' in str(exc).lower()
                 time.sleep((60 if limited else 10) * (attempt + 1))
         if text is None:
             failures += 1
@@ -219,7 +235,7 @@ def process_locale(path: Path, args: argparse.Namespace, merge: bool, blacklist:
     if args.limit is not None:
         pending = pending[: args.limit]
     translator = make_translator(args.engine, lang, locale, args.api_key, args.email)
-    found = machine_translate(translator, sorted({e.msgid for e in pending}), locale)
+    found = machine_translate(translator, sorted({e.msgid for e in pending}), locale, args.engine)
     translations = {(e.msgctxt, e.msgid): found[e.msgid] for e in pending if e.msgid in found}
     write_translations(path, translations, args.fuzzy)
     print(f'{locale}: translated {len(translations)}, skipped {len(pending) - len(translations)}')
@@ -232,7 +248,7 @@ def main() -> int:
     parser.add_argument('--no-translate', action='store_true', help='only merge the .pot, do not translate')
     parser.add_argument('--fuzzy', action='store_true', help='mark machine translations as fuzzy for review')
     parser.add_argument('--limit', type=int, help='translate at most N strings per locale')
-    parser.add_argument('--engine', choices=['google', 'mymemory', 'deepl', 'libre'], default='google')
+    parser.add_argument('--engine', choices=['google', 'mymemory', 'deepl', 'libre'], default='mymemory')
     parser.add_argument('--api-key', help='API key for deepl or libre')
     parser.add_argument('--email', help='email for a higher MyMemory daily quota')
     parser.add_argument('-j', '--jobs', type=int, default=4, help='locales to process at once (default: 4)')
