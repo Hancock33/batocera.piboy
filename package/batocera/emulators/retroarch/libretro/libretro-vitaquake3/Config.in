@@ -1,0 +1,11 @@
+config BR2_PACKAGE_LIBRETRO_VITAQUAKE3
+	bool "libretro-vitaquake3"
+	depends on BR2_PACKAGE_HAS_LIBGL
+
+	help
+	  A libretro Quake III Arena core based on vitaQuake3.
+
+	  https://github.com/libretro/vitaquake3
+
+comment "LIBRETRO_VITAQUAKE3 needs OpenGL"
+	depends on !BR2_PACKAGE_HAS_LIBGL

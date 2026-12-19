@@ -35,7 +35,7 @@ GROUPS = {
         "libretro-beetle-pcfx", "libretro-beetle-psx", "libretro-beetle-saturn",
         "libretro-beetle-supergrafx", "libretro-beetle-vb", "libretro-beetle-wswan",
         "libretro-blastem", "libretro-bluemsx", "libretro-boom3", "libretro-bsnes",
-        "libretro-bsnes-hd", "libretro-cap32", "libretro-chailove", "libretro-craft",
+        "libretro-bsnes-hd", "libretro-cap32", "libretro-chailove", "libretro-clownmdemu", "libretro-craft",
         "libretro-desmume", "libretro-dinothawr", "libretro-dolphin", "libretro-dosbox-pure",
         "libretro-easyrpg", "libretro-ecwolf", "libretro-emuscv", "libretro-fake08",
         "libretro-fbalpha", "libretro-fbneo", "libretro-fceumm", "libretro-flycast",
@@ -56,7 +56,7 @@ GROUPS = {
         "libretro-superbroswar", "libretro-superflappybirds", "libretro-swanstation",
         "libretro-tgbdual", "libretro-theodore", "libretro-tic80", "libretro-tyrquake",
         "libretro-uae4arm", "libretro-uzem", "libretro-vba-m", "libretro-vecx",
-        "libretro-vemulator", "libretro-vice", "libretro-virtualjaguar", "libretro-vitaquake2",
+        "libretro-vemulator", "libretro-vice", "libretro-virtualjaguar", "libretro-vitaquake2", "libretro-vitaquake3",
         "libretro-wasm4", "libretro-watara", "libretro-xmil", "libretro-xrick",
         "libretro-yabasanshiro", "libretro-zc210"
     ],

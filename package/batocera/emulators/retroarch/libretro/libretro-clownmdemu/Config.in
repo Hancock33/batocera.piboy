@@ -1,0 +1,8 @@
+config BR2_PACKAGE_LIBRETRO_CLOWNMDEMU
+	bool "libretro-clownmdemu"
+
+	help
+	  ClownMDEmu is a Sega Mega Drive / Genesis and Mega CD /
+	  Sega CD emulator written in C.
+
+	  https://github.com/Clownacy/clownmdemu-libretro
