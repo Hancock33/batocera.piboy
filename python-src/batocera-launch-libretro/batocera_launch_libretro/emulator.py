@@ -387,7 +387,12 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             # a link would work, but on fat32, we need to copy
             args.extend(['-e', state_slot])
 
-        return Command(args, {'XDG_CONFIG_HOME': CONFIGS}, stdin_pipe=RETROARCH_COMMANDS)
+        env = {'XDG_CONFIG_HOME': CONFIGS}
+        if self.core == 'nuance':
+            # nuance extracts CHDs to a multi-GB ISO under TMPDIR; /tmp is RAM-backed
+            env['TMPDIR'] = '/userdata/system/.cache'
+
+        return Command(args, env, stdin_pipe=RETROARCH_COMMANDS)
 
     async def get_gfx_backend(self, game_shader: str | None = None) -> str:
         # Start with the selected option
