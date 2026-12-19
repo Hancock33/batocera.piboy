@@ -20,10 +20,10 @@ index a16449415..23ea1f177 100644
      # Views
 diff --git a/es-app/src/scrapers/LibretroThumbnailsScraper.cpp b/es-app/src/scrapers/LibretroThumbnailsScraper.cpp
 new file mode 100644
-index 000000000..ce78745d4
+index 000000000..cf600fb40
 --- /dev/null
 +++ b/es-app/src/scrapers/LibretroThumbnailsScraper.cpp
-@@ -0,0 +1,205 @@
+@@ -0,0 +1,204 @@
 +#include "scrapers/LibretroThumbnailsScraper.h"
 +
 +#include "FileData.h"
@@ -41,7 +41,8 @@ index 000000000..ce78745d4
 +
 +namespace
 +{
-+	const std::string LIBRETRO_THUMBNAILS_URL = "https://thumbnails.libretro.com/";
++	// thumbnails.libretro.com no longer serves files : use the libretro-thumbnails GitHub repositories
++	const std::string LIBRETRO_THUMBNAILS_URL = "https://raw.githubusercontent.com/libretro-thumbnails/";
 +
 +	// Playlist (database) names used by the libretro thumbnail server
 +	const std::map<PlatformId, std::string> libretro_playlist_map
@@ -56,7 +57,7 @@ index 000000000..ce78745d4
 +		{ ATARI_2600, "Atari - 2600" },
 +		{ ATARI_5200, "Atari - 5200" },
 +		{ ATARI_7800, "Atari - 7800" },
-+		{ ATARI_800, "Atari - 8-bit" },
++		{ ATARI_800, "Atari - 8-bit Family" },
 +		{ ATARI_JAGUAR, "Atari - Jaguar" },
 +		{ ATARI_LYNX, "Atari - Lynx" },
 +		{ ATARI_ST, "Atari - ST" },
@@ -69,7 +70,6 @@ index 000000000..ce78745d4
 +		{ EMERSON_ARCADIA_2001, "Emerson - Arcadia 2001" },
 +		{ FAMICOM_DISK_SYSTEM, "Nintendo - Family Computer Disk System" },
 +		{ FUNTECH_SUPER_A_CAN, "Funtech - Super Acan" },
-+		{ GAMATE, "Bit Corporation - Gamate" },
 +		{ GAME_BOY, "Nintendo - Game Boy" },
 +		{ GAME_BOY_ADVANCE, "Nintendo - Game Boy Advance" },
 +		{ GAME_BOY_COLOR, "Nintendo - Game Boy Color" },
@@ -89,7 +89,6 @@ index 000000000..ce78745d4
 +		{ NINTENDO_GAMECUBE, "Nintendo - GameCube" },
 +		{ NINTENDO_VIRTUAL_BOY, "Nintendo - Virtual Boy" },
 +		{ NINTENDO_WII, "Nintendo - Wii" },
-+		{ NOKIA_NGAGE, "Nokia - N-Gage" },
 +		{ PC_98, "NEC - PC-98" },
 +		{ PCFX, "NEC - PC-FX" },
 +		{ PHILIPS_CDI, "Philips - CD-i" },
@@ -117,7 +116,6 @@ index 000000000..ce78745d4
 +		{ TIGER_GAMECOM, "Tiger - Game.com" },
 +		{ TURBOGRAFX_16, "NEC - PC Engine - TurboGrafx 16" },
 +		{ TURBOGRAFX_CD, "NEC - PC Engine CD - TurboGrafx-CD" },
-+		{ UZEBOX, "Uzebox" },
 +		{ VECTREX, "GCE - Vectrex" },
 +		{ VIC20, "Commodore - VIC-20" },
 +		{ VIDEOPAC_ODYSSEY2, "Magnavox - Odyssey2" },
@@ -146,7 +144,7 @@ index 000000000..ce78745d4
 +		return "";
 +	}
 +
-+	// The thumbnail server replaces these characters with '_' in file names
++	// libretro replaces these characters with '_' in file names
 +	std::string getThumbnailFileName(const std::string& name)
 +	{
 +		std::string ret = name;
@@ -174,7 +172,8 @@ index 000000000..ce78745d4
 +	if (name.empty())
 +		return;
 +
-+	auto baseUrl = LIBRETRO_THUMBNAILS_URL + HttpReq::urlEncode(playlist) + "/";
++	// Repository names are the playlist names with spaces replaced by underscores
++	auto baseUrl = LIBRETRO_THUMBNAILS_URL + HttpReq::urlEncode(Utils::String::replace(playlist, " ", "_")) + "/HEAD/";
 +	requests.push(std::unique_ptr<ScraperRequest>(new LibretroThumbnailsRequest(results, params, baseUrl, getThumbnailFileName(name))));
 +}
 +
