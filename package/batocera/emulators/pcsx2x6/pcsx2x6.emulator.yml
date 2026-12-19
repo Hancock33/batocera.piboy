@@ -25,7 +25,7 @@ cores:
       pcsx2x6_shaderset:
         submenu: RENDERING
         prompt: SHADER SET
-        description:
+        description: Apply a PCSX2 post-processing shader to the image.
         choices:
           scanlines: 1
           diagonal filter: 2
@@ -287,7 +287,7 @@ cores:
         group: CONTROLS
         submenu: LIGHT GUNS
         prompt: SHOW LIGHT GUN CROSSHAIRS
-        description:
+        description: Show an on-screen crosshair for light gun games.
         choices:
           "Off": 0
           "On": 1
