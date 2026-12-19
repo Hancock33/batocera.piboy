@@ -79,7 +79,7 @@ Emulators|[cemu](https://github.com/cemu-project/Cemu.git)|2a7f632d26fb1e3d02a07
 Emulators|[clk](https://github.com/TomHarte/CLK)|2026-12-17|Dec 17, 2026
 Emulators|[common-shaders](http://github.com/libretro/common-shaders)|9c0d839a19651dffc9898da7673574a20fb39415|Apr 11, 2026
 Emulators|[demul]()|demul_251220|Dec 11, 2025 (v0.7 BUILD 251220)
-Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|db3ccc3366c6c00c3cfdfc73b2411d49ac11ab74|Dec 19, 2026
+Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|2a1bcd932f370a4f315ea4599426a4bc6c4a5661|Dec 19, 2026
 Emulators|[dosbox-staging](http://github.com/dosbox-staging/dosbox-staging)|v0.83.1|Oct 31, 2026
 Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.12.01-osfree|Dec 01, 2026
 Emulators|[dosbox](http://github.com/duganchen/dosbox)|e6b88ad03202d1f74e329f54f213d3b070bd6202|Jan 11, 2020
@@ -109,7 +109,7 @@ Emulators|[libretro-beetle-ngp](http://github.com/libretro/beetle-ngp-libretro)|
 Emulators|[libretro-beetle-pce-fast](http://github.com/libretro/beetle-pce-fast-libretro)|2e08e70fdb558ad865b738d48ffab5b03c4716e7|Nov 27, 2026
 Emulators|[libretro-beetle-pce](http://github.com/libretro/beetle-pce-libretro)|974fe085a9842be2069afc95beaf469a90e9ae44|Nov 22, 2026
 Emulators|[libretro-beetle-pcfx](http://github.com/libretro/beetle-pcfx-libretro)|c1650bad5fbdcc3c3ccd45e29e3983e1ccf16cff|Sept 04, 2026
-Emulators|[libretro-beetle-psx](http://github.com/libretro/beetle-psx-libretro)|998112473c8b3b4ba9eef4298e3e10c7833db642|Dec 19, 2026
+Emulators|[libretro-beetle-psx](http://github.com/libretro/beetle-psx-libretro)|5d5ac05b86cf8286e3e9d411c9521fc0ecd7e6b9|Dec 19, 2026
 Emulators|[libretro-beetle-saturn](http://github.com/libretro/beetle-saturn-libretro)|0094b49fc0c01acb6d6636506559ed6c7378ae1f|Dec 17, 2026
 Emulators|[libretro-beetle-supergrafx](http://github.com/libretro/beetle-supergrafx-libretro)|9c11dcd213a79d57d2c86313971631af801f2cdc|Oct 06, 2026
 Emulators|[libretro-beetle-vb](http://github.com/libretro/beetle-vb-libretro)|3d8052cfee21bf3987545edc684c37f150155d4f|Dec 03, 2026
@@ -122,12 +122,12 @@ Emulators|[libretro-boom3](http://github.com/libretro/boom3)|3e85f7177229c021513
 Emulators|[libretro-bsnes-hd](http://github.com/DerKoun/bsnes-hd)|fc26b25ea236f0f877f0265d2a2c37dfd93dfde9|Dec 05, 2025
 Emulators|[libretro-bsnes-jg](http://github.com/libretro/bsnes-jg)|85a51c2c92b404cc104767e4fec15f8c19abc16d|Dec 17, 2026
 Emulators|[libretro-bsnes](http://github.com/libretro/bsnes-libretro)|f9344df74b3a6de49996cd4841038443ef595502|Nov 25, 2026
-Emulators|[libretro-cannonball](http://github.com/libretro/cannonball)|bd35caef6e4d12013f0e694301537e3f17765815|Dec 15, 2026
+Emulators|[libretro-cannonball](http://github.com/libretro/cannonball)|2e3aa8b7cc447e803be93b2222eacdfacd4e5ddc|Dec 19, 2026
 Emulators|[libretro-cap32](http://github.com/libretro/libretro-cap32)|53ad3c3757fb8a7db1e77188248414be21ae20a0|Dec 09, 2026
 Emulators|[libretro-chailove](https://github.com/libretro/libretro-chailove.git)|1d11e7ef2d65c45923d72f6a97be667d9589e674|Dec 19, 2026
 Emulators|[libretro-clownmdemu](https://github.com/Clownacy/clownmdemu-libretro.git)|a4e557c73258e890fd94542d88c6249d8d98ed75|Dec 05, 2026
 Emulators|[libretro-colortvgame](http://github.com/d-cglt/color-tv-game-simulator)|4720d2ae8f4dc381a2bd4d6ce0402c68873058fc|Dec 03, 2026
-Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|93f0b2ea66d1a1ea335c18d6009245958cc3e4a0|Dec 16, 2026
+Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|c1bf9485d397bf1c0ccc1f1980614880e521be0e|Dec 19, 2026
 Emulators|[libretro-craft](http://github.com/libretro/Craft)|f30e7b4b1d1406c750a504583adf0cc88449a699|Sept 20, 2026
 Emulators|[libretro-desmume](http://github.com/libretro/desmume)|95b4d798731caa809125b6c3c11d17cc332ff6ef|Sept 20, 2026
 Emulators|[libretro-dice](http://github.com/mittonk/dice-libretro)|b557d861eb9502799b865a98d794fb81da10ba17|Oct 30, 2026
@@ -241,7 +241,7 @@ Emulators|[libretro-uae4arm](http://github.com/chips-fr/uae4arm-rpi)|fc1cb90afd6
 Emulators|[libretro-uzdoom](https://github.com/cscd98/UZDoom-libretro.git)|a1b4c5f09288a30881d88c592e6f1b6263c581e1|Dec 01, 2026
 Emulators|[libretro-uzem](http://github.com/libretro/libretro-uzem)|d991ee94547c8294abc1c4cb73d63116aa58b5bc|Aug 23, 2026
 Emulators|[libretro-vaporspec](https://github.com/minkcv/vm.git)|11f63848a592644722ea1240b4b96785db9b009f|Aug 15, 2026
-Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|1c6e75cd051a3acd38a2e4ed6db1bc5a46a72172|Dec 19, 2026
+Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|0ebac16ba6f6d40075ad68c4c29d830ff745c74d|Dec 19, 2026
 Emulators|[libretro-vecx](http://github.com/libretro/libretro-vecx)|dccff5402a16d1ea7c112095a8e42632bf149506|Oct 17, 2026
 Emulators|[libretro-vemulator](http://github.com/libretro/vemulator-libretro)|27a062f6ae532e5028e4fb54f523cc689e78146a|Aug 23, 2026
 Emulators|[libretro-vice](http://github.com/sonninnos/libretro-vice)|cd72607de795d70fee50b77b8ada053c7847ef55|Dec 14, 2026
@@ -281,9 +281,9 @@ Emulators|[pcsx2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6.git)|v0.3.2|De
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0.1|Dec 16, 2026
 Emulators|[redream](https://redream.io/download)|1.5.0-1240-gc41f7f2|Aug 31, 2026
 Emulators|[retroarch-assets](http://github.com/libretro/retroarch-assets)|dd61d066d981ee34a7dc9ca56d98b78dcaa30855|Dec 16, 2026
-Emulators|[retroarch](http://github.com/libretro/RetroArch)|a69488123b987472b9e8aa30fd00aed2a28c1dbf|Dec 19, 2026
+Emulators|[retroarch](http://github.com/libretro/RetroArch)|a48d31fd8791187546f8a704945e5ab5d3cd6e41|Dec 19, 2026
 Emulators|[retrocrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC/releases)|20260927|Sept 27, 2026
-Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|253dc1f6cf3abf9269ea14320e115e5a4e3a852f|Dec 17, 2026
+Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|ffbb3493f8d33e1fbabec40182d5292a3cdc69ef|Dec 19, 2026
 Emulators|[ryujinx](https://git.ryujinx.app/projects/Kenji-NX.git)|6bc917e3ab567f81980b3318fa04a627b2369c05|Dec 05, 2026
 Emulators|[shadps4](https://github.com/shadps4-emu/shadPS4.git)|v.0.21.0|Oct 30, 2026
 Emulators|[simcoupe](http://github.com/simonowen/simcoupe)|1f966036543991c05022ce4f95cfbfbb0014b187|Aug 30, 2026
@@ -298,7 +298,7 @@ Emulators|[x16emu](http://github.com/X16Community/x16-emulator)|r49|Nov 19, 2025
 Emulators|[xbased](http://github.com/crazyriddler/xbased)|v1.3.10|Dec 18, 2026
 Emulators|[xemu-chihiro](https://github.com/Tovarichtch/xemu.git)|e66fe47cdaa781966ffd9a7112200ade04c1a531|Oct 03, 2026
 Emulators|[xemu](https://github.com/xemu-project/xemu.git)|v0.8.141|Nov 26, 2026
-Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|baad925ec3e78190706a619a85450dbe2cfc646d|Dec 19, 2026
+Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|9613628c4904365b9ba50ab50b3bdd591c5d902d|Dec 19, 2026
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
 Emulators|[yabasanshiro](https://github.com/Hancock33/yabause.git)|bdbede9fca8ca77693f2e1c51c61d3511282585f|May 21, 2024
 Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.3|Dec 14, 2026
@@ -355,7 +355,7 @@ Gpu|[mali-G610](http://github.com/JeffyCN/mirrors)|e7a4fc70448ca2f66b3df50cabe52
 Gpu|[mali-mp400-gbm](http://github.com/caesar-github/libmali)|8f46cc7b9777975f40323b0971f3483fa2aefcd3|Aug 16, 2022
 Gpu|[nv-codec-headers](https://github.com/FFmpeg/nv-codec-headers)|n13.1.15.0|Jul 14, 2026
 Gpu|[nvidia-open-driver](https://us.download.nvidia.com/XFree86/Linux-x86)|620.85.02|Nov 14, 2026
-Gpu|[nvidia580-legacy-driver](https://download.nvidia.com/XFree86/Linux-x86)|580.196.07|Oct 07, 2026
+Gpu|[nvidia580-legacy-driver](https://download.nvidia.com/XFree86/Linux-x86)|580.196.11|Nov 14, 2026
 Gpu|[rockchip-mpp](http://github.com/rockchip-linux/mpp)|1.1.0|Aug 11, 2026
 Gpu|[rockchip-rga](http://github.com/JeffyCN/mirrors)|57a1067a246c71fa6c9a355d1668884fda155dd5|Dec 23, 2025
 Gpu|[shaderc](http://github.com/google/shaderc)|v2026.5|Dec 03, 2026
@@ -505,9 +505,9 @@ Ports|[srb2](http://github.com/STJr/SRB2)|SRB2_release_2.2.15|Jan 26, 2025
 Ports|[srb2kart](http://github.com/STJr/Kart-Public)|44b4a6852858eebba5f9f50da2ac9f4b2889ad1a|Mar 31, 2024
 Ports|[stalker](https://github.com/OpenXRay/xray-16.git)|e973013044fd9afcfa4eb214a811988d14b71a0d|Nov 23, 2026
 Ports|[stk](https://github.com/supertuxkart/stk-code/releases)|1.5|Oct 20, 2025
-Ports|[stuntcar](http://github.com/ptitSeb/stuntcarremake)|f5357ff0e5de9df707096589ca3e78a00c26b1dd|Dec 19, 2026
+Ports|[stuntcar](http://github.com/ptitSeb/stuntcarremake)|bceb480a15231fdce4ab5e07d3ab886dc021bae6|Dec 19, 2026
 Ports|[supertux2](https://github.com/SuperTux/supertux.git)|12c499b8bdc5bb6158f819d61e2db105f82a4b08|Dec 18, 2026
-Ports|[taradino](http://github.com/fabiangreffrath/taradino)|88ddf7b67c1f30b7dbc76458aef61bd56d7abb01|Dec 19, 2026
+Ports|[taradino](http://github.com/fabiangreffrath/taradino)|2e0c9b330eac115161f517523e9745015651449d|Dec 19, 2026
 Ports|[tekwar](https://github.com/jonof/jftekwar.git)|20260603|Jun 01, 2026
 Ports|[theforceengine](http://github.com/TheForceEngine/TheForceEngine)|v.1.30.000|Nov 03, 2026
 Ports|[trx](http://github.com/LostArtefacts/TRX)|trx-1.12|Nov 02, 2026
@@ -562,7 +562,7 @@ Utils|[clevis](http://github.com/latchset/clevis)|c2bbb0c856ec5956f0d4bc54ecaa24
 Utils|[evmapy](http://github.com/kempniu/evmapy)|bd65338c236cd30b4f2d7835733ea5d6b108b75d|Jul 09, 2015
 Utils|[evsieve](http://github.com/KarsMulder/evsieve)|22e8354465312b64ed002c1eec92da0bede74ae3|Aug 22, 2026
 Utils|[fake-hwclock](https://git.einval.com/git/fake-hwclock.git)|v0.15|Jul 12, 2026
-Utils|[fastfetch](http://github.com/fastfetch-cli/fastfetch)|2.73.0|Dec 18, 2026
+Utils|[fastfetch](http://github.com/fastfetch-cli/fastfetch)|2.73.1|Dec 19, 2026
 Utils|[fdupes](http://github.com/adrianlopezroche/fdupes)|v2.5.2|Dec 11, 2026
 Utils|[flatpak](https://github.com/flatpak/flatpak/releases)|1.19.4|Nov 24, 2026
 Utils|[gamescope](https://github.com/ValveSoftware/gamescope)|3.17.3|Dec 18, 2026
@@ -588,7 +588,7 @@ Utils|[ryzen-smu](http://github.com/amkillam/ryzen_smu)|d2983668300dd2a598e5a7dc
 Utils|[ryzenadj](http://github.com/FlyGoat/RyzenAdj)|v0.19.0|May 13, 2026
 Utils|[shadps4-qtlauncher](https://github.com/shadps4-emu/shadps4-qtlauncher.git)|77f474e451028bb06db0e8e27f8a570e2ee58b4c|Dec 12, 2026
 Utils|[switchres](http://github.com/antonioginer/switchres)|v2.2.2|Mar 19, 2026
-Utils|[syncthing](http://github.com/syncthing/syncthing)|v2.2.0|Dec 08, 2026
+Utils|[syncthing](http://github.com/syncthing/syncthing)|v2.2.1-rc.1|Dec 19, 2026
 Utils|[touchegg](http://github.com/JoseExposito/touchegg)|2.0.18|May 24, 2025
 Utils|[tvtextviewer](https://github.com/lethal-guitar/TvTextViewer.git)|2e961201e2d5fa73be8b5f82977038f3fd22dbba|Jun 28, 2026
 Utils|[unclutter](https://github.com/batocera-linux/unclutter-xfixes/archive/refs/tags)|v1.5-batocera|Aug 13, 2019

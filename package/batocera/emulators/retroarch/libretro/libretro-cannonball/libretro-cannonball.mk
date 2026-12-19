@@ -3,8 +3,8 @@
 # libretro-cannonball
 #
 ################################################################################
-# Version: Commits on Dec 15, 2026
-LIBRETRO_CANNONBALL_VERSION = bd35caef6e4d12013f0e694301537e3f17765815
+# Version: Commits on Dec 19, 2026
+LIBRETRO_CANNONBALL_VERSION = 2e3aa8b7cc447e803be93b2222eacdfacd4e5ddc
 LIBRETRO_CANNONBALL_SITE = $(call github,libretro,cannonball,$(LIBRETRO_CANNONBALL_VERSION))
 LIBRETRO_CANNONBALL_LICENSE = Cannonball (non-commercial)
 LIBRETRO_CANNONBALL_LICENSE_FILES = docs/license.txt
