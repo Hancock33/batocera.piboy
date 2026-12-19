@@ -3,8 +3,8 @@
 # catacombgl
 #
 ################################################################################
-# Version: Commits on Dec 14, 2026
-CATACOMBGL_VERSION = 8b70ada0be3cca55d10ed1318df11ec827b24bd2
+# Version: Commits on Dec 19, 2026
+CATACOMBGL_VERSION = dab275f61b36c83850c013715fc1cc07f936de3c
 CATACOMBGL_SITE = $(call github,ArnoAnsems,CatacombGL,$(CATACOMBGL_VERSION))
 CATACOMBGL_LICENSE = GPL-3.0
 CATACOMBGL_LICENSE_FILES = COPYING.txt
