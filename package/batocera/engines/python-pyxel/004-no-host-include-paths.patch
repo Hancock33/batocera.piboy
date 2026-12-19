@@ -1,0 +1,19 @@
+diff --git a/crates/pyxel-core/build.rs b/crates/pyxel-core/build.rs
+--- a/crates/pyxel-core/build.rs
++++ b/crates/pyxel-core/build.rs
+@@ -216,15 +216,6 @@
+
+             include_flags.push(format!("-I{sdl2_include_flag}/.."));
+             include_flags.push(format!("-I{sdl2_include_flag}"));
+-        } else {
+-            for path in [
+-                "/usr/local/include/SDL2",
+-                "/usr/include/SDL2",
+-                "/usr/local/include",
+-                "/usr/include",
+-            ] {
+-                include_flags.push(format!("-I{path}"));
+-            }
+         }
+
+         include_flags
