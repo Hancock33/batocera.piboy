@@ -3,8 +3,8 @@
 # libretro-anybor
 #
 ################################################################################
-# Version: Commits on Dec 17, 2026
-LIBRETRO_ANYBOR_VERSION = feff88be956ff3e0a816929c95c137319486d154
+# Version: Commits on Dec 19, 2026
+LIBRETRO_ANYBOR_VERSION = 23c7a20e97cb2de1dde1ebf2e1f3d930aa4630cc
 LIBRETRO_ANYBOR_SITE = $(call github,retrodiv,AnyBOR-libretro,$(LIBRETRO_ANYBOR_VERSION))
 # multiple, see https://github.com/retrodiv/AnyBOR-libretro/tree/main/LICENSES
 # OpenBOR 3400 and 3741 retain their no-sale terms; see LICENSES.md.

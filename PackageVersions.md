@@ -65,12 +65,12 @@ Controllers|[xpi_gamecon_rpi](http://github.com/hancock33/piboycontrols)|f30cea1
 Core|[batocera-controller-overlays](http://github.com/hancock33/batocera-controller-overlays)|448f87fc0ec9825df13c1e0d4721b741aa5c32aa|Feb 12, 2026
 Core|[batocera-notice](http://github.com/batocera-linux/batocera-notice)|d8877e6282868d30e1c2d70c28ec1d1e2491d5b7|Mar 17, 2026
 Core|[batocera-settings](http://github.com/batocera-linux/mini_settings)|0.0.6|Oct 21, 2026
-Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|519ec5be44f394818f1e4f928f675e3a08466ec7|Dec 19, 2026
+Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|63ea2d9a9cb6b0240d5e16b2e628f74af8b2b4cc|Dec 19, 2026
 Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|73710e940bfd86c0e97d7c5dd070ad7cfbec9cfe|Dec 18, 2026
 Emulators|[amiberry-lite](http://github.com/BlitterStudio/amiberry-lite)|v5.9.7|Nov 28, 2026
 Emulators|[amiberry](http://github.com/BlitterStudio/amiberry)|v8.6.0|Dec 18, 2026
 Emulators|[applewin](https://github.com/audetto/AppleWin.git)|b218caa6e7fb941d51a92280d26487cf91e9c5cd|Dec 17, 2026
-Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|29bfb8da0056fae02b13af42952aaeb7c6d59a13|Dec 10, 2026
+Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|4adeb1f435a40474991caf0e175ff4d25f2cc437|Dec 19, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|3.0.4|Dec 18, 2026
 Emulators|[azahar](https://github.com/azahar-emu/azahar.git)|2128.0-alpha1|Dec 15, 2026
 Emulators|[batocera-bezel](http://github.com/batocera-linux/batocera-bezel)|96c8f8650ff8c8d324c611621643751c1226de68|Sept 25, 2026
@@ -98,7 +98,7 @@ Emulators|[keisho](https://github.com/Keisho-Emu/Keisho.git)|v0.9.64|Nov 27, 202
 Emulators|[libretro-2048](http://github.com/libretro/libretro-2048)|39333f7b13dc4daea7c151d9c38d22b961246343|Aug 19, 2026
 Emulators|[libretro-81](http://github.com/libretro/81-libretro)|23d3c04f6b0ad608a70a6a958aa2164952a35444|Dec 14, 2026
 Emulators|[libretro-amiberry](https://github.com/BlitterStudio/amiberry.git)|v8.6.0|Dec 18, 2026
-Emulators|[libretro-anybor](http://github.com/retrodiv/AnyBOR-libretro)|feff88be956ff3e0a816929c95c137319486d154|Dec 17, 2026
+Emulators|[libretro-anybor](http://github.com/retrodiv/AnyBOR-libretro)|23c7a20e97cb2de1dde1ebf2e1f3d930aa4630cc|Dec 19, 2026
 Emulators|[libretro-anygm](http://github.com/retrodiv/AnyGM-libretro)|959649bd1849c39c3641c5d04da9272629785818|Nov 28, 2026
 Emulators|[libretro-arduous](https://github.com/libretro/arduous.git)|831b83e67ad46e8c86b8165649ff81bc6fc6c157|Sept 20, 2026
 Emulators|[libretro-armsx2](https://github.com/ARMSX2/ARMSX2.git)|3.0.4|Dec 18, 2026
@@ -109,7 +109,7 @@ Emulators|[libretro-beetle-ngp](http://github.com/libretro/beetle-ngp-libretro)|
 Emulators|[libretro-beetle-pce-fast](http://github.com/libretro/beetle-pce-fast-libretro)|2e08e70fdb558ad865b738d48ffab5b03c4716e7|Nov 27, 2026
 Emulators|[libretro-beetle-pce](http://github.com/libretro/beetle-pce-libretro)|974fe085a9842be2069afc95beaf469a90e9ae44|Nov 22, 2026
 Emulators|[libretro-beetle-pcfx](http://github.com/libretro/beetle-pcfx-libretro)|c1650bad5fbdcc3c3ccd45e29e3983e1ccf16cff|Sept 04, 2026
-Emulators|[libretro-beetle-psx](http://github.com/libretro/beetle-psx-libretro)|ebbd8291e6c54761a4c7cb4fa0b134969dbc73b2|Dec 19, 2026
+Emulators|[libretro-beetle-psx](http://github.com/libretro/beetle-psx-libretro)|6f0446a0e73645462a07237b0c1668e48c4ea8fc|Dec 19, 2026
 Emulators|[libretro-beetle-saturn](http://github.com/libretro/beetle-saturn-libretro)|0094b49fc0c01acb6d6636506559ed6c7378ae1f|Dec 17, 2026
 Emulators|[libretro-beetle-supergrafx](http://github.com/libretro/beetle-supergrafx-libretro)|9c11dcd213a79d57d2c86313971631af801f2cdc|Oct 06, 2026
 Emulators|[libretro-beetle-vb](http://github.com/libretro/beetle-vb-libretro)|3d8052cfee21bf3987545edc684c37f150155d4f|Dec 03, 2026
@@ -200,7 +200,7 @@ Emulators|[libretro-opera](http://github.com/libretro/opera-libretro)|ad9d717a44
 Emulators|[libretro-p2000t](http://github.com/p2000t/M2000)|dd0e04b12526e79ffd4dec27ba8969f36a627e9d|Oct 31, 2026
 Emulators|[libretro-panda3ds](https://github.com/wheremyfoodat/Panda3DS.git)|0e9550ec072e9236edb883349f97b96d60a24822|Dec 11, 2026
 Emulators|[libretro-parallel-dc](http://github.com/libretro/parallel-dc)|af8f31fbb6a55af579447054630ffd94af854cb5|Dec 15, 2026
-Emulators|[libretro-parallel-gx1](https://github.com/libretro/parallel-gx1.git)|694f9c5b1ebc1fc92205cf883da1832a9167ea78|Dec 16, 2026
+Emulators|[libretro-parallel-gx1](https://github.com/libretro/parallel-gx1.git)|4b3289ee1085b04f27a3c04c3a9a9604046f8423|Dec 19, 2026
 Emulators|[libretro-parallel-n64](http://github.com/libretro/parallel-n64)|df52ac47ba39cc9708ce493cd046950d8a51c886|Dec 10, 2026
 Emulators|[libretro-pc88](http://github.com/libretro/quasi88-libretro)|f1a4c794db12206c8b399e95b3a4285ca3a05443|Dec 14, 2026
 Emulators|[libretro-pc98](http://github.com/AZO234/NP2kai)|5939e0c6d5985c4c08fc70f289a83290e5d3e6f7|Sept 05, 2026
@@ -212,7 +212,7 @@ Emulators|[libretro-pokemini](http://github.com/libretro/PokeMini)|132111b763435
 Emulators|[libretro-ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0.1|Dec 16, 2026
 Emulators|[libretro-prboom](http://github.com/libretro/libretro-prboom)|ab781e69a8bdb1e8b086df960b09a786f69850f1|Nov 22, 2026
 Emulators|[libretro-prosystem](http://github.com/libretro/prosystem-libretro)|8a88014287c7a01cd568067e5a557d0a2b2a051f|Aug 22, 2026
-Emulators|[libretro-ps2](https://github.com/libretro/parallel-ps2.git)|7bc4ad66710d95c3e3a69e2685f31790cfdedb44|Dec 18, 2026
+Emulators|[libretro-ps2](https://github.com/libretro/parallel-ps2.git)|44efb726e946862ca8823ca1a601851618a4d16f|Dec 19, 2026
 Emulators|[libretro-puae](http://github.com/sonninnos/libretro-uae)|cf9ae8b26fdb9a8c81f49cb4cc2345df9e758c53|Dec 14, 2026
 Emulators|[libretro-puae2021](http://github.com/sonninnos/libretro-uae)|7cb57adb4b83f7d00c02c34f84a400afd4d0613e|Dec 14, 2026
 Emulators|[libretro-px68k](http://github.com/libretro/px68k-libretro)|d61c37ba7d744137642d0f871fd2296ac3337527|Dec 09, 2026
@@ -226,7 +226,7 @@ Emulators|[libretro-skyemu](http://github.com/skylersaleh/SkyEmu)|e339dc73ef72f2
 Emulators|[libretro-smsplus-gx](http://github.com/libretro/smsplus-gx)|ebb3fe198834b655162aed6a58cba270ff3de508|Nov 23, 2026
 Emulators|[libretro-snes9x-next](http://github.com/libretro/snes9x2010)|7ed573616f6d2048634d9408d73b201fe51c0cb7|Dec 13, 2026
 Emulators|[libretro-snes9x](http://github.com/libretro/snes9x)|af870e0e46e02c64818d02db221040cc06d4aafc|Dec 13, 2026
-Emulators|[libretro-stella](http://github.com/stella-emu/stella)|64e84f89105bc86486ad4cab4039222b254e776d|Dec 19, 2026
+Emulators|[libretro-stella](http://github.com/stella-emu/stella)|468e023a89525269cd02492943a7f829b25290c2|Dec 19, 2026
 Emulators|[libretro-supafaust](http://github.com/libretro/supafaust)|642d1d1b6684aa7e306a02a89885f3f5456a5157|Aug 23, 2026
 Emulators|[libretro-superbroswar](https://github.com/libretro/superbroswar-libretro.git)|7f94e03163e1641ecd2a5703eb9ca7e1312b5e8d|Sept 01, 2026
 Emulators|[libretro-superflappybirds](http://github.com/IgniparousTempest/libretro-superflappybirds)|a104153aa1fef9751d0acd68a81c09988c44832b|Nov 26, 2026
@@ -276,14 +276,14 @@ Emulators|[odin](http://github.com/Tovarichtch/Odin)|v0.1.2|Dec 03, 2026
 Emulators|[opencdi](http://github.com/sigsantilio/opencdi)|v0.4.6|Dec 18, 2026
 Emulators|[openmsx](http://github.com/openMSX/openMSX)|RELEASE_22_0|Oct 28, 2026
 Emulators|[openraven](http://github.com/wuzzy450/OpenRaven)|v1.1.5|Dec 09, 2026
-Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.241|Dec 18, 2026
+Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.243|Dec 19, 2026
 Emulators|[pcsx2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6.git)|v0.3.2|Dec 14, 2026
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0.1|Dec 16, 2026
 Emulators|[redream](https://redream.io/download)|1.5.0-1240-gc41f7f2|Aug 31, 2026
 Emulators|[retroarch-assets](http://github.com/libretro/retroarch-assets)|dd61d066d981ee34a7dc9ca56d98b78dcaa30855|Dec 16, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|087e1b25d2229ac8c49b5065ac6c1be4cf776552|Dec 19, 2026
 Emulators|[retrocrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC/releases)|20260927|Sept 27, 2026
-Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|ffbb3493f8d33e1fbabec40182d5292a3cdc69ef|Dec 19, 2026
+Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|c2eb645911513ecfacdb97c0cdf04a190b27d289|Dec 19, 2026
 Emulators|[ryujinx](https://git.ryujinx.app/projects/Kenji-NX.git)|6bc917e3ab567f81980b3318fa04a627b2369c05|Dec 05, 2026
 Emulators|[shadps4](https://github.com/shadps4-emu/shadPS4.git)|v.0.21.0|Oct 30, 2026
 Emulators|[simcoupe](http://github.com/simonowen/simcoupe)|1f966036543991c05022ce4f95cfbfbb0014b187|Aug 30, 2026
@@ -298,7 +298,7 @@ Emulators|[x16emu](http://github.com/X16Community/x16-emulator)|r49|Nov 19, 2025
 Emulators|[xbased](http://github.com/crazyriddler/xbased)|v1.3.10|Dec 18, 2026
 Emulators|[xemu-chihiro](https://github.com/Tovarichtch/xemu.git)|e66fe47cdaa781966ffd9a7112200ade04c1a531|Oct 03, 2026
 Emulators|[xemu](https://github.com/xemu-project/xemu.git)|v0.8.141|Nov 26, 2026
-Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|5a1d56c8ec38e42ed4881b644b3ea3968f2e1be7|Dec 19, 2026
+Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|8f8d7a3c70a388715e58161fdddbc98f921d0b8a|Dec 19, 2026
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
 Emulators|[yabasanshiro](https://github.com/Hancock33/yabause.git)|bdbede9fca8ca77693f2e1c51c61d3511282585f|May 21, 2024
 Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.3|Dec 14, 2026
@@ -322,8 +322,8 @@ Engines|[libvni](http://github.com/PPUC/libvni)|c878f7dbfd9e9cec33bcbf0e896f1188
 Engines|[libwinevbs](http://github.com/vpinball/libwinevbs)|47d6341ecb9e6e78ee0a8bdfa22b253a111a4345|Nov 28, 2026
 Engines|[libzedmd](http://github.com/PPUC/libzedmd)|v0.12.0|Nov 24, 2026
 Engines|[lightspark](http://github.com/lightspark/lightspark)|51ae44d0946e9229b1c19d688c754900d5d40aea|Dec 13, 2026
-Engines|[moonlight-embedded](https://github.com/moonlight-stream/moonlight-embedded.git)|82f8071bbb0ec0e0f6fe05274e08d273516d6959|Dec 15, 2026
-Engines|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|ba46d3fb4d3b13bc1a71ddbb81951aba7ff9625e|Dec 19, 2026
+Engines|[moonlight-embedded](https://github.com/moonlight-stream/moonlight-embedded.git)|62a9252adfc06688bb556d2cf5e7b8c12798daba|Dec 19, 2026
+Engines|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|8869464285a773fa087c94b413410c868a16e1e3|Dec 19, 2026
 Engines|[openxr-sdk](http://github.com/KhronosGroup/OpenXR-SDK-Source)|release-1.1.65|Oct 16, 2026
 Engines|[python-pygame2](http://github.com/pygame-community/pygame-ce)|2.5.8|Aug 09, 2026
 Engines|[python-pyxel](http://github.com/kitao/pyxel)|v3.0.8|Dec 16, 2026
@@ -333,7 +333,7 @@ Engines|[sockpp](http://github.com/fpagliughi/sockpp)|v1.0.0|Dec 17, 2023
 Engines|[solarus-engine](http://gitlab.com/solarus-games/solarus)|v2.1.4|Sept 08, 2026
 Engines|[thextech](https://github.com/TheXTech/TheXTech)|v1.7.4.3|Dec 13, 2026
 Engines|[tic80](https://github.com/nesbox/TIC-80.git)|3f80fb39cdb07e1d4d71ec631edae0b6dc94dd21|Dec 13, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|e3770438211c6ee8ba7c80177fd52b4b298cfbcf|Dec 19, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|c36dd0480e4d424788fe2541d277b2290c147404|Dec 19, 2026
 Firmwares|[alllinuxfirmwares](https://www.kernel.org/pub/linux/kernel/firmware)|20261124|Nov 24, 2026
 Firmwares|[broadcom-bt-firmware](https://github.com/winterheart/broadcom-bt-firmware.git)|v12.0.1.1105_p5|Jul 29, 2026
 Firmwares|[extralinuxfirmwares](http://github.com/batocera-linux/extralinuxfirmwares)|e9c1d95f2d707ddd7bb0ef9e4711914de3cb60c2|May 10, 2024
@@ -460,7 +460,7 @@ Ports|[eoc](http://github.com/dhewm/dhewm3-sdk)|d97448a28c6234e060dd75a158b4357f
 Ports|[etlegacy](https://github.com/etlegacy/etlegacy.git)|3d04da06a2dafe9865073f6302afb6180f6d2e60|Dec 03, 2026
 Ports|[f2bgl](http://github.com/cyxx/f2bgl)|0b84f41c7cc13a41f5a1832549485b814a52070d|Oct 18, 2020
 Ports|[fallout1-ce](http://github.com/alexbatalov/fallout1-ce)|0609bcfd0ec40ff0571d0f57fab2821eb461dc8b|Jan 15, 2025
-Ports|[fallout2-ce](http://github.com/fallout2-ce/fallout2-ce)|6605c4491fd87bba48048eee06720c2f2ba184df|Dec 19, 2026
+Ports|[fallout2-ce](http://github.com/fallout2-ce/fallout2-ce)|ca02463903164f69b35dbc443d6b19f1afd716fe|Dec 19, 2026
 Ports|[fitz](http://github.com/dhewm/dhewm3-sdk)|81ca7a947a3a4996094be25a3be2f3a25a62c34b|Jun 07, 2026
 Ports|[freedroid](http://github.com/ReinhardPrix/FreedroidClassic)|d031e4ed4c8a7d50c8d86ef07a1c303811c902f1|Nov 14, 2026
 Ports|[grimm](http://github.com/dhewm/dhewm3-sdk)|34cb764c9e618c3073ed645ac71666559334bb17|Jun 07, 2026
@@ -476,7 +476,7 @@ Ports|[iortcw](http://github.com/iortcw/iortcw)|438e7d413b5f7277187c35b032eb0ef9
 Ports|[jazz2-native](http://github.com/deathkiller/jazz2-native)|5077eeaaa04c77e159a96491a3a0e4466139df1e|Dec 19, 2026
 Ports|[nblood](http://github.com/NBlood/NBlood)|r14397|Dec 12, 2026
 Ports|[nukem2](https://github.com/lethal-guitar/RigelEngine.git)|30afeff8f0b105eac77ee0a2fbd54b06e1a49b60|Sept 28, 2026
-Ports|[omf2097](http://github.com/omf2097/openomf)|270f84cd9e309d9d8d04a826570c19ea6e27f040|Dec 18, 2026
+Ports|[omf2097](http://github.com/omf2097/openomf)|f77792a96d8b7db119b6d867a9a2f4b6034d0163|Dec 19, 2026
 Ports|[openclaw](http://github.com/pjasicek/OpenClaw)|5ee5740ca98377c76b13b50c84f610b0066a4717|Jul 13, 2022
 Ports|[opengoal](http://github.com/open-goal/jak-project)|v0.3.9|Oct 15, 2026
 Ports|[openjazz](http://github.com/AlisterT/openjazz)|a1626f4edd4a7af72c54103021790c56d8ecfced|Sept 01, 2026
@@ -503,7 +503,7 @@ Ports|[sonicnexus](http://github.com/RSDKModding/RSDKv2-Decompilation)|cc4111061
 Ports|[spacecadetpinball](http://github.com/k4zmu2a/SpaceCadetPinball)|cb9b7b886244a27773f66b0b19fdc2998392565e|Aug 21, 2024
 Ports|[srb2](http://github.com/STJr/SRB2)|SRB2_release_2.2.15|Jan 26, 2025
 Ports|[srb2kart](http://github.com/STJr/Kart-Public)|44b4a6852858eebba5f9f50da2ac9f4b2889ad1a|Mar 31, 2024
-Ports|[stalker](https://github.com/OpenXRay/xray-16.git)|e973013044fd9afcfa4eb214a811988d14b71a0d|Nov 23, 2026
+Ports|[stalker](https://github.com/OpenXRay/xray-16.git)|6ed63c076168a0763c57822ff9ed9982554be636|Dec 19, 2026
 Ports|[stk](https://github.com/supertuxkart/stk-code/releases)|1.5|Oct 20, 2025
 Ports|[stuntcar](http://github.com/ptitSeb/stuntcarremake)|bceb480a15231fdce4ab5e07d3ab886dc021bae6|Dec 19, 2026
 Ports|[supertux2](https://github.com/SuperTux/supertux.git)|12c499b8bdc5bb6158f819d61e2db105f82a4b08|Dec 18, 2026
@@ -522,7 +522,7 @@ Ports|[xbox-xcloud-client](https://github.com/unknownskl/greenlight/releases)|v2
 Ports|[yquake2-rogue](http://github.com/yquake2/rogue)|73e9a8e7c2eec677c650ef03e699d9f3d8fbbdba|Dec 18, 2026
 Ports|[yquake2-xatrix](http://github.com/yquake2/xatrix)|cbf72eaf9ac123633836581cb645d55f664013ec|Dec 18, 2026
 Ports|[yquake2-zaero](http://github.com/yquake2/zaero)|57062e62fef6e7aeebb470ba0e104d48c73d530c|Nov 11, 2026
-Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|7ca41d69f46c20da2d0a8a335639b61ddb3a3664|Dec 18, 2026
+Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|1a3de871d77c575be5006ac0c373f123f5df1104|Dec 19, 2026
 Python|[pysdl2](http://github.com/py-sdl/py-sdl2)|0.9.17|Dec 30, 2024
 Python|[python-adafruit-blinka](https://files.pythonhosted.org/packages/a8/a0/a8f402d155e3748988a0fa5c9d58306a9096b4e9e791df93b1a83a57ea88)|10.5.0|Dec 18, 2026
 Python|[python-adafruit-circuitpython-busdevice](https://files.pythonhosted.org/packages/40/c0/f789bfc16d2e7eed23171f264b961ceb25314ba92d733be5bd47a4ecb23e)|5.2.17|Apr 23, 2026
