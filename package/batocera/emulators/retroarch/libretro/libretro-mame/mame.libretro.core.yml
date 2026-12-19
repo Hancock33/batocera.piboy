@@ -661,6 +661,13 @@ systems:
         choices:
           Don't Use (Default): none
           Philips CD-i CD-ROMs: cdi
+      cdi_view:
+        group: ADVANCED OPTIONS
+        prompt: SCREEN LAYOUT
+        description: Show the CD-i player's front-panel LCD next to the game.
+        choices:
+          Standard (Default): standard
+          Main Screen + LCD: lcd
       pergamecfg:
         group: ADVANCED OPTIONS
         prompt: CUSTOM GAME CONFIG

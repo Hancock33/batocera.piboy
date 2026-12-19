@@ -264,7 +264,14 @@ class MAMEControllers(MAMEBase):
                 system_control_config.remove_system_elements('video')
                 system_video = system_control_config.add_system_element('video')
                 system_control_config.create_child_element(
-                    system_video, 'target', index='0', view='Main Screen Standard (4:3)'
+                    system_video,
+                    'target',
+                    index='0',
+                    view=(
+                        'Main Screen + LCD'
+                        if self.config.get_str('cdi_view', 'standard') == 'lcd'
+                        else 'Main Screen Standard (4:3)'
+                    ),
                 )
 
             # If using BBC keyboard controls, enable keyboard to gamepad
