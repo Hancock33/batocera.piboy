@@ -7,25 +7,14 @@
 IKEMEN_VERSION = v1.0.0
 IKEMEN_SITE = $(call github,ikemen-engine,Ikemen-GO,$(IKEMEN_VERSION))
 IKEMEN_LICENSE = MIT
-IKEMEN_DEPENDENCIES = libglfw libgtk3 libxmp mesa3d openal
+IKEMEN_LICENSE_FILES = LICENCE.txt
+IKEMEN_DEPENDENCIES = ffmpeg host-pkgconf libgtk3 libxmp mesa3d sdl2
 IKEMEN_EMULATOR_INFO = ikemen.emulator.yml
 
-# ikemen's own Go settings, applied on top of Buildroot's target Go env
-IKEMEN_GO_ENV = \
-	GOMODCACHE="$(@D)" \
-	GOFLAGS="-modcacherw" \
-	CGO_ENABLED=0 \
-	GOEXPERIMENT=arenas \
-	BUILD_FFMPEG=no
-define IKEMEN_BUILD_CMDS
-	$(HOST_GO_TARGET_ENV) $(IKEMEN_GO_ENV) $(MAKE) -C $(@D) -f Makefile Ikemen_GO_Linux
-endef
-
-define IKEMEN_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 $(@D)/Ikemen_GO_Linux $(TARGET_DIR)/usr/bin/ikemen
-	# evmapy
-	$(INSTALL) -D -m 0644 $(IKEMEN_PKGDIR)/ikemen.keys $(TARGET_DIR)/usr/share/evmapy/ikemen.keys
-endef
+IKEMEN_BUILD_TARGETS = src
+IKEMEN_BIN_NAME = ikemen
+IKEMEN_GO_ENV = GOEXPERIMENT=arenas
+IKEMEN_LDFLAGS = -X main.Version=$(IKEMEN_VERSION)
 
 $(eval $(golang-package))
 $(eval $(emulator-info-package))

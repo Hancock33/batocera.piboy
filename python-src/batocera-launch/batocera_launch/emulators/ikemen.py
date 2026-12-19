@@ -20,72 +20,28 @@
 
 from __future__ import annotations
 
-import json
-from typing import TYPE_CHECKING, Final, TypedDict
+from typing import TYPE_CHECKING, Final
 
+from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_launch import Command, Emulator, HotkeysContext
+from batocera_launch import Command, Controller, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
     from pathlib import Path
 
+# option: (Ikemen key, engine default)
+_VIDEO_OPTIONS: Final = {
+    'ikemen_vsync': ('VSync', '1'),
+    'ikemen_keep_aspect': ('KeepAspect', '1'),
+    'ikemen_scaling': ('WindowScaleMode', '1'),
+}
 
-class _PadConfig(TypedDict):
-    Joystick: int
-    Buttons: list[str]
-
-
-_UNUSED_BUTTONS: Final = ['Not used'] * 14
-
-_KEY_MAPPING: Final[list[_PadConfig]] = [
-    {
-        'Joystick': -1,
-        'Buttons': [
-            'UP',
-            'DOWN',
-            'LEFT',
-            'RIGHT',
-            'a',
-            's',
-            'd',
-            'z',
-            'x',
-            'c',
-            'RETURN',
-            'f',
-            'v',
-            'q',
-        ],
-    },
-    {
-        'Joystick': -1,
-        'Buttons': [
-            'KP_8',
-            'KP_5',
-            'KP_4',
-            'KP_6',
-            'p',
-            'LBRACKET',
-            'RBRACKET',
-            'SEMICOLON',
-            'QUOTE',
-            'BACKSLASH',
-            'SLASH',
-            'o',
-            'l',
-            'PERIOD',
-        ],
-    },
-    {'Joystick': -1, 'Buttons': list(_UNUSED_BUTTONS)},
-    {'Joystick': -1, 'Buttons': list(_UNUSED_BUTTONS)},
-]
-
-_JOY_MAPPING: Final[list[_PadConfig]] = [
-    {'Joystick': 0, 'Buttons': list(_UNUSED_BUTTONS)},
-    {'Joystick': 1, 'Buttons': list(_UNUSED_BUTTONS)},
-    {'Joystick': 2, 'Buttons': list(_UNUSED_BUTTONS)},
-    {'Joystick': 3, 'Buttons': list(_UNUSED_BUTTONS)},
-]
+_FIGHT_RATIOS: Final = {
+    'stage': (-1, -1),
+    'screen': (0, 0),
+    '4:3': (4, 3),
+    '16:9': (16, 9),
+}
 
 
 @cached_dataclass
@@ -103,26 +59,46 @@ class Ikemen(Emulator):
     def execution_path(self) -> Path | None:
         return self.rom
 
+    @property
+    def config_path(self) -> Path:
+        return self.rom / 'save' / 'config.ini'
+
+    def read_config(self) -> CaseSensitiveConfigParser:
+        config = CaseSensitiveConfigParser(interpolation=None, strict=False)
+        config.read(self.config_path)
+        return config
+
+    @cached_property
+    def in_game_ratio(self) -> float:
+        config = self.read_config()
+        if config.get('Video', 'KeepAspect', fallback='1') == '0':
+            return self.resolution.width / self.resolution.height
+        # unset sizes fall back to the engine defaults
+        return config.getint('Video', 'GameWidth', fallback=1280) / config.getint('Video', 'GameHeight', fallback=720)
+
     async def configure(self) -> Command:
-        config_path = self.rom / 'save' / 'config.json'
-        config_path.parent.mkdir(parents=True, exist_ok=True)
+        self.config_path.parent.mkdir(parents=True, exist_ok=True)
+        config = self.read_config()
 
-        try:
-            conf: dict[str, object] = json.loads(config_path.read_text())
-        except OSError, json.JSONDecodeError:
-            conf = {}
-
-        # Joystick configuration seems completely broken in 0.98.2 Linux
-        # so let's force keyboard and use a pad2key
-        conf['KeyConfig'] = _KEY_MAPPING
-        conf['JoystickConfig'] = _JOY_MAPPING
-        conf['Fullscreen'] = True
+        if not config.has_section('Video'):
+            config.add_section('Video')
+        config.set('Video', 'Fullscreen', '1')
         # the multisampled framebuffer is incomplete with Mesa and leaves a black screen
-        conf['MSAA'] = False
+        config.set('Video', 'MSAA', '0')
+        for option, (key, default) in _VIDEO_OPTIONS.items():
+            config.set('Video', key, str(self.config.get(option, default)))
+        fight_width, fight_height = _FIGHT_RATIOS.get(self.config.get_str('ikemen_fight_ratio', 'stage'), (-1, -1))
+        config.set('Video', 'FightAspectWidth', str(fight_width))
+        config.set('Video', 'FightAspectHeight', str(fight_height))
 
-        config_path.write_text(json.dumps(conf, indent=2))
+        for player in range(1, 5):
+            section = f'Joystick_P{player}'
+            if not config.has_section(section):
+                config.add_section(section)
+            pad = Controller.find_player_number(self.controllers, player)
+            config.set(section, 'Joystick', str(pad.index if pad is not None else -1))
 
-        return Command(
-            ['/usr/bin/ikemen'],
-            env={'MESA_GL_VERSION_OVERRIDE': '2.1'},
-        )
+        with self.config_path.open('w') as fp:
+            config.write(fp)
+
+        return Command(['/usr/bin/ikemen'])

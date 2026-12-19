@@ -31,6 +31,13 @@ else
 AMIBERRY_CONF_OPTS += -DUSE_FFMPEG=OFF
 endif
 
+ifeq ($(BR2_PACKAGE_LIBOPENSSL),y)
+AMIBERRY_DEPENDENCIES += openssl
+AMIBERRY_CONF_OPTS += -DUSE_ZZ9000_CRYPTO=ON
+else
+AMIBERRY_CONF_OPTS += -DUSE_ZZ9000_CRYPTO=OFF
+endif
+
 define AMIBERRY_INSTALL_TARGET_CMDS
 	# install binary
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/amiberry $(TARGET_DIR)/usr/bin/amiberry

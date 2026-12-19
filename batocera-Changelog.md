@@ -8,6 +8,8 @@
 - Orange Pi 4A (T527) moves from the vendor 5.15 kernel to mainline Linux 7.3.5 with mainline U-Boot
 - Anbernic H700 handhelds now have just two images, one per memory type (LPDDR4 and LPDDR3)
   You will have to manually set the device type if not upgrading from a previous version
+- Ikemen GO moves to v1.0.0, games made for older versions need its external, data and font folders
+  Copy them from the v1.0.0 release into each game folder, controllers now work without pad-to-keyboard
 ### Hardware
 - Initial support for the Anbernic RG 47G1
 - Initial support for the Anbernic RG DDS
@@ -42,6 +44,7 @@
 - GXVK option for Windows games (3dfx Glide rendered with Vulkan). Also offered in GTA2 with D7VK on
 - Half-Life 1: Counter-Strike 1.6 support
 - Handheld LED battery mode: the joystick LEDs show the battery level, with levels, colours and effects set in EmulationStation, and LED colour presets
+- Ikemen GO options for VSync, stretch to screen, scaling filter and match aspect ratio
 - Install Batocera to the internal Android storage from the install menu
 - Internet radio, Plex and Jellyfin as EmulationStation music sources, with the option to keep the music playing in games at its own volume
 - Keisho Model 3 emulation, with surround sound and cabinet outputs options
@@ -99,6 +102,7 @@
 - Hotkeys stopped working for the rest of a game when a controller dropped out again while reconnecting
 - House of the Dead 4 reloaded on every shot with evdev pads, and the Special edition could not restart after game over
 - HyperX Clutch Gladiate and Tanto controllers had no driver
+- Ikemen GO opened minimised on Wayland and needed Alt-Tab to show the game
 - Intel Arc and Meteor Lake graphics failed to initialise the GSC proxy
 - Keisho lost keyboard and hotkey input on Wayland when SDL_VIDEODRIVER=x11 was forced
 - Kodi black screen on 10-bit videos, with hardware decoding now used on Raspberry Pi, Allwinner H700, Rockchip mainline and Amlogic devices
@@ -147,6 +151,7 @@
 - UZDoom wrote no log file and failed to start on GLES-only GPUs (PowerVR)
 - Visual Pinball on Wayland (labwc): the playfield lost keyboard and controller focus to the backglass and needed alt-tab, and the score view was not placed on the third screen
 - Wayland (labwc): a second screen was not placed beside the first unless a display position was set
+- Wayland (labwc): the HDR and VRR options were unavailable with NVIDIA cards
 - Wayland (labwc): the resolution limit was lost when a screen dropped and came back
 - Wayland (labwc): the screen layout was lost when a screen came up late
 - Wayland (labwc): with several screens, EmulationStation and the Visual Pinball windows were offset or shrunk on their screen when the mouse pointer was on another smaller screen
@@ -188,27 +193,29 @@
 - Wi-Fi power saving is turned off to ensure the most stable connection at all times
 - Xemu menu only opens with the hotkey
 ### Updated
-- Amiberry to v8.5.0
+- Amiberry to v8.6.0
 - AnyBOR to v0.3.0 with 34 more engine profiles and automatic vertical CRT orientation
 - AppleWin to Nov 8, 2026 build
-- Armsx2 to 2.9.5
-- Azahar to 2126.2
+- Armsx2 to 3.0.4
+- Azahar to 2127.1.1
 - CatacombGL to Nov 29, 2026 build
 - CDogs to 2.5.0
 - Cemu to Nov 13, 2026 build
+- CLK to 2026-12-17
 - Commander Genius to v3.6.4
 - CorsixTH to v0.70.3
 - Dolphin-Emu to Nov 19, 2026 build
 - DOSBox Staging to v0.83.1
-- DOSBox-X to 2026.10.01
+- DOSBox-X to 2026.12.01
 - DXX-Rebirth (Descent 1 & 2) to Nov 24, 2026 build
 - ECWolf to Nov 8, 2026 build
 - EDuke32 / Fury to Nov 26, 2026 build
 - ETLegacy to v2.86.2
 - GameTankEmulator to Nov 19, 2026 build
+- Ikemen GO to v1.0.0
 - IOQuake3 to Nov 4, 2026 build
 - Jazz2 to 3.9.0
-- Keisho (formerly SM2-Emu) to v0.9.63
+- Keisho (formerly SM2-Emu) to v0.9.64
 - Libretro-Arduous to Sep 20, 2026 build
 - Libretro-Atari800 to Nov 28, 2026 build
 - Libretro-Beetle-PCE to Nov 22, 2026 build
@@ -284,11 +291,13 @@
 - OpenJK to Dec 1, 2026 build
 - OpenMSX to Release 22
 - OpenTyrian to v2.1.20260913
-- PCSX2 to 2.9.185
+- PCSX2 to 2.9.241
+- PCSX2x6 to v0.3.0
 - PPSSPP to v2.0.1
-- Python Pyxel to v3.0.3
+- Python Pyxel to v3.0.8
 - Raze to Nov 1, 2026 build
 - RPCS3 to v0.0.44
+- Ruffle to 19th of December 2026 nightly build
 - ScummVM to v2026.4.0
 - ShadPS4 to v.0.21.0
 - Snes9x to Sep 24, 2026 build
@@ -302,10 +311,10 @@
 - VKQuake to 1.37.0
 - vkQuake2 to 1.5.10
 - Xash3D-FWGS (Half-Life engine + Counter-Strike 1.6 client + HLSDK mobile_hacks/dmc/opfor) to Dec 3, 2026 build
-- Xemu to v0.8.140
-- Xenia Canary to Nov 19, 2026 build
-- Xenia Edge to 20261204.4
-- Ymir to v0.4.1
+- Xemu to v0.8.141
+- Xenia Canary to Dec 18, 2026 build
+- Xenia Edge to 20261219.0
+- Ymir to v0.4.3
 ### System
 - Allwinner H700 device kernel updated to 7.3.5
 - ALSA library to 1.2.16.1 and utilities to 1.2.16
@@ -327,7 +336,7 @@
 - libchdr (Nov 28, 2026), for reading CHD disk images
 - LLVM to 23.1.6
 - Mesa3D to 26.3.2
-- Nvidia 580 Legacy driver to 580.196.07
+- Nvidia 580 Legacy driver to 580.196.11
 - Nvidia Open Production driver to 620.85.02
 - Picom to v13
 - PipeWire to 1.6.6
@@ -343,7 +352,7 @@
 - Rockchip RK3562 device kernel updated to 7.3.5
 - Rockchip RK3568 device kernel updated to 7.3.7
 - Rockchip RK3588 mainline kernel updated to 7.3.5
-- Rust to 1.99.1
+- Rust to 1.100.1
 - SDL3 to 3.4.20
 - Sound Open Firmware to 2026.09.2
 - Steam Deck DSP to 1.04-1

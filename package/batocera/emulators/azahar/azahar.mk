@@ -8,7 +8,7 @@ AZAHAR_VERSION = 2128.0-alpha1
 AZAHAR_SITE = https://github.com/azahar-emu/azahar.git
 AZAHAR_SITE_METHOD = git
 AZAHAR_GIT_SUBMODULES = YES
-AZAHAR_LICENSE = GPL-2.0
+AZAHAR_LICENSE = GPL-3.0+
 AZAHAR_DEPENDENCIES += boost cubeb fdk-aac ffmpeg fmt openal sdl2
 
 AZAHAR_SUPPORTS_IN_SOURCE_BUILD = NO

@@ -443,8 +443,6 @@ igs:
 ikemen:
   emulator: ikemen
   core:     ikemen
-  options:
-    videomode: max-720x480
 imame4all:
   emulator: libretro
   core:     imame4all

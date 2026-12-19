@@ -27,7 +27,6 @@ BATOCERA_SCRIPTS_BIN = \
 	batocera-events \
 	batocera-format \
 	batocera-gameforce \
-	batocera-ikemen \
 	batocera-info \
 	batocera-install \
 	batocera-keyboard \
