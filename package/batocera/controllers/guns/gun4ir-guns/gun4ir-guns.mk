@@ -3,7 +3,7 @@
 # gun4ir-guns
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 GUN4IR_GUNS_VERSION = 1
 GUN4IR_GUNS_SOURCE =
 GUN4IR_GUNS_LICENSE = GPL

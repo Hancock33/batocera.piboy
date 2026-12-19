@@ -3,7 +3,7 @@
 # aimtrak-guns
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 AIMTRAK_GUNS_VERSION = 1
 AIMTRAK_GUNS_SOURCE =
 AIMTRAK_GUNS_LICENSE = GPL

@@ -3,7 +3,7 @@
 # batocera-test
 #
 ################################################################################
-
+# Version: Commits on Jul 03, 2022
 BATOCERA_TEST_VERSION = 1
 BATOCERA_TEST_SOURCE =
 BATOCERA_TEST_LICENSE = GPL

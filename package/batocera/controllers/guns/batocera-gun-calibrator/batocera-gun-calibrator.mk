@@ -3,7 +3,7 @@
 # batocera-gun-calibrator
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 BATOCERA_GUN_CALIBRATOR_VERSION = 1
 BATOCERA_GUN_CALIBRATOR_SOURCE =
 BATOCERA_GUN_CALIBRATOR_LICENSE = GPL

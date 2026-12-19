@@ -3,7 +3,7 @@
 # batocera-audio
 #
 ################################################################################
-
+# Version: Commits on May 17, 2026
 BATOCERA_AUDIO_VERSION = 6.11
 BATOCERA_AUDIO_SOURCE =
 BATOCERA_AUDIO_LICENSE = GPL

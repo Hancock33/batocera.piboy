@@ -3,7 +3,7 @@
 # duckstation-common
 #
 ################################################################################
-
+# Version: Commits on Feb 02, 2026
 DUCKSTATION_COMMON_VERSION = 1.0.0
 DUCKSTATION_COMMON_SOURCE =
 DUCKSTATION_COMMON_LICENSE = LGPL-3.0+

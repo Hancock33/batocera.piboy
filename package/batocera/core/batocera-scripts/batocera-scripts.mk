@@ -3,7 +3,7 @@
 # batocera-scripts
 #
 ################################################################################
-
+# Version: Commits on Jul 26, 2026
 BATOCERA_SCRIPTS_VERSION = 4.3
 BATOCERA_SCRIPTS_SOURCE =
 BATOCERA_SCRIPTS_LICENSE = GPL

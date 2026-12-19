@@ -3,7 +3,7 @@
 # retroshooter-guns
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 RETROSHOOTER_GUNS_VERSION = 1
 RETROSHOOTER_GUNS_SOURCE =
 RETROSHOOTER_GUNS_LICENSE = GPL

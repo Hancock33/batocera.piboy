@@ -3,6 +3,7 @@
 # batocera-controlcenter
 #
 ################################################################################
+# Version: Commits on Nov 24, 2026
 BATOCERA_CONTROLCENTER_VERSION = 2.0
 BATOCERA_CONTROLCENTER_SOURCE =
 BATOCERA_CONTROLCENTER_LICENSE = GPL-3.0

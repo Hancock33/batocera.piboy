@@ -3,7 +3,7 @@
 # batocera-triggerhappy
 #
 ################################################################################
-
+# Version: Commits on Aug 10, 2025
 BATOCERA_TRIGGERHAPPY_VERSION = 1.2
 BATOCERA_TRIGGERHAPPY_SOURCE =
 BATOCERA_TRIGGERHAPPY_LICENSE = GPL

@@ -3,7 +3,7 @@
 # anbernic-gpio-pad
 #
 ################################################################################
-
+# Version: Commits on Sep 26, 2026
 ANBERNIC_GPIO_PAD_VERSION = 1.5
 ANBERNIC_GPIO_PAD_SOURCE =
 ANBERNIC_GPIO_PAD_LICENSE = GPL

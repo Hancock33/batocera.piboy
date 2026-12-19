@@ -3,7 +3,7 @@
 # rpigpioswitch
 #
 ################################################################################
-
+# Version: Commits on May 22, 2026
 RPIGPIOSWITCH_VERSION = 3.4
 RPIGPIOSWITCH_SOURCE =
 RPIGPIOSWITCH_LICENSE = LGPL-3.0+

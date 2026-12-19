@@ -3,7 +3,7 @@
 # batocera-shaders
 #
 ################################################################################
-
+# Version: Commits on May 14, 2019
 BATOCERA_SHADERS_VERSION = 1.0
 BATOCERA_SHADERS_SOURCE =
 BATOCERA_SHADERS_LICENSE = LGPL-3.0+

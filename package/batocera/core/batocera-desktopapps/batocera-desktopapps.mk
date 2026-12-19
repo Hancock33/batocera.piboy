@@ -3,7 +3,7 @@
 # batocera-desktopapps
 #
 ################################################################################
-
+# Version: Commits on Jul 20, 2026
 BATOCERA_DESKTOPAPPS_VERSION = 1.3
 BATOCERA_DESKTOPAPPS_SOURCE =
 BATOCERA_DESKTOPAPPS_LICENSE = LGPL-3.0+

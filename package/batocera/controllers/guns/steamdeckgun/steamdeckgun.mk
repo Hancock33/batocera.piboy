@@ -3,7 +3,7 @@
 # steamdeckgun
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 STEAMDECKGUN_VERSION = 1.0
 STEAMDECKGUN_SOURCE =
 STEAMDECKGUN_LICENSE = GPL

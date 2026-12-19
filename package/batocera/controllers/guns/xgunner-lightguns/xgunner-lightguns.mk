@@ -3,7 +3,7 @@
 # xgunner-lightguns
 #
 ################################################################################
-
+# Version: Commits on Jan 30, 2025
 XGUNNER_LIGHTGUNS_VERSION = 1
 XGUNNER_LIGHTGUNS_SOURCE =
 XGUNNER_LIGHTGUNS_LICENSE = GPL

@@ -3,7 +3,7 @@
 # batocera-nvidia
 #
 ################################################################################
-
+# Version: Commits on Dec 21, 2025
 BATOCERA_NVIDIA_VERSION = 1.5
 BATOCERA_NVIDIA_SOURCE =
 BATOCERA_NVIDIA_LICENSE = LGPL-3.0+

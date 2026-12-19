@@ -3,7 +3,7 @@
 # wiimote-3rdparty
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 WIIMOTE_3RDPARTY_VERSION = 1
 WIIMOTE_3RDPARTY_SOURCE =
 WIIMOTE_3RDPARTY_LICENSE = GPL

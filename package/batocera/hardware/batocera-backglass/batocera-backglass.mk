@@ -3,7 +3,7 @@
 # batocera-backglass
 #
 ################################################################################
-
+# Version: Commits on Aug 01, 2026
 BATOCERA_BACKGLASS_VERSION = 1.0
 BATOCERA_BACKGLASS_SOURCE =
 BATOCERA_BACKGLASS_LICENSE = GPL

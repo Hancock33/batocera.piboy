@@ -3,7 +3,7 @@
 # batocera-system
 #
 ################################################################################
-
+# Version: Commits on Oct 29, 2026
 BATOCERA_SYSTEM_SOURCE =
 BATOCERA_SYSTEM_ID_VERSION = $(shell date "+%y.%m")
 

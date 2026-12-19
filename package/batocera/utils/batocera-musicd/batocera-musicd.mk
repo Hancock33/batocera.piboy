@@ -3,6 +3,7 @@
 # batocera-musicd
 #
 ################################################################################
+# Version: Commits on Dec 05, 2026
 BATOCERA_MUSICD_VERSION = 1.0
 BATOCERA_MUSICD_SOURCE =
 BATOCERA_MUSICD_LICENSE = GPL-3.0

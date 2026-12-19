@@ -3,7 +3,7 @@
 # fusion-lightguns
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 FUSION_LIGHTGUNS_VERSION = 1
 FUSION_LIGHTGUNS_SOURCE =
 FUSION_LIGHTGUNS_LICENSE = GPL

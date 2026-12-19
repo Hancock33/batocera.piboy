@@ -3,7 +3,7 @@
 # samco-guns
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 SAMCO_GUNS_VERSION = 1
 SAMCO_GUNS_SOURCE =
 SAMCO_GUNS_LICENSE = GPL

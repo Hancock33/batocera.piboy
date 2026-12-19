@@ -3,7 +3,7 @@
 # onehit-guns
 #
 ################################################################################
-
+# Version: Commits on Mar 12, 2025
 ONEHIT_GUNS_VERSION = 1
 ONEHIT_GUNS_SOURCE =
 ONEHIT_GUNS_LICENSE = GPL

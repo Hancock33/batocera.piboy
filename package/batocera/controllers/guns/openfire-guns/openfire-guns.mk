@@ -3,7 +3,7 @@
 # openfire-guns
 #
 ################################################################################
-
+# Version: Commits on Nov 08, 2024
 OPENFIRE_GUNS_VERSION = 1
 OPENFIRE_GUNS_SOURCE =
 OPENFIRE_GUNS_LICENSE = GPL

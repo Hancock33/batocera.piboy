@@ -3,7 +3,7 @@
 # batocera-steam
 #
 ################################################################################
-
+# Version: Commits on Jul 20, 2021
 BATOCERA_STEAM_VERSION = 1
 BATOCERA_STEAM_SOURCE =
 BATOCERA_STEAM_LICENSE = LGPL-3.0+

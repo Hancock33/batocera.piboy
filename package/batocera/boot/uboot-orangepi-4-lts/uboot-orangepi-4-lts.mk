@@ -3,7 +3,7 @@
 # uboot-orangepi-4-lts
 #
 ################################################################################
-
+# Version: Commits on May 30, 2026
 UBOOT_ORANGEPI_4_LTS_VERSION = 2022.04-armbian
 UBOOT_ORANGEPI_4_LTS_LICENSE = GPL-2.0+
 

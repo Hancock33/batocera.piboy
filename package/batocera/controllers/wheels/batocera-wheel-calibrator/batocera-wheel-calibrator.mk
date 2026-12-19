@@ -3,7 +3,7 @@
 # batocera-wheel-calibrator
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 BATOCERA_WHEEL_CALIBRATOR_VERSION = 1
 BATOCERA_WHEEL_CALIBRATOR_SOURCE =
 BATOCERA_WHEEL_CALIBRATOR_LICENSE = GPL

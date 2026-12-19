@@ -3,7 +3,7 @@
 # nso-n64
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 NSO_N64_VERSION = 1
 NSO_N64_SOURCE =
 NSO_N64_LICENSE = GPL

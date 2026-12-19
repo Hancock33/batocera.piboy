@@ -3,7 +3,7 @@
 # batocera-bluetooth
 #
 ################################################################################
-
+# Version: Commits on Jan 10, 2026
 BATOCERA_BLUETOOTH_VERSION = 2.5
 BATOCERA_BLUETOOTH_SOURCE =
 BATOCERA_BLUETOOTH_LICENSE = GPL

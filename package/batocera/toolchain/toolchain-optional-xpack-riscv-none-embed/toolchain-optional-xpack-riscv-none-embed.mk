@@ -3,7 +3,7 @@
 # toolchain-optional-xpack-riscv-none-embed
 #
 ################################################################################
-
+# Version: Commits on Dec 03, 2026
 TOOLCHAIN_OPTIONAL_XPACK_RISCV_NONE_EMBED_VERSION = 8.3.0-1.2
 TOOLCHAIN_OPTIONAL_XPACK_RISCV_NONE_EMBED_SOURCE = xpack-riscv-none-embed-gcc-$(TOOLCHAIN_OPTIONAL_XPACK_RISCV_NONE_EMBED_VERSION)-linux-x64.tar.gz
 TOOLCHAIN_OPTIONAL_XPACK_RISCV_NONE_EMBED_SITE = https://dl.armbian.com/_toolchain

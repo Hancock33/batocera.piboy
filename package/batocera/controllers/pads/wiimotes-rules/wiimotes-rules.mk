@@ -3,7 +3,7 @@
 # wiimotes-rules
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 WIIMOTES_RULES_VERSION = 1
 WIIMOTES_RULES_SOURCE =
 WIIMOTES_RULES_LICENSE = GPL

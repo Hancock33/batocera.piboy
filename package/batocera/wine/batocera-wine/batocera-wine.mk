@@ -3,7 +3,7 @@
 # batocera-wine
 #
 ################################################################################
-
+# Version: Commits on Dec 29, 2024
 BATOCERA_WINE_VERSION = 1.5
 BATOCERA_WINE_SOURCE =
 BATOCERA_WINE_LICENSE = GPL

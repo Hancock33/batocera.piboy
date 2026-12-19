@@ -3,7 +3,7 @@
 # batocera-splash
 #
 ################################################################################
-
+# Version: Commits on Jul 25, 2026
 BATOCERA_SPLASH_VERSION = 6.0
 BATOCERA_SPLASH_SOURCE =
 BATOCERA_SPLASH_LICENSE = LGPL-3.0+

@@ -3,7 +3,7 @@
 # blamcon
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 BLAMCON_VERSION = 1
 BLAMCON_SOURCE =
 BLAMCON_LICENSE = GPL

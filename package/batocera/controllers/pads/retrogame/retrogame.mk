@@ -3,7 +3,7 @@
 # retrogame
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 RETROGAME_VERSION = 1.0
 RETROGAME_SOURCE =
 RETROGAME_LICENSE = BSD-2-Clause

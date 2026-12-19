@@ -3,6 +3,7 @@
 # uboot-odroid-m2
 #
 ################################################################################
+# Version: Commits on May 30, 2026
 # Pre-built U-Boot binary from Armbian (v2025.10)
 # Built with: BL31 v1.48 + DDR v1.18 from armbian/rkbin
 # Building from source with Buildroot's toolchain produces binaries that

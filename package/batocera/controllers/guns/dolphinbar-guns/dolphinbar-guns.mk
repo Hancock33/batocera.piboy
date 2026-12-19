@@ -3,7 +3,7 @@
 # dolphinbar-guns
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 DOLPHINBAR_GUNS_VERSION = 1
 DOLPHINBAR_GUNS_SOURCE =
 DOLPHINBAR_GUNS_LICENSE = GPL

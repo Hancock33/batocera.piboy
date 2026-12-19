@@ -3,7 +3,7 @@
 # ti-firmware
 #
 ################################################################################
-
+# Version: Commits on Jul 26, 2024
 TI_FIRMWARE_VERSION = 1.0
 TI_FIRMWARE_SOURCE =
 TI_FIRMWARE_LICENSE = PROPRIETARY

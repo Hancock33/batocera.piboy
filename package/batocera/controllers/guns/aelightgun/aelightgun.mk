@@ -3,7 +3,7 @@
 # aelightgun
 #
 ################################################################################
-
+# Version: Commits on Aug 17, 2024
 AELIGHTGUN_VERSION = 1
 AELIGHTGUN_SOURCE =
 AELIGHTGUN_LICENSE = GPL

@@ -3,7 +3,7 @@
 # sdl2-touch-test
 #
 ################################################################################
-
+# Version: Commits on Oct 17, 2026
 SDL2_TOUCH_TEST_VERSION = 1.4
 SDL2_TOUCH_TEST_SOURCE =
 SDL2_TOUCH_TEST_LICENSE = LGPL-3.0+

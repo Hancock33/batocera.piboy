@@ -3,7 +3,7 @@
 # gpicase
 #
 ################################################################################
-
+# Version: Commits on Feb 22, 2024
 GPICASE_VERSION = 2.1
 GPICASE_SOURCE =
 GPICASE_LICENSE = LGPL-3.0+

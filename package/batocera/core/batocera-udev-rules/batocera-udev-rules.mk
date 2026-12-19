@@ -3,7 +3,7 @@
 # batocera-udev-rules
 #
 ################################################################################
-
+# Version: Commits on Jul 08, 2023
 BATOCERA_UDEV_RULES_VERSION = 1.0
 BATOCERA_UDEV_RULES_SOURCE =
 BATOCERA_UDEV_RULES_LICENSE = GPL

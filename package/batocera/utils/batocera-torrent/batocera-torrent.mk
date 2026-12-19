@@ -3,7 +3,7 @@
 # batocera-torrent
 #
 ################################################################################
-
+# Version: Commits on Jul 08, 2026
 BATOCERA_TORRENT_VERSION = 1
 BATOCERA_TORRENT_SOURCE =
 BATOCERA_TORRENT_LICENSE = GPL
