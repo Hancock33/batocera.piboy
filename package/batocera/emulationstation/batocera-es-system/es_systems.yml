@@ -4163,15 +4163,15 @@ doom3:
                         STEP 1 - COPY THE GAME FILES
                         ----------------------------
                         Put the pk4 files in these folders:
-                        └── roms/ports/
-                            └── doom3/
-                                ├── base/          <- Doom 3
-                                │   ├── pak000.pk4
-                                │   ├── ...
-                                │   └── pak008.pk4
-                                └── d3xp/          <- Resurrection of Evil
-                                    ├── pak000.pk4
-                                    └── pak001.pk4
+                        `-- roms/ports/
+                            `-- doom3/
+                                |-- base/          <- Doom 3
+                                |   |-- pak000.pk4
+                                |   |-- ...
+                                |   `-- pak008.pk4
+                                `-- d3xp/          <- Resurrection of Evil
+                                    |-- pak000.pk4
+                                    `-- pak001.pk4
 
                         STEP 2 - CREATE A LAUNCH FILE FOR EACH GAME
                         -------------------------------------------
@@ -4398,16 +4398,16 @@ quake3:
                         ----------------------------
                         Put the pk3 files in these folders:
 
-                        └── roms/ports/
-                            └── quake3/
-                                ├── baseq3/        <- Quake III Arena
-                                │   ├── pak0.pk3
-                                │   ├── ...
-                                │   └── pak8.pk3
-                                └── missionpack/   <- Team Arena
-                                    ├── pak0.pk3
-                                    ├── ...
-                                    └── pak3.pk3
+                        `-- roms/ports/
+                            `-- quake3/
+                                |-- baseq3/        <- Quake III Arena
+                                |   |-- pak0.pk3
+                                |   |-- ...
+                                |   `-- pak8.pk3
+                                `-- missionpack/   <- Team Arena
+                                    |-- pak0.pk3
+                                    |-- ...
+                                    `-- pak3.pk3
 
                         STEP 2 - CREATE A LAUNCH FILE FOR EACH GAME
                         -------------------------------------------
@@ -5622,9 +5622,9 @@ coco:
                         Default Autoload Behaviours
                         1. "usage" info field when using MAME software lists (if declared)
                         2. Cassette (.cas) files autoload as binary (CLOADM:EXEC)
-                        3. Disk (.dsk) files autoload based on basename (eg. ZONX.dsk autoloads as LOADM “ZONX”:EXEC)
+                        3. Disk (.dsk) files autoload based on basename (eg. ZONX.dsk autoloads as LOADM "ZONX":EXEC)
                         4. BASIC programs autorun if file basename ends with .bas
-                            4a. ALPHAII.BAS.dsk autoloads using RUN “ALPHAII”
+                            4a. ALPHAII.BAS.dsk autoloads using RUN "ALPHAII"
                             4b. GROVER.bas.cas  autoloads using CLOAD:RUN
                         user definable autoload overrides in: `system/configs/mame/autoload/coco_{cass,flop}_autoload.csv`
                         syntax: <romBasename>;<autoload command> (see comments in .csv files for detailed help & examples)
