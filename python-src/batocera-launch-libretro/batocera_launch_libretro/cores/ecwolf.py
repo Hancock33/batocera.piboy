@@ -20,17 +20,76 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+import logging
+from pathlib import Path
+from shlex import split
+from typing import TYPE_CHECKING, Final
 
-from batocera_common.dataclasses import cached_dataclass
+from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch_libretro import RACore
 
 if TYPE_CHECKING:
     from batocera_launch import LibretroConfig
 
+_logger = logging.getLogger(__name__)
+
+# The core reads the game folder from the loaded file's directory and the
+# data set from its extension, so any of these files identifies a game.
+_DATA_STEMS: Final = ('vswap', 'gamemaps', 'maphead', 'vgagraph', 'audiohed')
+_EXTENSION_PRIORITY: Final = ('wl6', 'sod', 'n3d', 'sdm', 'wl1')
+
+
+def _find_data_file(directory: Path, extension: str | None) -> Path | None:
+    candidates = [
+        entry for entry in directory.iterdir() if entry.is_file() and entry.stem.lower() in _DATA_STEMS
+    ]
+    if extension is not None:
+        candidates = [entry for entry in candidates if entry.suffix[1:].lower() == extension.lower()]
+
+    def rank(entry: Path) -> tuple[int, int, str]:
+        suffix = entry.suffix[1:].lower()
+        ext_rank = _EXTENSION_PRIORITY.index(suffix) if suffix in _EXTENSION_PRIORITY else len(_EXTENSION_PRIORITY)
+        return ext_rank, _DATA_STEMS.index(entry.stem.lower()), entry.name
+
+    return min(candidates, key=rank, default=None)
+
 
 @cached_dataclass
 class Ecwolf(RACore):
+    @cached_property
+    def _resolved_rom(self) -> Path:
+        rom = self.config.rom
+        if rom.suffix.lower() != '.ecwolf' or not rom.is_file():
+            return rom
+
+        # Same format the standalone ecwolf launcher accepts: an optional
+        # data directory, then ecwolf arguments (--data <ext>, --file <pk3>).
+        args = split(rom.read_text())
+        directory = rom.parent
+        if args and not args[0].startswith('--'):
+            directory = directory / args.pop(0)
+
+        extension: str | None = None
+        extra_file: str | None = None
+        for option, value in zip(args, args[1:]):
+            if option == '--data':
+                extension = value
+            elif option == '--file':
+                extra_file = value
+
+        if extra_file is not None and extension is None and (directory / extra_file).is_file():
+            return directory / extra_file
+
+        if directory.is_dir() and (data_file := _find_data_file(directory, extension)) is not None:
+            return data_file
+
+        _logger.error('ecwolf: no game data found for %s in %s', rom, directory)
+        return rom
+
+    @cached_property
+    def rom_argument(self) -> str | Path | None:
+        return self._resolved_rom
+
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # Display
         core_options.set_from_config('ecwolf-resolution', default='320x200')
