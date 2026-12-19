@@ -30,7 +30,7 @@ define VKQUAKE2_INSTALL_TARGET_CMDS
 endef
 
 define VKQUAKE2_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(VKQUAKE2_PKGDIR)/quake2.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(VKQUAKE2_PKGDIR)/quake2.vkquake2.keys
 endef
 
 VKQUAKE2_POST_INSTALL_TARGET_HOOKS += VKQUAKE2_EVMAPY
