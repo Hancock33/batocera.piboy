@@ -43,7 +43,7 @@ CPU_DIR: Final = Path('/sys/devices/system/cpu')
 CPUFREQ_DIR: Final = CPU_DIR / 'cpufreq'
 POWER_SUPPLY_DIR: Final = Path('/sys/class/power_supply')
 RUNNING_GAME_URL: Final = 'http://127.0.0.1:1234/runningGame'
-# control center changes to the running game
+# control centre changes to the running game
 GAME_CHANGES: Final = Path('/var/run/batocera-perf.changes')
 
 POWER_MODES: Final = frozenset(('highperformance', 'balanced', 'conservative', 'powersaver'))

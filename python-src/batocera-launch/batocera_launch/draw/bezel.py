@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
 _logger = logging.getLogger(__name__)
 _LOG_PATH: Final = LOGS / 'bezelOverlay.log'
-# the bezel opening, read by the control center
+# the bezel opening, read by the control centre
 _AREA_PATH: Final = Path('/var/run/batocera-bezel.json')
 
 

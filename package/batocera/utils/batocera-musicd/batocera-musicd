@@ -19,7 +19,7 @@
 # drives every service the same way :
 #   GET  /status, /auth/code, /library/playlists
 #   POST /player/play {uri}, /player/pause, /player/resume, /player/next, /player/prev, /player/volume {volume}
-# and for the control center : GET /player/queue?count, POST /player/skipto {index}
+# and for the control centre : GET /player/queue?count, POST /player/skipto {index}
 #
 #   POST /auth/fields {server, username, password} : what /auth/code asked for in its fields
 #

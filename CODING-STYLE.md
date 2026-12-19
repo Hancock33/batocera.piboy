@@ -5,6 +5,14 @@ style, with the fork-specific differences listed below. When in doubt, copy
 `package/batocera/emulators/duckstation`, which is used as the example
 throughout.
 
+## Comments (all files)
+
+Write comments in British English in every file in the repository (`.mk`,
+`Config.in` and `help` text, scripts, Python, C/C++, yml, patches and so
+on), e.g. "colour", "initialise", "behaviour", "licence" as a noun. Code,
+option names, upstream identifiers and quoted upstream text stay as they
+are.
+
 ## `*.mk` files
 
 ### Header

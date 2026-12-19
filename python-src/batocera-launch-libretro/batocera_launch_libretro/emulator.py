@@ -178,7 +178,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             'reset': ['KEY_LEFTSHIFT', 'KEY_F10'],
             'translation': ['KEY_LEFTSHIFT', 'KEY_F9'],
         }
-        # the control center offers saving only where a save_state key is registered
+        # the control centre offers saving only where a save_state key is registered
         if self.lr_core.can_save_state:
             keys |= {
                 'save_state': ['KEY_LEFTSHIFT', 'KEY_F3'],

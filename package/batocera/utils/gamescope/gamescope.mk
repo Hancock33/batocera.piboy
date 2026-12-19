@@ -40,7 +40,7 @@ GAMESCOPE_CONF_OPTS += -Denable_zenity=false
 GAMESCOPE_CONF_OPTS += -Denable_tests=false
 GAMESCOPE_CONF_OPTS += -Dbenchmark=disabled
 
-# the control center changes the running game's settings through it
+# the control centre changes the running game's settings through it
 define GAMESCOPE_INSTALL_CONTROL_SCRIPT
 	$(INSTALL) -D -m 0755 $(GAMESCOPE_PKGDIR)/batocera-gamescope $(TARGET_DIR)/usr/bin/batocera-gamescope
 endef

@@ -160,7 +160,7 @@ class Xenia(Emulator):
         config: dict[str, dict[str, Any]] = toml.load(toml_file) if toml_file.is_file() else {}
 
         config['CPU'] = {'break_on_unimplemented_instructions': False}  # hack, needed for certain games
-        # default 1 = the full-version license, generally XBLA's first slot
+        # default 1 = the full-version licence, generally XBLA's first slot
         config['Content'] = {'license_mask': self.config.get_int('xenia_license', 1)}
         if not is_canary:
             config['D3D12'] = {'d3d12_readback_resolve': self.config.get_bool('xenia_readback_resolve')}

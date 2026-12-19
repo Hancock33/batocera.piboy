@@ -30,7 +30,7 @@
 #define MAX_TOUCH_DEVICES 8
 #define DECAY_DELAY_MS 750 // Time in milliseconds lifted fingers persist on screen
 
-// Simple color palette to dynamically distinguish separate displays and touchpoints
+// Simple colour palette to dynamically distinguish separate displays and touchpoints
 const SDL_Color DISPLAY_COLORS[] = {
     {180, 0, 0, 255},    // Red (Display 0 / Finger 0)
     {0, 150, 0, 255},    // Green (Display 1 / Finger 1)
@@ -108,7 +108,7 @@ int current_cal_display = 0;
 int calibration_step = 0; // 0 to 3 for 4 calibration targets
 bool all_calibrated = false;
 
-// Targets and inputs for calibration (in normalized coordinates 0.0 to 1.0)
+// Targets and inputs for calibration (in normalised coordinates 0.0 to 1.0)
 Point2D target_points[4];
 Point2D raw_points[4];
 
@@ -136,11 +136,11 @@ const char* get_touch_name_by_id(SDL_TouchID id) {
     return "Unknown Touch Device";
 }
 
-// Smart-rounding function to strip human tap noise and neutralize signed zero (-0) formats
+// Smart-rounding function to strip human tap noise and neutralise signed zero (-0) formats
 double smart_round(double val) {
     double nearest_int = round(val);
     if (fabs(val - nearest_int) < 0.05) {
-        return nearest_int + 0.0; // Adding 0.0 neutralizes negative float representation (-0.0)
+        return nearest_int + 0.0; // Adding 0.0 neutralises negative float representation (-0.0)
     }
     if (fabs(val) < 1e-9) {
         return 0.0;
@@ -229,7 +229,7 @@ static void extract_device_properties(struct udev_device* dev, UdevProperties* p
     if (devnode) strncpy(props->devnode, devnode, sizeof(props->devnode) - 1);
 }
 
-// Initialize and open all physical touchscreen input nodes to detect touches in real time
+// Initialise and open all physical touchscreen input nodes to detect touches in real time
 void init_hardware_touch_devices(void) {
     struct udev* udev = udev_new();
     if (!udev) return;
@@ -581,7 +581,7 @@ void draw_wrapped_text(SDL_Renderer* renderer, TTF_Font* font, const char* text,
     }
 }
 
-// Render a thick, flashing colored border around display boundaries
+// Render a thick, flashing coloured border around display boundaries
 void draw_thick_border(SDL_Renderer* renderer, SDL_Rect rect, int thickness, SDL_Color color) {
     SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
     for (int t = 0; t < thickness; t++) {
@@ -709,7 +709,7 @@ int main(int argc, char* argv[]) {
     }
     printf("=========================================================\n\n");
 
-    // Initialize non-blocking hardware evdev listeners for live touchscreen correlation
+    // Initialise non-blocking hardware evdev listeners for live touchscreen correlation
     init_hardware_touch_devices();
 
     // Restored Single Window across entire combined physical bounds (KM/DRM Framebuffer compliant)
@@ -735,7 +735,7 @@ int main(int argc, char* argv[]) {
     }
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 
-    // Warm-up and map Wayland Surface (resolves target-drawing initialization errors)
+    // Warm-up and map Wayland Surface (resolves target-drawing initialisation errors)
     for (int i = 0; i < 10; i++) {
         SDL_PumpEvents();
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
@@ -757,7 +757,7 @@ int main(int argc, char* argv[]) {
         cal_results[i].calibrated = false;
     }
 
-    // Initialize finger registers
+    // Initialise finger registers
     for (int i = 0; i < MAX_FINGERS; i++) {
         active_fingers[i].active = false;
         active_fingers[i].released = false;
@@ -917,7 +917,7 @@ int main(int argc, char* argv[]) {
                     if (app_state == STATE_TESTING) {
                         // Multi-touch tracking logic
                         if (event.type == SDL_FINGERDOWN) {
-                            // Fetch raw hardware capability values on active touch point initialization
+                            // Fetch raw hardware capability values on active touch point initialisation
                             SDL_TouchID t_id = event.tfinger.touchId;
                             bool found = false;
                             for (int i = 0; i < num_queried_devices; i++) {
@@ -1074,7 +1074,7 @@ int main(int argc, char* argv[]) {
             }
         }
 
-        // Render base color display boundaries globally across virtual canvas coordinates
+        // Render base colour display boundaries globally across virtual canvas coordinates
         for (int i = 0; i < num_displays; i++) {
             SDL_Color c = DISPLAY_COLORS[i % NUM_COLORS];
             SDL_SetRenderDrawColor(renderer, c.r, c.g, c.b, c.a);
@@ -1217,7 +1217,7 @@ int main(int argc, char* argv[]) {
             SDL_Color border_col = is_flash_on ? (SDL_Color){255, 255, 0, 255} : (SDL_Color){255, 255, 255, 255};
             draw_thick_border(renderer, current_bounds, 6, border_col);
 
-            // Dynamically scale text width inside target display boundary (placed in center zone to avoid overlap)
+            // Dynamically scale text width inside target display boundary (placed in centre zone to avoid overlap)
             draw_wrapped_text(renderer, font, "TOUCHSCREEN CALIBRATION: Tap precisely on the center of the flashing target",
                               current_bounds.x + current_bounds.w / 2, current_bounds.y + current_bounds.h / 3, current_bounds.w - 40, text_color);
 

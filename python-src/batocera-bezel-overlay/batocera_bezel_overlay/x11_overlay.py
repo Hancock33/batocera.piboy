@@ -41,7 +41,7 @@ _log = logging.getLogger(__name__)
 
 
 class X11Overlay(Overlay):
-    """Specialized Overlay for X11/Openbox environments."""
+    """Specialised Overlay for X11/Openbox environments."""
 
     __gtype_name__ = 'X11Overlay'
 

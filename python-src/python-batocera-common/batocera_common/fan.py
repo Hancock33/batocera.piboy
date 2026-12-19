@@ -27,7 +27,7 @@ from typing import Final
 from .settings import get_master_setting
 from .sysfs import read_sysfs, write_sysfs
 
-# picked by the control center or a game; exists while a fan daemon runs, which rereads it on every check
+# picked by the control centre or a game; exists while a fan daemon runs, which rereads it on every check
 PROFILE_FILE: Final = Path('/var/run/batocera-fan.profile')
 
 PROFILES: Final = ('quiet', 'balanced', 'performance', 'max')

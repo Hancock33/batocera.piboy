@@ -1,5 +1,5 @@
 #!/bin/sh
-# Shows or hides the control center; "hidden" starts it in the background at boot, "hide" closes the card.
+# Shows or hides the control centre; "hidden" starts it in the background at boot, "hide" closes the card.
 
 PIDFILE="/var/run/batocera-controlcenter.pid"
 

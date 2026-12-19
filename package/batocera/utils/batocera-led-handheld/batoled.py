@@ -1915,7 +1915,7 @@ class rgbledaddr(object):
         gs = str(int((g / 255.0) * factor * self.max_val))
         bs = str(int((b / 255.0) * factor * self.max_val))
 
-        # Batch write to all color-specific sysfs paths
+        # Batch write to all colour-specific sysfs paths
         for path in self.all_r:
             try:
                 with open(path, 'w') as f: f.write(rs)

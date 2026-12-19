@@ -32,7 +32,7 @@ stop() {
 }
 
 initialize() {
-        # Use an externalized configuration directory for editing
+        # Use an externalised configuration directory for editing
         mkdir -p "$CONFIG_DIR" || exit 1
 
         # Copy example config file

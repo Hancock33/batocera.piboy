@@ -270,7 +270,7 @@ def github_tag_info(repo, tag):
 
 
 def github_latest_tag(repo):
-    """Fetches the latest release/tag and date using chronological Atom feeds (immune to REST tag alphabetization)."""
+    """Fetches the latest release/tag and date using chronological Atom feeds (immune to REST tag alphabetisation)."""
     # Tier 1: Try the Atom tags feed (Extract both Tag and Date from the first entry block)
     html_atom = fetch_url(f"https://github.com/{repo}/tags.atom", silent=True)
     if html_atom:

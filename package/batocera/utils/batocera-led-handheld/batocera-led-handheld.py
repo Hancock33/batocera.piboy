@@ -5,11 +5,11 @@ LED Service Daemon for handheld devices
 Show battery level and retroachievements through LED controllers
 Written for Batocera - @lbrpdx & @dmanlfc
 
-In order to configure your own color mapping
+In order to configure your own colour mapping
 edit a file /userdata/system/configs/leds.conf with:
 
 Battery in %
-Color in RGB syntax
+Colour in RGB syntax
 Each line is: battery_threshold=rgb_color
 default is:
 
@@ -23,7 +23,7 @@ default is:
 You can use PULSE, RAINBOW, CHROMA and OFF as rgb_color for special effects.
 
 ESCOLOR is the default one set with sliders in EmulationStation
-PULSE_RRGGBB and BLINK_RRGGBB pulse or blink a given color.
+PULSE_RRGGBB and BLINK_RRGGBB pulse or blink a given colour.
 
 With the BATTERY led mode in EmulationStation, the leds show the battery level.
 Its levels are set in EmulationStation, or in batocera.conf, default is:
@@ -33,7 +33,7 @@ Its levels are set in EmulationStation, or in batocera.conf, default is:
   led.battery.full=BLINK_00FF00
 
 charging and full are used while a charger is plugged in:
-PULSE pulses the color of the current level, LEVEL shows it as is.
+PULSE pulses the colour of the current level, LEVEL shows it as is.
 
 Also, if you want to trigger a fancy rainbow effect when you unlock a retroachievement,
 SSH into Batocera and type the 3 commands:

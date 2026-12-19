@@ -539,7 +539,7 @@ class Daemon:
         await reset_pointer_position(self.target)
 
     async def __hide_controlcenter(self) -> None:
-        # A control center card left open on another screen keeps the keyboard focus,
+        # A control centre card left open on another screen keeps the keyboard focus,
         # the exit keys would reach it instead of the game.
         if not CONTROLCENTER_SHOWN_FILE.exists():
             return

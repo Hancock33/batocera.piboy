@@ -70,7 +70,7 @@ class Dolphin(Emulator):
                 'save_state': 'KEY_F5',
                 'restore_state': 'KEY_F8',
                 'pause': 'KEY_F10',
-                # the control center loads the save state it shows
+                # the control centre loads the save state it shows
                 **{f'load_state_slot_{slot}': ['KEY_LEFTCTRL', f'KEY_F{slot}'] for slot in _STATE_SLOTS},
             },
         }

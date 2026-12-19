@@ -35,7 +35,7 @@ _logger: Final = logging.getLogger(__name__)
 
 _AMD_TDP: Final = '/usr/bin/batocera-amd-tdp'
 
-# the control center's in-game changes, which the end of the game undoes too
+# the control centre's in-game changes, which the end of the game undoes too
 LIVE_CHANGES: Final = Path('/var/run/batocera-perf.changes')
 
 

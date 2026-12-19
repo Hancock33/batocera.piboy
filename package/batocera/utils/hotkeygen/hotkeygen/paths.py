@@ -28,7 +28,7 @@ from batocera_common.paths import CONFIGS
 PID_FILE: Final = Path('/var/run/hotkeygen.pid')
 CONTEXT_FILE: Final = Path('/var/run/hotkeygen.state')
 
-# Exists while the control center card shows, holding the keyboard focus
+# Exists while the control centre card shows, holding the keyboard focus
 CONTROLCENTER_SHOWN_FILE: Final = Path('/var/run/batocera-controlcenter.shown')
 
 CONFIG_USERDIR: Final = CONFIGS / 'hotkeygen'

@@ -499,7 +499,7 @@ class Amiberry(Emulator):
         args.append('-s')
         args.append('joyport2=')
 
-        # remove interlace artifacts (gfx_scandoubler was renamed to gfx_flickerfixer upstream)
+        # remove interlace artefacts (gfx_scandoubler was renamed to gfx_flickerfixer upstream)
         if amiberry_scandoubler := self.config.get_str('amiberry_scandoubler'):
             args.append('-s')
             args.append(f'gfx_flickerfixer={amiberry_scandoubler}')

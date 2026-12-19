@@ -14,7 +14,7 @@
 # YOU MUST KEEP THIS HEADER AS IT IS
 #
 
-# Shows and changes the settings of the game running in gamescope, for the control center
+# Shows and changes the settings of the game running in gamescope, for the control centre
 # Usage: batocera-gamescope status|fps-limits|get <setting>|show <setting>|set <setting> <value>|save game|system
 # settings: filter, scaler, sharpness, fps_limit
 # sharpness reads 0 to 20 from softest to sharpest here, gamescope counts the other way

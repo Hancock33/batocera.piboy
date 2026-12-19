@@ -238,7 +238,7 @@ FFMPEG_ROCKCHIP_DEPENDENCIES += gnutls
 else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-gnutls
 ifeq ($(BR2_PACKAGE_OPENSSL),y)
-# openssl isn't license compatible with GPL
+# openssl isn't licence compatible with GPL
 ifeq ($(BR2_PACKAGE_FFMPEG_ROCKCHIP_GPL)x$(BR2_PACKAGE_FFMPEG_ROCKCHIP_NONFREE),yx)
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-openssl
 else

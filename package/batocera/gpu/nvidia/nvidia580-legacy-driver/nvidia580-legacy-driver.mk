@@ -100,7 +100,7 @@ endef
 # Those libraries are 'private' libraries requiring an agreement with
 # NVidia to develop code for those libs. There seems to be no restriction
 # on using those libraries (e.g. if the user has such an agreement, or
-# wants to run a third-party program developped under such an agreement).
+# wants to run a third-party program developed under such an agreement).
 ifeq ($(BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER_PRIVATE_LIBS),y)
 NVIDIA580_LEGACY_DRIVER_LIBS += \
 	libnvidia-fbc.so.$(NVIDIA580_LEGACY_DRIVER_VERSION)

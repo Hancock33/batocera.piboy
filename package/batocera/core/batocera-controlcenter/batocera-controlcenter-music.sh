@@ -14,7 +14,7 @@
 # YOU MUST KEEP THIS HEADER AS IT IS
 #
 
-# The music EmulationStation plays (local files or a streaming service), for the control center
+# The music EmulationStation plays (local files or a streaming service), for the control centre
 
 ES="http://127.0.0.1:1234/music"
 
