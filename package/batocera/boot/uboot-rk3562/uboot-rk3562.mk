@@ -12,6 +12,7 @@ UBOOT_RK3562_LICENSE_FILES = Licenses/README
 UBOOT_RK3562_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
 UBOOT_RK3562_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
+UBOOT_RK3562_DL_SUBDIR = uboot
 UBOOT_RK3562_INSTALL_IMAGES = YES
 
 UBOOT_RK3562_MAKE_OPTS = \

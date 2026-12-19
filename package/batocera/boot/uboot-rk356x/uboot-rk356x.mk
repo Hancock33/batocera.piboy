@@ -12,6 +12,7 @@ UBOOT_RK356X_LICENSE_FILES = Licenses/README
 UBOOT_RK356X_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
 UBOOT_RK356X_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
+UBOOT_RK356X_DL_SUBDIR = uboot
 UBOOT_RK356X_INSTALL_IMAGES = YES
 
 # RK356x Specific BL31 Path
