@@ -20,8 +20,6 @@ BATOCERA_SCRIPTS_BIN = \
 	batocera-brightness \
 	batocera-config \
 	batocera-cores \
-	batocera-cpucores \
-	batocera-cpucores-toggle \
 	batocera-encode \
 	batocera-es-swissknife \
 	batocera-es-thebezelproject \

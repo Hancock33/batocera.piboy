@@ -1,0 +1,19 @@
+custom_features:
+  cpucores_idle:
+    group: POWER OPTIONS
+    before: videomode
+    prompt: CPU CORES IN MENUS
+    description: CPU cores left online while no game is running. Games use the CPU CORES IN GAME option.
+    choices:
+      All Cores: max
+      Half the Cores: mid
+      Two Cores: min
+  cpucores:
+    group: POWER OPTIONS
+    before: videomode
+    prompt: CPU CORES IN GAME
+    description: CPU cores online while this game runs. Light systems use fewer cores by default.
+    choices:
+      All Cores: max
+      Half the Cores: mid
+      Two Cores: min

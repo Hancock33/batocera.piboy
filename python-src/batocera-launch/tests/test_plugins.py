@@ -21,13 +21,15 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from batocera_common.devfreq import STATE_DIR, detect_knobs, should_boost
 from batocera_common.fan import PROFILE_FILE, current_fan_profile
 from batocera_launch.plugin_manager import HookContext
+from batocera_launch.plugins.cpucores import CpuCoresPlugin, game_cpu_cores_mode
 from batocera_launch.plugins.devfreq import DevfreqPlugin
 from batocera_launch.plugins.fan import FanPlugin
 from batocera_launch.plugins.power import PowerModePlugin, resolve_power_mode
@@ -454,3 +456,74 @@ class TestFanPlugin:
         plugin.stop(hook_context)
 
         assert not PROFILE_FILE.exists()
+
+
+def _cores_config(
+    *,
+    system: dict[str, str] | None = None,
+    global_: dict[str, str] | None = None,
+    emulator: str = 'libretro',
+    core: str | None = 'fceumm',
+    default_cores: str | None = 'mid',
+) -> SystemConfig:
+    defaults: dict[str, str | None] = {'emulator': 'libretro', 'core': 'fceumm'}
+    if default_cores is not None:
+        defaults['cpucores'] = default_cores
+    return cast(
+        'SystemConfig',
+        SimpleNamespace(
+            system_settings=system or {},
+            global_settings=global_ or {},
+            system_defaults=defaults,
+            emulator=emulator,
+            raw_core=core,
+        ),
+    )
+
+
+class TestGameCpuCoresMode:
+    def test_default_emulator_uses_the_launch_default(self) -> None:
+        assert game_cpu_cores_mode(_cores_config()) == 'mid'
+
+    def test_another_emulator_gets_every_core(self) -> None:
+        assert game_cpu_cores_mode(_cores_config(emulator='mesen', core='mesen')) == 'max'
+
+    def test_another_core_gets_every_core(self) -> None:
+        assert game_cpu_cores_mode(_cores_config(core='mesen')) == 'max'
+
+    def test_no_launch_default_gets_every_core(self) -> None:
+        assert game_cpu_cores_mode(_cores_config(default_cores=None)) == 'max'
+
+    def test_system_setting_wins_over_another_emulator(self) -> None:
+        assert game_cpu_cores_mode(_cores_config(system={'cpucores': 'min'}, emulator='mesen')) == 'min'
+
+    def test_system_setting_wins_over_the_launch_default(self) -> None:
+        assert game_cpu_cores_mode(_cores_config(system={'cpucores': 'max'})) == 'max'
+
+    def test_global_setting_is_used(self) -> None:
+        assert game_cpu_cores_mode(_cores_config(global_={'cpucores': 'min'}, emulator='mesen')) == 'min'
+
+    def test_unknown_values_are_ignored(self) -> None:
+        assert game_cpu_cores_mode(_cores_config(system={'cpucores': 'bogus'})) == 'mid'
+
+
+class TestCpuCoresPlugin:
+    @pytest.fixture
+    def apply_cpu_cores(self, mocker: MockerFixture) -> Mock:
+        return mocker.patch('batocera_launch.plugins.cpucores.apply_cpu_cores')
+
+    def test_start_applies_the_game_mode(self, apply_cpu_cores: Mock) -> None:
+        CpuCoresPlugin().start(HookContext(_cores_config()))
+
+        apply_cpu_cores.assert_called_once_with('mid')
+
+    @pytest.mark.launch_config_global_settings({'cpucores_idle': 'min'})
+    def test_stop_applies_the_idle_setting(self, apply_cpu_cores: Mock, hook_context: HookContext) -> None:
+        CpuCoresPlugin().stop(hook_context)
+
+        apply_cpu_cores.assert_called_once_with('min')
+
+    def test_stop_without_a_setting_keeps_every_core(self, apply_cpu_cores: Mock, hook_context: HookContext) -> None:
+        CpuCoresPlugin().stop(hook_context)
+
+        apply_cpu_cores.assert_called_once_with('max')
