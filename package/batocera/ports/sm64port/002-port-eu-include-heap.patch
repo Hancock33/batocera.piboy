@@ -1,0 +1,13 @@
+Include heap.h for the audio_reset_session() prototype; GCC 14+ makes
+the implicit declaration a hard error.
+
+--- a/src/audio/port_eu.c
++++ b/src/audio/port_eu.c
+@@ -1,6 +1,7 @@
+ #include <ultra64.h>
+ #include "internal.h"
+ #include "load.h"
++#include "heap.h"
+ #include "data.h"
+ #include "seqplayer.h"
+ #include "synthesis.h"
