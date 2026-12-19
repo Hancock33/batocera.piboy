@@ -815,6 +815,12 @@ systems = {
         { "md5": "e95415b161121bef35ade12367138c63", "file": "bios/mie.zip" }
     ] },
 
+    "hyprscan": { "name": "Mattel HyperScan", "biosFiles": [
+        { "md5": "", "file": "bios/hyprscan.zip" },
+        { "md5": "273ffa48a52c6e8bdc7b130333362380", "zippedFile": "hyperscan.bin", "file": "bios/hyprscan.zip" },
+        { "md5": "2f7c86f793cc8a728a10735e009004bc", "zippedFile": "spg290.bin", "file": "bios/hyprscan.zip" }
+    ] },
+
     # https://docs.libretro.com/library/freeintv/#bios
     "intellivision": { "name": "Mattel Intellivision", "biosFiles": [
         { "md5": "62e761035cb657903761800f4437b8af", "file": "bios/exec.bin" },

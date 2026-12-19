@@ -1952,6 +1952,9 @@ hyprscan:
   manufacturer:         Mattel
   release:              2006
   hardware:             console
+  comment_en:           |
+                        Requires this MAME BIOS file:
+                        bios/hyprscan.zip
 
 intellivision:
   name:                 Mattel Intellivision
