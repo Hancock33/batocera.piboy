@@ -1,4 +1,5 @@
 diff --git a/docs/retroarch.6 b/docs/retroarch.6
+index 9e3162fecf..2c1d44399f 100644
 --- a/docs/retroarch.6
 +++ b/docs/retroarch.6
 @@ -22,7 +22,7 @@ It also features a simple built-in UI.
@@ -20,6 +21,7 @@ diff --git a/docs/retroarch.6 b/docs/retroarch.6
  If RetroArch creates a new default config file, it will attempt to load the skeleton config file /etc/retroarch.cfg and use that as a basis.
  This allows distributions to set up default paths for libretro cores, and similar things.
 diff --git a/file_path_special.c b/file_path_special.c
+index 72ff4ad567..1ad0099846 100644
 --- a/file_path_special.c
 +++ b/file_path_special.c
 @@ -162,7 +162,7 @@ bool fill_pathname_application_data(char *s, size_t len)
@@ -41,9 +43,10 @@ diff --git a/file_path_special.c b/file_path_special.c
        return true;
     }
 diff --git a/frontend/drivers/platform_unix.c b/frontend/drivers/platform_unix.c
+index 5d9cc3880e..ea5d19c5f1 100644
 --- a/frontend/drivers/platform_unix.c
 +++ b/frontend/drivers/platform_unix.c
-@@ -3707,7 +3707,7 @@ static void frontend_unix_get_env(int *argc,
+@@ -3263,7 +3263,7 @@ static void frontend_unix_get_env(int *argc,
     else if (home)
     {
        size_t _len = strlcpy(base_path, home, sizeof(base_path));
@@ -52,7 +55,7 @@ diff --git a/frontend/drivers/platform_unix.c b/frontend/drivers/platform_unix.c
     }
     else
        strlcpy_lit(base_path, "retroarch", sizeof(base_path));
-@@ -4465,7 +4465,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
+@@ -4044,7 +4044,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
     else if (home)
     {
        size_t _len = strlcpy(base_path, home, sizeof(base_path));
@@ -62,6 +65,7 @@ diff --git a/frontend/drivers/platform_unix.c b/frontend/drivers/platform_unix.c
  #endif
  
 diff --git a/pkg/sailfishos/retroarch-sailfishos.spec b/pkg/sailfishos/retroarch-sailfishos.spec
+index bbdc9ac076..42992c59d4 100644
 --- a/pkg/sailfishos/retroarch-sailfishos.spec
 +++ b/pkg/sailfishos/retroarch-sailfishos.spec
 @@ -41,8 +41,8 @@ make %{?_smp_mflags}
@@ -76,9 +80,10 @@ diff --git a/pkg/sailfishos/retroarch-sailfishos.spec b/pkg/sailfishos/retroarch
     s|^# video_fullscreen =.*|video_fullscreen = "true"|;
     s|^# menu_driver =.*|menu_driver = "glui"|;
 diff --git a/retroarch.c b/retroarch.c
+index 6dc2f6a6ca..2a886a20fe 100644
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -8215,7 +8215,7 @@ static void retroarch_print_help(const char *arg0)
+@@ -8371,7 +8371,7 @@ static void retroarch_print_help(const char *arg0)
           "                                 "
           "  $XDG_CONFIG_HOME/retroarch/retroarch.cfg,\n"
           "                                 "

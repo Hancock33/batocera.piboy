@@ -281,7 +281,7 @@ Emulators|[pcsx2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6.git)|v0.3.2|De
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0.1|Dec 16, 2026
 Emulators|[redream](https://redream.io/download)|1.5.0-1240-gc41f7f2|Aug 31, 2026
 Emulators|[retroarch-assets](http://github.com/libretro/retroarch-assets)|dd61d066d981ee34a7dc9ca56d98b78dcaa30855|Dec 16, 2026
-Emulators|[retroarch](http://github.com/libretro/RetroArch)|462f2ba661c49c8d7582909928e564be96b62711|Dec 19, 2026
+Emulators|[retroarch](http://github.com/libretro/RetroArch)|087e1b25d2229ac8c49b5065ac6c1be4cf776552|Dec 19, 2026
 Emulators|[retrocrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC/releases)|20260927|Sept 27, 2026
 Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|ffbb3493f8d33e1fbabec40182d5292a3cdc69ef|Dec 19, 2026
 Emulators|[ryujinx](https://git.ryujinx.app/projects/Kenji-NX.git)|6bc917e3ab567f81980b3318fa04a627b2369c05|Dec 05, 2026
@@ -393,7 +393,7 @@ Libraries|[batocera-luajit](http://github.com/openresty/luajit2)|v2.1-20261117|N
 Libraries|[date](http://github.com/HowardHinnant/date)|v3.0.6|Nov 27, 2026
 Libraries|[dsp56300](http://github.com/xemu-project/dsp56300)|v1.0.0|Sept 11, 2026
 Libraries|[ecm](http://github.com/KDE/extra-cmake-modules)|v6.33.0|Nov 16, 2026
-Libraries|[ffmpeg-rockchip](https://github.com/nyanmisaka/ffmpeg-rockchip.git)|0dc90ed512267173074e96ba0a129c3219fd355f|Apr 23, 2026
+Libraries|[ffmpeg-rockchip](https://github.com/nyanmisaka/ffmpeg-rockchip.git)|0dc90ed512267173074e96ba0a129c3219fd355f|Nov 20, 2026
 Libraries|[gamenetworkingsockets](https://github.com/ValveSoftware/GameNetworkingSockets)|27706bd740db333167f4c6b7f7bf7723479f8aaa|Dec 05, 2026
 Libraries|[iir](http://github.com/berndporr/iir1)|1.11.1|Oct 27, 2026
 Libraries|[kddockwidgets](http://github.com/KDAB/KDDockWidgets)|v2.5.1|Oct 23, 2026
@@ -548,14 +548,14 @@ Python|[wiringop-python](https://github.com/orangepi-xunlong/wiringOP-Python.git
 Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|97ba266553f8fde84f014ab6a1d4a284d850023b|Dec 19, 2026
 Sources|[mame-src](http://github.com/mamedev/mame)|mame0289|Jul 30, 2026
 Sources|[mono-src](https://dl.winehq.org/mono/sources/mono)|6.14.1|Apr 29, 2025
-Toolchain|[toolchain-optional-linaro-aarch64-elf](https://dl.armbian.com/_toolchain)|7.3.1-2018.05|N/A
-Toolchain|[toolchain-optional-xpack-riscv-none-embed](https://dl.armbian.com/_toolchain)|8.3.0-1.2|N/A
+Toolchain|[toolchain-optional-linaro-aarch64-elf](https://dl.armbian.com/_toolchain)|7.3.1-2018.05|Dec 03, 2026
+Toolchain|[toolchain-optional-xpack-riscv-none-embed](https://dl.armbian.com/_toolchain)|8.3.0-1.2|Dec 03, 2026
 Utils-host|[aml-dtbtools](http://github.com/Wilhansen/aml-dtbtools)|b2ca13ce06627d4e38b3fce56d7aadf077b7bc7d|Jul 31, 2017
 Utils-host|[rgbds](http://github.com/gbdev/rgbds)|v1.0.4|Sept 22, 2026
 Utils-host|[xa](https://www.floodgap.com/retrotech/xa/dists)|2.4.1|Mar 05, 2024
 Utils|[7zip](https://github.com/ip7z/7zip/releases)|26.06|Nov 07, 2026
 Utils|[amvdec-tee](http://github.com/LibreELEC/amvdec-tee)|b9b865669d5ef7e3d758040dcb3ace38c9a9aed9|Nov 08, 2026
-Utils|[batocera-onscreen-keyboard](http://github.com/jjsullivan5196/wvkbd)|v0.21.1|Nov 15, 2026
+Utils|[batocera-onscreen-keyboard](http://github.com/jjsullivan5196/wvkbd)|v0.21.1|Dec 11, 2026
 Utils|[batocera-pygame](http://github.com/lbrpdx/retrotrivia)|879a88badc15725f52074de1c4de23cfd8906a32|Feb 12, 2026
 Utils|[cabextract](http://github.com/kyz/libmspack)|v1.12|Nov 12, 2026
 Utils|[clevis](http://github.com/latchset/clevis)|c2bbb0c856ec5956f0d4bc54ecaa245e9a8439e1|Dec 17, 2026

@@ -1,4 +1,5 @@
 diff --git a/gfx/drivers_context/wayland_ctx.c b/gfx/drivers_context/wayland_ctx.c
+index 525f96addb..a3b5551610 100644
 --- a/gfx/drivers_context/wayland_ctx.c
 +++ b/gfx/drivers_context/wayland_ctx.c
 @@ -695,6 +695,10 @@ error:
@@ -13,6 +14,7 @@ diff --git a/gfx/drivers_context/wayland_ctx.c b/gfx/drivers_context/wayland_ctx
     /* On Wayland the seat's state lives with the surface, here. The
      * frontend starts the input driver; it is handed that state. */
 diff --git a/gfx/drivers_context/wayland_vk_ctx.c b/gfx/drivers_context/wayland_vk_ctx.c
+index 5fe6c05ea9..a7edd15796 100644
 --- a/gfx/drivers_context/wayland_vk_ctx.c
 +++ b/gfx/drivers_context/wayland_vk_ctx.c
 @@ -233,6 +233,10 @@ error:

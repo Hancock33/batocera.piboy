@@ -1,7 +1,8 @@
 diff --git a/input/drivers/udev_input.c b/input/drivers/udev_input.c
+index 91f6781252..e00cab0e05 100644
 --- a/input/drivers/udev_input.c
 +++ b/input/drivers/udev_input.c
-@@ -4225,6 +4225,65 @@ static float udev_get_sensor_input(void *data, unsigned port, unsigned id)
+@@ -4183,6 +4183,65 @@ static float udev_get_sensor_input(void *data, unsigned port, unsigned id)
     return 0.0f;
  }
  
@@ -67,7 +68,7 @@ diff --git a/input/drivers/udev_input.c b/input/drivers/udev_input.c
  /* @denied counts the nodes that exist but rejected the open with
   * EACCES, so the caller can tell a machine with no such devices apart
   * from one where the user lacks read access to them. */
-@@ -4237,6 +4296,11 @@ static bool open_devices(udev_input_t *udev,
+@@ -4195,6 +4254,11 @@ static bool open_devices(udev_input_t *udev,
     struct udev_list_entry     *devs = NULL;
     struct udev_list_entry     *item = NULL;
     struct udev_enumerate *enumerate = udev_enumerate_new(udev->udev);
@@ -79,7 +80,7 @@ diff --git a/input/drivers/udev_input.c b/input/drivers/udev_input.c
  
     RARCH_DBG("[udev] Adding devices of type %u -> \"%s\".\n", type, type_str);
     if (!enumerate)
-@@ -4249,8 +4313,27 @@ static bool open_devices(udev_input_t *udev,
+@@ -4207,8 +4271,27 @@ static bool open_devices(udev_input_t *udev,
  
     for (item = devs; item; item = udev_list_entry_get_next(item))
     {

@@ -50,7 +50,7 @@ Utils|[syncthing](http://github.com/syncthing/syncthing)|v2.2.1-rc.1|Dec 19, 202
 Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|12.0rc3|Dec 19, 2026
 Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261219|Dec 19, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|c1bf9485d397bf1c0ccc1f1980614880e521be0e|Dec 19, 2026
-Emulators|[retroarch](http://github.com/libretro/RetroArch)|462f2ba661c49c8d7582909928e564be96b62711|Dec 19, 2026
+Emulators|[retroarch](http://github.com/libretro/RetroArch)|087e1b25d2229ac8c49b5065ac6c1be4cf776552|Dec 19, 2026
 Engines|[libpinmame](http://github.com/vpinball/pinmame)|00aa378b44b7c755be063de9eee20dd63a10573d|Dec 19, 2026
 Engines|[vpinball](http://github.com/vpinball/vpinball)|e3770438211c6ee8ba7c80177fd52b4b298cfbcf|Dec 19, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|a91e38bbc6af5a70c9aa05e592f2da303f7d9b54|Dec 19, 2026
@@ -178,6 +178,7 @@ Ports|[nblood](http://github.com/NBlood/NBlood)|r14397|Dec 12, 2026
 Utils|[shadps4-qtlauncher](https://github.com/shadps4-emu/shadps4-qtlauncher.git)|77f474e451028bb06db0e8e27f8a570e2ee58b4c|Dec 12, 2026
 Engines|[libdmdutil](http://github.com/vpinball/libdmdutil)|120d0ca20339cc581c435ebfa5a8cee88b1cb522|Dec 12, 2026
 Engines|[libserum](http://github.com/PPUC/libserum)|v3.0.0|Dec 12, 2026
+Utils|[batocera-onscreen-keyboard](http://github.com/jjsullivan5196/wvkbd)|v0.21.1|Dec 11, 2026
 Utils|[fdupes](http://github.com/adrianlopezroche/fdupes)|v2.5.2|Dec 11, 2026
 Engines|[libfreeimage](http://github.com/toxieainc/freeimage)|83518b2ad1d03c46274531cc28cd262bc19f59dc|Dec 11, 2026
 Gpu|[vulkan-validationlayers](https://github.com/KhronosGroup/Vulkan-ValidationLayers.git)|vulkan-sdk-1.4.370.0|Dec 11, 2026
@@ -227,6 +228,8 @@ Engines|[gametank-emulator](https://github.com/clydeshaffer/GameTankEmulator)|fe
 Looks|[odin-bezels](https://github.com/Tovarichtch/Odin/releases)|v0.1.2|Dec 03, 2026
 Ports|[box64](http://github.com/ptitseb/box64)|v0.4.5-2|Dec 03, 2026
 Ports|[etlegacy](https://github.com/etlegacy/etlegacy.git)|3d04da06a2dafe9865073f6302afb6180f6d2e60|Dec 03, 2026
+Toolchain|[toolchain-optional-linaro-aarch64-elf](https://dl.armbian.com/_toolchain)|7.3.1-2018.05|Dec 03, 2026
+Toolchain|[toolchain-optional-xpack-riscv-none-embed](https://dl.armbian.com/_toolchain)|8.3.0-1.2|Dec 03, 2026
 Gpu|[shaderc](http://github.com/google/shaderc)|v2026.5|Dec 03, 2026
 Emulators|[libretro-beetle-vb](http://github.com/libretro/beetle-vb-libretro)|3d8052cfee21bf3987545edc684c37f150155d4f|Dec 03, 2026
 Emulators|[libretro-colortvgame](http://github.com/d-cglt/color-tv-game-simulator)|4720d2ae8f4dc381a2bd4d6ce0402c68873058fc|Dec 03, 2026
@@ -276,6 +279,7 @@ Emulators|[libretro-fceumm](http://github.com/libretro/libretro-fceumm)|fb919fb6
 Emulators|[libretro-prboom](http://github.com/libretro/libretro-prboom)|ab781e69a8bdb1e8b086df960b09a786f69850f1|Nov 22, 2026
 Boot|[uboot-rk3588](https://u-boot.osuosl.org)|2026.10|Nov 21, 2026
 Ports|[uqm](https://git.code.sf.net/p/sc2/uqm)|3ec5f474b366d7ecc72bec6dfe23367520a1918d|Nov 21, 2026
+Libraries|[ffmpeg-rockchip](https://github.com/nyanmisaka/ffmpeg-rockchip.git)|0dc90ed512267173074e96ba0a129c3219fd355f|Nov 20, 2026
 Emulators|[libretro-supermodel](http://github.com/libretro/Libretro-Supermodel)|9b4aece23e968207b69dd662c0e5b7d2dbce39a9|Nov 20, 2026
 Engines|[ruffle](http://github.com/ruffle-rs/ruffle)|v0.8.0|Nov 19, 2026
 Boot|[batocera-rkbin](https://github.com/batocera-linux/batocera-rkbin.git)|290e719c708f17f36b5a13a4c620e7cda0f1ac46|Nov 18, 2026
@@ -287,7 +291,6 @@ Emulators|[libretro-race](http://github.com/libretro/RACE)|c660d9ab5aafb47aefff9
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
 Ports|[corsixth](http://github.com/CorsixTH/CorsixTH)|v0.70.3|Nov 15, 2026
 Python|[python-cog](http://github.com/nedbat/cog)|v3.6.1|Nov 15, 2026
-Utils|[batocera-onscreen-keyboard](http://github.com/jjsullivan5196/wvkbd)|v0.21.1|Nov 15, 2026
 Emulators|[libretro-freej2me](http://github.com/TASEmulators/freej2me-plus)|1.53|Nov 15, 2026
 Emulators|[libretro-melonds](http://github.com/libretro/melonds)|4081e8358e66f1ea11879560be6b813dfeaab75a|Nov 15, 2026
 Hardware|[pironman5](http://github.com/sunfounder/pironman5)|v1.3.22-test4|Nov 14, 2026
@@ -503,7 +506,6 @@ Emulators|[bigpemu](https://www.richwhitehouse.com/jaguar/builds)|v1221|May 10, 
 Emulators|[nanoboyadvance](https://github.com/nba-emu/NanoBoyAdvance.git)|v1.8.3|May 10, 2026
 Utils|[mergerfs](http://github.com/trapexit/mergerfs)|2.42.0|May 08, 2026
 Boot|[uboot-odroid-xu4](https://github.com/hardkernel/u-boot.git)|7d5876d36f4120034f1902b12d6799b147bec884|Apr 30, 2026
-Libraries|[ffmpeg-rockchip](https://github.com/nyanmisaka/ffmpeg-rockchip.git)|0dc90ed512267173074e96ba0a129c3219fd355f|Apr 23, 2026
 Python|[python-adafruit-circuitpython-busdevice](https://files.pythonhosted.org/packages/40/c0/f789bfc16d2e7eed23171f264b961ceb25314ba92d733be5bd47a4ecb23e)|5.2.17|Apr 23, 2026
 Python|[python-adafruit-circuitpython-connectionmanager](https://files.pythonhosted.org/packages/a0/29/1653838bc0e5c6119fa2b03edb58b592a2475e7cf99810064a99e5eb8994)|3.1.8|Apr 23, 2026
 Python|[python-adafruit-circuitpython-neopixel-spi](https://files.pythonhosted.org/packages/c9/77/b653bcdb0b82c1bf1534cbe68496718ec69eafb03c83a46bd1b21dd5bd09)|1.0.16|Apr 23, 2026
@@ -639,5 +641,3 @@ Controllers|[qtsixa-shanwan](http://github.com/batocera-linux/qtsixa)|f011937030
 Network|[broadcom-wl](https://docs.broadcom.com/docs-and-downloads/docs/linux_sta)|6_30_223_271|Sept 18, 2015
 Utils|[evmapy](http://github.com/kempniu/evmapy)|bd65338c236cd30b4f2d7835733ea5d6b108b75d|Jul 09, 2015
 Utils|[pm-utils](https://pm-utils.freedesktop.org/releases)|1.4.1|Jul 04, 2010
-Toolchain|[toolchain-optional-linaro-aarch64-elf](https://dl.armbian.com/_toolchain)|7.3.1-2018.05|N/A
-Toolchain|[toolchain-optional-xpack-riscv-none-embed](https://dl.armbian.com/_toolchain)|8.3.0-1.2|N/A
