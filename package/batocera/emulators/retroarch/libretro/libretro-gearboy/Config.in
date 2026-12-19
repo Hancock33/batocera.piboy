@@ -3,8 +3,8 @@ config BR2_PACKAGE_LIBRETRO_GEARBOY
 	depends on BR2_INSTALL_LIBSTDCPP
 
 	help
-	  Gearboy is a very accurate, cross-platform Game Boy / Game Boy Color
-	  emulator written in C++.
+	  Gearboy is a very accurate, cross-platform Game Boy / Game Boy
+	  Color emulator written in C++.
 
 	  https://github.com/drhelius/Gearboy
 
