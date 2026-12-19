@@ -20,7 +20,7 @@ atom:
   comment_en:           |
                         Requires MAME BIOS file atom.zip
                         Using software list mode is recommended. Software list cassettes don't work but floppies do.
-                        Disks will automatically show contents, if the program isn't auto-launched, type the program name followed by a double quote (mapped to shift-2) and hit enter to run.
+                        Disks will automatically show their contents. If the program isn't auto-launched, type the program name followed by a double quote (mapped to shift-2) and hit enter to run.
   comment_br:           |
                         Requer o arquivo atom.zip da BIOS do MAME
                         Recomenda-se o uso do modo de lista de software. Os cassetes de lista de software não funcionam, mas os disquetes sim.
@@ -47,7 +47,7 @@ electron:
   comment_en:           |
                         Requires MAME BIOS files electron.zip, electron64.zip, electron_plus1.zip, electron_plus3.zip
                         Using software list mode (cassette) is recommended.
-                        Tapes should auto-load, use the MAME menu to stop/play/rewind if needed.
+                        Tapes should auto-load; use the MAME menu to stop/play/rewind if needed.
   comment_br:           |
                         Requer os arquivos electron.zip, electron64.zip, electron_plus1.zip, electron_plus3.zip da BIOS do MAME
                         Recomenda-se o uso do modo de lista de software (cassete).
@@ -1509,7 +1509,7 @@ pdp1:
                         Use Control-Enter or Start to start after loading. Loading may take some time,
                         if the green lights are blinking, it is loading.
 
-                        Spacewar is two player only, if you only have one controller connected, it will control both ships.
+                        Spacewar is two-player only. If you only have one controller connected, it will control both ships.
   comment_br:           |
                         Use Control-Enter ou Start para iniciar após o carregamento. O carregamento pode demorar algum tempo,
                         se as luzes verdes estiverem piscando, ele está carregando.
@@ -1747,7 +1747,7 @@ easyrpg:
   release:              2000
   hardware:             port
   comment_en:           |
-                        The EasyRPG engine supports RPG Maker 2000 and 2003 games, you have to put the game's entire folder inside, and add .easyrpg to its name. The game folder is the one containing the RPG_RT.ldb file.
+                        The EasyRPG engine supports RPG Maker 2000 and 2003 games. Put the game's entire folder inside, and add .easyrpg to its name. The game folder is the one containing the RPG_RT.ldb file.
   comment_br:           |
                         A engine do EasyRPG suporta jogos RPG Maker 2000 e 2003, você deve colocar a pasta inteira do jogo dentro do diretório, e adicionar .easyrpg ao final do nome da pasta do jogo, aquela que contém o arquivo RPG_RT.ldb.
 
@@ -3432,7 +3432,7 @@ jkdf2:
                         Then create a blank launch file with a .jedi extension in the created directory to be able to start the game from ES.
                         i.e. `Jedi Knight - Dark Forces 2.jedi` or `Mysteries of the Sith.jedi`.
 
-                        Jedi Knight - Dark Forces 2 is ideally designed to be best played with a mouse and keyboard.
+                        Jedi Knight - Dark Forces 2 is best played with a mouse and keyboard.
                         We have however mapped a gamepad style controller to the default keyboard for controller use.
 
                         Do not enable the joystick option in OpenJKDF2 as the controls aren't ideal.
@@ -3484,7 +3484,7 @@ mohaa:
                         Depending on the name used, we will choose the version of MOHAA to load.
                         Therefore ensure you name it correctly. i.e. `Medal of Honour - Allied Assault - Spearhead.mohaa`
 
-                        These MOHAA games are ideally designed to be best played with a mouse and keyboard.
+                        These MOHAA games are best played with a mouse and keyboard.
                         We have however mapped a gamepad style controller to the default keyboard / mouse for controller use.
 
                         For more info: https://wiki.batocera.org/systems:mohaa
@@ -3850,7 +3850,7 @@ sonic3-air:
                         In this folder you need the Sonic_Knuckles_wSonic3.bin rom file to play Sonic 3 A.I.R. (Angel Island Revisited).
                         It is important that the rom file matches this name exactly.
                         Additionally, create a blank `Sonic 3 - Angel Island Revisited.s3air` file.
-                        This file will allow EMulationStation to launch Sonic 3 A.I.R. and scrape artwork etc.
+                        This file will allow EmulationStation to launch Sonic 3 A.I.R. and scrape artwork etc.
 
                         For more info: https://wiki.batocera.org/systems:sonic3-air
   comment_fr:           |
@@ -3938,7 +3938,7 @@ theforceengine:
   group:                ports
   path:                 /userdata/roms/ports/theforceengine
   comment_en:           |
-                        The Force Engine (TFE) uses the games files from older LucasArts games like `Dark Forces` & soon `Outlaws` in Batocera.
+                        The Force Engine (TFE) uses the game files from older LucasArts games like `Dark Forces` & soon `Outlaws` in Batocera.
                         To use TFE in Batocera, you need to do the following:
 
                         1. Install the game you wish to use with The Force Engine in Windows (Steam or GOG recommended)
@@ -3987,11 +3987,11 @@ themehospital:
   path:                 /userdata/roms/ports/themehospital
   comment_en:           |
                         Theme Hospital engine written in LUA.
-                        Grab a copy of your game or get it on GoG.
-                        Copy the extracted folder with their contents from your Theme Hospital install (or use innoextract) into `/userdata/roms/ports/themehospital`
+                        Grab a copy of your game or get it on GOG.
+                        Copy the extracted folder and its contents from your Theme Hospital install (or use innoextract) into `/userdata/roms/ports/themehospital`
                         Create a corsixth.game file into '/userdata/roms/ports/themehospital/'
-                        If you want to listen to non-Theme-Hospital music or use an remastered version of original soundtracks, create a folder MP3 inside '/userdata/roms/ports/themehospital/' and add your MP3 files.
-                        If you want to change the names of songs ingame, into MP3 folder make a file called names.txt and write the file name on one row, followed by the desired ingame name on the next row.
+                        If you want to listen to non-Theme-Hospital music or use a remastered version of the original soundtrack, create a folder named MP3 inside '/userdata/roms/ports/themehospital/' and add your MP3 files.
+                        If you want to change the names of songs in-game, create a file called names.txt in the MP3 folder and write the file name on one row, followed by the desired in-game name on the next row.
 
 traider:
   name:                 Tomb Raider
@@ -4663,7 +4663,7 @@ cave3rd:
                         You need to run a ROM at least once AND be connected to the internet.
                         This creates the directory structure & installs the associated Windows libraries for WINE.
 
-                        Note: It may take some minutes before the game starts with the first use, this is NORMAL!
+                        Note: It may take some minutes before the game starts the first time. This is NORMAL!
                         *** Please be patient as it can take up to 2 minutes depending on your internet connection speed ***
 
                         -----------------
@@ -4672,7 +4672,7 @@ cave3rd:
 
                         Currently controllers cannot be configured using the desktop app.
                         This is a limitation of the Demul app under Wine but also a known buggy pad plugin, even under Windows.
-                        Currently we map 2 players using the emulators default keyboard configuration using evmapy.
+                        Currently we map 2 players using the emulator's default keyboard configuration using evmapy.
 
                         ------------------
                         Demul Service Menu
@@ -5124,7 +5124,7 @@ naomi2:
                         You need to run a ROM at least once AND be connected to the internet.
                         This creates the directory structure & installs the associated Windows libraries for Wine.
 
-                        Note: It may take some time before the game starts with the first use, this is NORMAL!
+                        Note: It may take some time before the game starts the first time. This is NORMAL!
                         *** Please be patient as it can take up to 2 minutes depending on your internet connection speed ***
 
                         -----------
@@ -5133,7 +5133,7 @@ naomi2:
 
                         Currently controllers cannot be configured using the desktop app.
                         This is a limitation of the Demul app under Wine but also a known buggy pad plugin, even under Windows.
-                        Currently we only map Player 1 using the emulators default keyboard configuration using evmapy.
+                        Currently we only map Player 1 using the emulator's default keyboard configuration using evmapy.
 
                         Note: Future consideration:
 
@@ -5452,7 +5452,7 @@ zxspectrum:
                         Timex 2
                         Fuller Joystick
 
-                        Users can configure their joystick types in the input configuration on the front end (Hotkey+B). However, fuse-libretro allows for two joysticks at maximum so only users one and two can actually use theirs in the emulation.
+                        Users can configure their joystick types in the input configuration on the front end (Hotkey+B). However, fuse-libretro allows a maximum of two joysticks, so only users one and two can actually use theirs in the emulation.
 
                         Users 1 and 2 can choose any of the joysticks as their device types, user 3 can only choose the Sinclair Keyboard.
 
@@ -5460,7 +5460,7 @@ zxspectrum:
 
                         There are some conflicts in the way the input devices interact because of the use of the physical keyboard keys as joystick buttons. For a good gaming experience, set the user device types as follows:
 
-                        For joystick games: Set user 1 to a joystick type. Optionally, set user 2 to another joystick type (local cooperative games). Set user 3 to none. This way, you can use L1 as RETURN, R1 as SPACE, and SELECT to bring the embedded keyboard.
+                        For joystick games: Set user 1 to a joystick type. Optionally, set user 2 to another joystick type (local cooperative games). Set user 3 to none. This way, you can use L1 as RETURN, R1 as SPACE, and SELECT to bring up the embedded keyboard.
                         For keyboard games: Set users 1 and 2 to none, and user 3 to Sinclair Keyboard. You won't have any joystick and the embedded keyboard won't work, but the entire physical keyboard will be available for you to type in those text adventure commands.
 
                         If you set a joystick along with the keyboard, the joystick will work just fine except for the bindings to RETURN and SPACE, and the keyboard won't register the keys assigned to the Cursor joystick, or to the L1 and R1 buttons for all other joystick types.
@@ -5636,10 +5636,10 @@ psvita:
                         ---------------------------------
                         Games require the system modules be present for Vita3K to (low level) emulate them.
                         This can be done by installing the PS Vita firmware through Vita3K.
-                        Note: You MUST set-up Vita3k using the F1 option, choose applications & then run the Vita3K-config program
+                        Note: You MUST set up Vita3K using the F1 option, choose applications & then run the Vita3K-config program
                         1. Go through the wizard hitting next for all the default options & create a user account.
 
-                        Note: do not change the path for Vita3k to run.
+                        Note: do not change the path for Vita3K to run.
                         2. You must install the required firmware:
                         The firmware can be downloaded from the official PlayStation website here:
                         https://www.playstation.com/en-us/support/hardware/psvita/system-software/
@@ -5663,7 +5663,7 @@ psvita:
                         Just be sure to replace the file with a .psvita extension alternative.
                         i.e. Street Fighter X Tekken (USA) [PCSE00005].psvita
 
-                        This will enable Emulation Station to see your installed game & launch it via the ES GUI.
+                        This will enable EmulationStation to see your installed game & launch it via the ES GUI.
                         Please refer to the wiki - https://wiki.batocera.org/playground:systems:psvita
   comment_fr:           |
                         Le premier émulateur au monde pour la PlayStation Vita.
