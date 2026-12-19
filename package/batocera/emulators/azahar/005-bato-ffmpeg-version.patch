@@ -9,10 +9,10 @@ Subject: [PATCH] Drop the FFmpeg 7.x pin and use the FFmpeg 8+ supported-config 
  2 files changed, 29 insertions(+), 20 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 5d20265..cc4c0b3 100644
+index bee4155..c249469 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -408,8 +408,6 @@ find_package(Threads REQUIRED)
+@@ -409,8 +409,6 @@ find_package(Threads REQUIRED)
  
  if (ENABLE_FFMPEG)
      include(FindFFmpeg)
