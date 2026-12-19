@@ -566,9 +566,10 @@ msgid "10 - 5.4 MHz"
 msgstr ""
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "10 Extra Columns"
-msgstr ""
+msgstr "10 zutabe gehigarri"
 
 #. TRANSLATION: libretro/freej2me
 #, fuzzy
@@ -857,9 +858,10 @@ msgid "11th"
 msgstr "11.a"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "12 Extra Columns"
-msgstr ""
+msgstr "12 zutabe gehigarri"
 
 #. TRANSLATION: libretro/snes9x_next, libretro/x1
 msgctxt "game_options"
@@ -1086,9 +1088,10 @@ msgid "14 - 3.8 MHz"
 msgstr "14 - 3,8 MHz"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "14 Extra Columns"
-msgstr ""
+msgstr "14 zutabe gehigarri"
 
 #. TRANSLATION: libretro/hatari, libretro/hatarib
 msgctxt "game_options"
@@ -1263,9 +1266,10 @@ msgid "16 (Default)"
 msgstr "16 (Lehenetsia)"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "16 Extra Columns"
-msgstr ""
+msgstr "16 zutabe gehigarri"
 
 #. TRANSLATION: amiberry, libretro/hatari
 msgctxt "game_options"
@@ -1453,9 +1457,10 @@ msgid "18 (Default)"
 msgstr "18 (Lehenetsia)"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "18 Extra Columns"
-msgstr ""
+msgstr "18 zutabe gehigarri"
 
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
@@ -1592,9 +1597,10 @@ msgid "1st Joystick (2 Axes, 2 Btns)"
 msgstr "1. joystick-a (2 ardatz, 2 botoi)"
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid "1x (640x480) (Default)"
-msgstr ""
+msgstr "1x (640x480) (Bestean behin) (Lehenetsia)"
 
 #. TRANSLATION: eden, lichii
 msgctxt "game_options"
@@ -1679,9 +1685,10 @@ msgid "2 - 26.8 MHz"
 msgstr "2 - 26,8 MHz"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "2 Extra Columns"
-msgstr ""
+msgstr "2 zutabeko gehigarriak"
 
 #. TRANSLATION: libretro/bsnes-jg, libretro/handy, libretro/potator
 msgctxt "game_options"
@@ -1840,9 +1847,10 @@ msgid "20 (Default)"
 msgstr "20 (Lehenetsia)"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "20 Extra Columns"
-msgstr ""
+msgstr "20 zutabe gehigarri"
 
 #. TRANSLATION: libretro/freej2me
 #, fuzzy
@@ -1969,9 +1977,10 @@ msgid "21st"
 msgstr "21.a"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "22 Extra Columns"
-msgstr ""
+msgstr "22 zutabe gehigarri"
 
 #. TRANSLATION: libretro/x1, libretro/zc210, libretro/zc250x
 msgctxt "game_options"
@@ -2029,9 +2038,10 @@ msgid "23rd"
 msgstr "23.a"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "24 Extra Columns"
-msgstr ""
+msgstr "24 zutabe gehigarri"
 
 #. TRANSLATION: libretro/cap32
 msgctxt "game_options"
@@ -2298,9 +2308,10 @@ msgid "2D LAYER UPSCALING FILTER"
 msgstr "2D GEREZEN ESKALATZE-SUZGATZAILEA"
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid "2D PICKUPS"
-msgstr ""
+msgstr "2D hartzaileak"
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -2845,9 +2856,10 @@ msgid "35 (Default)"
 msgstr "35 (Lehenetsia)"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "35 FPS"
-msgstr ""
+msgstr "35 FPS"
 
 #. TRANSLATION: amiberry, libretro/puae, libretro/puae2021
 msgctxt "game_options"
@@ -2860,9 +2872,10 @@ msgid "350 ms"
 msgstr ""
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "3500 Hz (Default)"
-msgstr ""
+msgstr "3500 Hz (Bestean behin)"
 
 #. TRANSLATION: libretro/2048
 #, fuzzy
@@ -3037,9 +3050,10 @@ msgid "4 - 13.4 MHz"
 msgstr "4 - 13,4 MHz"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "4 Extra Columns"
-msgstr ""
+msgstr "4 zutabe gehigarri"
 
 #. TRANSLATION: libretro/bsnes-jg, libretro/handy, libretro/potator
 msgctxt "game_options"
@@ -3290,9 +3304,10 @@ msgid "464 DDI"
 msgstr "464 DDI"
 
 #. TRANSLATION: libretro/boom3, libretro/quicknes, libretro/race, libretro/vitaquake2, libretro/vitaquake3, ...
+#, fuzzy
 msgctxt "game_options"
 msgid "48 kHz"
-msgstr ""
+msgstr "48 kHz"
 
 #. TRANSLATION: libretro/amiberry, libretro/supafaust, libretro/zc210, libretro/zc250x, libretro/zesarpcw, ...
 msgctxt "game_options"
@@ -3831,9 +3846,10 @@ msgid "6 - 8.9 MHz"
 msgstr ""
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "6 Extra Columns"
-msgstr ""
+msgstr "6 zutabe gehigarri"
 
 #. TRANSLATION: libretro/gpsp, libretro/potator
 msgctxt "game_options"
@@ -4354,9 +4370,10 @@ msgid "8 - 6.7 MHz"
 msgstr ""
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "8 Extra Columns"
-msgstr ""
+msgstr "8 zutabe gehigarri"
 
 #. TRANSLATION: libretro/gpsp, libretro/potator
 msgctxt "game_options"
@@ -4604,9 +4621,10 @@ msgid "90fps"
 msgstr "90fps"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "93C46 16-bit"
-msgstr ""
+msgstr "93C46 16 biteko"
 
 #. TRANSLATION: libretro/gearlynx
 msgctxt "game_options"
@@ -4634,9 +4652,10 @@ msgid "93C66 8-bit"
 msgstr ""
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "93C76 16-bit"
-msgstr ""
+msgstr "93C76 16 biteko"
 
 #. TRANSLATION: libretro/gearlynx
 msgctxt "game_options"
@@ -4644,14 +4663,16 @@ msgid "93C76 8-bit"
 msgstr ""
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "93C86 16-bit"
-msgstr ""
+msgstr "93C86 16 biteko"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "93C86 8-bit"
-msgstr ""
+msgstr "93C86 8 biteko"
 
 #. TRANSLATION: libretro/boom3, libretro/quicknes, libretro/vitaquake2, libretro/vitaquake3
 #, fuzzy
@@ -5028,9 +5049,10 @@ msgid "AMD Athlon, 1.2GHz (1000000 cps)"
 msgstr "AMD Athlon, 1.2GHz (1000000 cps)"
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid "AMD FSR 1"
-msgstr ""
+msgstr "AMD FSR 1"
 
 #. TRANSLATION: eden, lichii
 msgctxt "game_options"
@@ -5806,11 +5828,14 @@ msgid "Adaptive Sync (Default)"
 msgstr "Sinkronizazio moldagarria (Lehenetsia)"
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Adaptive shows a late frame at once, torn, instead of waiting for the next "
 "refresh."
 msgstr ""
+"Adaptivek berehala erakusten du atzeratutako, zatikatuta dagoen irudi bat, "
+"hurrengo berritzealdia itxaron beharrean."
 
 #. TRANSLATION: libretro/colortvgame
 #, fuzzy
@@ -6048,9 +6073,10 @@ msgid "All Borders"
 msgstr "Ertz guztiak"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "All Cores"
-msgstr ""
+msgstr "Nukleo guztiak"
 
 #. TRANSLATION: libretro/sameduck
 msgctxt "game_options"
@@ -6058,9 +6084,10 @@ msgid "All Games (Default)"
 msgstr "Joko guztiak (Lehenetsia)"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "All Screens (Default)"
-msgstr ""
+msgstr "Pantaila guztiak (lehenetsita)"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -6499,9 +6526,10 @@ msgid "Apply Hatari's compatibility patches to TOS."
 msgstr "Aplikatu Hatariren bateragarritasun-adabakiak TOSi."
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
+#, fuzzy
 msgctxt "game_options"
 msgid "Apply a PCSX2 post-processing shader to the image."
-msgstr ""
+msgstr "Irudiari PCSX2 post-prozesamendu shader bat aplikatu."
 
 #. TRANSLATION: libretro/dosbox_pure
 msgctxt "game_options"
@@ -6974,10 +7002,13 @@ msgstr ""
 "Auto aukerak ertz horizontalak jokoak erabiltzen duen eremura mozten ditu."
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Auto detects Resurrection of Evil from a d3xp folder. Applies on restart."
 msgstr ""
+"Autoak d3xp karpetatik Resurrection of Evil automatikoki detektatzen du. "
+"Berrabiaraztean aplikatzen da."
 
 #. TRANSLATION: libretro/dinothawr
 msgctxt "game_options"
@@ -7129,9 +7160,10 @@ msgstr ""
 "jokoetan. HUD/UI bezalako 2D elementuak luza daitezke."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Autumn"
-msgstr ""
+msgstr "Udazkena"
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -7305,9 +7337,10 @@ msgid "BGFX for post-processing, accel/opengl for raw image."
 msgstr "BGFX postprozesatzeko; accel/opengl irudi gordinerako."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "BHGOS"
-msgstr ""
+msgstr "BHGOS"
 
 #. TRANSLATION: libretro/jaxe
 #, fuzzy
@@ -8115,9 +8148,10 @@ msgid "Bulgarian"
 msgstr "Bulgariera"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Bung/EMS"
-msgstr ""
+msgstr "Bung/EMS"
 
 #. TRANSLATION: mugen.keys
 msgctxt "keys_files"
@@ -8304,9 +8338,10 @@ msgid "CARD READER"
 msgstr "TXARTEL IRAKURLEA"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "CARTRIDGE HARDWARE"
-msgstr ""
+msgstr "Kartutxo-hardwarea"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -8354,9 +8389,10 @@ msgid "CD ADD-ON (MD MODE)"
 msgstr "CD GEHIGARRIA (MD MODUA)"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "CD ADD-ON FOR CARTRIDGES"
-msgstr ""
+msgstr "Kartutxoentzako CD gehigarria"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -8519,24 +8555,28 @@ msgid "CGA PALETTE"
 msgstr "CGA PALETA"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "CHANNEL 0 VOLUME"
-msgstr ""
+msgstr "KANALA 0 BOLUMENA"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "CHANNEL 1 VOLUME"
-msgstr ""
+msgstr "KANALA 1 BOLUMENA"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "CHANNEL 2 VOLUME"
-msgstr ""
+msgstr "2. KANALA BOLUMENA"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "CHANNEL 3 VOLUME"
-msgstr ""
+msgstr "3. KANALA BOLUMENA"
 
 #. TRANSLATION: armsx2, cannonball, libretro/armsx2, libretro/pcsx2, mupen64plus, ...
 msgctxt "game_options"
@@ -8599,9 +8639,10 @@ msgid "CLEAR GAME SAVE DATA ON LOAD"
 msgstr "GARBITU JOKOAREN GORDETAKO DATUAK KARGATZEAN"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "COIN LIMIT PLUGIN"
-msgstr ""
+msgstr "Txanpon-muga-plugina"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -8705,9 +8746,10 @@ msgid "COMBAT DIFFICULTY"
 msgstr "BORROKAREN ZAILTASUNA"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "COMLYNX LINK CABLE"
-msgstr ""
+msgstr "COMLYNX lotura-kablea"
 
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
@@ -9012,14 +9054,16 @@ msgid "CPU CORES"
 msgstr "PUZ NUKLEOAK"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "CPU CORES IN GAME"
-msgstr ""
+msgstr "Jokoan dauden CPU nukleoak"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "CPU CORES IN MENUS"
-msgstr ""
+msgstr "Menuko CPU nukleoak"
 
 #. TRANSLATION: dosbox
 msgctxt "game_options"
@@ -9087,18 +9131,24 @@ msgid "CPU Type used in emulation"
 msgstr "Emulazioan erabilitako PUZ mota"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "CPU cores left online while no game is running. Games use the CPU CORES IN "
 "GAME option."
 msgstr ""
+"Joko bat martxan ez dagoenean CPU-nukleoak linean uzten dira. Jokoek "
+"\"Jokoan dauden CPU-nukleoak\" aukera erabiltzen dute."
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "CPU cores online while this game runs. Light systems use fewer cores by "
 "default."
 msgstr ""
+"Jokoa exekutatzen den bitartean CPUko nukleoak linean daude. Argi-sistemek "
+"lehenetsita nukleo gutxiago erabiltzen dituzte."
 
 #. TRANSLATION: shared
 #, fuzzy
@@ -9479,9 +9529,10 @@ msgid "Callback (Default)"
 msgstr "Callback (Lehenetsia)"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -12185,9 +12236,10 @@ msgstr ""
 "VRR."
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid "Doom 3"
-msgstr ""
+msgstr "Doom 3"
 
 #. TRANSLATION: libretro/beetle-saturn, libretro/tic80
 msgctxt "game_options"
@@ -12518,9 +12570,10 @@ msgid "EEPROM 93C46"
 msgstr "EEPROM 93C46"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "EEPROM TYPE"
-msgstr ""
+msgstr "EEPROM mota"
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -12882,9 +12935,10 @@ msgid "El Salvador"
 msgstr "El Salvador"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "ElCheapoSD"
-msgstr ""
+msgstr "ElCheapoSD"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -12892,9 +12946,10 @@ msgid "Electron"
 msgstr "Electron"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "Electron w/64k Master RAM Board (Default)"
-msgstr ""
+msgstr "Electron 64k Master RAM plaka (Besteanik gabe)"
 
 #. TRANSLATION: libretro/zc210
 #, fuzzy
@@ -13045,9 +13100,10 @@ msgstr ""
 "osoa)."
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "Emulates the YM2612 DAC distortion of early consoles."
-msgstr ""
+msgstr "Lehen kontsoletako YM2612 DAC-aren distortsioa imitatzen du."
 
 #. TRANSLATION: libretro/sameboy
 msgctxt "game_options"
@@ -14126,9 +14182,10 @@ msgid "Extra (4 Pixels)"
 msgstr "Gehigarria (4 pixel)"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "Extra - 4 Players"
-msgstr ""
+msgstr "Extra - 4 jokalari"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -15154,9 +15211,12 @@ msgid "Fit resolution scale"
 msgstr "Egokitu bereizmen-eskala"
 
 #. TRANSLATION: libretro/opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "Fit the DVC for FMV titles when vmpega.rom (or impega.rom) is found."
 msgstr ""
+"vmpega.rom (edo impega.rom) aurkitzen denean, egokitu DVC FMV "
+"izenburuetarako."
 
 #. TRANSLATION: opencdi
 #, fuzzy
@@ -15259,9 +15319,10 @@ msgid "Fix texture banding when upscaling."
 msgstr "Konpondu testuretako banda-efektua bereizmena handitzean."
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid "Fixed"
-msgstr ""
+msgstr "Konponduta"
 
 #. TRANSLATION: libretro/zesarpcw
 msgctxt "game_options"
@@ -15294,11 +15355,14 @@ msgid "Fixed Interval"
 msgstr "Tarte finkoa"
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Fixed lowers input lag but costs more CPU and disables multiplayer. Applies "
 "on restart."
 msgstr ""
+"Sarrerako atzerapen finkoa konpondu du, baina CPU gehiago kontsumitzen du "
+"eta multijokoa desgaitzen du. Berrabiaraztean aplikatzen da."
 
 #. TRANSLATION: libretro/opera
 msgctxt "game_options"
@@ -15739,9 +15803,10 @@ msgid "Frontend MIDI uses RetroArch's MIDI driver."
 msgstr "Frontend MIDIk RetroArchen MIDI kontrolatzailea erabiltzen du."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Frost"
-msgstr ""
+msgstr "Izotza"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -15896,14 +15961,16 @@ msgid "GAME BOY ADVANCE FIRMWARE"
 msgstr "Game Boy Advance firmwarea"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "GAME BOY BIOS"
-msgstr ""
+msgstr "Game Boyen Biografiak"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "GAME BOY COLOR BIOS"
-msgstr ""
+msgstr "Game Boy Color BIOSak"
 
 #. TRANSLATION: libretro/skyemu
 #, fuzzy
@@ -15917,14 +15984,16 @@ msgid "GAME BOY MODE"
 msgstr "GAME BOY MODUA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "GAME BOY MODEL"
-msgstr ""
+msgstr "Game Boy eredua"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "GAME BOY PALETTE"
-msgstr ""
+msgstr "Game Boy paleta"
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -15962,9 +16031,10 @@ msgid "GAME LANGUAGE"
 msgstr "JOKOAREN HIZKUNTZA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "GAME LINK CABLE"
-msgstr ""
+msgstr "Joko-kablea"
 
 #. TRANSLATION: libretro/cannonball, libretro/craft, libretro/ecwolf, libretro/eduke32, libretro/gearboy, ...
 msgctxt "game_options"
@@ -16320,9 +16390,10 @@ msgid "GEOMETRIC DETAIL"
 msgstr "XEHETASUN GEOMETRIKOA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "GGB81"
-msgstr ""
+msgstr "GGB81"
 
 #. TRANSLATION: libretro
 msgctxt "game_options"
@@ -16568,9 +16639,10 @@ msgid "Game Boy (DMG-CPU B)"
 msgstr "Game Boy (DMG-CPU B)"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Advance"
-msgstr ""
+msgstr "Game Boy Aurreratua"
 
 #. TRANSLATION: libretro/sameboy
 #, fuzzy
@@ -16620,9 +16692,10 @@ msgid "Game Boy Color (CPU CGB E)"
 msgstr "Game Boy Color (CPU CGB E)"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy DMG"
-msgstr ""
+msgstr "Game Boy DMG"
 
 #. TRANSLATION: libretro/sameboy
 #, fuzzy
@@ -16748,9 +16821,10 @@ msgid "GameCube Controller"
 msgstr "GameCube aginte-kontrola"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "GameDrive"
-msgstr ""
+msgstr "Joko-gidatzea"
 
 #. TRANSLATION: libretro/fmsx
 #, fuzzy
@@ -17119,9 +17193,10 @@ msgid "Greyscale (Default)"
 msgstr "Gris-eskala (Lehenetsia)"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "Grid (Default)"
-msgstr ""
+msgstr "Sarea (Bestea)"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -17427,9 +17502,10 @@ msgid "Half 248x192"
 msgstr "Erdia 248x192"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "Half the Cores"
-msgstr ""
+msgstr "Nukleoen erdia"
 
 #. TRANSLATION: lichii, openraven
 msgctxt "game_options"
@@ -17681,9 +17757,10 @@ msgid "Hit position"
 msgstr "Jo posizioa"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Hitek"
-msgstr ""
+msgstr "Hitek"
 
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
@@ -17711,9 +17788,10 @@ msgid "Hong Kong"
 msgstr "Hong Kong"
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid "Hor+ (Default)"
-msgstr ""
+msgstr "Goian (Bestez ezarrita)"
 
 #. TRANSLATION: dsperate, libretro/fceumm, libretro/flycast, libretro/gearlynx, libretro/gearsystem, ...
 msgctxt "game_options"
@@ -17780,9 +17858,10 @@ msgstr ""
 "oinarrizko PUZ maiztasuna."
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid "How a new shader is drawn while it compiles."
-msgstr ""
+msgstr "Nola marrazten den shader berri bat konpilatzen den bitartean."
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -17926,9 +18005,10 @@ msgstr ""
 "motelena."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "HuC 1"
-msgstr ""
+msgstr "HuC 1"
 
 #. TRANSLATION: libretro/gearboy
 msgctxt "game_options"
@@ -18099,9 +18179,10 @@ msgid "INPUT INTERFACE"
 msgstr "SARRERA-INTERFAZEA"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "INPUT PROTOCOL"
-msgstr ""
+msgstr "Sarrera protokoloa"
 
 #. TRANSLATION: gametank-emulator
 msgctxt "game_options"
@@ -18574,9 +18655,10 @@ msgid "International"
 msgstr "Nazioartekoa"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "International (Default)"
-msgstr ""
+msgstr "Nazioartekoa (Bestea ez bada hautatuta)"
 
 #. TRANSLATION: openraven
 #, fuzzy
@@ -18596,14 +18678,16 @@ msgstr ""
 "gehitzen."
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid "Interpolation (Default)"
-msgstr ""
+msgstr "Interpolazioa (Bestea ezarrita)"
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid "Interpreted meanwhile (Default)"
-msgstr ""
+msgstr "Bitartean interpretatua (Besteak beste)"
 
 #. TRANSLATION: duckstation
 msgctxt "game_options"
@@ -18839,9 +18923,10 @@ msgid "JUMPING FLASH MODE"
 msgstr "JUMPING FLASH MODUA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Jade"
-msgstr ""
+msgstr "Jade"
 
 #. TRANSLATION: eden, xenia-edge
 msgctxt "game_options"
@@ -19075,9 +19160,10 @@ msgid "Kazakhstan"
 msgstr "Kazakhstan"
 
 #. TRANSLATION: libretro/dosbox_pure
+#, fuzzy
 msgctxt "game_options"
 msgid "Keep (Default)"
-msgstr ""
+msgstr "Gorde (Bestea)"
 
 #. TRANSLATION: cemu
 msgctxt "game_options"
@@ -19405,9 +19491,10 @@ msgid "L3/R3 (Default)"
 msgstr "L3/R3 (Lehenetsia)"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "LADDER EFFECT"
-msgstr ""
+msgstr "Eskailera-efektua"
 
 #. TRANSLATION: moonlight
 msgctxt "game_options"
@@ -19532,9 +19619,10 @@ msgid "LEFT STICK DEADZONE"
 msgstr "EZKER PALANKAREN ZONA HILA"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "LEGACY SPRITE RENDERER"
-msgstr ""
+msgstr "Legacy Sprite Errendatzailea"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -19583,9 +19671,10 @@ msgid "LIGHT GUNS"
 msgstr "ARGI-PISTOLAK"
 
 #. TRANSLATION: libretro/opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "LIGHTGUN CROSSHAIR"
-msgstr ""
+msgstr "Arma argiaren ikuskizuna"
 
 #. TRANSLATION: openjkdf2
 msgctxt "game_options"
@@ -19645,9 +19734,10 @@ msgid "LINK CABLE SCREEN PLACEMENT"
 msgstr "Kable-loturaren pantailaren kokapena"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "LINK PLAYERS"
-msgstr ""
+msgstr "Jokalariak lotu"
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
@@ -19991,16 +20081,20 @@ msgid "Legacy3D is only available on desktop OpenGL builds."
 msgstr "Legacy3D mahaigaineko OpenGL bertsioetan soilik dago erabilgarri."
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Lets cartridge games use Mega CD features such as CD music. May break some "
 "games."
 msgstr ""
+"Kartutxoko jokoek Mega CD-ren ezaugarriak, hala nola CD-musika, erabiltzen "
+"dituzte. Joko batzuk hautsi daitezke."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Li Cheng"
-msgstr ""
+msgstr "Li Cheng"
 
 #. TRANSLATION: eden, xenia-edge
 msgctxt "game_options"
@@ -20383,14 +20477,16 @@ msgid "Lynx 96k"
 msgstr "Lynx 96k"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "Lynx I"
-msgstr ""
+msgstr "Linx I"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "Lynx II"
-msgstr ""
+msgstr "Lynx II"
 
 #. TRANSLATION: libretro/snes9x
 msgctxt "game_options"
@@ -20638,9 +20734,10 @@ msgid "MBC 1"
 msgstr ""
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "MBC 1 Multicart"
-msgstr ""
+msgstr "MBC 1 Multicart"
 
 #. TRANSLATION: libretro/gearboy
 msgctxt "game_options"
@@ -20658,9 +20755,10 @@ msgid "MBC 5"
 msgstr ""
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "MBC 6"
-msgstr ""
+msgstr "MBC 6"
 
 #. TRANSLATION: libretro/gearboy
 msgctxt "game_options"
@@ -20770,9 +20868,10 @@ msgid "MISSION START"
 msgstr "MISIOAREN HASIERA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "MMM01"
-msgstr ""
+msgstr "MMM01"
 
 #. TRANSLATION: azahar, libretro/azahar
 #, fuzzy
@@ -21380,9 +21479,10 @@ msgid "Matra & Hachette Alice"
 msgstr "Matra & Hachette Alice"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "Mattel HyperScan CD-ROMs"
-msgstr ""
+msgstr "Mattel HyperScan CD-ROMak"
 
 #. TRANSLATION: dosbox, libretro/pocketsnes, openmohaa, openraven
 msgctxt "game_options"
@@ -21468,11 +21568,14 @@ msgstr ""
 "gora testurak ahal bezain laster suntsituko dira."
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Maximum number of coins per player (or limit x slots for shared-credit "
 "boards)"
 msgstr ""
+"Jokalari bakoitzeko txanpon kopuru maximoa (edo kreditu partekatu duten "
+"taulak dituzten x slot mugatzea)"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -22166,9 +22269,10 @@ msgid "Much faster than interpreter (but may have issues)."
 msgstr "Interpretatzailea baino askoz azkarragoa (baina arazoak izan ditzake)."
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "Multi - 8 Players"
-msgstr ""
+msgstr "Anitza - 8 jokalari"
 
 #. TRANSLATION: libretro/gearsystem
 #, fuzzy
@@ -22408,19 +22512,22 @@ msgid "NT Arena Brasil (Brazil)"
 msgstr "NT Arena Brasil (Brasil)"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "NT newer"
-msgstr ""
+msgstr "NT berriagoa"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "NT old 1"
-msgstr ""
+msgstr "NT zaharra 1"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "NT old 2"
-msgstr ""
+msgstr "NT zaharra 2"
 
 #. TRANSLATION: libretro/gearcoleco, libretro/gearsystem
 #, fuzzy
@@ -22498,9 +22605,10 @@ msgid "NTSC 4:3"
 msgstr "NTSC 4:3"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "NTSC 59.94Hz (Default)"
-msgstr ""
+msgstr "NTSC 59.94Hz (Bestean behin)"
 
 #. TRANSLATION: libretro/amiberry, libretro/o2em
 msgctxt "game_options"
@@ -22742,19 +22850,26 @@ msgid "Needed by some overscan demos."
 msgstr "Overscan demo batzuek behar dute."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Needs SGB1.sfc or SGB2.sfc in the bios folder. Applies on restart."
 msgstr ""
+"Bios karpeta barruan SGB1.sfc edo SGB2.sfc behar ditu. Berrabiaraztean "
+"aplikatzen da."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Needs cgb_boot.bin in the bios folder. Applies on restart."
 msgstr ""
+"cgb_boot.bin fitxategia behar da BIOS karpeta barruan. Berrabiaraztean "
+"aplikatzen da."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Needs dmg_boot.bin in the bios folder. Applies on restart."
-msgstr ""
+msgstr "bios karpetan dmg_boot.bin behar da. Berrabiaraztean aplikatzen da."
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -23063,9 +23178,10 @@ msgid "Not all games support 3D pad."
 msgstr "Joko guztiek ez dute 3D pada onartzen."
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "Not all games support non-standard protocols."
-msgstr ""
+msgstr "Joko guztiek ez dituzte protokolo estandarizatu gabekoak onartzen."
 
 #. TRANSLATION: hypseus-singe
 msgctxt "game_options"
@@ -23315,9 +23431,10 @@ msgid "OVERALL GAIN"
 msgstr "GAINANZ OROKORRA"
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid "OVERBRIGHTS"
-msgstr ""
+msgstr "Gehiegizko distirak"
 
 #. TRANSLATION: libretro/fceumm, libretro/mame, libretro/mednafen_psx, libretro/mesen, libretro/mesen-s, ...
 msgctxt "game_options"
@@ -24251,9 +24368,10 @@ msgid "PCW8256 - 256KB"
 msgstr "PCW8256 - 256KB"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "PCW8256 - 256KB (Default)"
-msgstr ""
+msgstr "PCW8256 - 256KB (Bestean behin)"
 
 #. TRANSLATION: libretro/mame, mame
 #, fuzzy
@@ -24395,9 +24513,10 @@ msgid "PIXEL FORMAT"
 msgstr "PIXEL FORMATUA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "PKJD"
-msgstr ""
+msgstr "PKJD"
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -24963,9 +25082,12 @@ msgstr ""
 "artean partekatua."
 
 #. TRANSLATION: libretro/opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "Per disc save file, or one NVRAM shared by every disc."
 msgstr ""
+"Disko bakoitzeko gordetzeko fitxategi bat, edo disko guztiek partekatzen "
+"duten NVRAM bakarra."
 
 #. TRANSLATION: flycast
 msgctxt "game_options"
@@ -25359,9 +25481,10 @@ msgid "Pointer (Default)"
 msgstr "Adarbidea (Bestea ezartzeko)"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Poke 2-in-1"
-msgstr ""
+msgstr "Poke 2-1"
 
 #. TRANSLATION: eden, libretro/anygm, libretro/dosbox_pure, xenia-edge
 msgctxt "game_options"
@@ -25791,9 +25914,10 @@ msgid "QUAD RENDERING"
 msgstr "LAUKIEN (QUAD) ERRENDATZEA"
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid "QUALITY PRESET"
-msgstr ""
+msgstr "Kalitatezko aurrezarpena"
 
 #. TRANSLATION: moonlight
 msgctxt "game_options"
@@ -26267,9 +26391,10 @@ msgid "ROM (Slot 4)"
 msgstr "ROM (4. zirrikitua)"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "ROM Only"
-msgstr ""
+msgstr "ROM bakarrik"
 
 #. TRANSLATION: gsplus
 msgctxt "game_options"
@@ -26277,9 +26402,10 @@ msgid "ROM.00"
 msgstr "ROM.00"
 
 #. TRANSLATION: gsplus
+#, fuzzy
 msgctxt "game_options"
 msgid "ROM.03 (Default)"
-msgstr ""
+msgstr "ROM.03 (Bestea)"
 
 #. TRANSLATION: gsplus
 msgctxt "game_options"
@@ -26795,9 +26921,10 @@ msgid "Replace meshed transparency by real transparency."
 msgstr "Ordeztu sare-gardentasuna benetako gardentasunarekin."
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid "Require a complete, checksum-verified pak0-pak8 set."
-msgstr ""
+msgstr "Pak0-pak8 multzo oso bat, egiaztatutako egiaztapen-kodearekin."
 
 #. TRANSLATION: dolphin, mupen64plus, tsugaru
 msgctxt "game_options"
@@ -26918,9 +27045,10 @@ msgid "Restrict the games to the features of the original consoles."
 msgstr "Mugatu jokoak jatorrizko kontsoletako ezaugarrienetara."
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid "Resurrection of Evil"
-msgstr ""
+msgstr "Gaizkiaren berpiztea"
 
 #. TRANSLATION: libretro/hatari
 #, fuzzy
@@ -26979,9 +27107,10 @@ msgid "Rich"
 msgstr "Aberatsa"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "Right"
-msgstr ""
+msgstr "Eskubidea"
 
 #. TRANSLATION: batocera-pad.keys, mugen.keys
 msgctxt "keys_files"
@@ -27044,9 +27173,10 @@ msgid "Robo Bitstik 2"
 msgstr "Robo Bitstik 2"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Rocket Games"
-msgstr ""
+msgstr "Roketen Jokoak"
 
 #. TRANSLATION: libretro/dosbox_pure
 msgctxt "game_options"
@@ -27127,9 +27257,12 @@ msgid "Rotates the screens, to simulate holding the DS sideways."
 msgstr "Pantailak biratzen ditu, DSa alboz eustea simulatzeko."
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "Rotates vertical games by 90 degrees. Intended for rotating displays."
 msgstr ""
+"Joko bertikalak 90 gradutan birarazten ditu. Pantaila birakarietarako "
+"diseinatua."
 
 #. TRANSLATION: fallout1-ce, fallout2-ce
 msgctxt "game_options"
@@ -27181,16 +27314,22 @@ msgid "Run CPU at double speed."
 msgstr "Exekutatu PUZa abiadura bikoitzean."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Run compatible games in Super Game Boy mode. Applies on restart."
 msgstr ""
+"Super Game Boy moduan exekutatu bateragarriak diren jokoak. Berrabiaraztean "
+"aplikatzen da."
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Run linked Lynx consoles. Each controller controls its own screen. Applies "
 "on restart."
 msgstr ""
+"Exekutatu lotutako Lynx kontsolak. Kontrolatzaile bakoitzak bere pantaila "
+"kontrolatzen du. Berrabiaraztean aplikatzen da."
 
 #. TRANSLATION: trx
 msgctxt "game_options"
@@ -27221,11 +27360,14 @@ msgstr ""
 "bateko latentzia gehiagorekin."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Run two linked Game Boys. Controllers 1 and 2 control screens 1 and 2. "
 "Applies on restart."
 msgstr ""
+"Exekutatu bi elkar lotutako Game Boy. 1. eta 2. kontrolatzaileek 1. eta 2. "
+"pantailak kontrolatzen dituzte. Berrabiaraztean aplikatzen da."
 
 #. TRANSLATION: libretro/gearsystem
 #, fuzzy
@@ -27272,11 +27414,14 @@ msgstr ""
 "errendimendua hobetzeko. Joko batzuetan arazoak eragin ditzake."
 
 #. TRANSLATION: azahar
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Runs the 3DS vertex shaders on the GPU instead of the CPU. Turn off if a "
 "game fails to launch."
 msgstr ""
+"3DS-eko vertex shader-ak CPUaren ordez GPUan exekutatzen ditu. Joko bat "
+"abiarazten ez bada, itzali."
 
 #. TRANSLATION: libretro/anygm, libretro/dosbox_pure, xenia-edge
 msgctxt "game_options"
@@ -27594,9 +27739,10 @@ msgid "SELECT"
 msgstr "Hautatu"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "SELECT BUTTON ROTATES SCREEN"
-msgstr ""
+msgstr "Hautatu botoia pantaila biratzeko"
 
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
@@ -27677,9 +27823,10 @@ msgid "SHADER CACHE"
 msgstr "SHADER CACHEA"
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid "SHADER COMPILATION"
-msgstr ""
+msgstr "Shader konpilazioa"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -27713,9 +27860,10 @@ msgid "SHADOWS"
 msgstr "ITZALAK"
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid "SHADOWS QUALITY"
-msgstr ""
+msgstr "Itzalen kalitatea"
 
 #. TRANSLATION: libretro/mame
 msgctxt "game_options"
@@ -27754,9 +27902,10 @@ msgid "SHOW CROSSHAIRS"
 msgstr "ERAKUTSI GURUTZE-MARRAK"
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid "SHOW EQUIPPED WEAPON"
-msgstr ""
+msgstr "Ekipatutako arma erakutsi"
 
 #. TRANSLATION: openraven
 #, fuzzy
@@ -27997,9 +28146,10 @@ msgid "SMOOTH SCALING"
 msgstr "ESKALATZE LEUNA"
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid "SMOOTH SHADOWS FROM MOVING LIGHTS"
-msgstr ""
+msgstr "Mugimenduan dauden argietatik datozen itzal leunak"
 
 #. TRANSLATION: theforceengine
 msgctxt "game_options"
@@ -28269,9 +28419,10 @@ msgid "START LEVEL"
 msgstr "HASIERAKO MAILA"
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid "STATIC WORLD SHADOWS"
-msgstr ""
+msgstr "Munduko itzal estatikoak"
 
 #. TRANSLATION: libretro/minivmac
 msgctxt "game_options"
@@ -28390,9 +28541,10 @@ msgid "STRETCH UI MENU"
 msgstr "LUZATU INTERFAZEAREN MENUA"
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid "STRICT PAK CHECKING"
-msgstr ""
+msgstr "STRICT PAK egiaztatzea"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -28415,9 +28567,10 @@ msgid "SUPER FX OVERCLOCK"
 msgstr "SUPER FX OVERCLOCKA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "SUPER GAME BOY"
-msgstr ""
+msgstr "SUPER JOKO BOY"
 
 #. TRANSLATION: libretro/mesen-s
 msgctxt "game_options"
@@ -28430,14 +28583,16 @@ msgid "SUPER GAME BOY BIOS"
 msgstr "SUPER GAME BOY BIOSA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "SUPER GAME BOY BORDER"
-msgstr ""
+msgstr "SUPER GAME BOY MUGA"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "SUPER GAME BOY FOR ALL GAMES"
-msgstr ""
+msgstr "SUPER GAME BOY JOKO GUZTIENTZAT"
 
 #. TRANSLATION: libretro/mgba
 msgctxt "game_options"
@@ -28578,14 +28733,16 @@ msgid "SYoung"
 msgstr "SGazte"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Sachen MMC1"
-msgstr ""
+msgstr "Sachen MMC1"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Sachen MMC2"
-msgstr ""
+msgstr "Sachen MMC2"
 
 #. TRANSLATION: libretro/freej2me, opencdi
 msgctxt "game_options"
@@ -28744,14 +28901,16 @@ msgid "Screen 2"
 msgstr "2. pantaila"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "Screen 3"
-msgstr ""
+msgstr "Pantaila 3"
 
 #. TRANSLATION: libretro/gearlynx
+#, fuzzy
 msgctxt "game_options"
 msgid "Screen 4"
-msgstr ""
+msgstr "Pantaila 4"
 
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
@@ -29163,9 +29322,10 @@ msgid "Sensitivity when using mouse for a paddle."
 msgstr "Sentikortasuna xagua paddle gisa erabiltzean."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Sensor"
-msgstr ""
+msgstr "Sentsorea"
 
 #. TRANSLATION: azahar
 msgctxt "game_options"
@@ -29598,9 +29758,10 @@ msgid "Show an image overlaid on top of the bezel."
 msgstr "Erakutsi irudi bat markoaren gainean."
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
+#, fuzzy
 msgctxt "game_options"
 msgid "Show an on-screen crosshair for light gun games."
-msgstr ""
+msgstr "Argi-pistoleko jokoetarako pantailan gurutze-ikurra erakutsi."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -29660,9 +29821,10 @@ msgid "Show the console start-up sequence if the BIOS is present."
 msgstr "Erakutsi kontsolaren abio-sekuentzia BIOSa badago."
 
 #. TRANSLATION: duckstation, libretro/swanstation, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "Show the light gun crosshair."
-msgstr ""
+msgstr "Erakutsi argi-armaren gurutze-ikurra."
 
 #. TRANSLATION: libretro/pd777
 msgctxt "game_options"
@@ -29939,9 +30101,10 @@ msgid "Single-threaded (Default)"
 msgstr "Hari bakarrekoa (Lehenetsia)"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Sintax"
-msgstr ""
+msgstr "Sintax"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -30041,9 +30204,10 @@ msgid "Skip frames when audio is about to underrun."
 msgstr "Saltatu fotogramak audioa agortzear dagoenean."
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid "Skip its draws"
-msgstr ""
+msgstr "Utzi bere marrazkiak alde batera"
 
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
@@ -30113,9 +30277,10 @@ msgid "Skynet"
 msgstr "Skynet"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Slime"
-msgstr ""
+msgstr "Muki"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -30338,9 +30503,10 @@ msgid "Socom Adhoc Server (France)"
 msgstr "Socom Adhoc zerbitzaria (Frantzia)"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Soft"
-msgstr ""
+msgstr "Leuna"
 
 #. TRANSLATION: libretro/prosystem
 msgctxt "game_options"
@@ -30705,9 +30871,10 @@ msgid "Standard + Sequential"
 msgstr "Estandarra + sekuentziala"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "Standard - 2 Players (Default)"
-msgstr ""
+msgstr "Estandarra - 2 jokalari (lehenetsia)"
 
 #. TRANSLATION: libretro/amiberry
 msgctxt "game_options"
@@ -30882,10 +31049,13 @@ msgid "Stipple (Default)"
 msgstr "Puntuztatua (Lehenetsia)"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Stops split-screen games that use Interlace Mode 2 from looking squashed."
 msgstr ""
+"Interlace Modu 2 erabiltzen duten pantaila zatitutako jokoak estutu gabe "
+"agertzea eragozten du."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -31022,9 +31192,10 @@ msgid "Strong Only"
 msgstr "Indartsu bakarrik"
 
 #. TRANSLATION: libretro/opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "Studio (Default)"
-msgstr ""
+msgstr "Studio (Bestea ez bada hautatuta)"
 
 #. TRANSLATION: opengoal
 msgctxt "game_options"
@@ -31032,9 +31203,10 @@ msgid "Subtitle the spoken hints that play outside cutscenes."
 msgstr "Azpititulatu zinematikoetatik kanpo entzuten diren ahozko pistak."
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Sunset"
-msgstr ""
+msgstr "Ilunabarra"
 
 #. TRANSLATION: libretro/gearcoleco
 #, fuzzy
@@ -31360,14 +31532,16 @@ msgid "System requirements at native; (RAM|VRAM)."
 msgstr "Sistemaren eskakizunak jatorrizko bereizmenean; (RAM|VRAM)."
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "TALL INTERLACE MODE 2"
-msgstr ""
+msgstr "Altuera-elkarjotze modua 2"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "TAMA5"
-msgstr ""
+msgstr "TAMA5"
 
 #. TRANSLATION: libretro/cap32
 #, fuzzy
@@ -31601,9 +31775,10 @@ msgid "TI-99/4A Cartridges"
 msgstr "TI-99/4A Kartutxoak"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "TILT SOURCE (MBC7)"
-msgstr ""
+msgstr "TILT ITURRIA (MBC7)"
 
 #. TRANSLATION: armsx2, pcsx2
 msgctxt "game_options"
@@ -31913,9 +32088,10 @@ msgid "TV Input"
 msgstr "TB sarrera"
 
 #. TRANSLATION: libretro/clownmdemu
+#, fuzzy
 msgctxt "game_options"
 msgid "TV STANDARD"
-msgstr ""
+msgstr "Telebistako estandarra"
 
 #. TRANSLATION: xroar
 msgctxt "game_options"
@@ -32633,9 +32809,10 @@ msgid "Twin Stick with Triggers"
 msgstr "Twin Stick katuekin"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "Two Cores"
-msgstr ""
+msgstr "Bi muinak"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -32731,9 +32908,10 @@ msgid "UK (Default)"
 msgstr "UK (Lehenetsia)"
 
 #. TRANSLATION: libretro/boom3
+#, fuzzy
 msgctxt "game_options"
 msgid "UNLOCKED FRAMERATE MODE"
-msgstr ""
+msgstr "Desblokeatutako framerate modua"
 
 #. TRANSLATION: libretro/zc250x
 msgctxt "game_options"
@@ -32757,9 +32935,10 @@ msgid "UPSCALER"
 msgstr "Hobekitzaile"
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid "UPSCALING"
-msgstr ""
+msgstr "Gorantz eskalatzea"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -33752,9 +33931,10 @@ msgid "VIDEO FORMAT STANDARD"
 msgstr "BIDEO-FORMATUAREN ESTANDARRA"
 
 #. TRANSLATION: libretro/opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "VIDEO LEVELS"
-msgstr ""
+msgstr "BIDEO MAILAK"
 
 #. TRANSLATION: libretro/fmsx
 msgctxt "game_options"
@@ -33965,9 +34145,10 @@ msgid "Venezuela"
 msgstr "Venezuela"
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid "Vert-"
-msgstr ""
+msgstr "Berde-"
 
 #. TRANSLATION: libretro/fceumm, libretro/flycast, libretro/gearboy, libretro/gearlynx, libretro/gearsystem, ...
 msgctxt "game_options"
@@ -34425,9 +34606,10 @@ msgid "WS4"
 msgstr ""
 
 #. TRANSLATION: xbased
+#, fuzzy
 msgctxt "game_options"
 msgid "Wait for it"
-msgstr ""
+msgstr "Itxaron ezazu"
 
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
@@ -34612,10 +34794,13 @@ msgid "Wider"
 msgstr "Zabalago"
 
 #. TRANSLATION: libretro/vitaquake3
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Wider lighting range at the cost of colour precision. Applies on restart."
 msgstr ""
+"Kolore-zehaztasunaren truke argiztapen-tarte zabalagoa. Berrabiaraztean "
+"aplikatzen da."
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -34733,9 +34918,10 @@ msgid "Wimpy"
 msgstr "Wimpy"
 
 #. TRANSLATION: libretro/gearboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Wisdom Tree"
-msgstr ""
+msgstr "Jakinduriaren Zuhaitza"
 
 #. TRANSLATION: openraven
 #, fuzzy
