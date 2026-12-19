@@ -21,7 +21,7 @@
 from __future__ import annotations
 
 import logging
-from pathlib import Path
+from itertools import pairwise
 from shlex import split
 from typing import TYPE_CHECKING, Final
 
@@ -29,6 +29,8 @@ from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch_libretro import RACore
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from batocera_launch import LibretroConfig
 
 _logger = logging.getLogger(__name__)
@@ -40,9 +42,7 @@ _EXTENSION_PRIORITY: Final = ('wl6', 'sod', 'n3d', 'sdm', 'wl1')
 
 
 def _find_data_file(directory: Path, extension: str | None) -> Path | None:
-    candidates = [
-        entry for entry in directory.iterdir() if entry.is_file() and entry.stem.lower() in _DATA_STEMS
-    ]
+    candidates = [entry for entry in directory.iterdir() if entry.is_file() and entry.stem.lower() in _DATA_STEMS]
     if extension is not None:
         candidates = [entry for entry in candidates if entry.suffix[1:].lower() == extension.lower()]
 
@@ -71,7 +71,7 @@ class Ecwolf(RACore):
 
         extension: str | None = None
         extra_file: str | None = None
-        for option, value in zip(args, args[1:]):
+        for option, value in pairwise(args):
             if option == '--data':
                 extension = value
             elif option == '--file':

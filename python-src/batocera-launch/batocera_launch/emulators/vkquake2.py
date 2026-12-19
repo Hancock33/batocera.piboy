@@ -120,13 +120,25 @@ class VKQuake2(Emulator):
         args: list[str | Path] = ['/userdata/roms/ports/quake2/quake2', '-datadir', '/userdata/roms/ports/quake2']
 
         # Force fullscreen at the current video mode (vk_mode -1 = custom size)
-        args.extend([
-            '+set', 'vid_fullscreen', '1',
-            '+set', 'r_fakeFullscreen', '1',
-            '+set', 'vk_mode', '-1',
-            '+set', 'r_customwidth', str(self.resolution.width),
-            '+set', 'r_customheight', str(self.resolution.height),
-        ])
+        args.extend(
+            [
+                '+set',
+                'vid_fullscreen',
+                '1',
+                '+set',
+                'r_fakeFullscreen',
+                '1',
+                '+set',
+                'vk_mode',
+                '-1',
+                '+set',
+                'r_customwidth',
+                str(self.resolution.width),
+                '+set',
+                'r_customheight',
+                str(self.resolution.height),
+            ]
+        )
 
         directory = _game_directory(self.rom)
         self._write_pad_config(_ROM_DIR / directory / 'config.cfg')
