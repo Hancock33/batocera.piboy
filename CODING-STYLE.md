@@ -40,9 +40,9 @@ Order the basic variables like this, one per line, `NAME = value`, with a
 single space on each side of `=` (no alignment padding):
 
 1. `_VERSION`
-2. `_SITE`, `_SITE_METHOD`, `_GIT_SUBMODULES`
-3. `_SOURCE` (keep it even if it equals Buildroot's default: removing it breaks
+2. `_SOURCE` (keep it even if it equals Buildroot's default: removing it breaks
    downloads; ignore that `check-package` warning)
+3. `_SITE`, `_SITE_METHOD`, `_GIT_SUBMODULES`
 4. `_LICENSE`, `_LICENSE_FILES`
 5. `_DEPENDENCIES` (see below)
 6. `_EMULATOR_INFO` for emulators

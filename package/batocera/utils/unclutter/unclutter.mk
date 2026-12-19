@@ -5,8 +5,8 @@
 ################################################################################
 # Version: Commits on Aug 13, 2019
 UNCLUTTER_VERSION = v1.5-batocera
-UNCLUTTER_SITE = https://github.com/batocera-linux/unclutter-xfixes/archive/refs/tags
 UNCLUTTER_SOURCE = $(UNCLUTTER_VERSION).tar.gz
+UNCLUTTER_SITE = https://github.com/batocera-linux/unclutter-xfixes/archive/refs/tags
 UNCLUTTER_LICENSE = MIT
 UNCLUTTER_DEPENDENCIES = libev xlib_libX11 xlib_libXfixes xlib_libXi
 
