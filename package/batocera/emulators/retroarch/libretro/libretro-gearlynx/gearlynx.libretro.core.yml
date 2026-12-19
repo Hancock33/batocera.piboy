@@ -1,0 +1,189 @@
+features:
+  - netplay
+  - cheevos
+shared_features:
+  - rewind
+  - autosave
+custom_features:
+  # System
+  gearlynx_console_type:
+    group: SYSTEM
+    prompt: CONSOLE TYPE
+    choices:
+      Auto (Default): Auto
+      Lynx I: Lynx I
+      Lynx II: Lynx II
+  gearlynx_eeprom_type:
+    group: SYSTEM
+    prompt: EEPROM TYPE
+    description: Applies on restart.
+    choices:
+      Auto (Default): Auto
+      None: None
+      93C46 16-bit: 93C46_16bit
+      93C46 8-bit: 93C46_8bit
+      93C56 16-bit: 93C56_16bit
+      93C56 8-bit: 93C56_8bit
+      93C66 16-bit: 93C66_16bit
+      93C66 8-bit: 93C66_8bit
+      93C76 16-bit: 93C76_16bit
+      93C76 8-bit: 93C76_8bit
+      93C86 16-bit: 93C86_16bit
+      93C86 8-bit: 93C86_8bit
+  gearlynx_cartridge_hardware:
+    group: SYSTEM
+    prompt: CARTRIDGE HARDWARE
+    description: Applies on restart.
+    choices:
+      Auto (Default): Auto
+      Standard: Standard
+      GameDrive: GameDrive
+      ElCheapoSD: ElCheapoSD
+  gearlynx_legacy_sprite_renderer:
+    group: SYSTEM
+    prompt: LEGACY SPRITE RENDERER
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  # Display
+  gearlynx_aspect_ratio:
+    group: DISPLAY
+    prompt: ASPECT RATIO
+    choices:
+      1:1 PAR (Default): 1:1 PAR
+      4:3 DAR: 4:3 DAR
+      16:9 DAR: 16:9 DAR
+      16:10 DAR: 16:10 DAR
+  gearlynx_rotation:
+    group: DISPLAY
+    prompt: SCREEN ROTATION
+    choices:
+      Auto (Default): Auto
+      Left: Left
+      Right: Right
+      180°: '180'
+      'Off': Disabled
+  gearlynx_select_rotation:
+    group: DISPLAY
+    prompt: SELECT BUTTON ROTATES SCREEN
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  # Audio
+  gearlynx_lowpass_filter:
+    group: AUDIO
+    prompt: LOW-PASS FILTER
+    choices:
+      500 Hz: '500'
+      1000 Hz: '1000'
+      2000 Hz: '2000'
+      3000 Hz: '3000'
+      3500 Hz (Default): '3500'
+      4000 Hz: '4000'
+      5000 Hz: '5000'
+  gearlynx_audio_ch0_volume:
+    group: AUDIO
+    prompt: CHANNEL 0 VOLUME
+    choices:
+      0%: '0'
+      50%: '50'
+      80%: '80'
+      100% (Default): '100'
+      120%: '120'
+      150%: '150'
+      200%: '200'
+  gearlynx_audio_ch1_volume:
+    group: AUDIO
+    prompt: CHANNEL 1 VOLUME
+    choices:
+      0%: '0'
+      50%: '50'
+      80%: '80'
+      100% (Default): '100'
+      120%: '120'
+      150%: '150'
+      200%: '200'
+  gearlynx_audio_ch2_volume:
+    group: AUDIO
+    prompt: CHANNEL 2 VOLUME
+    choices:
+      0%: '0'
+      50%: '50'
+      80%: '80'
+      100% (Default): '100'
+      120%: '120'
+      150%: '150'
+      200%: '200'
+  gearlynx_audio_ch3_volume:
+    group: AUDIO
+    prompt: CHANNEL 3 VOLUME
+    choices:
+      0%: '0'
+      50%: '50'
+      80%: '80'
+      100% (Default): '100'
+      120%: '120'
+      150%: '150'
+      200%: '200'
+  # Controls
+  gearlynx_up_down_allowed:
+    group: CONTROLS
+    prompt: ALLOW OPPOSING DIRECTIONS
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  # Game Options
+  gearlynx_link_enable:
+    group: GAME OPTIONS
+    prompt: COMLYNX LINK CABLE
+    description: Run linked Lynx consoles. Each controller controls its own screen. Applies on restart.
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  gearlynx_link_players:
+    group: GAME OPTIONS
+    prompt: LINK PLAYERS
+    description: Applies on restart.
+    choices:
+      2 (Default): '2'
+      '3': '3'
+      '4': '4'
+  gearlynx_link_placement:
+    group: GAME OPTIONS
+    prompt: LINK SCREEN PLACEMENT
+    choices:
+      Grid (Default): Grid
+      Horizontal: Horizontal
+      Vertical: Vertical
+  gearlynx_link_switch:
+    group: GAME OPTIONS
+    prompt: LINK SWAP SCREENS
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  gearlynx_link_screen:
+    group: GAME OPTIONS
+    prompt: LINK SCREEN SELECTION
+    choices:
+      All Screens (Default): All Screens
+      Screen 1: Screen 1
+      Screen 2: Screen 2
+      Screen 3: Screen 3
+      Screen 4: Screen 4
+  gearlynx_link_audio:
+    group: GAME OPTIONS
+    prompt: LINK AUDIO
+    choices:
+      Screen 1 (Default): Screen 1
+      Screen 2: Screen 2
+      Screen 3: Screen 3
+      Screen 4: Screen 4
+      Mix: Mix
+file_extensions:
+  - lnx
+  - lyx
+  - o
+  - zip
+  - 7z
+systems:
+  - lynx

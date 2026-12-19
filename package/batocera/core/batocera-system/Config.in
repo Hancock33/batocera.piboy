@@ -1137,6 +1137,7 @@ config BR2_PACKAGE_BATOCERA_HANDHELD_SYSTEMS
     # Gameboy / Gameboy Colour
     select BR2_PACKAGE_LIBRETRO_DOUBLECHERRYGB              # ALL
     select BR2_PACKAGE_LIBRETRO_GAMBATTE                    # ALL
+    select BR2_PACKAGE_LIBRETRO_GEARBOY                     # ALL
     select BR2_PACKAGE_LIBRETRO_TGBDUAL                     # ALL
 
     # GBA
@@ -1169,6 +1170,7 @@ config BR2_PACKAGE_BATOCERA_HANDHELD_SYSTEMS
     # Atari Lynx
     select BR2_PACKAGE_LIBRETRO_BEETLE_LYNX                 # ALL
     select BR2_PACKAGE_LIBRETRO_HANDY                       # ALL
+    select BR2_PACKAGE_LIBRETRO_GEARLYNX                    # ALL
     select BR2_PACKAGE_LIBRETRO_HOLANI                      # ALL
 
     # Wonderswan
