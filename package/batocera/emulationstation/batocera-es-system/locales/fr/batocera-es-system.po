@@ -104,9 +104,10 @@ msgid "0 (Default)"
 msgstr "0 (Par défaut)"
 
 #. TRANSLATION: libretro/amiberry
+#, fuzzy
 msgctxt "game_options"
 msgid "0 (Mono)"
-msgstr ""
+msgstr "0 (Mono)"
 
 #. TRANSLATION: libretro/zc210, libretro/zc250x
 msgctxt "game_options"
@@ -942,9 +943,10 @@ msgid "1280x1024 (5:4)"
 msgstr ""
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "1280x1440 (2x Vertical)"
-msgstr ""
+msgstr "1280 × 1440 (2x en hauteur)"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -8302,9 +8304,10 @@ msgid "CGA"
 msgstr "CGA"
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "CGA 0"
-msgstr ""
+msgstr "CGA 0"
 
 #. TRANSLATION: libretro/jaxe
 #, fuzzy
@@ -9029,9 +9032,10 @@ msgid "CRT SCANLINES"
 msgstr "LIGNES DE BALAYAGE CRT"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "CRT SHADOW MASK"
-msgstr ""
+msgstr "MASQUE D'OMBRE POUR ÉCRAN CATHODIQUE"
 
 #. TRANSLATION: mame
 msgctxt "game_options"
@@ -22176,9 +22180,10 @@ msgid "Native (PS2)(Default)"
 msgstr "Natif (PS2)(Par défaut)"
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "Native 1280x720 (Default)"
-msgstr ""
+msgstr "Résolution native 1280 × 720 (par défaut)"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -22649,9 +22654,10 @@ msgid "Nuked-OPLL"
 msgstr "OPLL-Nuked"
 
 #. TRANSLATION: libretro/panda3ds
+#, fuzzy
 msgctxt "game_options"
 msgid "Null"
-msgstr ""
+msgstr "Null"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -24541,9 +24547,10 @@ msgid "Performance"
 msgstr "Performance"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Performance (50%)"
-msgstr ""
+msgstr "Performance (50 %)"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -30425,9 +30432,10 @@ msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
 #. TRANSLATION: libretro/bsnes, libretro/bsnes_hd, libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Super Game Boy 2"
-msgstr ""
+msgstr "Super Game Boy 2"
 
 #. TRANSLATION: libretro/sameboy
 #, fuzzy

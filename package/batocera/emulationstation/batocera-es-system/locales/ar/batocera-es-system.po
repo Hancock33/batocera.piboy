@@ -221,9 +221,10 @@ msgid "0.25x (180p/270p) [EXPERIMENTAL]"
 msgstr "0.25x (180p/270p) [تجريبي]"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "0.5 (Default)"
-msgstr ""
+msgstr "0.5 (الافتراضي)"
 
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
@@ -281,9 +282,10 @@ msgid "00FE/00FF QUIRK"
 msgstr "سلوك 00FE/00FF"
 
 #. TRANSLATION: libretro/supafaust
+#, fuzzy
 msgctxt "game_options"
 msgid "0RGB1555"
-msgstr ""
+msgstr "0RGB1555"
 
 #. TRANSLATION: batocera-pad.keys
 msgctxt "keys_files"
@@ -836,9 +838,10 @@ msgid "119 Hz"
 msgstr "119 هرتز"
 
 #. TRANSLATION: libretro/bsnes-jg
+#, fuzzy
 msgctxt "game_options"
 msgid "11:8 PAL PAR"
-msgstr ""
+msgstr "11:8 PAL PAR"
 
 #. TRANSLATION: libretro/np2kai, libretro/px68k
 msgctxt "game_options"
@@ -856,9 +859,10 @@ msgid "12 MHz"
 msgstr "12 م.هرتز"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "12 Mbit/s"
-msgstr ""
+msgstr "12 ميجابت في الثانية"
 
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
@@ -956,9 +960,10 @@ msgid "1280x1440 (2x Vertical)"
 msgstr ""
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "1280x2160 (3x Vertical)"
-msgstr ""
+msgstr "1280×2160 (3 أضعاف في الاتجاه الرأسي)"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -996,9 +1001,10 @@ msgid "128KB"
 msgstr "128كيلوبايت"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "128Kbit"
-msgstr ""
+msgstr "128 كيلوبت"
 
 #. TRANSLATION: libretro/dosbox_pure, libretro/mame, mame, vkquake3
 msgctxt "game_options"
@@ -1006,9 +1012,10 @@ msgid "128MB"
 msgstr "128ميجابايت"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "128MB + 8MB IOP (TOOL)"
-msgstr ""
+msgstr "128 ميغابايت + 8 ميغابايت IOP (أداة)"
 
 #. TRANSLATION: xemu
 msgctxt "game_options"
@@ -1356,9 +1363,10 @@ msgid "1680x1050 (16:10)"
 msgstr ""
 
 #. TRANSLATION: libretro/gearcoleco, libretro/geargrafx, libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "16:10 DAR"
-msgstr ""
+msgstr "16:10 دار"
 
 #. TRANSLATION: eden, lichii, rpcs3, ryujinx
 msgctxt "game_options"
@@ -1366,9 +1374,10 @@ msgid "16:9 (Default)"
 msgstr "9:16 (افتراضي)"
 
 #. TRANSLATION: libretro/gearcoleco, libretro/geargrafx, libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "16:9 DAR"
-msgstr ""
+msgstr "16:9 DAR"
 
 #. TRANSLATION: libretro/mupen64plus-next
 msgctxt "game_options"
@@ -1522,9 +1531,10 @@ msgid "1MB RAM"
 msgstr "1 م.ب RAM"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "1Mbit"
-msgstr ""
+msgstr "1 ميجابت"
 
 #. TRANSLATION: openjk
 msgctxt "game_options"
@@ -1607,9 +1617,10 @@ msgid "1x native (640x528)"
 msgstr "x1 أصلي (640x528)"
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "1x native (Default)"
-msgstr ""
+msgstr "1x أصلي (افتراضي)"
 
 #. TRANSLATION: batocera-pad.keys
 msgctxt "keys_files"
@@ -1812,9 +1823,10 @@ msgid "20 seconds"
 msgstr "٢٠ ثانية"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "20% (Default)"
-msgstr ""
+msgstr "20% (الافتراضي)"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -2103,9 +2115,10 @@ msgid "256KB"
 msgstr "256 ك.ب"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "256Kbit"
-msgstr ""
+msgstr "256 كيلوبت"
 
 #. TRANSLATION: vkquake3
 msgctxt "game_options"
@@ -2158,14 +2171,16 @@ msgid "270 degrees"
 msgstr "٢٧٠ درجة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "27500 (Default)"
-msgstr ""
+msgstr "27500 (الافتراضي)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "27600 (Default)"
-msgstr ""
+msgstr "27600 (الافتراضي)"
 
 #. TRANSLATION: libretro/melondsds, melonds
 msgctxt "game_options"
@@ -2233,9 +2248,10 @@ msgid "2MB"
 msgstr "٢م.ب"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "2Mbit"
-msgstr ""
+msgstr "2 ميجابت"
 
 #. TRANSLATION: libretro/puae, libretro/puae2021
 msgctxt "game_options"
@@ -2358,9 +2374,10 @@ msgid "3 MHz"
 msgstr "3 م.هرتز"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "3 Mbit/s"
-msgstr ""
+msgstr "3 ميجابت في الثانية"
 
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
@@ -2503,9 +2520,10 @@ msgid "30 seconds"
 msgstr "30 ثانية"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "30% (Default)"
-msgstr ""
+msgstr "30% (الافتراضي)"
 
 #. TRANSLATION: cannonball
 msgctxt "game_options"
@@ -2963,9 +2981,10 @@ msgid "4 PLAYER ADAPTER"
 msgstr "محول 4 لاعبين"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "4 Players"
-msgstr ""
+msgstr "4 لاعبين"
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -3003,9 +3022,10 @@ msgid "4-Colour CGA 360x256"
 msgstr "4 ألوان CGA 360x256"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "4-PLAYER PICTURE"
-msgstr ""
+msgstr "صورة تضم 4 لاعبين"
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -3163,9 +3183,10 @@ msgid "45s"
 msgstr "45 ثانية"
 
 #. TRANSLATION: libretro/cap32
+#, fuzzy
 msgctxt "game_options"
 msgid "464 DDI"
-msgstr ""
+msgstr "464 DDI"
 
 #. TRANSLATION: libretro/quicknes, libretro/race, libretro/vitaquake2
 msgctxt "game_options"
@@ -3238,9 +3259,10 @@ msgid "4:3 (Default)"
 msgstr "٣:٤ (افتراضي)"
 
 #. TRANSLATION: libretro/bsnes-jg, libretro/gearcoleco, libretro/geargrafx, libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "4:3 DAR"
-msgstr ""
+msgstr "4:3 دار"
 
 #. TRANSLATION: libretro/mupen64plus-next
 msgctxt "game_options"
@@ -3373,9 +3395,10 @@ msgid "5 MHz (Underclock)"
 msgstr "٥ م.هرتز (تقليل سرعة)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "5 Mbit/s"
-msgstr ""
+msgstr "5 ميجابت في الثانية"
 
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
@@ -3573,9 +3596,10 @@ msgid "512KB"
 msgstr "٥١٢ك.ب"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "512Kbit"
-msgstr ""
+msgstr "512 كيلوبت"
 
 #. TRANSLATION: libretro/np2kai, vkquake3
 msgctxt "game_options"
@@ -3933,9 +3957,10 @@ msgid "68K ADDRESS ERROR"
 msgstr "خطأ عنوان 68K"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "6:5 DAR"
-msgstr ""
+msgstr "6:5 دار"
 
 #. TRANSLATION: libretro/px68k
 msgctxt "game_options"
@@ -4073,9 +4098,10 @@ msgid "720p (3x)"
 msgstr ""
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "720p (Default)"
-msgstr ""
+msgstr "720p (الافتراضي)"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -4233,9 +4259,10 @@ msgid "8 MHz (Underclock)"
 msgstr "٨ م.هرتز (تقليل سرعة)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "8 Mbit/s (Default)"
-msgstr ""
+msgstr "8 ميجابت/ثانية (الافتراضي)"
 
 #. TRANSLATION: libretro/bsnes-jg
 msgctxt "game_options"
@@ -4313,9 +4340,10 @@ msgid "824x1024 (Default)"
 msgstr "824x1024 (افتراضي)"
 
 #. TRANSLATION: libretro/bsnes-jg
+#, fuzzy
 msgctxt "game_options"
 msgid "8:7 NTSC PAR"
-msgstr ""
+msgstr "8:7 NTSC PAR"
 
 #. TRANSLATION: libretro/dosbox_pure, libretro/mame, libretro/px68k, mame
 msgctxt "game_options"
@@ -4553,9 +4581,10 @@ msgid "A500 (512KB Chip + 512KB Slow)"
 msgstr "A500 (512 ك.ب Chip + 512 ك.ب Slow)"
 
 #. TRANSLATION: libretro/puae
+#, fuzzy
 msgctxt "game_options"
 msgid "A500 ECS (1MB Chip)"
-msgstr ""
+msgstr "A500 ECS (رقاقة سعة 1 ميغابايت)"
 
 #. TRANSLATION: libretro/puae, libretro/puae2021
 msgctxt "game_options"
@@ -4573,9 +4602,10 @@ msgid "A600 (2MB Chip + 8MB Fast)"
 msgstr "A600 (2 م.ب Chip + 8 م.ب Fast)"
 
 #. TRANSLATION: libretro/puae
+#, fuzzy
 msgctxt "game_options"
 msgid "A600 (2MB Chip)"
-msgstr ""
+msgstr "A600 (رقاقة سعة 2 ميغابايت)"
 
 #. TRANSLATION: hypseus-singe
 msgctxt "game_options"
@@ -4688,9 +4718,10 @@ msgid "AES (Home Console) (Default)"
 msgstr "AES (جهاز منزلي) (افتراضي)"
 
 #. TRANSLATION: libretro/amiberry
+#, fuzzy
 msgctxt "game_options"
 msgid "AGA"
-msgstr ""
+msgstr "AGA"
 
 #. TRANSLATION: nanoboyadvance
 msgctxt "game_options"
@@ -4798,9 +4829,10 @@ msgid "AMBIENT LIGHT TEMPERATURE"
 msgstr "درجة حرارة الإضاءة المحيطة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "AMD"
-msgstr ""
+msgstr "AMD"
 
 #. TRANSLATION: libretro/dosbox_pure
 msgctxt "game_options"
@@ -4828,9 +4860,10 @@ msgid "ANALOG AS ENTIRE KEYPAD"
 msgstr "التناظري كلوحة مفاتيح كاملة"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "ANALOG BUTTON COMBO"
-msgstr ""
+msgstr "مجموعة أزرار تناظرية"
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -4923,9 +4956,10 @@ msgid "ANTI-BLUR"
 msgstr "منع الضبابية"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "ANTI-STALEMATE"
-msgstr ""
+msgstr "مكافحة حالة الجمود"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -4953,9 +4987,10 @@ msgid "ARI/D93 (Japan)"
 msgstr "ARI/D93 (اليابان)"
 
 #. TRANSLATION: libretro/noods
+#, fuzzy
 msgctxt "game_options"
 msgid "ARM7 HLE"
-msgstr ""
+msgstr "ARM7 HLE"
 
 #. TRANSLATION: mame
 msgctxt "game_options"
@@ -5248,9 +5283,10 @@ msgid "AUTO PLAY"
 msgstr "تشغيل تلقائي"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "AUTO PORT FORWARDING"
-msgstr ""
+msgstr "إعادة توجيه المنافذ التلقائي"
 
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
@@ -5268,9 +5304,10 @@ msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "الحفظ و التحميل التلقائي عند تشغيل اللعبة"
 
 #. TRANSLATION: opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "AUTO START DISC"
-msgstr ""
+msgstr "قرص التشغيل التلقائي"
 
 #. TRANSLATION: openjkdf2
 msgctxt "game_options"
@@ -5368,9 +5405,10 @@ msgid "AY-3-8910"
 msgstr ""
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Absolute"
-msgstr ""
+msgstr "مطلق"
 
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
@@ -5531,9 +5569,10 @@ msgid "Acorn Electron ROMs"
 msgstr "رومات Acorn Electron"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "Action Replay (Pro)"
-msgstr ""
+msgstr "أكشن ريبلاي (برو)"
 
 #. TRANSLATION: bigpemu
 msgctxt "game_options"
@@ -5570,9 +5609,10 @@ msgid "Adaptive Sync (Default)"
 msgstr "مزامنة تكيفية (الافتراضي)"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Add a small vertical angle on the third horizontal rebound in a row."
-msgstr ""
+msgstr "أضف زاوية رأسية صغيرة عند الارتداد الأفقي الثالث على التوالي."
 
 #. TRANSLATION: libretro/vba-m
 msgctxt "game_options"
@@ -5599,11 +5639,13 @@ msgid "Address various minor engine bugs from the original Sega codebase."
 msgstr "معالجة أخطاء المحرك الثانوية المختلفة من الشيفرة الأصلية لـ Sega."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Adds generated frames only when the game falls below the screen's refresh "
 "rate."
 msgstr ""
+"يُضيف الإطارات المُولَّدة فقط عندما ينخفض معدل اللعبة عن معدل تحديث الشاشة."
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -6096,9 +6138,10 @@ msgid "Angrylion (Most Compatible)"
 msgstr "أنغريلون (الأكثر توافقًا)"
 
 #. TRANSLATION: azahar
+#, fuzzy
 msgctxt "game_options"
 msgid "Anime4K"
-msgstr ""
+msgstr "Anime4K"
 
 #. TRANSLATION: libretro/azahar
 msgctxt "game_options"
@@ -6150,9 +6193,10 @@ msgid "Apple //e Enhanced (Default)"
 msgstr "آبل //e محسّن (الافتراضي)"
 
 #. TRANSLATION: libretro/mojozork
+#, fuzzy
 msgctxt "game_options"
 msgid "Apple II"
-msgstr ""
+msgstr "آبل II"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -6311,9 +6355,11 @@ msgstr ""
 "النطاق."
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Approximate the colour and bandwidth artefacts of a composite signal."
 msgstr ""
+"تقدير التشوهات اللونية والتشوهات المتعلقة بعرض النطاق الترددي لإشارة مركبة."
 
 #. TRANSLATION: libretro/melondsds, melonds
 msgctxt "game_options"
@@ -6331,9 +6377,10 @@ msgid "Arabic (ar)"
 msgstr "العربية (ar)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Arcade (Default)"
-msgstr ""
+msgstr "أركيد (الافتراضي)"
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -6366,9 +6413,12 @@ msgid "Arcade Universe BIOS (Cheats)"
 msgstr "حزمة BIOS للآركيد (غش)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Arcade is the original view. Higher values show more of the scene."
 msgstr ""
+"\"Arcade\" هي طريقة العرض الأصلية. كلما ارتفعت القيم، زاد الجزء المرئي من "
+"المشهد."
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -6484,9 +6534,10 @@ msgid "Asia"
 msgstr "آسيا"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "AspiringSquire's Real"
-msgstr ""
+msgstr "\"AspiringSquire's Real\""
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -6504,9 +6555,10 @@ msgid "Asynchronous (Default)"
 msgstr "غير متزامن (افتراضي)"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Atari"
-msgstr ""
+msgstr "أتاري"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -6519,9 +6571,10 @@ msgid "Atari Joypad"
 msgstr "عصا تحكم Atari"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Atari Kit"
-msgstr ""
+msgstr "مجموعة أتاري"
 
 #. TRANSLATION: libretro/hatarib
 msgctxt "game_options"
@@ -6543,9 +6596,12 @@ msgid "Atari XE Game System cartridges"
 msgstr "خراطيش Atari XE Game System"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Atari's cabinet has no bass speaker. The Atari license defaults to it."
 msgstr ""
+"لا تحتوي وحدة ألعاب «أتاري» على مكبر صوت للجهير. ويُستخدم هذا الإعداد بشكل "
+"افتراضي في ترخيص «أتاري»."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -6691,9 +6747,10 @@ msgid "Auto shows them only for the guns that need one."
 msgstr "التلقائي يعرضها فقط للمسدسات التي تحتاج إليها."
 
 #. TRANSLATION: libretro/melondsds
+#, fuzzy
 msgctxt "game_options"
 msgid "Auto uses DSi mode only for games that need a DSi."
-msgstr ""
+msgstr "يستخدم وضع «Auto» وضع DSi فقط للألعاب التي تتطلب جهاز DSi."
 
 #. TRANSLATION: libretro/amiberry
 msgctxt "game_options"
@@ -6780,9 +6837,12 @@ msgid "Automatic switches region per file path tags"
 msgstr "تبديل المنطقة تلقائيًا حسب مسارات ملفات العلامات"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Automatic uses the graphics card's own encoder, then software."
 msgstr ""
+"يستخدم الوضع «تلقائي» وحدة الترميز الخاصة ببطاقة الرسومات أولاً، ثم "
+"البرمجيات."
 
 #. TRANSLATION: armsx2, pcsx2
 msgctxt "game_options"
@@ -6969,9 +7029,10 @@ msgid "BGFX for post-processing, accel/opengl for raw image."
 msgstr "BGFX للتصوير ما بعد المعالجة، accel/opengl لصورة خام."
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "BIG SPRITE LORES QUIRK"
-msgstr ""
+msgstr "بيغ سبرايت لورز كويرك"
 
 #. TRANSLATION: theforceengine
 msgctxt "game_options"
@@ -6984,9 +7045,10 @@ msgid "BILINEAR FILTERING"
 msgstr "تصفية BILINEAR"
 
 #. TRANSLATION: libretro/gpsp
+#, fuzzy
 msgctxt "game_options"
 msgid "BIOS"
-msgstr ""
+msgstr "BIOS"
 
 #. TRANSLATION: libretro/armsx2, libretro/pcsx2
 msgctxt "game_options"
@@ -7024,14 +7086,16 @@ msgid "BK-0010.01"
 msgstr ""
 
 #. TRANSLATION: libretro/bk
+#, fuzzy
 msgctxt "game_options"
 msgid "BK-0010.01 + FDD"
-msgstr ""
+msgstr "BK-0010.01 + FDD"
 
 #. TRANSLATION: libretro/bk
+#, fuzzy
 msgctxt "game_options"
 msgid "BK-0011M + FDD"
-msgstr ""
+msgstr "BK-0011M + محرك أقراص مرنة (FDD)"
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -7059,9 +7123,10 @@ msgid "BLENDING ACCURACY"
 msgstr "دقة الدمج"
 
 #. TRANSLATION: libretro/hatari
+#, fuzzy
 msgctxt "game_options"
 msgid "BLITTER (ST/STE)"
-msgstr ""
+msgstr "بليتر (ST/STE)"
 
 #. TRANSLATION: openjkdf2, theforceengine
 msgctxt "game_options"
@@ -7079,9 +7144,10 @@ msgid "BMF's Final 3"
 msgstr ""
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "BNNN QUIRK"
-msgstr ""
+msgstr "BNNN كويرك"
 
 #. TRANSLATION: theforceengine
 msgctxt "game_options"
@@ -7169,14 +7235,16 @@ msgid "BROADCAST"
 msgstr "البث"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "BROWSER STREAM"
-msgstr ""
+msgstr "البث عبر المتصفح"
 
 #. TRANSLATION: libretro/zc210
+#, fuzzy
 msgctxt "game_options"
 msgid "BS Zelda"
-msgstr ""
+msgstr "BS زيلدا"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -7224,9 +7292,10 @@ msgid "Balanced"
 msgstr "متوازن"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Balanced (59%)"
-msgstr ""
+msgstr "متوازن (59٪)"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -7286,9 +7355,10 @@ msgid ""
 msgstr "تصفية أساسية لعرض الوجر عند العرض الأصلي."
 
 #. TRANSLATION: cemu
+#, fuzzy
 msgctxt "game_options"
 msgid "Batocera sets first audio device"
-msgstr ""
+msgstr "شركة «باتوسيرا» تطلق أول جهاز صوتي لها"
 
 #. TRANSLATION: libretro/panda3ds
 msgctxt "game_options"
@@ -7391,9 +7461,10 @@ msgid "Bilinear (Forced)"
 msgstr "ثنائي الخط (مجبور)"
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "Bilinear (Integer)"
-msgstr ""
+msgstr "ثنائي الخطي (صحيح)"
 
 #. TRANSLATION: arcadeduck, duckstation
 msgctxt "game_options"
@@ -7471,9 +7542,10 @@ msgid "Black And White"
 msgstr "أبيض وأسود"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "BlackBerry 8xxx/9xxx"
-msgstr ""
+msgstr "بلاكبيري 8xxx/9xxx"
 
 #. TRANSLATION: libretro/supafaust
 msgctxt "game_options"
@@ -8050,9 +8122,10 @@ msgid "CD-ROM VOLUME"
 msgstr "مستوى صوت CD-ROM"
 
 #. TRANSLATION: opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "CD-i 220 (Default)"
-msgstr ""
+msgstr "CD-i 220 (الافتراضي)"
 
 #. TRANSLATION: opencdi
 msgctxt "game_options"
@@ -8080,9 +8153,10 @@ msgid "CD32 Pad"
 msgstr "يد تحكم CD32"
 
 #. TRANSLATION: libretro/uae4arm
+#, fuzzy
 msgctxt "game_options"
 msgid "CDTV"
-msgstr ""
+msgstr "CDTV"
 
 #. TRANSLATION: libretro/puae, libretro/puae2021
 msgctxt "game_options"
@@ -8105,9 +8179,10 @@ msgid "CDZ Universe 3.3"
 msgstr "CDZ Universe 3.3"
 
 #. TRANSLATION: libretro/opera
+#, fuzzy
 msgctxt "game_options"
 msgid "CEL ENGINE SPEED"
-msgstr ""
+msgstr "سرعة محرك CEL"
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -8125,14 +8200,16 @@ msgid "CGA"
 msgstr "CGA"
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "CGA 0"
-msgstr ""
+msgstr "CGA 0"
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "CGA 1"
-msgstr ""
+msgstr "CGA 1"
 
 #. TRANSLATION: libretro/zesarpcw
 msgctxt "game_options"
@@ -8270,9 +8347,10 @@ msgid "COLORIZATION"
 msgstr "التلوين"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "COLOUR"
-msgstr ""
+msgstr "اللون"
 
 #. TRANSLATION: dsperate
 msgctxt "game_options"
@@ -8310,9 +8388,10 @@ msgid "COMPUTE SHADER"
 msgstr "مظلل الحوسبة"
 
 #. TRANSLATION: opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "CONSOLE"
-msgstr ""
+msgstr "وحدة التحكم"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -8665,9 +8744,12 @@ msgid "CPU Type used in emulation"
 msgstr "نوع المعالج المستخدم في المحاكاة"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "CPU speed, from Power Saver (slowest) to High Performance (full speed)."
 msgstr ""
+"سرعة وحدة المعالجة المركزية (CPU)، بدءًا من وضع «توفير الطاقة» (الأبطأ) "
+"وصولاً إلى وضع «الأداء العالي» (السرعة القصوى)."
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -8784,9 +8866,10 @@ msgid "CROSSHAIRS"
 msgstr "مؤشرات التصويب"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "CRT"
-msgstr ""
+msgstr "CRT"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -8794,9 +8877,10 @@ msgid "CRT COLOUR"
 msgstr "ألوان CRT"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "CRT CURVATURE"
-msgstr ""
+msgstr "انحناء أنبوب الأشعة الكاثودية"
 
 #. TRANSLATION: hurrican
 msgctxt "game_options"
@@ -8819,9 +8903,10 @@ msgid "CRT GHOSTING EFFECT"
 msgstr "تأثير الظل CRT (Ghosting)"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "CRT GLOW"
-msgstr ""
+msgstr "توهج شاشة CRT"
 
 #. TRANSLATION: mame
 msgctxt "game_options"
@@ -8834,14 +8919,16 @@ msgid "CRT Geom Deluxe (RGB)"
 msgstr "CRT Geom Deluxe (RGB)"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "CRT SCANLINES"
-msgstr ""
+msgstr "خطوط المسح في شاشة CRT"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "CRT SHADOW MASK"
-msgstr ""
+msgstr "قناع الظل في أنبوب الأشعة الكاثودية"
 
 #. TRANSLATION: mame
 msgctxt "game_options"
@@ -8854,14 +8941,16 @@ msgid "CRT Shader."
 msgstr "مظلل CRT."
 
 #. TRANSLATION: sonicmania
+#, fuzzy
 msgctxt "game_options"
 msgid "CRT Yee64"
-msgstr ""
+msgstr "CRT Yee64"
 
 #. TRANSLATION: sonicmania
+#, fuzzy
 msgctxt "game_options"
 msgid "CRT Yeetron"
-msgstr ""
+msgstr "CRT ييترون"
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -8869,9 +8958,10 @@ msgid "CST6CDT"
 msgstr "CST6CDT"
 
 #. TRANSLATION: libretro/atari800
+#, fuzzy
 msgctxt "game_options"
 msgid "CTIA"
-msgstr ""
+msgstr "CTIA"
 
 #. TRANSLATION: libretro/mesen-s
 msgctxt "game_options"
@@ -9020,9 +9110,10 @@ msgid "Cached Interpreter (Faster)"
 msgstr "مترجم مخزن مؤقتا (أسرع)"
 
 #. TRANSLATION: libretro/bk
+#, fuzzy
 msgctxt "game_options"
 msgid "Callback"
-msgstr ""
+msgstr "الرد الهاتفي"
 
 #. TRANSLATION: libretro/minivmac, libretro/wasm4
 msgctxt "game_options"
@@ -9122,11 +9213,14 @@ msgid "Cap maximum framerate to prevent physics acceleration or stutter."
 msgstr "تحديد أقصى معدل إطارات لمنع تسارع الفيزياء أو التقطع."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Caps the frame rate. Game speed is unaffected. Automatic follows the "
 "graphics preset."
 msgstr ""
+"يحدد الحد الأقصى لمعدل الإطارات. ولا يتأثر سرعة اللعبة بذلك. ويتم ضبط "
+"الإعداد التلقائي وفقًا للإعدادات المسبقة للرسومات."
 
 #. TRANSLATION: libretro/gametank
 msgctxt "game_options"
@@ -9234,14 +9328,16 @@ msgid "Center Right"
 msgstr "المركز الأيمن"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "Centre"
-msgstr ""
+msgstr "المركز"
 
 #. TRANSLATION: hurrican
+#, fuzzy
 msgctxt "game_options"
 msgid "ChJees"
-msgstr ""
+msgstr "ChJees"
 
 #. TRANSLATION: libretro/mesen-s
 msgctxt "game_options"
@@ -9294,9 +9390,10 @@ msgstr ""
 "تغيير لغة اللعبة. تتطلب ملفات اللعبة نصوص اللغة المدعومة في ملفات .pk4."
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "Change the output aspect ratio."
-msgstr ""
+msgstr "تغيير نسبة العرض إلى الارتفاع في الإخراج."
 
 #. TRANSLATION: bigpemu, cannonball, duckstation, eden, libretro/vice_x128, ...
 msgctxt "game_options"
@@ -9430,9 +9527,10 @@ msgid "Choose how the 3DS screens are arranged in the display."
 msgstr "اختيار طريقة ترتيب شاشات 3DS في العرض."
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Choose how the paddle sets the angle of the returned ball."
-msgstr ""
+msgstr "اختر الطريقة التي تحدد بها المضرب زاوية الكرة المرتدة."
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
 msgctxt "game_options"
@@ -9561,9 +9659,10 @@ msgid "Choose the games difficulty."
 msgstr "اختر صعوبة اللعبة."
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "Choose the graphics API used for rendering."
-msgstr ""
+msgstr "اختر واجهة برمجة التطبيقات الرسومية (API) المستخدمة في العرض."
 
 #. TRANSLATION: openmohaa
 msgctxt "game_options"
@@ -9879,9 +9978,10 @@ msgid "Clear the screen in a single frame."
 msgstr "مسح الشاشة في إطار واحد."
 
 #. TRANSLATION: opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "Click PLAY CD-I in the console menu once it is ready."
-msgstr ""
+msgstr "انقر على «PLAY CD-I» في قائمة وحدة التحكم بمجرد أن تصبح جاهزة."
 
 #. TRANSLATION: libretro/zcdi
 msgctxt "game_options"
@@ -9894,9 +9994,10 @@ msgid "Close app on the remote host when quitting Moonlight."
 msgstr "إغلاق التطبيق على المضيف البعيد عند الخروج من Moonlight."
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Codemasters"
-msgstr ""
+msgstr "كودماسترز"
 
 #. TRANSLATION: cave3rd.demul.keys
 msgctxt "keys_files"
@@ -9924,9 +10025,10 @@ msgid "Coleco ColecoVision cartridges"
 msgstr "أشرطة Coleco ColecoVision"
 
 #. TRANSLATION: libretro/smsplus
+#, fuzzy
 msgctxt "game_options"
 msgid "ColecoVision"
-msgstr ""
+msgstr "كوليكوفيجن"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -9974,9 +10076,10 @@ msgid "Commodore 1084 monitor"
 msgstr "شاشة Commodore 1084"
 
 #. TRANSLATION: libretro/mojozork
+#, fuzzy
 msgctxt "game_options"
 msgid "Commodore 64"
-msgstr ""
+msgstr "كومودور 64"
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -10214,9 +10317,10 @@ msgid "Costa Rica"
 msgstr "كوستاريكا"
 
 #. TRANSLATION: libretro/bk
+#, fuzzy
 msgctxt "game_options"
 msgid "Covox"
-msgstr ""
+msgstr "كوفوكس"
 
 #. TRANSLATION: libretro/jaxe
 msgctxt "game_options"
@@ -10320,9 +10424,10 @@ msgid "Current language"
 msgstr "اللغة الحالية"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Cursor (Default)"
-msgstr ""
+msgstr "المؤشر (الافتراضي)"
 
 #. TRANSLATION: libretro/fuse
 msgctxt "game_options"
@@ -10335,9 +10440,10 @@ msgid "Cursor timeout in seconds when using Cursor Mode - Until Timeout."
 msgstr "مهلة المؤشر بالثواني عند استخدام وضع المؤشر - حتى انتهاء المهلة."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "Curve the picture like a CRT tube."
-msgstr ""
+msgstr "قم بتقويس الصورة كما لو كانت أنبوبًا من نوع CRT."
 
 #. TRANSLATION: libretro/freej2me, libretro/gambatte, libretro/mesen, libretro/stella, libretro/zc210, ...
 msgctxt "game_options"
@@ -10450,9 +10556,10 @@ msgid "Cyan/Magenta/White (Bright)"
 msgstr "سماوي/أرجواني/أبيض (ساطع)"
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "Cyberpunk"
-msgstr ""
+msgstr "سايبربانك"
 
 #. TRANSLATION: libretro/px68k
 msgctxt "game_options"
@@ -10495,29 +10602,34 @@ msgid "Czechia"
 msgstr "التشيك"
 
 #. TRANSLATION: libretro/tic80
+#, fuzzy
 msgctxt "game_options"
 msgid "D-Pad"
-msgstr ""
+msgstr "D-Pad"
 
 #. TRANSLATION: libretro/zesarpcw
+#, fuzzy
 msgctxt "game_options"
 msgid "D-Pad Down"
-msgstr ""
+msgstr "زر D-Pad لأسفل"
 
 #. TRANSLATION: libretro/zesarpcw
+#, fuzzy
 msgctxt "game_options"
 msgid "D-Pad Left"
-msgstr ""
+msgstr "زر D-Pad الأيسر"
 
 #. TRANSLATION: libretro/zesarpcw
+#, fuzzy
 msgctxt "game_options"
 msgid "D-Pad Right"
-msgstr ""
+msgstr "زر D-Pad الأيمن"
 
 #. TRANSLATION: libretro/zesarpcw
+#, fuzzy
 msgctxt "game_options"
 msgid "D-Pad Up"
-msgstr ""
+msgstr "زر D-Pad لأعلى"
 
 #. TRANSLATION: wine
 msgctxt "game_options"
@@ -10595,14 +10707,16 @@ msgid "DELETE KJX TEMPORARY JAR/JAD"
 msgstr "حذف ملفات KJX المؤقتة JAR/JAD"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "DEMO GAME ROTATION"
-msgstr ""
+msgstr "دورة ألعاب التجربة"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "DEMO SOUNDS"
-msgstr ""
+msgstr "أصوات تجريبية"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -11175,9 +11289,12 @@ msgid "Default is Off on Raspberry Pi 4/5 and On elsewhere."
 msgstr "الافتراضي هو إيقاف على Raspberry Pi 4/5 وتشغيل في غيرها."
 
 #. TRANSLATION: libretro/zesarpcw
+#, fuzzy
 msgctxt "game_options"
 msgid "Default mapping, or custom key assignments set in RetroArch."
 msgstr ""
+"التعيينات الافتراضية، أو تخصيصات المفاتيح المخصصة التي تم ضبطها في "
+"RetroArch."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -11559,49 +11676,58 @@ msgid "Display on screen information like savestate, config warning, etc."
 msgstr "عرض معلومات على الشاشة مثل حالة الحفظ وتحذيرات الإعداد وغيرها..."
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Display the image in colour or greyscale."
-msgstr ""
+msgstr "اعرض الصورة بالألوان أو بتدرجات الرمادي."
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "DoJa-1.0"
-msgstr ""
+msgstr "DoJa-1.0"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "DoJa-2.0 & 1.5 OE"
-msgstr ""
+msgstr "DoJa-2.0 و 1.5 OE"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "DoJa-3.0 & 2.5 OE"
-msgstr ""
+msgstr "DoJa-3.0 و2.5 OE"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "DoJa-3.5"
-msgstr ""
+msgstr "DoJa-3.5"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "DoJa-4.0"
-msgstr ""
+msgstr "DoJa-4.0"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "DoJa-4.1"
-msgstr ""
+msgstr "DoJa-4.1"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "DoJa-5.0"
-msgstr ""
+msgstr "DoJa-5.0"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "DoJa-5.1"
-msgstr ""
+msgstr "DoJa-5.1"
 
 #. TRANSLATION: eden, lichii
 msgctxt "game_options"
@@ -11650,9 +11776,10 @@ msgid "Dot"
 msgstr "نقطة"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "Dot Clock PAR"
-msgstr ""
+msgstr "ساعة دوت PAR"
 
 #. TRANSLATION: scummvm
 msgctxt "game_options"
@@ -11734,9 +11861,10 @@ msgid "Dragon 64 + SAMx8 (512K)"
 msgstr "Dragon 64 + SAMx8 (512K)"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "Dragon Alpha"
-msgstr ""
+msgstr "دراغون ألفا"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -11944,9 +12072,10 @@ msgid "EA Nation Hub (France)"
 msgstr "EA Nation Hub (فرنسا)"
 
 #. TRANSLATION: libretro/amiberry
+#, fuzzy
 msgctxt "game_options"
 msgid "ECS"
-msgstr ""
+msgstr "ECS"
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
 msgctxt "game_options"
@@ -11954,9 +12083,10 @@ msgid "EE CYCLE RATE"
 msgstr "معدل دورات EE"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "EEPROM 93C46"
-msgstr ""
+msgstr "EEPROM 93C46"
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -12254,10 +12384,13 @@ msgid "EXTRA LEVEL OBJECTS"
 msgstr "عناصر مستوى إضافية"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Each multitap takes four pads. Only games that support the multitap use it."
 msgstr ""
+"يحتوي كل جهاز «مولتي تاب» على أربع أزرار. ولا يتم استخدامه إلا في الألعاب "
+"التي تدعمه."
 
 #. TRANSLATION: awgl, cannonball, fallout1-ce, fallout2-ce, libretro/cannonball, ...
 msgctxt "game_options"
@@ -12289,9 +12422,10 @@ msgstr ""
 "Vulkan فقط، ويعود إلى Faithful عند عدم الدعم."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "Edges (Default)"
-msgstr ""
+msgstr "الحواف (الافتراضي)"
 
 #. TRANSLATION: corsixth.keys
 msgctxt "keys_files"
@@ -12324,9 +12458,10 @@ msgid "Electron w/64k Master RAM Board (default)"
 msgstr "Electron مع لوحة Master RAM سعة 64 كيلوبايت (الافتراضي)"
 
 #. TRANSLATION: libretro/zc210
+#, fuzzy
 msgctxt "game_options"
 msgid "Elise"
-msgstr ""
+msgstr "إليز"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -12344,9 +12479,10 @@ msgid "Emphasize top"
 msgstr "التأكيد على الجزء العلوي"
 
 #. TRANSLATION: libretro/emuscv
+#, fuzzy
 msgctxt "game_options"
 msgid "EmuSCV"
-msgstr ""
+msgstr "EmuSCV"
 
 #. TRANSLATION: libretro/81
 msgctxt "game_options"
@@ -13038,11 +13174,14 @@ msgid "End"
 msgstr "نهاية"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Engine quality settings. Low for integrated graphics, Handheld for 800p "
 "handhelds, Max for fast graphics cards."
 msgstr ""
+"إعدادات جودة المحرك. «منخفض» للبطاقات الرسومية المدمجة، و«أجهزة محمولة» "
+"للأجهزة المحمولة بدقة 800p، و«أقصى» لبطاقات الرسومات السريعة."
 
 #. TRANSLATION: awgl, cemu, dolphin, doom3, eden, ...
 msgctxt "game_options"
@@ -13287,11 +13426,14 @@ msgid "Enhancement. Smooth/upscale textures."
 msgstr "تحسين. تنعيم/رفع دقة الإكساءات."
 
 #. TRANSLATION: libretro/opera
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Enhancement. Speeds up sprite drawing beyond the system clock. Above 1x is "
 "not accurate but can raise frame rates."
 msgstr ""
+"تحسين. يعمل على تسريع رسم العناصر المرئية (السبرايت) بوتيرة تفوق سرعة ساعة "
+"النظام. القيم التي تزيد عن 1x ليست دقيقة، لكنها قد ترفع معدلات الإطارات."
 
 #. TRANSLATION: libretro/mesen-s
 msgctxt "game_options"
@@ -13343,14 +13485,16 @@ msgid "Entex AdventureVision cartridges"
 msgstr "خراطيش Entex AdventureVision"
 
 #. TRANSLATION: libretro/emuscv
+#, fuzzy
 msgctxt "game_options"
 msgid "Epoch"
-msgstr ""
+msgstr "العصر"
 
 #. TRANSLATION: libretro/emuscv
+#, fuzzy
 msgctxt "game_options"
 msgid "Epoch 60 FPS"
-msgstr ""
+msgstr "Epoch 60 إطارًا في الثانية"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -13358,9 +13502,10 @@ msgid "Epoch Game Pocket Computer cartridges"
 msgstr "خراطيش Epoch Game Pocket Computer"
 
 #. TRANSLATION: libretro/emuscv
+#, fuzzy
 msgctxt "game_options"
 msgid "Epoch Lady"
-msgstr ""
+msgstr "إيبوك ليدي"
 
 #. TRANSLATION: awgl
 msgctxt "game_options"
@@ -13403,9 +13548,10 @@ msgid "Even Pixels"
 msgstr "بكسلات زوجية"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Every 15 seconds"
-msgstr ""
+msgstr "كل 15 ثانية"
 
 #. TRANSLATION: dsperate, libretro/anygm
 msgctxt "game_options"
@@ -13495,9 +13641,10 @@ msgstr ""
 "68020."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Extrapolate"
-msgstr ""
+msgstr "استقراء"
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -13575,39 +13722,46 @@ msgid "FAVORITE COLOR"
 msgstr "اللون المفضل"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "FBX's Composite Direct"
-msgstr ""
+msgstr "Composite Direct من FBX"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "FBX's NES-Classic (Fixed)"
-msgstr ""
+msgstr "NES-Classic من FBX (تم إصلاحه)"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "FBX's NTSC Hardware"
-msgstr ""
+msgstr "أجهزة NTSC الخاصة بشركة FBX"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "FBX's PVM Style D93"
-msgstr ""
+msgstr "طراز PVM D93 من FBX"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "FBX's Smooth"
-msgstr ""
+msgstr "ميزة \"Smooth\" في FBX"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "FBX's Unsaturated-Final"
-msgstr ""
+msgstr "النسخة النهائية غير المشبعة من FBX"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "FBX's YUV-V3"
-msgstr ""
+msgstr "YUV-V3 من FBX"
 
 #. TRANSLATION: cannonball
 msgctxt "game_options"
@@ -13640,9 +13794,10 @@ msgid "FIGHT MUSIC"
 msgstr "موسيقى القتال"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "FILTER"
-msgstr ""
+msgstr "تصفية"
 
 #. TRANSLATION: dsperate, libretro/melondsds, melonds
 msgctxt "game_options"
@@ -13745,9 +13900,10 @@ msgid "FM BOARD"
 msgstr "لوحة FM"
 
 #. TRANSLATION: libretro/blastem
+#, fuzzy
 msgctxt "game_options"
 msgid "FM DAC"
-msgstr ""
+msgstr "FM DAC"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -13810,9 +13966,10 @@ msgid "FM-7 MODEL"
 msgstr "طراز FM-7"
 
 #. TRANSLATION: libretro/fmsx
+#, fuzzy
 msgctxt "game_options"
 msgid "FMPAC"
-msgstr ""
+msgstr "FMPAC"
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
 msgctxt "game_options"
@@ -13965,14 +14122,16 @@ msgid "FRAME DUPING (SPEED UP)"
 msgstr "تكرار الإطارات (تسريع)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "FRAME GENERATION"
-msgstr ""
+msgstr "إنشاء الإطارات"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "FRAME GENERATION MODE"
-msgstr ""
+msgstr "وضع إنشاء الإطارات"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -14055,35 +14214,43 @@ msgid "FREEPLAY MODE"
 msgstr "وضع اللعب الحر"
 
 #. TRANSLATION: gaelco-loader, shared, vita3k
+#, fuzzy
 msgctxt "game_options"
 msgid "FSR"
-msgstr ""
+msgstr "FSR"
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "FSR - FidelityFX Super Resolution"
-msgstr ""
+msgstr "FSR - FidelityFX Super Resolution"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "FSR 2"
-msgstr ""
+msgstr "FSR 2"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "FSR 2 MODE"
-msgstr ""
+msgstr "وضع FSR 2"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "FSR 2 SHARPNESS"
-msgstr ""
+msgstr "FSR 2 الوضوح"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "FSR 2 upscales and smooths edges. Automatic follows the graphics preset."
 msgstr ""
+"تعمل ميزة FSR 2 على تحسين الدقة وتنعيم الحواف. أما الإعداد التلقائي فيتبع "
+"الإعدادات المسبقة للرسومات."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -14151,9 +14318,10 @@ msgid "FXAA"
 msgstr "FXAA"
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "FXAA Extreme"
-msgstr ""
+msgstr "FXAA Extreme"
 
 #. TRANSLATION: lichii
 msgctxt "game_options"
@@ -14223,9 +14391,10 @@ msgid "False (Default)"
 msgstr "خطأ (افتراضي)"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "Famicom"
-msgstr ""
+msgstr "فاميكوم"
 
 #. TRANSLATION: libretro/nestopia
 msgctxt "game_options"
@@ -14268,9 +14437,10 @@ msgid "Fast-Alt"
 msgstr "سريع-بديل"
 
 #. TRANSLATION: libretro/cap32
+#, fuzzy
 msgctxt "game_options"
 msgid "Fast-forward while a tape is loading. Internal timing is unchanged."
-msgstr ""
+msgstr "التقديم السريع أثناء تحميل الشريط. لا يتغير التوقيت الداخلي."
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -14320,12 +14490,16 @@ msgid "February"
 msgstr "فبراير"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Feel the cabinet's motors - the steering-wheel motor in Tokyo Cop and "
 "Championship Tuning Race, the handlebar motor and vibrator in Ring Riders - "
 "as force feedback on a wheel, or rumble on other controllers."
 msgstr ""
+"استمتع بحركة محركات الخزانة — مثل محرك عجلة القيادة في لعبتي «Tokyo Cop» "
+"و«Championship Tuning Race»، ومحرك المقود وجهاز الاهتزاز في لعبة «Ring "
+"Riders» — كرد فعل قوي على عجلة القيادة، أو كاهتزاز على أجهزة التحكم الأخرى."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -14473,11 +14647,14 @@ msgid "Fit resolution scale"
 msgstr "ملاءمة مقياس الدقة"
 
 #. TRANSLATION: opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Fit the DVC for FMV titles. Needs vmpega.rom (or impega.rom for the CD-i "
 "490)."
 msgstr ""
+"قم بتثبيت DVC لألعاب FMV. يتطلب ملف vmpega.rom (أو impega.rom لجهاز CD-i "
+"490)."
 
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
@@ -14898,9 +15075,10 @@ msgid "Forces strict adherence to the PS3 RSX hardware specifications."
 msgstr "يفرض الالتزام الصارم بمواصفات عتاد PS3 RSX."
 
 #. TRANSLATION: vpinball
+#, fuzzy
 msgctxt "game_options"
 msgid "Frame Pacing"
-msgstr ""
+msgstr "توقيت الإطارات"
 
 #. TRANSLATION: shadps4
 msgctxt "game_options"
@@ -14912,9 +15090,10 @@ msgstr ""
 "مع Immediate."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Frame rate counter in the corner."
-msgstr ""
+msgstr "عداد معدل الإطارات في الزاوية."
 
 #. TRANSLATION: vpinball
 msgctxt "game_options"
@@ -14999,9 +15178,10 @@ msgid "Front Only"
 msgstr "الأمام فقط"
 
 #. TRANSLATION: libretro/amiberry
+#, fuzzy
 msgctxt "game_options"
 msgid "Frontend MIDI"
-msgstr ""
+msgstr "واجهة MIDI الأمامية"
 
 #. TRANSLATION: libretro/dosbox_pure
 msgctxt "game_options"
@@ -15339,9 +15519,10 @@ msgid "GAMEPLAY"
 msgstr "طريقة اللعب"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "GAMESCOPE"
-msgstr ""
+msgstr "GAMESCOPE"
 
 #. TRANSLATION: libretro/bsnes-jg, openjkdf2
 msgctxt "game_options"
@@ -15394,14 +15575,16 @@ msgid "GB-Eire"
 msgstr "GB-أيرلندا"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "GBA A"
-msgstr ""
+msgstr "GBA A"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "GBA B"
-msgstr ""
+msgstr "GBA B"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
 msgctxt "keys_files"
@@ -15409,9 +15592,10 @@ msgid "GBA Down"
 msgstr "GBA أسفل"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "GBA L"
-msgstr ""
+msgstr "GBA L"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
 msgctxt "keys_files"
@@ -15419,9 +15603,10 @@ msgid "GBA Left"
 msgstr "GBA يسار"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "GBA R"
-msgstr ""
+msgstr "GBA R"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
 msgctxt "keys_files"
@@ -15429,14 +15614,16 @@ msgid "GBA Right"
 msgstr "GBA يمين"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "GBA Select"
-msgstr ""
+msgstr "GBA Select"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "GBA Start"
-msgstr ""
+msgstr "بدء GBA"
 
 #. TRANSLATION: gba.nanoboyadvance.keys
 msgctxt "keys_files"
@@ -15519,9 +15706,10 @@ msgid "GBC COLOR CORRECTION"
 msgstr "تصحيح ألوان GBC"
 
 #. TRANSLATION: libretro/jollycv
+#, fuzzy
 msgctxt "game_options"
 msgid "GCDatasheet"
-msgstr ""
+msgstr "GCDatasheet"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -15564,9 +15752,10 @@ msgid "GLOW STRENGTH"
 msgstr "قوة التوهج"
 
 #. TRANSLATION: libretro/parallel_n64
+#, fuzzy
 msgctxt "game_options"
 msgid "GLideN64"
-msgstr ""
+msgstr "GLideN64"
 
 #. TRANSLATION: libretro/mupen64plus-next
 msgctxt "game_options"
@@ -15691,9 +15880,10 @@ msgid "GRAPHICS PLUGIN"
 msgstr "إضافة الرسومات"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "GRAPHICS PRESET"
-msgstr ""
+msgstr "الإعدادات المسبقة للرسومات"
 
 #. TRANSLATION: theforceengine
 msgctxt "game_options"
@@ -15721,9 +15911,10 @@ msgid "GT Force"
 msgstr "جي تي فورس"
 
 #. TRANSLATION: libretro/atari800
+#, fuzzy
 msgctxt "game_options"
 msgid "GTIA"
-msgstr ""
+msgstr "GTIA"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -15741,19 +15932,22 @@ msgid "GUN RECOIL STRENGTH"
 msgstr "قوة ارتداد المسدس"
 
 #. TRANSLATION: wine
+#, fuzzy
 msgctxt "game_options"
 msgid "GXVK"
-msgstr ""
+msgstr "GXVK"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Gaelco"
-msgstr ""
+msgstr "Gaelco"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Gaelco (Default)"
-msgstr ""
+msgstr "Gaelco (الافتراضي)"
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -15781,14 +15975,16 @@ msgid "Game Boy"
 msgstr "جيم بوي(GB)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy (DMG-CPU B)"
-msgstr ""
+msgstr "جيم بوي (DMG-CPU B)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Advance (CPU AGB A)"
-msgstr ""
+msgstr "جيم بوي أدفانس (وحدة المعالجة المركزية AGB A)"
 
 #. TRANSLATION: libretro/mesen-s
 msgctxt "game_options"
@@ -15796,44 +15992,52 @@ msgid "Game Boy Color"
 msgstr "جيم بوي كلر(GBC)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Color (CPU CGB 0)"
-msgstr ""
+msgstr "جيم بوي كولور (وحدة المعالجة المركزية CGB 0)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Color (CPU CGB A)"
-msgstr ""
+msgstr "جيم بوي كولور (وحدة المعالجة المركزية CGB A)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Color (CPU CGB B)"
-msgstr ""
+msgstr "جيم بوي كولور (وحدة المعالجة المركزية CGB B)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Color (CPU CGB C)"
-msgstr ""
+msgstr "جيم بوي كولور (وحدة المعالجة المركزية CGB C)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Color (CPU CGB D)"
-msgstr ""
+msgstr "جيم بوي كولور (وحدة المعالجة المركزية CGB D)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Color (CPU CGB E)"
-msgstr ""
+msgstr "جيم بوي كولور (وحدة المعالجة المركزية CGB E)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Player (CPU AGB A)"
-msgstr ""
+msgstr "جهاز Game Boy Player (وحدة المعالجة المركزية AGB A)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Boy Pocket/Light"
-msgstr ""
+msgstr "جيم بوي بوكيت/لايت"
 
 #. TRANSLATION: dolphin
 msgctxt "game_options"
@@ -15846,14 +16050,16 @@ msgid "Game Gamepad (Default)"
 msgstr "ذراع تحكم اللعبة (افتراضي)"
 
 #. TRANSLATION: libretro/genesisplusgx-wide, libretro/smsplus
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Gear"
-msgstr ""
+msgstr "جيم جير"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Gear (1 ASIC)"
-msgstr ""
+msgstr "Game Gear (1 ASIC)"
 
 #. TRANSLATION: libretro/gearsystem
 msgctxt "game_options"
@@ -15861,9 +16067,10 @@ msgid "Game Gear (1 ASIC) SMS Mode"
 msgstr "Game Gear (1 ASIC) وضع SMS"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Gear (2 ASIC)"
-msgstr ""
+msgstr "جيم جير (2 ASIC)"
 
 #. TRANSLATION: libretro/gearsystem
 msgctxt "game_options"
@@ -15891,14 +16098,16 @@ msgid "Game Gear Japan"
 msgstr "Game Gear اليابان"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Genie"
-msgstr ""
+msgstr "جيم جيني"
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "Game Native (Default)"
-msgstr ""
+msgstr "وضع اللعبة الأصلي (الافتراضي)"
 
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
@@ -15941,9 +16150,10 @@ msgid "GameCube Controller"
 msgstr "ذراع تحكم جيم كيوب"
 
 #. TRANSLATION: libretro/fmsx
+#, fuzzy
 msgctxt "game_options"
 msgid "GameMaster2"
-msgstr ""
+msgstr "GameMaster2"
 
 #. TRANSLATION: cemu
 msgctxt "game_options"
@@ -16024,9 +16234,10 @@ msgid "Gaussian is more accurate, Sinc is cleaner."
 msgstr "Gaussian أكثر دقة، وSinc أنقى."
 
 #. TRANSLATION: libretro/blastem
+#, fuzzy
 msgctxt "game_options"
 msgid "Gen/MD 1 VA0"
-msgstr ""
+msgstr "Gen/MD 1 VA0"
 
 #. TRANSLATION: libretro/blastem
 msgctxt "game_options"
@@ -16034,24 +16245,28 @@ msgid "Gen/MD 1 VA3 (Default)"
 msgstr "Gen/MD 1 VA3 (افتراضي)"
 
 #. TRANSLATION: libretro/blastem
+#, fuzzy
 msgctxt "game_options"
 msgid "Gen/MD 1 VA6"
-msgstr ""
+msgstr "Gen/MD 1 VA6"
 
 #. TRANSLATION: libretro/blastem
+#, fuzzy
 msgctxt "game_options"
 msgid "Gen/MD 2 VA1"
-msgstr ""
+msgstr "Gen/MD 2 VA1"
 
 #. TRANSLATION: libretro/blastem
+#, fuzzy
 msgctxt "game_options"
 msgid "Gen/MD 2 VA2"
-msgstr ""
+msgstr "Gen/MD 2 VA2"
 
 #. TRANSLATION: libretro/dosbox_pure
+#, fuzzy
 msgctxt "game_options"
 msgid "General MIDI SoundFont"
-msgstr ""
+msgstr "ملف SoundFont لـ General MIDI"
 
 #. TRANSLATION: libretro/fmsx
 msgctxt "game_options"
@@ -16084,9 +16299,10 @@ msgid "Genesis/Megadrive Style"
 msgstr "أسلوب جنيسيس/ميجادرايف"
 
 #. TRANSLATION: hurrican
+#, fuzzy
 msgctxt "game_options"
 msgid "Genocide"
-msgstr ""
+msgstr "الإبادة الجماعية"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -16359,14 +16575,16 @@ msgid "HD TEXTURES"
 msgstr "أنسجة عالية الدقة"
 
 #. TRANSLATION: libretro/uae4arm
+#, fuzzy
 msgctxt "game_options"
 msgid "HDFs"
-msgstr ""
+msgstr "HDFs"
 
 #. TRANSLATION: libretro/gametank
+#, fuzzy
 msgctxt "game_options"
 msgid "HDMI"
-msgstr ""
+msgstr "HDMI"
 
 #. TRANSLATION: openraven, shadps4
 msgctxt "game_options"
@@ -16374,19 +16592,22 @@ msgid "HDR"
 msgstr "HDR"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "HDR HIGHLIGHTS"
-msgstr ""
+msgstr "أبرز ميزات تقنية HDR"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "HDR PAPER WHITE"
-msgstr ""
+msgstr "ورق HDR أبيض"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "HDR PEAK BRIGHTNESS"
-msgstr ""
+msgstr "السطوع الأقصى في وضع HDR"
 
 #. TRANSLATION: moonlight
 msgctxt "game_options"
@@ -16394,11 +16615,15 @@ msgid "HDR STREAMING"
 msgstr "بث HDR"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "HDR10 picture. Needs an HDR screen and HDR turned on in System Settings > "
 "Hardware, which only shows with an HDR screen and applies after a restart."
 msgstr ""
+"صورة بتنسيق HDR10. تتطلب شاشة تدعم تقنية HDR وتفعيل ميزة HDR في «إعدادات "
+"النظام > الأجهزة»، ولا تظهر هذه الصورة إلا على شاشة تدعم تقنية HDR، ولا يتم "
+"تطبيقها إلا بعد إعادة تشغيل الجهاز."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -16581,9 +16806,10 @@ msgid "Hack. Increases most PAL games' speed by 17%."
 msgstr "اختراق. يزيد سرعة معظم ألعاب PAL بنسبة 17%."
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "Hacker"
-msgstr ""
+msgstr "مخترق"
 
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
@@ -16606,9 +16832,10 @@ msgid "Hard"
 msgstr "صعب"
 
 #. TRANSLATION: libretro/cannonball
+#, fuzzy
 msgctxt "game_options"
 msgid "Hard 72s"
-msgstr ""
+msgstr "72 صلبة"
 
 #. TRANSLATION: openmsx
 msgctxt "game_options"
@@ -16661,9 +16888,10 @@ msgid "Hebrew"
 msgstr "العبرية"
 
 #. TRANSLATION: libretro/pcsx_rearmed
+#, fuzzy
 msgctxt "game_options"
 msgid "Height only"
-msgstr ""
+msgstr "الارتفاع فقط"
 
 #. TRANSLATION: libretro/hatarib
 msgctxt "game_options"
@@ -16846,9 +17074,10 @@ msgid "Hire staff"
 msgstr "توظيف الموظفين"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Hit position"
-msgstr ""
+msgstr "موضع الضربة"
 
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
@@ -16885,9 +17114,10 @@ msgid "Horizontal (Default)"
 msgstr "أفقي (افتراضي)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Host"
-msgstr ""
+msgstr "المضيف"
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -16895,28 +17125,37 @@ msgid "Host (run local Ad-Hoc server)"
 msgstr "مضيف (تشغيل خادم Ad-Hoc محلي)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Host only. Asks the router to open the port by itself (UPnP)."
-msgstr ""
+msgstr "\"المضيف فقط\". يطلب من جهاز التوجيه فتح المنفذ تلقائيًا (UPnP)."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Host only. Frames from a button press to the game reacting, so every machine "
 "has it in time. 1-2 at home, 3-4 over the internet."
 msgstr ""
+"المضيف فقط. عدد الإطارات من لحظة الضغط على الزر حتى استجابة اللعبة، بحيث "
+"تتلقى كل جهاز الإطارات في الوقت المناسب. 1-2 في الشبكة المحلية، 3-4 عبر "
+"الإنترنت."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Host only. Number of machines in the session, this one included. The game "
 "starts when all are in."
 msgstr ""
+"المضيف فقط. عدد الأجهزة المشاركة في الجلسة، بما في ذلك هذا الجهاز. تبدأ "
+"اللعبة عندما ينضم الجميع."
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "Hot Dog"
-msgstr ""
+msgstr "هوت دوج"
 
 #. TRANSLATION: linuxloader
 msgctxt "game_options"
@@ -16936,14 +17175,18 @@ msgid "How far a controller's trigger is pulled before it presses a button."
 msgstr "المسافة التي يُسحب بها زناد ذراع التحكم قبل أن يضغط الزر."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "How fast the crosshair moves at full stick tilt with cursor aiming."
 msgstr ""
+"مدى سرعة حركة علامة التصويب عند إمالة عصا التحكم إلى أقصى حد أثناء التصويب "
+"باستخدام المؤشر."
 
 #. TRANSLATION: libretro/melondsds
+#, fuzzy
 msgctxt "game_options"
 msgid "How hard the Rumble Pak drives the controller's motors."
-msgstr ""
+msgstr "مدى قوة تحريك «رومبل باك» لمحركات وحدة التحكم."
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -16983,11 +17226,14 @@ msgstr ""
 "Mac LC 3 فقط)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "How much smaller than the screen the game is drawn before FSR 2 upscales it. "
 "Automatic follows the graphics preset."
 msgstr ""
+"ما مدى صغر حجم اللعبة مقارنةً بالشاشة قبل أن يقوم FSR 2 بزيادة دقتها. يتم "
+"ضبط الإعداد التلقائي وفقًا للإعدادات المسبقة للرسومات."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -17021,9 +17267,10 @@ msgid "How the finished frame is magnified to the window."
 msgstr "طريقة تكبير الإطار النهائي إلى النافذة."
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "How the game picture is scaled to the screen."
-msgstr ""
+msgstr "كيف يتم تغيير حجم صورة اللعبة لتناسب الشاشة."
 
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
@@ -17031,9 +17278,10 @@ msgid "How the game's own GLSL programs run. Applies on restart."
 msgstr "طريقة تشغيل برامج GLSL الخاصة باللعبة. تُطبق عند إعادة التشغيل."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "How the picture is scaled to the screen."
-msgstr ""
+msgstr "كيف يتم تكييف حجم الصورة مع الشاشة."
 
 #. TRANSLATION: melonds
 msgctxt "game_options"
@@ -17048,14 +17296,16 @@ msgid ""
 msgstr "طريقة ترتيب المضلعات الشفافة. لكل بكسل هو الأدق والأبطأ."
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "HuC6280"
-msgstr ""
+msgstr "HuC6280"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "HuC6280A"
-msgstr ""
+msgstr "HuC6280A"
 
 #. TRANSLATION: libretro/gong
 msgctxt "game_options"
@@ -17108,11 +17358,14 @@ msgid "Hybrid Ubershaders"
 msgstr "مظللات هجينة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Hybrid shows menus once, missions full screen and 16:9 cutscenes. Side by "
 "side shows both cabinet screens at 32:9."
 msgstr ""
+"يعرض الوضع «Hybrid» القوائم مرة واحدة، والمهام بملء الشاشة، ومشاهد الفيديو "
+"بنسبة 16:9. أما الوضع «Side by side» فيعرض شاشتَي جهاز الألعاب بنسبة 32:9."
 
 #. TRANSLATION: libretro/pcsx_rearmed
 msgctxt "game_options"
@@ -17195,9 +17448,10 @@ msgid "INITIAL RAM VALUE"
 msgstr "القيمة الأولية للذاكرة RAM"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "INPUT DELAY"
-msgstr ""
+msgstr "تأخير الإدخال"
 
 #. TRANSLATION: libretro/mame078plus
 msgctxt "game_options"
@@ -17310,9 +17564,10 @@ msgid "INVERT MOUSE Y-AXIS"
 msgstr "عكس المحور Y للفأرة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "INVERT STICK Y"
-msgstr ""
+msgstr "عكس اتجاه عصا التحكم Y"
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -17605,9 +17860,10 @@ msgid "Integer Scale"
 msgstr "تحجيم صحيح"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Intel"
-msgstr ""
+msgstr "إنتل"
 
 #. TRANSLATION: libretro/fmsx, ymir
 msgctxt "game_options"
@@ -17654,16 +17910,20 @@ msgid "International"
 msgstr "دولي"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Interpolate (Default)"
-msgstr ""
+msgstr "الاستيفاء (الافتراضي)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Interpolate gives the best picture with about one frame more lag. "
 "Extrapolate adds no lag."
 msgstr ""
+"تُقدّم طريقة الاستيفاء (Interpolate) أفضل صورة مع تأخير إضافي يبلغ إطارًا "
+"واحدًا تقريبًا. أما طريقة الاستقراء (Extrapolate) فلا تضيف أي تأخير."
 
 #. TRANSLATION: duckstation
 msgctxt "game_options"
@@ -17715,9 +17975,10 @@ msgid "Iraq"
 msgstr "العراق"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Iratahack"
-msgstr ""
+msgstr "Iratahack"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -17750,9 +18011,10 @@ msgid "Italian (it)"
 msgstr "الإيطالية(إيطاليا)"
 
 #. TRANSLATION: awgl
+#, fuzzy
 msgctxt "game_options"
 msgid "Italiano"
-msgstr ""
+msgstr "الإيطالية"
 
 #. TRANSLATION: libretro/fmsx
 msgctxt "game_options"
@@ -17775,9 +18037,10 @@ msgid "JAST SOUND"
 msgstr "صوت JAST"
 
 #. TRANSLATION: libretro/bk
+#, fuzzy
 msgctxt "game_options"
 msgid "JCUKEN"
-msgstr ""
+msgstr "JCUKEN"
 
 #. TRANSLATION: arcadeduck, duckstation
 msgctxt "game_options"
@@ -17900,9 +18163,10 @@ msgid "Jamaica"
 msgstr "جامايكا"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Janggun"
-msgstr ""
+msgstr "جانغون"
 
 #. TRANSLATION: libretro/melondsds, melonds
 msgctxt "game_options"
@@ -17925,16 +18189,20 @@ msgid "Japanese [Shift-JIS]"
 msgstr "اليابانية [Shift-JIS]"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Join"
-msgstr ""
+msgstr "انضم إلينا"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Join only. The host's home network or internet address, e.g. 192.168.1.20 or "
 "203.0.113.5:27501."
 msgstr ""
+"\"الانضمام فقط\". شبكة المنزل الخاصة بالمضيف أو عنوان الإنترنت الخاص به، على"
+" سبيل المثال: 192.168.1.20 أو 203.0.113.5:27501."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -17942,14 +18210,16 @@ msgid "Jordan"
 msgstr "الأردن"
 
 #. TRANSLATION: libretro/x1
+#, fuzzy
 msgctxt "game_options"
 msgid "JoyKey-1"
-msgstr ""
+msgstr "JoyKey-1"
 
 #. TRANSLATION: libretro/x1
+#, fuzzy
 msgctxt "game_options"
 msgid "JoyKey-2"
-msgstr ""
+msgstr "JoyKey-2"
 
 #. TRANSLATION: solarus
 msgctxt "game_options"
@@ -18022,9 +18292,10 @@ msgid "July"
 msgstr "يوليو"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Jumbo Dahjee"
-msgstr ""
+msgstr "جامبو داهجي"
 
 #. TRANSLATION: mohaa.keys, omf2097.keys, openjkdf2.keys
 msgctxt "keys_files"
@@ -18042,9 +18313,10 @@ msgid "Justifier"
 msgstr "Justifier"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "KDDI"
-msgstr ""
+msgstr "KDDI"
 
 #. TRANSLATION: amiberry
 msgctxt "game_options"
@@ -18160,9 +18432,10 @@ msgid ""
 msgstr "يُبقي الانعكاسات بكامل قوتها بدلاً من إخفائها مع المسافة."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Keeps the correct proportions on any screen shape."
-msgstr ""
+msgstr "يحافظ على النسب الصحيحة مهما كان شكل الشاشة."
 
 #. TRANSLATION: libretro/fuse
 msgctxt "game_options"
@@ -18242,9 +18515,10 @@ msgid "Keypad to joyport mappings for 2 players."
 msgstr "تعيينات لوحة الأرقام لمنفذ التحكم للاعبين 2."
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "Kitrinx"
-msgstr ""
+msgstr "كيترينكس"
 
 #. TRANSLATION: libretro/vice_x128, libretro/vice_x64, libretro/vice_x64sc, libretro/vice_xplus4, libretro/vice_xscpu64, ...
 msgctxt "game_options"
@@ -18252,9 +18526,10 @@ msgid "Koalapad"
 msgstr "Koalapad"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "Konami Capture Eye"
-msgstr ""
+msgstr "كاميرا «كونامي كابتشر آي»"
 
 #. TRANSLATION: libretro/snes9x, libretro/snes9x_next
 msgctxt "game_options"
@@ -18281,14 +18556,16 @@ msgid "Konami Justifiers"
 msgstr "Konami Justifiers"
 
 #. TRANSLATION: libretro/fmsx
+#, fuzzy
 msgctxt "game_options"
 msgid "Konami4 8KB"
-msgstr ""
+msgstr "Konami4 8 كيلوبايت"
 
 #. TRANSLATION: libretro/fmsx
+#, fuzzy
 msgctxt "game_options"
 msgid "Konami5 8KB"
-msgstr ""
+msgstr "Konami5 8 كيلوبايت"
 
 #. TRANSLATION: eden, libretro/anygm, libretro/azahar, lichii, ryujinx, ...
 msgctxt "game_options"
@@ -18301,64 +18578,76 @@ msgid "Korean"
 msgstr "الكورية"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean 0000 XOR FF"
-msgstr ""
+msgstr "الكورية 0000 XOR FF"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean 2000 XOR 1F"
-msgstr ""
+msgstr "كوري 2000 XOR 1F"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean BFFC"
-msgstr ""
+msgstr "BFFC الكورية"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean FFF3 FFFC"
-msgstr ""
+msgstr "الكورية FFF3 FFFC"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean FFFE"
-msgstr ""
+msgstr "FFFE الكورية"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean FFFF HiCom"
-msgstr ""
+msgstr "FFFF HiCom الكورية"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean MD FFF0"
-msgstr ""
+msgstr "MD الكوري FFF0"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean MD FFF5"
-msgstr ""
+msgstr "MD FFF5 الكوري"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean MSX 32KB 2000"
-msgstr ""
+msgstr "MSX الكوري سعة 32 كيلوبايت 2000"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean MSX 8KB 0300"
-msgstr ""
+msgstr "MSX الكوري سعة 8 كيلوبايت 0300"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean MSX SMS 8000"
-msgstr ""
+msgstr "جهاز MSX الكوري SMS 8000"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Korean SMS 32KB 2000"
-msgstr ""
+msgstr "رسائل SMS كورية 32 كيلوبايت 2000"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -18391,14 +18680,16 @@ msgid "L1 + R1 + L3 + R3"
 msgstr ""
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "L1 + R1 + Select"
-msgstr ""
+msgstr "L1 + R1 + زر الاختيار"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "L1 + R1 + Start"
-msgstr ""
+msgstr "L1 + R1 + زر البدء"
 
 #. TRANSLATION: libretro/ep128emu, libretro/zesarpcw
 msgctxt "game_options"
@@ -18481,9 +18772,10 @@ msgid "LAZY TEXTURE CACHING"
 msgstr "تخزين الإكساءات المؤقت المتأخر"
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "LCD"
-msgstr ""
+msgstr "شاشة LCD"
 
 #. TRANSLATION: nanoboyadvance
 msgctxt "game_options"
@@ -18636,9 +18928,10 @@ msgid "LINK CABINETS"
 msgstr "ربط الخزائن"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "LINK CABLE AUDIO"
-msgstr ""
+msgstr "كابل توصيل الصوت"
 
 #. TRANSLATION: libretro/gpsp
 msgctxt "game_options"
@@ -18646,9 +18939,10 @@ msgid "LINK CABLE CONNECTIVITY"
 msgstr "اتصال كابل الربط"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "LINK CABLE SCREEN PLACEMENT"
-msgstr ""
+msgstr "وضع غطاء كابل الوصلة"
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
@@ -18702,9 +18996,10 @@ msgid "LOADING SPEED"
 msgstr "سرعة التحميل"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "LOCK TO THE LAUNCHED GAME"
-msgstr ""
+msgstr "تثبيت اللعبة التي تم تشغيلها"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -18777,9 +19072,10 @@ msgid "LYNX MODEL"
 msgstr "طراز Lynx"
 
 #. TRANSLATION: lichii
+#, fuzzy
 msgctxt "game_options"
 msgid "Lanczos"
-msgstr ""
+msgstr "لانزوس"
 
 #. TRANSLATION: libretro/mednafen_wswan
 msgctxt "game_options"
@@ -18955,9 +19251,10 @@ msgid "Legacy"
 msgstr "قديم (Legacy)"
 
 #. TRANSLATION: libretro/supermodel
+#, fuzzy
 msgctxt "game_options"
 msgid "Legacy ElSemi"
-msgstr ""
+msgstr "Legacy ElSemi"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -19140,9 +19437,10 @@ msgid "Link Cable - Pokemon Gen3"
 msgstr "كابل الربط - Pokemon Gen3"
 
 #. TRANSLATION: libretro/zc210
+#, fuzzy
 msgctxt "game_options"
 msgid "Link to the Past"
-msgstr ""
+msgstr "رابط إلى الماضي"
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
@@ -19154,9 +19452,10 @@ msgstr ""
 "و2). يتطلب ver1305.bin في bios/chihiro."
 
 #. TRANSLATION: libretro/zc210
+#, fuzzy
 msgctxt "game_options"
 msgid "Link's Awakening"
-msgstr ""
+msgstr "استيقاظ لينك"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -19310,9 +19609,12 @@ msgid "Lower"
 msgstr "أقل"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Lower quality adds colour bleed and noise. Needs the RF filter."
 msgstr ""
+"تؤدي الجودة المنخفضة إلى تسرب الألوان وظهور التشويش. يلزم استخدام مرشح "
+"الترددات اللاسلكية."
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -19413,9 +19715,10 @@ msgid "MACHINE TYPE"
 msgstr "نوع الجهاز"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "MACHINES"
-msgstr ""
+msgstr "الآلات"
 
 #. TRANSLATION: libretro/fmsx
 msgctxt "game_options"
@@ -19683,9 +19986,10 @@ msgid "MISSION START"
 msgstr "بداية المهمة"
 
 #. TRANSLATION: azahar, libretro/azahar
+#, fuzzy
 msgctxt "game_options"
 msgid "MMPX"
-msgstr ""
+msgstr "MMPX"
 
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
@@ -19743,9 +20047,10 @@ msgid "MONITOR WIDTH"
 msgstr "عرض الشاشة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "MOUSE AIM"
-msgstr ""
+msgstr "تصويب الماوس"
 
 #. TRANSLATION: dolphin
 msgctxt "game_options"
@@ -19858,14 +20163,16 @@ msgid "MP2K HLE AUDIO"
 msgstr "صوت MP2K HLE"
 
 #. TRANSLATION: libretro/mojozork
+#, fuzzy
 msgctxt "game_options"
 msgid "MS-DOS"
-msgstr ""
+msgstr "MS-DOS"
 
 #. TRANSLATION: libretro/uzdoom, vpinball
+#, fuzzy
 msgctxt "game_options"
 msgid "MSAA"
-msgstr ""
+msgstr "MSAA"
 
 #. TRANSLATION: eden
 msgctxt "game_options"
@@ -19878,9 +20185,10 @@ msgid "MST7MDT"
 msgstr "MST7MDT"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "MSX"
-msgstr ""
+msgstr "MSX"
 
 #. TRANSLATION: libretro/fmsx
 msgctxt "game_options"
@@ -19888,9 +20196,10 @@ msgid "MSX MODEL"
 msgstr "طراز MSX"
 
 #. TRANSLATION: libretro/fmsx
+#, fuzzy
 msgctxt "game_options"
 msgid "MSX1"
-msgstr ""
+msgstr "MSX1"
 
 #. TRANSLATION: libretro/bluemsx, libretro/fmsx
 msgctxt "game_options"
@@ -20023,9 +20332,10 @@ msgid "Magnum FBX"
 msgstr "Magnum FBX"
 
 #. TRANSLATION: lichii
+#, fuzzy
 msgctxt "game_options"
 msgid "Mailbox"
-msgstr ""
+msgstr "صندوق البريد"
 
 #. TRANSLATION: shadps4
 msgctxt "game_options"
@@ -20204,34 +20514,40 @@ msgid "March"
 msgstr "مارس"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "Mark III"
-msgstr ""
+msgstr "مارك الثالث"
 
 #. TRANSLATION: libretro/genesisplusgx-wide, libretro/smsplus
+#, fuzzy
 msgctxt "game_options"
 msgid "Master System"
-msgstr ""
+msgstr "نظام ماستر"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Master System / Mark III"
-msgstr ""
+msgstr "نظام ماستر / مارك III"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Master System Export"
-msgstr ""
+msgstr "نظام التصدير الرئيسي"
 
 #. TRANSLATION: libretro/genesisplusgx-wide, libretro/smsplus
+#, fuzzy
 msgctxt "game_options"
 msgid "Master System II"
-msgstr ""
+msgstr "ماستر سيستم II"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Master System Japan"
-msgstr ""
+msgstr "ماستر سيستم اليابان"
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -20437,9 +20753,10 @@ msgid "Mega"
 msgstr "Mega"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "Mega Drive/Genesis"
-msgstr ""
+msgstr "ميجا درايف/جينيسيس"
 
 #. TRANSLATION: libretro/hatari, libretro/hatarib
 msgctxt "game_options"
@@ -20578,9 +20895,10 @@ msgid "Method used to compile graphics shaders."
 msgstr "الطريقة المستخدمة لترجمة Shaders الرسوميات."
 
 #. TRANSLATION: libretro/zc210
+#, fuzzy
 msgctxt "game_options"
 msgid "Metroid"
-msgstr ""
+msgstr "ميترويد"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -20603,9 +20921,10 @@ msgid "Millions 24-Bit"
 msgstr "ملايين 24-بت"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Mini Deluxe"
-msgstr ""
+msgstr "ميني ديلوكس"
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -20642,9 +20961,10 @@ msgid "Mirrored"
 msgstr "معكوس"
 
 #. TRANSLATION: ymir
+#, fuzzy
 msgctxt "game_options"
 msgid "Mission Stick"
-msgstr ""
+msgstr "عصا المهمة"
 
 #. TRANSLATION: libretro/gearsystem
 msgctxt "game_options"
@@ -20687,24 +21007,28 @@ msgstr ""
 "تتطلب خرج صوت بأربع قنوات."
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "Model 4"
-msgstr ""
+msgstr "الطراز 4"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "Model 4P"
-msgstr ""
+msgstr "الطراز 4P"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "Model I (Level I Basic)"
-msgstr ""
+msgstr "النموذج الأول (المستوى الأول الأساسي)"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "Model I (Level II Basic)"
-msgstr ""
+msgstr "النموذج الأول (المستوى الثاني الأساسي)"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -20830,19 +21154,22 @@ msgid "Most games use port 2, some use port 1."
 msgstr "تستخدم معظم الألعاب المنفذ 2، وبعضها يستخدم المنفذ 1."
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Motorola A1000"
-msgstr ""
+msgstr "موتورولا A1000"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Motorola Triplets"
-msgstr ""
+msgstr "ثلاثية موتورولا"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Motorola V8"
-msgstr ""
+msgstr "موتورولا V8"
 
 #. TRANSLATION: libretro/amiberry, libretro/flycast, libretro/genesisplusgx, libretro/genesisplusgx-expanded, libretro/melonds, ...
 msgctxt "game_options"
@@ -20930,9 +21257,10 @@ msgid "Mouse tracks relative movement, Pointer maps absolute coordinates."
 msgstr "تتتبع الفأرة الحركة النسبية، بينما يعيّن Pointer الإحداثيات المطلقة."
 
 #. TRANSLATION: libretro/x1
+#, fuzzy
 msgctxt "game_options"
 msgid "Mouse-Key"
-msgstr ""
+msgstr "مفتاح الماوس"
 
 #. TRANSLATION: 3ds.azahar.keys
 msgctxt "keys_files"
@@ -21000,11 +21328,14 @@ msgid "Move right"
 msgstr "التحرك لليمين"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Move the crosshair with the stick like a cursor, or point it straight at the "
 "stick's position on screen."
 msgstr ""
+"حرك علامة التصويب باستخدام العصا كما لو كانت مؤشرًا، أو وجّهها مباشرةً نحو "
+"موضع العصا على الشاشة."
 
 #. TRANSLATION: dolphin
 msgctxt "game_options"
@@ -21019,9 +21350,10 @@ msgid "Much faster than interpreter (but may have issues)."
 msgstr "أسرع بكثير من المترجم (ولكن قد تكون به مشاكل)."
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "Multi 4PAK All Action"
-msgstr ""
+msgstr "حزمة 4PAK متعددة الأنشطة"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -21074,14 +21406,16 @@ msgid "N-GAGE MODEL"
 msgstr "طراز N-Gage"
 
 #. TRANSLATION: eka2l1
+#, fuzzy
 msgctxt "game_options"
 msgid "N-Gage"
-msgstr ""
+msgstr "N-Gage"
 
 #. TRANSLATION: eka2l1
+#, fuzzy
 msgctxt "game_options"
 msgid "N-Gage (NEM-4)"
-msgstr ""
+msgstr "N-Gage (NEM-4)"
 
 #. TRANSLATION: eka2l1
 msgctxt "game_options"
@@ -21089,14 +21423,16 @@ msgid "N-Gage (zoom)"
 msgstr "N-Gage (تكبير)"
 
 #. TRANSLATION: eka2l1
+#, fuzzy
 msgctxt "game_options"
 msgid "N-Gage QD"
-msgstr ""
+msgstr "N-Gage QD"
 
 #. TRANSLATION: eka2l1
+#, fuzzy
 msgctxt "game_options"
 msgid "N-Gage QD (RH-29)"
-msgstr ""
+msgstr "N-Gage QD (RH-29)"
 
 #. TRANSLATION: libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus
 msgctxt "game_options"
@@ -21194,9 +21530,10 @@ msgid "NINTENDO DS FIRMWARE"
 msgstr "البرنامج الثابت لـ Nintendo DS"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "NIS"
-msgstr ""
+msgstr "NIS"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -21249,14 +21586,16 @@ msgid "NT Arena Brasil (Brazil)"
 msgstr "NT Arena Brasil (البرازيل)"
 
 #. TRANSLATION: libretro/gearcoleco, libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "NTSC (60 Hz)"
-msgstr ""
+msgstr "NTSC (60 هرتز)"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "NTSC (60Hz)"
-msgstr ""
+msgstr "NTSC (60 هرتز)"
 
 #. TRANSLATION: libretro/bsnes
 msgctxt "game_options"
@@ -21274,9 +21613,10 @@ msgid "NTSC (Lie Auto)"
 msgstr "NTSC (Lie تلقائي)"
 
 #. TRANSLATION: libretro/supafaust
+#, fuzzy
 msgctxt "game_options"
 msgid "NTSC (Lie PAL)"
-msgstr ""
+msgstr "NTSC (بجانب PAL)"
 
 #. TRANSLATION: libretro/nestopia
 msgctxt "game_options"
@@ -21314,9 +21654,10 @@ msgid "NTSC 492x262px"
 msgstr "NTSC 492x262 بكسل"
 
 #. TRANSLATION: libretro/jollycv
+#, fuzzy
 msgctxt "game_options"
 msgid "NTSC 4:3"
-msgstr ""
+msgstr "NTSC 4:3"
 
 #. TRANSLATION: libretro/amiberry, libretro/o2em
 msgctxt "game_options"
@@ -21334,9 +21675,10 @@ msgid "NTSC FILTER"
 msgstr "مرشح NTSC"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "NTSC PAR"
-msgstr ""
+msgstr "NTSC PAR"
 
 #. TRANSLATION: libretro/hatarib
 msgctxt "game_options"
@@ -21392,9 +21734,10 @@ msgstr ""
 "معالجة الرسومات NVIDIA."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "NVIDIA"
-msgstr ""
+msgstr "NVIDIA"
 
 #. TRANSLATION: libretro/opera, libretro/zcdi
 msgctxt "game_options"
@@ -21422,9 +21765,10 @@ msgid "Name the speaker alongside each subtitle."
 msgstr "عرض اسم المتحدث بجانب كل ترجمة."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Narrower"
-msgstr ""
+msgstr "أضيق"
 
 #. TRANSLATION: xemu
 msgctxt "game_options"
@@ -21441,9 +21785,10 @@ msgid "Native"
 msgstr "أصلي"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Native (100%)"
-msgstr ""
+msgstr "أصلي (100٪)"
 
 #. TRANSLATION: ryujinx
 msgctxt "game_options"
@@ -21461,9 +21806,10 @@ msgid "Native (PS2)(Default)"
 msgstr "أصلي (PS2)(افتراضي)"
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "Native 1280x720 (Default)"
-msgstr ""
+msgstr "الدقة الأصلية 1280×720 (الافتراضية)"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -21521,14 +21867,16 @@ msgid "Nearest-Neighbor"
 msgstr "أقرب-جار"
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "Nearest-Neighbor (Default)"
-msgstr ""
+msgstr "أقرب جار (الافتراضي)"
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "Nearest-Neighbor (Integer)"
-msgstr ""
+msgstr "أقرب جار (عدد صحيح)"
 
 #. TRANSLATION: armsx2, pcsx2
 msgctxt "game_options"
@@ -21612,9 +21960,10 @@ msgid "Never Hide"
 msgstr "عدم الإخفاء أبدًا"
 
 #. TRANSLATION: libretro/azahar
+#, fuzzy
 msgctxt "game_options"
 msgid "New 3DS"
-msgstr ""
+msgstr "جهاز 3DS الجديد"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -21667,24 +22016,28 @@ msgid "Nicaragua"
 msgstr "نيكاراجوا"
 
 #. TRANSLATION: dsperate
+#, fuzzy
 msgctxt "game_options"
 msgid "Nintendo DS"
-msgstr ""
+msgstr "نينتندو دي إس"
 
 #. TRANSLATION: dsperate
+#, fuzzy
 msgctxt "game_options"
 msgid "Nintendo DS Lite"
-msgstr ""
+msgstr "نينتندو دي إس لايت"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "Nintendo RGB PPU"
-msgstr ""
+msgstr "وحدة معالجة الصور (PPU) RGB من نينتندو"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "Nintendo Virtual Console"
-msgstr ""
+msgstr "منصة نينتندو الافتراضية"
 
 #. TRANSLATION: libretro/emuscv
 msgctxt "game_options"
@@ -21772,9 +22125,10 @@ msgid "Noise"
 msgstr "ضجيج"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Nokia Full Keyboard"
-msgstr ""
+msgstr "لوحة مفاتيح نوكيا الكاملة"
 
 #. TRANSLATION: libretro/quicknes
 msgctxt "game_options"
@@ -21897,9 +22251,10 @@ msgid "Nudge up"
 msgstr "دفع لأعلى"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "Nuked"
-msgstr ""
+msgstr "تم تدميره نوويًّا"
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded, libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -21912,14 +22267,16 @@ msgid "Nuked (YM3438)"
 msgstr "Nuked (YM3438)"
 
 #. TRANSLATION: libretro/fmsx
+#, fuzzy
 msgctxt "game_options"
 msgid "Nuked-OPLL"
-msgstr ""
+msgstr "Nuked-OPLL"
 
 #. TRANSLATION: libretro/panda3ds
+#, fuzzy
 msgctxt "game_options"
 msgid "Null"
-msgstr ""
+msgstr "فارغ"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -21935,9 +22292,10 @@ msgid "OCCLUSION QUERY MODE"
 msgstr "وضع استعلام الحجب"
 
 #. TRANSLATION: libretro/amiberry
+#, fuzzy
 msgctxt "game_options"
 msgid "OCS"
-msgstr ""
+msgstr "OCS"
 
 #. TRANSLATION: amiberry, libretro/pcsx2
 msgctxt "game_options"
@@ -22000,9 +22358,10 @@ msgid "ON-SCREEN STATUS LINE"
 msgstr "سطر الحالة على الشاشة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "ONLINE CO-OP"
-msgstr ""
+msgstr "التعاون عبر الإنترنت"
 
 #. TRANSLATION: libretro/freeintv
 msgctxt "game_options"
@@ -22015,9 +22374,10 @@ msgid "OPTIMAL FRAME PACING"
 msgstr "توقيت الإطارات الأمثل"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "ORIGINAL FEATURES MODE"
-msgstr ""
+msgstr "وضع الميزات الأصلية"
 
 #. TRANSLATION: linuxloader
 msgctxt "game_options"
@@ -22150,9 +22510,10 @@ msgid "Objective"
 msgstr "الهدف"
 
 #. TRANSLATION: libretro/jaxe
+#, fuzzy
 msgctxt "game_options"
 msgid "Octo"
-msgstr ""
+msgstr "أوكتو"
 
 #. TRANSLATION: libretro/melondsds, melonds
 msgctxt "game_options"
@@ -22413,9 +22774,12 @@ msgstr ""
 "الإخراج."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "Only scale by whole-number factors for crisp pixels."
 msgstr ""
+"لا تقم بتغيير الحجم إلا باستخدام عوامل أعداد صحيحة للحصول على وحدات بكسل "
+"واضحة."
 
 #. TRANSLATION: libretro/fceumm
 msgctxt "game_options"
@@ -22488,9 +22852,10 @@ msgid "OpenGL ES"
 msgstr "OpenGL ES"
 
 #. TRANSLATION: uzdoom
+#, fuzzy
 msgctxt "game_options"
 msgid "OpenGL ES (Default)"
-msgstr ""
+msgstr "OpenGL ES (الافتراضي)"
 
 #. TRANSLATION: libretro/vitaquake2
 msgctxt "game_options"
@@ -22575,9 +22940,10 @@ msgid "Original (Default)"
 msgstr "الأصلي (افتراضي)"
 
 #. TRANSLATION: libretro/azahar
+#, fuzzy
 msgctxt "game_options"
 msgid "Original 3DS"
-msgstr ""
+msgstr "جهاز 3DS الأصلي"
 
 #. TRANSLATION: libretro/gpsp
 msgctxt "game_options"
@@ -22767,14 +23133,16 @@ msgid "PAL (50Hz)"
 msgstr "PAL (50 هرتز)"
 
 #. TRANSLATION: libretro/supafaust
+#, fuzzy
 msgctxt "game_options"
 msgid "PAL (Lie Auto)"
-msgstr ""
+msgstr "PAL (تحديد الموقع التلقائي)"
 
 #. TRANSLATION: libretro/supafaust
+#, fuzzy
 msgctxt "game_options"
 msgid "PAL (Lie NTSC)"
-msgstr ""
+msgstr "PAL (Lie NTSC)"
 
 #. TRANSLATION: libretro/atari800, libretro/puae, libretro/puae2021
 msgctxt "game_options"
@@ -22802,9 +23170,10 @@ msgid "PAL ASPECT"
 msgstr "نسبة العرض إلى الارتفاع PAL"
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "PAL PAR"
-msgstr ""
+msgstr "PAL PAR"
 
 #. TRANSLATION: libretro/hatarib
 msgctxt "game_options"
@@ -22817,9 +23186,10 @@ msgid "PAL aspect ratio correction. Core default (PAR)."
 msgstr "تصحيح نسبة العرض إلى الارتفاع PAL. الافتراضي للنواة (PAR)."
 
 #. TRANSLATION: xroar
+#, fuzzy
 msgctxt "game_options"
 msgid "PAL-M"
-msgstr ""
+msgstr "PAL-M"
 
 #. TRANSLATION: libretro/stella
 msgctxt "game_options"
@@ -23117,9 +23487,10 @@ msgid "PHYSICAL KEYBOARD LAYOUT"
 msgstr "تخطيط لوحة المفاتيح (المادية)"
 
 #. TRANSLATION: libretro/zesarpcw
+#, fuzzy
 msgctxt "game_options"
 msgid "PHYSICAL KEYBOARD MAPPING"
-msgstr ""
+msgstr "تعيين مفاتيح لوحة المفاتيح المادية"
 
 #. TRANSLATION: openjkdf2
 msgctxt "game_options"
@@ -23262,9 +23633,10 @@ msgid "POINTER Y SPEED"
 msgstr "سرعة المؤشر العمودية"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "PORT"
-msgstr ""
+msgstr "الميناء"
 
 #. TRANSLATION: libretro/amiberry, libretro/blastem
 msgctxt "game_options"
@@ -23437,9 +23809,10 @@ msgid "PVM Style (FirebrandX)"
 msgstr "نمط PVM (FirebrandX)"
 
 #. TRANSLATION: libretro/supermodel
+#, fuzzy
 msgctxt "game_options"
 msgid "PVM-20M2U/D93"
-msgstr ""
+msgstr "PVM-20M2U/D93"
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
@@ -23467,9 +23840,10 @@ msgid "Paddle can only be used in port 2."
 msgstr "يمكن استخدام المجداف في المنفذ 2 فقط."
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Paddle movement"
-msgstr ""
+msgstr "حركة المضرب"
 
 #. TRANSLATION: libretro/vice_x128, libretro/vice_x64, libretro/vice_x64sc, libretro/vice_xplus4, libretro/vice_xscpu64, ...
 msgctxt "game_options"
@@ -23507,9 +23881,10 @@ msgid "Palm device and OS ROM to boot. Applies on restart."
 msgstr "جهاز Palm وROM نظام التشغيل للإقلاع. يُطبَّق عند إعادة التشغيل."
 
 #. TRANSLATION: libretro/mu
+#, fuzzy
 msgctxt "game_options"
 msgid "Palm m500 / Palm OS 4.0"
-msgstr ""
+msgstr "Palm m500 / نظام التشغيل Palm OS 4.0"
 
 #. TRANSLATION: libretro/mu
 msgctxt "game_options"
@@ -23517,9 +23892,10 @@ msgid "Palm m515 / Palm OS 4.1 (Default)"
 msgstr "Palm m515 / Palm OS 4.1 (افتراضي)"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Pan positional game sounds across the stereo channels."
-msgstr ""
+msgstr "يتم بث أصوات اللعبة من جميع الاتجاهات عبر قنوات الاستريو."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -23760,9 +24136,10 @@ msgid "Performance"
 msgstr "الأداء"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Performance (50%)"
-msgstr ""
+msgstr "الأداء (50٪)"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -23800,12 +24177,16 @@ msgid "Picks the BIOS (cdi200.rom NTSC, cdi220b.rom PAL) and frame timing."
 msgstr "يختار BIOS (cdi200.rom لـ NTSC، cdi220b.rom لـ PAL) وتوقيت الإطارات."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Picture height sent to friends. The width follows the screen's shape, never "
 "above the game's own size. Higher needs a higher stream quality and a faster "
 "upload."
 msgstr ""
+"ارتفاع الصورة المرسلة إلى الأصدقاء. أما العرض فيتناسب مع شكل الشاشة، ولا "
+"يتجاوز أبدًا حجم اللعبة نفسها. كلما زاد الارتفاع، زادت الحاجة إلى جودة بث "
+"أعلى وسرعة تحميل أكبر."
 
 #. TRANSLATION: dsperate
 msgctxt "game_options"
@@ -23881,11 +24262,14 @@ msgid "Play a coin drop sound effect when an insert coin button is pressed"
 msgstr "تشغيل مؤثر صوتي لسقوط عملة عند الضغط على زر إدخال العملة"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Play a sound when firing in the Shooting Game. The original console fires "
 "silently."
 msgstr ""
+"تشغيل صوت عند إطلاق النار في لعبة الرماية. أما في النسخة الأصلية على جهاز "
+"الألعاب، فيتم إطلاق النار بصمت."
 
 #. TRANSLATION: hurrican
 msgctxt "game_options"
@@ -23893,9 +24277,10 @@ msgid "Play custom user level."
 msgstr "تشغيل مستوى مخصص من المستخدم."
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Play sounds during the menu previews."
-msgstr ""
+msgstr "تشغيل الأصوات أثناء عرض معاينة القوائم."
 
 #. TRANSLATION: libretro/jumpnbump
 msgctxt "game_options"
@@ -23913,12 +24298,16 @@ msgid "Play time for Campus Challenge '92 and PowerFest '94."
 msgstr "وقت اللعب في Campus Challenge '92 وPowerFest '94."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Play together over the network, up to 4 machines each with the game. Host "
 "opens a session, Join connects to a host. The F1 menu's Coop tab shows the "
 "address to give your friends."
 msgstr ""
+"العبوا معًا عبر الشبكة، مع ما يصل إلى 4 أجهزة تحتوي كل منها على اللعبة. يقوم"
+" المضيف بفتح جلسة، بينما يقوم المشارك بالانضمام إلى المضيف. تعرض علامة "
+"التبويب «Coop» في قائمة F1 العنوان الذي يمكنك إعطاؤه لأصدقائك."
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -23951,11 +24340,14 @@ msgid "Player 1 Only"
 msgstr "اللاعب 1 فقط"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Player 1 mouse. Pointer aims where the mouse points, relative moves the aim "
 "like a camera. Off with light guns."
 msgstr ""
+"الماوس الخاص باللاعب 1. يشير المؤشر إلى المكان الذي يشير إليه الماوس، بينما "
+"تحركه الحركات النسبية مثل الكاميرا. يُستخدم مع أسلحة الضوء."
 
 #. TRANSLATION: libretro/quicknes
 msgctxt "game_options"
@@ -24022,11 +24414,14 @@ msgid "Playstation 2 wheel type"
 msgstr "نوع عجلة القيادة لـ PlayStation 2"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Plugs a camera into a free USB port for EyeToy games. Uses the first webcam "
 "and its microphone."
 msgstr ""
+"يتم توصيل الكاميرا بمنفذ USB خالٍ لتشغيل ألعاب EyeToy. ويستخدم الكاميرا "
+"الأولى وميكروفونها."
 
 #. TRANSLATION: bigpemu
 msgctxt "game_options"
@@ -24034,19 +24429,22 @@ msgid "Point (Default)"
 msgstr "نقطة (افتراضي)"
 
 #. TRANSLATION: f2bgl
+#, fuzzy
 msgctxt "game_options"
 msgid "Point1x"
-msgstr ""
+msgstr "نقطة 1x"
 
 #. TRANSLATION: f2bgl
+#, fuzzy
 msgctxt "game_options"
 msgid "Point2x"
-msgstr ""
+msgstr "Point2x"
 
 #. TRANSLATION: f2bgl
+#, fuzzy
 msgctxt "game_options"
 msgid "Point3x"
-msgstr ""
+msgstr "Point3x"
 
 #. TRANSLATION: libretro/lutro, libretro/melondsds, libretro/noods
 msgctxt "game_options"
@@ -24054,9 +24452,10 @@ msgid "Pointer"
 msgstr "المؤشر"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Pointer (Default)"
-msgstr ""
+msgstr "المؤشر (الافتراضي)"
 
 #. TRANSLATION: eden, libretro/anygm, libretro/dosbox_pure, xenia-edge
 msgctxt "game_options"
@@ -24126,9 +24525,10 @@ msgid "Portrait"
 msgstr "عمودي (Portrait)"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "Ports 1 and 2"
-msgstr ""
+msgstr "المنفذان 1 و2"
 
 #. TRANSLATION: eden, libretro/anygm, libretro/dosbox_pure, xenia-edge
 msgctxt "game_options"
@@ -24210,9 +24610,10 @@ msgid "Potator - Orangish - Amber"
 msgstr "Potator - برتقالي - كهرماني"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "Power Mode on battery."
-msgstr ""
+msgstr "وضع الطاقة عند التشغيل بالبطارية."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -24269,11 +24670,14 @@ msgid "Press the Y key for 'Yes'"
 msgstr "اضغط مفتاح Y لـ 'نعم'"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Presses the controller's ANALOG button, for games that boot in digital mode "
 "and wait for it."
 msgstr ""
+"اضغط على زر ANALOG في وحدة التحكم، بالنسبة للألعاب التي يتم تشغيلها في الوضع"
+" الرقمي، وانتظر حتى يتم ذلك."
 
 #. TRANSLATION: cannonball
 msgctxt "game_options"
@@ -24365,9 +24769,10 @@ msgid "Pseudo-Hires Blend + Auto 512 (Default)"
 msgstr "مزج Pseudo-Hires + 512 تلقائي (افتراضي)"
 
 #. TRANSLATION: ppsspp
+#, fuzzy
 msgctxt "game_options"
 msgid "Psi-Hate (Minnesota USA)"
-msgstr ""
+msgstr "Psi-Hate (مينيسوتا، الولايات المتحدة الأمريكية)"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -24455,11 +24860,14 @@ msgid "Push Up to Climb"
 msgstr "الدفع للأعلى للتسلق"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Pushing the stick up moves the aim down, flight style. Applies to every "
 "player; the F1 menu sets it per player."
 msgstr ""
+"يؤدي دفع العصا لأعلى إلى تحريك التصويب لأسفل، على غرار أسلوب الطيران. ينطبق "
+"هذا على جميع اللاعبين؛ ويتم ضبطه لكل لاعب على حدة من خلال قائمة F1."
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -24472,9 +24880,10 @@ msgid "QUIT ON HOST"
 msgstr "الخروج من المضيف"
 
 #. TRANSLATION: libretro/bk
+#, fuzzy
 msgctxt "game_options"
 msgid "QWERTY"
-msgstr ""
+msgstr "QWERTY"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -24482,9 +24891,10 @@ msgid "Qatar"
 msgstr "قطر"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Quality (67%)"
-msgstr ""
+msgstr "الجودة (67٪)"
 
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
@@ -24527,9 +24937,10 @@ msgid "R3 (Default)"
 msgstr "R3 (افتراضي)"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "RADIKAL BIKERS CABINET"
-msgstr ""
+msgstr "مجلس دراجي «راديكال»"
 
 #. TRANSLATION: libretro/vice_x128, libretro/vice_x64, libretro/vice_x64sc
 msgctxt "game_options"
@@ -24567,9 +24978,10 @@ msgid "RANDOMIZE TRAFFIC PATTERNS"
 msgstr "أنماط حركة المرور العشوائية"
 
 #. TRANSLATION: libretro/x1
+#, fuzzy
 msgctxt "game_options"
 msgid "RASTER"
-msgstr ""
+msgstr "RASTER"
 
 #. TRANSLATION: shadps4
 msgctxt "game_options"
@@ -24627,9 +25039,10 @@ msgid "REAL-TIME CLOCK"
 msgstr "ساعة الوقت الحقيقي"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "REBOUND BEHAVIOUR"
-msgstr ""
+msgstr "سلوك الارتداد"
 
 #. TRANSLATION: libretro/pocketsnes
 msgctxt "game_options"
@@ -24817,14 +25230,16 @@ msgid "RF"
 msgstr "RF"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "RF FILTER"
-msgstr ""
+msgstr "مرشح الترددات اللاسلكية"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "RF SIGNAL QUALITY"
-msgstr ""
+msgstr "جودة إشارة التردد اللاسلكي"
 
 #. TRANSLATION: libretro/genesisplusgx-wide, libretro/smsplus, libretro/snes9x, libretro/snes9x_next, libretro/stella, ...
 msgctxt "game_options"
@@ -24857,9 +25272,10 @@ msgid "RGB Image"
 msgstr "صورة RGB"
 
 #. TRANSLATION: libretro/wasm4
+#, fuzzy
 msgctxt "game_options"
 msgid "RGB565"
-msgstr ""
+msgstr "RGB565"
 
 #. TRANSLATION: libretro/supafaust
 msgctxt "game_options"
@@ -24897,14 +25313,16 @@ msgid "ROK"
 msgstr "ROK"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "ROLLING EXTREME CABINET"
-msgstr ""
+msgstr "خزانة متحركة من طراز «إكستريم»"
 
 #. TRANSLATION: libretro/gearsystem, libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "ROM"
-msgstr ""
+msgstr "ROM"
 
 #. TRANSLATION: mame
 msgctxt "game_options"
@@ -25012,9 +25430,10 @@ msgid "RUMBLE EFFECTS"
 msgstr "تأثيرات الاهتزاز"
 
 #. TRANSLATION: libretro/melondsds
+#, fuzzy
 msgctxt "game_options"
 msgid "RUMBLE INTENSITY"
-msgstr ""
+msgstr "شدة الاهتزاز"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -25027,9 +25446,10 @@ msgid "RUMBLE MODE"
 msgstr "وضع الاهتزاز"
 
 #. TRANSLATION: libretro/melondsds
+#, fuzzy
 msgctxt "game_options"
 msgid "RUMBLE MOTORS"
-msgstr ""
+msgstr "رومبل موتورز"
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -25042,9 +25462,10 @@ msgid "RUMBLE SUPPORT"
 msgstr "دعم الاهتزاز"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "RUN"
-msgstr ""
+msgstr "تشغيل"
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -25067,14 +25488,16 @@ msgid "RYZEN THERMAL DESIGN POWER"
 msgstr "الطاقة الحرارية التصميمية لـ Ryzen"
 
 #. TRANSLATION: opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "Raise it if the sound crackles."
-msgstr ""
+msgstr "ارفعه إذا كان الصوت مشوشًا."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Raises the game's sound above the cabinet's own volume settings."
-msgstr ""
+msgstr "يرفع مستوى صوت اللعبة فوق إعدادات الصوت الخاصة بالوحدة."
 
 #. TRANSLATION: libretro/blastem, libretro/hatari
 msgctxt "game_options"
@@ -25087,9 +25510,10 @@ msgid "Random Values"
 msgstr "قيم عشوائية"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Random every 15 seconds"
-msgstr ""
+msgstr "عشوائيًا كل 15 ثانية"
 
 #. TRANSLATION: libretro/nestopia
 msgctxt "game_options"
@@ -25240,9 +25664,10 @@ msgid "Regular Bilinear"
 msgstr "ثنائي الخطوط العادي"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Relative"
-msgstr ""
+msgstr "نسبي"
 
 #. TRANSLATION: libretro/anygm
 msgctxt "game_options"
@@ -25260,9 +25685,10 @@ msgid "Relaxed (Fastest)"
 msgstr "مرن (الأسرع)"
 
 #. TRANSLATION: ppsspp
+#, fuzzy
 msgctxt "game_options"
 msgid "Relay Brasileiro (Sao Paulo Brazil)"
-msgstr ""
+msgstr "ريلاي برازيليو (ساو باولو، البرازيل)"
 
 #. TRANSLATION: mohaa.keys
 msgctxt "keys_files"
@@ -25340,11 +25766,14 @@ msgid "Removes the original object slot limit. Applies on restart."
 msgstr "يزيل حد خانات الكائنات الأصلي. يُطبَّق عند إعادة التشغيل."
 
 #. TRANSLATION: wine
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Render 3dfx Glide games with Vulkan. With D7VK on, a 3dfx card is reported "
 "so games like GTA2 offer Glide."
 msgstr ""
+"قم بتشغيل ألعاب 3dfx Glide باستخدام Vulkan. عند تشغيل D7VK، يتم الإبلاغ عن "
+"وجود بطاقة 3dfx، مما يتيح لألعاب مثل GTA2 دعم تقنية Glide."
 
 #. TRANSLATION: libretro/parallel_n64
 msgctxt "game_options"
@@ -25533,14 +25962,16 @@ msgid "Restored Wii VC"
 msgstr "Wii VC مستعاد"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Restrict the games to the features of the original consoles."
-msgstr ""
+msgstr "قصر الألعاب على الميزات المتوفرة في أجهزة الألعاب الأصلية."
 
 #. TRANSLATION: libretro/hatari
+#, fuzzy
 msgctxt "game_options"
 msgid "RetroPad"
-msgstr ""
+msgstr "RetroPad"
 
 #. TRANSLATION: libretro/hatari, libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus
 msgctxt "game_options"
@@ -25563,9 +25994,10 @@ msgid "Retropad (Default)"
 msgstr "Retropad (افتراضي)"
 
 #. TRANSLATION: ppsspp
+#, fuzzy
 msgctxt "game_options"
 msgid "Retroverze Relay Beta"
-msgstr ""
+msgstr "Retroverze Relay (الإصدار التجريبي)"
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -25680,9 +26112,12 @@ msgid "Rotate 90"
 msgstr "تدوير 90"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Rotate the previewed game while the game selector is idle."
 msgstr ""
+"قم بتدوير اللعبة المعروضة في وضع المعاينة أثناء عدم استخدام أداة اختيار "
+"الألعاب."
 
 #. TRANSLATION: flycast
 msgctxt "game_options"
@@ -25799,11 +26234,14 @@ msgstr ""
 "تشغيل الإطار التالي في خيط مستقل. أسرع، مع زيادة إطار واحد في زمن الاستجابة."
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Run two linked Game Gears side by side. Controllers 1 and 2 control screens "
 "1 and 2."
 msgstr ""
+"قم بتشغيل جهازي «Game Gear» متصلين جنبًا إلى جنب. تتحكم وحدتا التحكم 1 و2 في"
+" الشاشتين 1 و2."
 
 #. TRANSLATION: libretro/gearsystem
 msgctxt "game_options"
@@ -25914,9 +26352,10 @@ msgid "SC-3000 (Default)"
 msgstr "SC-3000 (افتراضي)"
 
 #. TRANSLATION: libretro/mame, mame
+#, fuzzy
 msgctxt "game_options"
 msgid "SC-3000 (PAL)"
-msgstr ""
+msgstr "SC-3000 (PAL)"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -26114,9 +26553,10 @@ msgid "SCSP DSP ENGINE"
 msgstr "محرك SCSP DSP"
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "SDL"
-msgstr ""
+msgstr "SDL"
 
 #. TRANSLATION: wine
 msgctxt "game_options"
@@ -26149,14 +26589,16 @@ msgid "SEEK SOUND"
 msgstr "صوت البحث"
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "SEGA"
-msgstr ""
+msgstr "سيجا"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "SELECT"
-msgstr ""
+msgstr "SELECT"
 
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
@@ -26189,9 +26631,10 @@ msgid "SERVICE/TEST BUTTONS"
 msgstr "أزرار الخدمة/الاختبار"
 
 #. TRANSLATION: libretro/zc210, libretro/zc250x
+#, fuzzy
 msgctxt "game_options"
 msgid "SF2 SOUNDFONT"
-msgstr ""
+msgstr "SF2 SOUNDFONT"
 
 #. TRANSLATION: libretro/zc210, libretro/zc250x
 msgctxt "game_options"
@@ -26204,9 +26647,10 @@ msgid "SG-1000"
 msgstr ""
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "SG-1000 / Multivision"
-msgstr ""
+msgstr "SG-1000 / Multivision"
 
 #. TRANSLATION: libretro/gearsystem, libretro/genesisplusgx-wide
 msgctxt "game_options"
@@ -26219,9 +26663,10 @@ msgid "SG-1000 II + RAM Ext."
 msgstr "SG-1000 II + RAM إضافية"
 
 #. TRANSLATION: shared
+#, fuzzy
 msgctxt "game_options"
 msgid "SGSR"
-msgstr ""
+msgstr "SGSR"
 
 #. TRANSLATION: amiberry
 msgctxt "game_options"
@@ -26269,9 +26714,10 @@ msgid "SHARE MAME ARTWORK"
 msgstr "مشاركة أعمال MAME الفنية"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "SHOOTING FIRE SOUND"
-msgstr ""
+msgstr "صوت إطلاق النار"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -26299,9 +26745,10 @@ msgid "SHOW CROSSHAIRS"
 msgstr "إظهار مؤشر التصويب"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "SHOW FPS"
-msgstr ""
+msgstr "عرض معدل الإطارات في الثانية (FPS)"
 
 #. TRANSLATION: libretro/quicknes
 msgctxt "game_options"
@@ -26439,9 +26886,10 @@ msgid "SKIP BIOS INTRO"
 msgstr "تخطي مقدمة BIOS"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "SKIP BOOT CHECKS"
-msgstr ""
+msgstr "تخطي فحوصات التمهيد"
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
@@ -26489,9 +26937,10 @@ msgid "SKIP START MENU"
 msgstr "تخطي قائمة البداية"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "SKT"
-msgstr ""
+msgstr "SKT"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -26699,9 +27148,10 @@ msgid "SPEED HACKS"
 msgstr "اختراقات السرعة"
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
+#, fuzzy
 msgctxt "game_options"
 msgid "SPEEDHACKS"
-msgstr ""
+msgstr "حيل السرعة"
 
 #. TRANSLATION: opengoal
 msgctxt "game_options"
@@ -26834,9 +27284,10 @@ msgid "STEERING RESPONSE"
 msgstr "استجابة التوجيه"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "STEREO"
-msgstr ""
+msgstr "ستيريو"
 
 #. TRANSLATION: libretro/amiberry
 msgctxt "game_options"
@@ -26849,14 +27300,16 @@ msgid "STEREO SOUND"
 msgstr "صوت ستيريو"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "STICK AIM SPEED"
-msgstr ""
+msgstr "العصا، التصويب، السرعة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "STICK AIMING"
-msgstr ""
+msgstr "التصويب بالعصا"
 
 #. TRANSLATION: odin
 msgctxt "game_options"
@@ -26879,19 +27332,22 @@ msgid "STORE FILES IN MEMORY"
 msgstr "تخزين الملفات في الذاكرة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "STREAM PORT"
-msgstr ""
+msgstr "منفذ البث"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "STREAM QUALITY"
-msgstr ""
+msgstr "جودة البث"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "STREAM RESOLUTION"
-msgstr ""
+msgstr "دقة البث"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -26979,9 +27435,10 @@ msgid "SUPPORT GAME MASTER"
 msgstr "دعم GAME MASTER"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "SURF PLANET CABINET"
-msgstr ""
+msgstr "خزانة «سيرف بلانيت»"
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -27079,9 +27536,10 @@ msgid "SYSTEM TYPE"
 msgstr "نوع النظام"
 
 #. TRANSLATION: libretro/jollycv
+#, fuzzy
 msgctxt "game_options"
 msgid "SYoung"
-msgstr ""
+msgstr "SYoung"
 
 #. TRANSLATION: libretro/freej2me, opencdi
 msgctxt "game_options"
@@ -27094,9 +27552,10 @@ msgid "Safe (Default)"
 msgstr "آمن (افتراضي)"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Sagem"
-msgstr ""
+msgstr "ساجيم"
 
 #. TRANSLATION: libretro/beetle-saturn, libretro/yabasanshiro
 msgctxt "game_options"
@@ -27129,9 +27588,10 @@ msgid "Saved game data is unaffected."
 msgstr "بيانات الألعاب المحفوظة لا تتأثر."
 
 #. TRANSLATION: ppsspp
+#, fuzzy
 msgctxt "game_options"
 msgid "Saya Akan Lawan! (Indonesia)"
-msgstr ""
+msgstr "سأقاوم! (إندونيسيا)"
 
 #. TRANSLATION: libretro/bsnes_hd
 msgctxt "game_options"
@@ -27148,11 +27608,14 @@ msgid "Scale input sensitivity while using weapon zoom."
 msgstr "تحجيم حساسية الإدخال أثناء استخدام تقريب السلاح."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Scale the game to the desktop resolution, letterboxed to keep its aspect "
 "ratio. Off runs at the game's native size."
 msgstr ""
+"قم بتكبير اللعبة لتتناسب مع دقة شاشة سطح المكتب، مع عرضها في وضع «ليتربوكس» "
+"للحفاظ على نسبة العرض إلى الارتفاع. يتم تشغيل «Off» بالحجم الأصلي للعبة."
 
 #. TRANSLATION: corsixth
 msgctxt "game_options"
@@ -27194,9 +27657,10 @@ msgid "Scale4x"
 msgstr "Scale4x"
 
 #. TRANSLATION: keisho
+#, fuzzy
 msgctxt "game_options"
 msgid "ScaleFX"
-msgstr ""
+msgstr "ScaleFX"
 
 #. TRANSLATION: azahar, eden, libretro/azahar, lichii
 msgctxt "game_options"
@@ -27239,9 +27703,10 @@ msgid "Screen Resolution (Default)"
 msgstr "دقة الشاشة (افتراضي)"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Screen Shape"
-msgstr ""
+msgstr "شكل الشاشة"
 
 #. TRANSLATION: vpinball
 msgctxt "game_options"
@@ -27254,9 +27719,10 @@ msgid "Search for custom configured joystick profiles."
 msgstr "البحث عن ملفات تعريف عصا تحكم مخصصة."
 
 #. TRANSLATION: hurrican
+#, fuzzy
 msgctxt "game_options"
 msgid "Second Empire"
-msgstr ""
+msgstr "الإمبراطورية الثانية"
 
 #. TRANSLATION: mohaa.keys
 msgctxt "keys_files"
@@ -27273,9 +27739,10 @@ msgstr ""
 "تجاوز الحد المرن."
 
 #. TRANSLATION: hurrican
+#, fuzzy
 msgctxt "game_options"
 msgid "Secret Planet"
-msgstr ""
+msgstr "الكوكب السري"
 
 #. TRANSLATION: wine
 msgctxt "game_options"
@@ -27929,9 +28396,10 @@ msgid "Sharp MZ-80K cassettes"
 msgstr "أشرطة Sharp MZ-80K"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Sharp edge smoothing."
-msgstr ""
+msgstr "تنعيم الحواف الحادة."
 
 #. TRANSLATION: mupen64plus
 msgctxt "game_options"
@@ -27949,9 +28417,10 @@ msgid "Sharpen textures seen at an angle. The original board has none."
 msgstr "زيادة حدة الخامات المرئية بزاوية. اللوحة الأصلية لا تملك ذلك."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Sharpening applied after FSR 2."
-msgstr ""
+msgstr "تم تطبيق عملية الشحذ بعد FSR 2."
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -28028,10 +28497,13 @@ msgid "Show Crosshair with lightsaber."
 msgstr "إظهار مؤشر التصويب مع سيف الضوء."
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Show a crosshair for each lightgun. Automatic follows the gun's own setting."
 msgstr ""
+"اعرض شبكة تصويب لكل مسدس ضوئي. يتم ضبط المتابعة التلقائية وفقًا للإعدادات "
+"الخاصة بالمسدس نفسه."
 
 #. TRANSLATION: libretro/stella
 msgctxt "game_options"
@@ -28064,11 +28536,14 @@ msgid "Show games that use the VCE black and white mode in grayscale."
 msgstr "عرض الألعاب التي تستخدم وضع VCE الأبيض والأسود بتدرج الرمادي."
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Show more of the game to the sides without stretching it. Turns off bezels "
 "and CRT filters."
 msgstr ""
+"عرض جزء أكبر من اللعبة على الجانبين دون توسيعها. إيقاف تشغيل الحواف وفلاتر "
+"شاشات CRT."
 
 #. TRANSLATION: dolphin
 msgctxt "game_options"
@@ -28194,9 +28669,10 @@ msgid "Side-by-side keypad overlay. Needs a mouse or touchscreen."
 msgstr "طبقة لوحة أرقام جنبًا إلى جنب. تتطلب فأرة أو شاشة لمس."
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Siemens"
-msgstr ""
+msgstr "سيمنز"
 
 #. TRANSLATION: libretro/noods
 msgctxt "game_options"
@@ -28274,24 +28750,28 @@ msgid "Simultaneous"
 msgstr "متزامن"
 
 #. TRANSLATION: libretro/amiberry, libretro/bsnes-jg
+#, fuzzy
 msgctxt "game_options"
 msgid "Sinc"
-msgstr ""
+msgstr "منذ"
 
 #. TRANSLATION: nanoboyadvance
+#, fuzzy
 msgctxt "game_options"
 msgid "Sinc 128"
-msgstr ""
+msgstr "Sinc 128"
 
 #. TRANSLATION: nanoboyadvance
+#, fuzzy
 msgctxt "game_options"
 msgid "Sinc 256"
-msgstr ""
+msgstr "منذ 256"
 
 #. TRANSLATION: nanoboyadvance
+#, fuzzy
 msgctxt "game_options"
 msgid "Sinc 64"
-msgstr ""
+msgstr "منذ عام 64"
 
 #. TRANSLATION: libretro/fuse
 msgctxt "game_options"
@@ -28359,16 +28839,20 @@ msgid "Sirius/Atari (2x 1-button Digital, II+ Only)"
 msgstr "Sirius/Atari (2x رقمية بزر واحد، II+ فقط)"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Sit Down"
-msgstr ""
+msgstr "اجلس"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Sit Down steers with the seat and brakes with the pedals, and has no "
 "handlebar motor, so the controller doesn't rumble."
 msgstr ""
+"يتم توجيه مركبة «Sit Down» باستخدام المقعد، ويتم الكبح باستخدام الدواسات، "
+"ولا تحتوي على محرك في المقود، لذا لا يصدر جهاز التحكم أي اهتزازات."
 
 #. TRANSLATION: duckstation, eduke32, iortcw, libretro/gambatte, libretro/mednafen_psx, ...
 msgctxt "game_options"
@@ -28494,9 +28978,10 @@ msgid "Skips the Peach and Castle intro when starting a new game."
 msgstr "يتخطى مقدمة Peach والقلعة عند بدء لعبة جديدة."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Skips the cabinet's file test and gun calibration at start."
-msgstr ""
+msgstr "يتخطى اختبار ملفات الخزانة ومعايرة المسدس عند بدء التشغيل."
 
 #. TRANSLATION: libretro/mrboom
 msgctxt "game_options"
@@ -28646,9 +29131,10 @@ msgid "Smooth V2 FBX"
 msgstr "Smooth V2 FBX"
 
 #. TRANSLATION: opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "Smooth interlaced FMV and still images."
-msgstr ""
+msgstr "تناغم سلس بين مقاطع الفيديو (FMV) والصور الثابتة."
 
 #. TRANSLATION: dxx-rebirth, eden, libretro/mupen64plus-next, libretro/parallel_n64, ppsspp, ...
 msgctxt "game_options"
@@ -28783,9 +29269,10 @@ msgid "Some games rely on this (Apros)."
 msgstr "بعض الألعاب تعتمد على هذا (Apros)."
 
 #. TRANSLATION: libretro/genesisplusgx-wide
+#, fuzzy
 msgctxt "game_options"
 msgid "Sonic & Knuckles"
-msgstr ""
+msgstr "سونيك آند ناكلز"
 
 #. TRANSLATION: soniccd
 msgctxt "game_options"
@@ -28803,9 +29290,10 @@ msgid "Sony CXA2025AS"
 msgstr "Sony CXA2025AS"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "Sony CXA2025AS US"
-msgstr ""
+msgstr "سوني CXA2025AS الولايات المتحدة"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -28813,9 +29301,10 @@ msgid "Sony DS"
 msgstr "Sony DS"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "Sony EyeToy"
-msgstr ""
+msgstr "سوني آي توي"
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded
 msgctxt "game_options"
@@ -29041,9 +29530,10 @@ msgid "Square pixel"
 msgstr "بكسل مربع"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Squeezed"
-msgstr ""
+msgstr "مضغوط"
 
 #. TRANSLATION: libretro/amiberry, libretro/emuscv, libretro/geargrafx, libretro/supermodel, vita3k, ...
 msgctxt "game_options"
@@ -29096,29 +29586,34 @@ msgid "Standard RGB (Default)"
 msgstr "RGB قياسي (افتراضي)"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Star-1.0"
-msgstr ""
+msgstr "Star-1.0"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Star-1.1"
-msgstr ""
+msgstr "Star-1.1"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Star-1.2"
-msgstr ""
+msgstr "Star-1.2"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Star-1.3"
-msgstr ""
+msgstr "ستار-1.3"
 
 #. TRANSLATION: libretro/freej2me
+#, fuzzy
 msgctxt "game_options"
 msgid "Star-1.5"
-msgstr ""
+msgstr "Star-1.5"
 
 #. TRANSLATION: libretro/freej2me
 msgctxt "game_options"
@@ -29165,9 +29660,11 @@ msgstr ""
 "gp32166m.bin)."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Start without coins. Off makes Select insert a coin."
 msgstr ""
+"ابدأ بدون عملات معدنية. عند إيقاف التشغيل، يظهر خيار «أدخل عملة معدنية»."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -29185,9 +29682,11 @@ msgid "Stats"
 msgstr "الإحصائيات"
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Stay on the launched game instead of returning to the game selector."
 msgstr ""
+"ابقَ في اللعبة التي تم تشغيلها بدلاً من العودة إلى شاشة اختيار الألعاب."
 
 #. TRANSLATION: dolphin
 msgctxt "game_options"
@@ -29270,19 +29769,22 @@ msgid ""
 msgstr "ينقل الخامات إلى GPU بالتزامن. قد يحسّن ثبات معدل الإطارات على Vulkan."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "Strength of the CRT filter's aperture grille."
-msgstr ""
+msgstr "متانة شبكة فتحة مرشح CRT."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "Strength of the CRT filter's glow around bright areas."
-msgstr ""
+msgstr "شدة توهج مرشح CRT حول المناطق الساطعة."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "Strength of the CRT filter's scanlines."
-msgstr ""
+msgstr "قوة خطوط المسح في مرشح CRT."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -29295,9 +29797,10 @@ msgid "Stretch"
 msgstr "تمديد"
 
 #. TRANSLATION: arcadeduck
+#, fuzzy
 msgctxt "game_options"
 msgid "Stretch To Fill"
-msgstr ""
+msgstr "التوسيع لملء المساحة"
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -29359,9 +29862,10 @@ msgid "Strong"
 msgstr "قوي"
 
 #. TRANSLATION: libretro/melondsds
+#, fuzzy
 msgctxt "game_options"
 msgid "Strong Only"
-msgstr ""
+msgstr "\"قوي\" فقط"
 
 #. TRANSLATION: opengoal
 msgctxt "game_options"
@@ -29369,14 +29873,16 @@ msgid "Subtitle the spoken hints that play outside cutscenes."
 msgstr "ترجمة التلميحات المنطوقة التي تُشغَّل خارج المشاهد السينمائية."
 
 #. TRANSLATION: libretro/gearcoleco
+#, fuzzy
 msgctxt "game_options"
 msgid "Super Action Controller"
-msgstr ""
+msgstr "وحدة التحكم «سوبر أكشن»"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "Super CD-ROM"
-msgstr ""
+msgstr "سوبر سي دي-روم"
 
 #. TRANSLATION: libretro/px68k
 msgctxt "game_options"
@@ -29389,14 +29895,16 @@ msgid "Super Game Boy"
 msgstr "سوبر جيم بوي(SGB)"
 
 #. TRANSLATION: libretro/bsnes, libretro/bsnes_hd, libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Super Game Boy 2"
-msgstr ""
+msgstr "سوبر جيم بوي 2"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Super Game Boy NTSC"
-msgstr ""
+msgstr "سوبر جيم بوي NTSC"
 
 #. TRANSLATION: libretro/sameboy
 msgctxt "game_options"
@@ -29409,9 +29917,10 @@ msgid "Super Game Boy Only (Default)"
 msgstr "Super Game Boy فقط (افتراضي)"
 
 #. TRANSLATION: libretro/sameboy
+#, fuzzy
 msgctxt "game_options"
 msgid "Super Game Boy PAL"
-msgstr ""
+msgstr "سوبر جيم بوي PAL"
 
 #. TRANSLATION: libretro/snes9x, libretro/snes9x_next
 msgctxt "game_options"
@@ -29481,9 +29990,10 @@ msgid "Surround 7.1"
 msgstr "محيطي ٧.١"
 
 #. TRANSLATION: libretro/zc210
+#, fuzzy
 msgctxt "game_options"
 msgid "Swang Song"
-msgstr ""
+msgstr "سوانغ سونغ"
 
 #. TRANSLATION: libretro/x1
 msgctxt "game_options"
@@ -29579,10 +30089,13 @@ msgid ""
 msgstr "المزامنة مع تحديث الشاشة لمنع التمزق. عطّله لشاشات VRR."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Sync to the screen to stop tearing. Adaptive only tears when a frame is late."
 msgstr ""
+"قم بالمزامنة مع الشاشة لمنع حدوث التقطيع. لا يحدث التقطيع في الوضع التكيفي "
+"إلا عندما يتأخر الإطار."
 
 #. TRANSLATION: rpcs3
 msgctxt "game_options"
@@ -29646,14 +30159,16 @@ msgid "System 7.5.5 (Hard Drive)"
 msgstr "النظام 7.5.5 (القرص الصلب)"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "System Card 1"
-msgstr ""
+msgstr "بطاقة النظام 1"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "System Card 2"
-msgstr ""
+msgstr "بطاقة النظام 2"
 
 #. TRANSLATION: libretro/geargrafx
 msgctxt "game_options"
@@ -29671,9 +30186,10 @@ msgid "System requirements at native; (RAM|VRAM)."
 msgstr "متطلبات النظام في الوضع الأصلي; (RAM|VRAM)."
 
 #. TRANSLATION: libretro/cap32
+#, fuzzy
 msgctxt "game_options"
 msgid "TAPE LOADING SPEED"
-msgstr ""
+msgstr "سرعة تحميل الشريط"
 
 #. TRANSLATION: libretro/theodore
 msgctxt "game_options"
@@ -29696,11 +30212,14 @@ msgid "TATTOO CORNER"
 msgstr "حواف الوشم"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "TCP port of the stream page. Over the internet the router must pass it to "
 "this machine."
 msgstr ""
+"منفذ TCP لصفحة البث. عبر الإنترنت، يجب على جهاز التوجيه توجيهه إلى هذا "
+"الجهاز."
 
 #. TRANSLATION: libretro/mrboom
 msgctxt "game_options"
@@ -29983,11 +30502,15 @@ msgid "TOGGLE FAST FORWARD"
 msgstr "تبديل التقديم السريع"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "TOOL mode gives 128MB EE RAM and 8MB IOP RAM, only for software that needs "
 "it."
 msgstr ""
+"يوفر وضع TOOL ذاكرة وصول عشوائي (RAM) من نوع EE بسعة 128 ميغابايت وذاكرة "
+"وصول عشوائي (RAM) من نوع IOP بسعة 8 ميغابايت، وذلك حصريًّا للبرامج التي "
+"تحتاج إليها."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -30170,9 +30693,10 @@ msgid "TURBO TOGGLE HOTKEY (R2/L2)"
 msgstr "مفتاح تبديل Turbo السريع (R2/L2)"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "TURBOTAP"
-msgstr ""
+msgstr "TURBOTAP"
 
 #. TRANSLATION: libretro/hatarib, libretro/quicknes
 msgctxt "game_options"
@@ -30320,14 +30844,16 @@ msgid "Teal (Game Boy Light)"
 msgstr "أخضر مزرق (Game Boy Light)"
 
 #. TRANSLATION: libretro/blastem
+#, fuzzy
 msgctxt "game_options"
 msgid "Teradrive"
-msgstr ""
+msgstr "تيرادرايف"
 
 #. TRANSLATION: libretro/bk
+#, fuzzy
 msgctxt "game_options"
 msgid "Terak 8510/a"
-msgstr ""
+msgstr "تيراك 8510/أ"
 
 #. TRANSLATION: libretro/anygm, shadps4
 msgctxt "game_options"
@@ -30340,9 +30866,10 @@ msgid "Thailand"
 msgstr "تايلاند"
 
 #. TRANSLATION: opencdi
+#, fuzzy
 msgctxt "game_options"
 msgid "The CD-i 490 is experimental and needs cdi490a.zip."
-msgstr ""
+msgstr "يُعد جهاز CD-i 490 جهازًا تجريبيًّا ويتطلب ملف cdi490a.zip."
 
 #. TRANSLATION: libretro/zesarpcw
 msgctxt "game_options"
@@ -30378,16 +30905,21 @@ msgstr ""
 "تقليل المدخلات غير المقصودة."
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "The cabinet Gaelco built, or the kit Atari sold."
 msgstr ""
+"الخزانة التي صنعتها شركة «Gaelco»، أو المجموعة التي باعتها شركة «Atari»."
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "The cabinet has a bass speaker, or seat speakers. 4 Speakers plays them from "
 "the back."
 msgstr ""
+"يحتوي الصندوق على مكبر صوت للجهير، أو مكبرات صوت مدمجة في المقاعد. وتقوم 4 "
+"مكبرات صوت بتشغيل الصوت من الخلف."
 
 #. TRANSLATION: xemu-chihiro
 msgctxt "game_options"
@@ -30490,9 +31022,10 @@ msgid "The screen shown in single, picture in picture and dominant layouts."
 msgstr "الشاشة المعروضة في التخطيطات الفردية وصورة داخل صورة والمهيمنة."
 
 #. TRANSLATION: libretro/gearsystem
+#, fuzzy
 msgctxt "game_options"
 msgid "The system to hear, or both mixed at half volume."
-msgstr ""
+msgstr "نظام الصوت، أو كلاهما معًا بنصف مستوى الصوت."
 
 #. TRANSLATION: libretro/melondsds
 msgctxt "game_options"
@@ -30725,9 +31258,10 @@ msgid "Top/Bottom"
 msgstr "أعلى/أسفل"
 
 #. TRANSLATION: libretro/zc210
+#, fuzzy
 msgctxt "game_options"
 msgid "Tortuga"
-msgstr ""
+msgstr "تورتوجا"
 
 #. TRANSLATION: libretro/melonds
 msgctxt "game_options"
@@ -30790,9 +31324,10 @@ msgid "Trim the Amiga overscan borders."
 msgstr "قص حدود Overscan في Amiga."
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "Trinidad"
-msgstr ""
+msgstr "ترينيداد"
 
 #. TRANSLATION: cemu
 msgctxt "game_options"
@@ -30815,14 +31350,16 @@ msgid "True Color"
 msgstr "اللون الحقيقي"
 
 #. TRANSLATION: libretro/mu
+#, fuzzy
 msgctxt "game_options"
 msgid "Tungsten T3 / Palm OS 5.2.1"
-msgstr ""
+msgstr "Tungsten T3 / نظام التشغيل Palm OS 5.2.1"
 
 #. TRANSLATION: libretro/mu
+#, fuzzy
 msgctxt "game_options"
 msgid "Tungsten T3 / Palm OS 6.0"
-msgstr ""
+msgstr "Tungsten T3 / نظام التشغيل Palm OS 6.0"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -30830,9 +31367,10 @@ msgid "Tunisia"
 msgstr "تونس"
 
 #. TRANSLATION: libretro/amiberry
+#, fuzzy
 msgctxt "game_options"
 msgid "Turbo"
-msgstr ""
+msgstr "توربو"
 
 #. TRANSLATION: libretro/amiberry
 msgctxt "game_options"
@@ -30845,9 +31383,10 @@ msgid "TurboGrafx-16 (USA)"
 msgstr "TurboGrafx-16 (الولايات المتحدة)"
 
 #. TRANSLATION: libretro/geargrafx
+#, fuzzy
 msgctxt "game_options"
 msgid "Turboxray"
-msgstr ""
+msgstr "توربوكسراي"
 
 #. TRANSLATION: eden, libretro/anygm, libretro/dosbox_pure, xenia-edge
 msgctxt "game_options"
@@ -30917,9 +31456,10 @@ msgid "Type of joystick connected to the game port."
 msgstr "نوع عصا التحكم المتصلة بمنفذ اللعبة."
 
 #. TRANSLATION: xenia-edge
+#, fuzzy
 msgctxt "game_options"
 msgid "UAE"
-msgstr ""
+msgstr "الإمارات العربية المتحدة"
 
 #. TRANSLATION: libretro/panda3ds
 msgctxt "game_options"
@@ -30957,11 +31497,14 @@ msgid "UDP Tunnel"
 msgstr "UDP نفق"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "UDP port. The host's router must pass it to the host; joiners use the same "
 "number."
 msgstr ""
+"منفذ UDP. يجب أن يقوم جهاز التوجيه الخاص بالمضيف بتمريره إلى المضيف؛ ويستخدم"
+" المشاركون الرقم نفسه."
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -30994,9 +31537,10 @@ msgid "UPSCALE SHARPNESS"
 msgstr "حدة التكبير"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "UPSCALER"
-msgstr ""
+msgstr "جهاز تحسين الدقة"
 
 #. TRANSLATION: xenia-edge
 msgctxt "game_options"
@@ -31034,9 +31578,10 @@ msgid "USA (Default)"
 msgstr "الولايات المتحدة (افتراضي)"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "USB CAMERA"
-msgstr ""
+msgstr "كاميرا USB"
 
 #. TRANSLATION: libretro/panda3ds
 msgctxt "game_options"
@@ -31309,9 +31854,10 @@ msgid "Ultra"
 msgstr "خارق (ْultra)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Ultra Performance (33%)"
-msgstr ""
+msgstr "أداء فائق (33٪)"
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -31447,9 +31993,10 @@ msgid "Upright"
 msgstr "عمودي"
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Upright (Default)"
-msgstr ""
+msgstr "عمودي (الافتراضي)"
 
 #. TRANSLATION: vpinball
 msgctxt "game_options"
@@ -31899,9 +32446,10 @@ msgid "VGA (Default)"
 msgstr "(افتراضي) VGA"
 
 #. TRANSLATION: libretro/hatari
+#, fuzzy
 msgctxt "game_options"
 msgid "VGA (TT/Falcon)"
-msgstr ""
+msgstr "VGA (TT/فالكون)"
 
 #. TRANSLATION: libretro/colortvgame, libretro/odin, odin
 msgctxt "game_options"
@@ -31944,9 +32492,10 @@ msgid "VIDEO BORDER SIZE"
 msgstr "حجم إطار الفيديو"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "VIDEO ENCODER"
-msgstr ""
+msgstr "مشفر الفيديو"
 
 #. TRANSLATION: cgenius, nanoboyadvance
 msgctxt "game_options"
@@ -32109,9 +32658,10 @@ msgid "VOICE"
 msgstr "صوت"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "VOLUME BOOST"
-msgstr ""
+msgstr "زيادة مستوى الصوت"
 
 #. TRANSLATION: openmohaa
 msgctxt "game_options"
@@ -32134,9 +32684,10 @@ msgid "VSYNC MODE"
 msgstr "وضع VSYNC"
 
 #. TRANSLATION: shadps4
+#, fuzzy
 msgctxt "game_options"
 msgid "VSync"
-msgstr ""
+msgstr "VSync"
 
 #. TRANSLATION: duckstation
 msgctxt "game_options"
@@ -32154,9 +32705,10 @@ msgid "VTech V.Smile cartridges"
 msgstr "VTech V.Smile خراطيش"
 
 #. TRANSLATION: hurrican
+#, fuzzy
 msgctxt "game_options"
 msgid "Valentine"
-msgstr ""
+msgstr "عيد الحب"
 
 #. TRANSLATION: libretro/mgba
 msgctxt "game_options"
@@ -32184,9 +32736,10 @@ msgid "Vertical Sync"
 msgstr "المزامنة الرأسية"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Very Fast"
-msgstr ""
+msgstr "سريع جدًا"
 
 #. TRANSLATION: cannonball, libretro/cannonball
 msgctxt "game_options"
@@ -32221,9 +32774,11 @@ msgstr ""
 "اهتزاز ذراع التحكم كما تفعل الخزانة الأصلية. يتطلب ذراع تحكم يدعم الاهتزاز."
 
 #. TRANSLATION: libretro/colortvgame
+#, fuzzy
 msgctxt "game_options"
 msgid "Vibrate the controller on hits, shots and crashes."
 msgstr ""
+"اجعل جهاز التحكم يهتز عند تسجيل النقاط، وإطلاق التسديدات، ووقوع التصادمات."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -32236,9 +32791,10 @@ msgid "Vibrates on the game's impacts, for wheels without force feedback."
 msgstr "يهتز عند صدمات اللعبة، لعجلات القيادة بلا رد فعل القوة."
 
 #. TRANSLATION: odin
+#, fuzzy
 msgctxt "game_options"
 msgid "Vibrator"
-msgstr ""
+msgstr "هزاز"
 
 #. TRANSLATION: libretro/supafaust
 msgctxt "game_options"
@@ -32261,10 +32817,13 @@ msgid "Video Technology Socrates cartridges"
 msgstr "خراطيش سقراط لتكنولوجيا الفيديو"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "Video bit rate. Lower it if friends' picture stutters on a slow connection."
 msgstr ""
+"معدل بت الفيديو. قم بخفضه إذا كانت صور الأصدقاء تتقطع عند استخدام اتصال "
+"بطيء."
 
 #. TRANSLATION: libretro/o2em
 msgctxt "game_options"
@@ -32307,9 +32866,10 @@ msgid "Virtual Keyboard"
 msgstr "لوحة المفاتيح الافتراضية"
 
 #. TRANSLATION: hurrican
+#, fuzzy
 msgctxt "game_options"
 msgid "Volcano Temple"
-msgstr ""
+msgstr "معبد البركان"
 
 #. TRANSLATION: libretro/mame, mame
 msgctxt "game_options"
@@ -32512,9 +33072,10 @@ msgid "WIDESCREEN EXTRA COLUMNS"
 msgstr "أعمدة إضافية للشاشة العريضة"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "WIDESCREEN FIX"
-msgstr ""
+msgstr "إصلاح الشاشة العريضة"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -32527,9 +33088,10 @@ msgid "WIDESCREEN HACK (GLITCHY)"
 msgstr "اختراق الشاشة العريضة (يوجد جليتشات)"
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid "WIDESCREEN HUD"
-msgstr ""
+msgstr "شاشة العرض الرأسية العريضة (HUD)"
 
 #. TRANSLATION: libretro/cannonball
 msgctxt "game_options"
@@ -32622,14 +33184,16 @@ msgid "Walk forward"
 msgstr "المشي للأمام"
 
 #. TRANSLATION: hurrican
+#, fuzzy
 msgctxt "game_options"
 msgid "Walkers World"
-msgstr ""
+msgstr "عالم المشاة"
 
 #. TRANSLATION: libretro/melondsds
+#, fuzzy
 msgctxt "game_options"
 msgid "Weak Only"
-msgstr ""
+msgstr "ضعيف فقط"
 
 #. TRANSLATION: mohaa.keys
 msgctxt "keys_files"
@@ -32637,9 +33201,10 @@ msgid "Weapon drop"
 msgstr "إسقاط السلاح"
 
 #. TRANSLATION: libretro/supafaust
+#, fuzzy
 msgctxt "game_options"
 msgid "Weave"
-msgstr ""
+msgstr "نسج"
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
 msgctxt "game_options"
@@ -32729,9 +33294,10 @@ msgstr ""
 "الكفاءة البطيئة في معالج big.LITTLE، للمحاكيات المقيدة بمسار واحد."
 
 #. TRANSLATION: libretro/melondsds
+#, fuzzy
 msgctxt "game_options"
 msgid "Which of the controller's motors the Rumble Pak drives."
-msgstr ""
+msgstr "أي من محركات وحدة التحكم يقوم «Rumble Pak» بتشغيله."
 
 #. TRANSLATION: keisho
 msgctxt "game_options"
@@ -32768,9 +33334,10 @@ msgid "White Cross (Default)"
 msgstr "صليب أبيض (افتراضي)"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Wide"
-msgstr ""
+msgstr "واسع"
 
 #. TRANSLATION: gaelco-loader
 msgctxt "game_options"
@@ -32780,9 +33347,10 @@ msgid ""
 msgstr ""
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Wider"
-msgstr ""
+msgstr "أوسع"
 
 #. TRANSLATION: libretro/supermodel
 msgctxt "game_options"
@@ -32810,14 +33378,16 @@ msgid "Widescreen or the original 4:3 view."
 msgstr "الشاشة العريضة أو عرض 4:3 الأصلي."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid "Widest"
-msgstr ""
+msgstr "الأوسع"
 
 #. TRANSLATION: libretro/pcsx_rearmed
+#, fuzzy
 msgctxt "game_options"
 msgid "Width only"
-msgstr ""
+msgstr "العرض فقط"
 
 #. TRANSLATION: dolphin, libretro/dolphin, libretro/parallel_gx1
 msgctxt "game_options"
@@ -32898,32 +33468,45 @@ msgid "Wimpy"
 msgstr "جبان"
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "With HDR on, how far fire, sun and flashes go above white. 0.5 is the game's "
 "own curve, 0 looks like SDR."
 msgstr ""
+"عند تشغيل ميزة HDR، إلى أي مدى يتجاوز لون النار والشمس والوميض مستوى اللون "
+"الأبيض. القيمة 0.5 تمثل المنحنى الخاص باللعبة، أما القيمة 0 فتبدو كأنها SDR."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "With HDR on, the brightness of menus, HUD and mid-tones in nits. 203 is the "
 "HDR standard; raise it in a bright room."
 msgstr ""
+"عند تشغيل تقنية HDR، تبلغ قيمة سطوع القوائم وشاشة العرض الرأسية (HUD) "
+"والدرجات اللونية المتوسطة 203 نيت؛ ويُعد هذا هو المعيار القياسي لتقنية HDR؛ "
+"لذا يُنصح بزيادة هذه القيمة في الغرف المضيئة."
 
 #. TRANSLATION: openraven
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "With HDR on, your screen's peak brightness in nits. Highlights never go "
 "above it."
 msgstr ""
+"عند تشغيل ميزة HDR، يمثل هذا القيمة القصوى لسطوع الشاشة بالنيت. ولا تتجاوز "
+"السطوعات العالية هذه القيمة أبدًا."
 
 #. TRANSLATION: gaelco-loader
+#, fuzzy
 msgctxt "game_options"
 msgid ""
 "With a wider aspect ratio, move the speed, time and map out to the screen's "
 "edges, or keep them in the centre as on the cabinet."
 msgstr ""
+"مع نسبة عرض إلى ارتفاع أوسع، قم بنقل عناصر السرعة والوقت والخريطة إلى أطراف "
+"الشاشة، أو احتفظ بها في الوسط كما هو الحال في وحدة اللعبة."
 
 #. TRANSLATION: libretro/ecwolf
 msgctxt "game_options"
@@ -32977,14 +33560,16 @@ msgid "X1 (Default)"
 msgstr "X1 (افتراضي)"
 
 #. TRANSLATION: libretro/x1
+#, fuzzy
 msgctxt "game_options"
 msgid "X1 Turbo"
-msgstr ""
+msgstr "X1 توربو"
 
 #. TRANSLATION: libretro/x1
+#, fuzzy
 msgctxt "game_options"
 msgid "X1 Turbo Z"
-msgstr ""
+msgstr "X1 توربو Z"
 
 #. TRANSLATION: libretro/mupen64plus-next
 msgctxt "game_options"
@@ -33002,9 +33587,10 @@ msgid "XBOX LIVE ARCADE"
 msgstr "اركيد اكس بوكس مباشر"
 
 #. TRANSLATION: libretro/supafaust
+#, fuzzy
 msgctxt "game_options"
 msgid "XRGB8888"
-msgstr ""
+msgstr "XRGB8888"
 
 #. TRANSLATION: libretro/wasm4
 msgctxt "game_options"
@@ -33052,19 +33638,22 @@ msgid "YM2413 FM SOUND"
 msgstr "صوت YM2413 FM"
 
 #. TRANSLATION: sonicmania
+#, fuzzy
 msgctxt "game_options"
 msgid "YUV 420"
-msgstr ""
+msgstr "YUV 420"
 
 #. TRANSLATION: sonicmania
+#, fuzzy
 msgctxt "game_options"
 msgid "YUV 422"
-msgstr ""
+msgstr "YUV 422"
 
 #. TRANSLATION: sonicmania
+#, fuzzy
 msgctxt "game_options"
 msgid "YUV 444"
-msgstr ""
+msgstr "YUV 444"
 
 #. TRANSLATION: libretro/mesen
 msgctxt "game_options"
@@ -33087,14 +33676,16 @@ msgid "Yemen"
 msgstr "اليمن"
 
 #. TRANSLATION: libretro/emuscv
+#, fuzzy
 msgctxt "game_options"
 msgid "Yeno"
-msgstr ""
+msgstr "يينو"
 
 #. TRANSLATION: libretro/emuscv
+#, fuzzy
 msgctxt "game_options"
 msgid "Yeno 50 FPS"
-msgstr ""
+msgstr "Yeno 50 إطارًا في الثانية"
 
 #. TRANSLATION: libretro/emuscv
 msgctxt "game_options"
@@ -33362,9 +33953,10 @@ msgid "hidden"
 msgstr "مخفي"
 
 #. TRANSLATION: nanoboyadvance
+#, fuzzy
 msgctxt "game_options"
 msgid "higan"
-msgstr ""
+msgstr "هيغان"
 
 #. TRANSLATION: dxx-rebirth.keys
 msgctxt "keys_files"
@@ -33467,9 +34059,10 @@ msgid "minimum"
 msgstr "الأقل"
 
 #. TRANSLATION: libretro/quicknes
+#, fuzzy
 msgctxt "game_options"
 msgid "nakedarthur's Wavebeam"
-msgstr ""
+msgstr "Wavebeam الخاص بـ nakedarthur"
 
 #. TRANSLATION: cgenius, mupen64plus
 msgctxt "game_options"
@@ -33507,9 +34100,10 @@ msgid "original gameboy"
 msgstr "جيم بوي الأصلي"
 
 #. TRANSLATION: libretro/pcsx2
+#, fuzzy
 msgctxt "game_options"
 msgid "paraLLEl-GS"
-msgstr ""
+msgstr "paraLLEl-GS"
 
 #. TRANSLATION: libretro/pcsx2
 msgctxt "game_options"
@@ -33541,14 +34135,16 @@ msgid "proximity bomb"
 msgstr "قنبلة تقارب"
 
 #. TRANSLATION: ionfury.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "quickload"
-msgstr ""
+msgstr "التحميل السريع"
 
 #. TRANSLATION: ionfury.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "quicksave"
-msgstr ""
+msgstr "الحفظ السريع"
 
 #. TRANSLATION: dxx-rebirth.keys
 msgctxt "keys_files"
@@ -33571,9 +34167,10 @@ msgid "red/electric cyan"
 msgstr "أحمر/سماوي كهربائي"
 
 #. TRANSLATION: libretro/fceumm
+#, fuzzy
 msgctxt "game_options"
 msgid "restored-wii-vc"
-msgstr ""
+msgstr "Wii VC المُعاد ترميمه"
 
 #. TRANSLATION: libretro/desmume, libretro/melonds
 msgctxt "game_options"
@@ -33591,9 +34188,10 @@ msgid "scanlines"
 msgstr "خطوط المسح الضوئي"
 
 #. TRANSLATION: ionfury.keys
+#, fuzzy
 msgctxt "keys_files"
 msgid "screenshot"
-msgstr ""
+msgstr "لقطة شاشة"
 
 #. TRANSLATION: libretro/puae, libretro/puae2021, libretro/vice_x128, libretro/vice_x64, libretro/vice_x64sc, ...
 msgctxt "game_options"
@@ -33666,9 +34264,10 @@ msgid "white"
 msgstr "أبيض"
 
 #. TRANSLATION: libretro/fceumm
+#, fuzzy
 msgctxt "game_options"
 msgid "wii-vc"
-msgstr ""
+msgstr "wii-vc"
 
 #. TRANSLATION: arcadeduck, duckstation
 msgctxt "game_options"
@@ -33681,9 +34280,10 @@ msgid "xBR (Very Slow, No Edge Blending)"
 msgstr "xBR (بطيء جداً، بدون مزج للحواف)"
 
 #. TRANSLATION: azahar, libretro/azahar, nanoboyadvance
+#, fuzzy
 msgctxt "game_options"
 msgid "xBRZ"
-msgstr ""
+msgstr "xBRZ"
 
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
