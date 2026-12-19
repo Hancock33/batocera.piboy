@@ -30,6 +30,25 @@ from batocera_launch import BatoceraException, Command, Emulator, HotkeysContext
 _ROM_DIR: Final = Path('/userdata/roms/ports/quake2')
 _SOURCE_DIR: Final = Path('/usr/bin/vkquake2')
 
+_NAME_FALLBACKS: Final = (
+    ('reckoning', 'xatrix'),
+    ('zaero', 'zaero'),
+    ('zero', 'rogue'),
+    ('destruction', 'smd'),
+)
+
+
+def _game_directory(rom: Path) -> str:
+    # .quake2 files hold the game folder, e.g. xatrix. Empty files fall back to the file name.
+    lines = rom.read_text(encoding='utf-8').splitlines() if rom.is_file() else []
+    directory = lines[0].strip().strip('/').lower() if lines else ''
+
+    if directory and '/' not in directory and directory not in {'.', '..'}:
+        return directory
+
+    name = rom.name.lower()
+    return next((folder for word, folder in _NAME_FALLBACKS if word in name), 'baseq2')
+
 
 @cached_dataclass
 class VKQuake2(Emulator):
@@ -58,13 +77,7 @@ class VKQuake2(Emulator):
 
         args: list[str | Path] = ['/userdata/roms/ports/quake2/quake2', '-datadir', '/userdata/roms/ports/quake2']
 
-        if 'zero' in self.rom.name.lower():
-            args.extend(['+set', 'game', 'rogue'])
-        if 'reckoning' in self.rom.name.lower():
-            args.extend(['+set', 'game', 'xatrix'])
-        if 'zaero' in self.rom.name.lower():
-            args.extend(['+set', 'game', 'zaero'])
-        if 'destruction' in self.rom.name.lower():
-            args.extend(['+set', 'game', 'smd'])
+        if (directory := _game_directory(self.rom)) != 'baseq2':
+            args.extend(['+set', 'game', directory])
 
         return Command(args, env={'SDL_JOYSTICK_HIDAPI': '0'})

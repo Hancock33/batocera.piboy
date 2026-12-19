@@ -26,7 +26,7 @@ import shlex
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import BATOCERA_SHARE_DIR, CONFIGS, LOGS, SAVES
+from batocera_common.paths import BATOCERA_SHARE_DIR, CONFIGS, LOGS, ROMS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
@@ -157,6 +157,10 @@ _JOY_AUTOMAP_BINDINGS: Final = {
 _JOY_BINDING_RE: Final = re.compile(r'Joy\d+\s*=')
 
 
+_MUSIC_DIR: Final = ROMS / 'ports' / 'doom' / 'game-musics'
+_MUSIC_AUTOLOAD_SECTIONS: Final = ('[doom.id.doom1.Autoload]', '[doom.id.doom2.commercial.Autoload]')
+
+
 class IniFileEditor:
     def __init__(self, path: Path) -> None:
         self.path = path
@@ -267,6 +271,12 @@ class UZDoom(Emulator):
         rom_path_line = f'Path={self.rom.parent}'
         ini.add_line_if_missing('[IWADSearch.Directories]', rom_path_line)
         ini.add_line_if_missing('[FileSearch.Directories]', rom_path_line)
+
+        # Replacement music for DOOM and DOOM II: game-musics/D_E1M1.mp3 and so on, loaded as a resource folder.
+        # TNT, Plutonia, Chex Quest and Freedoom are left out; they reuse the music names for other songs.
+        if _MUSIC_DIR.is_dir():
+            for section in _MUSIC_AUTOLOAD_SECTIONS:
+                ini.add_line_if_missing(section, f'Path={_MUSIC_DIR}')
 
         # Add sound and music paths (system paths first, for precedence)
         sound_paths = [

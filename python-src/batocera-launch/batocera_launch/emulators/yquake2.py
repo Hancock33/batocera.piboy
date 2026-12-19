@@ -75,6 +75,26 @@ _DEFAULT_OPTIONS: Final = {
 }
 
 
+_NAME_FALLBACKS: Final = (
+    ('reckoning', 'xatrix'),
+    ('zaero', 'zaero'),
+    ('zero', 'rogue'),
+    ('destruction', 'smd'),
+)
+
+
+def _game_directory(rom: Path) -> str:
+    # .quake2 files hold the game folder, e.g. xatrix. Empty files fall back to the file name.
+    lines = rom.read_text(encoding='utf-8').splitlines() if rom.is_file() else []
+    directory = lines[0].strip().strip('/').lower() if lines else ''
+
+    if directory and '/' not in directory and directory not in {'.', '..'}:
+        return directory
+
+    name = rom.name.lower()
+    return next((folder for word, folder in _NAME_FALLBACKS if word in name), 'baseq2')
+
+
 def _cpu_max_mhz() -> int:
     try:
         for path in Path('/sys/devices/system/cpu').glob('cpu*/cpufreq/cpuinfo_max_freq'):
@@ -144,13 +164,8 @@ class YQuake2(Emulator):
             args.extend(['+set', 'in_initjoy', str(pad.index + 1)])
 
         # Mission Packs
-        rom_name = self.rom.name.lower()
-        if 'reckoning' in rom_name:
-            args.extend(['+set', 'game', 'xatrix'])
-        elif 'zero' in rom_name:
-            args.extend(['+set', 'game', 'rogue'])
-        elif 'zaero' in rom_name:
-            args.extend(['+set', 'game', 'zaero'])
+        if (directory := _game_directory(self.rom)) != 'baseq2':
+            args.extend(['+set', 'game', directory])
 
         if 'rtx' in self.rom.name.lower():
             args.extend(['-datadir', '/userdata/roms/ports/quake2/rtx'])

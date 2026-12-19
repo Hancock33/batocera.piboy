@@ -1,5 +1,5 @@
 ## SYSTEM SHADOW WARRIOR ##
 -------------------------------------------------------------------------------
-ROM files extensions accepted: ".grp"
+ROM files extensions accepted: ".voidsw"
 -------------------------------------------------------------------------------
-Extensions des fichiers ROMs permises: ".grp"
+Extensions des fichiers ROMs permises: ".voidsw"

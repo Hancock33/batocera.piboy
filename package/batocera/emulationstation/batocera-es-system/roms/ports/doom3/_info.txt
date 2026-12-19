@@ -1,5 +1,5 @@
 ## SYSTEM DOOM 3 ##
 -------------------------------------------------------------------------------
-ROM files extensions accepted: ".game"
+ROM files extensions accepted: ".d3"
 -------------------------------------------------------------------------------
-Extensions des fichiers ROMs permises: ".game"
+Extensions des fichiers ROMs permises: ".d3"

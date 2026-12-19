@@ -99,6 +99,5 @@ custom_features:
       'On': enabled
 file_extensions:
   - quake3
-  - pk3
 systems:
   - quake3

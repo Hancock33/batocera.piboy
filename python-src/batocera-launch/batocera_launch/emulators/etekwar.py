@@ -6,6 +6,8 @@ from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CONFIGS
 from batocera_launch import Command, Emulator, HotkeysContext
 
+from .eduke32 import check_launch_file, resolve_launch_args
+
 _CONFIG_DIR: Final = CONFIGS / 'tekwar'
 _INI: Final = _CONFIG_DIR / 'tekwar.ini'
 
@@ -55,7 +57,10 @@ class Etekwar(Emulator):
             encoding='ascii',
         )
 
+        # .etekwar files hold extra eTekWar arguments. The game data is always read from roms/ports/etekwar.
+        check_launch_file(self.rom, '.etekwar')
+
         return Command(
-            ['etekwar'],
+            ['etekwar', *resolve_launch_args(self.rom, frozenset())],
             env={'SDL_AUTO_UPDATE_JOYSTICKS': '0'},
         )

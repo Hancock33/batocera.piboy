@@ -1,5 +1,5 @@
 ## SYSTEM QUAKE 3 ##
 -------------------------------------------------------------------------------
-ROM files extensions accepted: ".game"
+ROM files extensions accepted: ".quake3"
 -------------------------------------------------------------------------------
-Extensions des fichiers ROMs permises: ".game"
+Extensions des fichiers ROMs permises: ".quake3"

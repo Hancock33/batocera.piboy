@@ -23,18 +23,15 @@ systems:
   - name: eduke32
     file_extensions:
       - eduke32
-      - eduke
-      - grp
-      - ssi
   - name: ionfury
     file_extensions:
-      - grp
+      - ionfury
   - name: pcexhumed
     file_extensions:
-      - mov
+      - pcexhumed
   - name: rednukem
     file_extensions:
-      - grp
+      - rednukem
   - name: voidsw
     file_extensions:
-      - grp
+      - voidsw

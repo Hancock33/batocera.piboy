@@ -86,7 +86,6 @@ custom_features:
       'On (Default)': enabled
       'Off': disabled
 file_extensions:
-  - boom3
   - d3
 systems:
   - doom3

@@ -6,6 +6,8 @@ from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CONFIGS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
 
+from .eduke32 import check_launch_file, launch_file_args
+
 if TYPE_CHECKING:
     from pathlib import Path
 
@@ -37,7 +39,10 @@ class Ionfury(Emulator):
         return SAVES / self.core
 
     async def configure(self) -> Command:
-        args: list[str | Path] = ['ionfury', '-game_dir', self.rom.parent, '-g', self.rom.stem]
+        check_launch_file(self.rom, '.ionfury')
+
+        # .ionfury files hold eduke32 arguments, e.g. -gamegrp "fury.grp" -g "mymod.zip".
+        args: list[str | Path] = ['ionfury', *launch_file_args(self.rom)]
 
         if self.config.get_bool('nologo'):
             args.append('-nologo')

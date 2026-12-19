@@ -4244,6 +4244,37 @@ eduke32:
   platform:             pc
   group:                eduke32
   path:                 /userdata/roms/ports/eduke32
+  comment_en:           |
+                        You need the game files from your own copy of Duke Nukem 3D.
+
+                        STEP 1 - COPY THE GAME FILES
+                        ----------------------------
+                        Put the GRP file, and any add-on files, in roms/ports/eduke32 or in a folder inside it.
+                        Example: roms/ports/eduke32/Duke Nukem 3D/DUKE3D.GRP
+
+                        STEP 2 - CREATE A LAUNCH FILE FOR EACH GAME
+                        -------------------------------------------
+                        A launch file is a small text file ending in .eduke32, saved in roms/ports/eduke32.
+                        It holds eduke32 arguments. Paths are relative to roms/ports/eduke32.
+                        Each launch file shows up as a game in the list.
+
+                          -gamegrp <file>   the main GRP file (required)
+                          -g <file>         an add-on GRP, ZIP or SSI file (can be used more than once)
+                          -x <file>         the add-on's main CON file, if it has one
+
+                        Examples:
+                          Duke Nukem 3D.eduke32
+                            -gamegrp "Duke Nukem 3D/DUKE3D.GRP"
+                          Duke It Out in D.C..eduke32
+                            -gamegrp "Duke Nukem 3D/DUKE3D.GRP" -g "Duke Nukem 3D/DUKEDC.SSI"
+                          Nuclear Winter.eduke32
+                            -gamegrp "Duke Nukem 3D/DUKE3D.GRP" -g "Duke Nukem 3D/NWINTER.GRP" -x NWINTER.CON
+
+                        The game folder is the folder of the last -g file, else of the -gamegrp file.
+                        CON and DEF files are found there. Add -game_dir <folder> to choose another one.
+                        A RTS file with the same name as the -gamegrp file is loaded automatically.
+
+                        The libretro eduke32 core only loads the -gamegrp file and skips add-ons.
 
 etekwar:
   name:                 TekWar
@@ -4253,6 +4284,14 @@ etekwar:
   platform:             pc
   group:                eduke32
   path:                 /userdata/roms/ports/etekwar
+  comment_en:           |
+                        You need the game files from your own copy of the game.
+
+                        Put the TekWar game files in roms/ports/etekwar.
+                        Then create a launch file named TekWar.etekwar in the same folder.
+                        It can be empty. Each launch file shows up as a game in the list.
+
+                        Paths in launch files are relative to the system's roms folder.
 
 ionfury:
   name:                 Ion Fury
@@ -4262,6 +4301,25 @@ ionfury:
   platform:             pc
   group:                eduke32
   path:                 /userdata/roms/ports/ionfury
+  comment_en:           |
+                        You need the game files from your own copy of Ion Fury.
+
+                        Put fury.grp (and any mod files) in roms/ports/ionfury, or in a folder inside it.
+                        Then create a launch file ending in .ionfury, saved in roms/ports/ionfury.
+                        It holds eduke32 arguments. Paths are relative to roms/ports/ionfury.
+                        Each launch file shows up as a game in the list.
+
+                          -gamegrp <file>   the main GRP file (required)
+                          -g <file>         a mod GRP or ZIP file (can be used more than once)
+
+                        Examples:
+                          Ion Fury.ionfury
+                            -gamegrp "fury.grp"
+                          Ion Fury - My Mod.ionfury
+                            -gamegrp "fury.grp" -g "mods/mymod.zip"
+
+                        The game folder is the folder of the last -g file, else of the -gamegrp file.
+                        Add -game_dir <folder> to choose another one.
 
 nblood:
   name:                 Blood
@@ -4271,6 +4329,18 @@ nblood:
   platform:             pc
   group:                eduke32
   path:                 /userdata/roms/ports/nblood
+  comment_en:           |
+                        You need the game files from your own copy of the game.
+
+                        Put the Blood game files (BLOOD.RFF, SOUNDS.RFF, ...) in roms/ports/nblood.
+                        Then create a launch file ending in .nblood in the same folder.
+                        It holds NBlood arguments, and can be empty. Each launch file shows up as a game in the list.
+
+                        Examples:
+                          Blood.nblood                      (empty)
+                          Blood - Cryptic Passage.nblood    -ini "CRYPTIC.INI"
+
+                        Paths in launch files are relative to the system's roms folder.
 
 pcexhumed:
   name:                 Exhumed/PowerSlave
@@ -4279,6 +4349,14 @@ pcexhumed:
   hardware:             port
   group:                eduke32
   path:                 /userdata/roms/ports/pcexhumed
+  comment_en:           |
+                        You need the game files from your own copy of the game.
+
+                        Put the game files (STUFF.DAT, BOOK.MOV, ...) in roms/ports/pcexhumed.
+                        Then create a launch file named PowerSlave.pcexhumed in the same folder.
+                        It holds PCExhumed arguments, and can be empty. Each launch file shows up as a game in the list.
+
+                        Paths in launch files are relative to the system's roms folder.
 
 rednukem:
   name:                 Redneck Rampage
@@ -4287,6 +4365,17 @@ rednukem:
   hardware:             port
   group:                eduke32
   path:                 /userdata/roms/ports/rednukem
+  comment_en:           |
+                        You need the game files from your own copy of the game.
+
+                        Put the game files (REDNECK.GRP, REDNECK.RTS) in roms/ports/rednukem.
+                        Then create a launch file ending in .rednukem in the same folder.
+                        It holds Rednukem arguments. Each launch file shows up as a game in the list.
+
+                        Examples:
+                          Redneck Rampage.rednukem    -g "REDNECK.GRP"
+
+                        Paths in launch files are relative to the system's roms folder.
 
 voidsw:
   name:                 Shadow Warrior
@@ -4295,6 +4384,19 @@ voidsw:
   hardware:             port
   group:                eduke32
   path:                 /userdata/roms/ports/voidsw
+  comment_en:           |
+                        You need the game files from your own copy of the game.
+
+                        Put the game files (SW.GRP, SW.RTS, and WD.GRP / TD.GRP for the add-ons) in roms/ports/voidsw.
+                        Then create a launch file ending in .voidsw in the same folder.
+                        It holds VoidSW arguments. Each launch file shows up as a game in the list.
+
+                        Examples:
+                          Shadow Warrior.voidsw                         (empty)
+                          Shadow Warrior - Wanton Destruction.voidsw    -addon1
+                          Shadow Warrior - Twin Dragon.voidsw           -addon2
+
+                        Paths in launch files are relative to the system's roms folder.
 
 witchaven:
   name:                 Witchaven
@@ -4319,25 +4421,24 @@ quake:
                         Make sure all data files are lowercase, e.g. "id1", not "ID1" and "pak0.pak", not "PAK0.PAK".
                         Some distributions of the game have upper case file names, e.g. from GOG.com.
                         If your system supports Vulkan you can use vkQuake for more features.
-                        Create a blank launch file with a .quake extension to be able to start the game from ES.
-                        i.e. `Quake.quake` or `Quake Mission Pack 1 - Scourge of Armagon.quake`.
-                        Launch files should be in `/userdata/roms/ports/quake`.
+                        Create a launch file with a .quake extension for each game, saved in `/userdata/roms/ports/quake1`.
+                        It holds one line: the game folder to load. Each launch file shows up as a game in the list.
+                          File name                                             Line inside
+                          Quake.quake                                           id1
+                          Quake Mission Pack 1 - Scourge of Armagon.quake       hipnotic
+                          Quake Mission Pack 2 - Dissolution of Eternity.quake  rogue
 
-                        Mission Packs
-                        -------------
-                        Quake Mission Pack 1: Scourge of Armagon & Quake Mission Pack 2: Dissolution of Eternity are supported automatically.
-                        Ensure the game files are in these folders:
-                        `/userdata/roms/ports/quake/hipnotic` for Mission Pack 1
-                        `/userdata/roms/ports/quake/rogue` for Mission Pack 2
-                        Then create the associated ES launch file.
-                        i.e. /userdata/roms/ports/quake/Quake Mission Pack 2 - Dissolution of Eternity.quake
-                        If the mission packs are named accordingly then vkQuake or libretro-tyrquake will use the correct .pak automatically.
+                        Mission Packs and Mods
+                        ----------------------
+                        Put each mission pack or mod in its own folder, e.g. `/userdata/roms/ports/quake1/hipnotic`,
+                        then create a launch file holding that folder name.
+                        An empty launch file plays Quake, or a mission pack if its name has "Scourge" or "Dissolution" in it.
                         Music
                         -----
                         The original Quake had a great soundtrack by Nine Inch Nails.
                         Unfortunately, the Steam version does not come with the soundtrack files (the 2021 re-release music should work out of the box).
                         The GOG-provided files may need to be converted before they are ready for use.
-                        In general, you'll just need to move a "music" folder to the correct location within your installation (e.g. `/userdata/roms/ports/quake/id1/music`).
+                        In general, you'll just need to move a "music" folder to the correct location within your installation (e.g. `/userdata/roms/ports/quake1/id1/music`).
                         Mission Pack 1 soundtrack files go inside "hipnotic/music", and Mission Pack 2 soundtrack files go inside "rogue/music".
                         Because the music files are separate to the .pak files you can use your own soundtrack provided they follow the correct naming conventions.
                         The files are named in the pattern "tracknn". i.e. track02.ogg or track02.mp3 etc
@@ -4363,22 +4464,25 @@ quake2:
   comment_en:           |
                         For the standard Quake II copy your 'baseq2' directory and contents here.
                         Make sure all data files are lowercase, e.g. "baseq2", not "BASEQ2" and "pak0.pak", not "PAK0.PAK".
-                        Create a blank launch file with a .quake2 extension to be able to start the game from ES.
-                        i.e. `Quake II.quake2` or `Quake II - Zaero.quake2`.
-                        Launch files should be in `/userdata/roms/ports/quake2`.
-                        Mission Packs
-                        -------------
-                        Copy the necessary data files to the corresponding directories:
-                        `xatrix` for "The Reckoning" (MP1), `rogue` for "Ground Zero" (MP2),
-                        `zaero` for "Quake II: Zaero", and `smd` for "Slight Mechanical Destruction".
+                        Create a launch file with a .quake2 extension for each game, saved in `/userdata/roms/ports/quake2`.
+                        It holds one line: the game folder to load. Each launch file shows up as a game in the list.
+                          File name                                       Line inside
+                          Quake II.quake2                                 baseq2
+                          Quake II Mission Pack 1 - The Reckoning.quake2  xatrix
+                          Quake II Mission Pack 2 - Ground Zero.quake2    rogue
+                          Quake II - Zaero.quake2                         zaero
 
-                        All ports can run `xatrix`, `rogue` and `zaero`.
-                        vkQuake2 additionally supports `smd`, and also supports the
-                        Capture the Flag mod using the `ctf` directory.
+                        Mission Packs and Mods
+                        ----------------------
+                        Put each mission pack or mod in its own folder, e.g. `/userdata/roms/ports/quake2/xatrix`,
+                        then create a launch file holding that folder name.
+                        `xatrix` is "The Reckoning" (MP1), `rogue` is "Ground Zero" (MP2), `zaero` is "Quake II: Zaero",
+                        `smd` is "Slight Mechanical Destruction" and `ctf` is Capture the Flag.
+                        An empty launch file plays Quake II, or a mission pack if its name has
+                        "Reckoning", "Zero", "Zaero" or "Destruction" in it.
 
-                        Note: neither yquake2 nor vkQuake2 support the zip or 7zip extensions.
-
-                        The libretro vitaquake2 supported mission pack ROMs are: xatrix, rogue, and zaero.
+                        vkQuake2 and yquake2 can run any mission pack or mod.
+                        The libretro vitaquake2 core runs Quake II, xatrix, rogue and zaero.
                         For more info: https://wiki.batocera.org/systems:quake2
   comment_fr: |
                         Trouvez la documentation ici : https://wiki.batocera.org/systems:quake2

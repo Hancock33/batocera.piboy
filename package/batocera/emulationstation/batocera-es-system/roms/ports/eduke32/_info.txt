@@ -1,5 +1,5 @@
 ## SYSTEM DUKE NUKEM 3D ##
 -------------------------------------------------------------------------------
-ROM files extensions accepted: ".grp"
+ROM files extensions accepted: ".eduke32"
 -------------------------------------------------------------------------------
-Extensions des fichiers ROMs permises: ".grp"
+Extensions des fichiers ROMs permises: ".eduke32"
