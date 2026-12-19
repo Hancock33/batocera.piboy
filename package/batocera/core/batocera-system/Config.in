@@ -1705,6 +1705,9 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
     # Intellivision
     select BR2_PACKAGE_LIBRETRO_FREEINTV                    # ALL
 
+    # Mattel HyperScan
+    select BR2_PACKAGE_LIBRETRO_HYPERSCANEMU                if  BR2_x86_64 || BR2_aarch64
+
     # Philips CD-i
     select BR2_PACKAGE_OPENCDI                              if  BR2_x86_64 || BR2_aarch64
     select BR2_PACKAGE_LIBRETRO_OPENCDI                     if  BR2_x86_64 || BR2_aarch64

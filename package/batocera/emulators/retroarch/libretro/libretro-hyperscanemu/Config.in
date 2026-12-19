@@ -1,0 +1,10 @@
+config BR2_PACKAGE_LIBRETRO_HYPERSCANEMU
+	bool "libretro-hyperscanemu"
+	depends on BR2_PACKAGE_HOST_RUSTC_TARGET_ARCH_SUPPORTS
+	select BR2_PACKAGE_HOST_RUSTC
+
+	help
+	  A Mattel HyperScan (Sunplus SPG290) emulator written in Rust,
+	  as a libretro core. No BIOS files are required.
+
+	  https://github.com/AloysHF/HyperScanEmu
