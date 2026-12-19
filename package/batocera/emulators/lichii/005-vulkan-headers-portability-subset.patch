@@ -1,0 +1,33 @@
+--- a/src/video_core/vulkan_common/vulkan_device.h
++++ b/src/video_core/vulkan_common/vulkan_device.h
+@@ -27,6 +27,30 @@
+ 
+ #include <vulkan/vulkan_beta.h>
+ 
++// Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; restore what is used here.
++#ifndef VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME
++#define VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME "VK_KHR_portability_subset"
++typedef struct VkPhysicalDevicePortabilitySubsetFeaturesKHR {
++    VkStructureType sType;
++    void* pNext;
++    VkBool32 constantAlphaColorBlendFactors;
++    VkBool32 events;
++    VkBool32 imageViewFormatReinterpretation;
++    VkBool32 imageViewFormatSwizzle;
++    VkBool32 imageView2DOn3DImage;
++    VkBool32 multisampleArrayImage;
++    VkBool32 mutableComparisonSamplers;
++    VkBool32 pointPolygons;
++    VkBool32 samplerMipLodBias;
++    VkBool32 separateStencilMaskRef;
++    VkBool32 shaderSampleRateInterpolationFunctions;
++    VkBool32 tessellationIsolines;
++    VkBool32 tessellationPointMode;
++    VkBool32 triangleFans;
++    VkBool32 vertexAttributeAccessBeyondStride;
++} VkPhysicalDevicePortabilitySubsetFeaturesKHR;
++#endif
++
+ VK_DEFINE_HANDLE(VmaAllocator)
+ VK_DEFINE_HANDLE(VmaPool)
+ 
