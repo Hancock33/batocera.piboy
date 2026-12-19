@@ -1835,7 +1835,7 @@ index 0000000..f62bde9
 +		FileData* game,
 +		const std::string& url,
 +		LookupMode lookupMode)
-+		: ScraperHttpRequest(resultsWrite, url)
++		: ScraperHttpRequest(resultsWrite, url, nullptr, false)
 +	{
 +		mGame = game;
 +		mLookupMode = lookupMode;
@@ -2027,7 +2027,7 @@ index 0000000..50980f5
 +		FileData* game,
 +		const std::string& appId,
 +		const std::string& url)
-+		: ScraperHttpRequest(resultsWrite, url)
++		: ScraperHttpRequest(resultsWrite, url, nullptr, false)
 +	{
 +		mGame = game;
 +		mAppId = appId;
@@ -2565,7 +2565,7 @@ index 0000000..edc5207
 +		HttpReqOptions* options,
 +		LookupMode lookupMode,
 +		bool isManualScrape)
-+		: ScraperHttpRequest(resultsWrite, url, options)
++		: ScraperHttpRequest(resultsWrite, url, options, isManualScrape)
 +	{
 +		mLookupMode = lookupMode;
 +		mIsManualScrape = isManualScrape;
