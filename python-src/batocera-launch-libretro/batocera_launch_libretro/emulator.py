@@ -387,7 +387,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             # a link would work, but on fat32, we need to copy
             args.extend(['-e', state_slot])
 
-        env = {'XDG_CONFIG_HOME': CONFIGS}
+        env: dict[str, str | Path] = {'XDG_CONFIG_HOME': CONFIGS}
         if self.core == 'nuance':
             # nuance extracts CHDs to a multi-GB ISO under TMPDIR; /tmp is RAM-backed
             env['TMPDIR'] = '/userdata/system/.cache'
