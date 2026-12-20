@@ -44,10 +44,12 @@ diff --git a/src/manymouse/linux_evdev.c b/src/manymouse/linux_evdev.c
 index 92280f1..cff9fda 100644
 --- a/src/manymouse/linux_evdev.c
 +++ b/src/manymouse/linux_evdev.c
-@@ -25,6 +25,66 @@
+@@ -25,6 +25,68 @@
  
  #define test_bit(array, bit)    (array[bit/8] & (1<<(bit%8)))
  
++#include <libudev.h>
++
 +struct event_udev_entry
 +{
 +   const char *devnode;
@@ -111,7 +113,7 @@ index 92280f1..cff9fda 100644
  /* linux allows 16 evdev nodes currently. */
  #define MAX_MICE 16
  typedef struct
-@@ -222,21 +282,7 @@ static int init_mouse(const char *fname, int fd)
+@@ -222,21 +284,7 @@ static int init_mouse(const char *fname, int fd)
  /* Return a file descriptor if this is really a mouse, -1 otherwise. */
  static int open_if_mouse(const char *fname)
  {
@@ -133,7 +135,7 @@ index 92280f1..cff9fda 100644
  
      if ((fd = open(fname, O_RDONLY | O_NONBLOCK)) == -1)
          return 0;
-@@ -267,25 +313,99 @@ static int linux_evdev_init(const unsigned char filter)
+@@ -267,25 +315,99 @@ static int linux_evdev_init(const unsigned char filter)
      DIR *dirp;
      struct dirent *dent;
      int i;

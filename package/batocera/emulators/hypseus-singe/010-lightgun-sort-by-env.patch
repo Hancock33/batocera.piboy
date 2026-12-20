@@ -1,17 +1,16 @@
 diff --git a/src/manymouse/linux_evdev.c b/src/manymouse/linux_evdev.c
-index 61703ce..2ca4455 100644
 --- a/src/manymouse/linux_evdev.c
 +++ b/src/manymouse/linux_evdev.c
-@@ -25,6 +25,8 @@
+@@ -27,6 +27,8 @@
  
- #define test_bit(array, bit)    (array[bit/8] & (1<<(bit%8)))
+ #include <libudev.h>
  
 +#define MAX_DEVICES 8
 +
  struct event_udev_entry
  {
     const char *devnode;
-@@ -76,6 +78,48 @@ int event_strcmp_events(const char* x, const char* y) {
+@@ -78,6 +80,48 @@
    }
  }
  
@@ -60,7 +59,7 @@ index 61703ce..2ca4455 100644
  /* Used for sorting devnodes to appear in the correct order */
  static int sort_devnodes(const void *a, const void *b)
  {
-@@ -319,7 +363,7 @@ static int linux_evdev_init(const unsigned char filter)
+@@ -321,7 +365,7 @@
      struct udev_list_entry     *devs = NULL;
      struct udev_list_entry     *item = NULL;
      unsigned sorted_count = 0;
@@ -69,7 +68,7 @@ index 61703ce..2ca4455 100644
  
      for (i = 0; i < MAX_MICE; i++)
          mice[i].fd = -1;
-@@ -338,7 +382,7 @@ static int linux_evdev_init(const unsigned char filter)
+@@ -340,7 +384,7 @@
  	struct udev_device  *dev = udev_device_new_from_syspath(m_udev, name);
  	const char      *devnode = udev_device_get_devnode(dev);
  
@@ -78,7 +77,7 @@ index 61703ce..2ca4455 100644
  	  sorted[sorted_count].devnode = devnode;
  	  sorted[sorted_count].item = item;
  	  sorted_count++;
-@@ -351,6 +395,9 @@ static int linux_evdev_init(const unsigned char filter)
+@@ -353,6 +397,9 @@
         * created in the proper order */
        qsort(sorted, sorted_count,
  	    sizeof(struct event_udev_entry), sort_devnodes);
@@ -88,7 +87,7 @@ index 61703ce..2ca4455 100644
      }
      // look for mices : no gun ? look for mice
      if(sorted_count == 0) {
-@@ -367,7 +414,7 @@ static int linux_evdev_init(const unsigned char filter)
+@@ -369,7 +416,7 @@
  	  struct udev_device  *dev = udev_device_new_from_syspath(m_udev, name);
  	  const char      *devnode = udev_device_get_devnode(dev);
  
