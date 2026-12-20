@@ -3,6 +3,7 @@
 # hotkeygen
 #
 ################################################################################
+# Version: Commits on Dec 19, 2026
 
 HOTKEYGEN_LICENSE = GPL
 HOTKEYGEN_SETUP_TYPE = hatch

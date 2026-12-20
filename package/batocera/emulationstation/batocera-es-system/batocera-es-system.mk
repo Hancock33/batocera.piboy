@@ -3,6 +3,7 @@
 # batocera-es-system
 #
 ################################################################################
+# Version: Commits on Dec 19, 2026
 
 BATOCERA_ES_SYSTEM_SOURCE =
 BATOCERA_ES_SYSTEM_LICENSE = LGPL-3.0+

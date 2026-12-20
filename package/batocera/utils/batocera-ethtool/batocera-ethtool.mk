@@ -3,6 +3,7 @@
 # batocera-ethtool
 #
 ################################################################################
+# Version: Commits on Nov 22, 2026
 
 BATOCERA_ETHTOOL_LICENSE = LGPL-3.0+
 
