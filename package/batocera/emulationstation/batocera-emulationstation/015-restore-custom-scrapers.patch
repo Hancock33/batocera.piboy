@@ -1,7 +1,5 @@
-Restore HLTB, ProtonDB, PCGamingWiki, SteamGridDB, local and mixed scrapers
-
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
-index 6623c09..a164494 100644
+index 6623c0941..a16449415 100644
 --- a/es-app/CMakeLists.txt
 +++ b/es-app/CMakeLists.txt
 @@ -135,6 +135,12 @@ set(ES_HEADERS
@@ -31,7 +29,7 @@ index 6623c09..a164494 100644
  
      # Views
 diff --git a/es-app/src/FileData.cpp b/es-app/src/FileData.cpp
-index 58a5ddf..caa52c6 100644
+index 58a5ddfea..caa52c6d5 100644
 --- a/es-app/src/FileData.cpp
 +++ b/es-app/src/FileData.cpp
 @@ -46,6 +46,99 @@
@@ -157,7 +155,7 @@ index 58a5ddf..caa52c6 100644
  	{ "fullName",			[](FileData* file) { return GameNameFormatter(file->getSystem()).getDisplayName(file); } },
  	{ "fullNameNoFavorite",	[](FileData* file) { return GameNameFormatter(file->getSystem()).getDisplayName(file, false, false); } },
 diff --git a/es-app/src/MetaData.cpp b/es-app/src/MetaData.cpp
-index 67c06e6..1b0cdca 100644
+index 67c06e654..1b0cdca71 100644
 --- a/es-app/src/MetaData.cpp
 +++ b/es-app/src/MetaData.cpp
 @@ -22,7 +22,12 @@ static std::map<std::string, int> KnowScrapersIds =
@@ -246,7 +244,7 @@ index 67c06e6..1b0cdca 100644
  			continue;		
  
 diff --git a/es-app/src/MetaData.h b/es-app/src/MetaData.h
-index 056f827..1200f82 100644
+index 056f827c9..1200f8260 100644
 --- a/es-app/src/MetaData.h
 +++ b/es-app/src/MetaData.h
 @@ -78,6 +78,36 @@ enum MetaDataId
@@ -287,7 +285,7 @@ index 056f827..1200f82 100644
  	// Important : Control value
  	MetaDataIdCount
 diff --git a/es-app/src/components/ScraperSearchComponent.cpp b/es-app/src/components/ScraperSearchComponent.cpp
-index fcb7428..b781812 100644
+index fcb742853..b781812ac 100644
 --- a/es-app/src/components/ScraperSearchComponent.cpp
 +++ b/es-app/src/components/ScraperSearchComponent.cpp
 @@ -18,6 +18,14 @@
@@ -334,10 +332,10 @@ index fcb7428..b781812 100644
  
  		mResultThumbnail->setImage("");
 diff --git a/es-app/src/guis/GuiScraperStart.cpp b/es-app/src/guis/GuiScraperStart.cpp
-index 2419050..a66de8f 100644
+index 2419050a1..21dd73dea 100644
 --- a/es-app/src/guis/GuiScraperStart.cpp
 +++ b/es-app/src/guis/GuiScraperStart.cpp
-@@ -84,8 +84,9 @@ void GuiScraperStart::loadScrapPage()
+@@ -84,10 +84,11 @@ void GuiScraperStart::loadScrapPage()
  	if (mediaIdx < 0 || mediaIdx > 2)
  		mediaIdx = 1;
  
@@ -345,11 +343,13 @@ index 2419050..a66de8f 100644
  	mFilters = std::make_shared< OptionListComponent<FilterFunc> >(mWindow, _("GAMES TO SCRAPE FOR"), false);
 -	mFilters->add(_("ALL"), [](FileData*) -> bool { return true; }, mediaIdx == 0);
 -	mFilters->add(_("GAMES MISSING ANY MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = false; return scraper->hasMissingMedia(g); }, mediaIdx == 1);
+-	mFilters->add(_("GAMES MISSING ALL MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = true; return !scraper->hasAnyMedia(g); }, mediaIdx == 2);
 +	mFilters->add(_("ALL"), [](FileData*) -> bool { return true; }, metadataOnlyScraper || mediaIdx == 0);
 +	mFilters->add(_("GAMES MISSING ANY MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = false; return scraper->hasMissingMedia(g); }, !metadataOnlyScraper && mediaIdx == 1);
--	mFilters->add(_("GAMES MISSING ALL MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = true; return !scraper->hasAnyMedia(g); }, mediaIdx == 2);
 +	mFilters->add(_("GAMES MISSING ALL MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = true; return !scraper->hasAnyMedia(g); }, !metadataOnlyScraper && mediaIdx == 2);
  	addWithLabel(_("GAMES TO SCRAPE FOR"), mFilters);
+ 
+ 	// Date Filter
 @@ -287,6 +288,18 @@ void GuiScraperStart::loadSettingsPage()
  	addSwitch(_("OVERWRITE DESCRIPTIONS"), "ScrapeDescription", true);
  	addSwitch(_("OVERWRITE MEDIAS"), "ScrapeOverWrite", true);
@@ -382,14 +382,16 @@ index 2419050..a66de8f 100644
  void GuiScraperStart::pressedStart()
 diff --git a/es-app/src/scrapers/HowLongToBeatScraper.cpp b/es-app/src/scrapers/HowLongToBeatScraper.cpp
 new file mode 100644
-index 0000000..3e99d9d
+index 000000000..9c7a50b1b
 --- /dev/null
 +++ b/es-app/src/scrapers/HowLongToBeatScraper.cpp
-@@ -0,0 +1,279 @@
+@@ -0,0 +1,302 @@
 +#include "scrapers/HowLongToBeatScraper.h"
 +
 +#include "FileData.h"
++#include "HttpReq.h"
 +#include "Log.h"
++#include "Settings.h"
 +#include "SystemData.h"
 +#include "utils/FileSystemUtil.h"
 +#include "utils/StringUtil.h"
@@ -472,7 +474,7 @@ index 0000000..3e99d9d
 +
 +const std::set<Scraper::ScraperMediaSource>& HowLongToBeatScraper::getSupportedMedias()
 +{
-+	static std::set<ScraperMediaSource> mdds = {};
++	static std::set<ScraperMediaSource> mdds = { Box2d };
 +	return mdds;
 +}
 +
@@ -489,7 +491,7 @@ index 0000000..3e99d9d
 +void HowLongToBeatRequest::startInit()
 +{
 +	auto options = getBaseOptions();
-+	mRequest.reset(new HttpReq(HLTB_BASE_URL + "/api/bleed/init?t=" + getTimestamp(), &options));
++	mRequest.reset(new HttpReq(HLTB_BASE_URL + "/api/search/site/init?t=" + getTimestamp(), &options));
 +}
 +
 +void HowLongToBeatRequest::startSearch()
@@ -498,11 +500,17 @@ index 0000000..3e99d9d
 +	options.customHeaders.push_back("Content-Type: application/json");
 +	options.customHeaders.push_back("Origin: " + HLTB_BASE_URL);
 +	options.customHeaders.push_back("x-auth-token: " + mToken);
-+	options.customHeaders.push_back("x-hp-key: " + mHpKey);
-+	options.customHeaders.push_back("x-hp-val: " + mHpVal);
++
++	// Older versions of the site also asked for a key / value pair
++	if (!mHpKey.empty() && !mHpVal.empty())
++	{
++		options.customHeaders.push_back("x-hp-key: " + mHpKey);
++		options.customHeaders.push_back("x-hp-val: " + mHpVal);
++	}
++
 +	options.dataToPost = buildSearchBody();
 +	mStage = Stage::Search;
-+	mRequest.reset(new HttpReq(HLTB_BASE_URL + "/api/bleed", &options));
++	mRequest.reset(new HttpReq(HLTB_BASE_URL + "/api/search/site", &options));
 +}
 +
 +void HowLongToBeatRequest::update()
@@ -555,7 +563,7 @@ index 0000000..3e99d9d
 +	mHpKey = getStringMember(doc, "hpKey");
 +	mHpVal = getStringMember(doc, "hpVal");
 +
-+	return !mToken.empty() && !mHpKey.empty() && !mHpVal.empty();
++	return !mToken.empty();
 +}
 +
 +std::string HowLongToBeatRequest::buildSearchBody() const
@@ -612,7 +620,10 @@ index 0000000..3e99d9d
 +	writer.Key("randomizer"); writer.Int(0);
 +	writer.EndObject();
 +	writer.Key("useCache"); writer.Bool(true);
-+	writer.Key(mHpKey.c_str()); writer.String(mHpVal.c_str());
++	if (!mHpKey.empty() && !mHpVal.empty())
++	{
++		writer.Key(mHpKey.c_str()); writer.String(mHpVal.c_str());
++	}
 +	writer.EndObject();
 +
 +	return buffer.GetString();
@@ -662,12 +673,24 @@ index 0000000..3e99d9d
 +		if (allStylesTime > 0)
 +			result.mdl.set(MetaDataId::HltbAllStylesTime, std::to_string(allStylesTime));
 +
++		// Cover art : "game_image" is a file name under /games/
++		auto image = getStringMember(game, "game_image");
++		if (!image.empty())
++		{
++			auto url = HLTB_BASE_URL + "/games/" + HttpReq::urlEncode(image);
++			result.urls[MetaDataId::Image] = ScraperSearchItem(url);
++
++			auto thumbSrc = Settings::getInstance()->getString("ScrapperThumbSrc");
++			if (!thumbSrc.empty() && thumbSrc != Settings::getInstance()->getString("ScrapperImageSrc"))
++				result.urls[MetaDataId::Thumbnail] = ScraperSearchItem(url);
++		}
++
 +		mResults.push_back(result);
 +	}
 +}
 diff --git a/es-app/src/scrapers/HowLongToBeatScraper.h b/es-app/src/scrapers/HowLongToBeatScraper.h
 new file mode 100644
-index 0000000..b71304f
+index 000000000..b71304fe2
 --- /dev/null
 +++ b/es-app/src/scrapers/HowLongToBeatScraper.h
 @@ -0,0 +1,49 @@
@@ -722,7 +745,7 @@ index 0000000..b71304f
 +#endif // ES_APP_SCRAPERS_HOW_LONG_TO_BEAT_SCRAPER_H
 diff --git a/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp b/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp
 new file mode 100644
-index 0000000..aec9560
+index 000000000..aec9560a0
 --- /dev/null
 +++ b/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp
 @@ -0,0 +1,398 @@
@@ -1126,7 +1149,7 @@ index 0000000..aec9560
 +}
 diff --git a/es-app/src/scrapers/LocalLauncherMetadataScraper.h b/es-app/src/scrapers/LocalLauncherMetadataScraper.h
 new file mode 100644
-index 0000000..50535c8
+index 000000000..50535c816
 --- /dev/null
 +++ b/es-app/src/scrapers/LocalLauncherMetadataScraper.h
 @@ -0,0 +1,28 @@
@@ -1160,7 +1183,7 @@ index 0000000..50535c8
 +#endif // ES_APP_SCRAPERS_LOCAL_LAUNCHER_METADATA_SCRAPER_H
 diff --git a/es-app/src/scrapers/MixedScraper.cpp b/es-app/src/scrapers/MixedScraper.cpp
 new file mode 100644
-index 0000000..beffad5
+index 000000000..beffad518
 --- /dev/null
 +++ b/es-app/src/scrapers/MixedScraper.cpp
 @@ -0,0 +1,328 @@
@@ -1494,7 +1517,7 @@ index 0000000..beffad5
 +}
 diff --git a/es-app/src/scrapers/MixedScraper.h b/es-app/src/scrapers/MixedScraper.h
 new file mode 100644
-index 0000000..a255a00
+index 000000000..a255a0055
 --- /dev/null
 +++ b/es-app/src/scrapers/MixedScraper.h
 @@ -0,0 +1,46 @@
@@ -1546,14 +1569,15 @@ index 0000000..a255a00
 +#endif // ES_APP_SCRAPERS_MIXED_SCRAPER_H
 diff --git a/es-app/src/scrapers/PCGamingWikiScraper.cpp b/es-app/src/scrapers/PCGamingWikiScraper.cpp
 new file mode 100644
-index 0000000..a6b0709
+index 000000000..61c48290e
 --- /dev/null
 +++ b/es-app/src/scrapers/PCGamingWikiScraper.cpp
-@@ -0,0 +1,247 @@
+@@ -0,0 +1,358 @@
 +#include "scrapers/PCGamingWikiScraper.h"
 +
 +#include "FileData.h"
 +#include "Log.h"
++#include "Settings.h"
 +#include "SystemData.h"
 +#include "utils/FileSystemUtil.h"
 +#include "utils/StringUtil.h"
@@ -1579,6 +1603,32 @@ index 0000000..a6b0709
 +		});
 +	}
 +
++	// "appid=123", or a Steam link such as "steam://rungameid/123" or "steam://run/123"
++	std::string getSteamAppIdFromLine(const std::string& line)
++	{
++		std::string value;
++		if (Utils::String::startsWith(line, "appid="))
++			value = Utils::String::trim(line.substr(6));
++		else
++		{
++			for (std::string prefix : { "steam://rungameid/", "steam://run/" })
++			{
++				auto pos = line.find(prefix);
++				if (pos != std::string::npos)
++				{
++					value = line.substr(pos + prefix.size());
++					break;
++				}
++			}
++		}
++
++		size_t digits = 0;
++		while (digits < value.size() && std::isdigit(static_cast<unsigned char>(value[digits])))
++			digits++;
++
++		return value.substr(0, digits);
++	}
++
 +	std::string getSteamAppIdFromFile(FileData* game)
 +	{
 +		if (game == nullptr || Utils::String::toLower(Utils::FileSystem::getExtension(game->getPath())) != ".steam")
@@ -1592,10 +1642,7 @@ index 0000000..a6b0709
 +		while (std::getline(input, line))
 +		{
 +			line = Utils::String::trim(line);
-+			if (!Utils::String::startsWith(line, "appid="))
-+				continue;
-+
-+			auto appId = Utils::String::trim(line.substr(6));
++			auto appId = getSteamAppIdFromLine(line);
 +			if (isDigits(appId))
 +				return appId;
 +		}
@@ -1687,24 +1734,66 @@ index 0000000..a6b0709
 +
 +		return value[key].GetString();
 +	}
++
++	// Lists the files used on a page, with their download URLs
++	std::string imagesQueryForPage(const std::string& page)
++	{
++		return PCGW_API_URL + "?action=query&redirects=1&generator=images&gimlimit=50&prop=imageinfo&iiprop=url&format=json&titles=" + HttpReq::urlEncode(page);
++	}
++
++	// Covers are uploaded as "File:<Game> cover.<ext>". Series and bundle pages list the covers of
++	// every game they hold : without one named after the page, only a page with a single cover is trusted.
++	std::string findCoverUrl(const std::string& response, const std::string& page)
++	{
++		if (response.empty())
++			return "";
++
++		Document doc;
++		doc.Parse(response.c_str());
++		if (doc.HasParseError() || !doc.HasMember("query") || !doc["query"].IsObject() || !doc["query"].HasMember("pages") || !doc["query"]["pages"].IsObject())
++			return "";
++
++		auto ownCover = "file:" + Utils::String::toLower(page) + " cover.";
++
++		std::vector<std::string> covers;
++		for (auto& file : doc["query"]["pages"].GetObject())
++		{
++			auto title = Utils::String::toLower(getStringMember(file.value, "title"));
++			if (title.find(" cover.") == std::string::npos)
++				continue;
++
++			if (!file.value.HasMember("imageinfo") || !file.value["imageinfo"].IsArray() || file.value["imageinfo"].Empty())
++				continue;
++
++			auto url = getStringMember(file.value["imageinfo"][0], "url");
++			if (url.empty())
++				continue;
++
++			if (Utils::String::startsWith(title, ownCover))
++				return url;
++
++			covers.push_back(url);
++		}
++
++		return covers.size() == 1 ? covers[0] : "";
++	}
 +}
 +
 +void PCGamingWikiScraper::generateRequests(const ScraperSearchParams& params,
 +	std::queue<std::unique_ptr<ScraperRequest>>& requests,
 +	std::vector<ScraperSearchResult>& results)
 +{
-+	auto appId = getSteamAppId(params.game);
-+	if (!appId.empty())
++	// PCGamingWiki refuses Cargo queries from anonymous clients : search by name, and use the Steam App ID only without a name
++	auto cleanName = getCleanGameName(params);
++	if (!cleanName.empty())
 +	{
-+		requests.push(std::unique_ptr<ScraperRequest>(new PCGamingWikiRequest(results, params.game, cargoQueryForSteamAppId(appId), PCGamingWikiRequest::SteamAppId)));
++		requests.push(std::unique_ptr<ScraperRequest>(new PCGamingWikiRequest(results, params.game, searchQueryForName(cleanName), PCGamingWikiRequest::NameSearch)));
 +		return;
 +	}
 +
-+	auto cleanName = getCleanGameName(params);
-+	if (cleanName.empty())
-+		return;
-+
-+	requests.push(std::unique_ptr<ScraperRequest>(new PCGamingWikiRequest(results, params.game, searchQueryForName(cleanName), PCGamingWikiRequest::NameSearch)));
++	auto appId = getSteamAppId(params.game);
++	if (!appId.empty())
++		requests.push(std::unique_ptr<ScraperRequest>(new PCGamingWikiRequest(results, params.game, cargoQueryForSteamAppId(appId), PCGamingWikiRequest::SteamAppId)));
 +}
 +
 +bool PCGamingWikiScraper::isSupportedPlatform(SystemData* system)
@@ -1714,8 +1803,43 @@ index 0000000..a6b0709
 +
 +const std::set<Scraper::ScraperMediaSource>& PCGamingWikiScraper::getSupportedMedias()
 +{
-+	static std::set<ScraperMediaSource> mdds = {};
++	static std::set<ScraperMediaSource> mdds = { Box2d };
 +	return mdds;
++}
++
++// Once the pages are known, queue one request per page to find its cover
++void PCGamingWikiRequest::preProcess(const std::string& response)
++{
++	for (auto& page : getPages(response))
++		mDependencyQueue.push({ "images:" + page, imagesQueryForPage(page) });
++}
++
++std::vector<std::string> PCGamingWikiRequest::getPages(const std::string& response)
++{
++	std::vector<std::string> pages;
++
++	Document doc;
++	doc.Parse(response.c_str());
++	if (doc.HasParseError())
++		return pages;
++
++	if (mLookupMode == SteamAppId)
++	{
++		if (!doc.HasMember("cargoquery") || !doc["cargoquery"].IsArray())
++			return pages;
++
++		for (auto& item : doc["cargoquery"].GetArray())
++			if (item.IsObject() && item.HasMember("title") && item["title"].IsObject())
++				pages.push_back(getStringMember(item["title"], "Page"));
++	}
++	else if (doc.HasMember("query") && doc["query"].IsObject() && doc["query"].HasMember("search") && doc["query"]["search"].IsArray())
++	{
++		for (auto& item : doc["query"]["search"].GetArray())
++			pages.push_back(getStringMember(item, "title"));
++	}
++
++	pages.erase(std::remove(pages.begin(), pages.end(), std::string()), pages.end());
++	return pages;
 +}
 +
 +void PCGamingWikiRequest::addResult(std::vector<ScraperSearchResult>& results, const std::string& page, const std::string& pageId, const std::string& developers, const std::string& publishers)
@@ -1744,6 +1868,16 @@ index 0000000..a6b0709
 +
 +	auto pcgwDescription = getPCGamingWikiDescription(page, url, cleanedDevelopers, cleanedPublishers);
 +	result.mdl.set(MetaDataId::Desc, appendPCGamingWikiDescription(result.mdl.get(MetaDataId::Desc), pcgwDescription));
++
++	auto cover = findCoverUrl(getDependencyResponse("images:" + page), page);
++	if (!cover.empty())
++	{
++		result.urls[MetaDataId::Image] = ScraperSearchItem(cover);
++
++		auto thumbSrc = Settings::getInstance()->getString("ScrapperThumbSrc");
++		if (!thumbSrc.empty() && thumbSrc != Settings::getInstance()->getString("ScrapperImageSrc"))
++			result.urls[MetaDataId::Thumbnail] = ScraperSearchItem(cover);
++	}
 +
 +	results.push_back(result);
 +}
@@ -1799,10 +1933,10 @@ index 0000000..a6b0709
 +}
 diff --git a/es-app/src/scrapers/PCGamingWikiScraper.h b/es-app/src/scrapers/PCGamingWikiScraper.h
 new file mode 100644
-index 0000000..f62bde9
+index 000000000..522927cf6
 --- /dev/null
 +++ b/es-app/src/scrapers/PCGamingWikiScraper.h
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,51 @@
 +#pragma once
 +
 +#ifndef ES_APP_SCRAPERS_PC_GAMING_WIKI_SCRAPER_H
@@ -1843,8 +1977,10 @@ index 0000000..f62bde9
 +
 +protected:
 +	bool process(const std::string& response, std::vector<ScraperSearchResult>& results) override;
++	void preProcess(const std::string& response) override;
 +
 +private:
++	std::vector<std::string> getPages(const std::string& response);
 +	void addResult(std::vector<ScraperSearchResult>& results, const std::string& page, const std::string& pageId, const std::string& developers, const std::string& publishers);
 +
 +	FileData* mGame;
@@ -1854,14 +1990,15 @@ index 0000000..f62bde9
 +#endif // ES_APP_SCRAPERS_PC_GAMING_WIKI_SCRAPER_H
 diff --git a/es-app/src/scrapers/ProtonDBScraper.cpp b/es-app/src/scrapers/ProtonDBScraper.cpp
 new file mode 100644
-index 0000000..091ea60
+index 000000000..55f6fa1c4
 --- /dev/null
 +++ b/es-app/src/scrapers/ProtonDBScraper.cpp
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,177 @@
 +#include "scrapers/ProtonDBScraper.h"
 +
 +#include "FileData.h"
 +#include "Log.h"
++#include "Settings.h"
 +#include "SystemData.h"
 +#include "utils/FileSystemUtil.h"
 +#include "utils/StringUtil.h"
@@ -1878,12 +2015,40 @@ index 0000000..091ea60
 +{
 +	const std::string PROTONDB_SUMMARY_URL = "https://www.protondb.com/api/v1/reports/summaries/";
 +	const std::string PROTONDB_APP_URL = "https://www.protondb.com/app/";
++	// ProtonDB has no images : use the Steam store artwork of the same App ID
++	const std::string STEAM_APP_IMAGES_URL = "https://cdn.cloudflare.steamstatic.com/steam/apps/";
 +
 +	bool isDigits(const std::string& value)
 +	{
 +		return !value.empty() && std::all_of(value.cbegin(), value.cend(), [](char c) {
 +			return std::isdigit(static_cast<unsigned char>(c));
 +		});
++	}
++
++	// "appid=123", or a Steam link such as "steam://rungameid/123" or "steam://run/123"
++	std::string getSteamAppIdFromLine(const std::string& line)
++	{
++		std::string value;
++		if (Utils::String::startsWith(line, "appid="))
++			value = Utils::String::trim(line.substr(6));
++		else
++		{
++			for (std::string prefix : { "steam://rungameid/", "steam://run/" })
++			{
++				auto pos = line.find(prefix);
++				if (pos != std::string::npos)
++				{
++					value = line.substr(pos + prefix.size());
++					break;
++				}
++			}
++		}
++
++		size_t digits = 0;
++		while (digits < value.size() && std::isdigit(static_cast<unsigned char>(value[digits])))
++			digits++;
++
++		return value.substr(0, digits);
 +	}
 +
 +	std::string getSteamAppIdFromFile(FileData* game)
@@ -1899,10 +2064,7 @@ index 0000000..091ea60
 +		while (std::getline(input, line))
 +		{
 +			line = Utils::String::trim(line);
-+			if (!Utils::String::startsWith(line, "appid="))
-+				continue;
-+
-+			auto appId = Utils::String::trim(line.substr(6));
++			auto appId = getSteamAppIdFromLine(line);
 +			if (isDigits(appId))
 +				return appId;
 +		}
@@ -1949,7 +2111,7 @@ index 0000000..091ea60
 +
 +const std::set<Scraper::ScraperMediaSource>& ProtonDBScraper::getSupportedMedias()
 +{
-+	static std::set<ScraperMediaSource> mdds = {};
++	static std::set<ScraperMediaSource> mdds = { Box2d, Marquee, Wheel, FanArt };
 +	return mdds;
 +}
 +
@@ -1992,12 +2154,26 @@ index 0000000..091ea60
 +	if (doc.HasMember("total") && doc["total"].IsInt())
 +		result.mdl.set(MetaDataId::ProtonDBTotal, std::to_string(doc["total"].GetInt()));
 +
++	// Missing artwork is a 404, which the image download ignores
++	auto images = STEAM_APP_IMAGES_URL + mAppId + "/";
++	result.urls[MetaDataId::Image] = ScraperSearchItem(images + "library_600x900.jpg");
++
++	auto thumbSrc = Settings::getInstance()->getString("ScrapperThumbSrc");
++	if (!thumbSrc.empty() && thumbSrc != Settings::getInstance()->getString("ScrapperImageSrc"))
++		result.urls[MetaDataId::Thumbnail] = ScraperSearchItem(images + "header.jpg");
++
++	if (!Settings::getInstance()->getString("ScrapperLogoSrc").empty())
++		result.urls[MetaDataId::Marquee] = ScraperSearchItem(images + "logo.png");
++
++	if (Settings::getInstance()->getBool("ScrapeFanart"))
++		result.urls[MetaDataId::FanArt] = ScraperSearchItem(images + "library_hero.jpg");
++
 +	results.push_back(result);
 +	return true;
 +}
 diff --git a/es-app/src/scrapers/ProtonDBScraper.h b/es-app/src/scrapers/ProtonDBScraper.h
 new file mode 100644
-index 0000000..50980f5
+index 000000000..ed543f4e6
 --- /dev/null
 +++ b/es-app/src/scrapers/ProtonDBScraper.h
 @@ -0,0 +1,41 @@
@@ -2043,7 +2219,7 @@ index 0000000..50980f5
 +
 +#endif // ES_APP_SCRAPERS_PROTON_DB_SCRAPER_H
 diff --git a/es-app/src/scrapers/Scraper.cpp b/es-app/src/scrapers/Scraper.cpp
-index 0cab7c0..fdabeb5 100644
+index 9c8fae35d..a8ca48af1 100644
 --- a/es-app/src/scrapers/Scraper.cpp
 +++ b/es-app/src/scrapers/Scraper.cpp
 @@ -4,6 +4,12 @@
@@ -2137,7 +2313,7 @@ index 0cab7c0..fdabeb5 100644
  	return list;
  }
 diff --git a/es-app/src/scrapers/Scraper.h b/es-app/src/scrapers/Scraper.h
-index 77ccc61..3c8e559 100644
+index 4028aa42a..9975f7420 100644
 --- a/es-app/src/scrapers/Scraper.h
 +++ b/es-app/src/scrapers/Scraper.h
 @@ -56,6 +56,7 @@ struct ScraperSearchResult
@@ -2148,7 +2324,7 @@ index 77ccc61..3c8e559 100644
  
  	std::map<MetaDataId, ScraperSearchItem> urls;
  
-@@ -255,7 +256,7 @@ public:
+@@ -256,7 +257,7 @@ public:
  	static int getScraperIndex(const std::string& name);
  	static std::string getScraperNameFromIndex(int index);
  
@@ -2159,10 +2335,10 @@ index 77ccc61..3c8e559 100644
  	//About the same as "~/.emulationstation/downloaded_images/[system_name]/[game_name].[url's extension]".
 diff --git a/es-app/src/scrapers/SteamGridDBScraper.cpp b/es-app/src/scrapers/SteamGridDBScraper.cpp
 new file mode 100644
-index 0000000..187d8bc
+index 000000000..cb8b29d86
 --- /dev/null
 +++ b/es-app/src/scrapers/SteamGridDBScraper.cpp
-@@ -0,0 +1,363 @@
+@@ -0,0 +1,386 @@
 +#include "scrapers/SteamGridDBScraper.h"
 +
 +#include "FileData.h"
@@ -2261,6 +2437,32 @@ index 0000000..187d8bc
 +		return options;
 +	}
 +
++	// "appid=123", or a Steam link such as "steam://rungameid/123" or "steam://run/123"
++	std::string getSteamAppIdFromLine(const std::string& line)
++	{
++		std::string value;
++		if (Utils::String::startsWith(line, "appid="))
++			value = Utils::String::trim(line.substr(6));
++		else
++		{
++			for (std::string prefix : { "steam://rungameid/", "steam://run/" })
++			{
++				auto pos = line.find(prefix);
++				if (pos != std::string::npos)
++				{
++					value = line.substr(pos + prefix.size());
++					break;
++				}
++			}
++		}
++
++		size_t digits = 0;
++		while (digits < value.size() && std::isdigit(static_cast<unsigned char>(value[digits])))
++			digits++;
++
++		return value.substr(0, digits);
++	}
++
 +	std::string getSteamAppId(FileData* game)
 +	{
 +		if (game == nullptr || Utils::FileSystem::getExtension(game->getPath()) != ".steam")
@@ -2274,10 +2476,7 @@ index 0000000..187d8bc
 +		while (std::getline(input, line))
 +		{
 +			line = Utils::String::trim(line);
-+			if (!Utils::String::startsWith(line, "appid="))
-+				continue;
-+
-+			auto appid = Utils::String::trim(line.substr(6));
++			auto appid = getSteamAppIdFromLine(line);
 +			if (!appid.empty() && std::all_of(appid.cbegin(), appid.cend(), [](char c) { return std::isdigit(static_cast<unsigned char>(c)); }))
 +				return appid;
 +		}
@@ -2528,7 +2727,7 @@ index 0000000..187d8bc
 +}
 diff --git a/es-app/src/scrapers/SteamGridDBScraper.h b/es-app/src/scrapers/SteamGridDBScraper.h
 new file mode 100644
-index 0000000..edc5207
+index 000000000..ffc5d73b8
 --- /dev/null
 +++ b/es-app/src/scrapers/SteamGridDBScraper.h
 @@ -0,0 +1,61 @@
@@ -2594,7 +2793,7 @@ index 0000000..edc5207
 +
 +#endif // ES_APP_SCRAPERS_STEAM_GRID_DB_SCRAPER_H
 diff --git a/es-app/src/views/gamelist/DetailedContainer.cpp b/es-app/src/views/gamelist/DetailedContainer.cpp
-index 76ba6b2..9c262b7 100644
+index 76ba6b27a..9c262b777 100644
 --- a/es-app/src/views/gamelist/DetailedContainer.cpp
 +++ b/es-app/src/views/gamelist/DetailedContainer.cpp
 @@ -23,6 +23,79 @@
@@ -2834,7 +3033,7 @@ index 76ba6b2..9c262b7 100644
  		else if (file->getType() == FOLDER)
  			updateDetailsForFolder((FolderData*)file);
 diff --git a/es-app/src/views/gamelist/DetailedContainer.h b/es-app/src/views/gamelist/DetailedContainer.h
-index 2bc6486..b216951 100644
+index 2bc648659..b21695168 100644
 --- a/es-app/src/views/gamelist/DetailedContainer.h
 +++ b/es-app/src/views/gamelist/DetailedContainer.h
 @@ -60,6 +60,7 @@ public:

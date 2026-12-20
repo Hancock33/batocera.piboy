@@ -20,10 +20,10 @@ index 23ea1f177..88a239e95 100644
      # Views
 diff --git a/es-app/src/scrapers/LaunchBoxScraper.cpp b/es-app/src/scrapers/LaunchBoxScraper.cpp
 new file mode 100644
-index 000000000..8c94c19b0
+index 000000000..a9ebdccb5
 --- /dev/null
 +++ b/es-app/src/scrapers/LaunchBoxScraper.cpp
-@@ -0,0 +1,864 @@
+@@ -0,0 +1,966 @@
 +#include "scrapers/LaunchBoxScraper.h"
 +
 +#include "FileData.h"
@@ -56,6 +56,7 @@ index 000000000..8c94c19b0
 +	const std::string LAUNCHBOX_IMAGES_URL = "https://images.launchbox-app.com/";
 +	const int LAUNCHBOX_REFRESH_DAYS = 30;
 +	const int LAUNCHBOX_INDEX_VERSION = 1;
++	const int LAUNCHBOX_CACHE_VERSION = 1;
 +
 +	// Platform names used in the LaunchBox Games Database
 +	const std::map<PlatformId, std::string> launchbox_platform_map
@@ -609,6 +610,9 @@ index 000000000..8c94c19b0
 +			Utils::FileSystem::removeFile(zipFile);
 +			Utils::FileSystem::writeAllText(mPath + "/index.version", std::to_string(LAUNCHBOX_INDEX_VERSION));
 +
++			// Platform caches were built from the old index
++			Utils::FileSystem::deleteDirectoryFiles(mPath + "/platforms");
++
 +			mPlatforms.clear();
 +			mIndexChecked = true;
 +
@@ -623,6 +627,18 @@ index 000000000..8c94c19b0
 +				return it->second;
 +
 +			auto& games = mPlatforms[platform];
++
++			// The whole index is large : after the first search, each platform is read from its own small file
++			auto cacheFile = getPlatformCacheFile(platform);
++			if (Utils::FileSystem::exists(cacheFile, false) && loadPlatformCache(cacheFile, games))
++			{
++				LOG(LogDebug) << "LaunchBox : " << games.byId.size() << " games loaded for " << platform << " from cache";
++				return games;
++			}
++
++			games.byId.clear();
++			games.byName.clear();
++
 +			std::string line;
 +
 +			std::ifstream gamesFile(mPath + "/games.tsv", std::ios::binary);
@@ -672,8 +688,94 @@ index 000000000..8c94c19b0
 +					game->second.images.push_back({ cols[1], cols[2], cols[3] });
 +			}
 +
++			savePlatformCache(cacheFile, games);
++
 +			LOG(LogDebug) << "LaunchBox : " << games.byId.size() << " games loaded for " << platform;
 +			return games;
++		}
++
++		std::string getPlatformCacheFile(const std::string& platform)
++		{
++			std::string name;
++			for (auto c : platform)
++				name += std::isalnum(static_cast<unsigned char>(c)) ? c : '_';
++
++			return mPath + "/platforms/" + name + ".tsv";
++		}
++
++		// Cache lines : "G" game, "K" search key, "I" image. The first line holds the cache format version.
++		bool loadPlatformCache(const std::string& cacheFile, PlatformGames& games)
++		{
++			std::ifstream input(cacheFile, std::ios::binary);
++			std::string line;
++
++			if (!std::getline(input, line) || line != "V\t" + std::to_string(LAUNCHBOX_CACHE_VERSION))
++				return false;
++
++			while (std::getline(input, line))
++			{
++				auto cols = splitTabs(line);
++				if (cols[0] == "G" && cols.size() >= 13)
++				{
++					LaunchBoxGame game;
++					game.id = cols[1];
++					game.name = unescapeField(cols[2]);
++					game.releaseDate = cols[3];
++					game.releaseYear = cols[4];
++					game.developer = unescapeField(cols[5]);
++					game.publisher = unescapeField(cols[6]);
++					game.genres = unescapeField(cols[7]);
++					game.players = cols[8];
++					game.rating = cols[9];
++					game.video = cols[10];
++					game.overview = unescapeField(cols[11]);
++					games.byId[game.id] = game;
++				}
++				else if (cols[0] == "K" && cols.size() >= 3)
++					games.byName.insert(std::make_pair(cols[1], cols[2]));
++				else if (cols[0] == "I" && cols.size() >= 5)
++				{
++					auto game = games.byId.find(cols[1]);
++					if (game != games.byId.cend())
++						game->second.images.push_back({ cols[2], cols[3], cols[4] });
++				}
++			}
++
++			return !games.byId.empty();
++		}
++
++		void savePlatformCache(const std::string& cacheFile, const PlatformGames& games)
++		{
++			if (games.byId.empty())
++				return;
++
++			Utils::FileSystem::createDirectory(mPath + "/platforms");
++
++			auto tmpFile = cacheFile + ".tmp";
++			{
++				std::ofstream output(tmpFile, std::ios::binary);
++				if (!output.is_open())
++					return;
++
++				output << "V\t" << LAUNCHBOX_CACHE_VERSION << '\n';
++
++				for (auto& item : games.byId)
++				{
++					auto& game = item.second;
++					output << "G\t" << game.id << '\t' << escapeField(game.name) << '\t' << game.releaseDate << '\t' << game.releaseYear << '\t'
++						<< escapeField(game.developer) << '\t' << escapeField(game.publisher) << '\t' << escapeField(game.genres) << '\t'
++						<< game.players << '\t' << game.rating << '\t' << game.video << '\t' << escapeField(game.overview) << "\t\n";
++				}
++
++				for (auto& item : games.byName)
++					output << "K\t" << item.first << '\t' << item.second << '\n';
++
++				for (auto& item : games.byId)
++					for (auto& image : item.second.images)
++						output << "I\t" << item.first << '\t' << image.type << '\t' << image.region << '\t' << image.fileName << '\n';
++			}
++
++			Utils::FileSystem::renameFile(tmpFile, cacheFile);
 +		}
 +
 +		std::mutex mLock;
