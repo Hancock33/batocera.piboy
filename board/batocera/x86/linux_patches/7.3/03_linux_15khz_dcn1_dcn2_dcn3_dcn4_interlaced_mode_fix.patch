@@ -1,8 +1,8 @@
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 321d749343be..841d8f2be2a6 100644
+index d2a27a6dd8f6..d9ab67d09c4e 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -932,6 +932,8 @@ STATIC_IFN_KUNIT void fill_stream_properties_from_drm_display_mode(
+@@ -935,6 +935,8 @@ STATIC_IFN_KUNIT void fill_stream_properties_from_drm_display_mode(
  			timing_out->flags.HSYNC_POSITIVE_POLARITY = 1;
  		if (mode_in->flags & DRM_MODE_FLAG_PVSYNC)
  			timing_out->flags.VSYNC_POSITIVE_POLARITY = 1;
@@ -11,7 +11,7 @@ index 321d749343be..841d8f2be2a6 100644
  	}
  
  	if (stream->signal == SIGNAL_TYPE_HDMI_TYPE_A ||
-@@ -1579,6 +1581,8 @@ create_stream_for_sink(struct drm_connector *connector,
+@@ -1584,6 +1586,8 @@ create_stream_for_sink(struct drm_connector *connector,
  
  	if (recalculate_timing)
  		drm_mode_set_crtcinfo(&saved_mode, 0);
@@ -20,7 +20,7 @@ index 321d749343be..841d8f2be2a6 100644
  
  	/*
  	 * If scaling is enabled and refresh rate didn't change
-@@ -2521,8 +2525,7 @@ enum drm_mode_status amdgpu_dm_connector_mode_valid(struct drm_connector *connec
+@@ -2526,8 +2530,7 @@ enum drm_mode_status amdgpu_dm_connector_mode_valid(struct drm_connector *connec
  	 */
  	struct amdgpu_dm_connector *aconnector = to_amdgpu_dm_connector(connector);
  
@@ -30,7 +30,7 @@ index 321d749343be..841d8f2be2a6 100644
  		return result;
  
  	/*
-@@ -3238,7 +3241,7 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
+@@ -3243,7 +3246,7 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
  	aconnector->connector_id = link_index;
  	aconnector->bl_idx = -1;
  	aconnector->dc_link = link;
@@ -54,10 +54,10 @@ index 5c00ef423968..bd750081b870 100644
  		if (v->underscan_output[k] == 1.0f) {
  			v->h_ratio[k] = v->h_ratio[k] * v->under_scan_factor;
 diff --git a/drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c b/drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c
-index 2ad4a2635683..cd45cc222ad6 100644
+index 067ac6f24273..a533bf9cf7ce 100644
 --- a/drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c
 +++ b/drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c
-@@ -446,6 +446,7 @@ static void pipe_ctx_to_e2e_pipe_params (
+@@ -447,6 +447,7 @@ static void pipe_ctx_to_e2e_pipe_params (
  	input->dest.vupdate_offset = pipe->pipe_dlg_param.vupdate_offset;
  	input->dest.vupdate_offset = pipe->pipe_dlg_param.vupdate_offset;
  	input->dest.vupdate_width = pipe->pipe_dlg_param.vupdate_width;
@@ -65,7 +65,7 @@ index 2ad4a2635683..cd45cc222ad6 100644
  
  }
  
-@@ -903,7 +904,7 @@ bool dcn_validate_bandwidth(
+@@ -904,7 +905,7 @@ bool dcn_validate_bandwidth(
  			continue;
  
  		v->underscan_output[input_idx] = false; /* taken care of in recout already*/

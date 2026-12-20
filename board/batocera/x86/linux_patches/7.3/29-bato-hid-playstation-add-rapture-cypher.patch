@@ -1,23 +1,20 @@
-From: Daniel Martin <dmanlfc@gmail.com>
-Subject: [PATCH] HID: playstation: add Rapture CYPHER
-
-The Rapture CYPHER 2.4 GHz dongle in PS4 mode reports HORI 0f0d:0162
-and speaks the DualShock 4 protocol. Without an entry hid-generic
-binds it, losing rumble, motion sensors and the touchpad.
-
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 2d6ab791f849..ae54e4404334 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -693,4 +693,5 @@
+@@ -702,6 +702,7 @@
+ 
  #define USB_VENDOR_ID_HORI			0x0f0d
  #define USB_DEVICE_ID_HORI_WIRELESS_SWITCH_PAD	0x00f6
 +#define USB_DEVICE_ID_HORI_RAPTURE_CYPHER	0x0162
  
  #define USB_VENDOR_ID_HP		0x03f0
+ #define USB_PRODUCT_ID_HP_HYPERX_QUADCAST_2			0x07b4
 diff --git a/drivers/hid/hid-playstation.c b/drivers/hid/hid-playstation.c
+index e049b27ae358..2ec194886239 100644
 --- a/drivers/hid/hid-playstation.c
 +++ b/drivers/hid/hid-playstation.c
-@@ -2946,6 +2946,8 @@
+@@ -2958,6 +2958,8 @@ static const struct hid_device_id ps_devices[] = {
  		.driver_data = PS_TYPE_PS4_DUALSHOCK4 },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_SONY, USB_DEVICE_ID_SONY_PS4_CONTROLLER_DONGLE),
  		.driver_data = PS_TYPE_PS4_DUALSHOCK4 },
