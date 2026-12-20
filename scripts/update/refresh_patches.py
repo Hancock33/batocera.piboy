@@ -167,7 +167,14 @@ def main() -> None:
                 continue
             tree = Path(work) / rel.replace('/', '_')
             tree.mkdir(parents=True)
-            patches = sorted(d.glob('*.patch'))
+            patches = []
+            for p in sorted(d.glob('*.patch')):
+                if not p.is_symlink():
+                    patches.append(p)
+                elif not p.exists():
+                    print(f'BROKEN    {p.relative_to(args.root).as_posix()}: dangling link to {os.readlink(p)}')
+            if not patches:
+                continue
             prepare(tree, source, patches)
             for p in patches:
                 res = refresh(p, tree)
