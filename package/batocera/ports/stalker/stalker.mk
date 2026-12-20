@@ -3,8 +3,8 @@
 # stalker
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-STALKER_VERSION = 6ed63c076168a0763c57822ff9ed9982554be636
+# Version: Commits on Dec 20, 2026
+STALKER_VERSION = 2a8e51405682f9aae63c184a8174b6862ef8ef5d
 STALKER_BRANCH = dev
 STALKER_SITE = https://github.com/OpenXRay/xray-16.git
 STALKER_SITE_METHOD = git

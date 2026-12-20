@@ -3,8 +3,8 @@
 # libretro-genesisplusgx
 #
 ################################################################################
-# Version: Commits on Nov 11, 2026
-LIBRETRO_GENESISPLUSGX_VERSION = 2499cd3e3d1d8b7d0130d8b2825adb4cc608b2c0
+# Version: Commits on Dec 20, 2026
+LIBRETRO_GENESISPLUSGX_VERSION = 6f6d34f43e4bb691588361f99f0733b78424c698
 LIBRETRO_GENESISPLUSGX_SITE = $(call github,ekeeke,Genesis-Plus-GX,$(LIBRETRO_GENESISPLUSGX_VERSION))
 LIBRETRO_GENESISPLUSGX_LICENSE = Non-commercial
 LIBRETRO_GENESISPLUSGX_EMULATOR_INFO = genesisplusgx.libretro.core.yml
