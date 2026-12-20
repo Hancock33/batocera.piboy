@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 20, 2026
-LIBRETRO_GEARSYSTEM_VERSION = 3299a0c3898bef0ce7bbf177ee081c8427a665c1
+LIBRETRO_GEARSYSTEM_VERSION = 68274737200a1a1af361c74a433731edc3bd6dad
 LIBRETRO_GEARSYSTEM_SITE = $(call github,drhelius,Gearsystem,$(LIBRETRO_GEARSYSTEM_VERSION))
 LIBRETRO_GEARSYSTEM_LICENSE = GPL-3.0
 LIBRETRO_GEARSYSTEM_EMULATOR_INFO = gearsystem.libretro.core.yml
