@@ -7,7 +7,7 @@ add it to the ROM paths, and accept the file names batocera-systems checks
 diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
 --- a/libretro/libretro.cpp
 +++ b/libretro/libretro.cpp
-@@ -1802,14 +1802,14 @@ static bool find_kickstart_in_system_dir(const char* model, char* out, size_t ou
+@@ -1821,14 +1821,14 @@ static bool find_kickstart_in_system_dir(const char* model, char* out, size_t ou
  		"kick20.rom",
  		"kick31.rom"
  	};
@@ -27,7 +27,7 @@ diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
  
  	const char** candidates = candidates_generic;
  	size_t count = sizeof(candidates_generic) / sizeof(candidates_generic[0]);
-@@ -1842,12 +1842,16 @@ static bool find_kickstart_in_system_dir(const char* model, char* out, size_t ou
+@@ -1861,12 +1861,16 @@ static bool find_kickstart_in_system_dir(const char* model, char* out, size_t ou
  		}
  	}
  
@@ -50,7 +50,7 @@ diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
  		}
  	}
  
-@@ -1866,9 +1870,9 @@ static bool find_ext_rom_in_system_dir(const char* model, char* out, size_t out_
+@@ -1885,9 +1889,9 @@ static bool find_ext_rom_in_system_dir(const char* model, char* out, size_t out_
  	const std::string base = model_base_name(model);
  
  	// CD32 extended ROM candidates
@@ -62,7 +62,7 @@ diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
  
  	const char** candidates = nullptr;
  	size_t count = 0;
-@@ -1884,12 +1888,15 @@ static bool find_ext_rom_in_system_dir(const char* model, char* out, size_t out_
+@@ -1903,12 +1907,15 @@ static bool find_ext_rom_in_system_dir(const char* model, char* out, size_t out_
  	if (!candidates)
  		return false;
  
@@ -84,7 +84,7 @@ diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
  		}
  	}
  
-@@ -4573,6 +4580,12 @@ static void core_entry(void)
+@@ -4619,6 +4626,12 @@ static void core_entry(void)
  		push_rom_path(primary_rom_path);
  		if (rom_path_value != primary_rom_path)
  			push_rom_path(rom_path_value);

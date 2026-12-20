@@ -1,8 +1,8 @@
 diff --git a/cmake/StandardProjectSettings.cmake b/cmake/StandardProjectSettings.cmake
-index eff28a67..efdf6ea2 100644
+index 806e8e3..c1ae0f1 100644
 --- a/cmake/StandardProjectSettings.cmake
 +++ b/cmake/StandardProjectSettings.cmake
-@@ -116,7 +116,7 @@ if(NOT MSVC)
+@@ -119,7 +119,7 @@ if(NOT MSVC)
  
          # lld (FreeBSD's linker) rejects --sort-common=descending
          if(CMAKE_SYSTEM_NAME STREQUAL "Linux")

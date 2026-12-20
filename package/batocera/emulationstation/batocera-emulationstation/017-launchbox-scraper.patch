@@ -1,5 +1,5 @@
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
-index 23ea1f177..88a239e95 100644
+index 23ea1f1..88a239e 100644
 --- a/es-app/CMakeLists.txt
 +++ b/es-app/CMakeLists.txt
 @@ -142,6 +142,7 @@ set(ES_HEADERS
@@ -20,7 +20,7 @@ index 23ea1f177..88a239e95 100644
      # Views
 diff --git a/es-app/src/scrapers/LaunchBoxScraper.cpp b/es-app/src/scrapers/LaunchBoxScraper.cpp
 new file mode 100644
-index 000000000..a9ebdccb5
+index 0000000..a9ebdcc
 --- /dev/null
 +++ b/es-app/src/scrapers/LaunchBoxScraper.cpp
 @@ -0,0 +1,966 @@
@@ -992,7 +992,7 @@ index 000000000..a9ebdccb5
 +}
 diff --git a/es-app/src/scrapers/LaunchBoxScraper.h b/es-app/src/scrapers/LaunchBoxScraper.h
 new file mode 100644
-index 000000000..9f2210b58
+index 0000000..9f2210b
 --- /dev/null
 +++ b/es-app/src/scrapers/LaunchBoxScraper.h
 @@ -0,0 +1,50 @@
@@ -1047,7 +1047,7 @@ index 000000000..9f2210b58
 +
 +#endif // ES_APP_SCRAPERS_LAUNCHBOX_SCRAPER_H
 diff --git a/es-app/src/scrapers/Scraper.cpp b/es-app/src/scrapers/Scraper.cpp
-index 83e7cca8d..74a789207 100644
+index e94c1ca..54ac24f 100644
 --- a/es-app/src/scrapers/Scraper.cpp
 +++ b/es-app/src/scrapers/Scraper.cpp
 @@ -11,6 +11,7 @@
@@ -1058,7 +1058,7 @@ index 83e7cca8d..74a789207 100644
  #include "Log.h"
  #include "Settings.h"
  #include "SystemData.h"
-@@ -64,6 +65,7 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
+@@ -65,6 +66,7 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
  	{ "LocalLaunchers", new LocalLauncherMetadataScraper() },
  	{ "SteamGridDB", new SteamGridDBScraper() },
  	{ "LibretroThumbnails", new LibretroThumbnailsScraper() },

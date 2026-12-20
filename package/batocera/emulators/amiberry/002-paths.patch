@@ -1,8 +1,8 @@
 diff --git a/src/osdep/amiberry.cpp b/src/osdep/amiberry.cpp
-index 2b8b028..15c6d64 100644
+index 4301a6b..a5bc196 100644
 --- a/src/osdep/amiberry.cpp
 +++ b/src/osdep/amiberry.cpp
-@@ -8584,12 +8584,14 @@ static std::string get_xdg_home(const char *var, const std::string& suffix)
+@@ -8846,12 +8846,14 @@ static std::string get_xdg_home(const char *var, const std::string& suffix)
  
  static std::string get_xdg_data_home()
  {

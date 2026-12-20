@@ -1,7 +1,7 @@
 diff --git a/StuntCarRacer.cpp b/StuntCarRacer.cpp
 --- a/StuntCarRacer.cpp
 +++ b/StuntCarRacer.cpp
-@@ -1515,11 +1515,7 @@ static void HandleTrackMenu( CDXUTTextHelper &txtHelper )
+@@ -1514,11 +1514,7 @@ static void HandleTrackMenu( CDXUTTextHelper &txtHelper )
  			keyPress = '\0';
  		return;
  		}
@@ -14,7 +14,7 @@ diff --git a/StuntCarRacer.cpp b/StuntCarRacer.cpp
  
  	if ((keyPress >= firstMenuOption) && (keyPress <= lastMenuOption))
  		{
-@@ -1558,20 +1554,11 @@ static void HandleTrackPreview( CDXUTTextHelper &txtHelper )
+@@ -1557,20 +1553,11 @@ static void HandleTrackPreview( CDXUTTextHelper &txtHelper )
  	float textScale = GetTextScale();
  	DrawMenuRows( txtHelper, static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(15*8*textScale), static_cast<int>(15*textScale), 0 );
  	txtHelper.SetInsertionPos( static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-15*9*textScale) );

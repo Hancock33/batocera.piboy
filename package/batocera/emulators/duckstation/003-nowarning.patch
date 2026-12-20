@@ -1,10 +1,10 @@
 diff --git a/src/core/system.cpp b/src/core/system.cpp
-index fc49de6..ae0e3e1 100644
+index a1af910..acfabf1 100644
 --- a/src/core/system.cpp
 +++ b/src/core/system.cpp
-@@ -5847,13 +5847,6 @@ void System::WarnAboutUnsafeSettings()
-     if (g_settings.cpu_execution_mode == CPUExecutionMode::CachedInterpreter)
-       append(TRANSLATE_SV("System", "Cached interpreter is being used, this may be incompatible with some games."));
+@@ -5852,13 +5852,6 @@ void System::WarnAboutUnsafeSettings()
+     if (g_settings.spu_immediate_key_on_off)
+       append(TRANSLATE_SV("System", "SPU immediate key on/off is enabled. This may break sound in some games."));
  
 -    // Always display TC warning.
 -    if (g_settings.gpu_texture_cache)

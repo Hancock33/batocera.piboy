@@ -1,8 +1,8 @@
 diff --git a/tasks/task_autodetect.c b/tasks/task_autodetect.c
-index 55a68ea711..fd2184e253 100644
+index e593557..6ed385e 100644
 --- a/tasks/task_autodetect.c
 +++ b/tasks/task_autodetect.c
-@@ -1615,6 +1615,8 @@ static void input_autoconfigure_connect_handler(retro_task_t *task)
+@@ -1614,6 +1614,8 @@ static void input_autoconfigure_connect_handler(retro_task_t *task)
        task_set_flags(task, RETRO_TASK_FLG_FINISHED, true);
        return;
     }
@@ -11,7 +11,7 @@ index 55a68ea711..fd2184e253 100644
  
     /* Annoyingly, we have to scan all the autoconfig
      * files (and in-built configs) in a single shot
-@@ -1776,6 +1778,7 @@ static void input_autoconfigure_connect_handler(retro_task_t *task)
+@@ -1753,6 +1755,7 @@ static void input_autoconfigure_connect_handler(retro_task_t *task)
        RARCH_LOG("[Autoconf] %s.\n", task_title);
     }
  

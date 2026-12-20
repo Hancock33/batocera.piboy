@@ -1,7 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -760,8 +760,10 @@ if(NOT TRANSLATIONS_ONLY)
+@@ -754,8 +754,10 @@ if(NOT TRANSLATIONS_ONLY)
      endif()
  endif()
  

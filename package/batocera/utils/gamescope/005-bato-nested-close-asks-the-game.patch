@@ -32,7 +32,7 @@
  struct ignore {
  	struct ignore	*next;
  	unsigned long	sequence;
-@@ -11074,6 +11088,30 @@ steamcompmgr_main(int argc, char **argv)
+@@ -11327,6 +11341,30 @@ steamcompmgr_main(int argc, char **argv)
  		}
  #endif
  

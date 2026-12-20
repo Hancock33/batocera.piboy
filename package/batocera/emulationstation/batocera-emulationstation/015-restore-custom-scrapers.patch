@@ -1,5 +1,5 @@
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
-index 6623c0941..a16449415 100644
+index 6623c09..a164494 100644
 --- a/es-app/CMakeLists.txt
 +++ b/es-app/CMakeLists.txt
 @@ -135,6 +135,12 @@ set(ES_HEADERS
@@ -29,7 +29,7 @@ index 6623c0941..a16449415 100644
  
      # Views
 diff --git a/es-app/src/FileData.cpp b/es-app/src/FileData.cpp
-index 58a5ddfea..caa52c6d5 100644
+index 58a5ddf..caa52c6 100644
 --- a/es-app/src/FileData.cpp
 +++ b/es-app/src/FileData.cpp
 @@ -46,6 +46,99 @@
@@ -155,7 +155,7 @@ index 58a5ddfea..caa52c6d5 100644
  	{ "fullName",			[](FileData* file) { return GameNameFormatter(file->getSystem()).getDisplayName(file); } },
  	{ "fullNameNoFavorite",	[](FileData* file) { return GameNameFormatter(file->getSystem()).getDisplayName(file, false, false); } },
 diff --git a/es-app/src/MetaData.cpp b/es-app/src/MetaData.cpp
-index 67c06e654..1b0cdca71 100644
+index 67c06e6..1b0cdca 100644
 --- a/es-app/src/MetaData.cpp
 +++ b/es-app/src/MetaData.cpp
 @@ -22,7 +22,12 @@ static std::map<std::string, int> KnowScrapersIds =
@@ -244,7 +244,7 @@ index 67c06e654..1b0cdca71 100644
  			continue;		
  
 diff --git a/es-app/src/MetaData.h b/es-app/src/MetaData.h
-index 056f827c9..1200f8260 100644
+index 056f827..1200f82 100644
 --- a/es-app/src/MetaData.h
 +++ b/es-app/src/MetaData.h
 @@ -78,6 +78,36 @@ enum MetaDataId
@@ -285,7 +285,7 @@ index 056f827c9..1200f8260 100644
  	// Important : Control value
  	MetaDataIdCount
 diff --git a/es-app/src/components/ScraperSearchComponent.cpp b/es-app/src/components/ScraperSearchComponent.cpp
-index fcb742853..b781812ac 100644
+index 72f5caf..813d212 100644
 --- a/es-app/src/components/ScraperSearchComponent.cpp
 +++ b/es-app/src/components/ScraperSearchComponent.cpp
 @@ -18,6 +18,14 @@
@@ -332,7 +332,7 @@ index fcb742853..b781812ac 100644
  
  		mResultThumbnail->setImage("");
 diff --git a/es-app/src/guis/GuiScraperStart.cpp b/es-app/src/guis/GuiScraperStart.cpp
-index 2419050a1..21dd73dea 100644
+index 2419050..21dd73d 100644
 --- a/es-app/src/guis/GuiScraperStart.cpp
 +++ b/es-app/src/guis/GuiScraperStart.cpp
 @@ -84,10 +84,11 @@ void GuiScraperStart::loadScrapPage()
@@ -382,7 +382,7 @@ index 2419050a1..21dd73dea 100644
  void GuiScraperStart::pressedStart()
 diff --git a/es-app/src/scrapers/HowLongToBeatScraper.cpp b/es-app/src/scrapers/HowLongToBeatScraper.cpp
 new file mode 100644
-index 000000000..9c7a50b1b
+index 0000000..9c7a50b
 --- /dev/null
 +++ b/es-app/src/scrapers/HowLongToBeatScraper.cpp
 @@ -0,0 +1,302 @@
@@ -690,7 +690,7 @@ index 000000000..9c7a50b1b
 +}
 diff --git a/es-app/src/scrapers/HowLongToBeatScraper.h b/es-app/src/scrapers/HowLongToBeatScraper.h
 new file mode 100644
-index 000000000..b71304fe2
+index 0000000..b71304f
 --- /dev/null
 +++ b/es-app/src/scrapers/HowLongToBeatScraper.h
 @@ -0,0 +1,49 @@
@@ -745,7 +745,7 @@ index 000000000..b71304fe2
 +#endif // ES_APP_SCRAPERS_HOW_LONG_TO_BEAT_SCRAPER_H
 diff --git a/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp b/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp
 new file mode 100644
-index 000000000..aec9560a0
+index 0000000..aec9560
 --- /dev/null
 +++ b/es-app/src/scrapers/LocalLauncherMetadataScraper.cpp
 @@ -0,0 +1,398 @@
@@ -1149,7 +1149,7 @@ index 000000000..aec9560a0
 +}
 diff --git a/es-app/src/scrapers/LocalLauncherMetadataScraper.h b/es-app/src/scrapers/LocalLauncherMetadataScraper.h
 new file mode 100644
-index 000000000..50535c816
+index 0000000..50535c8
 --- /dev/null
 +++ b/es-app/src/scrapers/LocalLauncherMetadataScraper.h
 @@ -0,0 +1,28 @@
@@ -1183,7 +1183,7 @@ index 000000000..50535c816
 +#endif // ES_APP_SCRAPERS_LOCAL_LAUNCHER_METADATA_SCRAPER_H
 diff --git a/es-app/src/scrapers/MixedScraper.cpp b/es-app/src/scrapers/MixedScraper.cpp
 new file mode 100644
-index 000000000..beffad518
+index 0000000..beffad5
 --- /dev/null
 +++ b/es-app/src/scrapers/MixedScraper.cpp
 @@ -0,0 +1,328 @@
@@ -1517,7 +1517,7 @@ index 000000000..beffad518
 +}
 diff --git a/es-app/src/scrapers/MixedScraper.h b/es-app/src/scrapers/MixedScraper.h
 new file mode 100644
-index 000000000..a255a0055
+index 0000000..a255a00
 --- /dev/null
 +++ b/es-app/src/scrapers/MixedScraper.h
 @@ -0,0 +1,46 @@
@@ -1569,7 +1569,7 @@ index 000000000..a255a0055
 +#endif // ES_APP_SCRAPERS_MIXED_SCRAPER_H
 diff --git a/es-app/src/scrapers/PCGamingWikiScraper.cpp b/es-app/src/scrapers/PCGamingWikiScraper.cpp
 new file mode 100644
-index 000000000..61c48290e
+index 0000000..61c4829
 --- /dev/null
 +++ b/es-app/src/scrapers/PCGamingWikiScraper.cpp
 @@ -0,0 +1,358 @@
@@ -1933,7 +1933,7 @@ index 000000000..61c48290e
 +}
 diff --git a/es-app/src/scrapers/PCGamingWikiScraper.h b/es-app/src/scrapers/PCGamingWikiScraper.h
 new file mode 100644
-index 000000000..522927cf6
+index 0000000..522927c
 --- /dev/null
 +++ b/es-app/src/scrapers/PCGamingWikiScraper.h
 @@ -0,0 +1,51 @@
@@ -1990,7 +1990,7 @@ index 000000000..522927cf6
 +#endif // ES_APP_SCRAPERS_PC_GAMING_WIKI_SCRAPER_H
 diff --git a/es-app/src/scrapers/ProtonDBScraper.cpp b/es-app/src/scrapers/ProtonDBScraper.cpp
 new file mode 100644
-index 000000000..55f6fa1c4
+index 0000000..55f6fa1
 --- /dev/null
 +++ b/es-app/src/scrapers/ProtonDBScraper.cpp
 @@ -0,0 +1,177 @@
@@ -2173,7 +2173,7 @@ index 000000000..55f6fa1c4
 +}
 diff --git a/es-app/src/scrapers/ProtonDBScraper.h b/es-app/src/scrapers/ProtonDBScraper.h
 new file mode 100644
-index 000000000..ed543f4e6
+index 0000000..ed543f4
 --- /dev/null
 +++ b/es-app/src/scrapers/ProtonDBScraper.h
 @@ -0,0 +1,41 @@
@@ -2219,7 +2219,7 @@ index 000000000..ed543f4e6
 +
 +#endif // ES_APP_SCRAPERS_PROTON_DB_SCRAPER_H
 diff --git a/es-app/src/scrapers/Scraper.cpp b/es-app/src/scrapers/Scraper.cpp
-index 9c8fae35d..a8ca48af1 100644
+index 4a05561..e938373 100644
 --- a/es-app/src/scrapers/Scraper.cpp
 +++ b/es-app/src/scrapers/Scraper.cpp
 @@ -4,6 +4,12 @@
@@ -2235,7 +2235,7 @@ index 9c8fae35d..a8ca48af1 100644
  #include "Log.h"
  #include "Settings.h"
  #include "SystemData.h"
-@@ -29,8 +35,15 @@
+@@ -30,8 +36,15 @@
  #define OVERQUOTA_RETRY_DELAY 15000
  #define OVERQUOTA_RETRY_COUNT 5
  
@@ -2251,7 +2251,7 @@ index 9c8fae35d..a8ca48af1 100644
  #ifdef SCREENSCRAPER_DEV_LOGIN
  	{ "ScreenScraper", new ScreenScraperScraper() },
  #endif
-@@ -44,6 +57,11 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
+@@ -45,6 +58,11 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
  #endif
  
  	{ "IGDB", new IGDBScraper() },
@@ -2263,7 +2263,7 @@ index 9c8fae35d..a8ca48af1 100644
  	{ "ArcadeDB", new ArcadeDBScraper() }
  };
  
-@@ -75,12 +93,25 @@ std::string Scraper::getScraperNameFromIndex(int index)
+@@ -76,12 +94,25 @@ std::string Scraper::getScraperNameFromIndex(int index)
  
  Scraper* Scraper::getScraper(const std::string name)
  {	
@@ -2294,7 +2294,7 @@ index 9c8fae35d..a8ca48af1 100644
  			return scrap.second;
  
  	return nullptr;
-@@ -203,11 +234,16 @@ std::unique_ptr<ScraperSearchHandle> Scraper::search(const ScraperSearchParams&
+@@ -204,11 +235,16 @@ std::unique_ptr<ScraperSearchHandle> Scraper::search(const ScraperSearchParams&
  	return handle;
  }
  
@@ -2313,7 +2313,7 @@ index 9c8fae35d..a8ca48af1 100644
  	return list;
  }
 diff --git a/es-app/src/scrapers/Scraper.h b/es-app/src/scrapers/Scraper.h
-index 4028aa42a..9975f7420 100644
+index 4028aa4..9975f74 100644
 --- a/es-app/src/scrapers/Scraper.h
 +++ b/es-app/src/scrapers/Scraper.h
 @@ -56,6 +56,7 @@ struct ScraperSearchResult
@@ -2335,7 +2335,7 @@ index 4028aa42a..9975f7420 100644
  	//About the same as "~/.emulationstation/downloaded_images/[system_name]/[game_name].[url's extension]".
 diff --git a/es-app/src/scrapers/SteamGridDBScraper.cpp b/es-app/src/scrapers/SteamGridDBScraper.cpp
 new file mode 100644
-index 000000000..cb8b29d86
+index 0000000..cb8b29d
 --- /dev/null
 +++ b/es-app/src/scrapers/SteamGridDBScraper.cpp
 @@ -0,0 +1,386 @@
@@ -2727,7 +2727,7 @@ index 000000000..cb8b29d86
 +}
 diff --git a/es-app/src/scrapers/SteamGridDBScraper.h b/es-app/src/scrapers/SteamGridDBScraper.h
 new file mode 100644
-index 000000000..ffc5d73b8
+index 0000000..ffc5d73
 --- /dev/null
 +++ b/es-app/src/scrapers/SteamGridDBScraper.h
 @@ -0,0 +1,61 @@
@@ -2793,7 +2793,7 @@ index 000000000..ffc5d73b8
 +
 +#endif // ES_APP_SCRAPERS_STEAM_GRID_DB_SCRAPER_H
 diff --git a/es-app/src/views/gamelist/DetailedContainer.cpp b/es-app/src/views/gamelist/DetailedContainer.cpp
-index 76ba6b27a..9c262b777 100644
+index 76ba6b2..9c262b7 100644
 --- a/es-app/src/views/gamelist/DetailedContainer.cpp
 +++ b/es-app/src/views/gamelist/DetailedContainer.cpp
 @@ -23,6 +23,79 @@
@@ -3033,7 +3033,7 @@ index 76ba6b27a..9c262b777 100644
  		else if (file->getType() == FOLDER)
  			updateDetailsForFolder((FolderData*)file);
 diff --git a/es-app/src/views/gamelist/DetailedContainer.h b/es-app/src/views/gamelist/DetailedContainer.h
-index 2bc648659..b21695168 100644
+index 2bc6486..b216951 100644
 --- a/es-app/src/views/gamelist/DetailedContainer.h
 +++ b/es-app/src/views/gamelist/DetailedContainer.h
 @@ -60,6 +60,7 @@ public:

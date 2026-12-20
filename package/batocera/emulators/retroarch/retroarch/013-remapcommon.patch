@@ -1,8 +1,8 @@
 diff --git a/configuration.c b/configuration.c
-index ae0ce4103a..da634ac50b 100644
+index 18aa87b..d9fbbe3 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -10040,6 +10040,22 @@ bool config_load_remap(const char *directory_input_remapping,
+@@ -10215,6 +10215,22 @@ bool config_load_remap(const char *directory_input_remapping,
        }
     }
  

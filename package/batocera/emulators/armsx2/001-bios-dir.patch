@@ -21,10 +21,10 @@ index 58111dd..9a6784c 100644
  		{{"auto", "Auto (first valid image)"}, {nullptr, nullptr}}, "auto"},
  	{"armsx2_fast_boot", "Fast Boot", "Fast Boot",
 diff --git a/pcsx2/Pcsx2Config.cpp b/pcsx2/Pcsx2Config.cpp
-index 8d8605d..e1f34d1 100644
+index 4a3114e..ab86e84 100644
 --- a/pcsx2/Pcsx2Config.cpp
 +++ b/pcsx2/Pcsx2Config.cpp
-@@ -2623,7 +2623,7 @@ bool EmuFolders::SetDataDirectory(Error* error)
+@@ -2625,7 +2625,7 @@ bool EmuFolders::SetDataDirectory(Error* error)
  
  void EmuFolders::SetDefaults(SettingsInterface& si)
  {

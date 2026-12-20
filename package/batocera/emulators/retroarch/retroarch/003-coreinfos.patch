@@ -1,8 +1,8 @@
 diff --git a/retroarch.c b/retroarch.c
-index e8e226fca5..6dc2f6a6ca 100644
+index ad892a4..40e043d 100644
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -9225,6 +9225,36 @@ static bool retroarch_parse_input_and_config(
+@@ -9228,6 +9228,36 @@ static bool retroarch_parse_input_and_config(
        { NULL, 0, NULL, 0 }
     };
  
