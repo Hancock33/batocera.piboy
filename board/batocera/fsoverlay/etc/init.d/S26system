@@ -65,11 +65,6 @@ case "$1" in
     # Remove carriage return characters from Windows files
     dos2unix /userdata/system/batocera.conf
 
-    # Max cpus
-    sed_param=s/9999/$(($(nproc) - 1))/g
-    sed -i "$sed_param" /usr/bin/batocera-cpucores
-    sed -i "$sed_param" /usr/bin/batocera-cpucores-toggle
-
     export MESA_SHADER_CACHE_DIR="/userdata/system/.cache"
 
     # configure
@@ -78,6 +73,7 @@ case "$1" in
     ba_hostname &
     ba_es_core_dump &
     /usr/bin/batocera-battery-charge apply >/dev/null 2>&1 &
+    /usr/bin/batocera-cpucores idle >/dev/null 2>&1 &
     echo "done."
     ;;
   stop)

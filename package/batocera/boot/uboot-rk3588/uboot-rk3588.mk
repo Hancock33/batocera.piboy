@@ -10,6 +10,7 @@ UBOOT_RK3588_SITE = https://u-boot.osuosl.org
 UBOOT_RK3588_LICENSE = GPL-2.0+
 UBOOT_RK3588_LICENSE_FILES = Licenses/README
 
+UBOOT_RK3588_DL_SUBDIR = uboot
 UBOOT_RK3588_INSTALL_IMAGES = YES
 
 # Arm Trusted Firmware
@@ -22,11 +23,11 @@ UBOOT_RK3588_EXTRA_DOWNLOADS += \
 	https://github.com/rockchip-linux/rkbin/raw/b9183559cabebed120ad431a614b291fee04c498/bin/rk35/$(UBOOT_RK3588_DDR118)
 
 # Modern U-Boot dependencies
-UBOOT_RK3588_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
-UBOOT_RK3588_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
+UBOOT_RK3588_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls host-openssl
+UBOOT_RK3588_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
 define UBOOT_RK3588_EXTRACT_TFA
-	mkdir -p $(@D)/tf-a
+	$(INSTALL) -d $(@D)/tf-a
 	$(TAR) -xf $(UBOOT_RK3588_DL_DIR)/$(UBOOT_RK3588_TFA_VERSION).tar.gz -C $(@D)/tf-a --strip-components=1
 endef
 UBOOT_RK3588_POST_EXTRACT_HOOKS += UBOOT_RK3588_EXTRACT_TFA
@@ -36,10 +37,9 @@ UBOOT_RK3588_BL31 = $(BATOCERA_RKBIN_DIR)/bin/rk35/rk3588_bl31_v1.54.elf
 UBOOT_RK3588_TFA_BL31 = $(@D)/tf-a/build/rk3588/release/bl31/bl31.elf
 UBOOT_RK3588_TPL = $(BATOCERA_RKBIN_DIR)/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.21.bin
 
-UBOOT_RK3588_MAKE_OPTS = \
-	CROSS_COMPILE="$(TARGET_CROSS)" \
-	HOSTCFLAGS="$(HOST_CFLAGS)" \
-	HOSTLDFLAGS="$(HOST_LDFLAGS)"
+UBOOT_RK3588_MAKE_OPTS = CROSS_COMPILE="$(TARGET_CROSS)"
+UBOOT_RK3588_MAKE_OPTS += HOSTCFLAGS="$(HOST_CFLAGS)"
+UBOOT_RK3588_MAKE_OPTS += HOSTLDFLAGS="$(HOST_LDFLAGS)"
 
 # Board/Defconfig pairs (Updated for Mainline naming conventions)
 UBOOT_RK3588_BUILDPAIR += orangepi-5/orangepi-5-rk3588s_defconfig
@@ -81,7 +81,7 @@ define UBOOT_RK3588_BUILD_BOOTLOADER
 	$(@D)/scripts/config --file $(@D)/.config --disable CONFIG_TOOLS_MKEFICAPSULE
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_RK3588_MAKE_OPTS) BL31=$(bl31) ROCKCHIP_TPL=$(tpl) olddefconfig
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_RK3588_MAKE_OPTS) BL31=$(bl31) ROCKCHIP_TPL=$(tpl)
-	mkdir -p $(@D)/staging/$(board)
+	$(INSTALL) -d $(@D)/staging/$(board)
 	cp $(@D)/u-boot-rockchip.bin $(@D)/staging/$(board)/
 	# Binman generates the SPI binary if CONFIG_ROCKCHIP_SPI_IMAGE is enabled
 	if [ -f $(@D)/u-boot-rockchip-spi.bin ]; then \
@@ -94,14 +94,14 @@ define UBOOT_RK3588_BUILD_CMDS
 		CROSS_COMPILE="$(TARGET_CROSS)" \
 		PLAT=rk3588 \
 		bl31
-	mkdir -p $(@D)/staging
+	$(INSTALL) -d $(@D)/staging
 	$(foreach pair, $(UBOOT_RK3588_BUILDPAIR), $(UBOOT_RK3588_BUILD_BOOTLOADER))
 endef
 
 define UBOOT_RK3588_INSTALL_IMAGES_CMDS
 	$(foreach pair, $(UBOOT_RK3588_BUILDPAIR), \
 		board=$$(echo $(pair) | cut -d'/' -f1); \
-		mkdir -p $(BINARIES_DIR)/$$board; \
+		$(INSTALL) -d $(BINARIES_DIR)/$$board; \
 		cp $(@D)/staging/$$board/u-boot-rockchip.bin $(BINARIES_DIR)/$$board/; \
 		if [ -f $(@D)/staging/$$board/u-boot-rockchip-spi.bin ]; then \
 			cp $(@D)/staging/$$board/u-boot-rockchip-spi.bin $(BINARIES_DIR)/$$board/; \

@@ -3,8 +3,8 @@
 # libretro-mame-src
 #
 ################################################################################
-# Version: Commits on Dec 12, 2026
-LIBRETRO_MAME_SRC_VERSION = ff2d6b2b4161f3ee6783864f774f267fd6a0c5cc
+# Version: Commits on Dec 19, 2026
+LIBRETRO_MAME_SRC_VERSION = 97ba266553f8fde84f014ab6a1d4a284d850023b
 LIBRETRO_MAME_SRC_SITE = $(call github,hancock33,lr-mame,$(LIBRETRO_MAME_SRC_VERSION))
 LIBRETRO_MAME_SRC_LICENSE = MAME
 LIBRETRO_MAME_SRC_DEPENDENCIES = alsa-lib fontconfig sdl2 sdl2_ttf zlib
@@ -39,7 +39,7 @@ define LIBRETRO_MAME_SRC_BUILD_CMDS
 	LDFLAGS="$(TARGET_LDFLAGS) --sysroot=$(STAGING_DIR)" \
 	PATH="$(HOST_DIR)/bin:$$PATH" \
 	PKG_CONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
-	PKG_CONFIG="$(HOST_DIR)/bin/pkg-config --define-prefix" \
+	PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY) --define-prefix" \
 	SYSROOT="$(STAGING_DIR)" \
 		$(MAKE) -j$(LIBRETRO_MAME_SRC_JOBS) -C $(@D)/ -f Makefile.libretro \
 		$(LIBRETRO_MAME_SRC_EXTRA_ARGS) \
@@ -54,15 +54,15 @@ endef
 
 define LIBRETRO_MAME_SRC_INSTALL_TARGET_CMDS
 	rm -rf $(LIBRETRO_MAME_SRC_DIST_DIR)
-	mkdir -p $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro
-	mkdir -p $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame
+	$(INSTALL) -d $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro
+	$(INSTALL) -d $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame
 	$(INSTALL) -D $(@D)/mame_libretro.so $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro/mame_libretro.so
 	$(HOST_DIR)/bin/llvm-strip $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/lib/libretro/mame_libretro.so
-	cp -R $(@D)/hash $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame/
+	cp -r $(@D)/hash $(LIBRETRO_MAME_SRC_DIST_DIR)/usr/bin/mame/
 
 	# Pack (root-owned, streamed straight into xz) and publish
 	set -o pipefail; \
-	tar -C $(LIBRETRO_MAME_SRC_DIST_DIR) --owner=0 --group=0 --numeric-owner -cf - . | \
+	$(TAR) -C $(LIBRETRO_MAME_SRC_DIST_DIR) --owner=0 --group=0 --numeric-owner -cf - . | \
 		xz -T0 -7 -v > $(@D)/$(LIBRETRO_MAME_SRC_TARBALL)
 	mv $(@D)/$(LIBRETRO_MAME_SRC_TARBALL) /mnt/smb/
 	rm -rf $(LIBRETRO_MAME_SRC_DIST_DIR)

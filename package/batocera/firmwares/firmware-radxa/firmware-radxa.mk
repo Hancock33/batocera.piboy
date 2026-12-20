@@ -30,8 +30,7 @@ FIRMWARE_RADXA_FILES = \
 
 define FIRMWARE_RADXA_INSTALL_FILES
 	$(foreach f,$(FIRMWARE_RADXA_FILES), \
-		$(INSTALL) -D -m 0644 $(FIRMWARE_RADXA_DIR)/radxa-firmware/lib/firmware/$(f) \
-			$(TARGET_DIR)/lib/firmware/$(f)$(sep))
+		$(INSTALL) -D -m 0644 $(FIRMWARE_RADXA_DIR)/radxa-firmware/lib/firmware/$(f) $(TARGET_DIR)/lib/firmware/$(f)$(sep))
 endef
 
 define FIRMWARE_RADXA_INSTALL_TARGET_CMDS

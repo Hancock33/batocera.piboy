@@ -1,23 +1,10 @@
-diff --git a/src/core/core.cpp b/src/core/core.cpp
-index f1450378d..d7768ffed 100644
---- a/src/core/core.cpp
-+++ b/src/core/core.cpp
-@@ -761,7 +761,7 @@ bool Core::ProcessStartup(Error* error)
-   // so we have to initialize it here.
-   Achievements::ProcessStartup();
- 
--#ifdef __linux__
-+#if 0 // Batocera installs DuckStation to /usr/bin/duckstation.
-   // Running DuckStation out of /usr is not supported and makes no sense.
-   if (std::memcmp(EmuFolders::AppRoot.data(), "/usr/", 5) == 0)
-     return false;
 diff --git a/src/core/system.cpp b/src/core/system.cpp
-index c49a02df2..a3cb973f6 100644
+index a1af910..acfabf1 100644
 --- a/src/core/system.cpp
 +++ b/src/core/system.cpp
-@@ -5810,13 +5810,6 @@ void System::WarnAboutUnsafeSettings()
-     if (g_settings.cpu_execution_mode == CPUExecutionMode::CachedInterpreter)
-       append(TRANSLATE_SV("System", "Cached interpreter is being used, this may be incompatible with some games."));
+@@ -5852,13 +5852,6 @@ void System::WarnAboutUnsafeSettings()
+     if (g_settings.spu_immediate_key_on_off)
+       append(TRANSLATE_SV("System", "SPU immediate key on/off is enabled. This may break sound in some games."));
  
 -    // Always display TC warning.
 -    if (g_settings.gpu_texture_cache)
@@ -30,7 +17,7 @@ index c49a02df2..a3cb973f6 100644
      if (g_settings.cpu_fastmem_mode != Settings::DEFAULT_CPU_FASTMEM_MODE)
      {
 diff --git a/src/duckstation-qt/qthost.cpp b/src/duckstation-qt/qthost.cpp
-index fb0930425..302fda27d 100644
+index beead74..b161235 100644
 --- a/src/duckstation-qt/qthost.cpp
 +++ b/src/duckstation-qt/qthost.cpp
 @@ -3594,7 +3594,7 @@ int main(int argc, char* argv[])
@@ -63,7 +50,7 @@ index fb0930425..302fda27d 100644
      g_core_thread->bootSystem(std::move(autoboot));
  
 diff --git a/src/util/imgui_manager.cpp b/src/util/imgui_manager.cpp
-index e650c0d83..162914ccf 100644
+index e650c0d..162914c 100644
 --- a/src/util/imgui_manager.cpp
 +++ b/src/util/imgui_manager.cpp
 @@ -1499,7 +1499,7 @@ void ImGuiManager::DrawOSDMessages(Timer::Value current_time)

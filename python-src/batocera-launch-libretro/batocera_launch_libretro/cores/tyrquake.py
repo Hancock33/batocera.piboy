@@ -43,16 +43,21 @@ class Tyrquake(Core):
         if self.system != 'quake':
             return self.rom
 
-        # tyrquake - set directory
-        name = self.rom.name.lower()
+        # .quake files hold the game folder, e.g. hipnotic. Empty files fall back to the file name.
+        # The core picks the game from the folder of the pak it is given.
+        lines = self.rom.read_text(encoding='utf-8').splitlines() if self.rom.is_file() else []
+        directory = lines[0].strip().strip('/').lower() if lines else ''
 
-        if 'scourge' in name:
-            return ROMS / 'quake' / 'hipnotic' / 'pak0.pak'
+        if not directory or '/' in directory or directory in {'.', '..'}:
+            name = self.rom.name.lower()
+            if 'scourge' in name:
+                directory = 'hipnotic'
+            elif 'dissolution' in name:
+                directory = 'rogue'
+            else:
+                directory = 'id1'
 
-        if 'dissolution' in name:
-            return ROMS / 'quake' / 'rogue' / 'pak0.pak'
-
-        return ROMS / 'quake' / 'id1' / 'pak0.pak'
+        return ROMS / 'ports' / 'quake1' / directory / 'pak0.pak'
 
     def get_analog_mode(self, controller: Controller, /) -> Literal['0', '1']:
         if controller.player_number == 1 and (controller1 := self.config.get('tyrquake_controller1')):

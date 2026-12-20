@@ -3,8 +3,8 @@
 # stuntcar
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-STUNTCAR_VERSION = 3c2fb478ccbb7396e141a51007f1301b09ca10a8
+# Version: Commits on Dec 19, 2026
+STUNTCAR_VERSION = bceb480a15231fdce4ab5e07d3ab886dc021bae6
 STUNTCAR_SITE = $(call github,ptitSeb,stuntcarremake,$(STUNTCAR_VERSION))
 STUNTCAR_LICENSE = GPL-2.0
 STUNTCAR_DEPENDENCIES = openal sdl2 sdl2_mixer sdl2_ttf
@@ -13,17 +13,17 @@ STUNTCAR_EMULATOR_INFO = stuntcar.emulator.yml
 STUNTCAR_CONF_OPTS += -DSTUNT_SDL2=ON
 
 define STUNTCAR_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/stuntcar
-	$(INSTALL) -m 0754 -D $(@D)/stuntcarracer $(TARGET_DIR)/usr/share/stuntcar/stuntcar
-	cp -av $(@D)/Bitmap $(TARGET_DIR)/usr/share/stuntcar/
-	cp -av $(@D)/Sounds $(TARGET_DIR)/usr/share/stuntcar/
-	cp -av $(@D)/Tracks $(TARGET_DIR)/usr/share/stuntcar/
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/stuntcar $(@D)/DejaVuSans-Bold.ttf
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/stuntcar
+	$(INSTALL) -D -m 0754 $(@D)/stuntcarracer $(TARGET_DIR)/usr/share/stuntcar/stuntcar
+	cp -a $(@D)/Bitmap $(TARGET_DIR)/usr/share/stuntcar/
+	cp -a $(@D)/Sounds $(TARGET_DIR)/usr/share/stuntcar/
+	cp -a $(@D)/Tracks $(TARGET_DIR)/usr/share/stuntcar/
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/stuntcar $(@D)/DejaVuSans-Bold.ttf
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/stuntcar
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/stuntcar
 	cp -a  $(STUNTCAR_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/stuntcar/
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(STUNTCAR_PKGDIR)/stuntcar.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(STUNTCAR_PKGDIR)/stuntcar.keys
 endef
 
 $(eval $(cmake-package))

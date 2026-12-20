@@ -20,12 +20,12 @@ endef
 
 define LIBLGPIO_INSTALL_STAGING_CMDS
 	$(INSTALL) -D -m 0644 -t $(STAGING_DIR)/usr/include $(@D)/lgpio.h $(@D)/rgpio.h
-	mkdir -p $(STAGING_DIR)/usr/lib
+	$(INSTALL) -d $(STAGING_DIR)/usr/lib
 	cp -a $(@D)/lib*gpio.so* $(STAGING_DIR)/usr/lib/
 endef
 
 define LIBLGPIO_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/lib
+	$(INSTALL) -d $(TARGET_DIR)/usr/lib
 	cp -a $(@D)/lib*gpio.so* $(TARGET_DIR)/usr/lib/
 endef
 

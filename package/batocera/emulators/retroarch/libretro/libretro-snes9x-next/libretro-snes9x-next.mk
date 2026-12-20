@@ -3,8 +3,8 @@
 # libretro-snes9x-next
 #
 ################################################################################
-# Version: Commits on Nov 17, 2026
-LIBRETRO_SNES9X_NEXT_VERSION = 82904a95e9bab2c3e63395e4b9ece8fdca8b785d
+# Version: Commits on Dec 13, 2026
+LIBRETRO_SNES9X_NEXT_VERSION = 7ed573616f6d2048634d9408d73b201fe51c0cb7
 LIBRETRO_SNES9X_NEXT_SITE = $(call github,libretro,snes9x2010,$(LIBRETRO_SNES9X_NEXT_VERSION))
 LIBRETRO_SNES9X_NEXT_LICENSE = Non-commercial
 LIBRETRO_SNES9X_NEXT_EMULATOR_INFO = snes9x_next.libretro.core.yml
@@ -24,7 +24,7 @@ LIBRETRO_SNES9X_NEXT_PLATFORM = unix
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_S812),y)
 LIBRETRO_SNES9X_NEXT_PLATFORM = armv cortexa9 neon hardfloat
 else
-LIBRETRO_SNES9X_NEXT_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_SNES9X_NEXT_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_SNES9X_NEXT_BUILD_CMDS

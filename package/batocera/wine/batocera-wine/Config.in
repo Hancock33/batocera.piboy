@@ -17,9 +17,11 @@ config BR2_PACKAGE_BATOCERA_WINE
 	select BR2_PACKAGE_WINE_PROTON
 	select BR2_PACKAGE_WINE_X86
 
+	help
+	  Wine, Proton and the tools Batocera uses to run Windows games.
+
 config BR2_PACKAGE_BATOCERA_WINE_REQUIREMENTS
 	bool "batocera-wine-requirements"
-
 	select BR2_PACKAGE_NCURSES
 
 	# direct from wine.mk
@@ -79,3 +81,6 @@ config BR2_PACKAGE_BATOCERA_WINE_REQUIREMENTS
 	select BR2_PACKAGE_RTMPDUMP
 	select BR2_PACKAGE_X264
 	select BR2_PACKAGE_X265
+
+	help
+	  Libraries Wine needs, selected in one place.

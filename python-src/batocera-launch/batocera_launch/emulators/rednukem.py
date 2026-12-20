@@ -1,7 +1,14 @@
 from __future__ import annotations
 
+from typing import Final
+
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import Command, Emulator, HotkeysContext
+
+from .eduke32 import check_launch_file, resolve_launch_args
+
+# Options whose value is a file or folder.
+_PATH_OPTIONS: Final = frozenset({'-gamegrp', '-g', '-x', '-h', '-j', '-rts'})
 
 
 @cached_dataclass
@@ -16,7 +23,10 @@ class Rednukem(Emulator):
         }
 
     async def configure(self) -> Command:
+        # .rednukem files hold Rednukem arguments, e.g. -g "REDNECK.GRP".
+        check_launch_file(self.rom, '.rednukem')
+
         return Command(
-            ['rednukem', '-j', self.rom.parent, '-g', self.rom],
+            ['rednukem', '-j', self.rom.parent, *resolve_launch_args(self.rom, _PATH_OPTIONS)],
             env={'SDL_JOYSTICK_HIDAPI': '0'},
         )

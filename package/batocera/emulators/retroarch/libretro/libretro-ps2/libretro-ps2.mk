@@ -3,8 +3,8 @@
 # libretro-ps2
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-LIBRETRO_PS2_VERSION = ece6349475d416c03c591d6fe5801cc04d87fc54
+# Version: Commits on Dec 20, 2026
+LIBRETRO_PS2_VERSION = c7d086f4ff89f36e1a8819bf15d16d458f0f2f4b
 LIBRETRO_PS2_SITE = https://github.com/libretro/parallel-ps2.git
 LIBRETRO_PS2_SITE_METHOD = git
 LIBRETRO_PS2_GIT_SUBMODULES = YES
@@ -19,7 +19,7 @@ define LIBRETRO_PS2_BUILD_CMDS
 endef
 
 define LIBRETRO_PS2_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/pcsx2/resources
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/pcsx2/resources
 	$(INSTALL) -D $(@D)/pcsx2_libretro.so    $(TARGET_DIR)/usr/lib/libretro/pcsx2_libretro.so
 	cp -f $(@D)/bin/resources/GameIndex.yaml $(TARGET_DIR)/usr/share/batocera/datainit/bios/pcsx2/resources
 endef

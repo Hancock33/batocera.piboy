@@ -26,7 +26,7 @@ import shlex
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import BATOCERA_SHARE_DIR, CONFIGS, LOGS, SAVES
+from batocera_common.paths import BATOCERA_SHARE_DIR, CONFIGS, LOGS, ROMS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
@@ -157,6 +157,11 @@ _JOY_AUTOMAP_BINDINGS: Final = {
 _JOY_BINDING_RE: Final = re.compile(r'Joy\d+\s*=')
 
 
+_MUSIC_DIR: Final = ROMS / 'ports' / 'doom' / 'game-musics'
+_MUSIC_AUTOLOAD_SECTIONS: Final = ('[doom.id.doom1.Autoload]', '[doom.id.doom2.commercial.Autoload]')
+_MUSIC_EXTENSIONS: Final = ('mp3', 'ogg', 'flac')
+
+
 class IniFileEditor:
     def __init__(self, path: Path) -> None:
         self.path = path
@@ -207,6 +212,11 @@ class IniFileEditor:
         line_with_newline = line_to_add.strip() + '\n'
         if line_with_newline not in self.sections[section]:
             self.sections[section].append(line_with_newline)
+
+    def remove_line(self, section: str, line_to_remove: str) -> None:
+        if section in self.sections:
+            target = line_to_remove.strip()
+            self.sections[section] = [line for line in self.sections[section] if line.strip() != target]
 
     def write(self) -> None:
         with self.path.open('w', encoding='utf-8') as f:
@@ -267,6 +277,18 @@ class UZDoom(Emulator):
         rom_path_line = f'Path={self.rom.parent}'
         ini.add_line_if_missing('[IWADSearch.Directories]', rom_path_line)
         ini.add_line_if_missing('[FileSearch.Directories]', rom_path_line)
+
+        # Replacement music for DOOM and DOOM II: game-musics/D_E1M1.mp3 and so on, each file loaded as a lump.
+        # Autoload wildcards skip directories, so the folder itself can't be listed; glob its files instead.
+        # TNT, Plutonia, Chex Quest and Freedoom are left out; they reuse the music names for other songs.
+        for section in _MUSIC_AUTOLOAD_SECTIONS:
+            ini.remove_line(section, f'Path={_MUSIC_DIR}')
+            for ext in _MUSIC_EXTENSIONS:
+                line = f'Path={_MUSIC_DIR}/*.{ext}'
+                if _MUSIC_DIR.is_dir():
+                    ini.add_line_if_missing(section, line)
+                else:
+                    ini.remove_line(section, line)
 
         # Add sound and music paths (system paths first, for precedence)
         sound_paths = [

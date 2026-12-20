@@ -10,36 +10,42 @@ OPENABL_SITE = https://github.com/OpenHandheldCollective/OpenABL/releases/downlo
 OPENABL_LICENSE = GPL-3.0+
 OPENABL_LICENSE_FILES = LICENSE LICENSES.md
 OPENABL_DEPENDENCIES = pv
-OPENABL_DEPENDENCIES += host-clang host-lld host-python-cryptography host-python-fonttools host-python-setuptools host-python3 host-util-linux
+OPENABL_DEPENDENCIES += host-clang host-lld host-python-cryptography host-python-fonttools
+OPENABL_DEPENDENCIES += host-python-setuptools host-python3 host-util-linux
 
-OPENABL_CHIPSET = $(BATOCERA_ARCH)
+# OpenABL names the SM7750 by its Q7790 part
+OPENABL_CHIPSET = $(if $(filter sm7750,$(BATOCERA_ARCH)),q7790,$(BATOCERA_ARCH))
 OPENABL_IMAGE = abl_signed-$(call UPPERCASE,$(OPENABL_CHIPSET)).elf
 
 # Per-chipset settings from upstream's build.sh
-OPENABL_SIGN = -v7
-OPENABL_PARAMS = PVMFW_ENABLED=true DISABLE_KERNEL_PROTOCOL=0
-OPENABL_SOC_FEATURES =
 OPENABL_STANDARD_BOOT_FEATURES =
 
 ifeq ($(OPENABL_CHIPSET),sdm845)
 OPENABL_SIGN = -v5
+else ifneq ($(filter sm6115 sm8250,$(OPENABL_CHIPSET)),)
+OPENABL_SIGN = -v6
+else
+OPENABL_SIGN = -v7
+endif
+
+ifeq ($(OPENABL_CHIPSET),sdm845)
 OPENABL_PARAMS = PVMFW_ENABLED=false DISABLE_KERNEL_PROTOCOL=1
+else ifeq ($(OPENABL_CHIPSET),sm6115)
+OPENABL_PARAMS = PVMFW_ENABLED=false DISABLE_KERNEL_PROTOCOL=0 \
+	ABL_USB_HOST_BUNDLED_STACK=1 TARGET_SOC_SM6115=1
+else ifeq ($(OPENABL_CHIPSET),sm8250)
+OPENABL_PARAMS = PVMFW_ENABLED=false
+else
+OPENABL_PARAMS = PVMFW_ENABLED=true DISABLE_KERNEL_PROTOCOL=0
+endif
+
+ifneq ($(filter sdm845 sm6115,$(OPENABL_CHIPSET)),)
 OPENABL_SOC_FEATURES = loader-quirks
 else ifeq ($(OPENABL_CHIPSET),sm4450)
 OPENABL_SOC_FEATURES = sdcc-sm4450
-else ifeq ($(OPENABL_CHIPSET),sm6115)
-OPENABL_SIGN = -v6
-OPENABL_PARAMS = PVMFW_ENABLED=false DISABLE_KERNEL_PROTOCOL=0 \
-	ABL_USB_HOST_BUNDLED_STACK=1 TARGET_SOC_SM6115=1
-OPENABL_SOC_FEATURES = loader-quirks
 else ifeq ($(OPENABL_CHIPSET),sm7675)
 OPENABL_SOC_FEATURES = sdcc-sm7675
-else ifeq ($(OPENABL_CHIPSET),sm8250)
-OPENABL_SIGN = -v6
-OPENABL_PARAMS = PVMFW_ENABLED=false
-else ifeq ($(OPENABL_CHIPSET),sm8650)
-OPENABL_SOC_FEATURES = park-display
-else ifeq ($(OPENABL_CHIPSET),sm8750)
+else ifneq ($(filter q7790 sm8650 sm8750,$(OPENABL_CHIPSET)),)
 OPENABL_SOC_FEATURES = park-display
 endif
 
@@ -64,14 +70,14 @@ OPENABL_ENV = $(TARGET_MAKE_ENV) PATH=$(@D)/bin:$(BR_PATH) \
 # Qualcomm's code is warning-clean only on upstream's older clang.
 define OPENABL_APPLY_ABL_PATCH
 	$(APPLY_PATCHES) $(@D)/build/edk2 $(@D)/Abl openabl.patch
-	cp -R $(@D)/Abl/QcomModulePkg/. $(@D)/build/edk2/QcomModulePkg/
+	cp -r $(@D)/Abl/QcomModulePkg/. $(@D)/build/edk2/QcomModulePkg/
 	$(SED) 's/^\(DEFINE CLANG35_WARNING_OVERRIDES *=[^\r]*\)/\1 -Wno-error/' \
 		$(@D)/build/edk2/BaseTools/Conf/tools_def.template
 endef
 OPENABL_POST_PATCH_HOOKS += OPENABL_APPLY_ABL_PATCH
 
 define OPENABL_BUILD_CMDS
-	mkdir -p $(@D)/bin $(@D)/build/edk2/QcomModulePkg/Prebuilt/OpenAblMenu $(@D)/build/out
+	$(INSTALL) -d $(@D)/bin $(@D)/build/edk2/QcomModulePkg/Prebuilt/OpenAblMenu $(@D)/build/out
 	ln -sf $(HOST_DIR)/bin/clang.br_real $(@D)/bin/clang
 	ln -sf $(TARGET_LD) $(@D)/bin/aarch64-linux-gnu-ld
 	$(OPENABL_ENV) $(MAKE) -C $(@D) LD=lld-link PYTHON=$(HOST_DIR)/bin/python3 \
@@ -91,10 +97,8 @@ define OPENABL_BUILD_CMDS
 endef
 
 define OPENABL_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0644 $(@D)/build/out/$(OPENABL_IMAGE) \
-		$(TARGET_DIR)/usr/share/bootloader/openabl/$(OPENABL_IMAGE)
-	$(INSTALL) -D -m 0644 $(@D)/build/out/$(OPENABL_IMAGE).sha256 \
-		$(TARGET_DIR)/usr/share/bootloader/openabl/$(OPENABL_IMAGE).sha256
+	$(INSTALL) -D -m 0644 $(@D)/build/out/$(OPENABL_IMAGE) $(TARGET_DIR)/usr/share/bootloader/openabl/$(OPENABL_IMAGE)
+	$(INSTALL) -D -m 0644 $(@D)/build/out/$(OPENABL_IMAGE).sha256 $(TARGET_DIR)/usr/share/bootloader/openabl/$(OPENABL_IMAGE).sha256
 	echo $(OPENABL_VERSION) > $(TARGET_DIR)/usr/share/bootloader/openabl/version
 	$(INSTALL) -D -m 0755 $(OPENABL_PKGDIR)/updateabl $(TARGET_DIR)/usr/bin/updateabl
 endef

@@ -89,7 +89,7 @@ then
     exit 0 # that ok ;-)
 fi
 
-# try to fix. It doesn't work in 100% of the case : in the worst case, you've to plug on a windows environement and run an fsck
+# try to fix. It doesn't work in 100% of the case : in the worst case, you've to plug on a windows environment and run an fsck
 if ! umount "${MOUNTPOINT}"
 then
     exit 1

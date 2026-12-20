@@ -1,5 +1,5 @@
 diff --git a/bin/pironman b/bin/pironman
-index 02e1c837fe..0fdedf5cfb 100644
+index 82394cf..a351c41 100644
 --- a/bin/pironman
 +++ b/bin/pironman
 @@ -178,24 +178,6 @@ while [[ $# -gt 0 ]]; do

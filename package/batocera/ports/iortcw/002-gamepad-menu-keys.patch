@@ -1,0 +1,78 @@
+diff --git a/MP/code/sdl/sdl_input.c b/MP/code/sdl/sdl_input.c
+index 3bd4f23..2509800 100644
+--- a/MP/code/sdl/sdl_input.c
++++ b/MP/code/sdl/sdl_input.c
+@@ -667,7 +667,33 @@ static void IN_GamepadMove( void )
+ 			} else
+ #endif
+ 			{
+-				Com_QueueEvent(in_eventTime, SE_KEY, K_PAD0_A + i, pressed, 0, NULL);
++				// Batocera: the menus only understand keyboard/JOY keys, so
++				// translate gamepad buttons while a menu has key focus
++				static int menuKey[SDL_CONTROLLER_BUTTON_MAX];
++				int key = K_PAD0_A + i;
++
++				if (pressed)
++				{
++					// START always opens/closes the menu like ESC
++					menuKey[i] = (i == SDL_CONTROLLER_BUTTON_START) ? K_ESCAPE : 0;
++					if (Key_GetCatcher() & KEYCATCH_UI)
++					{
++						switch (i)
++						{
++							case SDL_CONTROLLER_BUTTON_A:          menuKey[i] = K_ENTER; break;
++							case SDL_CONTROLLER_BUTTON_B:          menuKey[i] = K_ESCAPE; break;
++							case SDL_CONTROLLER_BUTTON_DPAD_UP:    menuKey[i] = K_UPARROW; break;
++							case SDL_CONTROLLER_BUTTON_DPAD_DOWN:  menuKey[i] = K_DOWNARROW; break;
++							case SDL_CONTROLLER_BUTTON_DPAD_LEFT:  menuKey[i] = K_LEFTARROW; break;
++							case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: menuKey[i] = K_RIGHTARROW; break;
++							default: break;
++						}
++					}
++				}
++				if (menuKey[i])
++					key = menuKey[i];
++
++				Com_QueueEvent(in_eventTime, SE_KEY, key, pressed, 0, NULL);
+ 			}
+ 			stick_state.buttons[i] = pressed;
+ 		}
+diff --git a/SP/code/sdl/sdl_input.c b/SP/code/sdl/sdl_input.c
+index 3bd4f23..2509800 100644
+--- a/SP/code/sdl/sdl_input.c
++++ b/SP/code/sdl/sdl_input.c
+@@ -667,7 +667,33 @@ static void IN_GamepadMove( void )
+ 			} else
+ #endif
+ 			{
+-				Com_QueueEvent(in_eventTime, SE_KEY, K_PAD0_A + i, pressed, 0, NULL);
++				// Batocera: the menus only understand keyboard/JOY keys, so
++				// translate gamepad buttons while a menu has key focus
++				static int menuKey[SDL_CONTROLLER_BUTTON_MAX];
++				int key = K_PAD0_A + i;
++
++				if (pressed)
++				{
++					// START always opens/closes the menu like ESC
++					menuKey[i] = (i == SDL_CONTROLLER_BUTTON_START) ? K_ESCAPE : 0;
++					if (Key_GetCatcher() & KEYCATCH_UI)
++					{
++						switch (i)
++						{
++							case SDL_CONTROLLER_BUTTON_A:          menuKey[i] = K_ENTER; break;
++							case SDL_CONTROLLER_BUTTON_B:          menuKey[i] = K_ESCAPE; break;
++							case SDL_CONTROLLER_BUTTON_DPAD_UP:    menuKey[i] = K_UPARROW; break;
++							case SDL_CONTROLLER_BUTTON_DPAD_DOWN:  menuKey[i] = K_DOWNARROW; break;
++							case SDL_CONTROLLER_BUTTON_DPAD_LEFT:  menuKey[i] = K_LEFTARROW; break;
++							case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: menuKey[i] = K_RIGHTARROW; break;
++							default: break;
++						}
++					}
++				}
++				if (menuKey[i])
++					key = menuKey[i];
++
++				Com_QueueEvent(in_eventTime, SE_KEY, key, pressed, 0, NULL);
+ 			}
+ 			stick_state.buttons[i] = pressed;
+ 		}

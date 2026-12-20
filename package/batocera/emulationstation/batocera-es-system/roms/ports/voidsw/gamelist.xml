@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version='1.0' encoding='utf-8'?>
 <gameList>
   <game>
-    <path>./SW.GRP</path>
+    <path>./Shadow Warrior.voidsw</path>
     <name>Shadow Warrior</name>
     <desc>Lo Wang has been working as a Shadow Warrior (a bodyguard and mercenary of sorts) for the powerful Zilla Corporation for years. But when he discovered the evil Zilla's plan to summon monsters from other dimensions and conquer the world, he left in disgust. Realizing that Lo Wang might jeopardize his plans, Zilla sends his assassins after him.Shadow Warrior is a first-person shooter similar in style and gameplay to Duke Nukem 3D. The game set in a generic ''Asialand'', which looks like China and Japan conflated together. It features deliberately immature and politically incorrect humor, as well as a protagonist who delivers regular one-liners, commenting upon the situation at hand. Much of the humor is derived from over-the-top, stereotypical portrayals of Asian culture (e.g. scantily clad young women drawn in Japanese anime style). The player has to complete several levels, fighting enemies and occasionally solving puzzles on the way. Though the game primarily focuses on exploration and combat, puzzle-solving plays a larger role than in most other contemporary shooters. There are also a few sequences that allow the player to drive vehicles, some of which have mounted weapons. Like Duke Nukem 3D, the game's environments are interactive, allowing the player to manipulate or destroy scenery and many objects, often revealing secret areas. On a technical side, the game introduces climbable ladders, true room-over-room situations, and voxels (instead of sprites) for weapons and inventory items.Enemies include evil ninjas with various weapons, ''coolies'' which carry a crate of dynamite and blow themselves up when near the player character, female assassins with crossbows, and many more. To combat them, Lo Wang can use a variety of weapons and items. Weapons include: Lo Wang's fists, a katana, shuriken, a riot gun, an Uzi (two of which can be equipped and used at a time), a rocket launcher firing heat-seeking or nuclear missile, a grenade launcher, sticky bombs, a railgun, and even some enemy body parts. Many of these weapons have a secondary firing mode. Lo Wang can also find and use gadgets such as caltrops to leave in the enemies' way, or gas bombs to choke foes who happen to be near it.
 </desc>
@@ -14,23 +14,23 @@
     <genreid>259</genreid>
   </game>
   <game>
-    <path>./TD.GRP</path>
-    <name>Twin Dragon</name>
-    <desc>Twin Dragon was one of two authorized add-on packs for Shadow Warrior that were canceled during development and later released as freeware.It features a completely new single player episode consisting of 13 levels, three new Wang-Bang levels and more.Lo Wang also had a twin brother, Hung Lo. Because his mother was unwed, she was forced to put  both up for adoption. Lo Wang was sent to a family with a good heart, whilst Hung Lo was adopted by an evil overlord.As can be expected, Hung Lo did many evil deeds because the evil overlord taught him the dark ways of ninja fighting. Now Lo Wang is up to the task to battle through Hung Lo's evil fortress and face his twin brother.
-</desc>
-    <releasedate />
-    <developer>Level Infinity</developer>
-    <publisher>Level Infinity</publisher>
-    <image>./images/Twin Dragon.png</image>
-  </game>
-  <game>
-    <path>./WD.GRP</path>
-    <name>Wanton Destruction</name>
+    <path>./Shadow Warrior - Wanton Destruction.voidsw</path>
+    <name>Shadow Warrior: Wanton Destruction</name>
     <desc>Wanton Destruction was one of two authorized add-on packs for Shadow Warrior that were canceled during development and later released as freeware.It adds three new Wang Bang-levels, a Capture The Flag-level and a new episode: Wanton Destruction. This episode features twelve new maps; also, some enemies now have different graphics.
 </desc>
     <releasedate />
     <developer>Sunstorm Interactive</developer>
     <publisher>3D Realms</publisher>
     <image>./images/Wanton Destruction.png</image>
+  </game>
+  <game>
+    <path>./Shadow Warrior - Twin Dragon.voidsw</path>
+    <name>Shadow Warrior: Twin Dragon</name>
+    <desc>Twin Dragon was one of two authorized add-on packs for Shadow Warrior that were canceled during development and later released as freeware.It features a completely new single player episode consisting of 13 levels, three new Wang-Bang levels and more.Lo Wang also had a twin brother, Hung Lo. Because his mother was unwed, she was forced to put  both up for adoption. Lo Wang was sent to a family with a good heart, whilst Hung Lo was adopted by an evil overlord.As can be expected, Hung Lo did many evil deeds because the evil overlord taught him the dark ways of ninja fighting. Now Lo Wang is up to the task to battle through Hung Lo's evil fortress and face his twin brother.
+</desc>
+    <releasedate />
+    <developer>Level Infinity</developer>
+    <publisher>Level Infinity</publisher>
+    <image>./images/Twin Dragon.png</image>
   </game>
 </gameList>

@@ -1,10 +1,10 @@
 config BR2_PACKAGE_VKD3D_PROTON
-	bool "vkd3d_proton"
-	depends on BR2_i386 || BR2_x86_64
-	# Wine unconditionally builds shared libraries
-	depends on !BR2_STATIC_LIBS
+	bool "vkd3d-proton"
 	depends on BR2_PACKAGE_DXVK
 	depends on BR2_PACKAGE_SPIRV_HEADERS
+	# Wine unconditionally builds shared libraries
+	depends on !BR2_STATIC_LIBS
+	depends on BR2_i386 || BR2_x86_64
 
 	help
 	  A Vulkan-based translation layer for Direct3D 12 which allows

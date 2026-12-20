@@ -3,8 +3,8 @@
 # libretro-nestopia
 #
 ################################################################################
-# Version: Commits on Dec 09, 2026
-LIBRETRO_NESTOPIA_VERSION = 42058b8d0dd3f1cad84dce3ada9cc42724b57e69
+# Version: Commits on Dec 13, 2026
+LIBRETRO_NESTOPIA_VERSION = d071ee07c39b5501bb7de5122beae05e11649fc6
 LIBRETRO_NESTOPIA_SITE = $(call github,libretro,nestopia,$(LIBRETRO_NESTOPIA_VERSION))
 LIBRETRO_NESTOPIA_LICENSE = GPL-2.0
 LIBRETRO_NESTOPIA_EMULATOR_INFO = nestopia.libretro.core.yml
@@ -22,7 +22,7 @@ LIBRETRO_NESTOPIA_PLATFORM = rpi5_64
 else ifeq ($(BR2_aarch64),y)
 LIBRETRO_NESTOPIA_PLATFORM = unix
 else
-LIBRETRO_NESTOPIA_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_NESTOPIA_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_NESTOPIA_BUILD_CMDS
@@ -36,7 +36,7 @@ define LIBRETRO_NESTOPIA_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/libretro/nestopia_libretro.so $(TARGET_DIR)/usr/lib/libretro/nestopia_libretro.so
 
 	# Bios
-	mkdir -p                            $(TARGET_DIR)/usr/share/batocera/datainit/bios
+	$(INSTALL) -d                            $(TARGET_DIR)/usr/share/batocera/datainit/bios
 	$(INSTALL) -D $(@D)/NstDatabase.xml $(TARGET_DIR)/usr/share/batocera/datainit/bios/NstDatabase.xml
 endef
 

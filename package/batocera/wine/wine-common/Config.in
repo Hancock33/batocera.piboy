@@ -1,4 +1,5 @@
 config BR2_PACKAGE_WINE_COMMON
 	bool "wine-common"
+
 	help
 	  A set of WINE based emulator configuration options.

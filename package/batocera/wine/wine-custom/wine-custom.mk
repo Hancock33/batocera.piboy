@@ -3,8 +3,8 @@
 # wine-custom
 #
 ################################################################################
-# Version: Commits on Dec 12, 2026
-WINE_CUSTOM_VERSION = 12.0rc2
+# Version: Commits on Dec 19, 2026
+WINE_CUSTOM_VERSION = 12.0rc3
 WINE_CUSTOM_SITE = $(call github,Hancock33,wine-tkg-batocera,$(WINE_CUSTOM_VERSION))
 WINE_CUSTOM_LICENSE = LGPL-2.1+
 WINE_CUSTOM_LICENSE_FILES = COPYING.LIB LICENSE
@@ -25,23 +25,22 @@ WINE_CUSTOM_PRE_CONFIGURE_HOOKS += WINE_CUSTOM_AUTOGEN
 HOST_WINE_CUSTOM_PRE_CONFIGURE_HOOKS += WINE_CUSTOM_AUTOGEN
 
 # Wine needs its own directory structure and tools for cross compiling
-WINE_CUSTOM_CONF_OPTS = \
-	--with-wine-tools=$(BUILD_DIR)/host-wine-custom-$(WINE_CUSTOM_VERSION) \
-	--disable-tests \
-	--without-capi \
-	--without-coreaudio \
-	--without-gettext \
-	--without-gettextpo \
-	--without-gphoto \
-	--without-mingw \
-	--without-opencl \
-	--without-oss \
-	--prefix=/usr/wine/wine-custom \
-	--exec-prefix=/usr/wine/wine-custom
+WINE_CUSTOM_CONF_OPTS = --with-wine-tools=$(BUILD_DIR)/host-wine-custom-$(WINE_CUSTOM_VERSION)
+WINE_CUSTOM_CONF_OPTS += --disable-tests
+WINE_CUSTOM_CONF_OPTS += --exec-prefix=/usr/wine/wine-custom
+WINE_CUSTOM_CONF_OPTS += --prefix=/usr/wine/wine-custom
+WINE_CUSTOM_CONF_OPTS += --without-capi
+WINE_CUSTOM_CONF_OPTS += --without-coreaudio
+WINE_CUSTOM_CONF_OPTS += --without-gettext
+WINE_CUSTOM_CONF_OPTS += --without-gettextpo
+WINE_CUSTOM_CONF_OPTS += --without-gphoto
+WINE_CUSTOM_CONF_OPTS += --without-mingw
+WINE_CUSTOM_CONF_OPTS += --without-opencl
+WINE_CUSTOM_CONF_OPTS += --without-oss
 
 ifeq ($(BR2_x86_64),y)
-WINE_CUSTOM_CONF_OPTS += --enable-win64
 WINE_CUSTOM_CONF_OPTS += --enable-tools
+WINE_CUSTOM_CONF_OPTS += --enable-win64
 else
 WINE_CUSTOM_CONF_OPTS += --disable-win64
 endif
@@ -319,50 +318,49 @@ define HOST_WINE_CUSTOM_INSTALL_CMDS
 endef
 
 # We are focused on the cross compiling tools, disable everything else
-HOST_WINE_CUSTOM_CONF_OPTS += \
-	--disable-tests \
-	--disable-win16 \
-	--disable-winemenubuilder \
-	--without-alsa \
-	--without-capi \
-	--without-coreaudio \
-	--without-cups \
-	--without-dbus \
-	--without-ffmpeg \
-	--without-fontconfig \
-	--without-gnutls \
-	--without-gphoto \
-	--without-gssapi \
-	--without-gstreamer \
-	--without-hwloc \
-	--without-krb5 \
-	--without-mingw \
-	--without-netapi \
-	--without-opencl \
-	--without-opengl \
-	--without-oss \
-	--without-pcap \
-	--without-pcsclite \
-	--without-pulse \
-	--without-sane \
-	--without-sdl \
-	--without-usb \
-	--without-v4l2 \
-	--without-va \
-	--without-vulkan \
-	--without-wayland \
-	--without-x \
-	--without-xcomposite \
-	--without-xcursor \
-	--without-xfixes \
-	--without-xinerama \
-	--without-xinput \
-	--without-xinput2 \
-	--without-xrandr \
-	--without-xrender \
-	--without-xshape \
-	--without-xshm \
-	--without-xxf86vm
+HOST_WINE_CUSTOM_CONF_OPTS += --disable-tests
+HOST_WINE_CUSTOM_CONF_OPTS += --disable-win16
+HOST_WINE_CUSTOM_CONF_OPTS += --disable-winemenubuilder
+HOST_WINE_CUSTOM_CONF_OPTS += --without-alsa
+HOST_WINE_CUSTOM_CONF_OPTS += --without-capi
+HOST_WINE_CUSTOM_CONF_OPTS += --without-coreaudio
+HOST_WINE_CUSTOM_CONF_OPTS += --without-cups
+HOST_WINE_CUSTOM_CONF_OPTS += --without-dbus
+HOST_WINE_CUSTOM_CONF_OPTS += --without-ffmpeg
+HOST_WINE_CUSTOM_CONF_OPTS += --without-fontconfig
+HOST_WINE_CUSTOM_CONF_OPTS += --without-gnutls
+HOST_WINE_CUSTOM_CONF_OPTS += --without-gphoto
+HOST_WINE_CUSTOM_CONF_OPTS += --without-gssapi
+HOST_WINE_CUSTOM_CONF_OPTS += --without-gstreamer
+HOST_WINE_CUSTOM_CONF_OPTS += --without-hwloc
+HOST_WINE_CUSTOM_CONF_OPTS += --without-krb5
+HOST_WINE_CUSTOM_CONF_OPTS += --without-mingw
+HOST_WINE_CUSTOM_CONF_OPTS += --without-netapi
+HOST_WINE_CUSTOM_CONF_OPTS += --without-opencl
+HOST_WINE_CUSTOM_CONF_OPTS += --without-opengl
+HOST_WINE_CUSTOM_CONF_OPTS += --without-oss
+HOST_WINE_CUSTOM_CONF_OPTS += --without-pcap
+HOST_WINE_CUSTOM_CONF_OPTS += --without-pcsclite
+HOST_WINE_CUSTOM_CONF_OPTS += --without-pulse
+HOST_WINE_CUSTOM_CONF_OPTS += --without-sane
+HOST_WINE_CUSTOM_CONF_OPTS += --without-sdl
+HOST_WINE_CUSTOM_CONF_OPTS += --without-usb
+HOST_WINE_CUSTOM_CONF_OPTS += --without-v4l2
+HOST_WINE_CUSTOM_CONF_OPTS += --without-va
+HOST_WINE_CUSTOM_CONF_OPTS += --without-vulkan
+HOST_WINE_CUSTOM_CONF_OPTS += --without-wayland
+HOST_WINE_CUSTOM_CONF_OPTS += --without-x
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xcomposite
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xcursor
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xfixes
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xinerama
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xinput
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xinput2
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xrandr
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xrender
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xshape
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xshm
+HOST_WINE_CUSTOM_CONF_OPTS += --without-xxf86vm
 
 # Cleanup final directory
 define WINE_CUSTOM_REMOVE_INCLUDES_HOOK

@@ -3,10 +3,10 @@
 # dolphin-emu
 #
 ################################################################################
-# Version: Commits on Dec 12, 2026
-DOLPHIN_EMU_VERSION = 0678b22da67efe193456c79b27a3922a826d7047
+# Version: Commits on Dec 19, 2026
+DOLPHIN_EMU_VERSION = ff4754bc25541bc47513dd09823c6aee5bc133ac
 DOLPHIN_EMU_VERSION_MAJOR = 2609
-DOLPHIN_EMU_VERSION_MINOR = 374
+DOLPHIN_EMU_VERSION_MINOR = 398
 DOLPHIN_EMU_SITE = https://github.com/dolphin-emu/dolphin
 DOLPHIN_EMU_SITE_METHOD = git
 DOLPHIN_EMU_GIT_SUBMODULES = YES
@@ -57,11 +57,11 @@ endif
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
 DOLPHIN_EMU_DEPENDENCIES += xlib_libX11 xlib_libXi xlib_libXrandr
-DOLPHIN_EMU_CONF_OPTS += -DENABLE_X11=ON
 DOLPHIN_EMU_CONF_OPTS += -DENABLE_NOGUI=ON
+DOLPHIN_EMU_CONF_OPTS += -DENABLE_X11=ON
 else
-DOLPHIN_EMU_CONF_OPTS += -DENABLE_X11=OFF
 DOLPHIN_EMU_CONF_OPTS += -DENABLE_NOGUI=OFF
+DOLPHIN_EMU_CONF_OPTS += -DENABLE_X11=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
@@ -71,13 +71,13 @@ DOLPHIN_EMU_CONF_OPTS += -DENABLE_VULKAN=OFF
 endif
 
 define DOLPHIN_EMU_PRE_CONFIGURE_HOOK
-	sed -i 's/set(DOLPHIN_VERSION_MAJOR .*)/set(DOLPHIN_VERSION_MAJOR "$(DOLPHIN_EMU_VERSION_MAJOR)")/' $(@D)/CMake/ScmRevGen.cmake
-	sed -i 's/set(DOLPHIN_VERSION_MINOR .*)/set(DOLPHIN_VERSION_MINOR "$(DOLPHIN_EMU_VERSION_MINOR)")/' $(@D)/CMake/ScmRevGen.cmake
+	$(SED) 's/set(DOLPHIN_VERSION_MAJOR .*)/set(DOLPHIN_VERSION_MAJOR "$(DOLPHIN_EMU_VERSION_MAJOR)")/' $(@D)/CMake/ScmRevGen.cmake
+	$(SED) 's/set(DOLPHIN_VERSION_MINOR .*)/set(DOLPHIN_VERSION_MINOR "$(DOLPHIN_EMU_VERSION_MINOR)")/' $(@D)/CMake/ScmRevGen.cmake
 endef
 
 define DOLPHIN_EMU_INI
 	# copy extra triforce ini files - force overwrite
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/dolphin-emu/Sys/GameSettings $(DOLPHIN_EMU_PKGDIR)/ini/*.ini
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/dolphin-emu/Sys/GameSettings $(DOLPHIN_EMU_PKGDIR)/ini/*.ini
 	cd $(TARGET_DIR)/usr/bin && ln -sf dolphin-emu dolphin-emu.desktopconfig
 endef
 

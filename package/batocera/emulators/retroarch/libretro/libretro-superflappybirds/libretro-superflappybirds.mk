@@ -10,11 +10,11 @@ LIBRETRO_SUPERFLAPPYBIRDS_LICENSE = GPL-3.0
 LIBRETRO_SUPERFLAPPYBIRDS_EMULATOR_INFO = superflappybirds.libretro.core.yml
 
 LIBRETRO_SUPERFLAPPYBIRDS_SUPPORTS_IN_SOURCE_BUILD = NO
-LIBRETRO_SUPERFLAPPYBIRDS_CONF_OPTS += -DUSE_OpenMP=OFF
 LIBRETRO_SUPERFLAPPYBIRDS_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
+LIBRETRO_SUPERFLAPPYBIRDS_CONF_OPTS += -DUSE_OpenMP=OFF
 
 define LIBRETRO_SUPERFLAPPYBIRDS_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/superflappybirds
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/superflappybirds
 
 	$(INSTALL) -D $(@D)/buildroot-build/superflappybirds_libretro.so $(TARGET_DIR)/usr/lib/libretro/superflappybirds_libretro.so
 	cp -r  $(@D)/resources $(TARGET_DIR)/usr/lib/libretro

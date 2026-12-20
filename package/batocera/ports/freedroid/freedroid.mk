@@ -16,10 +16,10 @@ FREEDROID_SUPPORTS_IN_SOURCE_BUILD = NO
 define FREEDROID_INSTALL_TARGET_CMDS
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) -C $(@D) PREFIX=/usr STRIP=/bin/true DESTDIR=$(TARGET_DIR) install
 	# install es media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/freedroid
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/freedroid
 	cp -a  $(FREEDROID_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/freedroid/
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(FREEDROID_PKGDIR)/freedroid.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(FREEDROID_PKGDIR)/freedroid.keys
 endef
 
 $(eval $(autotools-package))

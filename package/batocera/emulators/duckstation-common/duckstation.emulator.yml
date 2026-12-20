@@ -317,7 +317,7 @@ custom_features:
   duckstation_crosshair:
     group: LIGHT GUN
     prompt: CROSSHAIR
-    description:
+    description: Show the light gun crosshair.
     choices:
       Disabled (Default): "0"
       Enabled: "1"

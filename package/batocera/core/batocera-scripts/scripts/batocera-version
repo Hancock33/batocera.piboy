@@ -2,7 +2,7 @@
 
 ## Symbol Matrix
 ## According: https://wiki.batocera.org/launch_a_script
-## b    = user setted some boot scripts
+## b    = user set some boot scripts
 ## u{n} = a userservices is active, n shows number of activated services
 ## g    = ES user scripts found in $HOME/configs/emulationstations/scripts
 ## c2   = custom_service and custom.sh found
@@ -15,7 +15,7 @@ FIND_EXT=$(find -L /userdata/system -maxdepth 1 -name "extension_*.tar.gz" -prin
 FIND_OVERLAY=
 test -e "/boot/boot/overlay" && FIND_OVERLAY=1
 
-# rather used to check autoconvertion and if users added annother custom.sh
+# rather used to check autoconversion and if users added another custom.sh
 FIND_CUSTOMSH=
 test -e "/userdata/system/services/custom_service" && FIND_CUSTOMSH=false
 test -e "/userdata/system/custom.sh"               && FIND_CUSTOMSH=true

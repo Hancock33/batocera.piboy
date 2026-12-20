@@ -13,10 +13,10 @@ SPACECADETPINBALL_EMULATOR_INFO = spacecadetpinball.emulator.yml
 SPACECADETPINBALL_SUPPORTS_IN_SOURCE_BUILD = NO
 
 define SPACECADETPINBALL_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/spacecadetpinball
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/spacecadetpinball
 	$(INSTALL) -D $(@D)/bin/SpaceCadetPinball $(TARGET_DIR)/usr/bin
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(SPACECADETPINBALL_PKGDIR)/spacecadetpinball.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(SPACECADETPINBALL_PKGDIR)/spacecadetpinball.keys
 endef
 
 $(eval $(cmake-package))

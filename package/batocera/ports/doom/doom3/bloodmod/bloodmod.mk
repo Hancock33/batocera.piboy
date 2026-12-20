@@ -12,7 +12,7 @@ BLOODMOD_LICENSE_FILES = COPYING.txt
 BLOODMOD_DEPENDENCIES = dhewm3
 
 define BLOODMOD_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/bloodmod*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/bloodmod*.so
 endef
 
 $(eval $(cmake-package))

@@ -1,5 +1,4 @@
 diff --git a/Oxygen/sonic3air/build/_cmake/CMakeLists.txt b/Oxygen/sonic3air/build/_cmake/CMakeLists.txt
-index 6e0943b..a1b667d 100644
 --- a/Oxygen/sonic3air/build/_cmake/CMakeLists.txt
 +++ b/Oxygen/sonic3air/build/_cmake/CMakeLists.txt
 @@ -12,12 +12,19 @@ project(Sonic3AIR)
@@ -100,8 +99,8 @@ index 6e0943b..a1b667d 100644
 +endif()
  
  
- # batocera - use system zlib
-@@ -379,4 +428,3 @@ target_link_libraries(Sonic3AIR oxygen)
+ # zlib sources as virtual subdirectory "zlib"
+@@ -393,4 +438,3 @@ target_link_libraries(Sonic3AIR oxygen)
  if (USE_DISCORD)
  	target_link_libraries(Sonic3AIR discord_game_sdk_source)
  endif()

@@ -8,7 +8,7 @@
 # batocera-es-thebezelproject 'list', 'install or remove <system>'
 #
 # 20190801 Initial release
-# 20191120 Rewite all script for incremential runtime
+# 20191120 Rewrite all script for incremental runtime
 # 20200410 Fix : Support for daphne did not work
 # 20200708 Fix : Default bezel was never copied
 # 20200709 Add : Progress count (started from Terminal/SSH vs ES)
@@ -386,7 +386,7 @@ function install() {
 				record "ROM: #$roms_count $rom_name"
 
 				# *********************************************
-				# parse index file for maching rom_name
+				# parse index file for matching rom_name
 				matching_rom=0
 				while IFS=$'  \t' read index_bezel_md5 index_bezel_name; do
 						[ -z "$index_bezel_name" ] && continue

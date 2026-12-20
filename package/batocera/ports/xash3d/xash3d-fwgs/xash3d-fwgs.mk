@@ -3,8 +3,8 @@
 # xash3d-fwgs
 #
 ################################################################################
-# Version: Commits on Dec 09, 2026
-XASH3D_FWGS_VERSION = f31b8c3b0cb6290c666222348d8ff2b1ba2f6e26
+# Version: Commits on Dec 15, 2026
+XASH3D_FWGS_VERSION = 5c0b95ca825d4aec0facf64828c47f5e5ac95249
 XASH3D_FWGS_SITE = https://github.com/FWGS/xash3d-fwgs.git
 XASH3D_FWGS_SITE_METHOD = git
 XASH3D_FWGS_GIT_SUBMODULES = yes
@@ -14,9 +14,9 @@ XASH3D_FWGS_DEPENDENCIES += opusfile sdl2 sdl2_image sdl2_mixer sdl2_ttf zlib
 XASH3D_FWGS_EMULATOR_INFO = xash3d_fwgs.emulator.yml
 
 XASH3D_FWGS_CONF_OPTS += --build-type=release
+XASH3D_FWGS_CONF_OPTS += --disable-menu-changegame
 XASH3D_FWGS_CONF_OPTS += --enable-packaging
 XASH3D_FWGS_CONF_OPTS += --sdl2=$(STAGING_DIR)/usr
-XASH3D_FWGS_CONF_OPTS += --disable-menu-changegame
 
 ifeq ($(BR2_ARCH_IS_64),y)
 XASH3D_FWGS_CONF_OPTS += --64bits
@@ -41,7 +41,7 @@ endif
 endif
 
 define XASH3D_FWGS_EXTRACT_GL4ES
-	mkdir -p $(@D)/3rdparty/gl4es/gl4es
+	$(INSTALL) -d $(@D)/3rdparty/gl4es/gl4es
 	$(TAR) -xf $(XASH3D_FWGS_DL_DIR)/$(XASH3D_FWGS_GL4ES_VERSION).tar.gz --strip-components=1 -C $(@D)/3rdparty/gl4es/gl4es
 endef
 

@@ -46,8 +46,8 @@ class Desmume(AssociatedMouseMixin, RACore):
         texture_smoothing = self.config.get_str('texture_smoothing', 'disabled')
         core_options.set('desmume_gfx_texture_smoothing', texture_smoothing)
 
-        # MSAA and texture smoothing only apply to the OpenGL rasterizer; the core
-        # falls back to the software rasterizer when no GL context is available
+        # MSAA and texture smoothing only apply to the OpenGL rasteriser; the core
+        # falls back to the software rasteriser when no GL context is available
         core_options.set(
             'desmume_opengl_mode',
             'enabled' if multisampling != 'disabled' or texture_smoothing == 'enabled' else 'disabled',

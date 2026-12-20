@@ -92,7 +92,7 @@ class Flycast(FlycastVL):
         # Threaded Rendering
         core_options.set('reicast_threaded_rendering', 'enabled')
 
-        # Crossbar Colors
+        # Crossbar Colours
         need_crosses = self.emulator.guns_need_crosses
         core_options.set_from_config('reicast_lightgun1_crosshair', default='Red' if need_crosses else 'disabled')
         core_options.set_from_config('reicast_lightgun2_crosshair', default='Blue' if need_crosses else 'disabled')
@@ -195,7 +195,7 @@ class ParallelDC(Flycast):
 
         core_options.set('reicast_threaded_rendering', 'enabled')
 
-        # Crossbar Colors
+        # Crossbar Colours
         need_crosses = self.emulator.guns_need_crosses
         core_options.set_from_config('reicast_lightgun1_crosshair', default='Red' if need_crosses else 'disabled')
         core_options.set_from_config('reicast_lightgun2_crosshair', default='Blue' if need_crosses else 'disabled')

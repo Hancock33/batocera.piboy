@@ -3,8 +3,8 @@
 # ryujinx
 #
 ################################################################################
-# Version: Commits on Dec 05, 2026
-RYUJINX_VERSION = 6bc917e3ab567f81980b3318fa04a627b2369c05
+# Version: Commits on Dec 19, 2026
+RYUJINX_VERSION = 672518d5e9d3eb024a586f9af60b93cdbbe516a5
 RYUJINX_SITE = https://git.ryujinx.app/projects/Kenji-NX.git
 RYUJINX_SITE_METHOD = git
 RYUJINX_GIT_SUBMODULES = YES
@@ -30,16 +30,16 @@ endef
 
 define RYUJINX_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/ryujinx
-	mkdir -p $(TARGET_DIR)/usr/bin/ryujinx
-	cp -avr $(@D)/publish/* $(TARGET_DIR)/usr/bin/ryujinx
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/ryujinx
+	cp -a $(@D)/publish/* $(TARGET_DIR)/usr/bin/ryujinx
 	rm -rf   $(TARGET_DIR)/usr/bin/ryujinx/{libSDL3.so,libav*,libglfw*}
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/mime $(@D)/publish/mime/Ryujinx.xml
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/mime $(@D)/publish/mime/Ryujinx.xml
 endef
 
 define RYUJINX_DOTNET_INSTALL
 	rm -rf $(HOST_DIR)/dotnet
 	mkdir $(HOST_DIR)/dotnet
-	tar -xf $(RYUJINX_DL_DIR)/$(RYUJINX_DOTNET_FILE) -C $(HOST_DIR)/dotnet
+	$(TAR) -xf $(RYUJINX_DL_DIR)/$(RYUJINX_DOTNET_FILE) -C $(HOST_DIR)/dotnet
 	rm -rf $(HOME)/.local/share/NuGet
 	rm -rf $(HOME)/.nuget/packages
 	rm -rf /tmp/NuGetScratch*

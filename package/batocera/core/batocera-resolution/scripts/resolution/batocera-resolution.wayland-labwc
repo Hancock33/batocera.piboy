@@ -56,30 +56,19 @@ _reconfigure_labwc() {
 
 # wlroots needs its Vulkan renderer, both connector properties and an EDID listing BT.2020 and PQ
 _hdr_capable() {
-    local card driver name
+    local edid
 
     [ "${WLR_RENDERER}" = "vulkan" ] || return 1
 
-    for card in /sys/class/drm/card[0-9]*; do
-        case "${card##*/}" in *-*) continue ;; esac
-        driver=$(basename "$(readlink -f "${card}/device/driver")")
-        for name in $(modetest -M "${driver}" -c 2>/dev/null | awk -F'\t' '
-            /^[0-9]+\t/ {
-                if (name != "" && cs && md) print name
-                name = ($3 == "connected") ? $4 : ""
-                gsub(/ /, "", name)
-                cs = md = 0
-            }
-            /^\t[0-9]+ Colorspace:/ { cs = 1 }
-            /^\t[0-9]+ HDR_OUTPUT_METADATA:/ { md = 1 }
-            END { if (name != "" && cs && md) print name }'); do
-            edid-decode "${card}-${name}/edid" 2>/dev/null | awk '
-                /Colorimetry Data Block/ { c = 1; next }
-                /Block:/ { c = 0 }
-                c && /BT2020/ { b = 1 }
-                /SMPTE ST2084/ { p = 1 }
-                END { exit !(b && p) }' && return 0
-        done
+    for edid in $(drm_info -j 2>/dev/null | jq -r '.[].connectors[]?
+            | select(.status == 1 and .properties.Colorspace and .properties.HDR_OUTPUT_METADATA)
+            | .properties.EDID.data // empty'); do
+        echo "${edid}" | base64 -d | edid-decode 2>/dev/null | awk '
+            /Colorimetry Data Block/ { c = 1; next }
+            /Block:/ { c = 0 }
+            c && /BT2020/ { b = 1 }
+            /SMPTE ST2084/ { p = 1 }
+            END { exit !(b && p) }' && return 0
     done
     return 1
 }
@@ -97,18 +86,7 @@ _set_hdr() {
 }
 
 _vrr_capable() {
-    local card driver
-
-    for card in /sys/class/drm/card[0-9]*; do
-        case "${card##*/}" in *-*) continue ;; esac
-        driver=$(basename "$(readlink -f "${card}/device/driver")")
-        modetest -M "${driver}" -c 2>/dev/null | awk -F'\t' '
-            /^[0-9]+\t/ { connected = ($3 == "connected") }
-            /^\t[0-9]+ vrr_capable:/ { vrr = 1; next }
-            vrr && /^\t\tvalue:/ { if (connected && $3 == "value: 1") found = 1; vrr = 0 }
-            END { exit !found }' && return 0
-    done
-    return 1
+    drm_info -j 2>/dev/null | jq -e 'any(.[].connectors[]?; .status == 1 and .properties.vrr_capable.value == 1)' >/dev/null
 }
 
 # labwc only applies adaptiveSync when an output is set up, so this has to run before it starts
@@ -317,9 +295,9 @@ _get_enable_args() {
 
 f_minTomaxResolution() {
     local MAX_RES_PARAM="$1"
-    local MAXWIDTH MAXHEIGHT MAX_PIXELS
+    local MAXWIDTH MAXHEIGHT MAX_SIDE
     local CURRENT_MODE_STR CURRENT_RESOLUTION
-    local CURRENTWIDTH CURRENTHEIGHT CURRENT_PIXELS
+    local CURRENTWIDTH CURRENTHEIGHT CURRENT_SIDE
 
     if [ -z "${PSCREEN}" ]; then
         _log "f_minTomaxResolution: PSCREEN is empty."
@@ -334,9 +312,10 @@ f_minTomaxResolution() {
         MAXWIDTH=1920
         MAXHEIGHT=1080
     fi
-    MAX_PIXELS=$((MAXWIDTH * MAXHEIGHT))
+    # limit the long side only, so 16:10 and 4:3 screens keep their native height
+    MAX_SIDE=$((MAXWIDTH > MAXHEIGHT ? MAXWIDTH : MAXHEIGHT))
 
-    _log "f_minTomaxResolution: Target max ${MAXWIDTH}x${MAXHEIGHT} (Total pixels: ${MAX_PIXELS}) for PSCREEN='${PSCREEN}'"
+    _log "f_minTomaxResolution: Target max ${MAXWIDTH}x${MAXHEIGHT} (long side ${MAX_SIDE}) for PSCREEN='${PSCREEN}'"
 
     # Get current mode
     CURRENT_MODE_STR=$(_get_current_mode_string "${PSCREEN}")
@@ -349,17 +328,19 @@ f_minTomaxResolution() {
     CURRENT_RESOLUTION=$(echo "${CURRENT_MODE_STR}" | cut -d'@' -f1)
     CURRENTWIDTH=$(echo "${CURRENT_RESOLUTION}" | cut -dx -f1)
     CURRENTHEIGHT=$(echo "${CURRENT_RESOLUTION}" | cut -dx -f2)
-    CURRENT_PIXELS=$((CURRENTWIDTH * CURRENTHEIGHT))
+    CURRENT_SIDE=$((CURRENTWIDTH > CURRENTHEIGHT ? CURRENTWIDTH : CURRENTHEIGHT))
 
-    # It checks total pixels, which is safe for portrait and landscape screens.
-    if [ "${CURRENT_PIXELS}" -le "${MAX_PIXELS}" ]; then
+    # Comparing the long side works for portrait and landscape screens.
+    if [ "${CURRENT_SIDE}" -le "${MAX_SIDE}" ]; then
         _log "f_minTomaxResolution: Current resolution is within limits. Nothing to do."
         exit 0
     fi
 
+    # the largest mode within the limit, preferring the current aspect ratio
     BEST_MODE=$(_get_available_modes "${PSCREEN}" | {
         _BEST_MODE_SUB=""
         _BEST_AREA_SUB=0
+        _BEST_SAME_SUB=0
 
         while IFS= read -r mode; do
             resolution=$(echo "${mode}" | cut -d'@' -f1)
@@ -370,12 +351,21 @@ f_minTomaxResolution() {
                 continue
             fi
 
+            if [ "$((width > height ? width : height))" -gt "${MAX_SIDE}" ]; then
+                continue
+            fi
+
             area=$((width * height))
-            if [ "${area}" -le "${MAX_PIXELS}" ]; then
-                if [ "${area}" -gt "${_BEST_AREA_SUB}" ]; then
-                    _BEST_MODE_SUB="${mode}"
-                    _BEST_AREA_SUB="${area}"
-                fi
+            delta=$((width * CURRENTHEIGHT - height * CURRENTWIDTH))
+            same=0
+            if [ "$((delta < 0 ? -delta : delta))" -le "$((height * CURRENTWIDTH / 100))" ]; then
+                same=1
+            fi
+
+            if [ "${same}" -gt "${_BEST_SAME_SUB}" ] || { [ "${same}" -eq "${_BEST_SAME_SUB}" ] && [ "${area}" -gt "${_BEST_AREA_SUB}" ]; }; then
+                _BEST_MODE_SUB="${mode}"
+                _BEST_AREA_SUB="${area}"
+                _BEST_SAME_SUB="${same}"
             fi
         done
         echo "${_BEST_MODE_SUB}"
@@ -394,7 +384,7 @@ f_minTomaxResolution() {
             fi
         fi
     else
-        _log "f_minTomaxResolution: No suitable resolution found within max pixels ${MAX_PIXELS}."
+        _log "f_minTomaxResolution: No suitable resolution found within long side ${MAX_SIDE}."
         exit 1
     fi
 }
@@ -687,7 +677,7 @@ case "${ACTION}" in
 
     "repositionOutputs")
         # This function arranges the specified outputs.
-        # For the top-bottom devices (i.e. AYN_Thor), it stacks them vertically, centering them.
+        # For the top-bottom devices (i.e. AYN_Thor), it stacks them vertically, centring them.
         # For all other models, it arranges them horizontally.
         DISPLAY_POSITION=$1
         shift

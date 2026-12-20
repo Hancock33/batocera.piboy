@@ -3,7 +3,7 @@
 # broadcom-wl
 #
 ################################################################################
-# Version: Commits on Sep 18, 2015
+# Version: Commits on Sept 18, 2015
 BROADCOM_WL_VERSION = 6_30_223_271
 BROADCOM_WL_SOURCE = hybrid-v35_64-nodebug-pcoem-$(BROADCOM_WL_VERSION).tar.gz
 BROADCOM_WL_SITE = https://docs.broadcom.com/docs-and-downloads/docs/linux_sta
@@ -22,10 +22,8 @@ endef
 BROADCOM_WL_POST_PATCH_HOOKS += BROADCOM_WL_FIX_MAKEFILE
 
 define BROADCOM_WL_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0644 $(BROADCOM_WL_PKGDIR)/blacklist-wl.conf \
-	    $(TARGET_DIR)/etc/modprobe.d/blacklist-wl.conf
-	$(INSTALL) -D -m 0755 $(BROADCOM_WL_PKGDIR)/S05broadcom-wl \
-	    $(TARGET_DIR)/etc/init.d/S05broadcom-wl
+	$(INSTALL) -D -m 0644 $(BROADCOM_WL_PKGDIR)/blacklist-wl.conf $(TARGET_DIR)/etc/modprobe.d/blacklist-wl.conf
+	$(INSTALL) -D -m 0755 $(BROADCOM_WL_PKGDIR)/S05broadcom-wl $(TARGET_DIR)/etc/init.d/S05broadcom-wl
 endef
 
 $(eval $(kernel-module))

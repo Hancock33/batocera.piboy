@@ -1,8 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 69ef97207..4f02a8eab 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -544,7 +544,7 @@ else()
+@@ -548,7 +548,7 @@ else()
  endif()
  
  # ZMUSIC
@@ -12,7 +11,6 @@ index 69ef97207..4f02a8eab 100644
      libretro_build_audio()
  endif()
 diff --git a/libraries/ZMusic/source/CMakeLists.txt b/libraries/ZMusic/source/CMakeLists.txt
-index 6843fa159..4d0f36130 100644
 --- a/libraries/ZMusic/source/CMakeLists.txt
 +++ b/libraries/ZMusic/source/CMakeLists.txt
 @@ -69,7 +69,7 @@ if(NOT WIN32 AND NOT APPLE)

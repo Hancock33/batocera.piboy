@@ -1,2 +1,7 @@
 config BR2_PACKAGE_PM_UTILS
-	bool "PM_UTILS"
+	bool "pm-utils"
+
+	help
+	  Power management scripts for suspend and hibernate.
+
+	  https://pm-utils.freedesktop.org/

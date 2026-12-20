@@ -1,5 +1,5 @@
 ## SYSTEM EXHUMED/POWERSLAVE ##
 -------------------------------------------------------------------------------
-ROM files extensions accepted: ".mov"
+ROM files extensions accepted: ".pcexhumed"
 -------------------------------------------------------------------------------
-Extensions des fichiers ROMs permises: ".mov"
+Extensions des fichiers ROMs permises: ".pcexhumed"

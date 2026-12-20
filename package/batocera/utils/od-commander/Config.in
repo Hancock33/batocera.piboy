@@ -1,5 +1,5 @@
 config BR2_PACKAGE_OD_COMMANDER
-	bool "commander"
+	bool "od-commander"
 	select BR2_PACKAGE_DEJAVU
 	select BR2_PACKAGE_NANUM_FONT
 	select BR2_PACKAGE_SDL2

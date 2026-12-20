@@ -1,6 +1,7 @@
-diff -ruN wine-proton_old/dlls/nsiproxy.sys/Makefile.in wine-proton_new/dlls/nsiproxy.sys/Makefile.in
---- wine-proton_old/dlls/nsiproxy.sys/Makefile.in	2026-09-27 13:30:04.369928586 +0000
-+++ wine-proton_new/dlls/nsiproxy.sys/Makefile.in	2026-09-27 14:19:10.391080440 +0000
+diff --git a/dlls/nsiproxy.sys/Makefile.in b/dlls/nsiproxy.sys/Makefile.in
+index 40ea070..d99b97d 100644
+--- a/dlls/nsiproxy.sys/Makefile.in
++++ b/dlls/nsiproxy.sys/Makefile.in
 @@ -1,7 +1,7 @@
  MODULE    = nsiproxy.sys
  UNIXLIB   = nsiproxy.so
@@ -10,10 +11,11 @@ diff -ruN wine-proton_old/dlls/nsiproxy.sys/Makefile.in wine-proton_new/dlls/nsi
  
  EXTRADLLFLAGS = -Wl,--subsystem,native
  
-diff -ruN wine-proton_old/dlls/ntdll/unix/loader.c wine-proton_new/dlls/ntdll/unix/loader.c
---- wine-proton_old/dlls/ntdll/unix/loader.c	2026-09-27 14:18:44.101082527 +0000
-+++ wine-proton_new/dlls/ntdll/unix/loader.c	2026-09-27 14:19:33.505769161 +0000
-@@ -548,19 +548,7 @@
+diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
+index d3fbc60..b72a77e 100644
+--- a/dlls/ntdll/unix/loader.c
++++ b/dlls/ntdll/unix/loader.c
+@@ -485,19 +485,7 @@ char *get_alternate_wineloader( WORD machine )
  static void preloader_exec( char **argv, WORD machine )
  {
  #ifdef HAVE_WINE_PRELOADER
@@ -34,10 +36,11 @@ diff -ruN wine-proton_old/dlls/ntdll/unix/loader.c wine-proton_new/dlls/ntdll/un
  #ifdef __APPLE__
      {
          posix_spawnattr_t attr;
-diff -ruN wine-proton_old/dlls/ntdll/unix/signal_x86_64.c wine-proton_new/dlls/ntdll/unix/signal_x86_64.c
---- wine-proton_old/dlls/ntdll/unix/signal_x86_64.c	2026-09-27 14:18:44.103082525 +0000
-+++ wine-proton_new/dlls/ntdll/unix/signal_x86_64.c	2026-09-27 14:19:10.391765594 +0000
-@@ -109,6 +109,8 @@
+diff --git a/dlls/ntdll/unix/signal_x86_64.c b/dlls/ntdll/unix/signal_x86_64.c
+index 2bbaa6f..3c604cd 100644
+--- a/dlls/ntdll/unix/signal_x86_64.c
++++ b/dlls/ntdll/unix/signal_x86_64.c
+@@ -104,6 +104,8 @@ static USHORT fs32_sel;  /* selector for %fs in 32-bit mode */
   */
  #ifdef linux
  
@@ -46,9 +49,10 @@ diff -ruN wine-proton_old/dlls/ntdll/unix/signal_x86_64.c wine-proton_new/dlls/n
  #include <asm/prctl.h>
  static inline int arch_prctl( int func, void *ptr ) { return syscall( __NR_arch_prctl, func, ptr ); }
  
-diff -ruN wine-proton_old/dlls/win32u/vulkan.c wine-proton_new/dlls/win32u/vulkan.c
---- wine-proton_old/dlls/win32u/vulkan.c	2026-09-27 14:18:44.108082520 +0000
-+++ wine-proton_new/dlls/win32u/vulkan.c	2026-09-27 14:19:10.395170566 +0000
+diff --git a/dlls/win32u/vulkan.c b/dlls/win32u/vulkan.c
+index b0ae3f0..4006129 100644
+--- a/dlls/win32u/vulkan.c
++++ b/dlls/win32u/vulkan.c
 @@ -28,6 +28,7 @@
  #include <dlfcn.h>
  #include <pthread.h>
@@ -57,7 +61,7 @@ diff -ruN wine-proton_old/dlls/win32u/vulkan.c wine-proton_new/dlls/win32u/vulka
  #include <assert.h>
  
  #include "ntstatus.h"
-@@ -37,6 +38,13 @@
+@@ -39,6 +40,13 @@
  
  WINE_DEFAULT_DEBUG_CHANNEL(vulkan);
  

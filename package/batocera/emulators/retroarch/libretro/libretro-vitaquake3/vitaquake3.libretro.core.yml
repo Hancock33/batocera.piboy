@@ -1,0 +1,103 @@
+custom_features:
+  # Display
+  vitaquakeiii_resolution:
+    group: DISPLAY
+    prompt: INTERNAL RESOLUTION
+    description: Applies on restart.
+    choices:
+      640x480: 640x480
+      800x600: 800x600
+      960x544 (Default): 960x544
+      1024x768: 1024x768
+      1280x720: 1280x720
+      1280x960: 1280x960
+      1600x1200: 1600x1200
+      1920x1080: 1920x1080
+      2560x1440: 2560x1440
+      3840x2160: 3840x2160
+  vitaquakeiii_framerate:
+    group: DISPLAY
+    prompt: FRAMERATE
+    description: Auto matches the display refresh rate. Applies on restart.
+    choices:
+      Auto (Default): auto
+      50 fps: '50'
+      60 fps: '60'
+      72 fps: '72'
+      75 fps: '75'
+      90 fps: '90'
+      100 fps: '100'
+      120 fps: '120'
+      144 fps: '144'
+      165 fps: '165'
+      240 fps: '240'
+  vitaquakeiii_wide:
+    group: DISPLAY
+    prompt: WIDESCREEN
+    choices:
+      Hor+ (Default): enabled
+      Vert-: disabled
+  vitaquakeiii_overbrights:
+    group: DISPLAY
+    prompt: OVERBRIGHTS
+    description: Wider lighting range at the cost of colour precision. Applies on restart.
+    choices:
+      'On (Default)': enabled
+      'Off': disabled
+  vitaquakeiii_shadows:
+    group: DISPLAY
+    prompt: SHADOWS QUALITY
+    choices:
+      'Off': disabled
+      Low (Default): low
+      High: high
+  vitaquakeiii_filter:
+    group: DISPLAY
+    prompt: TEXTURE FILTER
+    choices:
+      'Off': disabled
+      Linear: linear
+      Bilinear (Default): bilinear
+      Trilinear: trilinear
+  # Audio
+  vitaquakeiii_audio_samplerate:
+    group: AUDIO
+    prompt: SOUND SAMPLERATE
+    description: Applies on restart.
+    choices:
+      Auto (Default): auto
+      32 kHz: '32000'
+      44 kHz: '44100'
+      48 kHz: '48000'
+      96 kHz: '96000'
+  # Controls
+  vitaquakeiii_invert_y_axis:
+    group: CONTROLS
+    prompt: INVERT Y AXIS
+    choices:
+      'On (Default)': enabled
+      'Off': disabled
+  # Game Options
+  vitaquakeiii_pickups:
+    group: GAME OPTIONS
+    prompt: 2D PICKUPS
+    choices:
+      'Off (Default)': disabled
+      'On': enabled
+  vitaquakeiii_weapon:
+    group: GAME OPTIONS
+    prompt: SHOW EQUIPPED WEAPON
+    choices:
+      'On (Default)': enabled
+      'Off': disabled
+  vitaquakeiii_strict_paks:
+    group: GAME OPTIONS
+    prompt: STRICT PAK CHECKING
+    description: Require a complete, checksum-verified pak0-pak8 set.
+    choices:
+      'Off (Default)': disabled
+      'On': enabled
+file_extensions:
+  - quake3
+systems:
+  - quake3

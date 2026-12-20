@@ -1,8 +1,7 @@
 diff --git a/neo/sys/linux/main.cpp b/neo/sys/linux/main.cpp
-index 0f1717d..00a534b 100644
 --- a/neo/sys/linux/main.cpp
 +++ b/neo/sys/linux/main.cpp
-@@ -398,13 +398,13 @@ main
+@@ -410,13 +410,13 @@
  int main(int argc, char **argv) {
  	// Prevent running Doom 3 as root
  	// Borrowed from Yamagi Quake II
@@ -22,4 +21,3 @@ index 0f1717d..00a534b 100644
  	// fallback path to the binary for systems without /proc
  	// while not 100% reliable, its good enough
  	if (argc > 0) {
-

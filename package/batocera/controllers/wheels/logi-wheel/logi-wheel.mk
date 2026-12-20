@@ -40,12 +40,9 @@ endef
 LOGI_WHEEL_PRE_BUILD_HOOKS += LOGI_WHEEL_BUILD_LIBTRUEFORCE
 
 define LOGI_WHEEL_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 $(LOGI_WHEEL_BIN_DIR)/logi-wheel \
-		$(TARGET_DIR)/usr/bin/logi-wheel
-	$(INSTALL) -D -m 0755 $(LOGI_WHEEL_BIN_DIR)/logi-ffb \
-		$(TARGET_DIR)/usr/bin/logi-ffb
-	$(INSTALL) -D -m 0755 $(LOGI_WHEEL_BIN_DIR)/logi-tf-sim \
-		$(TARGET_DIR)/usr/bin/logi-tf-sim
+	$(INSTALL) -D -m 0755 $(LOGI_WHEEL_BIN_DIR)/logi-wheel $(TARGET_DIR)/usr/bin/logi-wheel
+	$(INSTALL) -D -m 0755 $(LOGI_WHEEL_BIN_DIR)/logi-ffb $(TARGET_DIR)/usr/bin/logi-ffb
+	$(INSTALL) -D -m 0755 $(LOGI_WHEEL_BIN_DIR)/logi-tf-sim $(TARGET_DIR)/usr/bin/logi-tf-sim
 endef
 
 # the Slint desktop app, launched from the desktop mode as
@@ -55,8 +52,7 @@ LOGI_WHEEL_DEPENDENCIES += fontconfig libxkbcommon xlib_libX11
 LOGI_WHEEL_CARGO_BUILD_OPTS += -p logi-wheel-gui
 
 define LOGI_WHEEL_INSTALL_GUI
-	$(INSTALL) -D -m 0755 $(LOGI_WHEEL_BIN_DIR)/logi-wheel-gui \
-		$(TARGET_DIR)/usr/bin/logi-wheel-gui
+	$(INSTALL) -D -m 0755 $(LOGI_WHEEL_BIN_DIR)/logi-wheel-gui $(TARGET_DIR)/usr/bin/logi-wheel-gui
 endef
 LOGI_WHEEL_POST_INSTALL_TARGET_HOOKS += LOGI_WHEEL_INSTALL_GUI
 endif

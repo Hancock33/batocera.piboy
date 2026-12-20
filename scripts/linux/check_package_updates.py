@@ -9,7 +9,7 @@ import urllib.parse
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-# --- COLORS ---
+# --- COLOURS ---
 RESET = "\033[0m"
 RED = "\033[1;31m"
 GREEN = "\033[1;32m"
@@ -35,7 +35,7 @@ GROUPS = {
         "libretro-beetle-pcfx", "libretro-beetle-psx", "libretro-beetle-saturn",
         "libretro-beetle-supergrafx", "libretro-beetle-vb", "libretro-beetle-wswan",
         "libretro-blastem", "libretro-bluemsx", "libretro-boom3", "libretro-bsnes",
-        "libretro-bsnes-hd", "libretro-cap32", "libretro-chailove", "libretro-craft",
+        "libretro-bsnes-hd", "libretro-cap32", "libretro-chailove", "libretro-clownmdemu", "libretro-craft",
         "libretro-desmume", "libretro-dinothawr", "libretro-dolphin", "libretro-dosbox-pure",
         "libretro-easyrpg", "libretro-ecwolf", "libretro-emuscv", "libretro-fake08",
         "libretro-fbalpha", "libretro-fbneo", "libretro-fceumm", "libretro-flycast",
@@ -56,7 +56,7 @@ GROUPS = {
         "libretro-superbroswar", "libretro-superflappybirds", "libretro-swanstation",
         "libretro-tgbdual", "libretro-theodore", "libretro-tic80", "libretro-tyrquake",
         "libretro-uae4arm", "libretro-uzem", "libretro-vba-m", "libretro-vecx",
-        "libretro-vemulator", "libretro-vice", "libretro-virtualjaguar", "libretro-vitaquake2",
+        "libretro-vemulator", "libretro-vice", "libretro-virtualjaguar", "libretro-vitaquake2", "libretro-vitaquake3",
         "libretro-wasm4", "libretro-watara", "libretro-xmil", "libretro-xrick",
         "libretro-yabasanshiro", "libretro-zc210"
     ],
@@ -270,7 +270,7 @@ def github_tag_info(repo, tag):
 
 
 def github_latest_tag(repo):
-    """Fetches the latest release/tag and date using chronological Atom feeds (immune to REST tag alphabetization)."""
+    """Fetches the latest release/tag and date using chronological Atom feeds (immune to REST tag alphabetisation)."""
     # Tier 1: Try the Atom tags feed (Extract both Tag and Date from the first entry block)
     html_atom = fetch_url(f"https://github.com/{repo}/tags.atom", silent=True)
     if html_atom:
@@ -421,7 +421,7 @@ def gitlab_tag_info(repo, tag):
     return ""
 
 
-# --- SPECIALIZED WEBSITES ---
+# --- SPECIALISED WEBSITES ---
 
 def richwhitehouse_latest():
     html = fetch_url('https://www.richwhitehouse.com/jaguar/index.php?content=download')
@@ -940,7 +940,7 @@ def get_pkg_versions(pkg, props):
     net_version = ""
     cur_version_display = cur_version_raw
 
-    # Normalize/redirect legacy sites (e.g. rtkit upstream mirror to freedesktop gitlab)
+    # Normalise/redirect legacy sites (e.g. rtkit upstream mirror to freedesktop gitlab)
     if "0pointer.net" in site or "git.0pointer.net" in site:
         site = "https://gitlab.freedesktop.org/pipewire/rtkit"
 

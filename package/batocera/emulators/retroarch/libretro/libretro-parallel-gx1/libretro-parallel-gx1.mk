@@ -3,8 +3,8 @@
 # libretro-parallel-gx1
 #
 ################################################################################
-# Version: Commits on Dec 06, 2026
-LIBRETRO_PARALLEL_GX1_VERSION = 41bd58a65f524f098cb605c4600b432e78a71c1d
+# Version: Commits on Dec 20, 2026
+LIBRETRO_PARALLEL_GX1_VERSION = 3747bc9316f3feb4693d737d7529c55fd65903b8
 LIBRETRO_PARALLEL_GX1_SITE = https://github.com/libretro/parallel-gx1.git
 LIBRETRO_PARALLEL_GX1_SITE_METHOD = git
 LIBRETRO_PARALLEL_GX1_GIT_SUBMODULES = YES
@@ -33,9 +33,9 @@ endef
 # so only install it when libretro-dolphin is not built.
 ifeq ($(BR2_PACKAGE_LIBRETRO_DOLPHIN),)
 define LIBRETRO_PARALLEL_GX1_SYS_FOLDER
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys/GameSettings
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys/GameSettings
 	cp -r $(@D)/Data/Sys/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys
-	cp -pr $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/dolphin-emu/ini/*.ini $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys/GameSettings
+	cp -pr $(DOLPHIN_EMU_PKGDIR)/ini/*.ini $(TARGET_DIR)/usr/share/batocera/datainit/bios/dolphin-emu/Sys/GameSettings
 endef
 
 LIBRETRO_PARALLEL_GX1_POST_INSTALL_TARGET_HOOKS += LIBRETRO_PARALLEL_GX1_SYS_FOLDER

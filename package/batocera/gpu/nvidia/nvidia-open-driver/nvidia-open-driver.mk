@@ -6,8 +6,8 @@
 # Version: Commits on Nov 14, 2026
 NVIDIA_OPEN_DRIVER_VERSION = 620.85.02
 NVIDIA_OPEN_DRIVER_SUFFIX = $(if $(BR2_x86_64),_64)
-NVIDIA_OPEN_DRIVER_SITE = https://us.download.nvidia.com/XFree86/Linux-x86$(NVIDIA_OPEN_DRIVER_SUFFIX)/$(NVIDIA_OPEN_DRIVER_VERSION)
 NVIDIA_OPEN_DRIVER_SOURCE = NVIDIA-Linux-x86$(NVIDIA_OPEN_DRIVER_SUFFIX)-$(NVIDIA_OPEN_DRIVER_VERSION).run
+NVIDIA_OPEN_DRIVER_SITE = https://us.download.nvidia.com/XFree86/Linux-x86$(NVIDIA_OPEN_DRIVER_SUFFIX)/$(NVIDIA_OPEN_DRIVER_VERSION)
 NVIDIA_OPEN_DRIVER_LICENSE = NVIDIA Software License
 NVIDIA_OPEN_DRIVER_LICENSE_FILES = LICENSE
 NVIDIA_OPEN_DRIVER_REDISTRIBUTE = NO
@@ -26,7 +26,7 @@ NVIDIA_OPEN_DRIVER_DEPENDENCIES += libglvnd mesa3d xlib_libX11 xlib_libXext
 
 # NVIDIA_OPEN_DRIVER_PROVIDES = libgl libegl libgles
 
-# batocera modified to suport the vendor-neutral "dispatching" API/ABI
+# batocera modified to support the vendor-neutral "dispatching" API/ABI
 #   https://github.com/aritger/linux-opengl-abi-proposal/blob/master/linux-opengl-abi-proposal.txt
 #batocera generic GL libraries are provided by libglvnd
 #batocera only vendor version are installed
@@ -93,16 +93,14 @@ define NVIDIA_OPEN_DRIVER_INSTALL_GL_DEV
 	$(SED) 's:__GENERATED_BY__:Buildroot:' $(STAGING_DIR)/usr/lib/libGL.la
 	$(SED) 's:__LIBGL_PATH__:/usr/lib:' $(STAGING_DIR)/usr/lib/libGL.la
 	$(SED) 's:-L[^[:space:]]\+::' $(STAGING_DIR)/usr/lib/libGL.la
-	$(INSTALL) -D -m 0644 $(NVIDIA_OPEN_DRIVER_PKGDIR)/gl.pc \
-	    $(STAGING_DIR)/usr/lib/pkgconfig/gl.pc
-	$(INSTALL) -D -m 0644 $(NVIDIA_OPEN_DRIVER_PKGDIR)/egl.pc \
-	    $(STAGING_DIR)/usr/lib/pkgconfig/egl.pc
+	$(INSTALL) -D -m 0644 $(NVIDIA_OPEN_DRIVER_PKGDIR)/gl.pc $(STAGING_DIR)/usr/lib/pkgconfig/gl.pc
+	$(INSTALL) -D -m 0644 $(NVIDIA_OPEN_DRIVER_PKGDIR)/egl.pc $(STAGING_DIR)/usr/lib/pkgconfig/egl.pc
 endef
 
 # Those libraries are 'private' libraries requiring an agreement with
 # NVidia to develop code for those libs. There seems to be no restriction
 # on using those libraries (e.g. if the user has such an agreement, or
-# wants to run a third-party program developped under such an agreement).
+# wants to run a third-party program developed under such an agreement).
 ifeq ($(BR2_PACKAGE_NVIDIA_OPEN_DRIVER_PRIVATE_LIBS),y)
 NVIDIA_OPEN_DRIVER_LIBS += \
 	libnvidia-fbc.so.$(NVIDIA_OPEN_DRIVER_VERSION)
@@ -152,11 +150,10 @@ endif
 # They can't do everything like everyone. They need those variables,
 # because they don't recognise the usual variables set by the kernel
 # build system. We also need to tell them what modules to build.
-NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS = \
-	NV_KERNEL_SOURCES="$(LINUX_DIR)" \
-	NV_KERNEL_OUTPUT="$(LINUX_DIR)" \
-	NV_KERNEL_MODULES="$(NVIDIA_OPEN_DRIVER_MODULES)" \
-	IGNORE_CC_MISMATCH="1"
+NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS = NV_KERNEL_SOURCES="$(LINUX_DIR)"
+NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS += NV_KERNEL_OUTPUT="$(LINUX_DIR)"
+NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS += NV_KERNEL_MODULES="$(NVIDIA_OPEN_DRIVER_MODULES)"
+NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS += IGNORE_CC_MISMATCH="1"
 
 # move to the kernel-open modules since 560.35.03
 NVIDIA_OPEN_DRIVER_MODULE_SUBDIRS = kernel-open
@@ -227,11 +224,9 @@ endef
 define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 	$(call NVIDIA_OPEN_DRIVER_INSTALL_LIBS,$(TARGET_DIR))
 	$(call NVIDIA_OPEN_DRIVER_INSTALL_32,$(TARGET_DIR))
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_drv.so \
-		$(TARGET_DIR)/usr/lib/xorg/modules/drivers/nvidia_production_drv.so
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_drv.so $(TARGET_DIR)/usr/lib/xorg/modules/drivers/nvidia_production_drv.so
 	$(foreach p,$(NVIDIA_OPEN_DRIVER_PROGS), \
-		$(INSTALL) -D -m 0755 $(@D)/$(p) \
-			$(TARGET_DIR)/usr/bin/$(p)
+		$(INSTALL) -D -m 0755 $(@D)/$(p) $(TARGET_DIR)/usr/bin/$(p)
 	)
 	$(NVIDIA_OPEN_DRIVER_INSTALL_KERNEL_MODULE)
 
@@ -239,51 +234,41 @@ define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/nvidia-modprobe $(TARGET_DIR)/usr/bin/nvidia-modprobe
 
 # batocera install files needed by Vulkan
-	$(INSTALL) -D -m 0644 $(@D)/nvidia_layers.json \
-		$(TARGET_DIR)/usr/share/vulkan/implicit_layer.d/nvidia_production_layers.json
+	$(INSTALL) -D -m 0644 $(@D)/nvidia_layers.json $(TARGET_DIR)/usr/share/vulkan/implicit_layer.d/nvidia_production_layers.json
 
 # batocera install files needed by libglvnd etc
-	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json \
-		$(TARGET_DIR)/usr/share/glvnd/egl_vendor.d/10_nvidia_production.json
-	$(INSTALL) -D -m 0644 $(@D)/09_nvidia_wayland2.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/09_nvidia_wayland2.json
-	$(INSTALL) -D -m 0644 $(@D)/10_nvidia_wayland.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json
-	$(INSTALL) -D -m 0644 $(@D)/15_nvidia_gbm.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json
-	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xcb.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json
-	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xlib.json \
-		$(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json
+	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json $(TARGET_DIR)/usr/share/glvnd/egl_vendor.d/10_nvidia_production.json
+	$(INSTALL) -D -m 0644 $(@D)/09_nvidia_wayland2.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/09_nvidia_wayland2.json
+	$(INSTALL) -D -m 0644 $(@D)/10_nvidia_wayland.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json
+	$(INSTALL) -D -m 0644 $(@D)/15_nvidia_gbm.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json
+	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xcb.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json
+	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xlib.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xlib.json
 
 # batocera NGX core for wine, linked into prefixes by batocera-wine
 	$(INSTALL) -D -m 0644 $(@D)/_nvngx.dll $(TARGET_DIR)/usr/lib/nvidia/wine/_nvngx.dll
 	$(INSTALL) -D -m 0644 $(@D)/nvngx.dll $(TARGET_DIR)/usr/lib/nvidia/wine/nvngx.dll
 	$(INSTALL) -D -m 0644 $(@D)/nvngx_dlssg.dll $(TARGET_DIR)/usr/lib/nvidia/wine/nvngx_dlssg.dll
 
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia/X11
-	$(INSTALL) -D -m 0644 $(@D)/nvidia-drm-outputclass.conf \
-		$(TARGET_DIR)/usr/share/nvidia/X11/10-nvidia-production-drm-outputclass.conf
-	$(INSTALL) -D -m 0644 $(@D)/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc \
-		$(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia/X11
+	$(INSTALL) -D -m 0644 $(@D)/nvidia-drm-outputclass.conf $(TARGET_DIR)/usr/share/nvidia/X11/10-nvidia-production-drm-outputclass.conf
+	$(INSTALL) -D -m 0644 $(@D)/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc $(TARGET_DIR)/usr/share/nvidia/nvidia-application-profiles-$(NVIDIA_OPEN_DRIVER_VERSION)-rc
 
-	$(INSTALL) -D -m 0644 $(@D)/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \
-		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION)
+	$(INSTALL) -D -m 0644 $(@D)/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) $(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION)
 	ln -sf libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \
 		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so
 	ln -sf libglxserver_nvidia.so.$(NVIDIA_OPEN_DRIVER_VERSION) \
 		$(TARGET_DIR)/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so.1
 
 # firmware
-	mkdir -p $(TARGET_DIR)/lib/firmware/nvidia/$(NVIDIA_OPEN_DRIVER_VERSION)
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/nvidia/$(NVIDIA_OPEN_DRIVER_VERSION)
 	$(INSTALL) -D -m 0644 $(@D)/firmware/* $(TARGET_DIR)/lib/firmware/nvidia/$(NVIDIA_OPEN_DRIVER_VERSION)
 
 endef
 
 ifeq ($(BR2_x86_64),y)
 define NVIDIA_OPEN_DRIVER_VULKANJSON_X86_64
-	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/vulkan/nvidia
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.x86_64.json
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.i686.json
 	$(SED) s+'"library_path": "libGLX_nvidia'+'"library_path": "/usr/lib/libGLX_nvidia'+ $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.x86_64.json
@@ -293,7 +278,7 @@ NVIDIA_OPEN_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA_OPEN_DRIVER_VULKANJSON_X8
 endif
 ifeq ($(BR2_i686),y)
 define NVIDIA_OPEN_DRIVER_VULKANJSON_X86
-	mkdir -p $(TARGET_DIR)/usr/share/vulkan/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/vulkan/nvidia
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_icd.json $(TARGET_DIR)/usr/share/vulkan/nvidia/nvidia_production_icd.i686.json
 endef
 NVIDIA_OPEN_DRIVER_POST_INSTALL_TARGET_HOOKS += NVIDIA_OPEN_DRIVER_VULKANJSON_X86
@@ -301,8 +286,8 @@ endif
 
 # keep a copy of the production driver for legacy -> production migrations
 define NVIDIA_OPEN_DRIVER_RENAME_KERNEL_MODULES
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia/modules
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia/modules
 	# rename the kernel modules to avoid conflict
 	cp $(TARGET_DIR)/lib/modules/$(LINUX_VERSION_PROBED)/updates/nvidia.ko \
 		$(TARGET_DIR)/usr/share/nvidia/modules/nvidia-production.ko
@@ -317,7 +302,7 @@ define NVIDIA_OPEN_DRIVER_RENAME_KERNEL_MODULES
 endef
 
 define NVIDIA_OPEN_DRIVER_COPY_JSON
-	mkdir -p $(TARGET_DIR)/usr/share/nvidia
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/nvidia
 	cp -f $(@D)/supported-gpus/supported-gpus.json $(TARGET_DIR)/usr/share/nvidia/supported-gpus.json
 endef
 

@@ -3,8 +3,8 @@
 # devilutionx
 #
 ################################################################################
-# Version: Commits on Dec 10, 2026
-DEVILUTIONX_VERSION = 080011e4c8ae82d07c943fa92561e26d920cae28
+# Version: Commits on Dec 20, 2026
+DEVILUTIONX_VERSION = e7e799a49f64d21fc4f03be603dac1d364e30cd8
 DEVILUTIONX_SITE = https://github.com/diasurgical/devilutionX.git
 DEVILUTIONX_SITE_METHOD = git
 DEVILUTIONX_LICENSE = Sustainable Use License
@@ -26,7 +26,7 @@ DEVILUTIONX_CONF_OPTS += -DUSE_LD_MOLD=ON
 DEVILUTIONX_CONF_OPTS += -DUSE_SDL3=ON
 
 define DEVILUTIONX_INSTALL_TARGET_ASSETS
-	mkdir -p $(TARGET_DIR)/usr/bin/diablo
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/diablo
 	mv $(TARGET_DIR)/usr/bin/devilutionx	$(TARGET_DIR)/usr/bin/diablo
 	cp -a $(@D)/buildroot-build/assets		$(TARGET_DIR)/usr/bin/diablo
 endef

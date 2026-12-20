@@ -41,11 +41,11 @@ class VbaM(RACore):
             palette = self.config.get('palettes', 'black and white')
             core_options.set('vbam_palettes', 'wierd colors' if palette == 'weird colors' else palette)
 
-            # GB: Color Correction
+            # GB: Colour Correction
             core_options.set_from_config('vbam_lcdfilter', 'gbcoloroption_gb', default='disabled')
 
         if self.system == 'gbc':
-            # GBC: Color Correction
+            # GBC: Colour Correction
             core_options.set_from_config('vbam_lcdfilter', 'gbcoloroption_gbc', default='disabled')
 
         if self.system == 'gba':

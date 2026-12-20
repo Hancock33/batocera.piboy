@@ -28,7 +28,7 @@ LIBRETRO_PC98_PLATFORM = RK3399
 else ifeq ($(BR2_aarch64),y)
 LIBRETRO_PC98_PLATFORM = unix
 else
-LIBRETRO_PC98_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_PC98_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_PC98_BUILD_CMDS
@@ -38,7 +38,7 @@ define LIBRETRO_PC98_BUILD_CMDS
 endef
 
 define LIBRETRO_PC98_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/np2kai
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/np2kai
 	$(INSTALL) -D $(@D)/sdl/np2kai_libretro.so $(TARGET_DIR)/usr/lib/libretro/np2kai_libretro.so
 endef
 

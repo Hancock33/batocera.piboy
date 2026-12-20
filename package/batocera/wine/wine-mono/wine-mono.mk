@@ -11,7 +11,7 @@ WINE_MONO_LICENSE = GPL-2.0, LGPL-2.1, MIT
 
 define WINE_MONO_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/share/wine/wine-mono-*
-	mkdir -p $(TARGET_DIR)/usr/share/wine/$(WINE_MONO_VERSION)
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/wine/$(WINE_MONO_VERSION)
 	rsync -a --exclude='.*' $(@D)/ $(TARGET_DIR)/usr/share/wine/$(WINE_MONO_VERSION)
 endef
 

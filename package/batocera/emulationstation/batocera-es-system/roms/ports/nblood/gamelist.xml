@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version='1.0' encoding='utf-8'?>
 <gameList>
   <game>
-    <path>./nblood.pk3</path>
+    <path>./Blood.nblood</path>
     <name>Blood</name>
     <desc>Caleb was once a feared gunslinger, until he met a woman who was involved with a mysterious cult known as Cabal. Caleb, too, is sucked in, and soon becomes one of the Chosen - the most favored worshippers of the evil god Tchernobog. But one day, Tchernobog inexplicably kills the four Chosen, including Caleb. Mysteriously resurrected years later, Caleb is out to get revenge, and learn why his lord cast him down so abruptly.
 
@@ -13,7 +13,7 @@ Blood is a first-person shooter with horror elements, which uses the Build engin
     <genre>Shooter / 1st person-Shooter</genre>
     <players>1-40</players>
     <image>./images/blood.png</image>
-	<lang>en</lang>
+    <lang>en</lang>
     <genreid>259</genreid>
   </game>
 </gameList>

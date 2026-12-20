@@ -5,7 +5,7 @@ echo "${DEVNAME}" | grep -E "^/dev/input/event[0-9]+$" || exit 0
 
 ##############
 # GunCon3 mapping
-# Hardward event -> virtual light gun event
+# Hardware event -> virtual light gun event
 ##############
 # TRIGGER               : BTN_LEFT
 # A1 (Middle)           : BTN_RIGHT

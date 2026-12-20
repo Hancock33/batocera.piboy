@@ -146,7 +146,7 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
         ini_config.set('Core', 'SaveFilenameFormat', '1000')  # forces savesstates with rom name
         # TODO : Miss Mupen64Plus\hires_texture
 
-        # 4MB RAM Extention Pack
+        # 4MB RAM Expansion Pack
         ini_config.set('Core', 'DisableExtraMem', str(self.config.get_bool('mupen64plus_DisableExtraMem')))
 
         # the save state manager selects a slot before each save or load
@@ -292,7 +292,7 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
         )  # Hi-res texture pack format (0 for none, 1 for Rice)
         ini_config.set('Video-GLideN64', 'txHiresEnable', str(load_hires_textures))
 
-        # Texture Enhencement XBRZ -> ONLY for RICE
+        # Texture Enhancement XBRZ -> ONLY for RICE
         # 0=None, 1=2X, 2=2XSAI, 3=HQ2X, 4=LQ2X, 5=HQ4X, 6=Sharpen, 7=Sharpen More, 8=External, 9=Mirrored
         ini_config.set('Video-Rice', 'TextureEnhancement', self.config.get('mupen64plus_TextureEnhancement', '0'))
 

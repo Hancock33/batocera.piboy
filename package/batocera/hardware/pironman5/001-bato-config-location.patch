@@ -1,0 +1,111 @@
+diff --git a/pironman5/_cli.py b/pironman5/_cli.py
+index 5ccd381..cb642c1 100644
+--- a/pironman5/_cli.py
++++ b/pironman5/_cli.py
+@@ -68,7 +68,7 @@ def main():
+     FALSE_LIST = ['false', 'False', 'FALSE', '0', 'off', 'Off', 'OFF']
+ 
+     __package_name__ = __name__.split('.')[0]
+-    CONFIG_PATH = "/opt/pironman5/config.json"
++    CONFIG_PATH = "/userdata/system/configs/pironman5/config.json"
+     PIP_PATH = "/opt/pironman5/venv/bin/pip"
+     DEBUG_LEVELS = ['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL',\
+         'debug', 'info', 'warning', 'error', 'critical']
+@@ -679,10 +679,10 @@ def main():
+         variant = args.variant if args.variant else ''
+         if not variant:
+             try:
+-                with open('/opt/pironman5/.variant', 'r') as f:
++                with open('/userdata/system/configs/pironman5/.variant', 'r') as f:
+                     variant = f.read().strip()
+             except FileNotFoundError:
+-                print("Error: Cannot detect variant. /opt/pironman5/.variant not found.")
++                print("Error: Cannot detect variant. /userdata/system/configs/pironman5/.variant not found.")
+                 print("Specify variant manually: pironman5 update --variant base")
+                 sys.exit(1)
+ 
+@@ -693,7 +693,7 @@ def main():
+         use_pipower5 = args.pipower5
+         if not use_pipower5:
+             try:
+-                with open('/opt/pironman5/.custom_module', 'r') as f:
++                with open('/userdata/system/configs/pironman5/.custom_module', 'r') as f:
+                     if 'pipower5' in f.read():
+                         use_pipower5 = True
+             except FileNotFoundError:
+@@ -809,7 +809,7 @@ def main():
+             "ups": "Pironman 5 Ultra",
+             "ultra": "Pironman 5 Ultra",
+         }
+-        variant_path = "/opt/pironman5/.variant"
++        variant_path = "/userdata/system/configs/pironman5/.variant"
+         current = None
+         if os.path.exists(variant_path):
+             with open(variant_path, "r") as f:
+@@ -849,7 +849,7 @@ def main():
+     # plugin
+     # ----------------------------------------
+     if args.subcommand == 'plugin':
+-        CUSTOM_PATH = "/opt/pironman5/.custom_module"
++        CUSTOM_PATH = "/userdata/system/configs/pironman5/.custom_module"
+         PLUGIN_SCRIPTS = {
+             "pipower5": {
+                 "label": "PiPower 5 UPS",
+diff --git a/pironman5/_constants.py b/pironman5/_constants.py
+index ace7820..6bd31b8 100644
+--- a/pironman5/_constants.py
++++ b/pironman5/_constants.py
+@@ -2,4 +2,4 @@
+ APP_NAME = 'pironman5'
+ DEFAULT_DEBUG_LEVEL = 'INFO' # 'DEBUG' | 'INFO' | 'WARNING' | 'ERROR' | 'CRITICAL'
+ 
+-CONFIG_PATH = "/opt/pironman5/config.json"
+\ No newline at end of file
++CONFIG_PATH = "/userdata/system/configs/pironman5/config.json"
+\ No newline at end of file
+diff --git a/pironman5/history_migrate.py b/pironman5/history_migrate.py
+index ad2d0e7..573880e 100644
+--- a/pironman5/history_migrate.py
++++ b/pironman5/history_migrate.py
+@@ -15,7 +15,7 @@ anything, and it only copies points that
+   already running installation never gets its newer data overwritten.
+ 
+ If a migration has already been performed, a marker file
+-(/opt/pironman5/.history_migrated) makes the command a no-op; use
++(/userdata/system/configs/pironman5/.history_migrated) makes the command a no-op; use
+ --force to run it again.
+ """
+ 
+@@ -31,8 +31,8 @@ DEFAULT_SOURCE_DB = "pironman5"
+ DEFAULT_MEASUREMENT = "history"
+ DEFAULT_RETENTION_DAYS = 30
+ DEFAULT_RP = "default_policy"
+-CONFIG_PATH = "/opt/pironman5/config.json"
+-MARKER_PATH = "/opt/pironman5/.history_migrated"
++CONFIG_PATH = "/userdata/system/configs/pironman5/config.json"
++MARKER_PATH = "/userdata/system/configs/pironman5/.history_migrated"
+ 
+ NS = 1_000_000_000
+ 
+diff --git a/pironman5/variants/__init__.py b/pironman5/variants/__init__.py
+index afc8b99..07e2d76 100644
+--- a/pironman5/variants/__init__.py
++++ b/pironman5/variants/__init__.py
+@@ -5,7 +5,7 @@ from .products import PRODUCT_DEFINITIONS
+ 
+ 
+ def _detect_variant_key():
+-    variant_path = "/opt/pironman5/.variant"
++    variant_path = "/userdata/system/configs/pironman5/.variant"
+     if path.exists(variant_path):
+         with open(variant_path, "r") as f:
+             variant = f.read().strip()
+@@ -15,7 +15,7 @@ def _detect_variant_key():
+ 
+ 
+ def _custom_modules():
+-    custom_path = "/opt/pironman5/.custom_module"
++    custom_path = "/userdata/system/configs/pironman5/.custom_module"
+     if not path.exists(custom_path):
+         return []
+     with open(custom_path) as f:

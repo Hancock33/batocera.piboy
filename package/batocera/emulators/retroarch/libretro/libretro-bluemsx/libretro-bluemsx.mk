@@ -18,7 +18,7 @@ LIBRETRO_BLUEMSX_PLATFORM = rpi4_64
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
 LIBRETRO_BLUEMSX_PLATFORM = rpi5_64
 else
-LIBRETRO_BLUEMSX_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_BLUEMSX_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_BLUEMSX_BUILD_CMDS
@@ -30,7 +30,7 @@ endef
 define LIBRETRO_BLUEMSX_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/bluemsx_libretro.so $(TARGET_DIR)/usr/lib/libretro/bluemsx_libretro.so
 	#bios
-	mkdir -p                      $(TARGET_DIR)/usr/share/batocera/datainit/bios/bluemsx
+	$(INSTALL) -d                      $(TARGET_DIR)/usr/share/batocera/datainit/bios/bluemsx
 	cp -pr $(@D)/system/bluemsx/* $(TARGET_DIR)/usr/share/batocera/datainit/bios
 endef
 

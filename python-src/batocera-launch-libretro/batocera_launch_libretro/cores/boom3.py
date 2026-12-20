@@ -28,6 +28,8 @@ from batocera_launch_libretro import Core, GLOverrideMixin
 if TYPE_CHECKING:
     from pathlib import Path
 
+    from batocera_launch import LibretroConfig
+
 
 @cached_dataclass
 class Boom3(GLOverrideMixin, Core):
@@ -41,3 +43,22 @@ class Boom3(GLOverrideMixin, Core):
     @cached_property
     def rom_argument(self) -> str | Path | None:
         return self._resolved_rom
+
+    def set_core_options(self, core_options: LibretroConfig, /) -> None:
+        # System
+        core_options.set_from_config('doom_game', default='auto')
+        core_options.set_from_config('doom_machine_spec', default='auto')
+
+        # Display
+        if (resolution := self.config.get('doom_resolution')) is not None:
+            core_options.set('doom_resolution', resolution)
+        core_options.set_from_config('doom_framerate', default='auto')
+        core_options.set_from_config('doom_unlocked_framerate', default='interpolation')
+        core_options.set_from_config('doom_shadow_smoothing', default='disabled')
+        core_options.set_from_config('doom_static_shadows', default='enabled')
+
+        # Audio
+        core_options.set_from_config('doom_sound_samplerate', default='auto')
+
+        # Controls
+        core_options.set_from_config('doom_invert_y_axis', default='enabled')

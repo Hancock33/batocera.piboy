@@ -1,6 +1,8 @@
+diff --git a/dlls/mountmgr.sys/unixlib.c b/dlls/mountmgr.sys/unixlib.c
+index 30c037c..30edda5 100644
 --- a/dlls/mountmgr.sys/unixlib.c
 +++ b/dlls/mountmgr.sys/unixlib.c
-@@ -299,26 +299,6 @@
+@@ -313,26 +313,6 @@ static NTSTATUS set_dosdev_symlink( void *args )
      char *path;
      NTSTATUS status = STATUS_SUCCESS;
  

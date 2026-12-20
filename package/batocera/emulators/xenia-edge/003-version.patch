@@ -14,10 +14,10 @@ whatever repository it was extracted into.
  create mode 100644 src/version.h.in
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 512b53d..48c64ec 100644
+index a505f68..cf96cf1 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -462,3 +462,7 @@ add_subdirectory(third_party)
+@@ -463,3 +463,7 @@ add_subdirectory(third_party)
  add_subdirectory(src/xenia)
  
  set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT xenia-app)

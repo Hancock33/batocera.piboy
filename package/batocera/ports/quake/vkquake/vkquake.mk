@@ -3,8 +3,8 @@
 # vkquake
 #
 ################################################################################
-# Version: Commits on Oct 04, 2026
-VKQUAKE_VERSION = 1.37.0
+# Version: Commits on Dec 15, 2026
+VKQUAKE_VERSION = 1.38.0
 VKQUAKE_SITE = $(call github,Novum,vkQuake,$(VKQUAKE_VERSION))
 VKQUAKE_LICENSE = GPL-2.0
 VKQUAKE_LICENSE_FILES = LICENSE.txt

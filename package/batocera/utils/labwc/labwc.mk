@@ -8,14 +8,13 @@ LABWC_VERSION = 0.20.3
 LABWC_SITE = $(call github,labwc,labwc,$(LABWC_VERSION))
 LABWC_LICENSE = GPL-2.0
 LABWC_LICENSE_FILES = LICENSE
-LABWC_DEPENDENCIES = cairo libglib2 libinput libpng libsfdo libxkbcommon
-LABWC_DEPENDENCIES += libxml2 pango wayland wayland-protocols wlroots
+LABWC_DEPENDENCIES = cairo libglib2 libinput libpng libsfdo libxkbcommon libxml2 pango
+LABWC_DEPENDENCIES += wayland wayland-protocols wlroots
 LABWC_DEPENDENCIES += host-pkgconf
 
-LABWC_CONF_OPTS = \
-	-Dman-pages=disabled \
-	-Dstatic_analyzer=disabled \
-	-Dtest=disabled
+LABWC_CONF_OPTS = -Dman-pages=disabled
+LABWC_CONF_OPTS += -Dstatic_analyzer=disabled
+LABWC_CONF_OPTS += -Dtest=disabled
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
 LABWC_DEPENDENCIES += libxcb

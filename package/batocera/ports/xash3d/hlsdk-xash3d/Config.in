@@ -1,5 +1,5 @@
 config BR2_PACKAGE_HLSDK_XASH3D
-	bool "Xash3D-FWGS Support Libraries for Half-Life"
+	bool "hlsdk-xash3d"
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_LIBSODIUM
 	select BR2_PACKAGE_SDL2

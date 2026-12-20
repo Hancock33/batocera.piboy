@@ -3,7 +3,7 @@
 # batocera-triggerhappy
 #
 ################################################################################
-
+# Version: Commits on Aug 10, 2025
 BATOCERA_TRIGGERHAPPY_VERSION = 1.2
 BATOCERA_TRIGGERHAPPY_SOURCE =
 BATOCERA_TRIGGERHAPPY_LICENSE = GPL
@@ -42,6 +42,10 @@ endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM7675),y)
 BATOCERA_TRIGGERHAPPY_BOARD_CONF = sm7675
+endif
+
+ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM7750),y)
+BATOCERA_TRIGGERHAPPY_BOARD_CONF = sm7750
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_SM8550),y)

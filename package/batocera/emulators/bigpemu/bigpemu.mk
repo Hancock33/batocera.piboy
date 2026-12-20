@@ -18,8 +18,8 @@ endif
 
 define BIGPEMU_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/bigpemu
-	mkdir -p $(TARGET_DIR)/usr/bin/bigpemu
-	cp -av $(@D)/* $(TARGET_DIR)/usr/bin/bigpemu/
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/bigpemu
+	cp -a $(@D)/* $(TARGET_DIR)/usr/bin/bigpemu/
 endef
 
 $(eval $(generic-package))

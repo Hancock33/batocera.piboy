@@ -3,8 +3,8 @@
 # moonlight-qt
 #
 ################################################################################
-# Version: Commits on Dec 11, 2026
-MOONLIGHT_QT_VERSION = c8b3e89113a08457ca3ec0d17a8dbc822f3d581e
+# Version: Commits on Dec 19, 2026
+MOONLIGHT_QT_VERSION = f3321600e7f884c9e1f362d02ba4c837e2b9eaa1
 MOONLIGHT_QT_SITE = https://github.com/moonlight-stream/moonlight-qt
 MOONLIGHT_QT_SITE_METHOD = git
 MOONLIGHT_QT_GIT_SUBMODULES = YES
@@ -14,10 +14,10 @@ MOONLIGHT_QT_DEPENDENCIES += qt6declarative qt6svg sdl2 sdl2_ttf
 
 MOONLIGHT_QT_CONF_OPTS += PREFIX=/usr
 MOONLIGHT_QT_CONF_OPTS += QMAKE_CC=$(TARGET_CC)
-MOONLIGHT_QT_CONF_OPTS += QMAKE_CXX=$(TARGET_CXX)
-MOONLIGHT_QT_CONF_OPTS += QMAKE_LINK=$(TARGET_CXX)
 MOONLIGHT_QT_CONF_OPTS += QMAKE_CFLAGS+="$(TARGET_CFLAGS)"
+MOONLIGHT_QT_CONF_OPTS += QMAKE_CXX=$(TARGET_CXX)
 MOONLIGHT_QT_CONF_OPTS += QMAKE_CXXFLAGS+="$(TARGET_CXXFLAGS)"
+MOONLIGHT_QT_CONF_OPTS += QMAKE_LINK=$(TARGET_CXX)
 
 ifeq ($(BR2_PACKAGE_LIBDRM),y)
 MOONLIGHT_QT_DEPENDENCIES += libdrm
@@ -91,7 +91,7 @@ define MOONLIGHT_QT_BUILD_CMDS
 endef
 
 define MOONLIGHT_QT_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/app/moonlight $(TARGET_DIR)/usr/bin/moonlight-qt
+	$(INSTALL) -D -m 0755 $(@D)/app/moonlight $(TARGET_DIR)/usr/bin/moonlight-qt
 	$(INSTALL) -D -m 0755 $(MOONLIGHT_QT_PKGDIR)/batocera-moonlight $(TARGET_DIR)/usr/bin/batocera-moonlight
 endef
 

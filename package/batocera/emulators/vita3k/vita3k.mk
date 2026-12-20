@@ -3,8 +3,8 @@
 # vita3k
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-VITA3K_VERSION = faf76d81469193cc4f95efd6ebc449e89b6f246b
+# Version: Commits on Dec 20, 2026
+VITA3K_VERSION = 084de54bd7ce42b4fd5ba5af1d7124bbb6416746
 VITA3K_SITE = https://github.com/vita3k/vita3k
 VITA3K_SITE_METHOD = git
 VITA3K_GIT_SUBMODULES = YES
@@ -34,8 +34,8 @@ VITA3K_CONF_OPTS += -DXXH_X86DISPATCH_ALLOW_AVX=OFF
 endif
 
 define VITA3K_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/vita3k/
-	cp -R $(@D)/buildroot-build/bin/* $(TARGET_DIR)/usr/bin/vita3k/
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/vita3k/
+	cp -r $(@D)/buildroot-build/bin/* $(TARGET_DIR)/usr/bin/vita3k/
 endef
 
 $(eval $(cmake-package))

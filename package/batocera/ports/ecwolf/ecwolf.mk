@@ -17,8 +17,8 @@ ECWOLF_SUPPORTS_IN_SOURCE_BUILD = YES
 
 HOST_ECWOLF_CONF_OPTS += -DTOOLS_ONLY=ON
 
-ECWOLF_CONF_OPTS += -DGPL=ON
 ECWOLF_CONF_OPTS += -DFORCE_CROSSCOMPILE=ON
+ECWOLF_CONF_OPTS += -DGPL=ON
 ECWOLF_CONF_OPTS += -DIMPORT_EXECUTABLES="$(HOST_ECWOLF_BUILDDIR)/ImportExecutables.cmake"
 
 define ECWOLF_CROSS
@@ -28,15 +28,15 @@ endef
 ECWOLF_PRE_CONFIGURE_HOOKS += ECWOLF_CROSS
 
 define ECWOLF_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin
-	mkdir -p $(TARGET_DIR)/usr/share/ecwolf
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/ecwolf
 	$(INSTALL) -D -m 0755 $(@D)/ecwolf $(TARGET_DIR)/usr/share/ecwolf/ecwolf
 	$(TARGET_STRIP) $(TARGET_DIR)/usr/share/ecwolf/ecwolf
-	$(INSTALL) -m 0644 -D $(@D)/ecwolf.pk3 $(TARGET_DIR)/usr/share/ecwolf/ecwolf.pk3
+	$(INSTALL) -D -m 0644 $(@D)/ecwolf.pk3 $(TARGET_DIR)/usr/share/ecwolf/ecwolf.pk3
 	ln -sf /usr/share/ecwolf/ecwolf $(TARGET_DIR)/usr/bin/ecwolf
 
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(ECWOLF_PKGDIR)/ecwolf.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(ECWOLF_PKGDIR)/ecwolf.keys
 endef
 
 $(eval $(cmake-package))

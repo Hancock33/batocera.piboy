@@ -1,13 +1,14 @@
 ## SYSTEM TYRQUAKE ##
 -------------------------------------------------------------------------------
-ROM files extensions accepted: ".pak"
+ROM files extensions accepted: ".quake"
 
-Put your Quake 1 .PAK games in this directory.
+Put your Quake 1 game folders (id1, hipnotic, rogue, mods) in this directory.
+Each .quake launch file holds one line: the game folder to load.
 
 For more info: https://wiki.batocera.org/systems:tyrquake
 -------------------------------------------------------------------------------
-Extensions des fichiers ROMs permises: ".pak"
+Extensions des fichiers ROMs permises: ".quake"
 
-Placez ici vos fichiers .PAK pour Quake 1.
+Placez ici vos dossiers de jeux Quake 1 (id1, hipnotic, rogue, mods).
 
 Trouvez la documentation ici: https://wiki.batocera.org/systems:tyrquake

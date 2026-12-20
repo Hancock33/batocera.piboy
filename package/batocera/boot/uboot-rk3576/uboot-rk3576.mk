@@ -9,9 +9,10 @@ UBOOT_RK3576_SOURCE = u-boot-$(UBOOT_RK3576_VERSION).tar.bz2
 UBOOT_RK3576_SITE = https://u-boot.osuosl.org
 UBOOT_RK3576_LICENSE = GPL-2.0+
 UBOOT_RK3576_LICENSE_FILES = Licenses/README
-UBOOT_RK3576_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
-UBOOT_RK3576_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
+UBOOT_RK3576_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls host-openssl
+UBOOT_RK3576_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
+UBOOT_RK3576_DL_SUBDIR = uboot
 UBOOT_RK3576_INSTALL_IMAGES = YES
 
 # Anbernic RG Vita Pro board DT (RK806 PMIC, for charge-only boot) and defconfig
@@ -25,13 +26,12 @@ define UBOOT_RK3576_COPY_BOARD_FILES
 endef
 UBOOT_RK3576_POST_EXTRACT_HOOKS += UBOOT_RK3576_COPY_BOARD_FILES
 
-UBOOT_RK3576_MAKE_OPTS = \
-	CROSS_COMPILE="$(TARGET_CROSS)" \
-	HOSTCC="$(HOSTCC)" \
-	HOSTCFLAGS="$(HOST_CFLAGS)" \
-	HOSTLDFLAGS="$(HOST_LDFLAGS)" \
-	BL31=$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3576_bl31_v1.24.elf \
-	ROCKCHIP_TPL=$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3576_ddr_lp4_2112MHz_lp5_2736MHz_v1.12.bin
+UBOOT_RK3576_MAKE_OPTS = CROSS_COMPILE="$(TARGET_CROSS)"
+UBOOT_RK3576_MAKE_OPTS += HOSTCC="$(HOSTCC)"
+UBOOT_RK3576_MAKE_OPTS += HOSTCFLAGS="$(HOST_CFLAGS)"
+UBOOT_RK3576_MAKE_OPTS += HOSTLDFLAGS="$(HOST_LDFLAGS)"
+UBOOT_RK3576_MAKE_OPTS += BL31=$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3576_bl31_v1.24.elf
+UBOOT_RK3576_MAKE_OPTS += ROCKCHIP_TPL=$(BATOCERA_RKBIN_DIR)/bin/rk35/rk3576_ddr_lp4_2112MHz_lp5_2736MHz_v1.12.bin
 
 define UBOOT_RK3576_CONFIGURE_CMDS
 	# Based on generic-rk3576_defconfig, plus the Anbernic RG Vita Pro's own
@@ -48,10 +48,9 @@ define UBOOT_RK3576_BUILD_CMDS
 endef
 
 define UBOOT_RK3576_INSTALL_IMAGES_CMDS
-	mkdir -p $(BINARIES_DIR)/uboot-rk3576
+	$(INSTALL) -d $(BINARIES_DIR)/uboot-rk3576
 	# u-boot-rockchip.bin contains both the idbloader.img and u-boot.itb
-	$(INSTALL) -D -m 0644 $(@D)/u-boot-rockchip.bin \
-		$(BINARIES_DIR)/uboot-rk3576/u-boot-rockchip.bin
+	$(INSTALL) -D -m 0644 $(@D)/u-boot-rockchip.bin $(BINARIES_DIR)/uboot-rk3576/u-boot-rockchip.bin
 endef
 
 $(eval $(generic-package))

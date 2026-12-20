@@ -1,5 +1,5 @@
 config BR2_PACKAGE_BATOCERA_ES_WEB_UI
-	bool "batocera Emulationstation Web UI"
+	bool "batocera-es-web-ui"
 	depends on BR2_PACKAGE_BATOCERA_EMULATIONSTATION
 
 	help

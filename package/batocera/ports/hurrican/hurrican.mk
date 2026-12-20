@@ -18,16 +18,16 @@ HURRICAN_SUBDIR = Hurrican
 HURRICAN_CONF_OPTS += -DRENDERER=GLES2
 
 define HURRICAN_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/hurrican/
-	$(INSTALL) -m 0755 -D $(@D)/Hurrican/buildroot-build/hurrican $(TARGET_DIR)/usr/bin/hurrican
-	cp -avr $(@D)/Hurrican/data $(TARGET_DIR)/usr/share/hurrican/
-	cp -avr $(@D)/Hurrican/lang $(TARGET_DIR)/usr/share/hurrican/
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/hurrican/
+	$(INSTALL) -D -m 0755 $(@D)/Hurrican/buildroot-build/hurrican $(TARGET_DIR)/usr/bin/hurrican
+	cp -a $(@D)/Hurrican/data $(TARGET_DIR)/usr/share/hurrican/
+	cp -a $(@D)/Hurrican/lang $(TARGET_DIR)/usr/share/hurrican/
 	rm -rf $(TARGET_DIR)/usr/share/hurrican/data/textures/pvr
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/hurrican
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/hurrican
 	cp -a  $(HURRICAN_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/hurrican/
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(HURRICAN_PKGDIR)/hurrican.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(HURRICAN_PKGDIR)/hurrican.keys
 endef
 
 $(eval $(cmake-package))

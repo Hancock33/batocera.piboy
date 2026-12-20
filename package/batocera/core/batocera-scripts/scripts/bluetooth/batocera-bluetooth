@@ -183,7 +183,7 @@ do_devlist() {
 
     take_bt_lock || { echo "A bluetooth scan is already running" >&2 ; return 1 ; }
 
-    # clean any remining previous info
+    # clean any remaining previous info
     : > /var/run/bt_device || { release_bt_lock ; return 1 ; }
 
     # tell listing mode
@@ -289,7 +289,7 @@ do_trust_device() {
         if [ -e /var/run/bt_cancel ]; then
             rm -f /var/run/bt_cancel
             stop_bt_agent
-            echo "Pairing canceled"
+            echo "Pairing cancelled"
             sleep 1.5 # for toast notification
             return 0
         fi

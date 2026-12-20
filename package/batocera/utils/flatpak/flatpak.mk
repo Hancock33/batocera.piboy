@@ -9,21 +9,21 @@ FLATPAK_SOURCE = flatpak-$(FLATPAK_VERSION).tar.xz
 FLATPAK_SITE = https://github.com/flatpak/flatpak/releases/download/$(FLATPAK_VERSION)
 FLATPAK_LICENSE = LGPL-2.1+
 FLATPAK_LICENSE_FILES = COPYING
-FLATPAK_DEPENDENCIES += adwaita-icon-theme adwaita-icon-theme-light appstream bubblewrap gdk-pixbuf glib-networking hicolor-icon-theme
-FLATPAK_DEPENDENCIES += json-glib libarchive libcap libcurl libfuse3 libglib2 libgpgme
-FLATPAK_DEPENDENCIES += libostree libseccomp libsoup3 libxml2 polkit xdg-dbus-proxy
+FLATPAK_DEPENDENCIES += adwaita-icon-theme adwaita-icon-theme-light appstream bubblewrap gdk-pixbuf
+FLATPAK_DEPENDENCIES += glib-networking hicolor-icon-theme json-glib libarchive libcap libcurl libfuse3
+FLATPAK_DEPENDENCIES += libglib2 libgpgme libostree libseccomp libsoup3 libxml2 polkit xdg-dbus-proxy
 FLATPAK_DEPENDENCIES += host-bison host-pkgconf host-python-pyparsing
 FLATPAK_EMULATOR_INFO = flatpak.emulator.yml
 
-FLATPAK_CONF_OPTS += -Dsystem_install_dir=/userdata/saves/flatpak/binaries
 FLATPAK_CONF_OPTS += -Drun_media_dir=/media
+FLATPAK_CONF_OPTS += -Dsystem_install_dir=/userdata/saves/flatpak/binaries
 # the bundled bubblewrap/dbus-proxy are git wraps that can't be fetched here
+FLATPAK_CONF_OPTS += -Dgir=disabled -Dapi_docs=disabled -Ddocbook_docs=disabled -Dman=disabled
+FLATPAK_CONF_OPTS += -Dmalcontent=disabled -Ddconf=disabled
+FLATPAK_CONF_OPTS += -Dselinux_module=disabled -Dsystemd=disabled
 FLATPAK_CONF_OPTS += -Dsystem_bubblewrap=/usr/bin/bwrap
 FLATPAK_CONF_OPTS += -Dsystem_dbus_proxy=/usr/bin/xdg-dbus-proxy
 FLATPAK_CONF_OPTS += -Dsystem_fusermount=/usr/bin/fusermount3
-FLATPAK_CONF_OPTS += -Dselinux_module=disabled -Dsystemd=disabled
-FLATPAK_CONF_OPTS += -Dmalcontent=disabled -Ddconf=disabled
-FLATPAK_CONF_OPTS += -Dgir=disabled -Dapi_docs=disabled -Ddocbook_docs=disabled -Dman=disabled
 FLATPAK_CONF_OPTS += -Dtests=false -Dinstalled_tests=false
 
 # polkit's ITS rules for the .policy translations are only in staging
@@ -52,7 +52,7 @@ endif
 
 define FLATPAK_INSTALL_SCRIPTS
 	$(INSTALL) -D -m 0755 $(FLATPAK_PKGDIR)/batocera-flatpak-update $(TARGET_DIR)/usr/bin/batocera-flatpak-update
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/hooks
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/hooks
 	ln -sf /usr/bin/batocera-flatpak-update $(TARGET_DIR)/usr/share/emulationstation/hooks/preupdate-gamelists-flatpak
 	ln -sf /usr/bin/batocera-steam-update   $(TARGET_DIR)/usr/share/emulationstation/hooks/preupdate-gamelists-steam
 endef

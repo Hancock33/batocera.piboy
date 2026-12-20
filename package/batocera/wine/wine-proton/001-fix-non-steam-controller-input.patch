@@ -1,8 +1,8 @@
 diff --git a/loader/wine.inf.in b/loader/wine.inf.in
-index 8437ee953dc..62a347dd7e1 100644
+index 161d17c..ec7e7ff 100644
 --- a/loader/wine.inf.in
 +++ b/loader/wine.inf.in
-@@ -76,7 +76,8 @@ AddReg=\
+@@ -75,7 +75,8 @@ AddReg=\
      Services, \
      SessionMgr,\
      SteamClient,\
@@ -12,7 +12,7 @@ index 8437ee953dc..62a347dd7e1 100644
  
  [DefaultInstall]
  Needs=BaseInstall
-@@ -90,13 +91,15 @@ WineFakeDlls=FakeDllsWin32
+@@ -89,13 +90,15 @@ WineFakeDlls=FakeDllsWin32
  AddReg=\
      Packages,\
      VCRuntime.ntx86,\
@@ -30,7 +30,7 @@ index 8437ee953dc..62a347dd7e1 100644
  
  [DefaultInstall.ntamd64]
  Needs=BaseInstall
-@@ -106,7 +109,8 @@ AddReg=\
+@@ -105,7 +108,8 @@ AddReg=\
      Packages.ntamd64,\
      SteamClient64, \
      VCRuntime.ntamd64,\
@@ -40,7 +40,7 @@ index 8437ee953dc..62a347dd7e1 100644
  
  [DefaultInstall.ntarm64]
  Needs=BaseInstall
-@@ -117,7 +121,8 @@ AddReg=\
+@@ -116,7 +120,8 @@ AddReg=\
      SteamClient64, \
      VCRuntime.ntamd64,\
      VCRuntime.ntarm64,\
@@ -50,7 +50,7 @@ index 8437ee953dc..62a347dd7e1 100644
  
  [BaseWow64Install]
  RegisterDlls=RegisterDllsSection
-@@ -130,7 +135,8 @@ AddReg=\
+@@ -129,7 +134,8 @@ AddReg=\
      LicenseInformation,\
      MCI,\
      Misc,\
@@ -60,7 +60,7 @@ index 8437ee953dc..62a347dd7e1 100644
  
  [Wow64Install.ntx86]
  Needs=BaseWow64Install
-@@ -1753,3 +1759,9 @@ HKLM,Software\Khronos\OpenXR\1,"ActiveRuntime",,"C:\openxr\wineopenxr64.json"
+@@ -1785,3 +1791,9 @@ HKLM,Software\Wow6432Node\Khronos\OpenXR\1,"ActiveRuntime",,"C:\openxr\wineopenx
  ;;Other app-specific overrides
  HKCU,Software\Wine\AppDefaults\Pentiment.exe\DllOverrides,"SpeechSynthesisWrapper",4,
  HKCU,Software\Wine\AppDefaults\Maine-Win64-Shipping.exe\DllOverrides,"SpeechSynthWrapper",4,

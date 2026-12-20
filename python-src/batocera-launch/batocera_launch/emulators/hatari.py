@@ -60,7 +60,7 @@ _MODEL_MAPPING: Final = {
 # all languages by preference, when value is "auto"
 _ALL_LANGUAGES: Final = ('us', 'uk', 'de', 'es', 'fr', 'it', 'nl', 'ru', 'se', '')
 
-# machine bioses by prefered orders, when value is "auto"
+# machine bioses by preferred orders, when value is "auto"
 _ALL_MACHINES_BIOS: Final = {
     'st': ('etos256', '104', '102', '100'),
     'ste': ('etos256', '162', '106'),

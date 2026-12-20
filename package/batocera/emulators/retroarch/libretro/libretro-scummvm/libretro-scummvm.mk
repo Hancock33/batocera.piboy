@@ -12,8 +12,6 @@ LIBRETRO_SCUMMVM_DEPENDENCIES = faad2 flac freetype giflib jpeg libfribidi libma
 LIBRETRO_SCUMMVM_DEPENDENCIES += libmpeg2 libogg libpng libtheora libvorbis zlib
 LIBRETRO_SCUMMVM_EMULATOR_INFO = scummvm.libretro.core.yml
 
-LIBRETRO_SCUMMVM_PLATFORM = $(LIBRETRO_PLATFORM)
-
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2836),y)
 LIBRETRO_SCUMMVM_PLATFORM = rpi2
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2837),y)
@@ -31,7 +29,7 @@ else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
 LIBRETRO_SCUMMVM_PLATFORM = unix
 LIBRETRO_SCUMMVM_MAKE_OPTS += TARGET_64BIT=1
 else
-LIBRETRO_SCUMMVM_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_SCUMMVM_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 # match the retroarch GL flavour, a desktop GL context request fails on GLES builds
@@ -55,7 +53,7 @@ LIBRETRO_SCUMMVM_MAKE_OPTS += USE_SYSTEM_vorbis=1
 LIBRETRO_SCUMMVM_MAKE_OPTS += USE_SYSTEM_z=1
 
 define LIBRETRO_SCUMMVM_CLONE_AND_INIT
-	mkdir -p $(@D)/backends/platform/libretro/deps/$(1)
+	$(INSTALL) -d $(@D)/backends/platform/libretro/deps/$(1)
 	git -C $(@D)/backends/platform/libretro/deps/$(1) init
 	git -C $(@D)/backends/platform/libretro/deps/$(1) remote add origin https://github.com/libretro/$(1)
 	git -C $(@D)/backends/platform/libretro/deps/$(1) fetch --depth 1 origin $(2)

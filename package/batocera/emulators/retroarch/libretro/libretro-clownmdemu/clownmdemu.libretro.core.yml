@@ -1,0 +1,90 @@
+features:
+  - netplay
+  - cheevos
+shared_features:
+  - rewind
+  - autosave
+custom_features:
+  # Console
+  clownmdemu_tv_standard:
+    group: SYSTEM
+    prompt: TV STANDARD
+    choices:
+      NTSC 59.94Hz (Default): ntsc
+      PAL 50Hz: pal
+  clownmdemu_overseas_region:
+    group: SYSTEM
+    prompt: REGION
+    choices:
+      International (Default): elsewhere
+      Japan: japan
+  clownmdemu_input_protocol:
+    group: SYSTEM
+    prompt: INPUT PROTOCOL
+    description: Not all games support non-standard protocols.
+    choices:
+      Standard - 2 Players (Default): standard
+      Multi - 8 Players: sega
+      Extra - 4 Players: ea
+  clownmdemu_cd_addon:
+    group: SYSTEM
+    prompt: CD ADD-ON FOR CARTRIDGES
+    description: Lets cartridge games use Mega CD features such as CD music. May break some games.
+    choices:
+      'Off (Default)': disabled
+      'On': enabled
+  # Video
+  clownmdemu_tall_interlace_mode_2:
+    group: DISPLAY
+    prompt: TALL INTERLACE MODE 2
+    description: Stops split-screen games that use Interlace Mode 2 from looking squashed.
+    choices:
+      'Off (Default)': disabled
+      'On': enabled
+  clownmdemu_widescreen_tiles:
+    group: DISPLAY
+    prompt: WIDESCREEN HACK
+    choices:
+      'Off (Default)': '0'
+      2 Extra Columns: '1'
+      4 Extra Columns: '2'
+      6 Extra Columns: '3'
+      8 Extra Columns: '4'
+      10 Extra Columns: '5'
+      12 Extra Columns: '6'
+      14 Extra Columns: '7'
+      16 Extra Columns: '8'
+      18 Extra Columns: '9'
+      20 Extra Columns: '10'
+      22 Extra Columns: '11'
+      24 Extra Columns: '12'
+  # Audio
+  clownmdemu_lowpass_filter:
+    group: AUDIO
+    prompt: LOW-PASS FILTER
+    choices:
+      'On (Default)': enabled
+      'Off': disabled
+  clownmdemu_ladder_effect:
+    group: AUDIO
+    prompt: LADDER EFFECT
+    description: Emulates the YM2612 DAC distortion of early consoles.
+    choices:
+      'On (Default)': enabled
+      'Off': disabled
+file_extensions:
+  - zip
+  - 7z
+systems:
+  - name: megadrive
+    file_extensions:
+      add:
+        - bin
+        - gen
+        - md
+  - name: megacd
+    file_extensions:
+      - cue
+      - iso
+      - chd
+      - m3u

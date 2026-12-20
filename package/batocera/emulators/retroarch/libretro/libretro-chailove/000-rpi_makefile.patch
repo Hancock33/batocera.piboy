@@ -1,9 +1,8 @@
 diff --git a/Makefile.libretro b/Makefile.libretro
-index deb4eb6..66397cc 100644
 --- a/Makefile.libretro
 +++ b/Makefile.libretro
-@@ -213,6 +213,33 @@ else ifeq ($(platform), rpi2)
- 	CFLAGS += -marm -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -funsafe-math-optimizations
+@@ -242,6 +242,33 @@ else ifneq (,$(findstring rpi4,$(platform)))
+ 	CFLAGS += -mcpu=cortex-a72 -mtune=cortex-a72 -funsafe-math-optimizations
  	CFLAGS += -fomit-frame-pointer -fstrict-aliasing -ffast-math
  
 +# Raspberry Pi 3 (64 bit)

@@ -10,8 +10,8 @@ DXVK_NVAPI_LICENSE = Zlib
 DXVK_NVAPI_LICENSE_FILES = target/LICENSE
 
 define DXVK_NVAPI_EXTRACT_CMDS
-	mkdir -p $(@D)/target && cd $(@D)/target && \
-	    tar xf $(DL_DIR)/$(DXVK_NVAPI_DL_SUBDIR)/$(DXVK_NVAPI_SOURCE)
+	$(INSTALL) -d $(@D)/target && cd $(@D)/target && \
+	    $(TAR) xf $(DL_DIR)/$(DXVK_NVAPI_DL_SUBDIR)/$(DXVK_NVAPI_SOURCE)
 endef
 
 define DXVK_NVAPI_INSTALL_TARGET_CMDS

@@ -25,15 +25,15 @@ SHADPS4_CONF_OPTS += -DENABLE_TESTS=OFF
 SHADPS4_CONF_OPTS += -DENABLE_UPDATER=OFF
 
 # Code generators must run on the build machine, not the target:
-# - 0002-Allow-using-system-protobuf-and-a-host-protoc.patch
-# - 0003-host_shaders-allow-overriding-GLSLANG_COMPILER.patch
-SHADPS4_CONF_OPTS += -DSHADPS4_PROTOC_EXECUTABLE=$(HOST_DIR)/bin/protoc
+# - 002-Allow-using-system-protobuf-and-a-host-protoc.patch
+# - 003-host_shaders-allow-overriding-GLSLANG_COMPILER.patch
 SHADPS4_CONF_OPTS += -DGLSLANG_COMPILER=$(HOST_DIR)/bin/glslang
+SHADPS4_CONF_OPTS += -DSHADPS4_PROTOC_EXECUTABLE=$(HOST_DIR)/bin/protoc
 
 # Dear_ImGui_FontEmbed is a build-time code generator too. Rather than adding
 # a host- package just for it, build it with the host compiler before
 # configuring and hand it to CMake
-# (0001-imgui-renderer-allow-a-prebuilt-Dear_ImGui_FontEmbed.patch).
+# (001-imgui-renderer-allow-a-prebuilt-Dear_ImGui_FontEmbed.patch).
 SHADPS4_HOST_FONTEMBED = $(SHADPS4_DIR)/host-dear-imgui-fontembed
 
 define SHADPS4_BUILD_HOST_FONTEMBED

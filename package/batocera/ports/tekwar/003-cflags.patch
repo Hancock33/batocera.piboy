@@ -1,6 +1,6 @@
 Submodule jfaudiolib contains modified content
 diff --git a/jfaudiolib/Makefile b/jfaudiolib/Makefile
-index 8b68585..52a2006 100644
+index 94f9b31..53e0ed5 100644
 --- a/jfaudiolib/Makefile
 +++ b/jfaudiolib/Makefile
 @@ -3,7 +3,7 @@

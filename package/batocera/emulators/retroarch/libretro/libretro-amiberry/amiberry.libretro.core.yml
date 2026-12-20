@@ -223,16 +223,9 @@ file_extensions:
   - rp9
   - m3u
 systems:
-  - name: amiga500
-    as_core:
-      - A500
-      - A500+
-  - name: amiga1200
-    as_core:
-      - A1200
-      - A4000
+  - amiga500
+  - amiga1200
   - name: amigacd32
-    as_core: CD32
     file_extensions: &amigacd32
       - bin
       - cue
@@ -242,7 +235,6 @@ systems:
       - nrg
       - mds
   - name: amigacdtv
-    as_core: CDTV
     file_extensions:
       values: *amigacd32
       add:

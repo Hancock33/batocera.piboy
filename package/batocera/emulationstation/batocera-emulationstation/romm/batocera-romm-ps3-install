@@ -2,18 +2,18 @@
 # batocera-romm-ps3-install - install a PS3 game's packages downloaded from RomM into RPCS3
 #
 #   batocera-romm-ps3-install install <folder> <game.psn>
-#       PSN games: <folder> holds the game's .pkg (base game, updates, DLC) and licenses (.rap, .edat),
+#       PSN games: <folder> holds the game's .pkg (base game, updates, DLC) and licences (.rap, .edat),
 #       in any sub folders. Installed into RPCS3, then <game.psn> is written with the game's title id
 #       (what Batocera launches) and <folder> is deleted.
 #
 #   batocera-romm-ps3-install install-addons <folder>
 #       Disc games (an .iso the system launches): only the updates and DLC are in <folder>, with their
-#       licenses. Installed the same way, then <folder> is deleted. The disc next to <folder> (same name,
+#       licences. Installed the same way, then <folder> is deleted. The disc next to <folder> (same name,
 #       .iso or .ps3 instead of .rommaddons) is read too: updates not newer than the disc are skipped, and
 #       the packages the disc carries itself are installed with the downloaded ones (see disc_prepare).
 #
 #   batocera-romm-ps3-install uninstall <game.psn>
-#       Removes the installed game (dev_hdd0/game/<title id>) and its licenses. Saves are kept.
+#       Removes the installed game (dev_hdd0/game/<title id>) and its licences. Saves are kept.
 #
 # What a package is comes from its header, not its file name:
 #   update = PATCH flag set (content type 0x4 for disc games, 0x5 for PSN games)
@@ -186,7 +186,7 @@ install_pkg() {
   return 0
 }
 
-# do_packages <folder> <require base: 0|1>: classify, check licenses, install. Sets BASE_ID and the counts.
+# do_packages <folder> <require base: 0|1>: classify, check licences, install. Sets BASE_ID and the counts.
 do_packages() {
   local folder="$1" need_base="$2" list f m kind cid drm ver n_fail=0 rap missing=""
   list=$(mktemp)
@@ -204,7 +204,7 @@ do_packages() {
       rap=$(find "$folder" -type f -iname "$cid.rap" | head -1)
       if [ -z "$rap" ]; then
         # Without it RPCS3 cannot decrypt the game's EBOOT and the game will not start;
-        # DLC without its license still installs, the game only reports it missing when used
+        # DLC without its licence still installs, the game only reports it missing when used
         case $kind in
         base | update) [[ " $missing" == *" $cid.rap "* ]] || missing+="$cid.rap "; echo "Missing license $cid.rap for $(basename "$f")" ;;
         *) echo "Warning: no license $cid.rap for $(basename "$f")" ;;
@@ -222,7 +222,7 @@ do_packages() {
 
   point_vfs
 
-  # Licenses first: RPCS3 looks for exdata/<content id>.rap with a lowercase extension
+  # Licences first: RPCS3 looks for exdata/<content id>.rap with a lowercase extension
   mkdir -p "$EXDATA"
   while IFS= read -r -d '' f; do
     n=$(basename "$f")

@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index 7e5ff62..80fd2b1 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -46,12 +46,28 @@ else ifneq (,$(findstring rpi4,$(platform)))
+@@ -49,12 +49,28 @@ else ifneq (,$(findstring rpi4,$(platform)))
     SHARED := -shared -Wl,--version-script=$(CORE_DIR)/libretro/link.T -Wl,--no-undefined
  
  # RPI

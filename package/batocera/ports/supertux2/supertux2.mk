@@ -3,8 +3,8 @@
 # supertux2
 #
 ################################################################################
-# Version: Commits on Dec 07, 2026
-SUPERTUX2_VERSION = 16039da3a622bf0e58bcce86497816f95e535ee0
+# Version: Commits on Dec 18, 2026
+SUPERTUX2_VERSION = 12c499b8bdc5bb6158f819d61e2db105f82a4b08
 SUPERTUX2_SITE = https://github.com/SuperTux/supertux.git
 SUPERTUX2_SITE_METHOD = git
 SUPERTUX2_GIT_SUBMODULES = YES
@@ -28,12 +28,12 @@ SUPERTUX2_CONF_OPTS += -DSUPERTUX_PCH=OFF
 
 define SUPERTUX2_INSTALL_TARGET_CMDS
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
 	touch $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2/SuperTux2.game
 	cp -a $(SUPERTUX2_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
 	ln -sf /userdata/roms/ports/supertux2 $(TARGET_DIR)/usr/share/supertux2
 	# copy binaries
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/supertux2 $(TARGET_DIR)/usr/bin/supertux2
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/supertux2 $(TARGET_DIR)/usr/bin/supertux2
 endef
 
 $(eval $(cmake-package))

@@ -154,7 +154,7 @@ class VPXProcessor:
         return None
 
     def merge_csv_and_json_data(self, csv_row: Dict, json_entry: Optional[Dict]) -> Dict:
-        """Merge data from CSV and JSON, prioritizing CSV where available."""
+        """Merge data from CSV and JSON, prioritising CSV where available."""
         merged_data = {}
 
         # Start with JSON data if available

@@ -679,7 +679,7 @@ def _generate_controller_config_wheel(f: SupportsWrite[str], pad: Controller, np
     axes = _PadAxes.for_pad(pad)
 
     f.write('Rumble/Motor = Constant\n')  # only Constant works on my wheel. maybe some other values could be good
-    f.write('Rumble/Motor/Range = -100.\n')  # value must be negative, otherwise the center is in extremes
+    f.write('Rumble/Motor/Range = -100.\n')  # value must be negative, otherwise the centre is in extremes
     f.write('Main Stick/Dead Zone = 0.\n')  # not really needed while this is the default
 
     for name, inp in pad.inputs.items():

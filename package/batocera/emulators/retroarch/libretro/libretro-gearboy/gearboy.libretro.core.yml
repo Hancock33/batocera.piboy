@@ -1,0 +1,176 @@
+features:
+  - netplay
+  - cheevos
+shared_features:
+  - rewind
+  - autosave
+custom_features:
+  # System
+  gearboy_model:
+    group: SYSTEM
+    prompt: GAME BOY MODEL
+    description: Applies on restart.
+    choices:
+      Auto (Default): Auto
+      Game Boy DMG: Game Boy DMG
+      Game Boy Advance: Game Boy Advance
+  gearboy_mapper:
+    group: SYSTEM
+    prompt: MAPPER
+    description: Applies on restart.
+    choices:
+      Auto (Default): Auto
+      ROM Only: ROM Only
+      MBC 1: MBC 1
+      MBC 2: MBC 2
+      MBC 3: MBC 3
+      MBC 5: MBC 5
+      MBC 1 Multicart: MBC 1 Multicart
+      HuC 1: HuC 1
+      HuC 3: HuC 3
+      MMM01: MMM01
+      Camera: Camera
+      MBC 7: MBC 7
+      TAMA5: TAMA5
+      Wisdom Tree: Wisdom Tree
+      M161: M161
+      Sachen MMC1: Sachen MMC1
+      Sachen MMC2: Sachen MMC2
+      PKJD: PKJD
+      Bung/EMS: Bung/EMS
+      Poke 2-in-1: Poke 2-in-1
+      MBC 6: MBC 6
+      Rocket Games: Rocket Games
+      BHGOS: BHGOS
+      Li Cheng: Li Cheng
+      NT newer: NT newer
+      GGB81: GGB81
+      Hitek: Hitek
+      VF001: VF001
+      VF001 (SL): VF001 (SL)
+      Sintax: Sintax
+      NT old 1: NT old 1
+      NT old 2: NT old 2
+  gearboy_sgb:
+    group: SYSTEM
+    prompt: SUPER GAME BOY
+    description: Run compatible games in Super Game Boy mode. Applies on restart.
+    choices:
+      'On (Default)': Enabled
+      'Off': Disabled
+  gearboy_sgb_all_games:
+    group: SYSTEM
+    prompt: SUPER GAME BOY FOR ALL GAMES
+    description: Needs SGB1.sfc or SGB2.sfc in the bios folder. Applies on restart.
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  gearboy_sgb_border:
+    group: SYSTEM
+    prompt: SUPER GAME BOY BORDER
+    choices:
+      'On (Default)': Enabled
+      'Off': Disabled
+  gearboy_bootrom_dmg:
+    group: SYSTEM
+    prompt: GAME BOY BIOS
+    description: Needs dmg_boot.bin in the bios folder. Applies on restart.
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  gearboy_bootrom_gbc:
+    group: SYSTEM
+    prompt: GAME BOY COLOR BIOS
+    description: Needs cgb_boot.bin in the bios folder. Applies on restart.
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  # Display
+  gearboy_palette:
+    group: DISPLAY
+    prompt: GAME BOY PALETTE
+    choices:
+      Original (Default): Original
+      Sharp: Sharp
+      B/W: B/W
+      Autumn: Autumn
+      Soft: Soft
+      Slime: Slime
+      Frost: Frost
+      Jade: Jade
+      Sunset: Sunset
+  gearboy_color_correction:
+    group: DISPLAY
+    prompt: GBC COLOR CORRECTION
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  gearboy_no_sprite_limit:
+    group: DISPLAY
+    prompt: NO SPRITE LIMIT
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  # Controls
+  gearboy_up_down_allowed:
+    group: CONTROLS
+    prompt: ALLOW OPPOSING DIRECTIONS
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  gearboy_tilt_source:
+    group: CONTROLS
+    prompt: TILT SOURCE (MBC7)
+    choices:
+      Mouse (Default): Mouse
+      Sensor: Sensor
+      Analog Stick: Analog Stick
+  # Game Options
+  gearboy_link_enable:
+    group: GAME OPTIONS
+    prompt: GAME LINK CABLE
+    description: Run two linked Game Boys. Controllers 1 and 2 control screens 1 and 2. Applies on restart.
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  gearboy_link_placement:
+    group: GAME OPTIONS
+    prompt: LINK SCREEN PLACEMENT
+    choices:
+      Horizontal (Default): Horizontal
+      Vertical: Vertical
+  gearboy_link_switch:
+    group: GAME OPTIONS
+    prompt: LINK SWAP SCREENS
+    choices:
+      'Off (Default)': Disabled
+      'On': Enabled
+  gearboy_link_screen:
+    group: GAME OPTIONS
+    prompt: LINK SCREEN SELECTION
+    choices:
+      Both Screens (Default): Both Screens
+      Screen 1: Screen 1
+      Screen 2: Screen 2
+  gearboy_link_audio:
+    group: GAME OPTIONS
+    prompt: LINK AUDIO
+    choices:
+      Screen 1 (Default): Screen 1
+      Screen 2: Screen 2
+      Mix: Mix
+file_extensions:
+  - zip
+  - 7z
+systems:
+  - name: gb
+    file_extensions:
+      add:
+        - gb
+        - dmg
+        - sgb
+  - name: gbc
+    file_extensions:
+      add:
+        - gbc
+        - cgb

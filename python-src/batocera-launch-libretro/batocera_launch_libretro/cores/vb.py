@@ -32,8 +32,8 @@ if TYPE_CHECKING:
 @cached_dataclass
 class Vb(RACore):
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
-        # 2D Color Mode
+        # 2D Colour Mode
         core_options.set_from_config('vb_color_mode', '2d_color_mode', default='black & red')
 
-        # 3D Glasses Color Mode
+        # 3D Glasses Colour Mode
         core_options.set_from_config('vb_anaglyph_preset', '3d_color_mode', default='disabled')

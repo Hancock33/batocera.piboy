@@ -17,8 +17,8 @@ define HYPSEUS_SINGE_BEZELS_INSTALL_TARGET_CMDS
 	#cp -f $(@D)/Daphne/*.png $(TARGET_DIR)/usr/share/hypseus-singe/bezels
 	#cp -f $(@D)/Singe/*.png $(TARGET_DIR)/usr/share/hypseus-singe/bezels
 	#cp -f $(@D)/Kimmy/*.png $(TARGET_DIR)/usr/share/hypseus-singe/bezels
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/decorations/hypseus-singe
-	mkdir -p $(TARGET_DIR)/usr/share/hypseus-singe
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/decorations/hypseus-singe
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/hypseus-singe
 	ln -sf /userdata/decorations/hypseus-singe $(TARGET_DIR)/usr/share/hypseus-singe/bezels
 endef
 

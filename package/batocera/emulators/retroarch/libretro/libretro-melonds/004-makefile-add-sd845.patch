@@ -1,8 +1,7 @@
-diff --git a/Makefile b/Makefile.new
-index 84fa0ea..c703d55 100644
+diff --git a/Makefile b/Makefile
 --- a/Makefile
-+++ b/Makefile.new
-@@ -347,6 +347,20 @@ else ifeq ($(platform), sm8250)
++++ b/Makefile
+@@ -354,6 +354,20 @@ else ifeq ($(platform), sm8250)
     HAVE_THREADS = 1
     JIT_ARCH = aarch64
  

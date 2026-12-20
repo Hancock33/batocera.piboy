@@ -1,9 +1,9 @@
 config BR2_PACKAGE_PROTOTYPE
 	bool "prototype"
-	depends on BR2_PACKAGE_SDL2
-	depends on BR2_PACKAGE_SDL2_MIXER
-	depends on BR2_PACKAGE_SDL2_IMAGE
 	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_PACKAGE_SDL2
+	depends on BR2_PACKAGE_SDL2_IMAGE
+	depends on BR2_PACKAGE_SDL2_MIXER
 
 	help
 	  This is ProtoType, an RType remake from Dark Castle Software.

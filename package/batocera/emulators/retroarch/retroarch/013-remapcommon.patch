@@ -1,53 +1,27 @@
 diff --git a/configuration.c b/configuration.c
-index 1243045fe2..2c11ac198d 100644
+index 18aa87b..d9fbbe3 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -8601,6 +8601,7 @@ bool config_load_remap(const char *directory_input_remapping,
- {
-    /* final path for core-specific configuration (prefix+suffix) */
-    char core_path[PATH_MAX_LENGTH];
-+   char common_path[PATH_MAX_LENGTH];
-    /* final path for game-specific configuration (prefix+suffix) */
-    char game_path[PATH_MAX_LENGTH];
-    /* final path for content-dir-specific configuration (prefix+suffix) */
-@@ -8624,6 +8625,7 @@ bool config_load_remap(const char *directory_input_remapping,
-       return false;
- 
-    core_path[0]    = '\0';
-+   common_path[0]  = '\0';
-    game_path[0]    = '\0';
-    content_path[0] = '\0';
- 
-@@ -8699,6 +8701,12 @@ bool config_load_remap(const char *directory_input_remapping,
-          FILE_PATH_REMAP_EXTENSION,
-          sizeof(core_path));
- 
-+   fill_pathname_join_special_ext(common_path,
-+         directory_input_remapping, "common",
-+         "common",
-+         FILE_PATH_REMAP_EXTENSION,
-+         sizeof(common_path));
-+
-    /* If a core remap file exists, load it. */
-    if ((new_conf = config_file_new_from_path_to_string(core_path)))
-    {
-@@ -8714,6 +8722,19 @@ bool config_load_remap(const char *directory_input_remapping,
+@@ -10215,6 +10215,22 @@ bool config_load_remap(const char *directory_input_remapping,
        }
     }
  
++   fill_pathname_join_special_ext(file_path,
++         directory_input_remapping, "common",
++         "common",
++         FILE_PATH_REMAP_EXTENSION,
++         sizeof(file_path));
++
 +   /* common file */
-+   if ((new_conf = config_file_new_from_path_to_string(common_path)))
++   if ((new_conf = config_file_new_from_path_to_string(file_path)))
 +   {
-+      bool ret = input_remapping_load_file(new_conf, common_path);
++      bool ret = input_remapping_load_file(new_conf, file_path);
 +      config_file_free(new_conf);
-+      new_conf = NULL;
-+      RARCH_LOG("[Remaps]: common remap found at \"%s\".\n", common_path);
++      RARCH_LOG("[Remap] Common remap found at \"%s\".\n", file_path);
 +      if (ret)
-+      {
 +         goto success;
-+      }
 +   }
 +
-    if (new_conf)
-       config_file_free(new_conf);
-    new_conf = NULL;
+    return false;
+ 
+ success:

@@ -1,10 +1,10 @@
 Only quit ES on shift+alt+F4 or an explicit quit request
 
 diff --git a/es-app/src/main.cpp b/es-app/src/main.cpp
-index 62ed69d89..c58edb464 100644
+index eed0ce2..b5c85d7 100644
 --- a/es-app/src/main.cpp
 +++ b/es-app/src/main.cpp
-@@ -823,8 +823,9 @@ int main(int argc, char* argv[])
+@@ -818,8 +818,9 @@ int main(int argc, char* argv[])
  					}
  				}				
  
@@ -17,7 +17,7 @@ index 62ed69d89..c58edb464 100644
  			while(SDL_PollEvent(&event));
  
 diff --git a/es-core/src/InputManager.cpp b/es-core/src/InputManager.cpp
-index 83d4f19b7..4f2a2d573 100644
+index 83d4f19..4f2a2d5 100644
 --- a/es-core/src/InputManager.cpp
 +++ b/es-core/src/InputManager.cpp
 @@ -783,22 +783,16 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
@@ -48,7 +48,7 @@ index 83d4f19b7..4f2a2d573 100644
  		return true;
  
 diff --git a/es-core/src/utils/Platform.cpp b/es-core/src/utils/Platform.cpp
-index 55ad292e9..16b12782b 100644
+index 55ad292..16b1278 100644
 --- a/es-core/src/utils/Platform.cpp
 +++ b/es-core/src/utils/Platform.cpp
 @@ -34,6 +34,8 @@ namespace Utils
@@ -70,7 +70,7 @@ index 55ad292e9..16b12782b 100644
  			quit->type = SDL_QUIT;
  			SDL_PushEvent(quit);
 diff --git a/es-core/src/utils/Platform.h b/es-core/src/utils/Platform.h
-index b4b2373f9..c894a7e03 100644
+index b4b2373..c894a7e 100644
 --- a/es-core/src/utils/Platform.h
 +++ b/es-core/src/utils/Platform.h
 @@ -17,6 +17,11 @@ namespace Utils

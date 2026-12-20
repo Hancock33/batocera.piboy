@@ -18,11 +18,11 @@ define LIBRETRO_ZC210_BUILD_CMDS
 endef
 
 define LIBRETRO_ZC210_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/zc210
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/zc210
 
 	$(INSTALL) -D $(@D)/zc210_libretro.so $(TARGET_DIR)/usr/lib/libretro/zc210_libretro.so
 	$(INSTALL) -D $(@D)/info/zc210_libretro.info $(TARGET_DIR)/usr/share/libretro/info/zc210_libretro.info
-	cp -avr       $(@D)/datfile/*         $(TARGET_DIR)/usr/share/batocera/datainit/bios/zc210
+	cp -a       $(@D)/datfile/*         $(TARGET_DIR)/usr/share/batocera/datainit/bios/zc210
 endef
 
 $(eval $(generic-package))

@@ -1,5 +1,5 @@
 diff --git a/pironman/system_status.py b/pironman/system_status.py
-index a993c359ca..4aaf4b03c5 100644
+index a993c35..4aaf4b0 100644
 --- a/pironman/system_status.py
 +++ b/pironman/system_status.py
 @@ -32,7 +32,20 @@ def get_cpu_usage():

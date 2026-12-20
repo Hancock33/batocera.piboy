@@ -103,12 +103,12 @@ class Redream(Emulator):
                 # [buttons]
                 if input.type == 'button' and input.name in _BUTTON_MAP:
                     full_profile += f'{_BUTTON_MAP[input.name]}:joy{input.id},'
-                # on rare occassions when triggers are buttons
+                # on rare occasions when triggers are buttons
                 if input.type == 'button' and input.name == 'l2':
                     full_profile += f'ltrig:joy{input.id},'
                 if input.type == 'button' and input.name == 'r2':
                     full_profile += f'rtrig:joy{input.id},'
-                # on occassions when dpad directions are buttons
+                # on occasions when dpad directions are buttons
                 if input.type == 'button' and input.name in {'up', 'down', 'left', 'right'}:
                     full_profile += f'dpad_{input.name}:joy{input.id},'
                 # [hats]

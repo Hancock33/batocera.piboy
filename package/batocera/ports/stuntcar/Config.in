@@ -1,10 +1,10 @@
 config BR2_PACKAGE_STUNTCAR
 	bool "stuntcar"
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_PACKAGE_OPENAL
 	depends on BR2_PACKAGE_SDL2
 	depends on BR2_PACKAGE_SDL2_MIXER
 	depends on BR2_PACKAGE_SDL2_TTF
-	depends on BR2_PACKAGE_OPENAL
-	depends on BR2_INSTALL_LIBSTDCPP
 
 	help
 	  This is a port of the old Stunt Car Racer from the

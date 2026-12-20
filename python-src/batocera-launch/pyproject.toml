@@ -162,6 +162,7 @@ ymir = 'batocera_launch.emulators.ymir:Ymir'
 yquake2 = 'batocera_launch.emulators.yquake2:YQuake2'
 
 [project.entry-points."batocera_launch.plugins"]
+cpucores = 'batocera_launch.plugins.cpucores:CpuCoresPlugin'
 devfreq = 'batocera_launch.plugins.devfreq:DevfreqPlugin'
 fan = 'batocera_launch.plugins.fan:FanPlugin'
 power-mode = 'batocera_launch.plugins.power:PowerModePlugin'

@@ -3,8 +3,8 @@
 # libretro-fbneo
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-LIBRETRO_FBNEO_VERSION = 23f5debbdeb38cd8bb2442288f035bbe654601bd
+# Version: Commits on Dec 20, 2026
+LIBRETRO_FBNEO_VERSION = b59dfeaced5f1e5f20c7ce3dbc3d063361fab7a6
 LIBRETRO_FBNEO_SITE = $(call github,libretro,FBNeo,$(LIBRETRO_FBNEO_VERSION))
 LIBRETRO_FBNEO_LICENSE = Non-commercial
 LIBRETRO_FBNEO_EMULATOR_INFO = fbneo.libretro.core.yml
@@ -18,7 +18,7 @@ LIBRETRO_FBNEO_PLATFORM = unix-rpi4_64
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
 LIBRETRO_FBNEO_PLATFORM = unix-rpi5_64
 else
-LIBRETRO_FBNEO_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_FBNEO_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 ifeq ($(BR2_arm),y)
@@ -51,7 +51,7 @@ define LIBRETRO_FBNEO_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/src/burner/libretro/fbneo_libretro.so $(TARGET_DIR)/usr/lib/libretro/fbneo_libretro.so
 
 	# Bios
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/fbneo/samples
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/fbneo/samples
 	$(INSTALL) -D $(@D)/metadata/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/fbneo
 
 	# Need to think of another way to use these files.

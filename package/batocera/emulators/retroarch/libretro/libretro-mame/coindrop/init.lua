@@ -5,7 +5,7 @@ exports.description = 'Coin drop sounds'
 exports.license = 'GPL'
 exports.author = { name = 'Ian Murray' }
 
--- Assistance provided by cuavas on Reddit with optimizing the original version
+-- Assistance provided by cuavas on Reddit with optimising the original version
 -- Sound player code from DKChorus plugin by Jon Wilson (10yard)
 -- External sounds on Windows systems using "sounder" by Eli Fulkerston:
 -- https://download.elifulkerson.com/files/sounder/
@@ -63,7 +63,7 @@ function coindrop.startplugin()
 		useaplay = is_linux()
 		pluginFolder = get_plugin_path()
 
-		-- Play a short silent sound to initialize the sound system,
+		-- Play a short silent sound to initialise the sound system,
 		-- otherwise, there will be a lag when the first coin is inserted.
 		emu.print_verbose('CoinDrop: Initialize sound playback')
 		playSound("silent")

@@ -1,8 +1,7 @@
-diff --git a/src/main/sdl2/input.cpp b/src/main/sdl2/input.cpp.new
-index 3eb9bb0..09f4c1f 100644
+diff --git a/src/main/sdl2/input.cpp b/src/main/sdl2/input.cpp
 --- a/src/main/sdl2/input.cpp
-+++ b/src/main/sdl2/input.cpp.new
-@@ -62,8 +62,8 @@ void Input::open_joy()
++++ b/src/main/sdl2/input.cpp
+@@ -63,8 +63,8 @@ void Input::open_joy()
              bind_button(SDL_CONTROLLER_BUTTON_A, 2);                // Digital Controls. Map 'A' to Gear 1
              bind_button(SDL_CONTROLLER_BUTTON_B, 3);                // Digital Controls. Map 'B' to Gear 2 (has to be enabled)
              bind_button(SDL_CONTROLLER_BUTTON_START, 4);            // Digital Controls. Map 'START'

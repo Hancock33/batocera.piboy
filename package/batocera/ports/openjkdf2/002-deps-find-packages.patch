@@ -1,118 +1,57 @@
 diff --git a/cmake_modules/config_platform_deps.cmake b/cmake_modules/config_platform_deps.cmake
-index 373915c3..4630f72b 100644
+index 5dade028..c28d89f7 100644
 --- a/cmake_modules/config_platform_deps.cmake
 +++ b/cmake_modules/config_platform_deps.cmake
-@@ -72,14 +72,32 @@ if (NOT TARGET_USE_BASICSOCKETS AND NOT TARGET_USE_GAMENETWORKINGSOCKETS)
-     set(TARGET_USE_NOSOCKETS TRUE)
+@@ -80,14 +80,7 @@ if (NOT TARGET_USE_BASICSOCKETS AND NOT TARGET_USE_GAMENETWORKINGSOCKETS)
  endif()
  
-+# Attempt to find the system-installed zlib
-+message(STATUS "Looking for system-installed zlib 1.2.13")
  
 -message(STATUS "Going to build “zlib 1.2.13” from Git module")
 -include(build_zlib)
-+# Try to find the system version of zlib
-+find_package(ZLIB 1.2.13 REQUIRED)
-+
-+if(ZLIB_FOUND)
-+    message(STATUS "Found system-installed zlib: ${ZLIB_LIBRARIES}")
-+    add_compile_definitions(PLATFORM_ZLIB)
-+else()
-+    message(STATUS "zlib 1.2.13 not found, going to build from Git module")
-+    include(build_zlib)
-+endif()
- 
- if(TARGET_USE_PHYSFS)
+-
+-if(TARGET_USE_PHYSFS)
 -    message(STATUS "Going to build “PhysFS 3.2.0” from Git module")
 -    include(build_physfs)
 -    add_compile_definitions(PLATFORM_PHYSFS)
-+    message(STATUS "Looking for system-installed PhysFS 3.2.0")
-+    find_package(PhysFS 3.2.0 REQUIRED)
-+    
-+    if(PhysFS_FOUND)
-+        message(STATUS "Found system-installed PhysFS 3.2.0")
-+        add_compile_definitions(PLATFORM_PHYSFS)
-+    else()
-+    	message(STATUS "Going to build “PhysFS 3.2.0” from Git module")
-+    	include(build_physfs)
-+    	add_compile_definitions(PLATFORM_PHYSFS)
-+    endif()
- endif()
+-endif()
++find_package(ZLIB REQUIRED)
  
  if(TARGET_USE_GAMENETWORKINGSOCKETS)
-@@ -133,8 +151,15 @@ if(TARGET_USE_NOSOCKETS AND NOT TARGET_HOOKS)
+     set(PROTOBUF_DEPENDS ZLIB_${CMAKE_SYSTEM_NAME}_${CMAKE_SYSTEM_PROCESSOR})
+@@ -140,8 +133,7 @@ if(TARGET_USE_NOSOCKETS AND NOT TARGET_HOOKS)
      add_definitions(-DPLATFORM_NOSOCKETS)
  endif()
  
 -message(STATUS "Going to build “libpng 1.6.39” from Git module")
 -include(build_libpng)
-+message(STATUS "Looking for system-installed libpng 1.6.39")
-+find_package(PNG 1.6.39 REQUIRED)
-+if(PNG_FOUND)
-+    message(STATUS "Found system-installed libpng: ${PNG_LIBRARIES}")
-+    add_compile_definitions(PLATFORM_LIBPNG)
-+else()
-+    message(STATUS "libpng 1.6.39 not found, going to build from Git module")
-+    include(build_libpng)
-+endif()
++find_package(PNG REQUIRED)
  
  if(TARGET_USE_LIBSMACKER)
      list(APPEND ENGINE_SOURCE_FILES ${PROJECT_SOURCE_DIR}/src/external/libsmacker/smacker.c ${PROJECT_SOURCE_DIR}/src/external/libsmacker/smk_bitstream.c ${PROJECT_SOURCE_DIR}/src/external/libsmacker/smk_hufftree.c)
-@@ -144,19 +169,38 @@ if(TARGET_USE_LIBSMUSHER)
-     list(APPEND ENGINE_SOURCE_FILES ${PROJECT_SOURCE_DIR}/src/external/libsmusher/src/smush.c ${PROJECT_SOURCE_DIR}/src/external/libsmusher/src/codec48.c)
+@@ -151,14 +143,14 @@ if(TARGET_USE_LIBSMUSHER)
+     list(APPEND ENGINE_SOURCE_FILES ${PROJECT_SOURCE_DIR}/src/external/libsmusher/src/smush.c ${PROJECT_SOURCE_DIR}/src/external/libsmusher/src/codec48.c ${PROJECT_SOURCE_DIR}/src/external/libsmusher/src/codec47.c)
  endif()
  
--# Build SDL2 from sources (n/a for WASM)
--if(TARGET_USE_SDL2 AND NOT PLAT_WASM)
--    message(STATUS "Going to build “SDL 2.26.5” from Git module")
+-# Build SDL3 from sources (n/a for WASM)
+ if(TARGET_USE_SDL2 AND NOT PLAT_WASM)
+-    message(STATUS "Going to build “SDL 3.4.12” from Git module")
 -    include(build_sdl)
--
--    if(TARGET_USE_OPENAL)
--        message(STATUS "Going to build “SDL_mixer 2.6.3” from Git module")
++    find_package(PkgConfig REQUIRED)
++    pkg_check_modules(SDL3 REQUIRED IMPORTED_TARGET GLOBAL sdl3)
++    add_library(SDL::SDL ALIAS PkgConfig::SDL3)
+ 
+     if(TARGET_USE_OPENAL)
+-        message(STATUS "Going to build “SDL_mixer 3.2.4” from Git module")
 -        include(build_sdl_mixer)
--    endif()
--endif()
--
- # SDL2 Platform/
- if(TARGET_USE_SDL2)
-+    find_package(SDL2 REQUIRED)
-+    if(SDL2_FOUND AND NOT CMAKE_CROSSCOMPILING)
-+        message(STATUS "Found SDL2: ${SDL2_LIBRARIES}")
-+        include_directories(${SDL2_INCLUDE_DIRS})
-+
-+        if(TARGET_USE_OPENAL)
-+            find_package(SDL2_mixer REQUIRED)
-+            if(SDL2_mixer_FOUND AND NOT CMAKE_CROSSCOMPILING)
-+                message(STATUS "Found SDL2_mixer: ${SDL2_mixer_LIBRARIES}")
-+                include_directories(${SDL2_mixer_INCLUDE_DIRS})
-+            else()
-+                message(STATUS "SDL_mixer not found or cross-compiling, building from Git module")
-+                include(build_sdl_mixer)
-+                set(SDL2_mixer_FOUND TRUE)  # To prevent potential issues
-+                set(SDL2_mixer_LIBRARIES SDL2_mixer-NOTFOUND) # To prevent warnings
-+            endif()
-+        endif()
-+    else()
-+        message(STATUS "SDL2 not found or cross-compiling, building from Git module")
-+        include(build_sdl)
-+        set(SDL2_FOUND TRUE)  # To prevent potential issues
-+        set(SDL2_LIBRARIES SDL2-NOTFOUND) # To prevent warnings
-+        if(TARGET_USE_OPENAL)
-+            message(STATUS "Building SDL_mixer 2.6.3 from Git module")
-+            include(build_sdl_mixer)
-+            set(SDL2_mixer_FOUND TRUE)  # To prevent potential issues
-+            set(SDL2_mixer_LIBRARIES SDL2_mixer-NOTFOUND) # To prevent warnings
-+        endif()
-+    endif()
-+
-     file(GLOB TARGET_SDL2_SRCS ${PROJECT_SOURCE_DIR}/src/Platform/SDL2/*.c)
-     list(APPEND ENGINE_SOURCE_FILES ${TARGET_SDL2_SRCS})
-     add_compile_definitions(SDL2_RENDER)
-@@ -260,71 +304,6 @@ if(TARGET_WIN32)
++        pkg_check_modules(SDL3_MIXER REQUIRED IMPORTED_TARGET GLOBAL sdl3-mixer)
++        add_library(SDL::Mixer ALIAS PkgConfig::SDL3_MIXER)
      endif()
  endif()
  
--
+@@ -303,70 +295,6 @@ if(TARGET_WIN32)
+ endif()
+ 
+ 
 -# Really, really ugly hack, protoc needs some LD_LIBRARY_PATH junk probably but idk
 -# WHYYY???? Does protoc not just take relative libz paths???
 -# Also why did this break in the first place I didn't change anything??

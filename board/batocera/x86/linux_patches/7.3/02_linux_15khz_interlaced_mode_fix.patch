@@ -26,7 +26,7 @@ index 3c528e470491..0d50e694cbfe 100644
  		mode->type |= DRM_MODE_TYPE_USERDEF;
  		return 0;
 diff --git a/drivers/gpu/drm/drm_vblank.c b/drivers/gpu/drm/drm_vblank.c
-index f90fb2d13e42..6ee88d24d31a 100644
+index 8cc8d018d353..5273e3db190d 100644
 --- a/drivers/gpu/drm/drm_vblank.c
 +++ b/drivers/gpu/drm/drm_vblank.c
 @@ -313,6 +313,7 @@ static void drm_update_vblank_count(struct drm_device *dev, unsigned int pipe,

@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index fca49a2667..2adea5c353 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -361,6 +361,22 @@ else ifeq ($(platform), rpi4_64)
+@@ -392,6 +392,22 @@ else ifeq ($(platform), rpi4_64)
     GL_LIB := -lGLESv2
     HAVE_CDROM = 0
  

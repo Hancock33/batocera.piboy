@@ -23,7 +23,7 @@ define BATOCERA_PYGAME_INSTALL_SAMPLE
 	$(INSTALL) -D -m 0644 $(BATOCERA_PYGAME_PKGDIR)/retrotrivia.xml $(BATOCERA_PYGAME_ROMS_DIR)/gamelist.xml
 
 	# create an alias for pygame to be able to kill it with killall and evmapy
-	mkdir -p $(TARGET_DIR)/usr/bin
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin
 	ln -sf python $(TARGET_DIR)/usr/bin/pygame
 endef
 

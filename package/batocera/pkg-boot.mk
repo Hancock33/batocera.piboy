@@ -21,7 +21,7 @@ endif
 
 ifndef $(2)_INSTALL_IMAGES_CMDS
 define $(2)_INSTALL_IMAGES_CMDS
-	$$(Q)mkdir -p $$(BINARIES_DIR)/$$($$(PKG)_BINARIES_SUBDIR)
+	$$(Q)$$(INSTALL) -d $$(BINARIES_DIR)/$$($$(PKG)_BINARIES_SUBDIR)
 	$$(Q)for pair in $$($$(PKG)_BOOT_SRC); do \
 		src=$$$${pair%%:*}; \
 		dst=$$$${pair#*:}; \

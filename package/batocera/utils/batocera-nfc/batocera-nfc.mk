@@ -3,7 +3,7 @@
 # batocera-nfc
 #
 ################################################################################
-
+# Version: Commits on Feb 01, 2026
 BATOCERA_NFC_VERSION = 1.0
 BATOCERA_NFC_SOURCE =
 BATOCERA_NFC_LICENSE = GPL

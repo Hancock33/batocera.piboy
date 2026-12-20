@@ -1,21 +1,14 @@
 config BR2_PACKAGE_FSUAE
-	bool "fs-uae"
+	bool "fsuae"
 	depends on BR2_PACKAGE_LIBGLIB2
-	depends on BR2_PACKAGE_PYTHON3
 	depends on BR2_PACKAGE_XORG7
-	select BR2_PACKAGE_FLAC
-	select BR2_PACKAGE_FREETYPE
-	select BR2_PACKAGE_HARFBUZZ
 	select BR2_PACKAGE_LIBCAPSIMAGE
 	select BR2_PACKAGE_LIBMPEG2
 	select BR2_PACKAGE_LIBPNG
-	select BR2_PACKAGE_MPG123
 	select BR2_PACKAGE_OPENAL
-	select BR2_PACKAGE_SDL3
-	select BR2_PACKAGE_SDL3_IMAGE
-	select BR2_PACKAGE_SDL3_TTF
+	select BR2_PACKAGE_SDL2
+	select BR2_PACKAGE_SDL2_TTF
 	select BR2_PACKAGE_ZLIB
-	select BR2_PACKAGE_ZSTD
 
 	help
 	  A crossplatform amiga emulator

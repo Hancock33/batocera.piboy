@@ -1,9 +1,14 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import Command, Emulator, HotkeysContext
+
+from .eduke32 import check_launch_file, resolve_launch_args
+
+# Options whose value is a file or folder.
+_PATH_OPTIONS: Final = frozenset({'-g', '-h', '-j'})
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -25,13 +30,10 @@ class Voidsw(Emulator):
         return self.rom.parent
 
     async def configure(self) -> Command:
-        addon = '-addon0'
-        if 'WD' in self.rom.stem:
-            addon = '-addon1'
-        if 'TD' in self.rom.stem:
-            addon = '-addon2'
+        # .voidsw files hold VoidSW arguments, e.g. -addon1 for Wanton Destruction. An empty file plays Shadow Warrior.
+        check_launch_file(self.rom, '.voidsw')
 
         return Command(
-            ['voidsw', '-j', addon, self.rom.parent],
+            ['voidsw', '-j', self.rom.parent, *resolve_launch_args(self.rom, _PATH_OPTIONS)],
             env={'SDL_JOYSTICK_HIDAPI': '0'},
         )

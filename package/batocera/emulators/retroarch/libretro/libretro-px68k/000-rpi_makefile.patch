@@ -1,8 +1,7 @@
 diff --git a/Makefile.libretro b/Makefile.libretro
-index d0ebcd7..aff400f 100644
 --- a/Makefile.libretro
 +++ b/Makefile.libretro
-@@ -65,6 +65,28 @@ ifneq (,$(findstring unix,$(platform)))
+@@ -73,6 +73,28 @@ ifneq (,$(findstring unix,$(platform)))
  	fpic := -fPIC
  	SHARED := -shared -Wl,--no-undefined -Wl,--version-script=link.T
  	FLAGS += -D__LINUX__

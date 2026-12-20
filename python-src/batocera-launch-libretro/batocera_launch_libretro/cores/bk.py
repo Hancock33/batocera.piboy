@@ -41,7 +41,7 @@ class BK(Core):
         # Double CPU speed: disabled, enabled
         core_options.set_from_config('bk_doublespeed', default='disabled')
 
-        # Use color display: enabled, disabled
+        # Use colour display: enabled, disabled
         core_options.set_from_config('bk_color', default='enabled')
 
         # Aspect ratio: 1:1, 4:3

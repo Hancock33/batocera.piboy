@@ -15,7 +15,7 @@ LIBRETRO_WASM4_SUPPORTS_IN_SOURCE_BUILD = YES
 LIBRETRO_WASM4_SUBDIR = runtimes/native
 
 define LIBRETRO_WASM4_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/evmapy
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/evmapy
 	$(INSTALL) -D $(@D)/runtimes/native/wasm4_libretro.so $(TARGET_DIR)/usr/lib/libretro/wasm4_libretro.so
 	cp -f $(LIBRETRO_WASM4_PKGDIR)/wasm4.keys $(TARGET_DIR)/usr/share/evmapy/
 endef

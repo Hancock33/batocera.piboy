@@ -20,41 +20,108 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Final
+import shlex
+from pathlib import Path
+from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CONFIGS, SAVES
-from batocera_launch import Command, Emulator, HotkeysContext
-
-if TYPE_CHECKING:
-    from pathlib import Path
+from batocera_launch import BatoceraException, Command, Emulator, HotkeysContext
 
 _EDUKE32_BIN: Final = 'eduke32'
 
-_RTS_REPLACEMENTS: Final[tuple[tuple[str, str], ...]] = (
-    ('.GRP', '.RTS'),
-    ('.grp', '.rts'),
-    ('.EDUKE', '.RTS'),
-    ('.eduke', '.rts'),
-)
-_GRP_REPLACEMENTS: Final[tuple[tuple[str, str], ...]] = (
-    ('.eduke', '.GRP'),
-    ('.EDUKE', '.GRP'),
-)
+# eduke32 options whose value is a file or folder.
+_PATH_OPTIONS: Final = frozenset({'-gamegrp', '-g', '-grp', '-x', '-h', '-mx', '-mh', '-j', '-game_dir', '-rts'})
+_GROUP_OPTIONS: Final = frozenset({'-g', '-grp'})
 
 
-def _replace_all(value: str, replacements: tuple[tuple[str, str], ...], /) -> str:
-    for old, new in replacements:
-        value = value.replace(old, new)
-    return value
+def _rts_file(grp: Path, /) -> Path | None:
+    for suffix in ('.RTS', '.rts'):
+        if (rts := grp.with_suffix(suffix)).is_file():
+            return rts
+    return None
 
 
-def _rts_file(rom: Path, /) -> str:
-    return _replace_all(rom.name, _RTS_REPLACEMENTS)
+def resolve_launch_args(rom: Path, path_options: frozenset[str], /) -> list[str | Path]:
+    """Read the arguments in a Build engine launch file, e.g. -g "REDNECK.GRP" or -addon1.
+
+    The value after each option in path_options is made absolute when it exists relative to the launch file's
+    folder. An empty launch file gives no arguments.
+    """
+    lines = [line for line in rom.read_text(encoding='utf-8').splitlines() if line.strip()]
+    tokens = shlex.split(' '.join(lines))
+
+    args: list[str | Path] = []
+    index = 0
+    while index < len(tokens):
+        option = tokens[index]
+        args.append(option)
+        index += 1
+
+        if option.lower() in path_options and index < len(tokens):
+            value = tokens[index]
+            index += 1
+            candidate = rom.parent / value
+            args.append(candidate if candidate.exists() else value)
+
+    return args
 
 
-def _grp_file(rom: Path, /) -> str:
-    return _replace_all(str(rom), _GRP_REPLACEMENTS)
+def check_launch_file(rom: Path, suffix: str, /) -> None:
+    if rom.suffix.lower() != suffix:
+        raise BatoceraException(f'{rom.name} is not a {suffix} launch file.')
+
+
+def launch_file_args(rom: Path, /) -> list[str | Path]:
+    """Build the command line from a .eduke32 or .ionfury launch file.
+
+    The launch file holds eduke32 arguments, e.g. -gamegrp "Duke Nukem 3d/DUKE3D.GRP" -g "Duke Nukem 3d/ADDON.GRP".
+    Paths that exist relative to the roms folder are made absolute. Without -game_dir, the game folder is the
+    folder of the last add-on group, else of the main group, so the add-on's CON and DEF files are found.
+    """
+    base_dir = rom.parent
+    lines = [line for line in rom.read_text(encoding='utf-8').splitlines() if line.strip()]
+    tokens = shlex.split(' '.join(lines))
+
+    args: list[str | Path] = []
+    game_grp: Path | None = None
+    last_group: Path | None = None
+    has_game_dir = False
+    has_rts = False
+
+    index = 0
+    while index < len(tokens):
+        option = tokens[index]
+        args.append(option)
+        index += 1
+
+        if option.lower() not in _PATH_OPTIONS or index >= len(tokens):
+            continue
+
+        value: str | Path = tokens[index]
+        index += 1
+        if (candidate := base_dir / value).exists():
+            value = candidate
+
+        lowered = option.lower()
+        if lowered == '-gamegrp' and isinstance(value, Path):
+            game_grp = value
+        elif lowered in _GROUP_OPTIONS and isinstance(value, Path):
+            last_group = value
+        elif lowered == '-game_dir':
+            has_game_dir = True
+        elif lowered == '-rts':
+            has_rts = True
+
+        args.append(value)
+
+    if not has_game_dir and (folder_of := last_group or game_grp) is not None:
+        args.extend(['-game_dir', folder_of.parent])
+
+    if not has_rts and game_grp is not None and (rts := _rts_file(game_grp)) is not None:
+        args.extend(['-rts', rts])
+
+    return args
 
 
 @cached_dataclass
@@ -88,13 +155,10 @@ class EDuke32(Emulator):
         self.saves_dir.mkdir(parents=True, exist_ok=True)
 
         args: list[str | Path] = [_EDUKE32_BIN]
-        rts = _rts_file(self.rom)
 
-        if self.rom.name.lower().endswith('eduke'):
-            group = self.rom.read_text().splitlines()[0]
-            args.extend([_grp_file(self.rom), '-game_dir', self.rom.parent, '-g', group, '-rts', rts])
-        else:
-            args.extend([self.rom, '-game_dir', self.rom.parent, '-rts', rts])
+        check_launch_file(self.rom, '.eduke32')
+
+        args.extend(launch_file_args(self.rom))
 
         if self.config.get_bool('nologo'):
             args.append('-nologo')

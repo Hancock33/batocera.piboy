@@ -3,6 +3,7 @@
 # vpinball-common
 #
 ################################################################################
+# Version: Commits on Dec 04, 2026
 # CMake options shared by vpinball and its vpinball/PPUC dependencies.
 # This is not a package: it only defines VPINBALL_COMMON_CONF_OPTS.
 

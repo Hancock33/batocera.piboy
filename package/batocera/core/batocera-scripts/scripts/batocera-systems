@@ -725,6 +725,8 @@ systems = {
         { "md5": "e0430bca9925fb9882148fd2dc2418c1", "file": "bios/sgb2_boot.bin", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "b15ddb15721c657d82c5bab6db982ee9", "file": "bios/SGB1.sfc", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "8ecd73eb4edf7ed7e81aef1be80031d5", "file": "bios/SGB2.sfc", "emulator": "libretro", "core": "mesen-s" },
+        { "md5": "b15ddb15721c657d82c5bab6db982ee9", "file": "bios/SGB1.sfc", "emulator": "libretro", "core": "gearboy" },
+        { "md5": "8ecd73eb4edf7ed7e81aef1be80031d5", "file": "bios/SGB2.sfc", "emulator": "libretro", "core": "gearboy" },
         { "md5": [ "96cf17bf589fcbfa6f8de2dc84f19fa2", "fed4d8242cfbed61343d53d48432aced" ], "file": "bios/BS-X.bin", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6", "file": "bios/gba_bios.bin", "emulator": "libretro" },
         { "md5": "d574d4f9c12f305074798f54c091a8b4", "file": "bios/sgb_bios.bin", "emulator": "libretro", "core": "mgba" },
@@ -774,6 +776,8 @@ systems = {
         { "md5": "e0430bca9925fb9882148fd2dc2418c1", "file": "bios/sgb2_boot.bin", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "b15ddb15721c657d82c5bab6db982ee9", "file": "bios/SGB1.sfc", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "8ecd73eb4edf7ed7e81aef1be80031d5", "file": "bios/SGB2.sfc", "emulator": "libretro", "core": "mesen-s" },
+        { "md5": "b15ddb15721c657d82c5bab6db982ee9", "file": "bios/SGB1.sfc", "emulator": "libretro", "core": "gearboy" },
+        { "md5": "8ecd73eb4edf7ed7e81aef1be80031d5", "file": "bios/SGB2.sfc", "emulator": "libretro", "core": "gearboy" },
         { "md5": [ "96cf17bf589fcbfa6f8de2dc84f19fa2", "fed4d8242cfbed61343d53d48432aced" ], "file": "bios/BS-X.bin", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6", "file": "bios/gba_bios.bin", "emulator": "libretro" },
         { "md5": "d574d4f9c12f305074798f54c091a8b4", "file": "bios/sgb_bios.bin", "emulator": "libretro", "core": "mgba" },
@@ -809,6 +813,12 @@ systems = {
     "hikaru": { "name": "Hikaru", "biosFiles": [
         { "md5": "040f9b37a1f802d450379aaec106ec69", "file": "bios/hikaru.zip" },
         { "md5": "e95415b161121bef35ade12367138c63", "file": "bios/mie.zip" }
+    ] },
+
+    "hyprscan": { "name": "Mattel HyperScan", "biosFiles": [
+        { "md5": "", "file": "bios/hyprscan.zip" },
+        { "md5": "273ffa48a52c6e8bdc7b130333362380", "zippedFile": "hyperscan.bin", "file": "bios/hyprscan.zip" },
+        { "md5": "2f7c86f793cc8a728a10735e009004bc", "zippedFile": "spg290.bin", "file": "bios/hyprscan.zip" }
     ] },
 
     # https://docs.libretro.com/library/freeintv/#bios

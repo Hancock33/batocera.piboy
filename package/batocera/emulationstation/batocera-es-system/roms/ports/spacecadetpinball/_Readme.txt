@@ -1,4 +1,4 @@
-You will need to add the orginal game resources to this folder.
+You will need to add the original game resources to this folder.
 
 PINBALL.DAT
 PINBALL.MID

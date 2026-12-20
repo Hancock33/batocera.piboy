@@ -3,5 +3,6 @@ config BR2_PACKAGE_ROCKCHIP_RGA
 	select BR2_PACKAGE_LIBDRM
 
 	help
+	  Rockchip RGA 2D graphics acceleration library.
 
 	  https://github.com/rockchip-linux/linux-rga

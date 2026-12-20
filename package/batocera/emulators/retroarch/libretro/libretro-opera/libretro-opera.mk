@@ -3,8 +3,8 @@
 # libretro-opera
 #
 ################################################################################
-# Version: Commits on Nov 22, 2026
-LIBRETRO_OPERA_VERSION = 973f5dd1b9a85b9631c837c3de91bfac976487c7
+# Version: Commits on Dec 16, 2026
+LIBRETRO_OPERA_VERSION = ad9d717a44076282f059830ddf52f716bbd844d2
 LIBRETRO_OPERA_SITE = $(call github,libretro,opera-libretro,$(LIBRETRO_OPERA_VERSION))
 LIBRETRO_OPERA_LICENSE = LGPL/Non-commercial
 LIBRETRO_OPERA_EMULATOR_INFO = opera.libretro.core.yml
@@ -14,7 +14,7 @@ LIBRETRO_OPERA_PLATFORM = unix-odroidxu
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_S922X),y)
 LIBRETRO_OPERA_PLATFORM = unix-CortexA73_G12B
 else
-LIBRETRO_OPERA_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_OPERA_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_OPERA_BUILD_CMDS

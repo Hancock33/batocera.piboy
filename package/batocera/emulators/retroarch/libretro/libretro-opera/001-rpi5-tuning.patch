@@ -1,8 +1,7 @@
-diff --git a/Makefile b/Makefile.new
-index 6bc0394bdb..569b884b28 100644
+diff --git a/Makefile b/Makefile
 --- a/Makefile
-+++ b/Makefile.new
-@@ -76,6 +76,9 @@ ifneq (,$(findstring unix,$(platform)))
++++ b/Makefile
+@@ -82,6 +82,9 @@ ifneq (,$(findstring unix,$(platform)))
  	# Pi4
          else ifneq (,$(findstring rpi4,$(platform)))
              CFLAGS = -mcpu=cortex-a72

@@ -1,6 +1,6 @@
---- a/src/input/cursor.c	2026-03-20 01:24:24.000000000 +0000
-+++ b/src/input/cursor.c	2026-03-20 01:25:14.000000000 +0000
-@@ -996,6 +996,16 @@
+--- a/src/input/cursor.c
++++ b/src/input/cursor.c
+@@ -1029,6 +1029,16 @@ handle_motion_absolute(struct wl_listener *listener, void *data)
  	double dx = lx - seat->cursor->x;
  	double dy = ly - seat->cursor->y;
  

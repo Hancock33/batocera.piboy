@@ -1,6 +1,7 @@
+diff --git a/Makefile.libretro b/Makefile.libretro
 --- a/Makefile.libretro
 +++ b/Makefile.libretro
-@@ -76,16 +76,16 @@
+@@ -82,16 +82,16 @@ ifneq (,$(findstring unix,$(platform)))
  # Raspberry Pi
  	ifneq (,$(findstring rpi,$(platform)))
  		PLATFORM_DEFINES += -D_RASPBERRYPI
@@ -20,7 +21,7 @@
  		else ifneq (,$(findstring rpi2,$(platform)))
  			PLATFORM_DEFINES += -D_RASPBERRYPI2
  			PLATFORM_DEFINES += -D_RESOLUTION_AUTO_LOW
-@@ -93,11 +93,15 @@
+@@ -99,11 +99,15 @@ ifneq (,$(findstring unix,$(platform)))
  		else ifneq (,$(findstring rpi3,$(platform)))
  			PLATFORM_DEFINES += -D_RASPBERRYPI3
  			PLATFORM_DEFINES += -D_RESOLUTION_AUTO_MEDIUM

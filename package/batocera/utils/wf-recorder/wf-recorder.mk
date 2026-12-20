@@ -18,8 +18,8 @@ WF_RECORDER_CONF_OPTS += -Dpulse=disabled
 endif
 
 ifeq ($(BR2_PACKAGE_PIPEWIRE),y)
-WF_RECORDER_CONF_OPTS += -Dpipewire=enabled
 WF_RECORDER_CONF_OPTS += -Ddefault_audio_backend=pipewire
+WF_RECORDER_CONF_OPTS += -Dpipewire=enabled
 WF_RECORDER_DEPENDENCIES += pipewire
 else
 WF_RECORDER_CONF_OPTS += -Dpipewire=disabled

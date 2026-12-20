@@ -3,8 +3,8 @@
 # libretro-theodore
 #
 ################################################################################
-# Version: Commits on Dec 11, 2026
-LIBRETRO_THEODORE_VERSION = 6cf9500623c8e096ec411e783976a7ed35f1e062
+# Version: Commits on Dec 20, 2026
+LIBRETRO_THEODORE_VERSION = 83d1fab9b7443aaabb2fd62daafa056d81b6327b
 LIBRETRO_THEODORE_SITE = https://github.com/Zlika/theodore.git
 LIBRETRO_THEODORE_SITE_METHOD = git
 LIBRETRO_THEODORE_GIT_SUBMODULES = YES
@@ -24,7 +24,7 @@ LIBRETRO_THEODORE_PLATFORM = rpi5_64
 else ifeq ($(BR2_aarch64),y)
 LIBRETRO_THEODORE_PLATFORM = unix
 else
-LIBRETRO_THEODORE_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_THEODORE_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_THEODORE_BUILD_CMDS

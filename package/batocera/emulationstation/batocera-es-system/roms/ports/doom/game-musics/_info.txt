@@ -1,15 +1,17 @@
-Put soundtracks file in MP3.
-Edit the file prboom.cfg as the example:
+Put replacement soundtrack files in MP3 in this directory (UZDoom also reads OGG and FLAC).
+Name each file after the music lump it replaces, for DOOM and DOOM II:
 
-# Music
-mus_e1m1                  "./game-musics/FILE_NAME.mp3"
-mus_e1m2                  "./game-musics/FILE_NAME.mp3"
+D_E1M1.mp3    (DOOM, E1M1)
+D_RUNNIN.mp3  (DOOM II, MAP01)
 ...
+
+They are loaded automatically; no config file needs editing.
 -------------------------------------------------------------------------------
-Placez les soundtrack au format MP3.
-Complétez ensuite le fichier prboom.cfg comme suit:
+Placez ici les fichiers de bande-son de remplacement en MP3 (UZDoom lit aussi OGG et FLAC).
+Nommez chaque fichier d'après la musique qu'il remplace, pour DOOM et DOOM II :
 
-# Music
-mus_e1m1                  "./game-musics/NOM_DU_FICHIER.mp3"
-mus_e1m2                  "./game-musics/NOM_DU_FICHIER.mp3"
+D_E1M1.mp3    (DOOM, E1M1)
+D_RUNNIN.mp3  (DOOM II, MAP01)
 ...
+
+Ils sont chargés automatiquement ; aucun fichier de configuration à modifier.

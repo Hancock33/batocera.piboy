@@ -1,0 +1,11 @@
+--- a/CMakeModules/NxFormat.cmake
++++ b/CMakeModules/NxFormat.cmake
+@@ -80,7 +80,7 @@
+         endif()
+     endif()
+ 
+-    find_package(nxformat ${version} REQUIRED CONFIG PATHS "${root}/lib/cmake/nxformat" NO_DEFAULT_PATH)
++    find_package(nxformat ${version} REQUIRED CONFIG PATHS "${root}/lib/cmake/nxformat" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
+     add_library(lichii_nxformat INTERFACE)
+     if (MINGW)
+         target_include_directories(lichii_nxformat INTERFACE "${root}/include")

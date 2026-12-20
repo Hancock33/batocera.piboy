@@ -20,7 +20,7 @@ is_valid_service_name() {
 }
 
 # With executable bit   : call service directly
-# Without executable bit: call service via bash interpeter
+# Without executable bit: call service via bash interpreter
 call_service() {
     local service_file_path="${1}"
     local argument="${2}"

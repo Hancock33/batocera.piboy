@@ -1,10 +1,10 @@
 config BR2_PACKAGE_OPENTYRIAN2000
 	bool "opentyrian2000"
 	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_PACKAGE_OPENAL
 	depends on BR2_PACKAGE_SDL2
 	depends on BR2_PACKAGE_SDL2_MIXER
 	depends on BR2_PACKAGE_SDL2_TTF
-	depends on BR2_PACKAGE_OPENAL
 
 	help
 	  OpenTyrian2000 is an open-source port of the DOS game

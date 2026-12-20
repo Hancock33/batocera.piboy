@@ -3,8 +3,8 @@
 # libretro-cannonball
 #
 ################################################################################
-# Version: Commits on Aug 04, 2026
-LIBRETRO_CANNONBALL_VERSION = 0d83575d920ea4c0a280847a19d7802f673e6a68
+# Version: Commits on Dec 19, 2026
+LIBRETRO_CANNONBALL_VERSION = 2e3aa8b7cc447e803be93b2222eacdfacd4e5ddc
 LIBRETRO_CANNONBALL_SITE = $(call github,libretro,cannonball,$(LIBRETRO_CANNONBALL_VERSION))
 LIBRETRO_CANNONBALL_LICENSE = Cannonball (non-commercial)
 LIBRETRO_CANNONBALL_LICENSE_FILES = docs/license.txt
@@ -32,7 +32,7 @@ endef
 define LIBRETRO_CANNONBALL_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/cannonball_libretro.so	$(TARGET_DIR)/usr/lib/libretro/cannonball_libretro.so
 	$(INSTALL) -D $(@D)/roms/roms.txt 			$(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/cannonball/roms_needed.txt
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/cannonball/res $(@D)/res/*.bin
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/cannonball/res $(@D)/res/*.bin
 endef
 
 $(eval $(generic-package))

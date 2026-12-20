@@ -1,0 +1,299 @@
+diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
+index a164494..23ea1f1 100644
+--- a/es-app/CMakeLists.txt
++++ b/es-app/CMakeLists.txt
+@@ -141,6 +141,7 @@ set(ES_HEADERS
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LocalLauncherMetadataScraper.h
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/MixedScraper.h
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.h
++	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsScraper.h
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.h    
+ 
+     # Views
+@@ -276,6 +277,7 @@ set(ES_SOURCES
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LocalLauncherMetadataScraper.cpp
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/MixedScraper.cpp
+ 	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.cpp
++	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsScraper.cpp
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.cpp	
+ 
+     # Views
+diff --git a/es-app/src/scrapers/LibretroThumbnailsScraper.cpp b/es-app/src/scrapers/LibretroThumbnailsScraper.cpp
+new file mode 100644
+index 0000000..cf600fb
+--- /dev/null
++++ b/es-app/src/scrapers/LibretroThumbnailsScraper.cpp
+@@ -0,0 +1,204 @@
++#include "scrapers/LibretroThumbnailsScraper.h"
++
++#include "FileData.h"
++#include "HttpReq.h"
++#include "Log.h"
++#include "PlatformId.h"
++#include "Settings.h"
++#include "SystemData.h"
++#include "utils/FileSystemUtil.h"
++#include "utils/StringUtil.h"
++
++#include <map>
++
++using namespace PlatformIds;
++
++namespace
++{
++	// thumbnails.libretro.com no longer serves files : use the libretro-thumbnails GitHub repositories
++	const std::string LIBRETRO_THUMBNAILS_URL = "https://raw.githubusercontent.com/libretro-thumbnails/";
++
++	// Playlist (database) names used by the libretro thumbnail server
++	const std::map<PlatformId, std::string> libretro_playlist_map
++	{
++		{ THREEDO, "The 3DO Company - 3DO" },
++		{ AMIGA, "Commodore - Amiga" },
++		{ AMIGA1200, "Commodore - Amiga" },
++		{ AMIGACD32, "Commodore - CD32" },
++		{ AMIGACDTV, "Commodore - CDTV" },
++		{ AMSTRAD_CPC, "Amstrad - CPC" },
++		{ ARDUBOY, "Arduboy Inc - Arduboy" },
++		{ ATARI_2600, "Atari - 2600" },
++		{ ATARI_5200, "Atari - 5200" },
++		{ ATARI_7800, "Atari - 7800" },
++		{ ATARI_800, "Atari - 8-bit Family" },
++		{ ATARI_JAGUAR, "Atari - Jaguar" },
++		{ ATARI_LYNX, "Atari - Lynx" },
++		{ ATARI_ST, "Atari - ST" },
++		{ CASIO_PV1000, "Casio - PV-1000" },
++		{ CASLOOPY, "Casio - Loopy" },
++		{ CHANNELF, "Fairchild - Channel F" },
++		{ COLECOVISION, "Coleco - ColecoVision" },
++		{ COMMODORE_64, "Commodore - 64" },
++		{ COMMODORE_PLUS4, "Commodore - Plus-4" },
++		{ EMERSON_ARCADIA_2001, "Emerson - Arcadia 2001" },
++		{ FAMICOM_DISK_SYSTEM, "Nintendo - Family Computer Disk System" },
++		{ FUNTECH_SUPER_A_CAN, "Funtech - Super Acan" },
++		{ GAME_BOY, "Nintendo - Game Boy" },
++		{ GAME_BOY_ADVANCE, "Nintendo - Game Boy Advance" },
++		{ GAME_BOY_COLOR, "Nintendo - Game Boy Color" },
++		{ HARTUNG_GAME_MASTER, "Hartung - Game Master" },
++		{ INTELLIVISION, "Mattel - Intellivision" },
++		{ LUTRO, "Lutro" },
++		{ MSX, "Microsoft - MSX" },
++		{ MSX2, "Microsoft - MSX2" },
++		{ NEOGEO_CD, "SNK - Neo Geo CD" },
++		{ NEOGEO_POCKET, "SNK - Neo Geo Pocket" },
++		{ NEOGEO_POCKET_COLOR, "SNK - Neo Geo Pocket Color" },
++		{ NINTENDO_3DS, "Nintendo - Nintendo 3DS" },
++		{ NINTENDO_64, "Nintendo - Nintendo 64" },
++		{ NINTENDO_64_DISK_DRIVE, "Nintendo - Nintendo 64DD" },
++		{ NINTENDO_DS, "Nintendo - Nintendo DS" },
++		{ NINTENDO_ENTERTAINMENT_SYSTEM, "Nintendo - Nintendo Entertainment System" },
++		{ NINTENDO_GAMECUBE, "Nintendo - GameCube" },
++		{ NINTENDO_VIRTUAL_BOY, "Nintendo - Virtual Boy" },
++		{ NINTENDO_WII, "Nintendo - Wii" },
++		{ PC_98, "NEC - PC-98" },
++		{ PCFX, "NEC - PC-FX" },
++		{ PHILIPS_CDI, "Philips - CD-i" },
++		{ PICO, "Sega - PICO" },
++		{ PLAYSTATION, "Sony - PlayStation" },
++		{ PLAYSTATION_2, "Sony - PlayStation 2" },
++		{ PLAYSTATION_PORTABLE, "Sony - PlayStation Portable" },
++		{ POKEMINI, "Nintendo - Pokemon Mini" },
++		{ SATELLAVIEW, "Nintendo - Satellaview" },
++		{ SEGA_32X, "Sega - 32X" },
++		{ SEGA_CD, "Sega - Mega-CD - Sega CD" },
++		{ SEGA_DREAMCAST, "Sega - Dreamcast" },
++		{ SEGA_GAME_GEAR, "Sega - Game Gear" },
++		{ SEGA_GENESIS, "Sega - Mega Drive - Genesis" },
++		{ SEGA_MEGA_DRIVE, "Sega - Mega Drive - Genesis" },
++		{ SEGA_MASTER_SYSTEM, "Sega - Master System - Mark III" },
++		{ SEGA_SATURN, "Sega - Saturn" },
++		{ SEGA_SG1000, "Sega - SG-1000" },
++		{ SHARP_X6800, "Sharp - X68000" },
++		{ SUFAMITURBO, "Nintendo - Sufami Turbo" },
++		{ SUPER_CASSETTE_VISION, "Epoch - Super Cassette Vision" },
++		{ SUPER_NINTENDO, "Nintendo - Super Nintendo Entertainment System" },
++		{ SUPERGRAFX, "NEC - PC Engine SuperGrafx" },
++		{ TIC80, "TIC-80" },
++		{ TIGER_GAMECOM, "Tiger - Game.com" },
++		{ TURBOGRAFX_16, "NEC - PC Engine - TurboGrafx 16" },
++		{ TURBOGRAFX_CD, "NEC - PC Engine CD - TurboGrafx-CD" },
++		{ VECTREX, "GCE - Vectrex" },
++		{ VIC20, "Commodore - VIC-20" },
++		{ VIDEOPAC_ODYSSEY2, "Magnavox - Odyssey2" },
++		{ VTECH_CREATIVISION, "VTech - CreatiVision" },
++		{ VTECH_VSMILE, "VTech - V.Smile" },
++		{ WASM4, "WASM-4" },
++		{ WATARA_SUPERVISION, "Watara - Supervision" },
++		{ WONDERSWAN, "Bandai - WonderSwan" },
++		{ WONDERSWAN_COLOR, "Bandai - WonderSwan Color" },
++		{ ZX_SPECTRUM, "Sinclair - ZX Spectrum" },
++		{ ZX81, "Sinclair - ZX 81" },
++	};
++
++	std::string getPlaylistName(SystemData* system)
++	{
++		if (system == nullptr)
++			return "";
++
++		for (auto platform : system->getPlatformIds())
++		{
++			auto it = libretro_playlist_map.find(platform);
++			if (it != libretro_playlist_map.cend())
++				return it->second;
++		}
++
++		return "";
++	}
++
++	// libretro replaces these characters with '_' in file names
++	std::string getThumbnailFileName(const std::string& name)
++	{
++		std::string ret = name;
++		for (auto& c : ret)
++			if (std::string("&*/:`<>?\\|\"").find(c) != std::string::npos)
++				c = '_';
++
++		return HttpReq::urlEncode(ret) + ".png";
++	}
++}
++
++void LibretroThumbnailsScraper::generateRequests(const ScraperSearchParams& params,
++	std::queue<std::unique_ptr<ScraperRequest>>& requests,
++	std::vector<ScraperSearchResult>& results)
++{
++	auto playlist = getPlaylistName(params.system);
++	if (playlist.empty() || params.game == nullptr)
++		return;
++
++	// Thumbnails are named after the No-Intro / Redump name, which is the rom file name
++	std::string name = params.nameOverride;
++	if (name.empty())
++		name = Utils::FileSystem::getStem(params.game->getPath());
++
++	if (name.empty())
++		return;
++
++	// Repository names are the playlist names with spaces replaced by underscores
++	auto baseUrl = LIBRETRO_THUMBNAILS_URL + HttpReq::urlEncode(Utils::String::replace(playlist, " ", "_")) + "/HEAD/";
++	requests.push(std::unique_ptr<ScraperRequest>(new LibretroThumbnailsRequest(results, params, baseUrl, getThumbnailFileName(name))));
++}
++
++bool LibretroThumbnailsScraper::isSupportedPlatform(SystemData* system)
++{
++	return !getPlaylistName(system).empty();
++}
++
++const std::set<Scraper::ScraperMediaSource>& LibretroThumbnailsScraper::getSupportedMedias()
++{
++	static std::set<ScraperMediaSource> mdds = { Screenshot, Box2d, TitleShot };
++	return mdds;
++}
++
++// The request downloads the box art: a 404 means the game is not on the thumbnail server
++bool LibretroThumbnailsRequest::process(const std::string& response, std::vector<ScraperSearchResult>& results)
++{
++	if (response.empty())
++		return true;
++
++	ScraperSearchResult result("LibretroThumbnails");
++	if (mGame != nullptr)
++	{
++		result.mdl = mGame->getMetadata();
++		result.mdl.set(MetaDataId::Name, mGame->getName());
++	}
++
++	auto boxUrl = mBaseUrl + "Named_Boxarts/" + mFileName;
++	auto snapUrl = mBaseUrl + "Named_Snaps/" + mFileName;
++	auto titleUrl = mBaseUrl + "Named_Titles/" + mFileName;
++
++	// Follow the image sources chosen in the scraper settings (mixes fall back to screenshots)
++	auto getUrl = [&](const std::string& source)
++	{
++		if (source == "sstitle")
++			return titleUrl;
++		if (source == "ss" || Utils::String::startsWith(source, "mixrbv"))
++			return snapUrl;
++		return boxUrl;
++	};
++
++	auto imageSrc = Settings::getInstance()->getString("ScrapperImageSrc");
++	result.urls[MetaDataId::Image] = ScraperSearchItem(getUrl(imageSrc), ".png");
++
++	auto thumbSrc = Settings::getInstance()->getString("ScrapperThumbSrc");
++	if (!thumbSrc.empty() && thumbSrc != imageSrc)
++		result.urls[MetaDataId::Thumbnail] = ScraperSearchItem(getUrl(thumbSrc), ".png");
++
++	if (Settings::getInstance()->getBool("ScrapeTitleShot"))
++		result.urls[MetaDataId::TitleShot] = ScraperSearchItem(titleUrl, ".png");
++
++	results.push_back(result);
++	return true;
++}
+diff --git a/es-app/src/scrapers/LibretroThumbnailsScraper.h b/es-app/src/scrapers/LibretroThumbnailsScraper.h
+new file mode 100644
+index 0000000..9ed1ff0
+--- /dev/null
++++ b/es-app/src/scrapers/LibretroThumbnailsScraper.h
+@@ -0,0 +1,43 @@
++#pragma once
++
++#ifndef ES_APP_SCRAPERS_LIBRETRO_THUMBNAILS_SCRAPER_H
++#define ES_APP_SCRAPERS_LIBRETRO_THUMBNAILS_SCRAPER_H
++
++#include "scrapers/Scraper.h"
++
++class LibretroThumbnailsScraper : public Scraper
++{
++public:
++	void generateRequests(const ScraperSearchParams& params,
++		std::queue<std::unique_ptr<ScraperRequest>>& requests,
++		std::vector<ScraperSearchResult>& results) override;
++
++	bool isSupportedPlatform(SystemData* system) override;
++
++	const std::set<ScraperMediaSource>& getSupportedMedias() override;
++};
++
++class LibretroThumbnailsRequest : public ScraperHttpRequest
++{
++public:
++	LibretroThumbnailsRequest(std::vector<ScraperSearchResult>& resultsWrite,
++		const ScraperSearchParams& params,
++		const std::string& baseUrl,
++		const std::string& fileName)
++		: ScraperHttpRequest(resultsWrite, baseUrl + "Named_Boxarts/" + fileName, nullptr, params.isManualScrape)
++	{
++		mGame = params.game;
++		mBaseUrl = baseUrl;
++		mFileName = fileName;
++	}
++
++protected:
++	bool process(const std::string& response, std::vector<ScraperSearchResult>& results) override;
++
++private:
++	FileData* mGame;
++	std::string mBaseUrl;
++	std::string mFileName;
++};
++
++#endif // ES_APP_SCRAPERS_LIBRETRO_THUMBNAILS_SCRAPER_H
+diff --git a/es-app/src/scrapers/Scraper.cpp b/es-app/src/scrapers/Scraper.cpp
+index e938373..e94c1ca 100644
+--- a/es-app/src/scrapers/Scraper.cpp
++++ b/es-app/src/scrapers/Scraper.cpp
+@@ -10,6 +10,7 @@
+ #include "PCGamingWikiScraper.h"
+ #include "LocalLauncherMetadataScraper.h"
+ #include "MixedScraper.h"
++#include "LibretroThumbnailsScraper.h"
+ #include "Log.h"
+ #include "Settings.h"
+ #include "SystemData.h"
+@@ -63,6 +64,7 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
+ 	{ "PCGamingWiki", new PCGamingWikiScraper() },
+ 	{ "LocalLaunchers", new LocalLauncherMetadataScraper() },
+ 	{ "SteamGridDB", new SteamGridDBScraper() },
++	{ "LibretroThumbnails", new LibretroThumbnailsScraper() },
+ 	{ "ArcadeDB", new ArcadeDBScraper() }
+ };
+ 

@@ -1,5 +1,5 @@
 ## SYSTEM REDNECK RAMPAGE ##
 -------------------------------------------------------------------------------
-ROM files extensions accepted: ".grp"
+ROM files extensions accepted: ".rednukem"
 -------------------------------------------------------------------------------
-Extensions des fichiers ROMs permises: ".grp"
+Extensions des fichiers ROMs permises: ".rednukem"

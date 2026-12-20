@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index 0ff30e2..96818c4 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -245,7 +245,20 @@ else ifeq ($(platform), rpi4_64)
+@@ -247,7 +247,20 @@ else ifeq ($(platform), rpi4_64)
     HAVE_OPENGLES3 = 1
     HAVE_THREADS = 1
     JIT_ARCH = aarch64
@@ -24,7 +23,7 @@ index 0ff30e2..96818c4 100644
  # Odroid C4
  else ifeq ($(platform), odroidc4)
     EXT ?= so
-@@ -298,6 +311,20 @@ else ifeq ($(platform), RK3399)
+@@ -300,6 +313,20 @@ else ifeq ($(platform), RK3399)
     HAVE_THREADS = 1
     JIT_ARCH = aarch64
  
@@ -45,7 +44,7 @@ index 0ff30e2..96818c4 100644
  # Orange Pi Zero 2
  else ifeq ($(platform), orangepizero2)
     EXT ?= so
-@@ -311,6 +338,20 @@ else ifeq ($(platform), orangepizero2)
+@@ -313,6 +340,20 @@ else ifeq ($(platform), orangepizero2)
     HAVE_THREADS = 1
     JIT_ARCH = aarch64
  

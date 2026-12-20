@@ -1,0 +1,34 @@
+Let the Legion Go S driver own the guide button, the xinput report never sets it
+
+diff --git a/xpad.c b/xpad.c
+index 6c7d67d..4c5b47f 100644
+--- a/xpad.c
++++ b/xpad.c
+@@ -60,6 +60,7 @@
+ #define MAP_PADDLES			BIT(4)
+ #define MAP_PROFILE_BUTTON		BIT(5)
+ #define MAP_SHARE_OFFSET		BIT(6)
++#define MAP_EXTERNAL_GUIDE		BIT(7)
+ 
+ #define DANCEPAD_MAP_CONFIG	(MAP_DPAD_TO_BUTTONS |			\
+ 				MAP_TRIGGERS_TO_BUTTONS | MAP_STICKS_TO_NULL)
+@@ -324,7 +325,7 @@ static const struct xpad_device {
+ 	{ 0x17ef, 0x6182, "Lenovo Legion Controller for Windows", 0, XTYPE_XBOX360 },
+ 	{ 0x17ef, 0x61eb, "Lenovo Legion Go", 0, XTYPE_XBOX360 },
+ 	{ 0x1949, 0x041a, "Amazon Game Controller", 0, XTYPE_XBOX360 },
+-	{ 0x1a86, 0xe310, "Legion Go S", 0, XTYPE_XBOX360 },
++	{ 0x1a86, 0xe310, "Legion Go S", MAP_EXTERNAL_GUIDE, XTYPE_XBOX360 },
+ 	{ 0x1b1c, 0x2b1f, "Corsair Novablade Pro (Wired)", 0, XTYPE_XBOX360 },
+ 	{ 0x1b1c, 0x2b2b, "Corsair Novablade Pro (2.4 GHz Receiver)", 0, XTYPE_XBOX360 },
+ 	{ 0x1bad, 0x0002, "Harmonix Rock Band Guitar", 0, XTYPE_XBOX360 },
+@@ -1028,7 +1029,9 @@ static void xpad360_process_packet(struct usb_xpad *xpad, struct input_dev *dev,
+ 	input_report_key(dev, BTN_Y,	data[3] & BIT(7));
+ 	input_report_key(dev, BTN_TL,	data[3] & BIT(0));
+ 	input_report_key(dev, BTN_TR,	data[3] & BIT(1));
+-	input_report_key(dev, BTN_MODE,	data[3] & BIT(2));
++	/* the guide button comes from another driver, which injects BTN_MODE */
++	if (!(xpad->mapping & MAP_EXTERNAL_GUIDE))
++		input_report_key(dev, BTN_MODE,	data[3] & BIT(2));
+ 
+ 	if (!(xpad->mapping & MAP_STICKS_TO_NULL)) {
+ 		/* left stick */

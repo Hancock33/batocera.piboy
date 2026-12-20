@@ -12,7 +12,7 @@ CDOOM_LICENSE_FILES = COPYING.txt
 CDOOM_DEPENDENCIES = dhewm3
 
 define CDOOM_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/cdoom*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/cdoom*.so
 endef
 
 $(eval $(cmake-package))

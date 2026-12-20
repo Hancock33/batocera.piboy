@@ -18,7 +18,7 @@ By default the script applies the updates (use --check to only report): it
 rewrites <PKG>_VERSION and the "# Version: Commits on <date>" comment, and
 writes cleanup.sh with the commands that remove the old downloads and build
 folders of the updated packages (see --log; nothing is deleted by the script).  For archive/tarball packages with a
-.hash file it downloads the new archive and recomputes the hashes; license
+.hash file it downloads the new archive and recomputes the hashes; licence
 file hashes are recomputed from inside the archive.  When a hash cannot be
 recomputed nothing is written for that package.
 
@@ -339,7 +339,7 @@ def new_hash_text(pkg, new, workdir, label=""):
             PROGRESS.show(f"{label}{algo} of {nname}")
             with open(path, "rb") as f:
                 ndig = digest(f, algo)
-        else:  # a license file: hash it from inside the new archive
+        else:  # a licence file: hash it from inside the new archive
             main = pkg.resolve(pkg.source, new)
             arc = get(main)
             PROGRESS.show(f"{label}{algo} of {fname} inside {main}")

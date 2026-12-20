@@ -2,8 +2,10 @@ Allow to emulate a mouse (movements + buttons) from any key or joystick.
 
 Signed-off-by: Laurent Merckx <laurent-merckx@skynet.be>
 
---- dosbox/src/gui/sdl_mapper.cpp	2016-06-20 18:06:48.234667370 +0200
-+++ dosbox.n/src/gui/sdl_mapper.cpp	2016-06-20 18:26:24.546661381 +0200
+diff --git a/src/gui/sdl_mapper.cpp b/src/gui/sdl_mapper.cpp
+index c58527d..a285c7c 100644
+--- a/src/gui/sdl_mapper.cpp
++++ b/src/gui/sdl_mapper.cpp
 @@ -32,6 +32,7 @@
  #include "dosbox.h"
  #include "video.h"
@@ -20,7 +22,7 @@ Signed-off-by: Laurent Merckx <laurent-merckx@skynet.be>
  
  #define MAXSTICKS 8
  #define MAXACTIVE 16
-@@ -98,7 +100,6 @@ typedef std::vector<CBindGroup *>::itera
+@@ -97,7 +99,6 @@ typedef std::vector<CBindGroup *>::iterator CBindGroup_it;
  
  static CBindList holdlist;
  
@@ -28,7 +30,7 @@ Signed-off-by: Laurent Merckx <laurent-merckx@skynet.be>
  class CEvent {
  public:
  	CEvent(char const * const _entry) {
-@@ -1566,6 +1567,35 @@ public:
+@@ -1333,6 +1334,35 @@ public:
  	KBD_KEYS key;
  };
  
@@ -64,7 +66,7 @@ Signed-off-by: Laurent Merckx <laurent-merckx@skynet.be>
  class CJAxisEvent : public CContinuousEvent {
  public:
  	CJAxisEvent(char const * const _entry,Bitu _stick,Bitu _axis,bool _positive,CJAxisEvent * _opposite_axis) : CContinuousEvent(_entry) {
-@@ -1818,6 +1848,24 @@ static CKeyEvent * AddKeyButtonEvent(Bit
+@@ -1550,6 +1580,24 @@ static CKeyEvent * AddKeyButtonEvent(Bitu x,Bitu y,Bitu dx,Bitu dy,char const *
  	return event;
  }
  
@@ -89,7 +91,7 @@ Signed-off-by: Laurent Merckx <laurent-merckx@skynet.be>
  static CJAxisEvent * AddJAxisButton(Bitu x,Bitu y,Bitu dx,Bitu dy,char const * const title,Bitu stick,Bitu axis,bool positive,CJAxisEvent * opposite_axis) {
  	char buf[64];
  	sprintf(buf,"jaxis_%d_%d%s",stick,axis,positive ? "+" : "-");
-@@ -1976,6 +2024,19 @@ static void CreateLayout(void) {
+@@ -1708,6 +1756,19 @@ static void CreateLayout(void) {
  	AddKeyButtonEvent(PX(XO+2),PY(YO+4),BW,BH,".","kp_period",KBD_kpperiod);
  #undef XO
  #undef YO

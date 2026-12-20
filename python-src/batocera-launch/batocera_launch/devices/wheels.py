@@ -212,7 +212,7 @@ async def configure_wheels(
             wanted_deadzone = 0
             wanted_midzone = 0
 
-            # initialize values with games metadata
+            # initialise values with games metadata
             if 'rotation' in wheel_metadata:
                 wanted_ra = int(wheel_metadata['rotation'])
             if 'deadzone' in wheel_metadata:
@@ -297,7 +297,7 @@ async def configure_wheels(
             ):
                 controller.physical_index = device.joystick_index  # save the physical device for ffb
 
-    # reorder players to priorize wheel pads
+    # reorder players to prioritise wheel pads
     controllers_new: ControllerList = []
     nplayer = 1
     for controller in controllers:

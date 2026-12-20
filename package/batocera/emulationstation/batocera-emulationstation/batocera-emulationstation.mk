@@ -3,14 +3,14 @@
 # batocera-emulationstation
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-BATOCERA_EMULATIONSTATION_VERSION = 35538a9889c2c6f77b3ab14c741304fe33f1124b
+# Version: Commits on Dec 20, 2026
+BATOCERA_EMULATIONSTATION_VERSION = 2dabf2ea36a3375988da83c0446cc8356d601029
 BATOCERA_EMULATIONSTATION_SITE = https://github.com/batocera-linux/batocera-emulationstation
 BATOCERA_EMULATIONSTATION_SITE_METHOD = git
 BATOCERA_EMULATIONSTATION_GIT_SUBMODULES = YES
-BATOCERA_EMULATIONSTATION_LICENSE = MIT, Apache-2.0
-BATOCERA_EMULATIONSTATION_DEPENDENCIES = alsa-lib batocera-es-system freetype libcurl libfreeimage libfribidi
-BATOCERA_EMULATIONSTATION_DEPENDENCIES += pugixml rapidjson sdl2 sdl2_mixer vlc
+BATOCERA_EMULATIONSTATION_LICENSE = MIT, Apache-2.0, BSD-3-Clause
+BATOCERA_EMULATIONSTATION_DEPENDENCIES = alsa-lib batocera-es-system freetype libcurl libfribidi
+BATOCERA_EMULATIONSTATION_DEPENDENCIES += pugixml rapidjson sdl2 sdl2_mixer vlc zlib
 BATOCERA_EMULATIONSTATION_DEPENDENCIES += host-gettext
 
 BATOCERA_EMULATIONSTATION_INSTALL_IMAGES = YES
@@ -22,9 +22,9 @@ BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_BUILD_TYPE=Debug
 endif
 
 # use gcc to build
-BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
 BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_CFLAGS) -D$(call UPPERCASE,$(BATOCERA_ARCH))"
+BATOCERA_EMULATIONSTATION_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 BATOCERA_EMULATIONSTATION_CONF_OPTS += -DUSE_SYSTEM_PUGIXML=ON
 
 BATOCERA_EMULATIONSTATION_CONF_OPTS += -DBATOCERA=ON
@@ -79,7 +79,7 @@ endif
 # override with BATOCERA_EMULATIONSTATION_KEYS_FILE=/path/to/keys.txt
 # (full path: this is expanded at parse time, before _PKGDIR is set)
 BATOCERA_EMULATIONSTATION_KEYS_FILE ?= $(firstword $(wildcard \
-	$(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulationstation/batocera-emulationstation/keys.txt \
+	$(BATOCERA_EMULATIONSTATION_PKGDIR)/keys.txt \
 	/home/lee/keys.txt))
 BATOCERA_EMULATIONSTATION_KEYS = SCREENSCRAPER_DEV_LOGIN GAMESDB_APIKEY CHEEVOS_DEV_LOGIN HFS_DEV_LOGIN
 
@@ -115,51 +115,51 @@ BATOCERA_EMULATIONSTATION_RESOURCES_DIRS = . help flags battery shaders shaders/
 
 define BATOCERA_EMULATIONSTATION_RESOURCES
 	$(foreach d,$(BATOCERA_EMULATIONSTATION_RESOURCES_DIRS),\
-		$(INSTALL) -m 0644 -D -t $(BATOCERA_EMULATIONSTATION_SHARE)/resources/$(d) $(@D)/resources/$(d)/*.*$(sep))
+		$(INSTALL) -D -m 0644 -t $(BATOCERA_EMULATIONSTATION_SHARE)/resources/$(d) $(@D)/resources/$(d)/*.*$(sep))
 	$(INSTALL) -m 0755 -d $(BATOCERA_EMULATIONSTATION_SHARE)/resources/services
-	$(INSTALL) -m 0644 -D $(BATOCERA_EMULATIONSTATION_PKGDIR)/resources/loading.jpg \
-		$(BATOCERA_EMULATIONSTATION_SHARE)/resources/loading.jpg
-	$(INSTALL) -m 0644 -D $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/core/batocera-splash/images/logo.png \
-		$(BATOCERA_EMULATIONSTATION_SHARE)/resources/logo.png
+	$(INSTALL) -D -m 0644 $(BATOCERA_EMULATIONSTATION_PKGDIR)/resources/loading.jpg $(BATOCERA_EMULATIONSTATION_SHARE)/resources/loading.jpg
+	$(INSTALL) -D -m 0644 $(BATOCERA_SPLASH_PKGDIR)/images/logo.png $(BATOCERA_EMULATIONSTATION_SHARE)/resources/logo.png
 
 	# ID3v2 lib
-	$(INSTALL) -m 0644 -D $(@D)/libid3v2lib.so $(TARGET_DIR)/usr/lib/libid3v2lib.so
+	$(INSTALL) -D -m 0644 $(@D)/libid3v2lib.so $(TARGET_DIR)/usr/lib/libid3v2lib.so
 
 	# default configs
 	$(INSTALL) -m 0755 -d $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/emulationstation
-	$(INSTALL) -m 0644 -D $(BATOCERA_EMULATIONSTATION_PKGDIR)/controllers/es_input.cfg $(BATOCERA_EMULATIONSTATION_SHARE)/es_input.cfg
+	$(INSTALL) -D -m 0644 $(BATOCERA_EMULATIONSTATION_PKGDIR)/controllers/es_input.cfg $(BATOCERA_EMULATIONSTATION_SHARE)/es_input.cfg
 
 	# hooks
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/batocera-preupdate-gamelists-hook
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/batocera-preupdate-gamelists-hook
 
 	# RomM install scripts
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/romm/batocera-romm-ps3-install
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin $(BATOCERA_EMULATIONSTATION_PKGDIR)/romm/batocera-romm-ps3-install
 endef
 
 ### S31emulationstation
-# default for most of architectures
-BATOCERA_EMULATIONSTATION_PREFIX = SDL_NOMOUSE=1
-BATOCERA_EMULATIONSTATION_CMD = emulationstation-standalone
-BATOCERA_EMULATIONSTATION_ARGS = --no-splash $${EXTRA_OPTS}
 BATOCERA_EMULATIONSTATION_POSTFIX = \>/dev/null 2>\&1 \&
-
-# es splash is ok with the mpv video splash, or when there is no video
-ifneq ($(BR2_PACKAGE_BATOCERA_SPLASH_MPV)$(BR2_PACKAGE_BATOCERA_SPLASH_IMAGE),)
-BATOCERA_EMULATIONSTATION_ARGS = $${EXTRA_OPTS}
-endif
 
 ## on x86/x86_64: startx runs ES
 ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
 BATOCERA_EMULATIONSTATION_PREFIX =
-BATOCERA_EMULATIONSTATION_CMD = startx
 BATOCERA_EMULATIONSTATION_ARGS = --windowed
 BATOCERA_EMULATIONSTATION_POST_INSTALL_IMAGES_HOOKS += BATOCERA_EMULATIONSTATION_XORG
+else
+BATOCERA_EMULATIONSTATION_PREFIX = SDL_NOMOUSE=1
+# es splash is ok with the mpv video splash, or when there is no video
+ifneq ($(BR2_PACKAGE_BATOCERA_SPLASH_MPV)$(BR2_PACKAGE_BATOCERA_SPLASH_IMAGE),)
+BATOCERA_EMULATIONSTATION_ARGS = $${EXTRA_OPTS}
+else
+BATOCERA_EMULATIONSTATION_ARGS = --no-splash $${EXTRA_OPTS}
+endif
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND_LABWC),y)
 BATOCERA_EMULATIONSTATION_CMD = labwc-launch
 BATOCERA_EMULATIONSTATION_DEPENDENCIES += labwc
 BATOCERA_EMULATIONSTATION_POST_INSTALL_TARGET_HOOKS += BATOCERA_EMULATIONSTATION_WAYLAND_LABWC
+else ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
+BATOCERA_EMULATIONSTATION_CMD = startx
+else
+BATOCERA_EMULATIONSTATION_CMD = emulationstation-standalone
 endif
 
 define BATOCERA_EMULATIONSTATION_XORG
@@ -172,9 +172,7 @@ define BATOCERA_EMULATIONSTATION_WAYLAND_LABWC
 	$(INSTALL) -D -m 0755 $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/S14labwc $(TARGET_DIR)/etc/init.d/S14labwc
 	$(INSTALL) -D -m 0755 $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/labwc-launch $(TARGET_DIR)/usr/bin/labwc-launch
 	$(INSTALL) -D -m 0644 $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/rc.xml $(TARGET_DIR)/usr/share/labwc/rc.xml
-	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/share/labwc \
-		$(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/autostart \
-		$(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/autostart_*
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/share/labwc $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/autostart $(BATOCERA_EMULATIONSTATION_PKGDIR)/wayland/labwc/autostart_*
 endef
 
 define BATOCERA_EMULATIONSTATION_BOOT

@@ -14,7 +14,7 @@
 # YOU MUST KEEP THIS HEADER AS IT IS
 #
 
-# Shows and changes the power settings for the control center
+# Shows and changes the power settings for the control centre
 # Usage: batocera-perf status|ingame|has battery|tdp|profile|fan|get <setting>|show <setting>|set <setting> <value>|save game|system
 # outside a game: acmode, batterymode, tdp, profile and fan are the global settings
 # in a game: mode, tdp, profile and fan change now and last until the game ends, unless saved

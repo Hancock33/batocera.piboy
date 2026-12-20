@@ -14,7 +14,7 @@
  *   It opens a single DRM-card device node, assigns a CRTC+encoder to each
  *   connector that is connected and creates a framebuffer (DRM-dumb buffers)
  *   for each CRTC that is in use.
- *   It then draws a changing color value for 5s on all framebuffers and exits.
+ *   It then draws a changing colour value for 5s on all framebuffers and exits.
  */
 
 #define _GNU_SOURCE

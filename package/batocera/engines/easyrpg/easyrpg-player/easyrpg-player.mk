@@ -3,8 +3,8 @@
 # easyrpg-player
 #
 ################################################################################
-# Version: Commits on Dec 10, 2026
-EASYRPG_PLAYER_VERSION = 8718e49811263137b8d9a574c725b97b9da9a450
+# Version: Commits on Dec 15, 2026
+EASYRPG_PLAYER_VERSION = 79bf7b00b9a7dc1d349f220b017f868f6f718375
 EASYRPG_PLAYER_SITE = $(call github,EasyRPG,Player,$(EASYRPG_PLAYER_VERSION))
 EASYRPG_PLAYER_LICENSE = MIT
 EASYRPG_PLAYER_DEPENDENCIES += fluidsynth fmt freetype liblcf libpng libvorbis libxmp

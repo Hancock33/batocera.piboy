@@ -15,14 +15,14 @@ SCUMMVM_EMULATOR_INFO = scummvm.emulator.yml
 # Not an autoconf script: it only knows its own options, so the generic
 # autotools configure step can't be used.
 SCUMMVM_CONF_OPTS += --host=$(GNU_TARGET_NAME)
-SCUMMVM_CONF_OPTS += --prefix=/usr
-SCUMMVM_CONF_OPTS += --prefer-sdl3
 SCUMMVM_CONF_OPTS += --opengl-mode=auto
+SCUMMVM_CONF_OPTS += --prefer-sdl3
+SCUMMVM_CONF_OPTS += --prefix=/usr
 
-SCUMMVM_CONF_OPTS += --enable-release
-SCUMMVM_CONF_OPTS += --enable-optimizations
 SCUMMVM_CONF_OPTS += --disable-debug
 SCUMMVM_CONF_OPTS += --enable-all-engines
+SCUMMVM_CONF_OPTS += --enable-optimizations
+SCUMMVM_CONF_OPTS += --enable-release
 SCUMMVM_CONF_OPTS += --enable-vkeybd
 
 SCUMMVM_CONF_OPTS += --enable-faad

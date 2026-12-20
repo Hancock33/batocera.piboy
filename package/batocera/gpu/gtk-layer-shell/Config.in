@@ -1,6 +1,6 @@
 config BR2_PACKAGE_GTK_LAYER_SHELL
 	bool "gtk-layer-shell"
-	depends on BR2_PACKAGE_LIBGTK3   # select creates a recursive dependancy
+	depends on BR2_PACKAGE_LIBGTK3   # select creates a recursive dependency
 	depends on BR2_PACKAGE_WAYLAND
 
 	help

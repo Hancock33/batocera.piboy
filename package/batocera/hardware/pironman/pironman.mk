@@ -9,9 +9,9 @@ PIRONMAN_BRANCH = v2.0
 PIRONMAN_SITE = $(call github,sunfounder,pironman,$(PIRONMAN_VERSION))
 PIRONMAN_LICENSE = GPL-2.0
 PIRONMAN_LICENSE_FILES = LICENSE
-PIRONMAN_DEPENDENCIES += freetype getent i2c-tools libpng libxcb lirc-tools
-PIRONMAN_DEPENDENCIES += net-tools openjpeg python-gpiozero python-lgpio python-rpi-ws281x python-smbus-cffi
-PIRONMAN_DEPENDENCIES += python-spidev python3 rpi-eeprom tiff zlib
+PIRONMAN_DEPENDENCIES += freetype getent i2c-tools libpng libxcb lirc-tools net-tools openjpeg
+PIRONMAN_DEPENDENCIES += python-gpiozero python-lgpio python-rpi-ws281x python-smbus-cffi python-spidev
+PIRONMAN_DEPENDENCIES += python3 rpi-eeprom tiff zlib
 
 define PIRONMAN_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/bin/pironman $(TARGET_DIR)/usr/bin/pironman

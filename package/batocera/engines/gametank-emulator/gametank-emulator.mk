@@ -28,8 +28,7 @@ define GAMETANK_EMULATOR_BUILD_CMDS
 endef
 
 define GAMETANK_EMULATOR_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 $(@D)/build/GameTankEmulator \
-	    $(TARGET_DIR)/usr/bin/gametank-emulator
+	$(INSTALL) -D -m 0755 $(@D)/build/GameTankEmulator $(TARGET_DIR)/usr/bin/gametank-emulator
 endef
 
 $(eval $(generic-package))

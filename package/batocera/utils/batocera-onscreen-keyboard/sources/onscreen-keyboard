@@ -107,7 +107,7 @@ stop_keyboard() {
     fi
 }
 
-# --- Toggle (Control Center contract) ---
+# --- Toggle (Control Centre contract) ---
 toggle_keyboard() {
     if is_running; then
         stop_keyboard

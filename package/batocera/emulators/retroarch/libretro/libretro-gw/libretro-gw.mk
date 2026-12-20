@@ -3,15 +3,15 @@
 # libretro-gw
 #
 ################################################################################
-# Version: Commits on Apr 20, 2026
-LIBRETRO_GW_VERSION = 91d599b951e7bfe7e040347f58667cba20074adc
+# Version: Commits on Dec 15, 2026
+LIBRETRO_GW_VERSION = 864cffd1a73acfecc79c9e9daec9f45d71b44efd
 LIBRETRO_GW_SITE = $(call github,libretro,gw-libretro,$(LIBRETRO_GW_VERSION))
 LIBRETRO_GW_LICENSE = GPL-3.0
 LIBRETRO_GW_EMULATOR_INFO = gw.libretro.core.yml
 
 define LIBRETRO_GW_BUILD_CMDS
 	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/Makefile.libretro
-	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D)/ -f Makefile.libretro platform="$(LIBRETRO_PLATFORM)"
+	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D)/ -f Makefile.libretro platform="$(RETROARCH_LIBRETRO_PLATFORM)"
 endef
 
 define LIBRETRO_GW_INSTALL_TARGET_CMDS

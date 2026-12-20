@@ -3,8 +3,8 @@
 # libretro-nuance
 #
 ################################################################################
-# Version: Commits on Dec 12, 2026
-LIBRETRO_NUANCE_VERSION = 95e0e6c8c372dd54a2f61d69f4dd8a799c2e500a
+# Version: Commits on Dec 15, 2026
+LIBRETRO_NUANCE_VERSION = 9defa2774cc1ae27599785f56df258ee4b406169
 LIBRETRO_NUANCE_SITE = https://github.com/andkrau/NuanceResurrection.git
 LIBRETRO_NUANCE_SITE_METHOD = git
 LIBRETRO_NUANCE_GIT_SUBMODULES = YES
@@ -19,7 +19,7 @@ LIBRETRO_NUANCE_CONF_OPTS += -DBUILD_LIBRETRO=ON
 LIBRETRO_NUANCE_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 
 define LIBRETRO_NUANCE_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/nuance
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/nuance
 	$(INSTALL) -D $(@D)/buildroot-build/nuance_libretro.so $(TARGET_DIR)/usr/lib/libretro/nuance_libretro.so
 	$(INSTALL) -D -m 0644 $(@D)/dist/nuance_libretro.info $(TARGET_DIR)/usr/share/libretro/info/nuance_libretro.info
 	$(INSTALL) -m 0644 $(@D)/bios.cof $(@D)/minibios.cof $(@D)/minibiosX.cof $(TARGET_DIR)/usr/share/batocera/datainit/bios/nuance/

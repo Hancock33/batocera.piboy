@@ -443,8 +443,6 @@ igs:
 ikemen:
   emulator: ikemen
   core:     ikemen
-  options:
-    videomode: max-720x480
 imame4all:
   emulator: libretro
   core:     imame4all
@@ -691,6 +689,9 @@ nes:
   emulator: libretro
   core:     fceumm
 ngage:
+  emulator: eka2l1
+  core:     eka2l1
+symbian:
   emulator: eka2l1
   core:     eka2l1
 ngp:

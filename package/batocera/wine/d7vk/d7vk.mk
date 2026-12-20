@@ -10,11 +10,11 @@ D7VK_SITE = https://github.com/WinterSnowfall/d7vk/releases/download/$(D7VK_VERS
 D7VK_LICENSE = Zlib
 
 define D7VK_EXTRACT_CMDS
-	mkdir -p $(@D)/target && $(UNZIP) -q -o $(D7VK_DL_DIR)/$(D7VK_SOURCE) -d $(@D)/target
+	$(INSTALL) -d $(@D)/target && $(UNZIP) -q -o $(D7VK_DL_DIR)/$(D7VK_SOURCE) -d $(@D)/target
 endef
 
 define D7VK_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/wine/d7vk
+	$(INSTALL) -d $(TARGET_DIR)/usr/wine/d7vk
 	cp -pr $(@D)/target/d7vk-$(D7VK_VERSION)/x32 $(TARGET_DIR)/usr/wine/d7vk/
 endef
 

@@ -16,10 +16,10 @@ OPENGOAL_SUPPORTS_IN_SOURCE_BUILD = NO
 
 OPENGOAL_CONF_OPTS += -DSTATICALLY_LINK=ON
 # the bundled SDL3 is older and built without udev, which changes how controllers enumerate
-OPENGOAL_CONF_OPTS += -DUSE_SYSTEM_LIBS=ON
 OPENGOAL_CONF_OPTS += -DBUILD_TESTING=OFF
-OPENGOAL_CONF_OPTS += -DCODE_COVERAGE=OFF
 OPENGOAL_CONF_OPTS += -DCMAKE_ASM_NASM_COMPILER=$(HOST_DIR)/bin/nasm
+OPENGOAL_CONF_OPTS += -DCODE_COVERAGE=OFF
+OPENGOAL_CONF_OPTS += -DUSE_SYSTEM_LIBS=ON
 
 OPENGOAL_BUILD_OPTS = --target gk goalc extractor
 
@@ -32,13 +32,10 @@ OPENGOAL_POST_CONFIGURE_HOOKS += OPENGOAL_SET_BUILD_REVISION
 OPENGOAL_TARGET = $(TARGET_DIR)/usr/bin/opengoal
 
 define OPENGOAL_INSTALL_TARGET_CMDS
-	mkdir -p $(OPENGOAL_TARGET)/data/decompiler
-	mkdir -p $(OPENGOAL_TARGET)/data/game/graphics/opengl_renderer
+	$(INSTALL) -d $(OPENGOAL_TARGET)/data/decompiler
+	$(INSTALL) -d $(OPENGOAL_TARGET)/data/game/graphics/opengl_renderer
 
-	$(INSTALL) -D -m 0755 -t $(OPENGOAL_TARGET) \
-		$(@D)/buildroot-build/game/gk \
-		$(@D)/buildroot-build/goalc/goalc \
-		$(@D)/buildroot-build/decompiler/extractor
+	$(INSTALL) -D -m 0755 -t $(OPENGOAL_TARGET) $(@D)/buildroot-build/game/gk $(@D)/buildroot-build/goalc/goalc $(@D)/buildroot-build/decompiler/extractor
 
 	echo '$(OPENGOAL_VERSION)' > $(OPENGOAL_TARGET)/version
 

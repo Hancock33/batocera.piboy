@@ -1,8 +1,8 @@
 diff --git a/src/util/evdev_raw_input_source.cpp b/src/util/evdev_raw_input_source.cpp
-index ee9c8ad..4d1ed3e 100644
+index c63a094..1c6e344 100644
 --- a/src/util/evdev_raw_input_source.cpp
 +++ b/src/util/evdev_raw_input_source.cpp
-@@ -294,9 +294,7 @@ std::vector<EvdevRawInputSource::DeviceInfo> EvdevRawInputSource::EnumerateEvdev
+@@ -301,9 +301,7 @@ std::vector<EvdevRawInputSource::DeviceInfo> EvdevRawInputSource::EnumerateEvdev
    if (!enumerate)
      return mice;
  
@@ -12,7 +12,7 @@ index ee9c8ad..4d1ed3e 100644
    udev_enumerate_add_match_property(enumerate, "ID_INPUT_GUN", "1");
    udev_enumerate_scan_devices(enumerate);
  
-@@ -327,6 +325,7 @@ std::vector<EvdevRawInputSource::DeviceInfo> EvdevRawInputSource::EnumerateEvdev
+@@ -334,6 +332,7 @@ std::vector<EvdevRawInputSource::DeviceInfo> EvdevRawInputSource::EnumerateEvdev
  
    std::sort(mice.begin(), mice.end(),
              [](const DeviceInfo& lhs, const DeviceInfo& rhs) { return lhs.identifier < rhs.identifier; });
@@ -20,7 +20,7 @@ index ee9c8ad..4d1ed3e 100644
  
    std::map<std::string, u32> name_counts;
    for (const DeviceInfo& mouse : mice)
-@@ -580,3 +579,45 @@ std::unique_ptr<InputSource> InputSource::CreateEvdevRawInputSource()
+@@ -591,3 +590,45 @@ std::unique_ptr<InputSource> InputSource::CreateEvdevRawInputSource()
  {
    return std::make_unique<EvdevRawInputSource>();
  }

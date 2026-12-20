@@ -104,7 +104,7 @@ class PcsxRearmed(RACore):
         core_options.set_from_config('pcsx_rearmed_multitap', 'pcsx_rearmed_multitap', default='disabled')
 
         # gun cross
-        # Crossbar Colors
+        # Crossbar Colours
         need_crosses = self.emulator.guns_need_crosses
         for player, color in enumerate(['red', 'blue'], start=1):
             core_options.set_from_config(

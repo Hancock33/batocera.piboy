@@ -9,16 +9,16 @@ UBOOT_RK3562_SOURCE = u-boot-$(UBOOT_RK3562_VERSION).tar.bz2
 UBOOT_RK3562_SITE = https://u-boot.osuosl.org
 UBOOT_RK3562_LICENSE = GPL-2.0+
 UBOOT_RK3562_LICENSE_FILES = Licenses/README
-UBOOT_RK3562_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
-UBOOT_RK3562_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
+UBOOT_RK3562_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls host-openssl
+UBOOT_RK3562_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
+UBOOT_RK3562_DL_SUBDIR = uboot
 UBOOT_RK3562_INSTALL_IMAGES = YES
 
-UBOOT_RK3562_MAKE_OPTS = \
-	CROSS_COMPILE="$(TARGET_CROSS)" \
-	HOSTCC="$(HOSTCC)" \
-	HOSTCFLAGS="$(HOST_CFLAGS)" \
-	HOSTLDFLAGS="$(HOST_LDFLAGS)"
+UBOOT_RK3562_MAKE_OPTS = CROSS_COMPILE="$(TARGET_CROSS)"
+UBOOT_RK3562_MAKE_OPTS += HOSTCC="$(HOSTCC)"
+UBOOT_RK3562_MAKE_OPTS += HOSTCFLAGS="$(HOST_CFLAGS)"
+UBOOT_RK3562_MAKE_OPTS += HOSTLDFLAGS="$(HOST_LDFLAGS)"
 
 # board:defconfig:bl31:tpl
 UBOOT_RK3562_BUILD_TARGETS = \
@@ -36,20 +36,20 @@ define UBOOT_RK3562_BUILD_BOOTLOADER
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_RK3562_MAKE_OPTS) $(defconfig)
 	$(SED) 's/^CONFIG_BOOTDELAY=.*/CONFIG_BOOTDELAY=1/' $(@D)/.config
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_RK3562_MAKE_OPTS) BL31="$(bl31)" ROCKCHIP_TPL="$(tpl)"
-	mkdir -p $(@D)/staging/$(board)
+	$(INSTALL) -d $(@D)/staging/$(board)
 	cp $(@D)/idbloader.img $(@D)/staging/$(board)/
 	cp $(@D)/u-boot.itb $(@D)/staging/$(board)/
 endef
 
 define UBOOT_RK3562_BUILD_CMDS
-	mkdir -p $(@D)/staging
+	$(INSTALL) -d $(@D)/staging
 	$(foreach target, $(UBOOT_RK3562_BUILD_TARGETS), $(UBOOT_RK3562_BUILD_BOOTLOADER))
 endef
 
 define UBOOT_RK3562_INSTALL_IMAGES_CMDS
 	$(foreach target, $(UBOOT_RK3562_BUILD_TARGETS), \
 		$(eval board = $(word 1, $(subst :, ,$(target)))) \
-		mkdir -p $(BINARIES_DIR)/uboot-rk3562/$(board); \
+		$(INSTALL) -d $(BINARIES_DIR)/uboot-rk3562/$(board); \
 		cp $(@D)/staging/$(board)/idbloader.img $(BINARIES_DIR)/uboot-rk3562/$(board)/idbloader.img; \
 		cp $(@D)/staging/$(board)/u-boot.itb $(BINARIES_DIR)/uboot-rk3562/$(board)/u-boot.itb; \
 	)

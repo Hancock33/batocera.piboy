@@ -1,5 +1,5 @@
 config BR2_PACKAGE_HLSDK_XASH3D_DMC
-	bool "Xash3D-FWGS Support Libraries for Half-Life: Deathmatch Classic"
+	bool "hlsdk-xash3d-dmc"
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_LIBSODIUM
 	select BR2_PACKAGE_SDL2

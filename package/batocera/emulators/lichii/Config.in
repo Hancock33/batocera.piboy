@@ -1,8 +1,8 @@
 config BR2_PACKAGE_LICHII
 	bool "lichii"
-	depends on BR2_x86_64
-	depends on BR2_PACKAGE_XORG7
 	depends on BR2_PACKAGE_BATOCERA_VULKAN
+	depends on BR2_PACKAGE_XORG7
+	depends on BR2_x86_64
 	select BR2_PACKAGE_BATOCERA_QT6
 	select BR2_PACKAGE_BOOST
 	select BR2_PACKAGE_BOOST_CONTEXT

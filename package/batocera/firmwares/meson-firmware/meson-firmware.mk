@@ -10,7 +10,7 @@ MESON_FIRMWARE_LICENSE = PROPRIETARY
 MESON_FIRMWARE_LICENSE_FILES = LICENSE
 
 define MESON_FIRMWARE_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/lib/firmware/meson/vdec $(TARGET_DIR)/lib/optee_armtz
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/meson/vdec $(TARGET_DIR)/lib/optee_armtz
 	cp $(@D)/meson/vdec/* $(TARGET_DIR)/lib/firmware/meson/vdec/
 	cp $(@D)/optee_armtz/*.ta $(TARGET_DIR)/lib/optee_armtz/
 endef

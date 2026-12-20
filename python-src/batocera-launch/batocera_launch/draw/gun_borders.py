@@ -102,7 +102,7 @@ def create_gun_border_image(
     else:
         new_w = w
 
-    # Calculate offset for centering the border image
+    # Calculate offset for centring the border image
     offset_x = (w - new_w) // 2
 
     # outer border

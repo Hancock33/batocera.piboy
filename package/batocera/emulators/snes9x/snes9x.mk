@@ -3,8 +3,8 @@
 # snes9x
 #
 ################################################################################
-# Version: Commits on Dec 09, 2026
-SNES9X_VERSION = 8dc2d19ce32e9037134c2a115b02432c861a17d9
+# Version: Commits on Dec 13, 2026
+SNES9X_VERSION = e466fef5b122825090097eb78370638d554fd492
 SNES9X_SITE = https://github.com/snes9xgit/snes9x.git
 SNES9X_SITE_METHOD = git
 SNES9X_GIT_SUBMODULES = YES
@@ -32,7 +32,7 @@ SNES9X_CONF_OPTS += -DUSE_WAYLAND=OFF
 endif
 
 define SNES9X_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/qt/snes9x-qt $(TARGET_DIR)/usr/bin/snes9x-qt
+	$(INSTALL) -D -m 0755 $(@D)/qt/snes9x-qt $(TARGET_DIR)/usr/bin/snes9x-qt
 endef
 
 $(eval $(cmake-package))

@@ -1,8 +1,7 @@
 diff --git a/Makefile.libretro b/Makefile.libretro
-index 06c51b6..5cd3d16 100644
 --- a/Makefile.libretro
 +++ b/Makefile.libretro
-@@ -157,6 +157,13 @@ ifneq (,$(findstring unix,$(platform)))
+@@ -156,6 +156,13 @@ ifneq (,$(findstring unix,$(platform)))
        PLATFORM_DEFINES += -mfloat-abi=hard -mfpu=neon-fp-armv8
     endif
  

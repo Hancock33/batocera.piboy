@@ -76,7 +76,7 @@
             "trigger": ["hotkey", "r2"],
             "type": "key",
             "target": [ "KEY_PRESENTATION" ],
-        "description": "Toogle screen layout"
+        "description": "Toggle screen layout"
         },
         {
             "trigger": ["hotkey", "pagedown"],

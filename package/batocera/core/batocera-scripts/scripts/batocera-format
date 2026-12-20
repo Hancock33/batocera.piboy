@@ -94,14 +94,14 @@ do_format() {
 	fi
 
 	# erasing the current position headers of the coming partition
-	# because if there was already a partition at the same place (ie reformating)
+	# because if there was already a partition at the same place (ie reformatting)
 	# 1. automount will mount it
 	# 2. mkfs will complain that there is already some data and start to ask questions
 	echo "erasing disk headers for ${FORMATDISK}..."
 	dd if=/dev/zero of="/dev/${FORMATDISK}" count=1 bs=3M || return 1
 
 	# formatting
-	echo "creating GPT partiton table on ${FORMATDISK}..."
+	echo "creating GPT partition table on ${FORMATDISK}..."
 	parted -s "/dev/${FORMATDISK}" mklabel GPT || return 1
 
 	echo "creating 1 partition on ${FORMATDISK}..."

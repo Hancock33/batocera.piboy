@@ -1,10 +1,10 @@
 diff --git a/CMakeModules/DuckStationDependencies.cmake b/CMakeModules/DuckStationDependencies.cmake
-index 1f7a885e2..11a34c6a4 100644
+index 460fb3a..aaee842 100644
 --- a/CMakeModules/DuckStationDependencies.cmake
 +++ b/CMakeModules/DuckStationDependencies.cmake
-@@ -4,32 +4,7 @@
- # NOTE: In addition to the terms of CC-BY-NC-ND-4.0, you may not use this file to create
- # packages or build recipes without explicit permission from the copyright holder.
+@@ -1,32 +1,7 @@
+ # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+ # SPDX-License-Identifier: CC-BY-NC-ND-4.0
  
 -# Get prebuilt dependencies for the current platform and architecture.
 -if(APPLE)
@@ -36,7 +36,7 @@ index 1f7a885e2..11a34c6a4 100644
  
  # Enable threads everywhere.
  set(THREADS_PREFER_PTHREAD_FLAG ON)
-@@ -41,67 +16,33 @@ if(NOT APPLE)
+@@ -38,67 +13,33 @@ if(NOT APPLE)
    find_package(Libbacktrace REQUIRED)
  endif()
  
@@ -124,7 +124,7 @@ index 1f7a885e2..11a34c6a4 100644
  find_package(CURL REQUIRED)
  if(LINUX)
 diff --git a/CMakeModules/FindLibbacktrace.cmake b/CMakeModules/FindLibbacktrace.cmake
-index 09c47c197..39f3efddc 100644
+index 09c47c1..39f3efd 100644
 --- a/CMakeModules/FindLibbacktrace.cmake
 +++ b/CMakeModules/FindLibbacktrace.cmake
 @@ -8,14 +8,12 @@ FIND_PATH(
@@ -143,7 +143,7 @@ index 09c47c197..39f3efddc 100644
  
  include(FindPackageHandleStandardArgs)
 diff --git a/dep/imgui/CMakeLists.txt b/dep/imgui/CMakeLists.txt
-index 66e5c5fc5..6d0a66a4b 100644
+index 66e5c5f..6d0a66a 100644
 --- a/dep/imgui/CMakeLists.txt
 +++ b/dep/imgui/CMakeLists.txt
 @@ -19,12 +19,14 @@ set(SRCS
@@ -163,14 +163,13 @@ index 66e5c5fc5..6d0a66a4b 100644
  )
  target_include_directories(imgui INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
-index 7717ce80a..6746d3c8e 100644
+index e5fb4fa..9465a53 100644
 --- a/src/core/CMakeLists.txt
 +++ b/src/core/CMakeLists.txt
-@@ -228,7 +228,8 @@ function(add_core_resources target)
-   add_util_resources(${target})
+@@ -232,6 +232,8 @@ function(add_core_resources target)
+     add_resources(${target} "." ${CMAKE_SOURCE_DIR}/data)
+   endif()
  
-   add_resources(${target} "resources" ${CMAKE_SOURCE_DIR}/data/resources)
--
 -  # Copy dynamically-loaded libraries into the bundle.
 -  add_runtime_libraries(${target} DiscordRPC::discord-rpc)
 +  if(ENABLE_DISCORD_PRESENCE)
@@ -179,10 +178,10 @@ index 7717ce80a..6746d3c8e 100644
 +  endif()
  endfunction()
 diff --git a/src/util/CMakeLists.txt b/src/util/CMakeLists.txt
-index 08956242f..d4aa6488b 100644
+index e3555a5..e5a2e56 100644
 --- a/src/util/CMakeLists.txt
 +++ b/src/util/CMakeLists.txt
-@@ -113,8 +113,8 @@ add_library(util
+@@ -110,8 +110,8 @@ add_library(util
  
  target_precompile_headers(util PRIVATE "pch.h")
  target_include_directories(util PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -193,7 +192,7 @@ index 08956242f..d4aa6488b 100644
  get_target_property(WEBP_INCLUDE_DIRS WebP::webp INTERFACE_INCLUDE_DIRECTORIES)
  get_target_property(LIBZIP_INCLUDE_DIRS libzip::zip INTERFACE_INCLUDE_DIRECTORIES)
  target_include_directories(util PRIVATE ${JPEG_INCLUDE_DIRS} ${PNG_INCLUDE_DIRS} ${WEBP_INCLUDE_DIRS} ${LIBZIP_INCLUDE_DIRS})
-@@ -196,13 +196,15 @@ if(ENABLE_VULKAN)
+@@ -193,13 +193,15 @@ if(ENABLE_VULKAN)
  endif()
  
  # freetype/plutosvg/shaderc/spirv-cross/ffmpeg is loaded dynamically to reduce module loads on startup.
@@ -210,7 +209,7 @@ index 08956242f..d4aa6488b 100644
    ${SHADERC_INCLUDE_DIR}
    ${SPIRV_CROSS_INCLUDE_DIR}
    ${FFMPEG_INCLUDE_DIRS}
-@@ -260,7 +262,7 @@ function(add_util_resources target)
+@@ -257,7 +259,7 @@ function(add_util_resources target)
    endif()
  
    # Copy dynamically-loaded libraries into the bundle.

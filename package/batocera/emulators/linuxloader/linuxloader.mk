@@ -13,7 +13,7 @@ LINUXLOADER_EMULATOR_INFO = linuxloader.emulator.yml
 ifeq ($(BR2_x86_64),y)
 LINUXLOADER_DEPENDENCIES += dmidecode ossp wine-x86
 define LINUXLOADER_CROSSHAIRS
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/bin32/linuxloader/crosshairs $(LINUXLOADER_PKGDIR)/crosshairs/*
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/bin32/linuxloader/crosshairs $(LINUXLOADER_PKGDIR)/crosshairs/*
 endef
 
 LINUXLOADER_POST_INSTALL_TARGET_HOOKS += LINUXLOADER_CROSSHAIRS
@@ -22,9 +22,9 @@ $(eval $(generic-package))
 endif
 
 ifeq ($(BR2_i386),y)
-LINUXLOADER_DEPENDENCIES += alsa-lib alsa-plugins alsa-utils faudio libbsd libfreeglut libglew
-LINUXLOADER_DEPENDENCIES += ncurses openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf
-LINUXLOADER_DEPENDENCIES += xlib_libX11 xlib_libXcursor xlib_libXext xlib_libXi xlib_libXmu xlib_libXScrnSaver
+LINUXLOADER_DEPENDENCIES += alsa-lib alsa-plugins alsa-utils faudio libbsd libfreeglut libglew ncurses
+LINUXLOADER_DEPENDENCIES += openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf xlib_libX11
+LINUXLOADER_DEPENDENCIES += xlib_libXScrnSaver xlib_libXcursor xlib_libXext xlib_libXi xlib_libXmu
 
 define LINUXLOADER_FIX_CMAKELISTS
 	# Allow dynamic linking of FAudio instead of forcing static
@@ -37,21 +37,21 @@ LINUXLOADER_POST_PATCH_HOOKS += LINUXLOADER_FIX_CMAKELISTS
 LINUXLOADER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC) -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
 
 define LINUXLOADER_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/linuxloader/extralibs
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/linuxloader/extralibs
 
 	# Main binaries & libraries built by CMake
-	cp -fv $(LINUXLOADER_BUILDDIR)/linuxloader $(TARGET_DIR)/usr/bin/linuxloader/
-	cp -fv $(LINUXLOADER_BUILDDIR)/linuxloader.so $(TARGET_DIR)/usr/bin/linuxloader/
-	cp -fav $(LINUXLOADER_BUILDDIR)/lib*.so* $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
+	cp -f $(LINUXLOADER_BUILDDIR)/linuxloader $(TARGET_DIR)/usr/bin/linuxloader/
+	cp -f $(LINUXLOADER_BUILDDIR)/linuxloader.so $(TARGET_DIR)/usr/bin/linuxloader/
+	cp -af $(LINUXLOADER_BUILDDIR)/lib*.so* $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
 
 	# Extract and copy repo bundled libraries
 	if [ -f $(@D)/libs/linux_x86/Cg-3.1.zip ]; then \
-		unzip -o $(@D)/libs/linux_x86/Cg-3.1.zip -d $(TARGET_DIR)/usr/bin/linuxloader/extralibs/; \
+		$(UNZIP) -o $(@D)/libs/linux_x86/Cg-3.1.zip -d $(TARGET_DIR)/usr/bin/linuxloader/extralibs/; \
 	fi
-	cp -fv $(@D)/libs/linux_x86/libCg.so $(TARGET_DIR)/usr/bin/linuxloader/extralibs/libCg2.so
-	cp -fv $(@D)/libs/linux_x86/libopenal.so.0 $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
-	cp -fv $(@D)/libs/linux_x86/libcrypto.so.0.9.7 $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
-	cp -fv $(@D)/libs/linux_x86/libssl.so.0.9.7 $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
+	cp -f $(@D)/libs/linux_x86/libCg.so $(TARGET_DIR)/usr/bin/linuxloader/extralibs/libCg2.so
+	cp -f $(@D)/libs/linux_x86/libopenal.so.0 $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
+	cp -f $(@D)/libs/linux_x86/libcrypto.so.0.9.7 $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
+	cp -f $(@D)/libs/linux_x86/libssl.so.0.9.7 $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
 
 	# Critical NVIDIA / Posix symlinks
 	ln -sf libposixtime.so $(TARGET_DIR)/usr/bin/linuxloader/extralibs/libposixtime.so.1
@@ -60,8 +60,8 @@ define LINUXLOADER_INSTALL_TARGET_CMDS
 	ln -sf libkswapapi.so $(TARGET_DIR)/usr/bin/linuxloader/extralibs/libnvidia-tls.so.1
 
 	# Batocera package overrides / configs
-	cp -fv $(LINUXLOADER_PKGDIR)/*.ini $(TARGET_DIR)/usr/bin/linuxloader/
-	cp -fav $(LINUXLOADER_PKGDIR)/lib*.so* $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
+	cp -f $(LINUXLOADER_PKGDIR)/*.ini $(TARGET_DIR)/usr/bin/linuxloader/
+	cp -af $(LINUXLOADER_PKGDIR)/lib*.so* $(TARGET_DIR)/usr/bin/linuxloader/extralibs/
 endef
 
 $(eval $(cmake-package))

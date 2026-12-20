@@ -10,6 +10,8 @@ default:
 3do:
   emulator: libretro
   core:     opera
+  options:
+    cpucores: mid
 3ds:
   emulator: azahar
   core:     azahar
@@ -47,12 +49,18 @@ amcoe:
 amiga1200:
   emulator: libretro
   core:     puae
+  options:
+    cpucores: mid
 amiga500:
   emulator: libretro
   core:     puae
+  options:
+    cpucores: mid
 amigacd32:
   emulator: libretro
   core:     puae
+  options:
+    cpucores: mid
 amigacdtv:
   emulator: libretro
   core:     puae
@@ -62,6 +70,8 @@ amigademo:
 amstradcpc:
   emulator: libretro
   core:     cap32
+  options:
+    cpucores: min
 apfm1000:
   emulator: libretro
   core:     mame
@@ -91,15 +101,23 @@ atari:
 atari2600:
   emulator: libretro
   core:     stella
+  options:
+    cpucores: min
 atari5200:
   emulator: libretro
   core:     atari800
+  options:
+    cpucores: min
 atari7800:
   emulator: libretro
   core:     prosystem
+  options:
+    cpucores: min
 atari800:
   emulator: libretro
   core:     atari800
+  options:
+    cpucores: min
 atarist:
   emulator: libretro
   core:     hatari
@@ -189,6 +207,8 @@ chailove:
 channelf:
   emulator: libretro
   core:     freechaf
+  options:
+    cpucores: min
 chihiro:
   emulator: xemu-chihiro
   core:     xemu-chihiro
@@ -201,6 +221,8 @@ coco:
 colecovision:
   emulator: libretro
   core:     bluemsx
+  options:
+    cpucores: min
 comad:
   emulator: libretro
   core:     mame078plus
@@ -296,6 +318,8 @@ fbneo:
 fds:
   emulator: libretro
   core:     fceumm
+  options:
+    cpucores: min
 flash:
   emulator: ruffle
   core:     ruffle
@@ -332,30 +356,44 @@ gameandwatch:
 gamecom:
   emulator: libretro
   core:     mame
+  options:
+    cpucores: mid
 gamecube:
   emulator: dolphin
   core:     dolphin
 gamegear:
   emulator: libretro
   core:     genesisplusgx
+  options:
+    cpucores: min
 gamepock:
   emulator: libretro
   core:     mame
 gb:
   emulator: libretro
   core:     gambatte
+  options:
+    cpucores: min
 gb2players:
   emulator: libretro
   core:     tgbdual
+  options:
+    cpucores: min
 gba:
   emulator: libretro
   core:     mgba
+  options:
+    cpucores: mid
 gbc:
   emulator: libretro
   core:     gambatte
+  options:
+    cpucores: min
 gbc2players:
   emulator: libretro
   core:     tgbdual
+  options:
+    cpucores: min
 gmaster:
   emulator: libretro
   core:     mame
@@ -413,6 +451,8 @@ incredibletech:
 intellivision:
   emulator: libretro
   core:     freeintv
+  options:
+    cpucores: min
 ionfury:
   emulator: ionfury
   core:     ionfury
@@ -458,12 +498,16 @@ lcdgames:
 lowresnx:
   emulator: libretro
   core:     lowresnx
+  options:
+    cpucores: min
 lutro:
   emulator: libretro
   core:     lutro
 lynx:
   emulator: libretro
   core:     mednafen_lynx
+  options:
+    cpucores: min
 
 # M-O
 
@@ -476,12 +520,16 @@ mame:
 mastersystem:
   emulator: libretro
   core:     genesisplusgx
+  options:
+    cpucores: min
 media:
   emulator: libretro
   core:     ffmpeg
 megadrive:
   emulator: libretro
   core:     genesisplusgx
+  options:
+    cpucores: mid
 megadrive-msu:
   emulator: libretro
   core:     genesisplusgx
@@ -512,9 +560,13 @@ mrboom:
 msx1:
   emulator: libretro
   core:     bluemsx
+  options:
+    cpucores: min
 msx2:
   emulator: libretro
   core:     bluemsx
+  options:
+    cpucores: min
 msx2+:
   emulator: libretro
   core:     bluemsx
@@ -567,24 +619,37 @@ nds:
 neogeo:
   emulator: libretro
   core:     fbneo
+  options:
+    cpucores: mid
 neogeocd:
   emulator: libretro
   core:     neocd
+  options:
+    cpucores: mid
 neogeomvs:
   emulator: libretro
   core:     geolith
 nes:
   emulator: libretro
   core:     fceumm
+  options:
+    cpucores: min
 ngage:
+  emulator: eka2l1
+  core:     eka2l1
+symbian:
   emulator: eka2l1
   core:     eka2l1
 ngp:
   emulator: libretro
   core:     mednafen_ngp
+  options:
+    cpucores: min
 ngpc:
   emulator: libretro
   core:     mednafen_ngp
+  options:
+    cpucores: min
 nichibutsu:
   emulator: libretro
   core:     mame078plus
@@ -608,6 +673,8 @@ odcommander:
 odyssey2:
   emulator: libretro
   core:     o2em
+  options:
+    cpucores: min
 omf2097:
   emulator: omf2097
   core:     omf2097
@@ -650,15 +717,21 @@ pc98:
 pcengine:
   emulator: libretro
   core:     pce_fast
+  options:
+    cpucores: mid
 pcenginecd:
   emulator: libretro
   core:     pce_fast
+  options:
+    cpucores: mid
 pcexhumed:
   emulator: pcexhumed
   core:     pcexhumed
 pcfx:
   emulator: libretro
   core:     pcfx
+  options:
+    cpucores: mid
 pdp1:
   emulator: libretro
   core:     mame
@@ -677,9 +750,13 @@ pico:
 pico8:
   emulator: libretro
   core:     fake08
+  options:
+    cpucores: mid
 pokemini:
   emulator: libretro
   core:     pokemini
+  options:
+    cpucores: min
 popcap:
   emulator: wine
   core:     wine-custom
@@ -770,12 +847,16 @@ sammy:
 satellaview:
   emulator: libretro
   core:     snes9x
+  options:
+    cpucores: mid
 saturn:
   emulator: libretro
   core:     yabasanshiro
 scummvm:
   emulator: scummvm
   core:     scummvm
+  options:
+    cpucores: mid
 scv:
   emulator: libretro
   core:     emuscv
@@ -790,9 +871,13 @@ sega:
 sega32x:
   emulator: libretro
   core:     picodrive
+  options:
+    cpucores: mid
 segacd:
   emulator: libretro
   core:     genesisplusgx
+  options:
+    cpucores: mid
 segastv:
   emulator: libretro
   core:     kronos
@@ -816,6 +901,8 @@ settings:
 sg1000:
   emulator: libretro
   core:     genesisplusgx
+  options:
+    cpucores: min
 sgb:
   emulator: libretro
   core:     mgba
@@ -830,6 +917,8 @@ sm64:
 snes:
   emulator: libretro
   core:     snes9x
+  options:
+    cpucores: mid
 snes-msu1:
   emulator: libretro
   core:     snes9x
@@ -884,6 +973,8 @@ stuntcar:
 sufami:
   emulator: libretro
   core:     snes9x
+  options:
+    cpucores: mid
 superbroswar:
   emulator: libretro
   core:     superbroswar
@@ -893,12 +984,16 @@ superflappybirds:
 supergrafx:
   emulator: libretro
   core:     mednafen_supergrafx
+  options:
+    cpucores: mid
 supertux2:
   emulator: supertux2
   core:     supertux2
 supervision:
   emulator: libretro
   core:     potator
+  options:
+    cpucores: min
 supracan:
   emulator: libretro
   core:     mame
@@ -949,6 +1044,8 @@ ti99:
 tic80:
   emulator: libretro
   core:     tic80
+  options:
+    cpucores: min
 toaplan:
   emulator: libretro
   core:     mame078plus
@@ -979,6 +1076,8 @@ uqm:
 uzebox:
   emulator: libretro
   core:     uzem
+  options:
+    cpucores: min
 vanillara:
   emulator: vanillara
   core:     vanillara
@@ -997,6 +1096,8 @@ vcmi:
 vectrex:
   emulator: libretro
   core:     vecx
+  options:
+    cpucores: min
 vemulator:
   emulator: libretro
   core:     vemulator
@@ -1015,6 +1116,8 @@ vircon32:
 virtualboy:
   emulator: libretro
   core:     vb
+  options:
+    cpucores: mid
 vis:
   emulator: libretro
   core:     mame
@@ -1036,6 +1139,8 @@ vsmile:
 wasm4:
   emulator: libretro
   core:     wasm4
+  options:
+    cpucores: min
 wii:
   emulator: dolphin
   core:     dolphin
@@ -1061,9 +1166,13 @@ witchaven:
 wswan:
   emulator: libretro
   core:     mednafen_wswan
+  options:
+    cpucores: min
 wswanc:
   emulator: libretro
   core:     mednafen_wswan
+  options:
+    cpucores: min
 x1:
   emulator: libretro
   core:     x1
@@ -1099,6 +1208,10 @@ zmachine:
 zx81:
   emulator: libretro
   core:     '81'
+  options:
+    cpucores: min
 zxspectrum:
   emulator: libretro
   core:     fuse
+  options:
+    cpucores: min

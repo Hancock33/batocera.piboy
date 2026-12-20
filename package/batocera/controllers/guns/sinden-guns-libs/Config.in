@@ -1,5 +1,5 @@
 config BR2_PACKAGE_SINDEN_GUNS_LIBS
-	bool "sinden-guns"
+	bool "sinden-guns-libs"
 	select BR2_PACKAGE_LIBV4L
 	select BR2_PACKAGE_LIBV4L_UTILS
 

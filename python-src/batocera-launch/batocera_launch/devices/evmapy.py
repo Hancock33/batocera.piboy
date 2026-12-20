@@ -188,7 +188,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
         we_initialized_sdl = False
         try:
             if not sdl3.was_init(sdl3.InitFlags.JOYSTICK):
-                _logger.info('>>> SDL3 joystick subsystem not initialized. Initializing it now.')
+                _logger.info('>>> SDL3 joystick subsystem not initialised. Initialising it now.')
                 sdl3.init(sdl3.InitFlags.JOYSTICK)
                 we_initialized_sdl = True
             else:
@@ -196,7 +196,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
                     '>>> SDL3 joystick subsystem already initialized by host (emulator). Will not re-initialize.'
                 )
         except Exception as e:
-            _logger.error('FATAL: Could not initialize SDL3 for controller monitoring: %s', e)
+            _logger.error('FATAL: Could not initialise SDL3 for controller monitoring: %s', e)
             ready.set()
             return
 
@@ -305,7 +305,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
             if keys_file.exists()
         ]
 
-        # merge conditionnally on the global hotkeys file until it is set everywhere
+        # merge conditionally on the global hotkeys file until it is set everywhere
         keys_file = EVMAPY_SHARE_DIR / 'hotkeys.keys'
         user_keys_file = CONFIGS / 'hotkeys.keys'  # prefer the custom one
 
@@ -688,7 +688,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
             elif mapped in known_button_names:
                 return trigger_mapping[trigger]
 
-        return trigger  # no tranformation
+        return trigger  # no transformation
 
     def __trigger_mapper_mode(self, trigger: str | list[str], /) -> Literal['any'] | None:
         if isinstance(trigger, list):

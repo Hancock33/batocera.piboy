@@ -1,5 +1,5 @@
 config BR2_PACKAGE_ES_THEME_CARBON
-	bool "EmulationStation theme Carbon (Batocera version)"
+	bool "es-theme-carbon"
 
 	help
 	  https://github.com/fabricecaruso/es-theme-carbon

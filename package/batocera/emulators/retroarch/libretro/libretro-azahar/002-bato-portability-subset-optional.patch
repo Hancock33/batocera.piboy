@@ -1,8 +1,9 @@
 Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use when the headers have it.
-
+diff --git a/src/citra_libretro/libretro_vk.cpp b/src/citra_libretro/libretro_vk.cpp
+index aedf7ef98..839e4f561 100644
 --- a/src/citra_libretro/libretro_vk.cpp
 +++ b/src/citra_libretro/libretro_vk.cpp
-@@ -97,7 +97,9 @@
+@@ -115,7 +115,9 @@ bool CreateVulkanDevice(struct retro_vulkan_context* context, VkInstance instanc
      AddExtensionIfAvailable(enabled_exts, available_exts,
                              VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME);
      AddExtensionIfAvailable(enabled_exts, available_exts, VK_EXT_TOOLING_INFO_EXTENSION_NAME);
@@ -11,10 +12,12 @@ Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use whe
 +#endif
      const bool has_custom_border_color = AddExtensionIfAvailable(
          enabled_exts, available_exts, VK_EXT_CUSTOM_BORDER_COLOR_EXTENSION_NAME);
- 
+     const bool has_index_type_uint8 = AddExtensionIfAvailable(
+diff --git a/src/video_core/renderer_vulkan/vk_instance.cpp b/src/video_core/renderer_vulkan/vk_instance.cpp
+index faf4cc97c..a27e2adc3 100644
 --- a/src/video_core/renderer_vulkan/vk_instance.cpp
 +++ b/src/video_core/renderer_vulkan/vk_instance.cpp
-@@ -396,7 +396,10 @@
+@@ -396,7 +396,10 @@ void Instance::CreateAttribTable() {
  
  bool Instance::CreateDevice() {
      const vk::StructureChain feature_chain = physical_device.getFeatures2<
@@ -24,9 +27,9 @@ Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use whe
 +        vk::PhysicalDevicePortabilitySubsetFeaturesKHR,
 +#endif
          vk::PhysicalDeviceExtendedDynamicStateFeaturesEXT,
-         vk::PhysicalDeviceTimelineSemaphoreFeaturesKHR,
-         vk::PhysicalDeviceCustomBorderColorFeaturesEXT, vk::PhysicalDeviceIndexTypeUint8FeaturesEXT,
-@@ -406,7 +409,9 @@
+         vk::PhysicalDeviceExtendedDynamicState3FeaturesEXT,
+         vk::PhysicalDeviceVertexInputDynamicStateFeaturesEXT,
+@@ -410,7 +413,9 @@ bool Instance::CreateDevice() {
      const vk::StructureChain properties_chain =
          physical_device
              .getProperties2<vk::PhysicalDeviceProperties2, vk::PhysicalDeviceDriverProperties,
@@ -36,7 +39,7 @@ Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use whe
                              vk::PhysicalDeviceExternalMemoryHostPropertiesEXT>();
      const vk::PhysicalDeviceDriverProperties driver =
          properties_chain.get<vk::PhysicalDeviceDriverProperties>();
-@@ -456,7 +461,9 @@
+@@ -464,7 +469,9 @@ bool Instance::CreateDevice() {
      const bool has_timeline_semaphores =
          add_extension(VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME, is_qualcomm || is_turnip,
                        "it is broken on Qualcomm drivers");
@@ -44,9 +47,9 @@ Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use whe
      const bool has_portability_subset = add_extension(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME);
 +#endif
      const bool has_extended_dynamic_state =
-         add_extension(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME, is_arm || is_qualcomm,
-                       "it is broken on Qualcomm and ARM drivers");
-@@ -525,7 +532,9 @@
+         add_extension(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
+     const bool has_extended_dynamic_state3 =
+@@ -547,7 +554,9 @@ bool Instance::CreateDevice() {
                  .shaderClipDistance = features.shaderClipDistance,
              },
          },
@@ -55,8 +58,8 @@ Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use whe
 +#endif
          vk::PhysicalDeviceTimelineSemaphoreFeaturesKHR{},
          vk::PhysicalDeviceExtendedDynamicStateFeaturesEXT{},
-         vk::PhysicalDeviceCustomBorderColorFeaturesEXT{},
-@@ -546,6 +555,7 @@
+         vk::PhysicalDeviceExtendedDynamicState3FeaturesEXT{},
+@@ -572,6 +581,7 @@ bool Instance::CreateDevice() {
          device_chain.get<structName>().feature = false;                                            \
      }
  
@@ -64,7 +67,7 @@ Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use whe
      if (has_portability_subset) {
          FEAT_SET(vk::PhysicalDevicePortabilitySubsetFeaturesKHR, triangleFans,
                   triangle_fan_supported)
-@@ -556,6 +566,7 @@
+@@ -582,6 +592,7 @@ bool Instance::CreateDevice() {
      } else {
          device_chain.unlink<vk::PhysicalDevicePortabilitySubsetFeaturesKHR>();
      }

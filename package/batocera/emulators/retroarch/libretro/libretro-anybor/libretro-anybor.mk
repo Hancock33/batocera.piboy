@@ -3,8 +3,8 @@
 # libretro-anybor
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-LIBRETRO_ANYBOR_VERSION = 0cdd8ab16a2dfe59c952c9cca2e46ba2292b6d6c
+# Version: Commits on Dec 20, 2026
+LIBRETRO_ANYBOR_VERSION = 34edc8e1710b2e34103f0ddb8f7bf4c8e310fac1
 LIBRETRO_ANYBOR_SITE = $(call github,retrodiv,AnyBOR-libretro,$(LIBRETRO_ANYBOR_VERSION))
 # multiple, see https://github.com/retrodiv/AnyBOR-libretro/tree/main/LICENSES
 # OpenBOR 3400 and 3741 retain their no-sale terms; see LICENSES.md.
@@ -20,8 +20,6 @@ LIBOGG_CONF_OPTS += -DOGG_BUILD_STATIC_LIBS=ON
 LIBVORBIS_CONF_OPTS += -DBUILD_STATIC_LIBS=ON
 endif
 
-LIBRETRO_ANYBOR_PLATFORM = $(LIBRETRO_PLATFORM)
-
 ifeq ($(BR2_x86_64),y)
 LIBRETRO_ANYBOR_PLATFORM = linux-x86_64
 LIBRETRO_ANYBOR_DEPENDENCIES += host-nasm
@@ -29,6 +27,8 @@ else ifeq ($(BR2_aarch64),y)
 LIBRETRO_ANYBOR_PLATFORM = linux-aarch64
 else ifeq ($(BR2_RISCV_64),y)
 LIBRETRO_ANYBOR_PLATFORM = linux-riscv64
+else
+LIBRETRO_ANYBOR_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 # fopen64 from LFS defines escapes the core's file wrappers

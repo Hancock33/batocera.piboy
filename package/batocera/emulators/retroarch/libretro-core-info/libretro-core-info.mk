@@ -3,15 +3,15 @@
 # libretro-core-info
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-LIBRETRO_CORE_INFO_VERSION = f7eff4a0d3f85085342a4bbe80e282c65895edc6
+# Version: Commits on Dec 20, 2026
+LIBRETRO_CORE_INFO_VERSION = 0bde96fb76aee37a65395b167a38377ed0a1b47b
 LIBRETRO_CORE_INFO_SITE = $(call github,libretro,libretro-super,$(LIBRETRO_CORE_INFO_VERSION))
 LIBRETRO_CORE_INFO_LICENSE = MIT
 
 LIBRETRO_CORE_INFO_TARGET = $(TARGET_DIR)/usr/share/libretro/info
 
 define LIBRETRO_CORE_INFO_INSTALL_TARGET_CMDS
-	mkdir -p $(LIBRETRO_CORE_INFO_TARGET)
+	$(INSTALL) -d $(LIBRETRO_CORE_INFO_TARGET)
 	cp $(@D)/dist/info/*.info $(LIBRETRO_CORE_INFO_TARGET)
 	# batocera core names
 	mv $(LIBRETRO_CORE_INFO_TARGET)/bsnes_hd_beta_libretro.info $(LIBRETRO_CORE_INFO_TARGET)/bsnes_hd_libretro.info

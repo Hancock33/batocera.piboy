@@ -1,5 +1,5 @@
 config BR2_PACKAGE_MELONDS
-	bool "melonDS"
+	bool "melonds"
 	select BR2_PACKAGE_BATOCERA_QT6
 	select BR2_PACKAGE_ECM
 	select BR2_PACKAGE_ENET

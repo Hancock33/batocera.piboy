@@ -1,6 +1,6 @@
---- a/meson.build	2023-09-05 07:18:17.000000000 +0200
-+++ b/meson.build	2023-09-15 16:02:13.261224027 +0200
-@@ -22,18 +22,6 @@
+--- a/meson.build
++++ b/meson.build
+@@ -23,18 +23,6 @@ conf_data.set('default_container_format', get_option('default_container_format')
  conf_data.set('fallback_audio_sample_fmt', get_option('fallback_audio_sample_fmt'))
  
  version = '"@0@"'.format(meson.project_version())

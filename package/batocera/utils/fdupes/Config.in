@@ -1,5 +1,5 @@
 config BR2_PACKAGE_FDUPES
-	bool "FDUPES"
+	bool "fdupes"
 	depends on  BR2_PACKAGE_NCURSES
 	depends on  BR2_PACKAGE_SQLITE
 

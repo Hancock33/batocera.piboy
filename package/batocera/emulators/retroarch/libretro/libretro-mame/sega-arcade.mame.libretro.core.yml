@@ -1,8 +1,4 @@
 systems:
-  - cave3rd
-  - model1
-  - model2
-  - model3
   - name: cave3rd
     file_extensions: &arcade
       remove:

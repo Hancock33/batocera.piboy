@@ -3,8 +3,8 @@
 # xenia-edge
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-XENIA_EDGE_VERSION = 033d896b31b332b8749fc1c8906ed1ed72c4d29c
+# Version: Commits on Dec 20, 2026
+XENIA_EDGE_VERSION = 412dbf3ee3cd33c091f9b72000f66dc7d2867ac7
 XENIA_EDGE_SITE = https://github.com/has207/xenia-edge.git
 XENIA_EDGE_SITE_METHOD = git
 XENIA_EDGE_GIT_SUBMODULES = YES
@@ -17,8 +17,8 @@ XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
 XENIA_EDGE_CONF_OPTS += -DPython3_EXECUTABLE=$(HOST_DIR)/bin/python3
 XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_MISC=OFF
 XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_TESTS=OFF
-XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_PROFILER=OFF
 XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_LTO=ON
+XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_PROFILER=OFF
 
 XENIA_EDGE_SLANG_VERSION = 2026.8
 XENIA_EDGE_SLANG_SOURCE = slang-$(XENIA_EDGE_SLANG_VERSION)-linux-$(HOSTARCH).tar.gz
@@ -31,7 +31,7 @@ define XENIA_EDGE_EXTRACT_SLANG
 		exit 1; \
 	fi
 	rm -rf $(@D)/.slang
-	mkdir -p $(@D)/.slang/$(XENIA_EDGE_SLANG_VERSION)
+	$(INSTALL) -d $(@D)/.slang/$(XENIA_EDGE_SLANG_VERSION)
 	$(TAR) -xzf $(XENIA_EDGE_DL_DIR)/$(XENIA_EDGE_SLANG_SOURCE) \
 		-C $(@D)/.slang/$(XENIA_EDGE_SLANG_VERSION)
 endef
@@ -46,14 +46,14 @@ endef
 
 define XENIA_EDGE_POST_PROCESS
 	# get the latest patches
-	rm -rf $(TARGET_DIR)/usr/bin/xenia-edge/patches && mkdir -p $(TARGET_DIR)/usr/bin/xenia-edge/patches
-	rm -rf $(@D)/temp && mkdir -p $(@D)/temp
+	rm -rf $(TARGET_DIR)/usr/bin/xenia-edge/patches && $(INSTALL) -d $(TARGET_DIR)/usr/bin/xenia-edge/patches
+	rm -rf $(@D)/temp && $(INSTALL) -d $(@D)/temp
 	( cd $(@D)/temp && git init && \
-	  git remote add origin https://github.com/xenia-canary/game-patches.git && \
-	  git config core.sparsecheckout true && \
-	  echo "patches/*.toml" >> .git/info/sparse-checkout && \
-	  git pull --depth=1 origin main && \
-	  mv -f patches/*.toml $(TARGET_DIR)/usr/bin/xenia-edge/patches \
+		git remote add origin https://github.com/xenia-canary/game-patches.git && \
+		git config core.sparsecheckout true && \
+		echo "patches/*.toml" >> .git/info/sparse-checkout && \
+		git pull --depth=1 origin main && \
+		mv -f patches/*.toml $(TARGET_DIR)/usr/bin/xenia-edge/patches \
 	)
 
 	# Clean up the temporary directory

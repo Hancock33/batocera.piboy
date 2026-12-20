@@ -16,9 +16,9 @@ TSUGARU_SUBDIR = src
 TSUGARU_CONF_OPTS += -DBUILD_SHARED_LIBS=FALSE
 
 define TSUGARU_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/src/buildroot-build/main_cui/Tsugaru_CUI $(TARGET_DIR)/usr/bin/Tsugaru_CUI
+	$(INSTALL) -D -m 0755 $(@D)/src/buildroot-build/main_cui/Tsugaru_CUI $(TARGET_DIR)/usr/bin/Tsugaru_CUI
 	# evmapy
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(TSUGARU_PKGDIR)/fmtowns.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(TSUGARU_PKGDIR)/fmtowns.keys
 endef
 
 $(eval $(cmake-package))

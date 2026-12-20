@@ -213,7 +213,5 @@ custom_features:
       Enabled: enabled
 file_extensions:
   - quake2
-  - zip
-  - 7zip
 systems:
   - quake2

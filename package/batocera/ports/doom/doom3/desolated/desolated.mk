@@ -12,7 +12,7 @@ DESOLATED_LICENSE_FILES = COPYING.txt
 DESOLATED_DEPENDENCIES = dhewm3
 
 define DESOLATED_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/desolated*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/desolated*.so
 endef
 
 $(eval $(cmake-package))

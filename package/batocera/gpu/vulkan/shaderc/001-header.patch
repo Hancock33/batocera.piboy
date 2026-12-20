@@ -1,8 +1,8 @@
 diff --git a/libshaderc_util/src/compiler.cc b/libshaderc_util/src/compiler.cc
-index e5f5d10..5fd6d3c 100644
+index 390b5d9..871cfa9 100644
 --- a/libshaderc_util/src/compiler.cc
 +++ b/libshaderc_util/src/compiler.cc
-@@ -20,7 +20,7 @@
+@@ -21,7 +21,7 @@
  #include <thread>
  #include <tuple>
  

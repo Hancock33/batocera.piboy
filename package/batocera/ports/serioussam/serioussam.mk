@@ -13,20 +13,18 @@ SERIOUSSAM_EMULATOR_INFO = serioussam.emulator.yml
 
 SERIOUSSAM_SUPPORTS_IN_SOURCE_BUILD = NO
 
-SERIOUSSAM_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 SERIOUSSAM_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
 SERIOUSSAM_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_CXXFLAGS) -DYY_C_BUFFER_STATE_TAG=yy_buffer_state"
+SERIOUSSAM_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 SERIOUSSAM_CONF_OPTS += -DImageMagick_EXECUTABLE_DIR=/usr/bin
 
 define HOST_SERIOUSSAM_BUILD_CMDS
-	cd $(HOST_SERIOUSSAM_BUILDDIR) && ninja ecc
-	cd $(HOST_SERIOUSSAM_BUILDDIR) && ninja ecc-se
+	cd $(HOST_SERIOUSSAM_BUILDDIR) && $(NINJA) ecc
+	cd $(HOST_SERIOUSSAM_BUILDDIR) && $(NINJA) ecc-se
 endef
 
 define HOST_SERIOUSSAM_INSTALL_CMDS
-	$(INSTALL) -m 0755 -D -t $(HOST_DIR)/bin \
-		$(HOST_SERIOUSSAM_BUILDDIR)/SamTFE/Sources/ecc \
-		$(HOST_SERIOUSSAM_BUILDDIR)/SamTSE/Sources/ecc-se
+	$(INSTALL) -D -m 0755 -t $(HOST_DIR)/bin $(HOST_SERIOUSSAM_BUILDDIR)/SamTFE/Sources/ecc $(HOST_SERIOUSSAM_BUILDDIR)/SamTSE/Sources/ecc-se
 endef
 
 ifeq ($(BR2_PACKAGE_BATOCERA_BCM27XX),y)
@@ -35,15 +33,12 @@ endif
 
 define SERIOUSSAM_INSTALL_TARGET_CMDS
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(SERIOUSSAM_PKGDIR)/*.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(SERIOUSSAM_PKGDIR)/*.keys
 	# TFE Assets
 	rm -rf $(TARGET_DIR)/usr/share/game_assets/samtfe
-	mkdir -p $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
-	cp -av $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/Debug/* $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin \
-		$(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-ded \
-		$(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-mkfont \
-		$(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
+	cp -a $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/Debug/* $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-ded $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam-mkfont $(SERIOUSSAM_BUILDDIR)/SamTFE/Sources/serioussam
 	$(TARGET_STRIP) $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin/*
 	ln -sf /userdata/roms/ports/serioussam/SamTFE/1_00.gro				$(TARGET_DIR)/usr/share/game_assets/samtfe
 	ln -sf /userdata/roms/ports/serioussam/SamTFE/1_00c.gro				$(TARGET_DIR)/usr/share/game_assets/samtfe
@@ -58,12 +53,12 @@ define SERIOUSSAM_INSTALL_TARGET_CMDS
 
 	# TSE Assets
 	rm -rf $(TARGET_DIR)/usr/share/game_assets/samtse
-	mkdir -p $(TARGET_DIR)/usr/share/game_assets/samtse/Bin
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/game_assets/samtse/Bin
 	# copy assets
-	cp -av $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/Debug/*				$(TARGET_DIR)/usr/share/game_assets/samtse/Bin
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/share/game_assets/samtse/Bin $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/serioussamse-mkfont
-	$(INSTALL) -m 0755 -D $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/serioussamse-ded $(TARGET_DIR)/usr/share/game_assets/samtse/Bin/serioussam-ded
-	$(INSTALL) -m 0755 -D $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/serioussamse $(TARGET_DIR)/usr/share/game_assets/samtse/Bin/serioussam
+	cp -a $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/Debug/*				$(TARGET_DIR)/usr/share/game_assets/samtse/Bin
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/share/game_assets/samtse/Bin $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/serioussamse-mkfont
+	$(INSTALL) -D -m 0755 $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/serioussamse-ded $(TARGET_DIR)/usr/share/game_assets/samtse/Bin/serioussam-ded
+	$(INSTALL) -D -m 0755 $(SERIOUSSAM_BUILDDIR)/SamTSE/Sources/serioussamse $(TARGET_DIR)/usr/share/game_assets/samtse/Bin/serioussam
 	$(TARGET_STRIP) $(TARGET_DIR)/usr/share/game_assets/samtse/Bin/*
 
 	# link libraries
@@ -87,16 +82,16 @@ define SERIOUSSAM_INSTALL_TARGET_CMDS
 endef
 
 define SERIOUSSAM_CP_WEAPONS
-	cp -vfr $(@D)/SamTFE/Sources/Entities/PlayerWeapons_old.es $(@D)/SamTFE/Sources/Entities/PlayerWeapons.es
-	sed -i "s|add_compile_options(-march=native)|#add_compile_options(-march=native)|" $(@D)/SamTFE/Sources/CMakeLists.txt
-	cp -vfr $(@D)/SamTSE/Sources/Entities/PlayerWeapons_old.es $(@D)/SamTSE/Sources/Entities/PlayerWeapons.es
-	sed -i "s|add_compile_options(-march=native)|#add_compile_options(-march=native)|" $(@D)/SamTSE/Sources/CMakeLists.txt
+	cp -rf $(@D)/SamTFE/Sources/Entities/PlayerWeapons_old.es $(@D)/SamTFE/Sources/Entities/PlayerWeapons.es
+	$(SED) "s|add_compile_options(-march=native)|#add_compile_options(-march=native)|" $(@D)/SamTFE/Sources/CMakeLists.txt
+	cp -rf $(@D)/SamTSE/Sources/Entities/PlayerWeapons_old.es $(@D)/SamTSE/Sources/Entities/PlayerWeapons.es
+	$(SED) "s|add_compile_options(-march=native)|#add_compile_options(-march=native)|" $(@D)/SamTSE/Sources/CMakeLists.txt
 
-	sed -i '/RPATH_SETTINGS/d' $(@D)/SamTFE/Sources/CMakeLists.txt
-	sed -i '/RPATH_SETTINGS/d' $(@D)/SamTSE/Sources/CMakeLists.txt
+	$(SED) '/RPATH_SETTINGS/d' $(@D)/SamTFE/Sources/CMakeLists.txt
+	$(SED) '/RPATH_SETTINGS/d' $(@D)/SamTSE/Sources/CMakeLists.txt
 endef
 SERIOUSSAM_POST_EXTRACT_HOOKS += SERIOUSSAM_CP_WEAPONS
 
 $(eval $(cmake-package))
-$(eval $(emulator-info-package))
 $(eval $(host-cmake-package))
+$(eval $(emulator-info-package))

@@ -7,7 +7,7 @@ DAEMON_ARGS=""
 start() {
         echo -n "Starting LEDSpicer: "
 
-        # If the configuration directory does not exist, initialize the config
+        # If the configuration directory does not exist, initialise the config
         if [ ! -e "$CONFIG_DIR" ]; then
                 initialize
         fi
@@ -32,7 +32,7 @@ stop() {
 }
 
 initialize() {
-        # Use an externalized configuration directory for editing
+        # Use an externalised configuration directory for editing
         mkdir -p "$CONFIG_DIR" || exit 1
 
         # Copy example config file

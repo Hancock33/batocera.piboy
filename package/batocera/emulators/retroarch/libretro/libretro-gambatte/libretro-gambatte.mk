@@ -3,8 +3,8 @@
 # libretro-gambatte
 #
 ################################################################################
-# Version: Commits on Nov 27, 2026
-LIBRETRO_GAMBATTE_VERSION = b14881d382d251c75dcf465ccc9e0f1e1bb39ca9
+# Version: Commits on Dec 18, 2026
+LIBRETRO_GAMBATTE_VERSION = c0d68b5558324305da54bd5d1a31af66c4b0bf5a
 LIBRETRO_GAMBATTE_SITE = $(call github,libretro,gambatte-libretro,$(LIBRETRO_GAMBATTE_VERSION))
 LIBRETRO_GAMBATTE_LICENSE = GPL-2.0
 LIBRETRO_GAMBATTE_EMULATOR_INFO = gambatte.libretro.core.yml
@@ -18,7 +18,7 @@ LIBRETRO_GAMBATTE_PLATFORM = rpi4
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
 LIBRETRO_GAMBATTE_PLATFORM = rpi5
 else
-LIBRETRO_GAMBATTE_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_GAMBATTE_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_GAMBATTE_BUILD_CMDS

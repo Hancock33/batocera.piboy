@@ -1,7 +1,7 @@
 config BR2_PACKAGE_LIBRETRO_JAXE
 	bool "libretro-jaxe"
-	depends on BR2_INSTALL_LIBSTDCPP
 	depends on BR2_GCC_ENABLE_OPENMP
+	depends on BR2_INSTALL_LIBSTDCPP
 
 	help
 	  A fully-featured, cross platform XO-CHIP/S-CHIP/CHIP-8

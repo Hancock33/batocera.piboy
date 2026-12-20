@@ -3,8 +3,8 @@
 # pcsx2x6
 #
 ################################################################################
-# Version: Commits on Dec 12, 2026
-PCSX2X6_VERSION = v0.3.0
+# Version: Commits on Dec 20, 2026
+PCSX2X6_VERSION = v0.4.0
 PCSX2X6_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2X6_VERSION)))
 PCSX2X6_SITE = https://github.com/PS2Homebrew-arcade/pcsx2x6.git
 PCSX2X6_SITE_METHOD = git
@@ -71,8 +71,8 @@ endif
 
 # Fill in the version info upstream takes from git, RetroAchievements needs it
 define PCSX2X6_SET_BUILD_VERSION
-	sed -i \
-		-e 's|GIT_TAGGED_COMMIT|1|' \
+	$(SED) \
+		's|GIT_TAGGED_COMMIT|1|' \
 		-e 's|GIT_TAG_HI|$(PCSX2X6_GIT_TAG_HI)|' \
 		-e 's|GIT_TAG_MID|$(PCSX2X6_GIT_TAG_MID)|' \
 		-e 's|GIT_TAG_LO|$(PCSX2X6_GIT_TAG_LO)|' \
@@ -85,7 +85,7 @@ PCSX2X6_POST_PATCH_HOOKS += PCSX2X6_SET_BUILD_VERSION
 
 # Replace $<LINK_LIBRARY:WHOLE_ARCHIVE,...> with plain linker flags
 define PCSX2X6_FIX_WHOLE_ARCHIVE
-	find $(@D) -name "CMakeLists.txt" -exec sed -i 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
+	find $(@D) -name "CMakeLists.txt" -exec $(SED) 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
 endef
 PCSX2X6_PRE_CONFIGURE_HOOKS += PCSX2X6_FIX_WHOLE_ARCHIVE
 
@@ -101,7 +101,7 @@ endef
 # Game patches, shipped in the bios folder. -f makes a failed download fail the
 # build instead of saving the error page as patches.zip.
 define PCSX2X6_INSTALL_PATCHES
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6
 	curl -fsSL --retry 3 -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6/patches.zip \
 		https://github.com/PS2Homebrew-arcade/pcsx2x6_patches/releases/download/latest/patches.zip
 endef

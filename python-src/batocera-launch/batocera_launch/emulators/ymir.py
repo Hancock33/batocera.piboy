@@ -433,7 +433,7 @@ class Ymir(Emulator):
             if f'Port{i}' in input_config:
                 del input_config[f'Port{i}']
 
-        # Pre-initialize Port 1 and Port 2 as "None" (fallback if player is not connected)
+        # Pre-initialise Port 1 and Port 2 as "None" (fallback if player is not connected)
         for i in range(1, 3):
             port_config = cast('dict[str, object]', input_config.setdefault(f'Port{i}', {}))
             port_config['PeripheralType'] = 'None'

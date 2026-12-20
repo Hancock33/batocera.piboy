@@ -3,8 +3,8 @@
 # libretro-81
 #
 ################################################################################
-# Version: Commits on Apr 20, 2026
-LIBRETRO_81_VERSION = fa7094910d040baa5fd8b11dbf6a1a618330ecd9
+# Version: Commits on Dec 14, 2026
+LIBRETRO_81_VERSION = 23d3c04f6b0ad608a70a6a958aa2164952a35444
 LIBRETRO_81_SITE = $(call github,libretro,81-libretro,$(LIBRETRO_81_VERSION))
 LIBRETRO_81_LICENSE = GPL-3.0
 LIBRETRO_81_EMULATOR_INFO = 81.libretro.core.yml
@@ -18,7 +18,7 @@ LIBRETRO_81_PLATFORM = rpi4
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
 LIBRETRO_81_PLATFORM = rpi5
 else
-LIBRETRO_81_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_81_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_81_BUILD_CMDS
@@ -27,7 +27,7 @@ define LIBRETRO_81_BUILD_CMDS
 endef
 
 define LIBRETRO_81_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/evmapy
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/evmapy
 	$(INSTALL) -D $(@D)/81_libretro.so $(TARGET_DIR)/usr/lib/libretro/81_libretro.so
 	$(INSTALL) -D -t $(TARGET_DIR)/usr/share/evmapy/ $(LIBRETRO_81_PKGDIR)/zx81.keys
 endef

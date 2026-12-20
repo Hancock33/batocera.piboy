@@ -1,8 +1,7 @@
 diff --git a/src/gba/dma.c b/src/gba/dma.c
-index a5d94dd..80e9df5 100644
 --- a/src/gba/dma.c
 +++ b/src/gba/dma.c
-@@ -96,9 +96,9 @@ uint16_t GBADMAWriteCNT_HI(struct GBA* gba, int dma, uint16_t control) {
+@@ -127,9 +127,9 @@ uint16_t GBADMAWriteCNT_HI(struct GBA* gba, int dma, uint16_t control) {
  		if (currentDma->nextDest & (width - 1)) {
  			mLOG(GBA_DMA, GAME_ERROR, "Misaligned DMA destination address: 0x%08X", currentDma->nextDest);
  		}

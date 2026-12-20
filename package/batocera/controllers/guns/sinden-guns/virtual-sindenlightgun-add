@@ -53,7 +53,7 @@ reportOnceConfigurationAvailable() {
     STARTFILE="/var/run/virtual-events.started"
     LOADERFILE="/var/run/virtual-events.waiting"
 
-    test -e "${STARTFILE}" && return # normal behavior
+    test -e "${STARTFILE}" && return # normal behaviour
     echo "sindengun ${ACTION} ${DEVNAME} ${DEVPATH} virtual-sindenlightgun-add" >> "${LOADERFILE}"
     exit 0
 }
@@ -84,10 +84,10 @@ then
 
     EVPRODUCTID=$(evsieve-decode-virtual-address --reserve-product-id-for-key "/sys${PARENT}")
 
-    # sinden lightguns colors
+    # sinden lightguns colours
     SUFFIXNAME=
     test "${ID_MODEL_ID}" = "0f38" && SUFFIXNAME=" BLACK"
-    test "${ID_MODEL_ID}" = "0f39" && SUFFIXNAME=" P2" # The PlayerB is meant to be if you order 2 of the same color that you can use a different ID
+    test "${ID_MODEL_ID}" = "0f39" && SUFFIXNAME=" P2" # The PlayerB is meant to be if you order 2 of the same colour that you can use a different ID
     test "${ID_MODEL_ID}" = "0f01" && SUFFIXNAME=" BLUE"
     test "${ID_MODEL_ID}" = "0f02" && SUFFIXNAME=" RED"
 
@@ -115,51 +115,22 @@ then
 	if ! test -e "/var/run/sinden/p${PARENTHASH}"
 	then
     	    cp -pr /usr/share/sinden "/var/run/sinden/p${PARENTHASH}" || unlockAndExit 1
-	    # mono-service seems to be needed (otherwise, udev won't release, and at batocera statup, it takes long)
+	    # mono-service seems to be needed (otherwise, udev won't release, and at batocera startup, it takes long)
 	    # but mono-service seems to want a distinguish exe name
 	    mv "/var/run/sinden/p${PARENTHASH}/LightgunMono.exe" "/var/run/sinden/p${PARENTHASH}/LightgunMono-${PARENTHASH}.exe" || unlockAndExit 1
 	    mv "/var/run/sinden/p${PARENTHASH}/LightgunMono.exe.config" "${CONFIGFILE}" || unlockAndExit 1
 	fi
 
 	# Recoil settings
-	RECOIL_MODE=$(batocera-settings-get controllers.guns.recoil)
-	case "${RECOIL_MODE}" in
-	    "machinegun")
-		RECOIL_ENABLED=1
-		RECOIL_NORMALORREPEAT=1
-		RECOIL_STRENGTH=100
-		RECOIL_STARTDELAY=1
-		RECOIL_PULSEDELAY=10
-	    ;;
-	    "machinegun-quiet")
-		RECOIL_ENABLED=1
-		RECOIL_NORMALORREPEAT=1
-		RECOIL_STRENGTH=40
-		RECOIL_STARTDELAY=1
-		RECOIL_PULSEDELAY=10
-	    ;;
-	    "gun")
-		RECOIL_ENABLED=1
-		RECOIL_NORMALORREPEAT=1
-		RECOIL_STRENGTH=100
-		RECOIL_STARTDELAY=150
-		RECOIL_PULSEDELAY=10
-	    ;;
-	    "gun-quiet")
-		RECOIL_ENABLED=1
-		RECOIL_NORMALORREPEAT=1
-		RECOIL_STRENGTH=40
-		RECOIL_STARTDELAY=150
-		RECOIL_PULSEDELAY=10
-	    ;;
-	    *)
-		RECOIL_ENABLED=0
-		RECOIL_NORMALORREPEAT=1
-		RECOIL_STRENGTH=100
-		RECOIL_STARTDELAY=150
-		RECOIL_PULSEDELAY=10
-	    ;;
-	esac
+	RECOIL_ENABLED=$(batocera-settings-get controllers.guns.sinden.recoil)
+	RECOIL_STRENGTH=$(batocera-settings-get controllers.guns.sinden.recoilstrength)
+	RECOIL_STARTDELAY=$(batocera-settings-get controllers.guns.sinden.rapidfiredelay)
+	RECOIL_NORMALORREPEAT=1
+	RECOIL_PULSEDELAY=10
+
+	test "${RECOIL_ENABLED}" = "0" || RECOIL_ENABLED=1
+	[[ ${RECOIL_STRENGTH} =~ ^([1-9][0-9]|100)$ ]] || RECOIL_STRENGTH=100
+	[[ ${RECOIL_STARTDELAY} =~ ^(0|[1-9][0-9]{0,2})$ ]] && (( RECOIL_STARTDELAY <= 200 )) || RECOIL_STARTDELAY=150
 
 	# Camera settings
 	OPT_CONTRAST=$(batocera-settings-get controllers.guns.sinden.contrast)

@@ -37,7 +37,7 @@ class Stella(RACore):
         # Video standard / console type
         core_options.set_from_config('stella_console', default='auto')
 
-        # Palette / colors
+        # Palette / colours
         core_options.set_from_config('stella_palette', default='standard')
 
         # TV effects / filter

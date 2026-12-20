@@ -55,6 +55,8 @@ model1:
 model2:
   emulator: keisho
   core:     keisho
+  options:
+    keisho_draw_distance: false
 model3:
   emulator: keisho
   core:     keisho
@@ -77,6 +79,9 @@ psp:
 psx:
   emulator: duckstation
   core:     duckstation
+  options:
+    duckstation_pgxp: "false"
+    duckstation_threadedpresentation: "true"
 quake3:
   emulator: vkquake3
   core:     vkquake3

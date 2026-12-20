@@ -1,8 +1,8 @@
 diff --git a/gfx/drivers_context/wayland_ctx.c b/gfx/drivers_context/wayland_ctx.c
-index d8bf59c3e3..0b9ad31aab 100644
+index 525f96addb..a3b5551610 100644
 --- a/gfx/drivers_context/wayland_ctx.c
 +++ b/gfx/drivers_context/wayland_ctx.c
-@@ -684,6 +684,10 @@ error:
+@@ -695,6 +695,10 @@ error:
  static void gfx_ctx_wl_input_driver(void *data,
        const char *joypad_name)
  {
@@ -14,10 +14,10 @@ index d8bf59c3e3..0b9ad31aab 100644
     /* On Wayland the seat's state lives with the surface, here. The
      * frontend starts the input driver; it is handed that state. */
 diff --git a/gfx/drivers_context/wayland_vk_ctx.c b/gfx/drivers_context/wayland_vk_ctx.c
-index 6b2d9c3e97..dc290bb8e7 100644
+index 5fe6c05ea9..a7edd15796 100644
 --- a/gfx/drivers_context/wayland_vk_ctx.c
 +++ b/gfx/drivers_context/wayland_vk_ctx.c
-@@ -238,6 +238,10 @@ error:
+@@ -233,6 +233,10 @@ error:
  static void gfx_ctx_wl_input_driver(void *data,
        const char *joypad_name)
  {

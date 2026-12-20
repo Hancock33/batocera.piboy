@@ -3,24 +3,25 @@
 # xemu
 #
 ################################################################################
-# Version: Commits on Dec 04, 2026
-XEMU_VERSION = v0.8.140
+# Version: Commits on Nov 26, 2026
+XEMU_VERSION = v0.8.141
 XEMU_SITE = https://github.com/xemu-project/xemu.git
 XEMU_SITE_METHOD = git
 XEMU_GIT_SUBMODULES = YES
 XEMU_LICENSE = GPL-2.0
-XEMU_DEPENDENCIES = dsp56300 json-for-modern-cpp libcurl libepoxy libglib2 libgtk3
-XEMU_DEPENDENCIES += libpcap libsamplerate pixman sdl3 slirp zlib
-XEMU_DEPENDENCIES += host-cmake host-meson host-pkgconf host-python-distlib host-python-pyyaml host-python3
+XEMU_DEPENDENCIES = dsp56300 json-for-modern-cpp libcurl libepoxy libglib2 libgtk3 libpcap
+XEMU_DEPENDENCIES += libsamplerate pixman sdl3 slirp zlib
+XEMU_DEPENDENCIES += host-cmake host-meson host-pkgconf host-python-distlib host-python-pyyaml
+XEMU_DEPENDENCIES += host-python3
 XEMU_EMULATOR_INFO = xemu.emulator.yml
 
 XEMU_EXTRA_DOWNLOADS = https://github.com/xemu-project/xemu-dashboard/releases/download/v20250806-0635/xbox_hdd.qcow2
 
-XEMU_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
-XEMU_CONF_OPTS += --target-list=i386-softmmu
 XEMU_CONF_OPTS += --disable-werror
 XEMU_CONF_OPTS += --enable-lto
 XEMU_CONF_OPTS += --enable-pixman
+XEMU_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
+XEMU_CONF_OPTS += --target-list=i386-softmmu
 
 # Vulkan
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86),y)
@@ -31,8 +32,11 @@ ifeq ($(BR2_x86_x86_64_v3),y)
 XEMU_CONF_OPTS += --x86-version=3
 endif
 
+# meson needs cmake for the bundled glslang subproject
+# give it buildroot's cmake toolchain so lookups stay in staging, not host
 define XEMU_CONFIGURE_CMDS
-	cd $(@D) && $(TARGET_CONFIGURE_OPTS) SSL_CERT_DIR=/etc/ssl/certs ./configure $(XEMU_CONF_OPTS)
+	printf "[properties]\ncmake_toolchain_file = '%s'\ncmake_defaults = false\n" $(HOST_DIR)/share/buildroot/toolchainfile.cmake > $(@D)/configs/meson/linux.txt
+	cd $(@D) && $(TARGET_CONFIGURE_OPTS) SSL_CERT_DIR=/etc/ssl/certs CMAKE=$(BR2_CMAKE) ./configure $(XEMU_CHIHIRO_CONF_OPTS)
 endef
 
 define XEMU_BUILD_CMDS
@@ -41,7 +45,7 @@ endef
 
 define XEMU_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/build/qemu-system-i386 $(TARGET_DIR)/usr/bin/xemu
-	mkdir -p $(TARGET_DIR)/usr/share/xemu/data
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/xemu/data
 	cp $(@D)/data/* $(TARGET_DIR)/usr/share/xemu/data/
 	cp $(XEMU_DL_DIR)/xbox_hdd.qcow2 $(TARGET_DIR)/usr/share/xemu/data/
 endef

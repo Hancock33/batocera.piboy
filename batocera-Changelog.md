@@ -8,11 +8,15 @@
 - Orange Pi 4A (T527) moves from the vendor 5.15 kernel to mainline Linux 7.3.5 with mainline U-Boot
 - Anbernic H700 handhelds now have just two images, one per memory type (LPDDR4 and LPDDR3)
   You will have to manually set the device type if not upgrading from a previous version
+- Ikemen GO moves to v1.0.0, games made for older versions need its external, data and font folders
+  Copy them from the v1.0.0 release into each game folder, controllers now work without pad-to-keyboard
 ### Hardware
 - Initial support for the Anbernic RG 47G1
 - Initial support for the Anbernic RG DDS
 - Initial support for the AYN Odin 3 Portal
 - Initial support for the Retroid Pocket Duo Lite
+- Initial support for the Retroid Pocket Duo
+- Initial support for the Retroid Pocket Duo Lite Plus
 - Initial support for the Avaota A1
 - Initial support for the Radxa Cubie A5E
 ### Added
@@ -40,8 +44,9 @@
 - GXVK option for Windows games (3dfx Glide rendered with Vulkan). Also offered in GTA2 with D7VK on
 - Half-Life 1: Counter-Strike 1.6 support
 - Handheld LED battery mode: the joystick LEDs show the battery level, with levels, colours and effects set in EmulationStation, and LED colour presets
+- Ikemen GO options for VSync, stretch to screen, scaling filter and match aspect ratio
 - Install Batocera to the internal Android storage from the install menu
-- Internet radio and Plex as EmulationStation music sources, with the option to keep the music playing in games at its own volume
+- Internet radio, Plex, Jellyfin and Audius as EmulationStation music sources, with the option to keep the music playing in games at its own volume
 - Keisho Model 3 emulation, with surround sound and cabinet outputs options
 - KICKPI K3B Wi-Fi and Bluetooth
 - Libretro core options: MelonDS-DS rumble, PS2 multitap, EyeToy, system memory and analog button combo, Hatari floppy sound, drive LEDs and virtual keyboard, Cap32 tape loading speed and 464 DDI / 664 models, PUAE A500 ECS and A600 models, Gearsystem Game Gear link cable, Opera CEL engine speed, PCSX ReARMed width or height only enhanced resolution
@@ -49,6 +54,7 @@
 - Libretro-ZEsarPCW for the Amstrad PCW, default as it needs no BIOS
 - OpenCDI as the default Philips CD-i emulator, with Digital Video Cartridge (FMV) support and save states
 - OpenRaven for Halo: Fireteam Raven on x86_64, in the new Raw Thrills system, with light gun support
+- Peel-3DS 3DS core on RK3568 devices with its Panfrost patches, and a Separate Windows layout that puts the bottom screen on the second display (default on the RG DS)
 - RetroAchievements hardcore mode can be set per system and per game
 - Retroid Pocket Flip 2 internal microphone
 - RomM PS3 games and DLC install
@@ -58,7 +64,8 @@
 - Lightguns ordered (by emulationstation gun name in menu, by usb syspath, then by event name)
 - Lightguns color attribution when possible (sinden)
 - Xenia Edge 2x and 3x vertical resolution choices (1280x1440 and 1280x2160), lighter upscales than 2x for mid-range GPUs
-- RomM support: libraries can be synced, with roms and metadata transparently downloaded to Batocera. Saves for libretro cores are supported but require at least RomM 5.5 as they're following the channels/snapshots model.
+- Xbased, a new original Xbox emulator
+- RomM support: libraries can be synced, with roms, bios, saves and metadata transparently downloaded to Batocera. Saves require at least RomM 5.5 as they're following the channels/snapshots model.
 ### Fixed
 - 8BitDo M30, Pro 2 and other wired controllers for Xbox were taken by the xpad driver instead of xone, losing their LED and profiles
 - AMD laptops and PCs with an AMD integrated and discrete GPU used the integrated GPU for PRIME
@@ -96,6 +103,7 @@
 - Hotkeys stopped working for the rest of a game when a controller dropped out again while reconnecting
 - House of the Dead 4 reloaded on every shot with evdev pads, and the Special edition could not restart after game over
 - HyperX Clutch Gladiate and Tanto controllers had no driver
+- Ikemen GO opened minimised on Wayland and needed Alt-Tab to show the game
 - Intel Arc and Meteor Lake graphics failed to initialise the GSC proxy
 - Keisho lost keyboard and hotkey input on Wayland when SDL_VIDEODRIVER=x11 was forced
 - Kodi black screen on 10-bit videos, with hardware decoding now used on Raspberry Pi, Allwinner H700, Rockchip mainline and Amlogic devices
@@ -116,15 +124,19 @@
 - PCSX2 could lose memory card saves when closed during a write
 - PPSSPP exit hotkey did nothing when no controller was connected
 - Qualcomm devices crashed recording 720p video with the hardware encoder
+- Radxa ROCK 4C+ had no 3.5 mm analogue audio
+- Rapture CYPHER controller had no rumble, motion sensors or touchpad on its 2.4 GHz dongle
 - Recordings were lost when the x86 hardware HEVC encoder crashed
 - Restarting EmulationStation from its init script failed on Wayland (labwc)
 - RetroArch 2xScaleHQ shader failed to load
 - RetroArch cores that switch to Vulkan by themselves, like the Parallel graphics plugins of Parallel N64 and Mupen64Plus-Next, ran on the integrated GPU instead of the discrete one
 - RetroArch held the left stick up on Bluetooth Xbox controllers (xpadneo)
 - Retroid Pocket Classic speaker only played one audio channel
+- RK3399 HDMI monitors were missing 1280x1024 when it needs a 108 MHz pixel clock
 - RPCS3 data move copied symlinked dev_hdd0 folders (e.g. games on another drive) in full, and failed when dev_hdd0 itself was a link
 - Screenshots and batocera-resolution failed on Wayland without a login environment (e.g. over SSH)
 - SDLPoP was stretched to 16:10 behind its 4:3 bezel
+- SDL3 programs on Wayland lost their OpenGL context on threads that render without a window, so they drew nothing or failed to compile shaders
 - Single game scrapes were not saved to the gamelist until EmulationStation exited
 - SM8550 devices: speakers came back at full volume after suspend, and USB on the AYANEO Pocket DS stopped working after resume
 - SM8750 devices had headphone crosstalk when the compander was off
@@ -142,6 +154,7 @@
 - UZDoom wrote no log file and failed to start on GLES-only GPUs (PowerVR)
 - Visual Pinball on Wayland (labwc): the playfield lost keyboard and controller focus to the backglass and needed alt-tab, and the score view was not placed on the third screen
 - Wayland (labwc): a second screen was not placed beside the first unless a display position was set
+- Wayland (labwc): the HDR and VRR options were unavailable with NVIDIA cards
 - Wayland (labwc): the resolution limit was lost when a screen dropped and came back
 - Wayland (labwc): the screen layout was lost when a screen came up late
 - Wayland (labwc): with several screens, EmulationStation and the Visual Pinball windows were offset or shrunk on their screen when the mouse pointer was on another smaller screen
@@ -159,6 +172,8 @@
 - AE light gun driver is no longer included, it was seen as a generic mouse like some trackballs
 - Anbernic H700 devices charge the battery at the vendor 1500 mA
 - Anbernic RG 55G1 back key opens the BCC now
+- Azahar hardware shader is on by default again, which is faster on weaker CPUs
+- Devices with less than 1.5 GB of memory now swap to compressed memory (zram) by default, so bigger games are no longer killed for running out of memory
 - Bluetooth controller unpair and re-pair is more reliable
 - Boot logo is drawn on each screen of dual-screen devices with that screen's size and rotation
 - BCC is now drawn by EmulationStation so it follows the GUI theme
@@ -174,33 +189,36 @@
 - SM8550 and SM8650 AYN and AYANEO handhelds no longer poll the CPU temperatures for unused fan trip points
 - Steam exit hotkey closes the game through batocera-steam-exit
 - Support file gathers more information for a wider array of devices
+- TRX (Tomb Raider I, II & III) is only included on x86_64 and Qualcomm boards, as it needs OpenGL 3.3
 - The menu entry to unlock the UI is hidden when kiosk or kid mode is forced from the command line
 - There is now a Graphics Card frontend developer option to choose the GPU for rendering
 - WASM4 supports .zip roms
 - Wi-Fi power saving is turned off to ensure the most stable connection at all times
 - Xemu menu only opens with the hotkey
 ### Updated
-- Amiberry to v8.5.0
+- Amiberry to v8.6.0
 - AnyBOR to v0.3.0 with 34 more engine profiles and automatic vertical CRT orientation
 - AppleWin to Nov 8, 2026 build
-- Armsx2 to 2.9.5
-- Azahar to 2126.2
+- Armsx2 to 3.0.4
+- Azahar to 2127.1.1
 - CatacombGL to Nov 29, 2026 build
 - CDogs to 2.5.0
 - Cemu to Nov 13, 2026 build
+- CLK to 2026-12-17
 - Commander Genius to v3.6.4
 - CorsixTH to v0.70.3
 - Dolphin-Emu to Nov 19, 2026 build
 - DOSBox Staging to v0.83.1
-- DOSBox-X to 2026.10.01
+- DOSBox-X to 2026.12.01
 - DXX-Rebirth (Descent 1 & 2) to Nov 24, 2026 build
 - ECWolf to Nov 8, 2026 build
 - EDuke32 / Fury to Nov 26, 2026 build
 - ETLegacy to v2.86.2
 - GameTankEmulator to Nov 19, 2026 build
+- Ikemen GO to v1.0.0
 - IOQuake3 to Nov 4, 2026 build
 - Jazz2 to 3.9.0
-- Keisho (formerly SM2-Emu) to v0.9.63
+- Keisho (formerly SM2-Emu) to v0.9.64
 - Libretro-Arduous to Sep 20, 2026 build
 - Libretro-Atari800 to Nov 28, 2026 build
 - Libretro-Beetle-PCE to Nov 22, 2026 build
@@ -247,7 +265,7 @@
 - Libretro-PD777 to Oct 30, 2026 build
 - Libretro-Picodrive to Sep 26, 2026 build
 - Libretro-Pocketsnes to Sep 21, 2026 build
-- Libretro-PPSSPP to v2.0
+- Libretro-PPSSPP to v2.0.1
 - Libretro-Prboom to Nov 22, 2026 build
 - Libretro-PS2 to Dec 9, 2026 build
 - Libretro-PUAE to Dec 2, 2026 build
@@ -276,11 +294,13 @@
 - OpenJK to Dec 1, 2026 build
 - OpenMSX to Release 22
 - OpenTyrian to v2.1.20260913
-- PCSX2 to 2.9.185
-- PPSSPP to v2.0
-- Python Pyxel to v3.0.3
+- PCSX2 to 2.9.241
+- PCSX2x6 to v0.3.0
+- PPSSPP to v2.0.1
+- Python Pyxel to v3.0.8
 - Raze to Nov 1, 2026 build
-- RPCS3 to v0.0.44
+- RPCS3 to Dec 20, 2026 build
+- Ruffle to 19th of December 2026 nightly build
 - ScummVM to v2026.4.0
 - ShadPS4 to v.0.21.0
 - Snes9x to Sep 24, 2026 build
@@ -294,29 +314,36 @@
 - VKQuake to 1.37.0
 - vkQuake2 to 1.5.10
 - Xash3D-FWGS (Half-Life engine + Counter-Strike 1.6 client + HLSDK mobile_hacks/dmc/opfor) to Dec 3, 2026 build
-- Xemu to v0.8.140
-- Xenia Canary to Nov 19, 2026 build
-- Xenia Edge to 20261204.4
-- Ymir to v0.4.1
+- Xemu to v0.8.141
+- Xenia Canary to Dec 18, 2026 build
+- Xenia Edge to 20261219.0
+- Ymir to v0.4.3
 ### System
 - Allwinner H700 device kernel updated to 7.3.5
 - ALSA library to 1.2.16.1 and utilities to 1.2.16
 - Amlogic A311D2 kernel updated to 7.3.7
-- Armbian firmware to Nov 18, 2026 build
+- Armbian firmware to Dec 12, 2026 build
+- Buildroot to 2026.11
 - Cabextract to v1.12
 - Chromebook UCM configuration updated
 - D7VK to v2.5
 - DXVK to v3.2.1
 - DXVK-NVAPI to v0.9.3
 - FAudio to 26.12
+- FFmpeg to 9.0.3
+- GCC to 15.3.0
+- Glibc to 2.44
 - GStreamer codecs to 1.28.9
 - liblc3 to v1.1.3
 - Linux Firmware to 20261124
 - libchdr (Nov 28, 2026), for reading CHD disk images
+- LLVM to 23.1.6
 - Mesa3D to 26.3.2
-- Nvidia 580 Legacy driver to 580.196.07
+- Nvidia 580 Legacy driver to 580.196.11
 - Nvidia Open Production driver to 620.85.02
 - Picom to v13
+- PipeWire to 1.6.6
+- Qt6 to 6.11.3
 - Qualcomm QCS6490 device kernel updated to 7.3.7
 - Qualcomm SDM845 device kernel updated to 7.3.7
 - Qualcomm SM4450 device kernel updated to 7.3.7
@@ -328,8 +355,11 @@
 - Rockchip RK3562 device kernel updated to 7.3.5
 - Rockchip RK3568 device kernel updated to 7.3.7
 - Rockchip RK3588 mainline kernel updated to 7.3.5
+- Rust to 1.100.1
+- SDL3 to 3.4.20
 - Sound Open Firmware to 2026.09.2
 - Steam Deck DSP to 1.04-1
+- Touchegg to 2.0.18
 - U-Boot updated to 2026.10 on Allwinner H3, H5, H6, H616 and T527 and Rockchip RK3288 and RK3399 devices
 - VKD3D Proton to 3.2
 - Vulkan stack to 1.4.370

@@ -1,0 +1,6 @@
+file_extensions:
+  - bin
+  - cue
+  - zip
+systems:
+  - hyprscan

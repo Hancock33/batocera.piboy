@@ -59,7 +59,7 @@ dtoverlay=pwm-audio-pi-zero_gpicase
 dtparam=act_led_trigger=none
 dtparam=act_led_activelow=on
 # ====== GPi Case setup section end =====
-# This will preserve always the default GPi settings if enabled, needed if some values were wrong setted by user"
+# This will preserve always the default GPi settings if enabled, needed if some values were wrongly set by user"
 
 echo "${setup}" | (
 while read LINE

@@ -32,27 +32,25 @@ MAME_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/mame/
 
 define MAME_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/mame
-	mkdir -p $(TARGET_DIR)/usr/bin/mame
-	tar -xf $(DL_DIR)/$(MAME_DL_SUBDIR)/$(MAME_SOURCE) -C $(TARGET_DIR)
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/mame
+	$(TAR) -xf $(DL_DIR)/$(MAME_DL_SUBDIR)/$(MAME_SOURCE) -C $(TARGET_DIR)
 
 	# Copy extra bgfx shaders
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/bin/mame/bgfx/chains \
-		$(MAME_PKGDIR)/crt-geom-deluxe-rgb.json \
-		$(MAME_PKGDIR)/crt-geom-deluxe-composite.json
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/bin/mame/bgfx/chains $(MAME_PKGDIR)/crt-geom-deluxe-rgb.json $(MAME_PKGDIR)/crt-geom-deluxe-composite.json
 
 	# Copy blank disk image(s)
-	$(INSTALL) -m 0644 -D $(MAME_PKGDIR)/blank.fmtowns $(TARGET_DIR)/usr/share/mame/blank.fmtowns
+	$(INSTALL) -D -m 0644 $(MAME_PKGDIR)/blank.fmtowns $(TARGET_DIR)/usr/share/mame/blank.fmtowns
 
-	# Copy coin drop plugin
-	cp -R -u $(MAME_PKGDIR)/coindrop $(TARGET_DIR)/usr/bin/mame/plugins
+	# Copy coin drop and coin limit plugins
+	cp -ru $(MAME_PKGDIR)/coindrop $(MAME_PKGDIR)/coinlimit $(TARGET_DIR)/usr/bin/mame/plugins
 
 	# Copy data plugin information
-	cp -R $(MAME_PKGDIR)/dats			$(TARGET_DIR)/usr/bin/mame/
-	cp -R $(MAME_PKGDIR)/history			$(TARGET_DIR)/usr/bin/mame/
+	cp -r $(MAME_PKGDIR)/dats			$(TARGET_DIR)/usr/bin/mame/
+	cp -r $(MAME_PKGDIR)/history			$(TARGET_DIR)/usr/bin/mame/
 
 	# Copy user -autoboot_command overrides (batocera.linux/batocera.linux#11706)
-	mkdir -p $(MAME_CONF_INIT)/autoload
-	cp -R $(MAME_PKGDIR)/autoload			$(MAME_CONF_INIT)
+	$(INSTALL) -d $(MAME_CONF_INIT)/autoload
+	cp -r $(MAME_PKGDIR)/autoload			$(MAME_CONF_INIT)
 endef
 
 # Systems that share the generic MAME evmapy mapping
@@ -72,7 +70,7 @@ MAME_EVMAPY_SYSTEMS += seta snk taito technos tecmo toaplan unico universal
 MAME_EVMAPY_SYSTEMS += visco
 
 define MAME_EVMAPY
-	$(INSTALL) -m 0644 -D $(MAME_PKGDIR)/mame.mame.keys $(TARGET_DIR)/usr/share/evmapy/mame.mame.keys
+	$(INSTALL) -D -m 0644 $(MAME_PKGDIR)/mame.mame.keys $(TARGET_DIR)/usr/share/evmapy/mame.mame.keys
 	for sys in $(MAME_EVMAPY_SYSTEMS); do \
 		$(INSTALL) -m 0644 $(MAME_PKGDIR)/mame.mame.keys $(TARGET_DIR)/usr/share/evmapy/$$sys.mame.keys || exit 1; \
 	done

@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 13, 2026
-LIBRETRO_ATARI800_VERSION = 3d31203b573ef1243073a32d550b672155ef41fc
+LIBRETRO_ATARI800_VERSION = 05debffb99f6c6dd51ba5206c08614bcda280762
 LIBRETRO_ATARI800_SITE = $(call github,libretro,libretro-atari800,$(LIBRETRO_ATARI800_VERSION))
 LIBRETRO_ATARI800_LICENSE = GPL
 LIBRETRO_ATARI800_EMULATOR_INFO = atari800.libretro.core.yml

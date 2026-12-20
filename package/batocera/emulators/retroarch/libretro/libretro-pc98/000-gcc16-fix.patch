@@ -1,8 +1,8 @@
 diff --git a/sdl/Makefile.common b/sdl/Makefile.common
-index 0376278..35a5dc5 100644
+index d667b73..3a4eb05 100644
 --- a/sdl/Makefile.common
 +++ b/sdl/Makefile.common
-@@ -135,7 +135,7 @@ SOURCES_CXX := $(wildcard $(NP2_PATH)/sound/fmgen/*.cpp) \
+@@ -138,7 +138,7 @@ SOURCES_CXX := $(wildcard $(NP2_PATH)/sound/fmgen/*.cpp) \
  
  NP21_SOURCES_CXX += $(NP2_PATH)/i386c/ia32/instructions/fpu/fpemul_softfloat3.cpp
  

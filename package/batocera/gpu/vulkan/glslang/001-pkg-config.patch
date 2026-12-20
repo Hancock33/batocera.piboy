@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 35139128..abf1dbde 100644
+index 6589ec4..b491a7f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -396,6 +396,9 @@ if (GLSLANG_ENABLE_INSTALL)
+@@ -398,6 +398,9 @@ if (GLSLANG_ENABLE_INSTALL)
          @INSTALL_CONFIG_UNIX@
          include("@PACKAGE_PATH_EXPORT_TARGETS@")
      ]=])
@@ -12,7 +12,7 @@ index 35139128..abf1dbde 100644
  
      set(PATH_EXPORT_TARGETS "${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}/glslang-targets.cmake")
      if(UNIX OR "${CMAKE_SYSTEM_NAME}" STREQUAL "Fuchsia")
-@@ -403,6 +406,7 @@ if (GLSLANG_ENABLE_INSTALL)
+@@ -405,6 +408,7 @@ if (GLSLANG_ENABLE_INSTALL)
              set(THREADS_PREFER_PTHREAD_FLAG ON)
              find_dependency(Threads)
          ]=])
@@ -20,7 +20,7 @@ index 35139128..abf1dbde 100644
      endif()
      configure_package_config_file(
          "${CMAKE_CURRENT_BINARY_DIR}/glslang-config.cmake.in"
-@@ -430,4 +434,28 @@ if (GLSLANG_ENABLE_INSTALL)
+@@ -432,4 +436,28 @@ if (GLSLANG_ENABLE_INSTALL)
          DESTINATION
              "${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}"
      )
@@ -50,7 +50,7 @@ index 35139128..abf1dbde 100644
 +        configure_file(\"${CMAKE_CURRENT_BINARY_DIR}/glslang.pc\" \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/pkgconfig/glslang.pc\"  @ONLY) ")
  endif()
 diff --git a/REUSE.toml b/REUSE.toml
-index 6e198ffc..69e7661f 100644
+index f9fc44d..bb32f20 100644
 --- a/REUSE.toml
 +++ b/REUSE.toml
 @@ -35,6 +35,7 @@ path = [
@@ -62,7 +62,7 @@ index 6e198ffc..69e7661f 100644
      "glslang/OSDependent/Web/CMakeLists.txt",
      "glslang/OSDependent/Windows/CMakeLists.txt",
 diff --git a/Test/find_package/CMakeLists.txt b/Test/find_package/CMakeLists.txt
-index 3d278489..5201e1dc 100644
+index 3d27848..5201e1d 100644
 --- a/Test/find_package/CMakeLists.txt
 +++ b/Test/find_package/CMakeLists.txt
 @@ -75,3 +75,46 @@ if (target_type STREQUAL STATIC_LIBRARY)
@@ -114,7 +114,7 @@ index 3d278489..5201e1dc 100644
 +)
 diff --git a/glslang/glslang.pc.in b/glslang/glslang.pc.in
 new file mode 100644
-index 00000000..acba2c3a
+index 0000000..acba2c3
 --- /dev/null
 +++ b/glslang/glslang.pc.in
 @@ -0,0 +1,34 @@

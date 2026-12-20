@@ -18,7 +18,7 @@ LIBRETRO_PX68K_PLATFORM = rpi4
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
 LIBRETRO_PX68K_PLATFORM = rpi5
 else
-LIBRETRO_PX68K_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_PX68K_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_PX68K_BUILD_CMDS
@@ -30,7 +30,7 @@ endef
 define LIBRETRO_PX68K_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/px68k_libretro.so $(TARGET_DIR)/usr/lib/libretro/px68k_libretro.so
 	# Bios
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/keropi
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/keropi
 	echo "[WinX68k]" > $(TARGET_DIR)/usr/share/batocera/datainit/bios/keropi/config
 	echo "StartDir=/userdata/roms/x68000/" >> $(TARGET_DIR)/usr/share/batocera/datainit/bios/keropi/config
 endef

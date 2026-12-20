@@ -1,5 +1,5 @@
 diff --git a/yabause/src/retro_arena/main.cpp b/yabause/src/retro_arena/main.cpp
-index 59dcc2ff..b6d514c1 100644
+index 39029508..2fd9a119 100644
 --- a/yabause/src/retro_arena/main.cpp
 +++ b/yabause/src/retro_arena/main.cpp
 @@ -238,7 +238,7 @@ int yabauseinit()

@@ -127,7 +127,7 @@ class Flycast(Emulator):
                 f'device{controller.player_number}.2',
                 self.config.get_str(f'flycast_ctrl{controller.player_number}_pack', '1'),
             )  # Sega VMU
-            # Ensure controller(s) are on seperate Ports
+            # Ensure controller(s) are on separate Ports
             port = controller.player_number - 1
             config.set('input', f'maple_sdl_joystick_{controller.index}', str(port))
 

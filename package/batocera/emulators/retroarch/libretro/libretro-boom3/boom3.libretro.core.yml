@@ -1,0 +1,91 @@
+custom_features:
+  # System
+  doom_game:
+    group: SYSTEM
+    prompt: GAME
+    description: Auto detects Resurrection of Evil from a d3xp folder. Applies on restart.
+    choices:
+      Auto (Default): auto
+      Doom 3: doom3
+      Resurrection of Evil: d3xp
+  doom_machine_spec:
+    group: SYSTEM
+    prompt: QUALITY PRESET
+    description: Applies on restart.
+    choices:
+      Auto (Default): auto
+      Low: '0'
+      Medium: '1'
+      High: '2'
+      Ultra: '3'
+  # Display
+  doom_resolution:
+    group: DISPLAY
+    prompt: INTERNAL RESOLUTION
+    description: Applies on restart.
+    choices:
+      640x480: 640x480
+      800x600: 800x600
+      1024x768: 1024x768
+      1280x720: 1280x720
+      1600x900: 1600x900
+      1920x1080: 1920x1080
+      2560x1440: 2560x1440
+      3840x2160: 3840x2160
+  doom_framerate:
+    group: DISPLAY
+    prompt: FRAMERATE
+    description: Auto matches the display refresh rate. Applies on restart.
+    choices:
+      Auto (Default): auto
+      50 fps: '50'
+      60 fps: '60'
+      72 fps: '72'
+      75 fps: '75'
+      90 fps: '90'
+      100 fps: '100'
+      120 fps: '120'
+      144 fps: '144'
+      165 fps: '165'
+      240 fps: '240'
+  doom_unlocked_framerate:
+    group: DISPLAY
+    prompt: UNLOCKED FRAMERATE MODE
+    description: Fixed lowers input lag but costs more CPU and disables multiplayer. Applies on restart.
+    choices:
+      Interpolation (Default): interpolation
+      Fixed: fixed
+  doom_shadow_smoothing:
+    group: DISPLAY
+    prompt: SMOOTH SHADOWS FROM MOVING LIGHTS
+    choices:
+      'Off (Default)': disabled
+      'On': enabled
+  doom_static_shadows:
+    group: DISPLAY
+    prompt: STATIC WORLD SHADOWS
+    choices:
+      'On (Default)': enabled
+      'Off': disabled
+  # Audio
+  doom_sound_samplerate:
+    group: AUDIO
+    prompt: SOUND SAMPLERATE
+    description: Applies on restart.
+    choices:
+      Auto (Default): auto
+      32 kHz: '32000'
+      44.1 kHz: '44100'
+      48 kHz: '48000'
+      96 kHz: '96000'
+  # Controls
+  doom_invert_y_axis:
+    group: CONTROLS
+    prompt: INVERT Y AXIS
+    choices:
+      'On (Default)': enabled
+      'Off': disabled
+file_extensions:
+  - d3
+systems:
+  - doom3

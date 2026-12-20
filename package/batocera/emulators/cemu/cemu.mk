@@ -3,8 +3,8 @@
 # cemu
 #
 ################################################################################
-# Version: Commits on Dec 04, 2026
-CEMU_VERSION = fa7a265e0370d7d740917b1b5a23bae7978133c4
+# Version: Commits on Dec 17, 2026
+CEMU_VERSION = 2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13
 CEMU_SITE = https://github.com/cemu-project/Cemu.git
 CEMU_SITE_METHOD = git
 CEMU_GIT_SUBMODULES = YES
@@ -55,13 +55,13 @@ endif
 CEMU_BINARY = Cemu_$(call LOWERCASE,$(CMAKE_TARGET_BUILD_TYPE))
 
 define CEMU_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/bin/$(CEMU_BINARY) $(TARGET_DIR)/usr/bin/cemu/cemu
-	$(INSTALL) -m 0755 -D $(CEMU_PKGDIR)/get-audio-device $(TARGET_DIR)/usr/bin/cemu/get-audio-device
+	$(INSTALL) -D -m 0755 $(@D)/bin/$(CEMU_BINARY) $(TARGET_DIR)/usr/bin/cemu/cemu
+	$(INSTALL) -D -m 0755 $(CEMU_PKGDIR)/get-audio-device $(TARGET_DIR)/usr/bin/cemu/get-audio-device
 	# game profiles, shared fonts and translations are read from <prefix>/share/Cemu
-	mkdir -p $(TARGET_DIR)/usr/share/Cemu
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/Cemu
 	cp -pr $(@D)/bin/gameProfiles $(@D)/bin/resources $(TARGET_DIR)/usr/share/Cemu/
 	# placeholder keys.txt, see 002-fix-keys-path.patch
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/cemu
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/cemu
 	touch $(TARGET_DIR)/usr/share/batocera/datainit/bios/cemu/keys.txt
 endef
 

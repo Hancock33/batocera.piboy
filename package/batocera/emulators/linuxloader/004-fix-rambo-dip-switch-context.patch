@@ -8,7 +8,7 @@ variable the game's own amDipsw functions read.
 
 --- a/src/loader/patching/patch.c
 +++ b/src/loader/patching/patch.c
-@@ -2606,7 +2606,7 @@
+@@ -2735,7 +2735,7 @@ int initPatch()
              // patchMemoryFromString(0x080e3f79, "01");
              patchMemoryFromString(0x080e3e2e, "EB");
              // Fixes

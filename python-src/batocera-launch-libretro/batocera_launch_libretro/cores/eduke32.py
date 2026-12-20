@@ -20,17 +20,32 @@
 
 from __future__ import annotations
 
+import shlex
 from typing import TYPE_CHECKING
 
-from batocera_common.dataclasses import cached_dataclass
+from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_launch import BatoceraException
 from batocera_launch_libretro import RACore
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from batocera_launch import LibretroConfig
 
 
 @cached_dataclass
 class Eduke32(RACore):
+    @cached_property
+    def rom_argument(self) -> str | Path | None:
+        # .eduke32 files hold eduke32 arguments. The core takes one file, so it loads the -gamegrp group only.
+        rom = self.config.rom
+        tokens = shlex.split(rom.read_text(encoding='utf-8'))
+        for index, token in enumerate(tokens[:-1]):
+            if token.lower() == '-gamegrp':
+                return rom.parent / tokens[index + 1]
+
+        raise BatoceraException(f'{rom.name} has no -gamegrp file.')
+
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # Display
         core_options.set_from_config('eduke32_resolution', default='1920x1080')

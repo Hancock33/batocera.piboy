@@ -1,8 +1,8 @@
 diff --git a/externals/nx_tzdb/CMakeLists.txt b/externals/nx_tzdb/CMakeLists.txt
-index efb3e2b058..b9f3ee138c 100644
+index ca2b16d..1fc8806 100644
 --- a/externals/nx_tzdb/CMakeLists.txt
 +++ b/externals/nx_tzdb/CMakeLists.txt
-@@ -14,7 +14,7 @@ find_program(GIT git)
+@@ -12,7 +12,7 @@ find_program(GIT git)
  find_program(GNU_MAKE make)
  find_program(DATE_PROG date)
  

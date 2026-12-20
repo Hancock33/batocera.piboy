@@ -20,7 +20,7 @@ LIBRETRO_CAP32_PLATFORM = rpi5
 else ifeq ($(BR2_cortex_a35)$(BR2_cortex_a53)$(BR2_arm),yy)
 LIBRETRO_CAP32_PLATFORM = armv neon
 else
-LIBRETRO_CAP32_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_CAP32_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_CAP32_BUILD_CMDS
@@ -30,7 +30,7 @@ define LIBRETRO_CAP32_BUILD_CMDS
 endef
 
 define LIBRETRO_CAP32_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/evmapy
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/evmapy
 	$(INSTALL) -D $(@D)/cap32_libretro.so $(TARGET_DIR)/usr/lib/libretro/cap32_libretro.so
 	cp -f $(LIBRETRO_CAP32_PKGDIR)/amstradcpc.keys $(TARGET_DIR)/usr/share/evmapy/
 endef

@@ -40,7 +40,7 @@ do_help() {
     echo
     echo "batocera-upgrade-torrent --add-from-http" >&2
     echo "    [--board board_name]" >&2
-    echo "    download last stable version of boot.tar.xz via http server and share it via torrent (usefull when there is no seed)" >&2
+    echo "    download last stable version of boot.tar.xz via http server and share it via torrent (useful when there is no seed)" >&2
     echo "batocera-upgrade-torrent --add-from-torrent" >&2
     echo "    [--board board_name]" >&2
     echo "    download last stable version of boot.tar.xz.torrent and share it via torrent" >&2
@@ -496,8 +496,8 @@ do
 done
 
 case "${ACTION}" in
-    # initialize the host as a seed after a http download (required when there is no seeder)
-    # always add the lastest version whatever is installed locally
+    # initialise the host as a seed after a http download (required when there is no seeder)
+    # always add the latest version whatever is installed locally
     "--add-from-http")
 	check_space || exit 1
 	check_www 0 || exit 1

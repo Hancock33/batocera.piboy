@@ -3,8 +3,8 @@
 # libretro-supermodel
 #
 ################################################################################
-# Version: Commits on Nov 20, 2026
-LIBRETRO_SUPERMODEL_VERSION = 9b4aece23e968207b69dd662c0e5b7d2dbce39a9
+# Version: Commits on Dec 20, 2026
+LIBRETRO_SUPERMODEL_VERSION = 922972d07e13958327856abcb9f3c33200d1d676
 LIBRETRO_SUPERMODEL_SITE = $(call github,libretro,Libretro-Supermodel,$(LIBRETRO_SUPERMODEL_VERSION))
 LIBRETRO_SUPERMODEL_LICENSE = GPL-3.0
 LIBRETRO_SUPERMODEL_EMULATOR_INFO = supermodel.libretro.core.yml
@@ -16,7 +16,7 @@ LIBRETRO_SUPERMODEL_PLATFORM = rpi5
 else ifeq ($(BR2_x86_64),y)
 LIBRETRO_SUPERMODEL_PLATFORM = unix
 else
-LIBRETRO_SUPERMODEL_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_SUPERMODEL_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_SUPERMODEL_BUILD_CMDS
@@ -27,10 +27,10 @@ define LIBRETRO_SUPERMODEL_BUILD_CMDS
 endef
 
 define LIBRETRO_SUPERMODEL_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/supermodel/Config
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/supermodel/Config
 	$(INSTALL) -D $(@D)/supermodel_libretro*.so $(TARGET_DIR)/usr/lib/libretro/supermodel_libretro.so
 	$(INSTALL) -D $(@D)/supermodel_libretro.info $(TARGET_DIR)/usr/share/libretro/info/supermodel_libretro.info
-	cp -avr $(@D)/Config/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/supermodel/Config
+	cp -a $(@D)/Config/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/supermodel/Config
 endef
 
 $(eval $(generic-package))

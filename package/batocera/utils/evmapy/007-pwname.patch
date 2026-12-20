@@ -25,10 +25,10 @@ index 201193e..e403823 100644
      except TimeoutError:
          exit("Timeout waiting for a response from %s" % info['name'])
 diff --git a/evmapy/multiplexer.py b/evmapy/multiplexer.py
-index c0e0153..991cb01 100644
+index 33c5669..eae53b4 100644
 --- a/evmapy/multiplexer.py
 +++ b/evmapy/multiplexer.py
-@@ -470,7 +470,7 @@ class Multiplexer(object):
+@@ -82,7 +82,7 @@ class Multiplexer(object):
          try:
              signal.signal(signal.SIGHUP, signal.SIG_IGN)
              info = evmapy.util.get_app_info()

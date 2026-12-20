@@ -33,7 +33,7 @@ if TYPE_CHECKING:
 class MednafenWswan(RACore):
     @cached_property
     def _wswan_orientation(self) -> str:
-        # If set manually, proritize that.
+        # If set manually, prioritise that.
         # Otherwise, set to portrait for games listed as 90 degrees, manual (default) if not.
         if (rotate_display := self.config.get('wswan_rotate_display')) is not None:
             return rotate_display

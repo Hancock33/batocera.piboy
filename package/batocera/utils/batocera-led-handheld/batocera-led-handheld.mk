@@ -3,7 +3,7 @@
 # batocera-led-handheld
 #
 ################################################################################
-
+# Version: Commits on Jul 06, 2026
 BATOCERA_LED_HANDHELD_VERSION = 1.1
 BATOCERA_LED_HANDHELD_SOURCE =
 BATOCERA_LED_HANDHELD_LICENSE = LGPL

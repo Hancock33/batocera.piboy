@@ -5,7 +5,7 @@ config BR2_PACKAGE_LIBVNI
 	help
 	  A simple platform-independent conversion to C++
 	  of the VNI converter of LibDmd which written in C#,
-	  keeping the same license GPLv2. LibDmd is part of
+	  keeping the same licence GPLv2. LibDmd is part of
 	  DMD Extensions.
 
 	  https://github.com/PPUC/libvni

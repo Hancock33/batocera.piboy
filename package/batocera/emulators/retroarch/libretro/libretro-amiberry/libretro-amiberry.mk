@@ -3,8 +3,8 @@
 # libretro-amiberry
 #
 ################################################################################
-# Version: Commits on Oct 27, 2026
-LIBRETRO_AMIBERRY_VERSION = v8.5.0
+# Version: Commits on Dec 18, 2026
+LIBRETRO_AMIBERRY_VERSION = v8.6.0
 LIBRETRO_AMIBERRY_SITE = https://github.com/BlitterStudio/amiberry.git
 LIBRETRO_AMIBERRY_SITE_METHOD = git
 LIBRETRO_AMIBERRY_GIT_SUBMODULES = YES
@@ -35,9 +35,9 @@ define LIBRETRO_AMIBERRY_INSTALL_TARGET_CMDS
 
 	# run-time files
 	rm -rf $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot
-	mkdir -p $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/save-data
+	$(INSTALL) -d $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/save-data
 	cp -r $(@D)/whdboot/game-data $(@D)/whdboot/save-data $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/
-	unzip -q -o $(@D)/whdboot/boot-data.zip -d $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/save-data
+	$(UNZIP) -o $(@D)/whdboot/boot-data.zip -d $(LIBRETRO_AMIBERRY_BIOS_DIR)/whdboot/save-data
 endef
 
 $(eval $(generic-package))

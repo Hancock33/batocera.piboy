@@ -11,16 +11,16 @@ PROTOTYPE_DEPENDENCIES = sdl2 sdl2_mixer
 PROTOTYPE_EMULATOR_INFO = prototype.emulator.yml
 
 define PROTOTYPE_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/prototype
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/prototype
 	$(INSTALL) -m 0755 $(@D)/prototype $(TARGET_DIR)/usr/bin/prototype
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/prototype
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/prototype
 	touch $(TARGET_DIR)/usr/share/emulationstation/ports/prototype/Prototype.game
 	cp -a  $(PROTOTYPE_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/prototype
 	# game data
-	cp -av $(@D)/Data $(TARGET_DIR)/usr/share/prototype
+	cp -a $(@D)/Data $(TARGET_DIR)/usr/share/prototype
 	# evmap config
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(PROTOTYPE_PKGDIR)/prototype.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(PROTOTYPE_PKGDIR)/prototype.keys
 endef
 
 $(eval $(cmake-package))

@@ -812,10 +812,10 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
                 # Second Frame Limit can be any float/integer. 0 = disabled.
                 'Frame limit': frame_limit,
                 'Second Frame Limit': second_frame_limit,
-                # Write Color Buffers
+                # Write Colour Buffers
                 'Write Color Buffers': self.config.get_bool('rpcs3_colorbuffers')
                 or self.arcade_game_title == 'Deadstorm Pirates Special Edition',
-                # Read Color Buffers
+                # Read Colour Buffers
                 'Read Color Buffers': self.config.get_bool('rpcs3_read_colorbuffers'),
                 # Disable Vertex Cache
                 'Disable Vertex Cache': self.config.get_bool('rpcs3_vertexcache'),

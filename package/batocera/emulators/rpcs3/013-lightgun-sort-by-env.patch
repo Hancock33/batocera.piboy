@@ -1,5 +1,5 @@
 diff --git a/rpcs3/Emu/Io/evdev_gun_handler.cpp b/rpcs3/Emu/Io/evdev_gun_handler.cpp
-index c6b8aa5..54f4641 100644
+index c6b8aa5a6..54f464191 100644
 --- a/rpcs3/Emu/Io/evdev_gun_handler.cpp
 +++ b/rpcs3/Emu/Io/evdev_gun_handler.cpp
 @@ -364,6 +364,8 @@ bool evdev_gun_handler::init()
@@ -59,7 +59,7 @@ index c6b8aa5..54f4641 100644
 +
  #endif
 diff --git a/rpcs3/Emu/Io/evdev_gun_handler.h b/rpcs3/Emu/Io/evdev_gun_handler.h
-index 7d173a1..5a75744 100644
+index 7d173a10e..5a757447b 100644
 --- a/rpcs3/Emu/Io/evdev_gun_handler.h
 +++ b/rpcs3/Emu/Io/evdev_gun_handler.h
 @@ -6,6 +6,8 @@

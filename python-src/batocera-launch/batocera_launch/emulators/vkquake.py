@@ -25,6 +25,8 @@ from typing import TYPE_CHECKING
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import Command, Emulator, HotkeysContext
 
+_MISSION_PACKS = {'hipnotic', 'rogue'}
+
 if TYPE_CHECKING:
     from pathlib import Path
 
@@ -44,12 +46,29 @@ class VKQuake(Emulator):
     def in_game_ratio(self) -> float:
         return 16 / 9 if self.resolution.width / self.resolution.height > ((16.0 / 9.0) - 0.1) else 4 / 3
 
+    @cached_property
+    def game_directory(self) -> str:
+        # .quake files hold the game folder, e.g. hipnotic. Empty files fall back to the file name.
+        lines = self.rom.read_text(encoding='utf-8').splitlines() if self.rom.is_file() else []
+        directory = lines[0].strip().strip('/').lower() if lines else ''
+
+        if directory and '/' not in directory and directory not in {'.', '..'}:
+            return directory
+
+        name = self.rom.name.lower()
+        if 'scourge' in name:
+            return 'hipnotic'
+        if 'dissolution' in name:
+            return 'rogue'
+        return 'id1'
+
     async def configure(self) -> Command:
         args: list[str | Path] = ['/usr/bin/vkquake', '-basedir', '/userdata/roms/ports/quake1']
 
-        if 'scourge' in self.rom.name.lower():
-            args.append('-hipnotic')
-        if 'dissolution' in self.rom.name.lower():
-            args.append('-rogue')
+        directory = self.game_directory
+        if directory in _MISSION_PACKS:
+            args.append(f'-{directory}')
+        elif directory != 'id1':
+            args.extend(['-game', directory])
 
         return Command(args, env={'SDL_JOYSTICK_HIDAPI': '0'})

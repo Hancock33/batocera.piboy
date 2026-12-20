@@ -1,6 +1,6 @@
 --- a/common/flatpak-run.c
 +++ b/common/flatpak-run.c
-@@ -2397,8 +2397,11 @@
+@@ -2388,8 +2388,11 @@ flatpak_run_setup_base_argv (FlatpakBwrap   *bwrap,
     *
     * If bwrap is setuid, then --disable-userns will not work, which
     * makes the seccomp filter security-critical.

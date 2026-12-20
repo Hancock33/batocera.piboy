@@ -14,9 +14,9 @@ DOSBOX_STAGING_EMULATOR_INFO = dosbox_staging.emulator.yml
 DOSBOX_STAGING_CMAKE_BACKEND = make
 
 DOSBOX_STAGING_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
-DOSBOX_STAGING_CONF_OPTS += -DUSE_SYSTEM_LIBS=ON
 DOSBOX_STAGING_CONF_OPTS += -DIS_PRESET_USED=ON
 DOSBOX_STAGING_CONF_OPTS += -DOPT_TESTS=OFF
+DOSBOX_STAGING_CONF_OPTS += -DUSE_SYSTEM_LIBS=ON
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
 DOSBOX_STAGING_DEPENDENCIES += libgl
@@ -27,7 +27,7 @@ endif
 
 define DOSBOX_STAGING_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/dosbox-staging $(TARGET_DIR)/usr/bin/dosbox-staging
-	mkdir -p $(TARGET_DIR)/usr/share/dosbox-staging
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/dosbox-staging
 	rsync -a --exclude='meson.build' --exclude='.git*' $(@D)/resources/ $(TARGET_DIR)/usr/share/dosbox-staging/
 endef
 

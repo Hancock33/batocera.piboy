@@ -72,8 +72,8 @@ endef
 IORTCW_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/rtcw/main
 
 define IORTCW_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/rtcw
-	mkdir -p $(TARGET_DIR)/usr/bin/rtcw/main
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/rtcw
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/rtcw/main
 	# Single player
 	$(INSTALL) -D $(@D)/SP/build/release-linux-$(IORTCW_ARCH)/iowolfsp.$(IORTCW_ARCH)	$(TARGET_DIR)/usr/bin/rtcw/iowolfsp
 	$(INSTALL) -D $(@D)/SP/build/release-linux-$(IORTCW_ARCH)/main/*.so 				$(TARGET_DIR)/usr/bin/rtcw/main/
@@ -88,11 +88,11 @@ endef
 
 # required to have fullscreen at 1st start
 define IORTCW_CONFIG_FILE
-	$(INSTALL) -m 0644 -D -t $(IORTCW_CONF_INIT) $(IORTCW_PKGDIR)/wolfconfig.cfg
+	$(INSTALL) -D -m 0644 -t $(IORTCW_CONF_INIT) $(IORTCW_PKGDIR)/wolfconfig.cfg
 endef
 
 define IORTCW_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(IORTCW_PKGDIR)/rtcw.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(IORTCW_PKGDIR)/rtcw.keys
 endef
 
 IORTCW_POST_INSTALL_TARGET_HOOKS += IORTCW_CONFIG_FILE

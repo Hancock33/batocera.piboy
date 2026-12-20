@@ -1,5 +1,6 @@
 config BR2_PACKAGE_LOGITECH_TRUEFORCE
 	bool "logitech-trueforce"
+
 	help
 	  Force feedback and TrueForce driver for the Logitech direct
 	  drive wheels (RS50, G PRO Racing Wheel for Xbox/PC and PS/PC).

@@ -1,5 +1,5 @@
 config BR2_PACKAGE_BATOCERA_BEZEL
-	bool "batocera bezel"
+	bool "batocera-bezel"
 
 	help
 	  Batocera bezel

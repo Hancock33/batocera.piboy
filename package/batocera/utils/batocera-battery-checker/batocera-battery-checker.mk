@@ -3,7 +3,7 @@
 # batocera-battery-checker
 #
 ################################################################################
-
+# Version: Commits on Apr 24, 2024
 BATOCERA_BATTERY_CHECKER_VERSION = 1.1
 BATOCERA_BATTERY_CHECKER_SOURCE =
 BATOCERA_BATTERY_CHECKER_LICENSE = GPL

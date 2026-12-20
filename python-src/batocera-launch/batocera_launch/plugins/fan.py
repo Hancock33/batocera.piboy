@@ -31,5 +31,5 @@ class FanPlugin(Plugin):
             set_fan_profile(profile)
 
     def stop(self, context: HookContext, /) -> None:
-        # also undoes a change from the control center during the game
+        # also undoes a change from the control centre during the game
         set_fan_profile(context.config.global_settings.get('fanprofile'))

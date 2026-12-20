@@ -3,9 +3,9 @@
 # pcsx2
 #
 ################################################################################
-# Version: Commits on Dec 11, 2026
-PCSX2_VERSION = v2.9.226
-PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
+# Version: Commits on Dec 20, 2026
+PCSX2_VERSION = v2.9.248
+PCSX2_HASH = 13d12a034773fcc2c7f2199766277cae900eda85
 PCSX2_SITE = https://github.com/pcsx2/pcsx2.git
 PCSX2_SITE_METHOD = git
 PCSX2_GIT_SUBMODULES = YES
@@ -17,7 +17,7 @@ PCSX2_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
 PCSX2_DEPENDENCIES += host-clang
 PCSX2_EMULATOR_INFO = pcsx2.emulator.yml
 
-PCSX2_HASH = cf68d519363259a07ac114a8aecb4bf9080fcd50
+PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
 PCSX2_SUPPORTS_IN_SOURCE_BUILD = NO
 
 PCSX2_GIT_TAG_HI = $(word 1,$(PCSX2_VERSION_PARTS))
@@ -71,8 +71,8 @@ endif
 
 # Fill in the version info upstream takes from git, RetroAchievements needs it
 define PCSX2_SET_BUILD_VERSION
-	sed -i \
-		-e 's|GIT_TAGGED_COMMIT|1|' \
+	$(SED) \
+		's|GIT_TAGGED_COMMIT|1|' \
 		-e 's|GIT_TAG_HI|$(PCSX2_GIT_TAG_HI)|' \
 		-e 's|GIT_TAG_MID|$(PCSX2_GIT_TAG_MID)|' \
 		-e 's|GIT_TAG_LO|$(PCSX2_GIT_TAG_LO)|' \
@@ -85,7 +85,7 @@ PCSX2_POST_PATCH_HOOKS += PCSX2_SET_BUILD_VERSION
 
 # Replace $<LINK_LIBRARY:WHOLE_ARCHIVE,...> with plain linker flags
 define PCSX2_FIX_WHOLE_ARCHIVE
-	find $(@D) -name "CMakeLists.txt" -exec sed -i 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
+	find $(@D) -name "CMakeLists.txt" -exec $(SED) 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
 endef
 PCSX2_PRE_CONFIGURE_HOOKS += PCSX2_FIX_WHOLE_ARCHIVE
 
@@ -101,7 +101,7 @@ endef
 # Game patches, shipped in the bios folder. -f makes a failed download fail the
 # build instead of saving the error page as patches.zip.
 define PCSX2_INSTALL_PATCHES
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
 	curl -fsSL --retry 3 -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip \
 		https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip
 endef

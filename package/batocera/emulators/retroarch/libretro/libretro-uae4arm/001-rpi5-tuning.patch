@@ -1,9 +1,9 @@
 diff --git a/Makefile.libretro b/Makefile.libretro
-index 4b0cdb66f3..12f9393242 100644
+index 3845ae6..d009655 100644
 --- a/Makefile.libretro
 +++ b/Makefile.libretro
-@@ -45,6 +45,19 @@ else ifneq (,$(findstring rpi4,$(platform)))
- 		USE_PICASSO96 = 1
+@@ -43,6 +43,19 @@ else ifneq (,$(findstring rpi4,$(platform)))
+ 		HAVE_NEON = 1
  	endif
  
 +	CFLAGS += -DFASTCOPPER_OFF $(PLATFORM_DEFINES)

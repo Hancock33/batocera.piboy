@@ -89,7 +89,7 @@ case $1 in
                 splash_stop
             ;;
             [0-90]*)
-                # Stop as long as setted. 90s max for video, 10s max for images
+                # Stop as long as set. 90s max for video, 10s max for images
                 sleeptimer=$(echo "$splash_setting" | grep -Eo [0-9] | tr -d "\n")
                 [ $picture -eq 1 -a $sleeptimer -gt 10 ] && sleeptimer=10
                 sleep $sleeptimer

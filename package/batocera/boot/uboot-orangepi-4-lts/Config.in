@@ -1,5 +1,5 @@
 config BR2_PACKAGE_UBOOT_ORANGEPI_4_LTS
-	bool "uboot files for OrangePi 4 LTS"
+	bool "uboot-orangepi-4-lts"
 
 	help
 	  uboot files for OrangePi 4 LTS

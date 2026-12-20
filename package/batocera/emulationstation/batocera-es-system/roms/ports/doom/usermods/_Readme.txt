@@ -8,4 +8,4 @@ PWAD=/userdata/roms/prboom/usermods/BrutalDoomPlatinumv2.0.pk3
 
 Note 1. You cannot run mods with the shareware or demo versions
 Note 2. The filepath is case sensitive.
-Note 3. PK3 files are only compatable with GZDOOM
+Note 3. PK3 files are only compatible with GZDOOM

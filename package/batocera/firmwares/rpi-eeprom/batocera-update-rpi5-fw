@@ -10,7 +10,7 @@ echo 'You are about to update the Raspberry Pi5 Firmware'
 echo 'This can be Dangerous and could potentially brick your'
 echo 'RPI if not done correctly'
 echo
-echo 'Please enusre your RPI is connected to AC power before'
+echo 'Please ensure your RPI is connected to AC power before'
 echo 'proceeding with the update process.'
 echo -e '---------------------Current Version--------------------'${GREEN}
 vcgencmd bootloader_version &&

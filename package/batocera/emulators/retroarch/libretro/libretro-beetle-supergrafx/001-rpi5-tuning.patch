@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index c20b8c2cb7..d30743f151 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -84,6 +84,8 @@ ifneq (,$(findstring unix,$(platform)))
+@@ -87,6 +87,8 @@ ifneq (,$(findstring unix,$(platform)))
           endif
        else ifneq (,$(findstring rpi4_64,$(platform)))
           FLAGS += -DARM -march=armv8-a+crc+simd -mtune=cortex-a72

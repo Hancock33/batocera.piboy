@@ -40,8 +40,10 @@ from batocera_launch import (
     SpecialDecorationsMixin,
     add_qr_code,
     add_tattoo_image,
+    configure_windows,
     create_gun_border_image,
     create_transparent_image,
+    find_screen,
     get_gl_info,
     get_image_size,
     pad_image,
@@ -178,7 +180,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             'reset': ['KEY_LEFTSHIFT', 'KEY_F10'],
             'translation': ['KEY_LEFTSHIFT', 'KEY_F9'],
         }
-        # the control center offers saving only where a save_state key is registered
+        # the control centre offers saving only where a save_state key is registered
         if self.lr_core.can_save_state:
             keys |= {
                 'save_state': ['KEY_LEFTSHIFT', 'KEY_F3'],
@@ -249,6 +251,14 @@ class Libretro(SpecialDecorationsMixin, Emulator):
 
     def precalibrate_guns(self) -> None:
         self.lr_core.precalibrate_guns()
+
+    async def configure_windows(self) -> None:
+        if self.lr_core.has_window_rules:
+            screens = await self.screens
+
+            await configure_windows(
+                f'libretro.{self.core}', find_screen(screens, 'primary'), find_screen(screens, 'secondary')
+            )
 
     async def configure(self) -> Command:
         game_shader: str | None = None
@@ -387,7 +397,12 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             # a link would work, but on fat32, we need to copy
             args.extend(['-e', state_slot])
 
-        return Command(args, {'XDG_CONFIG_HOME': CONFIGS}, stdin_pipe=RETROARCH_COMMANDS)
+        env: dict[str, str | Path] = {'XDG_CONFIG_HOME': CONFIGS, **self.lr_core.command_env}
+        if self.core == 'nuance':
+            # nuance extracts CHDs to a multi-GB ISO under TMPDIR; /tmp is RAM-backed
+            env['TMPDIR'] = '/userdata/system/.cache'
+
+        return Command(args, env, stdin_pipe=RETROARCH_COMMANDS)
 
     async def get_gfx_backend(self, game_shader: str | None = None) -> str:
         # Start with the selected option
@@ -692,7 +707,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
     async def set_config(self, custom_config: LibretroConfig, gfx_backend: str, shader_bezel: bool, /) -> None:
         # Basic configuration
 
-        # not aligned behavior on other emus
+        # not aligned behaviour on other emus
         custom_config.set('quit_press_twice', False)
 
         # this option messes everything up on Batocera if ever clicked
@@ -1373,7 +1388,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                         stretch=bezel_stretch,
                     )
                 except Exception as e:
-                    _logger.debug('Failed to create the adapated image: %s', e)
+                    _logger.debug('Failed to create the adapted image: %s', e)
                     return
 
             overlay_png_file = output_png_file  # replace by the new file (recreated or cached in /tmp)

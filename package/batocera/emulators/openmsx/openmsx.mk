@@ -21,7 +21,7 @@ OPENMSX_CONF_ENV += $(TARGET_CONFIGURE_OPTS) \
 				PREFIX="$(STAGING_DIR)" \
 				SYSROOT="$(STAGING_DIR)" \
 				PKG_CONFIG="$(STAGING_DIR)/usr/bin/pkg-config" \
-				PYTHON="$(HOST_DIR)/bin/python" \
+				PYTHON="$(HOST_DIR)/bin/python3" \
 				PATH="$(STAGING_DIR)/usr/bin:$(HOST_DIR)/bin:$(HOST_DIR)/sbin:$(PATH)" \
 				TCL_CONFIG="$(STAGING_DIR)/usr/lib" LD_FOR_BUILD="$(TARGET_CROSS)ld"
 
@@ -52,14 +52,14 @@ endif
 define OPENMSX_TCL_CONFIG_FIXUP
 	rm -rf $(TARGET_DIR)/usr/share/openmsx
 	cp $(STAGING_DIR)/usr/lib/tclConfig.sh $(STAGING_DIR)/usr/lib/tclConfig.sh.bak
-	sed -i "s@TCL_LIB_SPEC='-L/usr/lib -ltcl9.0'@TCL_LIB_SPEC='-L$(STAGING_DIR)/usr/lib -ltcl9.0'@" $(STAGING_DIR)/usr/lib/tclConfig.sh
-	sed -i "s@TCL_INCLUDE_SPEC='-I/usr/include'@TCL_INCLUDE_SPEC='-I$(STAGING_DIR)/usr/include'@" $(STAGING_DIR)/usr/lib/tclConfig.sh
+	$(SED) "s@TCL_LIB_SPEC='-L/usr/lib -ltcl9.0'@TCL_LIB_SPEC='-L$(STAGING_DIR)/usr/lib -ltcl9.0'@" $(STAGING_DIR)/usr/lib/tclConfig.sh
+	$(SED) "s@TCL_INCLUDE_SPEC='-I/usr/include'@TCL_INCLUDE_SPEC='-I$(STAGING_DIR)/usr/include'@" $(STAGING_DIR)/usr/lib/tclConfig.sh
 endef
 
 #change the appropriate directories & then compile & install.
 define OPENMSX_BUILD_CMDS
-	sed -i 's@SYMLINK_FOR_BINARY:=true@SYMLINK_FOR_BINARY:=false@' $(@D)/build/custom.mk
-	sed -i 's@INSTALL_BASE:=/opt/openMSX@INSTALL_BASE:=$(TARGET_DIR)/usr/share/openmsx@' $(@D)/build/custom.mk
+	$(SED) 's@SYMLINK_FOR_BINARY:=true@SYMLINK_FOR_BINARY:=false@' $(@D)/build/custom.mk
+	$(SED) 's@INSTALL_BASE:=/opt/openMSX@INSTALL_BASE:=$(TARGET_DIR)/usr/share/openmsx@' $(@D)/build/custom.mk
 	echo 'INSTALL_DOC_DIR:=$(TARGET_DIR)/usr/share/doc/openmsx' >> $(@D)/build/custom.mk
 	echo 'INSTALL_SHARE_DIR:=$(TARGET_DIR)/usr/share/openmsx' >> $(@D)/build/custom.mk
 	echo 'INSTALL_BINARY_DIR:=$(TARGET_DIR)/usr/bin' >> $(@D)/build/custom.mk
@@ -67,8 +67,8 @@ define OPENMSX_BUILD_CMDS
 endef
 
 define OPENMSX_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(OPENMSX_PKGDIR)/*.keys
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/openmsx $(OPENMSX_PKGDIR)/settings.xml
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENMSX_PKGDIR)/*.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/openmsx $(OPENMSX_PKGDIR)/settings.xml
 endef
 
 define OPENMSX_POST_INSTALL_CLEANUP

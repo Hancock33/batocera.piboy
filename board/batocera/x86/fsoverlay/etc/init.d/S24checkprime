@@ -59,7 +59,7 @@ case "$1" in
     # Check if there are two (or more) GPUs in the system
     gpu_count=$(lspci -nn | grep -E "(VGA|3D|Display controller)" | wc -l)
 
-    # Initialize state flags
+    # Initialise state flags
     nvidia_conditions_met=false
     amd_conditions_met=false
 

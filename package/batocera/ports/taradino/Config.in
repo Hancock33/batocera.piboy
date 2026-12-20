@@ -1,11 +1,12 @@
 config BR2_PACKAGE_TARADINO
 	bool "taradino"
 	depends on BR2_INSTALL_LIBSTDCPP
-	select BR2_PACKAGE_SDL2
-	select BR2_PACKAGE_SDL2_MIXER
+	select BR2_PACKAGE_FLUIDSYNTH
+	select BR2_PACKAGE_LIBSNDFILE
+	select BR2_PACKAGE_SDL3
 
 	help
 	  ROTT
-	  SDL2 port of Rise of the Triad.
+	  SDL3 port of Rise of the Triad.
 
 	  https://github.com/fabiangreffrath/taradino

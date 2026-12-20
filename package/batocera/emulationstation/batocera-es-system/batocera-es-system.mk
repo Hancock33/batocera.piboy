@@ -3,6 +3,7 @@
 # batocera-es-system
 #
 ################################################################################
+# Version: Commits on Dec 19, 2026
 
 BATOCERA_ES_SYSTEM_SOURCE =
 BATOCERA_ES_SYSTEM_LICENSE = LGPL-3.0+
@@ -19,6 +20,7 @@ HOST_BATOCERA_ES_SYSTEM_DEPENDENCIES = host-python-batocera-common
 
 $(eval $(call register,_shared.emulator.yml _global.emulator.yml lexaloffle.emulator.yml sh.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,tdp._shared.emulator.yml))
+$(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,cpucores._shared.emulator.yml cpucores._emulators.emulator.yml))
 $(eval $(call register-if-none-of,$(BATOCERA_ARCH),s905 bcm2835 bcm2836,hud._shared.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_CPU_BIG_LITTLE,cpucluster._shared.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_STELLA,stella.emulator.yml))
@@ -26,9 +28,9 @@ $(eval $(call register-if-kconfig,BR2_PACKAGE_KODI,kodi.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_RETROARCH,ffmpeg.libretro.core.yml))
 
 define BATOCERA_ES_SYSTEM_EXTRACT_CMDS
-	mkdir -p $(BATOCERA_ES_SYSTEM_DIR)/roms
+	$(INSTALL) -d $(BATOCERA_ES_SYSTEM_DIR)/roms
 
-	mkdir -p $(BATOCERA_ES_SYSTEM_DIR)/locales
+	$(INSTALL) -d $(BATOCERA_ES_SYSTEM_DIR)/locales
 	cp -pr $(BATOCERA_ES_SYSTEM_PKGDIR)/locales $(BATOCERA_ES_SYSTEM_DIR)
 endef
 
@@ -50,13 +52,13 @@ endef
 # This is defined as a macro so it can be reused in both build and update-locale-po-files
 define BATOCERA_ES_SYSTEM_BUILD_PO_FILES
 	# translations
-	mkdir -p $(2)
+	$(INSTALL) -d $(2)
 	(echo "$(1)/es_external_translations.h"; echo "$(1)/es_keys_translations.h") | \
 		xgettext --language=C --add-comments=TRANSLATION -f - -o \
 		$(2)/batocera-es-system.pot --no-location --keyword=_
 
 	# remove the pot creation date always changing
-	sed -i '/^"POT-Creation-Date: /d' $(2)/batocera-es-system.pot
+	$(SED) '/^"POT-Creation-Date: /d' $(2)/batocera-es-system.pot
 
 	# Merge translations and validate them
 	for PO in $(2)/*/batocera-es-system.po; do \
@@ -67,18 +69,18 @@ define BATOCERA_ES_SYSTEM_BUILD_PO_FILES
 endef
 
 define BATOCERA_ES_SYSTEM_INSTALL_STAGING_CMDS
-	$(INSTALL) -m 0644 -D $(@D)/es_external_translations.h $(STAGING_DIR)/usr/share/batocera-es-system/es_external_translations.h
-	$(INSTALL) -m 0644 -D $(@D)/es_keys_translations.h $(STAGING_DIR)/usr/share/batocera-es-system/es_keys_translations.h
+	$(INSTALL) -D -m 0644 $(@D)/es_external_translations.h $(STAGING_DIR)/usr/share/batocera-es-system/es_external_translations.h
+	$(INSTALL) -D -m 0644 $(@D)/es_keys_translations.h $(STAGING_DIR)/usr/share/batocera-es-system/es_keys_translations.h
 	cp -pr $(@D)/locales $(STAGING_DIR)/usr/share/batocera-es-system
 endef
 
 define BATOCERA_ES_SYSTEM_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D $(@D)/es_systems.cfg $(TARGET_DIR)/usr/share/emulationstation/es_systems.cfg
-	$(INSTALL) -m 0644 -D $(@D)/es_features.cfg $(TARGET_DIR)/usr/share/emulationstation/es_features.cfg
-	$(INSTALL) -m 0644 -D $(@D)/es_savestates.cfg $(TARGET_DIR)/usr/share/emulationstation/es_savestates.cfg
-	$(INSTALL) -m 0644 -D $(@D)/savestates.json $(TARGET_DIR)/usr/share/batocera/launch/savestates.json
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit
-	mkdir -p $(@D)/roms  # in case there is no rom
+	$(INSTALL) -D -m 0644 $(@D)/es_systems.cfg $(TARGET_DIR)/usr/share/emulationstation/es_systems.cfg
+	$(INSTALL) -D -m 0644 $(@D)/es_features.cfg $(TARGET_DIR)/usr/share/emulationstation/es_features.cfg
+	$(INSTALL) -D -m 0644 $(@D)/es_savestates.cfg $(TARGET_DIR)/usr/share/emulationstation/es_savestates.cfg
+	$(INSTALL) -D -m 0644 $(@D)/savestates.json $(TARGET_DIR)/usr/share/batocera/launch/savestates.json
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit
+	$(INSTALL) -d $(@D)/roms  # in case there is no rom
 	cp -pr $(@D)/roms $(TARGET_DIR)/usr/share/batocera/datainit/
 	cp -pr $(BATOCERA_ES_SYSTEM_PKGDIR)/bios $(TARGET_DIR)/usr/share/batocera/datainit/
 endef
@@ -88,10 +90,10 @@ define BATOCERA_ES_SYSTEM_EXTRAS
 	# create port folders
 	cp -pr $(BATOCERA_ES_SYSTEM_PKGDIR)/roms/ports $(TARGET_DIR)/usr/share/batocera/datainit/roms
 	# create saves dirs
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/saves/dreamcast/flycast
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/saves/sm64
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/saves/dreamcast/flycast
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/saves/sm64
 	# create configdirs
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/xash3d_fwgs
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/xash3d_fwgs
 endef
 
 BATOCERA_ES_SYSTEM_POST_INSTALL_TARGET_HOOKS += BATOCERA_ES_SYSTEM_EXTRAS

@@ -3,8 +3,8 @@
 # libretro-pc88
 #
 ################################################################################
-# Version: Commits on Nov 21, 2026
-LIBRETRO_PC88_VERSION = 94ff9bbd03090699749e2098bb0d1c281ac4ea06
+# Version: Commits on Dec 14, 2026
+LIBRETRO_PC88_VERSION = f1a4c794db12206c8b399e95b3a4285ca3a05443
 LIBRETRO_PC88_SITE = $(call github,libretro,quasi88-libretro,$(LIBRETRO_PC88_VERSION))
 LIBRETRO_PC88_LICENSE = BSD-3-Clause
 LIBRETRO_PC88_EMULATOR_INFO = quasi88.libretro.core.yml
@@ -18,7 +18,7 @@ LIBRETRO_PC88_PLATFORM = unix-rpi4
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
 LIBRETRO_PC88_PLATFORM = unix-rpi5
 else
-LIBRETRO_PC88_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_PC88_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_PC88_BUILD_CMDS
@@ -27,7 +27,7 @@ define LIBRETRO_PC88_BUILD_CMDS
 endef
 
 define LIBRETRO_PC88_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/quasi88
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/quasi88
 	$(INSTALL) -D $(@D)/quasi88_libretro.so $(TARGET_DIR)/usr/lib/libretro/quasi88_libretro.so
 endef
 

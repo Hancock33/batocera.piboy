@@ -9,8 +9,8 @@ UBOOT_MULTIBOARD_SOURCE = u-boot-$(UBOOT_MULTIBOARD_VERSION).tar.bz2
 UBOOT_MULTIBOARD_SITE = https://u-boot.osuosl.org
 UBOOT_MULTIBOARD_LICENSE = GPL-2.0+
 UBOOT_MULTIBOARD_LICENSE_FILES = Licenses/README
-UBOOT_MULTIBOARD_DEPENDENCIES = host-bison host-dtc host-flex host-gnutls host-openssl
-UBOOT_MULTIBOARD_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig host-util-linux
+UBOOT_MULTIBOARD_DEPENDENCIES = host-bison host-dtc host-flex host-gnutls host-openssl host-pkgconf
+UBOOT_MULTIBOARD_DEPENDENCIES += host-python-pyelftools host-python-setuptools host-swig host-util-linux
 
 UBOOT_MULTIBOARD_DL_SUBDIR = uboot
 UBOOT_MULTIBOARD_INSTALL_IMAGES = YES
@@ -23,11 +23,10 @@ UBOOT_MULTIBOARD_CONFIGS = $(call qstrip,$(BR2_PACKAGE_UBOOT_MULTIBOARD_CONFIGS)
 UBOOT_MULTIBOARD_BINARIES = $(call qstrip,$(BR2_PACKAGE_UBOOT_MULTIBOARD_BINARIES))
 UBOOT_MULTIBOARD_FRAGMENTS = $(UBOOT_MULTIBOARD_PKGDIR)/uboot.config.fragment
 
-UBOOT_MULTIBOARD_MAKE_OPTS = \
-	CROSS_COMPILE="$(TARGET_CROSS)" \
-	HOSTCC="$(HOSTCC)" \
-	HOSTCFLAGS="$(HOST_CFLAGS)" \
-	HOSTLDFLAGS="$(HOST_LDFLAGS)"
+UBOOT_MULTIBOARD_MAKE_OPTS = CROSS_COMPILE="$(TARGET_CROSS)"
+UBOOT_MULTIBOARD_MAKE_OPTS += HOSTCC="$(HOSTCC)"
+UBOOT_MULTIBOARD_MAKE_OPTS += HOSTCFLAGS="$(HOST_CFLAGS)"
+UBOOT_MULTIBOARD_MAKE_OPTS += HOSTLDFLAGS="$(HOST_LDFLAGS)"
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3288),y)
 UBOOT_MULTIBOARD_MAKE_OPTS += BL32=$(BINARIES_DIR)/bl32.elf
@@ -74,7 +73,7 @@ endef
 
 define UBOOT_MULTIBOARD_INSTALL_IMAGES_CMDS
 	$(foreach board,$(UBOOT_MULTIBOARD_CONFIGS),\
-		mkdir -p $(BINARIES_DIR)/uboot-multiboard/$(board)$(sep)\
+		$(INSTALL) -d $(BINARIES_DIR)/uboot-multiboard/$(board)$(sep)\
 		$(foreach bin,$(UBOOT_MULTIBOARD_BINARIES),\
 			cp -f $(@D)/build-$(board)/$(bin) \
 				$(BINARIES_DIR)/uboot-multiboard/$(board)/$(sep)))

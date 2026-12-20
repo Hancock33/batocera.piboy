@@ -20,7 +20,7 @@
 # Icon view-eslog.png created with icon.kitchen
 
 
-# user added logs to /userdata/system/user-logs.txt - use absolute pathes
+# user added logs to /userdata/system/user-logs.txt - use absolute paths
 # strings that contains # will be ignored
 i=/userdata/system/user-logs.txt
 [[ -e "$i" ]] && readarray -t LOGS < <(grep -v -E "^[[:space:]*]|[#]|^[[:space:]]*$" "$i")
@@ -55,7 +55,7 @@ done
 
 # else show tabs, left sided, close button or create support file
 yad --tab-pos=left --notebook \
-    --text-align=center --text="BATOCERA 1og Viewer\nOS ver. $(batocera-version)" \
+    --text-align=center --text="BATOCERA Log Viewer\nOS ver. $(batocera-version)" \
     --button="Create support file...":5 \
     --button="Close":0 \
     --key=$KEY "${TABS[@]}" &>/dev/null

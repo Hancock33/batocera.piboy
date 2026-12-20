@@ -3,7 +3,7 @@
 # kodi-audiodecoder-openmpt
 #
 ################################################################################
-# Version: Commits on Sep 27, 2026
+# Version: Commits on Sept 27, 2026
 KODI_AUDIODECODER_OPENMPT_VERSION = 22.0.4-Piers
 KODI_AUDIODECODER_OPENMPT_BRANCH = Piers
 KODI_AUDIODECODER_OPENMPT_SITE = $(call github,xbmc,audiodecoder.openmpt,$(KODI_AUDIODECODER_OPENMPT_VERSION))

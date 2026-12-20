@@ -3,8 +3,8 @@
 # armsx2
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-ARMSX2_VERSION = nightly-20261213
+# Version: Commits on Dec 20, 2026
+ARMSX2_VERSION = nightly-20261220
 ARMSX2_SITE = https://github.com/ARMSX2/ARMSX2.git
 ARMSX2_SITE_METHOD = git
 ARMSX2_GIT_SUBMODULES = YES
@@ -20,21 +20,19 @@ ARMSX2_EMULATOR_INFO = armsx2.emulator.yml
 ARMSX2_SUPPORTS_IN_SOURCE_BUILD = NO
 
 # Use clang for performance
-ARMSX2_CONF_OPTS += -DCMAKE_C_COMPILER=$(HOST_DIR)/bin/clang
-ARMSX2_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(HOST_DIR)/bin/clang++
-ARMSX2_CONF_OPTS += -DCMAKE_EXE_LINKER_FLAGS="-Wl,-O1,--as-needed -fuse-ld=mold -lm -lstdc++"
-ARMSX2_CONF_OPTS += -DCMAKE_C_FLAGS="$(TARGET_CFLAGS) -march=armv8-a -moutline-atomics"
-ARMSX2_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_CXXFLAGS) -march=armv8-a -moutline-atomics -Wno-c++11-narrowing -Wno-narrowing"
 ARMSX2_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
+ARMSX2_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(HOST_DIR)/bin/clang++
+ARMSX2_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_CXXFLAGS) -march=armv8-a -moutline-atomics -Wno-c++11-narrowing -Wno-narrowing"
+ARMSX2_CONF_OPTS += -DCMAKE_C_COMPILER=$(HOST_DIR)/bin/clang
+ARMSX2_CONF_OPTS += -DCMAKE_C_FLAGS="$(TARGET_CFLAGS) -march=armv8-a -moutline-atomics"
+ARMSX2_CONF_OPTS += -DCMAKE_EXE_LINKER_FLAGS="-Wl,-O1,--as-needed -fuse-ld=mold -lm -lstdc++"
+ARMSX2_CONF_OPTS += -DDISABLE_ADVANCE_SIMD=ON
 ARMSX2_CONF_OPTS += -DENABLE_TESTS=OFF
 ARMSX2_CONF_OPTS += -DUSE_SYSTEM_LIBS=AUTO
-ARMSX2_CONF_OPTS += -DDISABLE_ADVANCE_SIMD=ON
-ARMSX2_CONF_OPTS += -DHOST_PAGE_SIZE=4096
-ARMSX2_CONF_OPTS += -DHOST_CACHE_LINE_SIZE=64
 
 # below may not be needed for newer versions
 define ARMSX2_FIX_WHOLE_ARCHIVE
-	find $(@D) -name "CMakeLists.txt" -exec sed -i 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
+	find $(@D) -name "CMakeLists.txt" -exec $(SED) 's|.[<]LINK_LIBRARY:WHOLE_ARCHIVE,\([^>]*\)>|-Wl,--whole-archive \1 -Wl,--no-whole-archive|g' {} +
 endef
 ARMSX2_PRE_CONFIGURE_HOOKS += ARMSX2_FIX_WHOLE_ARCHIVE
 
@@ -63,7 +61,7 @@ ARMSX2_CONF_OPTS += -DUSE_VULKAN=OFF
 endif
 
 define ARMSX2_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D $(@D)/buildroot-build/bin/armsx2-qt $(TARGET_DIR)/usr/armsx2/bin/armsx2-qt
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/armsx2-qt $(TARGET_DIR)/usr/armsx2/bin/armsx2-qt
 	cp -pr  $(@D)/bin/resources $(TARGET_DIR)/usr/armsx2/bin/
 	cp -pr  $(@D)/buildroot-build/bin/translations $(TARGET_DIR)/usr/armsx2/bin/
 	# use our SDL config
@@ -72,7 +70,7 @@ endef
 
 # Download and copy PCSX2 patches.zip to BIOS folder (ARMSX2 shares the PS2 game database)
 define ARMSX2_PATCHES
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
 	$(HOST_DIR)/bin/curl -L \
 		https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip -o \
 		$(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip

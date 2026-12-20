@@ -28,9 +28,9 @@ endef
 
 # Ensure the matching BIOS gets installed for the emulator
 define X16EMU_BIOS
-	mkdir -p $(@D)/bios
-	cd $(@D)/bios && unzip -x -o $(DL_DIR)/$(X16EMU_DL_SUBDIR)/$(X16EMU_BIOS_SOURCE)
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/commanderx16 $(@D)/bios/rom.bin
+	$(INSTALL) -d $(@D)/bios
+	cd $(@D)/bios && $(UNZIP) -o $(DL_DIR)/$(X16EMU_DL_SUBDIR)/$(X16EMU_BIOS_SOURCE)
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/bios/commanderx16 $(@D)/bios/rom.bin
 endef
 
 X16EMU_POST_INSTALL_TARGET_HOOKS += X16EMU_BIOS

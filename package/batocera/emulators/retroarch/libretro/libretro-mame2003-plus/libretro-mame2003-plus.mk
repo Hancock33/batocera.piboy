@@ -3,8 +3,8 @@
 # libretro-mame2003-plus
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-LIBRETRO_MAME2003_PLUS_VERSION = 5c844d2af1915f44ea988efa12ddce434a8a38d6
+# Version: Commits on Dec 20, 2026
+LIBRETRO_MAME2003_PLUS_VERSION = d4b36973561f5b29092f53f4ee3a9232749fba2f
 LIBRETRO_MAME2003_PLUS_SITE = $(call github,libretro,mame2003-plus-libretro,$(LIBRETRO_MAME2003_PLUS_VERSION))
 LIBRETRO_MAME2003_PLUS_LICENSE = MAME
 LIBRETRO_MAME2003_PLUS_EMULATOR_INFO = mame078plus.libretro.core.yml
@@ -26,7 +26,7 @@ else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_H3)$(BR2_PACKAGE_BATOCERA_TARGET_RK3128
 LIBRETRO_MAME2003_PLUS_PLATFORM = rpi2
 LIBRETRO_MAME2003_PLUS_EXTRA_ARGS = HAS_CYCLONE=1 HAS_DRZ80=1
 else
-LIBRETRO_MAME2003_PLUS_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_MAME2003_PLUS_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_MAME2003_PLUS_BUILD_CMDS
@@ -41,7 +41,7 @@ define LIBRETRO_MAME2003_PLUS_INSTALL_TARGET_CMDS
 	# Bios
 	# Need to think of another way to use these files.
 	# They take up a lot of space on tmpfs.
-	mkdir -p $(TARGET_DIR)/usr/share/batocera/datainit/bios/mame2003-plus/samples
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/mame2003-plus/samples
 	find $(@D)/metadata -maxdepth 1 -iname "*.xml" -print0 | xargs -0 -I{} xz -9 {}
 	find $(@D)/metadata -maxdepth 1 -iname "*.xml" -print0 | xargs -0 -I{} rm {}
 	cp -r $(@D)/metadata/* $(TARGET_DIR)/usr/share/batocera/datainit/bios/mame2003-plus

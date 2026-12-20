@@ -12,7 +12,7 @@ VKD3D_PROTON_LICENSE_FILES = LICENSE
 VKD3D_PROTON_DEPENDENCIES = host-zstd
 
 define VKD3D_PROTON_EXTRACT_CMDS
-	mkdir -p $(@D)/target
+	$(INSTALL) -d $(@D)/target
 	cd $(@D)/target && $(HOST_DIR)/bin/zstd -cd $(DL_DIR)/$(VKD3D_PROTON_DL_SUBDIR)/$(VKD3D_PROTON_SOURCE) | tar xf -
 endef
 

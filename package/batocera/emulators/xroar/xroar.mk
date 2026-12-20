@@ -12,17 +12,17 @@ XROAR_DEPENDENCIES = alsa-lib libevdev libpng sdl2 sdl2_image zlib
 XROAR_EMULATOR_INFO = xroar.emulator.yml
 
 # supported systems
-XROAR_CONF_OPTS += --enable-dragon
 XROAR_CONF_OPTS += --enable-coco3
+XROAR_CONF_OPTS += --enable-dragon
 XROAR_CONF_OPTS += --enable-mc10
 # emu config options
-XROAR_CONF_OPTS += --without-gtk2
 XROAR_CONF_OPTS += --without-cocoa
-XROAR_CONF_OPTS += --without-oss
 XROAR_CONF_OPTS += --without-coreaudio
-XROAR_CONF_OPTS += --without-pulse
+XROAR_CONF_OPTS += --without-gtk2
 XROAR_CONF_OPTS += --without-gtk3
 XROAR_CONF_OPTS += --without-gtkgl
+XROAR_CONF_OPTS += --without-oss
+XROAR_CONF_OPTS += --without-pulse
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
 XROAR_DEPENDENCIES += xlib_libX11 xlib_libXext

@@ -20,14 +20,13 @@ MALI_G610_VER = g6p0
 MALI_G610_PLATFORM = gbm
 MALI_G610_MESA_HEADER_DIRS = KHR EGL GLES GLES2 GLES3
 MALI_G610_ROCKCHIP_HEADER_DIRS = GBM
-MALI_G610_CONF_OPTS += \
-	-Dwith-overlay=false \
-	-Dopencl-icd=false \
-	-Dkhr-header=true \
-	-Dgpu=$(MALI_G610_GPU) \
-	-Dversion=$(MALI_G610_VER) \
-	-Dplatform=$(subst $(eval) $(eval),-,$(MALI_G610_PLATFORM)) \
-	-Dwrappers=auto \
-	-Dhooks=true
+MALI_G610_CONF_OPTS += -Dgpu=$(MALI_G610_GPU)
+MALI_G610_CONF_OPTS += -Dhooks=true
+MALI_G610_CONF_OPTS += -Dkhr-header=true
+MALI_G610_CONF_OPTS += -Dopencl-icd=false
+MALI_G610_CONF_OPTS += -Dplatform=$(subst $(eval) $(eval),-,$(MALI_G610_PLATFORM))
+MALI_G610_CONF_OPTS += -Dversion=$(MALI_G610_VER)
+MALI_G610_CONF_OPTS += -Dwith-overlay=false
+MALI_G610_CONF_OPTS += -Dwrappers=auto
 
 $(eval $(meson-package))

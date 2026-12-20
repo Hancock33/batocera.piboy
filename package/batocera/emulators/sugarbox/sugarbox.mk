@@ -3,8 +3,8 @@
 # sugarbox
 #
 ################################################################################
-# Version: Commits on Dec 11, 2026
-SUGARBOX_VERSION = 29d47adf8ec08b071b87249ecf42fa6a8f01b8a7
+# Version: Commits on Dec 19, 2026
+SUGARBOX_VERSION = fef0e63975cd9a0502329b48fc50ad49b00ceff8
 SUGARBOX_SITE = https://github.com/Tom1975/SugarboxV2.git
 SUGARBOX_SITE_METHOD = git
 SUGARBOX_GIT_SUBMODULES = YES
@@ -17,8 +17,8 @@ endif
 
 SUGARBOX_SUPPORTS_IN_SOURCE_BUILD = NO
 
-SUGARBOX_CONF_OPTS += -DBUILD_SHARED_LIBS=FALSE
 SUGARBOX_CONF_OPTS += -DALSOFT_UPDATE_BUILD_VERSION=OFF
+SUGARBOX_CONF_OPTS += -DBUILD_SHARED_LIBS=FALSE
 SUGARBOX_CONF_OPTS += -DCMAKE_INSTALL_PREFIX="/usr/bin/sugarbox/"
 
 SUGARBOX_CONF_ENV += LDFLAGS=-lpthread

@@ -9,10 +9,10 @@ state rather than the wx frame's, which may not have switched yet.
  1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/src/xenia/ui/window_wx.cc b/src/xenia/ui/window_wx.cc
-index d7a6874..4eac0c4 100644
+index 7a5a288..b1855a4 100644
 --- a/src/xenia/ui/window_wx.cc
 +++ b/src/xenia/ui/window_wx.cc
-@@ -419,6 +419,16 @@ void WxWindow::ApplyNewFullscreen() {
+@@ -433,6 +433,16 @@ void WxWindow::ApplyNewFullscreen() {
    if (fullscreen && !frame_->IsFullScreen()) {
      SaveGeometryToConfig();
    }
@@ -29,7 +29,7 @@ index d7a6874..4eac0c4 100644
    frame_->ShowFullScreen(fullscreen);
    if (content_visibility_callback_) {
      content_visibility_callback_();
-@@ -433,7 +443,7 @@ void WxWindow::EnsureInitialRenderSurfaceSize() {
+@@ -447,7 +457,7 @@ void WxWindow::EnsureInitialRenderSurfaceSize() {
    if (!frame_ || !render_panel_) {
      return;
    }

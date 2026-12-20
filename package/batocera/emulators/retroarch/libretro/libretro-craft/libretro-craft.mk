@@ -27,7 +27,7 @@ LIBRETRO_CRAFT_PLATFORM = rpi4
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
 LIBRETRO_CRAFT_PLATFORM = rpi5
 else
-LIBRETRO_CRAFT_PLATFORM = $(LIBRETRO_PLATFORM)
+LIBRETRO_CRAFT_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 ifeq ($(BR2_arm),y)
@@ -43,7 +43,7 @@ endef
 define LIBRETRO_CRAFT_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/craft_libretro.so $(TARGET_DIR)/usr/lib/libretro/craft_libretro.so
 	# install media
-	mkdir -p $(TARGET_DIR)/usr/share/emulationstation/ports/craft
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/craft
 	cp -a  $(LIBRETRO_CRAFT_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/craft/
 endef
 

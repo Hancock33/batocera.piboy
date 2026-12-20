@@ -1,0 +1,303 @@
+libretro: decode FLAC sounds and music via libFLAC
+
+HD music packs such as wolf3d_hdmus_3do.pk3 ship FLAC tracks, which the
+core skipped because it only decoded Ogg Vorbis. Built with HAVE_FLAC=1.
+
+diff --git a/src/libretro/Makefile.common b/src/libretro/Makefile.common
+index ffab604..50c2365 100644
+--- a/src/libretro/Makefile.common
++++ b/src/libretro/Makefile.common
+@@ -192,6 +192,12 @@ SOURCES_C +=
+ SOURCES_C += \
+ 	$(CORE_DIR)/src/libretro/id_sd_ogg.c \
+ 	$(CORE_DIR)/src/libretro/libretro-common/formats/vorbis/rvorbis.c
++# Optional FLAC decoder for FLAC sound effects and music tracks (e.g. HD
++# music packs), using the system libFLAC.
++ifeq ($(HAVE_FLAC), 1)
++COMMON_CFLAGS += -DHAVE_FLAC
++LIBS += -lFLAC
++endif
+ # ecwolf.pk3 base data, embedded so the core carries it internally.
+ SOURCES_C += $(CORE_DIR)/src/libretro/ecwolf_pk3_data.c
+ SOURCES_CXX +=
+diff --git a/src/libretro/id_sd.cpp b/src/libretro/id_sd.cpp
+index cd4ff40..e94dd8b 100644
+--- a/src/libretro/id_sd.cpp
++++ b/src/libretro/id_sd.cpp
+@@ -714,15 +714,15 @@ void Mix_Chunk_Digital::loadSound() {
+ 		return;
+ 	}
+ 
+-	// Ogg Vorbis (e.g. high-quality replacement sounds shipped in PK3s).
++	// Ogg Vorbis or FLAC (e.g. high-quality replacement sounds shipped in PK3s).
+ 	// Decode the whole stream to mono 16-bit PCM up front; the generic
+ 	// resampler in MixSamples converts the native rate to the output rate.
+-	if (OggIsOgg((const uint8_t *)mem, size)) {
++	if (CompressedIsSupported((const uint8_t *)mem, size)) {
+ 		int ogg_rate = 0, ogg_samples = 0;
+-		int16_t *pcm = OggDecodeToMonoPCM((const uint8_t *)mem, size,
++		int16_t *pcm = CompressedDecodeToMonoPCM((const uint8_t *)mem, size,
+ 						  synthesisRate, &ogg_rate, &ogg_samples);
+ 		if (pcm == NULL) {
+-			printf ("Failed to decode Ogg Vorbis sound\n");
++			printf ("Failed to decode Ogg Vorbis/FLAC sound\n");
+ 			sample_count = 0;
+ 			isValid = false;
+ 			isMetadataLoaded = true;
+@@ -784,9 +784,9 @@ Mix_Chunk_Speaker::Mix_Chunk_Speaker(const uint8_t *dataRaw)
+ 		states[i].sign = sign;
+ 
+ 		pcPhaseTick += samplesPerSoundTick;
+-		// pcPhaseLength is 0 until the first nonzero data byte (and during
+-		// any zero-byte stretch): the speaker's timer gate is off, no phase
+-		// runs. Dividing by it crashed on every PC-speaker sound with a
++		// pcPhaseLength is 0 until the first nonzero data byte (and during
++		// any zero-byte stretch): the speaker's timer gate is off, no phase
++		// runs. Dividing by it crashed on every PC-speaker sound with a
+ 		// silent lead-in the moment speaker priority was actually used.
+ 		if (pcPhaseLength) {
+ 			if ((pcPhaseTick / pcPhaseLength) & 1)
+diff --git a/src/libretro/id_sd_adlib.cpp b/src/libretro/id_sd_adlib.cpp
+index 50fa569..1bbe53b 100644
+--- a/src/libretro/id_sd_adlib.cpp
++++ b/src/libretro/id_sd_adlib.cpp
+@@ -333,12 +333,12 @@ Mix_Chunk_IMF::~Mix_Chunk_IMF()
+ 
+ Mix_Chunk *SynthesizeAdlibIMFOrN3D(const uint8_t *dataRaw, size_t size)
+ {
+-	// Ogg Vorbis music track (e.g. a high-quality replacement for the IMF
++	// Ogg Vorbis or FLAC music track (e.g. a high-quality replacement for the IMF
+ 	// tune). Decode to mono 16-bit PCM and play it as a looping digital
+ 	// chunk; MixSamples resamples the native rate to the output rate.
+-	if (OggIsOgg(dataRaw, size)) {
++	if (CompressedIsSupported(dataRaw, size)) {
+ 		int ogg_rate = 0, ogg_samples = 0;
+-		int16_t *pcm = OggDecodeToMonoPCM(dataRaw, size,
++		int16_t *pcm = CompressedDecodeToMonoPCM(dataRaw, size,
+ 						  synthesisRate, &ogg_rate, &ogg_samples);
+ 		if (pcm != NULL)
+ 			return new Mix_Chunk_Digital(ogg_rate, pcm, ogg_samples,
+diff --git a/src/libretro/id_sd_ogg.c b/src/libretro/id_sd_ogg.c
+index e654c6a..4c927ac 100644
+--- a/src/libretro/id_sd_ogg.c
++++ b/src/libretro/id_sd_ogg.c
+@@ -173,3 +173,191 @@ int16_t *OggDecodeToMonoPCM(const uint8_t *mem, size_t size, int target_rate,
+ 		*out_samples = frames;
+ 	return mono;
+ }
++
++/* ---- FLAC --------------------------------------------------------------- */
++
++#ifdef HAVE_FLAC
++#include <FLAC/stream_decoder.h>
++
++typedef struct {
++	const uint8_t *mem;
++	size_t         size;
++	size_t         pos;
++	int16_t       *mono;
++	int            cap;
++	int            frames;
++	int            rate;
++	int            failed;
++} flac_ctx;
++
++static FLAC__StreamDecoderReadStatus flac_read(const FLAC__StreamDecoder *dec,
++	FLAC__byte buffer[], size_t *bytes, void *data)
++{
++	flac_ctx *ctx = (flac_ctx *)data;
++	size_t left = ctx->size - ctx->pos;
++	(void)dec;
++	if (left == 0) {
++		*bytes = 0;
++		return FLAC__STREAM_DECODER_READ_STATUS_END_OF_STREAM;
++	}
++	if (*bytes > left)
++		*bytes = left;
++	memcpy(buffer, ctx->mem + ctx->pos, *bytes);
++	ctx->pos += *bytes;
++	return FLAC__STREAM_DECODER_READ_STATUS_CONTINUE;
++}
++
++static FLAC__StreamDecoderWriteStatus flac_write(const FLAC__StreamDecoder *dec,
++	const FLAC__Frame *frame, const FLAC__int32 *const buffer[], void *data)
++{
++	flac_ctx *ctx = (flac_ctx *)data;
++	unsigned channels = frame->header.channels;
++	unsigned bps = frame->header.bits_per_sample;
++	unsigned n = frame->header.blocksize;
++	unsigned i, ch;
++	(void)dec;
++
++	if (channels < 1 || bps < 4 || bps > 32) {
++		ctx->failed = 1;
++		return FLAC__STREAM_DECODER_WRITE_STATUS_ABORT;
++	}
++	if (ctx->rate == 0)
++		ctx->rate = (int)frame->header.sample_rate;
++
++	if (ctx->frames + (int)n > ctx->cap) {
++		int new_cap = ctx->cap ? ctx->cap : OGG_GROW_FRAMES;
++		int16_t *tmp;
++		while (ctx->frames + (int)n > new_cap) {
++			if (new_cap > 0x3fffffff) {
++				ctx->failed = 1;
++				return FLAC__STREAM_DECODER_WRITE_STATUS_ABORT;
++			}
++			new_cap *= 2;
++		}
++		tmp = (int16_t *)realloc(ctx->mono, (size_t)new_cap * sizeof(int16_t));
++		if (tmp == NULL) {
++			ctx->failed = 1;
++			return FLAC__STREAM_DECODER_WRITE_STATUS_ABORT;
++		}
++		ctx->mono = tmp;
++		ctx->cap = new_cap;
++	}
++
++	/* Downmix to mono by averaging and scale to 16 bits. */
++	for (i = 0; i < n; i++) {
++		long long acc = 0;
++		long long s;
++		for (ch = 0; ch < channels; ch++)
++			acc += buffer[ch][i];
++		s = acc / (long long)channels;
++		if (bps > 16)
++			s >>= (bps - 16);
++		else if (bps < 16)
++			s <<= (16 - bps);
++		if (s > 32767)
++			s = 32767;
++		else if (s < -32768)
++			s = -32768;
++		ctx->mono[ctx->frames + i] = (int16_t)s;
++	}
++	ctx->frames += (int)n;
++	return FLAC__STREAM_DECODER_WRITE_STATUS_CONTINUE;
++}
++
++static void flac_error(const FLAC__StreamDecoder *dec,
++	FLAC__StreamDecoderErrorStatus status, void *data)
++{
++	/* Lost sync / bad frames: libFLAC skips ahead itself, so keep going. */
++	(void)dec;
++	(void)status;
++	(void)data;
++}
++
++int FlacIsFlac(const uint8_t *mem, size_t size)
++{
++	return mem != NULL && size >= 4 && memcmp(mem, "fLaC", 4) == 0;
++}
++
++int16_t *FlacDecodeToMonoPCM(const uint8_t *mem, size_t size, int target_rate,
++                             int *out_rate, int *out_samples)
++{
++	FLAC__StreamDecoder *dec;
++	flac_ctx ctx;
++	int frames;
++	int16_t *mono;
++
++	if (!FlacIsFlac(mem, size) || target_rate <= 0)
++		return NULL;
++
++	memset(&ctx, 0, sizeof(ctx));
++	ctx.mem  = mem;
++	ctx.size = size;
++
++	dec = FLAC__stream_decoder_new();
++	if (dec == NULL)
++		return NULL;
++
++	if (FLAC__stream_decoder_init_stream(dec, flac_read, NULL, NULL, NULL,
++	                                     NULL, flac_write, NULL, flac_error,
++	                                     &ctx)
++	    != FLAC__STREAM_DECODER_INIT_STATUS_OK) {
++		FLAC__stream_decoder_delete(dec);
++		return NULL;
++	}
++
++	FLAC__stream_decoder_process_until_end_of_stream(dec);
++	FLAC__stream_decoder_finish(dec);
++	FLAC__stream_decoder_delete(dec);
++
++	if (ctx.failed || ctx.mono == NULL || ctx.frames <= 0 || ctx.rate <= 0) {
++		free(ctx.mono);
++		return NULL;
++	}
++
++	frames = ctx.frames;
++	mono = resample_mono(ctx.mono, frames, ctx.rate, target_rate, &frames);
++	if (mono == NULL)
++		return NULL;
++
++	if (out_rate)
++		*out_rate = target_rate;
++	if (out_samples)
++		*out_samples = frames;
++	return mono;
++}
++#else
++int FlacIsFlac(const uint8_t *mem, size_t size)
++{
++	(void)mem;
++	(void)size;
++	return 0;
++}
++
++int16_t *FlacDecodeToMonoPCM(const uint8_t *mem, size_t size, int target_rate,
++                             int *out_rate, int *out_samples)
++{
++	(void)mem;
++	(void)size;
++	(void)target_rate;
++	(void)out_rate;
++	(void)out_samples;
++	return NULL;
++}
++#endif
++
++/* ---- dispatch ----------------------------------------------------------- */
++
++int CompressedIsSupported(const uint8_t *mem, size_t size)
++{
++	return OggIsOgg(mem, size) || FlacIsFlac(mem, size);
++}
++
++int16_t *CompressedDecodeToMonoPCM(const uint8_t *mem, size_t size,
++                                   int target_rate, int *out_rate,
++                                   int *out_samples)
++{
++	if (FlacIsFlac(mem, size))
++		return FlacDecodeToMonoPCM(mem, size, target_rate, out_rate,
++		                           out_samples);
++	return OggDecodeToMonoPCM(mem, size, target_rate, out_rate, out_samples);
++}
+diff --git a/src/libretro/id_sd_ogg.h b/src/libretro/id_sd_ogg.h
+index f13d431..6a546d3 100644
+--- a/src/libretro/id_sd_ogg.h
++++ b/src/libretro/id_sd_ogg.h
+@@ -35,6 +35,23 @@ int OggIsOgg(const uint8_t *mem, size_t size);
+ int16_t *OggDecodeToMonoPCM(const uint8_t *mem, size_t size, int target_rate,
+                             int *out_rate, int *out_samples);
+ 
++/* Returns true if the buffer begins with the FLAC stream marker ("fLaC").
++ * Always false when the core is built without HAVE_FLAC. */
++int FlacIsFlac(const uint8_t *mem, size_t size);
++
++/* Same contract as OggDecodeToMonoPCM, for a native FLAC stream. */
++int16_t *FlacDecodeToMonoPCM(const uint8_t *mem, size_t size, int target_rate,
++                             int *out_rate, int *out_samples);
++
++/* True if the buffer is a compressed stream one of the decoders above can
++ * handle (Ogg Vorbis, or FLAC when built with HAVE_FLAC). */
++int CompressedIsSupported(const uint8_t *mem, size_t size);
++
++/* Dispatch to the matching decoder; same contract as OggDecodeToMonoPCM. */
++int16_t *CompressedDecodeToMonoPCM(const uint8_t *mem, size_t size,
++                                   int target_rate, int *out_rate,
++                                   int *out_samples);
++
+ #ifdef __cplusplus
+ }
+ #endif

@@ -12,7 +12,7 @@ SOUND_OPEN_FIRMWARE_LICENSE_FILES = LICENSE
 SOUND_OPEN_FIRMWARE_DEPENDENCIES = alllinuxfirmwares alsa-lib alsa-utils
 
 define SOUND_OPEN_FIRMWARE_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/lib/firmware/intel
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/intel
 	rsync -a --force $(@D)/sof* $(TARGET_DIR)/lib/firmware/intel/
 endef
 

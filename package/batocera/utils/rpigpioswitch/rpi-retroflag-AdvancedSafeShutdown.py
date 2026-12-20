@@ -27,10 +27,10 @@ def init_gpio():
                 )
             }
         )
-        print("GPIO initialized successfully.")
+        print("GPIO initialised successfully.")
         return request
     except Exception as e:
-        print(f"Failed to initialize GPIO: {e}")
+        print(f"Failed to initialise GPIO: {e}")
         exit(1)
 
 def handle_gpio_event(event_line_offset):

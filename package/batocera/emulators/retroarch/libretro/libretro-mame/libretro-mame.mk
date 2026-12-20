@@ -16,17 +16,17 @@ $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,sega-ar
 
 define LIBRETRO_MAME_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/lib/libretro/mame_libretro.so
-	tar -xf $(DL_DIR)/$(LIBRETRO_MAME_DL_SUBDIR)/$(LIBRETRO_MAME_SOURCE) -C $(TARGET_DIR)
+	$(TAR) -xf $(DL_DIR)/$(LIBRETRO_MAME_DL_SUBDIR)/$(LIBRETRO_MAME_SOURCE) -C $(TARGET_DIR)
 
-	mkdir -p $(TARGET_DIR)/usr/share/lr-mame
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/lr-mame
 	ln -sf /usr/bin/mame/hash $(TARGET_DIR)/usr/share/lr-mame/hash
 
-	mkdir -p $(TARGET_DIR)/usr/share/mame
-	cp $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/blank.fmtowns $(TARGET_DIR)/usr/share/mame/blank.fmtowns
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/mame
+	cp $(MAME_PKGDIR)/blank.fmtowns $(TARGET_DIR)/usr/share/mame/blank.fmtowns
 
-	# Copy coin drop plugin
-	mkdir -p $(TARGET_DIR)/usr/bin/mame/
-	cp -R -u $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/mame/coindrop $(TARGET_DIR)/usr/bin/mame/plugins
+	# Copy coin drop and coin limit plugins
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/mame/
+	cp -ru $(MAME_PKGDIR)/coindrop $(MAME_PKGDIR)/coinlimit $(TARGET_DIR)/usr/bin/mame/plugins
 endef
 
 $(eval $(generic-package))

@@ -18,7 +18,7 @@
 # MimeTypes=application/x-7z-compressed;application/gzip;application/vnd.rar;application/x-tar;application/x-compressed-tar;
 #           application/x-xz-compressed-tar;application/x-iso;application/zip;
 
-# inital idea and inspired by brunoeduardobrasil, 07/19/2025 cyperghost aka crcerror
+# initial idea and inspired by brunoeduardobrasil, 07/19/2025 cyperghost aka crcerror
 # ec-codes: ec-0 okay, ec-10 parameter l,s,la,lt,ls used
 # ec-1 general error -- ec-2 unknown action -- ec-3 destination dir not found
 # ec-11 archives not supported for extraction, ec-12 archives not supported for showing content
@@ -48,7 +48,7 @@ list_archive () {
         *) return 12
     esac
 
-    # Just output for CLI as list - usefull for further scripting
+    # Just output for CLI as list - useful for further scripting
     if [[ "${#2}" -le 2 ]]; then
         case "${2}" in
             l) # List files
@@ -136,14 +136,14 @@ case "$1" in
         list_archive "$(basename "${FILE,,}")" "${1,,}" && extract_archive "$(basename "${FILE,,}")" || ret=$?
     ;;
     --add)
-        # We remove $0 and $1, create filename.zip if single dir/file, create subdirname.zip for several files/dirs, we need the current work-dir to obtain relative pathes for archives
+        # We remove $0 and $1, create filename.zip if single dir/file, create subdirname.zip for several files/dirs, we need the current work-dir to obtain relative paths for archives
         FILE=("${@:2}")
         DEST="${FILE%/*}"
         [[ -n "${DEST}" ]] && { cd "${DEST}" || { yad --title "Error" --text "Can't open directory '$DEST'"; exit 1; }; } || { DEST="/root"; cd /; }
         [[ ${#FILE[@]} -gt 1 ]] && { DEST="${DEST}/$(basename "${DEST}")"; }
         [[ ${#FILE[@]} -eq 1 ]] && { DEST="$(basename "${FILE%.*}")"; }
         [[ -f "${DEST}.zip" ]] && DEST="${DEST}_$(printf '%x' $(date +%s)).zip" || DEST="${DEST}.zip"
-        FILE=("${FILE[@]/*\/}")   #strip pathes this builds archives with relative pathes
+        FILE=("${FILE[@]/*\/}")   #strip paths this builds archives with relative paths
         zip -q -r "$DEST" "${FILE[@]}" && { yad --title "Created zip" --text "Created '$(readlink -f $DEST)' and added ${#FILE[@]} files:\n$(printf '%s\n' "${FILE[@]}")"; exit 0; } || exit 1
     ;;
    *)   ret=2
@@ -178,7 +178,7 @@ case $ret in
         echo "  ec-21 to 28 -- file extraction error zip rar 7z gz iso tar tar.xz tar.gz"
         echo "  ec-29       -- file extraction error for exe-files (InnoSetup)" ;echo
     ;;
-    3)  echo "Error! Destionation directory '$DEST' not found" ;; #CLI Destination dir not found
+    3)  echo "Error! Destination directory '$DEST' not found" ;; #CLI Destination dir not found
     11|12) # Extension not supported for extraction or listing
         [[ $TERMINAL -eq 0 ]] && { yad --title "Error" --text "Archive type: '${FILE##*.}' is not yet supported.\nFailed to open '$FILE'"; }
         [[ $TERMINAL -eq 1 ]] && { echo "Error: Archive type: '${FILE##*.}' is not yet supported. Failed to open '$FILE'"; }

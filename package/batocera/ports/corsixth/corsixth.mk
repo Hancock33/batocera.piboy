@@ -17,12 +17,12 @@ CORSIXTH_CONF_OPTS += -DWITH_LUAJIT=OFF
 CORSIXTH_CONF_OPTS += -DWITH_UPDATE_CHECK=OFF
 
 define CORSIXTH_INSTALL_EVMAPY
-	mkdir -p $(TARGET_DIR)/usr/share/corsix-th
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/corsix-th
 	ln -sf /usr/lib/lua/lfs.so $(TARGET_DIR)/usr/share/corsix-th
 	ln -sf /usr/lib/lua/lpeg.so $(TARGET_DIR)/usr/share/corsix-th
 	# evmap config
-	$(INSTALL) -m 0644 -D $(CORSIXTH_PKGDIR)/corsixth.keys $(TARGET_DIR)/usr/share/evmapy/corsixth.keys
-	$(INSTALL) -m 0644 -D $(CORSIXTH_PKGDIR)/corsixth.keys $(TARGET_DIR)/usr/share/evmapy/themehospital.keys
+	$(INSTALL) -D -m 0644 $(CORSIXTH_PKGDIR)/corsixth.keys $(TARGET_DIR)/usr/share/evmapy/corsixth.keys
+	$(INSTALL) -D -m 0644 $(CORSIXTH_PKGDIR)/corsixth.keys $(TARGET_DIR)/usr/share/evmapy/themehospital.keys
 endef
 
 CORSIXTH_POST_INSTALL_TARGET_HOOKS += CORSIXTH_INSTALL_EVMAPY

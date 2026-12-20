@@ -30,7 +30,12 @@ from batocera_common.paths import BIOS, CONFIGS, ROMS, SAVES, SCREENSHOTS
 from batocera_launch import Command, state_manager
 from batocera_launch.devices.gun import Gun
 from batocera_launch.paths import USER_DECORATIONS
-from batocera_launch_mame_common import MessSystemInfo, get_autorun_command, precalibrate_mame_guns
+from batocera_launch_mame_common import (
+    MessSystemInfo,
+    get_autorun_command,
+    precalibrate_mame_guns,
+    set_up_coin_limit,
+)
 from batocera_launch_mame_common.paths import MAME_BIN_DIR
 
 from .base import MAMEBase
@@ -237,6 +242,9 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         if self.config.get_bool('coindropplugin'):
             plugins_to_load.append('coindrop')
 
+        if set_up_coin_limit(self.config, self.saves_dir / 'plugins'):
+            plugins_to_load.append('coinlimit')
+
         if self.config.get_bool('dataplugin'):
             plugins_to_load.append('data')
 
@@ -337,7 +345,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
 
         self.write_control_config(config_path, mess_model, special_controller, custom_cfg)
 
-        # If user provided a custom cmd file at the default location, use that as the customized commandArray
+        # If user provided a custom cmd file at the default location, use that as the customised commandArray
         if (default_custom_cmd_filepath := Path(f'{self.rom}.cmd')).is_file():
             args = default_custom_cmd_filepath.read_text().splitlines()  # pyright: ignore[reportAssignmentType]
 
@@ -437,7 +445,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
                     bootDisk = f'/userdata/bios/{boot_disk}.chd'
                 args.extend([bootType, bootDisk])
 
-            # Alternate ROM type for systems with mutiple media (ie cassette & floppy)
+            # Alternate ROM type for systems with multiple media (ie cassette & floppy)
             # Mac will auto change floppy 1 to 2 if a boot disk is enabled
             # Only one drive on FMTMarty
             if self.system != 'macintosh':

@@ -3,8 +3,8 @@
 # dxx-rebirth
 #
 ################################################################################
-# Version: Commits on Nov 24, 2026
-DXX_REBIRTH_VERSION = 3155f19a3ef9af53128fddc84d61b81332bea77b
+# Version: Commits on Dec 14, 2026
+DXX_REBIRTH_VERSION = 5bdea2b5a41e71a9e5315ed559f1b2021e1c0a98
 DXX_REBIRTH_SITE = $(call github,dxx-rebirth,dxx-rebirth,$(DXX_REBIRTH_VERSION))
 DXX_REBIRTH_LICENSE = GPL-3.0
 DXX_REBIRTH_LICENSE_FILES = COPYING.txt
@@ -31,13 +31,11 @@ define DXX_REBIRTH_BUILD_CMDS
 endef
 
 define DXX_REBIRTH_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/bin \
-		$(@D)/build/d1x-rebirth/d1x-rebirth \
-		$(@D)/build/d2x-rebirth/d2x-rebirth
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin $(@D)/build/d1x-rebirth/d1x-rebirth $(@D)/build/d2x-rebirth/d2x-rebirth
 endef
 
 define DXX_REBIRTH_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(DXX_REBIRTH_PKGDIR)/dxx-rebirth.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(DXX_REBIRTH_PKGDIR)/dxx-rebirth.keys
 endef
 
 DXX_REBIRTH_POST_INSTALL_TARGET_HOOKS += DXX_REBIRTH_EVMAPY

@@ -11,8 +11,7 @@ LIBSFDO_LICENSE_FILES = LICENSE
 
 LIBSFDO_INSTALL_STAGING = YES
 
-LIBSFDO_CONF_OPTS = \
-	-Dexamples=false \
-	-Dtests=false
+LIBSFDO_CONF_OPTS = -Dexamples=false
+LIBSFDO_CONF_OPTS += -Dtests=false
 
 $(eval $(meson-package))

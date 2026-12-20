@@ -332,7 +332,7 @@ async def create_ready_task[**P, R](
 
     The callable receives an `asyncio.Event` as its first argument (followed by
     any additional `*args` / `**kwargs`). It must call `ready.set()` once its
-    initialization is complete. This function returns only after that signal,
+    initialisation is complete. This function returns only after that signal,
     with the task still running in the background.
     """
 

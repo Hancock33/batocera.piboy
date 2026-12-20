@@ -42,7 +42,7 @@ class Atari800(Core):
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         if self.system == 'atari800':
             # Select Atari 800
-            # Let user overide Atari System
+            # Let user override Atari System
             core_options.set_from_config('atari800_system', default='800XL (64K)')
 
             # Video Standard

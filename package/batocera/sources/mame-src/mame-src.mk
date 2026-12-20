@@ -81,7 +81,7 @@ define MAME_SRC_BUILD_CMDS
 	LDFLAGS="$(TARGET_LDFLAGS) --sysroot=$(STAGING_DIR)" \
 	PATH="$(HOST_DIR)/bin:$$PATH" \
 	PKG_CONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
-	PKG_CONFIG="$(HOST_DIR)/bin/pkg-config --define-prefix" \
+	PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY) --define-prefix" \
 	SYSROOT="$(STAGING_DIR)" \
 	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl \
 	$(MAME_SRC_EXTRA_ARGS) \
@@ -117,14 +117,14 @@ endef
 
 define MAME_SRC_INSTALL_TARGET_CMDS
 	rm -rf $(MAME_SRC_DIST_DIR)
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/ctrlr
-	mkdir -p $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/{legal,man,swlist}
+	$(INSTALL) -d $(MAME_SRC_DIST_DIR)/usr/bin/mame/ctrlr
+	$(INSTALL) -d $(MAME_SRC_DIST_DIR)/usr/bin/mame/docs/{legal,man,swlist}
 
 	# Install binaries and default distro
-	$(INSTALL) -m 0755 -D -t $(MAME_SRC_DIST_DIR)/usr/bin/mame $(@D)/mame $(addprefix $(@D)/,$(MAME_SRC_TOOLS))
+	$(INSTALL) -D -m 0755 -t $(MAME_SRC_DIST_DIR)/usr/bin/mame $(@D)/mame $(addprefix $(@D)/,$(MAME_SRC_TOOLS))
 	$(HOST_DIR)/bin/llvm-strip $(addprefix $(MAME_SRC_DIST_DIR)/usr/bin/mame/,mame $(MAME_SRC_TOOLS))
 	cp $(@D)/{COPYING,README.md,uismall.bdf} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
-	cp -R $(@D)/{artwork,bgfx,hash,hlsl,ini,keymaps,language,plugins,roms,samples,web} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
+	cp -r $(@D)/{artwork,bgfx,hash,hlsl,ini,keymaps,language,plugins,roms,samples,web} $(MAME_SRC_DIST_DIR)/usr/bin/mame/
 
 	# Delete .po translation files
 	find $(MAME_SRC_DIST_DIR)/usr/bin/mame/language -name "*.po" -type f -delete
@@ -135,7 +135,7 @@ define MAME_SRC_INSTALL_TARGET_CMDS
 
 	# Pack (root-owned, streamed straight into xz) and publish
 	set -o pipefail; \
-	tar -C $(MAME_SRC_DIST_DIR) --owner=0 --group=0 --numeric-owner -cf - . | \
+	$(TAR) -C $(MAME_SRC_DIST_DIR) --owner=0 --group=0 --numeric-owner -cf - . | \
 		xz -T0 -7 -v > $(@D)/$(MAME_SRC_TARBALL)
 	mv $(@D)/$(MAME_SRC_TARBALL) /mnt/smb/
 	rm -rf $(MAME_SRC_DIST_DIR)

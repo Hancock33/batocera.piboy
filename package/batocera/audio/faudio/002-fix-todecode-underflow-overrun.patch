@@ -15,7 +15,7 @@ builds where the assert is gone.
 
 --- a/src/FAudio_internal.c
 +++ b/src/FAudio_internal.c
-@@ -646,6 +646,15 @@
+@@ -691,6 +691,15 @@ static void FAudio_INTERNAL_DecodeBuffers(
  	/* This should never go past the max ratio size */
  	FAudio_assert(*toDecode <= voice->src.decodeSamples);
  
@@ -31,7 +31,7 @@ builds where the assert is gone.
  	while (decoded < *toDecode && voice->src.queued_buffer_count)
  	{
  		float *dst = voice->audio->decoded_audio + (decoded * voice->src.format->nChannels);
-@@ -933,6 +942,7 @@
+@@ -978,6 +987,7 @@ static void FAudio_INTERNAL_MixSource(FAudioSourceVoice *voice)
  	/* Iterators */
  	uint32_t i;
  	/* Decode/Resample variables */
@@ -39,7 +39,7 @@ builds where the assert is gone.
  	uint64_t toDecode;
  	uint64_t toResample;
  	/* Output mix variables */
-@@ -1006,8 +1016,17 @@
+@@ -1051,8 +1061,17 @@ static void FAudio_INTERNAL_MixSource(FAudioSourceVoice *voice)
  		fixed_offset = (fixed_offset + FIXED_FRACTION_MASK) & ~FIXED_FRACTION_MASK;
  
  		/* The number of samples we need is that offset, plus one

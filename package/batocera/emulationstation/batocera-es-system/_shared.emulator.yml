@@ -8,15 +8,6 @@ custom_features:
       Conservative: conservative
       Balanced: balanced
       High Performance: highperformance
-  powersave:
-    archs_include: [x86, x86_64]
-    group: POWER OPTIONS
-    prompt: POWER SAVE
-    description: Disables CPU cores to helps reduce CPU power consumption. Useful for handhelds.
-    choices:
-      "Max Saving":  0
-      "Med Saving":  1
-      "No Saving":   2
   batterymode:
     group: POWER OPTIONS
     prompt: BATTERY MODE

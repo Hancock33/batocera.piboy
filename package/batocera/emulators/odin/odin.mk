@@ -12,12 +12,10 @@ ODIN_DEPENDENCIES = jansson sdl3 vulkan-headers xlib_libX11
 ODIN_DEPENDENCIES += host-glslang host-pkgconf
 ODIN_EMULATOR_INFO = odin.emulator.yml
 
-ODIN_CONF_OPTS = \
-	-DCMAKE_BUILD_TYPE= \
-	-DODIN_NATIVE=OFF \
-	-DODIN_BUNDLED_LIBS=OFF \
-	-DGLSLANG=$(HOST_DIR)/bin/glslangValidator \
-	-DODIN_VERSION=$(ODIN_VERSION)
+ODIN_CONF_OPTS += -DGLSLANG=$(HOST_DIR)/bin/glslangValidator
+ODIN_CONF_OPTS += -DODIN_BUNDLED_LIBS=OFF
+ODIN_CONF_OPTS += -DODIN_NATIVE=OFF
+ODIN_CONF_OPTS += -DODIN_VERSION=$(ODIN_VERSION)
 
 ifeq ($(BR2_x86_64),y)
 ODIN_DEPENDENCIES += libglew
@@ -27,7 +25,7 @@ ODIN_CONF_OPTS += -DODIN_GLES=ON
 endif
 
 define ODIN_INSTALL_NVRAM
-	mkdir -p $(TARGET_DIR)/usr/share/odin/nvram
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/odin/nvram
 	$(TAR) -xJf $(ODIN_PKGDIR)/nvram.tar.xz -C $(TARGET_DIR)/usr/share/odin/nvram
 endef
 

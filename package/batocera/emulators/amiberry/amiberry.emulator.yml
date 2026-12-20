@@ -34,7 +34,7 @@ custom_features:
     prompt: SCALING METHOD
     description: Change pixel scaling and filtering method.
     choices:
-      None (default) : none
+      None (Default): none
       Pixelated (Nearest): pixelated
       Smooth (Linear): smooth
       Integer: integer

@@ -1,6 +1,6 @@
 --- a/src/Backends/WaylandBackend.cpp
 +++ b/src/Backends/WaylandBackend.cpp
-@@ -229,6 +229,7 @@
+@@ -229,6 +229,7 @@ namespace gamescope
          std::optional<WaylandPlaneState> GetCurrentState() { std::unique_lock lock( m_PlaneStateLock ); return m_oCurrentPlaneState; }
  
          void UpdateVRRRefreshRate();
@@ -8,7 +8,7 @@
  
      private:
  
-@@ -1728,7 +1729,8 @@
+@@ -1737,7 +1738,8 @@ namespace gamescope
          if ( m_pParent )
              return;
  
@@ -18,7 +18,7 @@
              return;
  
          if ( m_pOutputs.empty() )
-@@ -1821,6 +1823,7 @@
+@@ -1830,6 +1832,7 @@ namespace gamescope
          if ( uRefreshCycle )
          {
              int32_t nRefresh = RefreshCycleTomHz( uRefreshCycle );

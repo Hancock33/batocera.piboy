@@ -1,5 +1,5 @@
 config BR2_PACKAGE_CABEXTRACT
-	bool "CABEXTRACT"
+	bool "cabextract"
 	depends on BR2_PACKAGE_LIBMSPACK
 
 	help

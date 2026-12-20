@@ -6,7 +6,7 @@ reportOnceConfigurationAvailable() {
     STARTFILE="/var/run/virtual-events.started"
     LOADERFILE="/var/run/virtual-events.waiting"
 
-    test -e "${STARTFILE}" && return # normal behavior
+    test -e "${STARTFILE}" && return # normal behaviour
     echo "pixelcade ${ACTION} ${DEVNAME} ${DEVPATH} pixelcade-add" >> "${LOADERFILE}"
     exit 0
 }

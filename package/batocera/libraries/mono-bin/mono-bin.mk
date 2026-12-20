@@ -20,7 +20,7 @@ MONO_BIN_SOURCE = mono-$(MONO_BIN_CROSS_ARCH)-$(MONO_BIN_VERSION).tar.xz
 
 define MONO_BIN_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/lib/mono
-	tar -xf $(DL_DIR)/$(MONO_BIN_DL_SUBDIR)/$(MONO_BIN_SOURCE) -C $(TARGET_DIR)
+	$(TAR) -xf $(DL_DIR)/$(MONO_BIN_DL_SUBDIR)/$(MONO_BIN_SOURCE) -C $(TARGET_DIR)
 endef
 
 $(eval $(generic-package))

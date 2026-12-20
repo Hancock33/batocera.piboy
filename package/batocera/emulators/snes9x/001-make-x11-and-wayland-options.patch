@@ -10,7 +10,7 @@
  include(GNUInstallDirs)
  
  set(CMAKE_CXX_STANDARD 20)
-@@ -117,16 +120,43 @@
+@@ -117,16 +120,43 @@ if(${CMAKE_SYSTEM_NAME} STREQUAL "Windows")
          ../external/glad/src/wgl.c
          src/resources/snes9x_win32.rc)
  else()
@@ -60,7 +60,7 @@
  
      pkg_check_modules(PULSEAUDIO libpulse)
      if(PULSEAUDIO_FOUND)
-@@ -136,21 +166,7 @@
+@@ -136,21 +166,7 @@ else()
          list(APPEND PLATFORM_SOURCES ../common/audio/s9x_sound_driver_pulse.cpp)
      endif()
  
@@ -83,7 +83,7 @@
  endif()
  
  set(USE_SYSTEM_SDL3 CACHE BOOL OFF)
-@@ -267,9 +283,12 @@
+@@ -267,9 +283,12 @@ list(APPEND LIBS
  if(${CMAKE_SYSTEM_NAME} STREQUAL "Windows")
      list(APPEND DEFINES "VK_USE_PLATFORM_WIN32_KHR")
  else()
@@ -118,7 +118,7 @@
  #else
  #include "common/video/opengl/wgl_context.hpp"
  #endif
-@@ -142,6 +146,7 @@
+@@ -142,6 +146,7 @@ bool EmuCanvasOpenGL::createContext()
      auto app = reinterpret_cast<QGuiApplication *>(QGuiApplication::instance());
      QGuiApplication::sync();
  #ifndef _WIN32
@@ -126,7 +126,7 @@
      if (platform == "wayland")
      {
          auto iface = app->nativeInterface<QNativeInterface::QWaylandApplication>();
-@@ -159,7 +164,9 @@
+@@ -159,7 +164,9 @@ bool EmuCanvasOpenGL::createContext()
  
          context.reset(wayland_egl_context);
      }
@@ -137,7 +137,7 @@
      {
          auto iface = app->nativeInterface<QNativeInterface::QX11Application>();
          auto display = iface->display();
-@@ -175,6 +182,7 @@
+@@ -175,6 +182,7 @@ bool EmuCanvasOpenGL::createContext()
  
          context.reset(glx_context);
      }
@@ -145,7 +145,7 @@
  #else
      auto hwnd = winId();
      auto wgl_context = new WGLContext();
-@@ -322,10 +330,14 @@
+@@ -322,10 +330,14 @@ void EmuCanvasOpenGL::resizeEvent(QResizeEvent *event)
      int s = devicePixelRatio();
      auto platform = QGuiApplication::platformName();
  #ifndef _WIN32
@@ -163,7 +163,7 @@
  #endif
 --- a/qt/src/EmuCanvasVulkan.cpp
 +++ b/qt/src/EmuCanvasVulkan.cpp
-@@ -93,6 +93,7 @@
+@@ -82,6 +82,7 @@ bool EmuCanvasVulkan::createContext()
          return false;
      }
  #else
@@ -171,7 +171,7 @@
      if (platform == "wayland")
      {
          auto native_interface = app->nativeInterface<QNativeInterface::QWaylandApplication>();
-@@ -115,7 +116,9 @@
+@@ -104,7 +105,9 @@ bool EmuCanvasVulkan::createContext()
              return false;
          }
      }
@@ -182,15 +182,15 @@
      {
          auto native_interface = app->nativeInterface<QNativeInterface::QX11Application>();
          auto display = native_interface->display();
-@@ -130,6 +133,7 @@
+@@ -118,6 +121,7 @@ bool EmuCanvasVulkan::createContext()
+             return false;
          }
      }
- #endif
 +#endif
+ #endif
  
      if (config.display_messages == EmuConfig::eOnscreen)
-         initImGui();
-@@ -231,6 +235,7 @@
+@@ -220,6 +224,7 @@ void EmuCanvasVulkan::resizeEvent(QResizeEvent *event)
      context->swapchain->set_vsync(config.enable_vsync);
  
  #ifndef _WIN32
@@ -198,15 +198,15 @@
      if (platform == "wayland")
      {
          WaylandSurface::Metrics m = {
-@@ -248,6 +253,7 @@
+@@ -236,6 +241,7 @@ void EmuCanvasVulkan::resizeEvent(QResizeEvent *event)
+         wayland_surface->resize(m);
          return;
      }
- #endif
 +#endif
+ #endif
  
      context->swapchain->check_and_resize(event->size().width() * devicePixelRatio(), event->size().height() * devicePixelRatio());
- }
-@@ -286,7 +292,12 @@
+@@ -274,7 +280,12 @@ void EmuCanvasVulkan::deinit()
      shader_chain.reset();
      context.reset();
  #ifndef _WIN32
@@ -233,7 +233,7 @@
  
  class EmuCanvasVulkan : public EmuCanvas
  {
-@@ -45,6 +47,8 @@
+@@ -44,6 +46,8 @@ class EmuCanvasVulkan : public EmuCanvas
      QString platform;
  
  #ifndef _WIN32
@@ -244,7 +244,7 @@
  };
 --- a/qt/src/EmuMainWindow.cpp
 +++ b/qt/src/EmuMainWindow.cpp
-@@ -356,6 +356,7 @@
+@@ -355,6 +355,7 @@ void EmuMainWindow::resizeToMultiple(int multiple)
  void EmuMainWindow::setBypassCompositor(bool bypass)
  {
  #ifndef _WIN32
@@ -252,7 +252,7 @@
      if (QGuiApplication::platformName() == "xcb")
      {
          uint32_t value = bypass;
-@@ -366,6 +367,7 @@
+@@ -365,6 +366,7 @@ void EmuMainWindow::setBypassCompositor(bool bypass)
          XChangeProperty(display, xid, net_wm_bypass_compositor, 6, 32, PropModeReplace, (unsigned char *)&value, 1);
      }
  #endif

@@ -1,7 +1,7 @@
 This port requires a copy of the supertuxkar assest, these can be downloaded from
 https://github.com/supertuxkart/stk-code/releases/download/1.4/SuperTuxKart-1.4-linux-x86_64.tar.xz
 
-Extract to the data folder to this folder, this folder should look as followings...
+Extract to the data folder to this folder, this folder should look as following...
 
 data/challenges
 data/editor

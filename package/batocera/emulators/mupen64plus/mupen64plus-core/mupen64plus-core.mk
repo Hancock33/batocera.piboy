@@ -17,24 +17,24 @@ MUPEN64PLUS_CORE_GL_CFLAGS = -I$(STAGING_DIR)/usr/include -L$(STAGING_DIR)/usr/l
 
 ifeq ($(BR2_PACKAGE_LIBGLU)$(BR2_PACKAGE_SDL2_OPENGL)$(BR2_PACKAGE_XSERVER_XORG_SERVER),yyy)
 MUPEN64PLUS_CORE_DEPENDENCIES += libglu
-MUPEN64PLUS_GL_LDLIBS = -lGL
+MUPEN64PLUS_CORE_GL_LDLIBS = -lGL
 else
-MUPEN64PLUS_GL_LDLIBS = -lGLESv2 -lEGL
-MUPEN64PLUS_PARAMS = USE_GLES=1
+MUPEN64PLUS_CORE_GL_LDLIBS = -lGLESv2 -lEGL
+MUPEN64PLUS_CORE_PARAMS = USE_GLES=1
 endif
 
 ifeq ($(BR2_arm),y)
 ifeq ($(BR2_ARM_CPU_ARMV8A),y)
-MUPEN64PLUS_HOST_CPU = armv8
+MUPEN64PLUS_CORE_HOST_CPU = armv8
 else
-MUPEN64PLUS_HOST_CPU = armv7
+MUPEN64PLUS_CORE_HOST_CPU = armv7
 endif
-MUPEN64PLUS_PARAMS += VFP_HARD=1
+MUPEN64PLUS_CORE_PARAMS += VFP_HARD=1
 endif
 
 ifeq ($(BR2_aarch64),y)
-MUPEN64PLUS_HOST_CPU = aarch64
-MUPEN64PLUS_PARAMS += VFP_HARD=1
+MUPEN64PLUS_CORE_HOST_CPU = aarch64
+MUPEN64PLUS_CORE_PARAMS += VFP_HARD=1
 endif
 
 ifeq ($(BR2_arm)$(BR2_ARM_CPU_HAS_NEON),yy)
@@ -52,21 +52,21 @@ ifeq ($(BR2_GCC_TARGET_FLOAT_ABI),"hard")
 MUPEN64PLUS_CORE_CPUFLAGS += -mfloat-abi=hard
 endif
 
-MUPEN64PLUS_PARAMS += NEON=1 CPUFLAGS="$(MUPEN64PLUS_CORE_CPUFLAGS)"
+MUPEN64PLUS_CORE_PARAMS += NEON=1 CPUFLAGS="$(MUPEN64PLUS_CORE_CPUFLAGS)"
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86),y)
-MUPEN64PLUS_HOST_CPU = i586
+MUPEN64PLUS_CORE_HOST_CPU = i586
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
-MUPEN64PLUS_HOST_CPU = x86_64
+MUPEN64PLUS_CORE_HOST_CPU = x86_64
 # the old dynarec hides the expansion pak from some games
-MUPEN64PLUS_PARAMS += NEW_DYNAREC=1
+MUPEN64PLUS_CORE_PARAMS += NEW_DYNAREC=1
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_JH7110),y)
-MUPEN64PLUS_HOST_CPU = riscv64
+MUPEN64PLUS_CORE_HOST_CPU = riscv64
 endif
 
 define MUPEN64PLUS_CORE_BUILD_CMDS
@@ -74,9 +74,9 @@ define MUPEN64PLUS_CORE_BUILD_CMDS
 		CROSS_COMPILE="$(STAGING_DIR)/usr/bin/" \
 		AS="$(HOST_DIR)/bin/nasm" \
 		PREFIX="$(STAGING_DIR)/usr" \
-		PKG_CONFIG="$(HOST_DIR)/bin/pkg-config" \
-		HOST_CPU="$(MUPEN64PLUS_HOST_CPU)" \
-		-C $(@D)/projects/unix all $(MUPEN64PLUS_PARAMS) \
+		PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY)" \
+		HOST_CPU="$(MUPEN64PLUS_CORE_HOST_CPU)" \
+		-C $(@D)/projects/unix all $(MUPEN64PLUS_CORE_PARAMS) \
 		OPTFLAGS="$(TARGET_CXXFLAGS) -Wno-implicit-function-declaration -Wno-int-conversion"
 endef
 
@@ -84,23 +84,20 @@ define MUPEN64PLUS_CORE_INSTALL_STAGING_CMDS
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" \
 		CROSS_COMPILE="$(STAGING_DIR)/usr/bin/" \
 		PREFIX="$(STAGING_DIR)/usr" \
-		PKG_CONFIG="$(HOST_DIR)/bin/pkg-config" \
-		HOST_CPU="$(MUPEN64PLUS_HOST_CPU)" \
+		PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY)" \
+		HOST_CPU="$(MUPEN64PLUS_CORE_HOST_CPU)" \
 		INSTALL="/usr/bin/install" \
 		INSTALL_STRIP_FLAG="" \
-		-C $(@D)/projects/unix all $(MUPEN64PLUS_PARAMS) OPTFLAGS="$(TARGET_CXXFLAGS)" install
+		-C $(@D)/projects/unix all $(MUPEN64PLUS_CORE_PARAMS) OPTFLAGS="$(TARGET_CXXFLAGS)" install
 endef
 
 define MUPEN64PLUS_CORE_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib $(@D)/projects/unix/libmupen64plus.so.2.0.0
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/mupen64plus \
-		$(@D)/data/mupen64plus.ini \
-		$(@D)/data/mupencheat.txt
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib $(@D)/projects/unix/libmupen64plus.so.2.0.0
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/mupen64plus $(@D)/data/mupen64plus.ini $(@D)/data/mupencheat.txt
 	ln -sf /usr/share/fonts/dejavu/DejaVuSans.ttf $(TARGET_DIR)/usr/share/mupen64plus/font.ttf
 
 	# input.xml
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/mupen64 \
-		$(MUPEN64PLUS_CORE_PKGDIR)/controllers/input.xml
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/mupen64 $(MUPEN64PLUS_CORE_PKGDIR)/controllers/input.xml
 endef
 
 define MUPEN64PLUS_CORE_CROSS_FIXUP

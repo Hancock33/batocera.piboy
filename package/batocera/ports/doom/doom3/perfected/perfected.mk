@@ -12,7 +12,7 @@ PERFECTED_LICENSE_FILES = COPYING.txt
 PERFECTED_DEPENDENCIES = dhewm3
 
 define PERFECTED_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/perfected*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/perfected*.so
 endef
 
 $(eval $(cmake-package))

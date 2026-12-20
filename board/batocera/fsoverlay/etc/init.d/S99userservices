@@ -10,7 +10,7 @@ call_service()
         # Executable bit set (chmod +x), call service directly
         "${service_file_path}" "${service_state}" &
     else
-        # Executable bit not set, call service via bash interpeter
+        # Executable bit not set, call service via bash interpreter
         bash "${service_file_path}" "${service_state}" &
     fi
 }

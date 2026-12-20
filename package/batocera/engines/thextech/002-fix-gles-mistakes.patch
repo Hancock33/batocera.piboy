@@ -1,5 +1,5 @@
 diff --git a/src/core/opengl/render_gl_backend.cpp b/src/core/opengl/render_gl_backend.cpp
-index 8b9fa50b..46f61f9f 100644
+index 4c36c34..beaf179 100644
 --- a/src/core/opengl/render_gl_backend.cpp
 +++ b/src/core/opengl/render_gl_backend.cpp
 @@ -37,6 +37,10 @@
@@ -14,10 +14,10 @@ index 8b9fa50b..46f61f9f 100644
  constexpr bool s_prefer_fb_copyTex = false;
  static int s_num_pass = 2;
 diff --git a/src/core/opengl/render_gl_frontend.cpp b/src/core/opengl/render_gl_frontend.cpp
-index 7ee763ab..7a69f223 100644
+index b6c34af..1c0f1bc 100644
 --- a/src/core/opengl/render_gl_frontend.cpp
 +++ b/src/core/opengl/render_gl_frontend.cpp
-@@ -404,12 +404,13 @@ void RenderGL::close()
+@@ -412,12 +412,13 @@ void RenderGL::close()
              m_vertex_buffer[i] = 0;
      }
  

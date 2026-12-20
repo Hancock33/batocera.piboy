@@ -1,5 +1,5 @@
 config BR2_PACKAGE_JSTEST2
-	bool "JSTEST2"
+	bool "jstest2"
 	select BR2_PACKAGE_NCURSES
 	select BR2_PACKAGE_SDL2
 

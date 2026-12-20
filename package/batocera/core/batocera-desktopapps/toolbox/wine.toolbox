@@ -39,7 +39,7 @@
 # %X  space-separated list of extensions
 # %%  the "%" character itself
 
-# Works only if pcmanFM process is detected and if an argument is setted
+# Works only if pcmanFM process is detected and if an argument is set
 pgrep -x pcmanfm >/dev/null && [[ -n "$1" ]] || { echo "error: No instance of pcmanFM found... exit now!"; exit 1; }
 
 Setup_Fonts() {
@@ -96,7 +96,7 @@ Autorun_From_Dir() {
 Autorun_From_File() {
   local p1 p2
   p1=$(grep -Po '/windows/.*\.(pc|wine|PC|WINE)\K.*' <<< "$1") || { echo  "error: Path '$1' is an invalid roms/windows path" | yad --text-info --wrap --fontname="${f[2]}"; exit 1; }
-  p2="${1/$p1}" # p1: get dir from first dir inside .pc/.wine dir; p2: Substract from path --> path for autorun.cmd
+  p2="${1/$p1}" # p1: get dir from first dir inside .pc/.wine dir; p2: Subtract from path --> path for autorun.cmd
   printf 'CMD=\"%s\"\nDIR=%s' "$2" ".$p1" > "$p2/autorun.cmd"
 }
 
@@ -150,7 +150,7 @@ elif fc-list -q "${ft}"; then
   fx="</span>"
 fi
 
-# if there is a WINE-default-runner setted use it -> fallback to 'wine-custom'
+# if there is a WINE-default-runner set use it -> fallback to 'wine-custom'
 WR_BATO_DEFAULT=$(batocera-settings-get windows.wine-runner || echo wine-custom)
 
 case ${1} in

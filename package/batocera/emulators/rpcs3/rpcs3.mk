@@ -3,8 +3,8 @@
 # rpcs3
 #
 ################################################################################
-# Version: Commits on Dec 10, 2026
-RPCS3_VERSION = 33afa21ffc9df88724b54fe610661dff569353ef
+# Version: Commits on Dec 20, 2026
+RPCS3_VERSION = 291ceaf049480e54ccd23936c05811ef90934062
 RPCS3_SITE = https://github.com/RPCS3/rpcs3.git
 RPCS3_SITE_METHOD = git
 RPCS3_GIT_SUBMODULES = YES
@@ -16,7 +16,7 @@ RPCS3_EMULATOR_INFO = rpcs3.emulator.yml
 
 RPCS3_SUPPORTS_IN_SOURCE_BUILD = NO
 
-RPCS3_TRANSLATIONS_VERSION = release-43834886536-65
+RPCS3_TRANSLATIONS_VERSION = release-49338319578-69
 RPCS3_EXTRA_DOWNLOADS = https://github.com/RPCS3/rpcs3_translations/archive/refs/tags/$(RPCS3_TRANSLATIONS_VERSION).tar.gz
 
 RPCS3_CONF_OPTS += -DBUILD_LLVM=OFF
@@ -68,12 +68,12 @@ endef
 RPCS3_POST_INSTALL_TARGET_HOOKS += RPCS3_INSTALL_RPCS3_EXIT
 
 define RPCS3_INSTALL_EVMAPY
-	$(INSTALL) -m 0644 -D -t $(TARGET_DIR)/usr/share/evmapy $(RPCS3_PKGDIR)/*.keys
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(RPCS3_PKGDIR)/*.keys
 endef
 
 # RPCS3 looks for its .qm files in Qt's TranslationsPath
 define RPCS3_INSTALL_TRANSLATIONS
-	mkdir -p $(TARGET_DIR)/usr/share/qt6/translations
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/qt6/translations
 	$(TAR) -xzf $(RPCS3_DL_DIR)/$(RPCS3_TRANSLATIONS_VERSION).tar.gz -C $(TARGET_DIR)/usr/share/qt6/translations --strip-components=2 --wildcards '*/qm/*.qm'
 endef
 

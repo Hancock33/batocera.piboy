@@ -1671,7 +1671,7 @@ class ZArchiveWriter:
                 raise ZArchiveError("file exceeds the 2^48 byte ZArchive limit")
         self._input_offset += total
 
-    # -- finalization ------------------------------------------------------
+    # -- finalisation ------------------------------------------------------
 
     def finalize(self) -> None:
         """Flush buffered data and write the metadata sections and footer."""
@@ -1743,7 +1743,7 @@ class ZArchiveWriter:
             next_index += len(node.subnodes)
             queue.extend(node.subnodes)
 
-        # Second pass: serialize in the same breadth-first order.
+        # Second pass: serialise in the same breadth-first order.
         start = self._out_offset
         out = bytearray()
         queue = [self._root]

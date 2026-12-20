@@ -61,11 +61,11 @@ FFMPEG_CMD=""
 do_capture() {
     if [ "$CAPTURE_ALL" = true ]; then
         echo "Capturing all outputs."
-        # Original behavior: capture the entire X screen layout
+        # Original behaviour: capture the entire X screen layout
         FFMPEG_CMD="ffmpeg -f x11grab -i \"${DISPLAY}\" -vframes 1 \"${FILE}\""
     else
         echo "Capturing primary output."
-        # New default behavior: find the primary monitor and capture only that region.
+        # New default behaviour: find the primary monitor and capture only that region.
         # We get the geometry string (e.g., 1920x1080+0+0) from xrandr.
         GEOMETRY=$(xrandr 2>/dev/null | grep " primary " | awk '{print $4}')
 

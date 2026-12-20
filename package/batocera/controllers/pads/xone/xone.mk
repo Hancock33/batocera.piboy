@@ -3,8 +3,8 @@
 # xone
 #
 ################################################################################
-# Version: Commits on Dec 07, 2026
-XONE_VERSION = 80d3cfa58ecef6324110281f17b01abd40393601
+# Version: Commits on Dec 17, 2026
+XONE_VERSION = 19b408742c2055144f268bc47ed6544c81c97687
 XONE_SITE = $(call github,dlundqvist,xone,$(XONE_VERSION))
 XONE_LICENSE = GPL-2.0
 XONE_LICENSE_FILES = LICENSE
@@ -36,7 +36,7 @@ XONE_FIRMWARE_HASHES = \
 
 define XONE_PREPARE_FIRMWARE
 	FIRMWARE_STAGING_DIR="$(@D)/firmware_files"; \
-	mkdir -p "$$FIRMWARE_STAGING_DIR"; \
+	$(INSTALL) -d "$$FIRMWARE_STAGING_DIR"; \
 	i=1; \
 	for URL in $(XONE_FIRMWARE_URLS); do \
 		PID=`printf '%s' "$(XONE_FIRMWARE_PIDS)" | tr ' ' '\n' | sed -n "$$i"p`; \
@@ -50,7 +50,7 @@ define XONE_PREPARE_FIRMWARE
 		TEMP_EXTRACT_DIR="$(@D)/extract_$$i"; \
 		DEST_NAME="xone_dongle_$$PID.bin"; \
 		rm -rf "$$TEMP_EXTRACT_DIR"; \
-		mkdir -p "$$TEMP_EXTRACT_DIR"; \
+		$(INSTALL) -d "$$TEMP_EXTRACT_DIR"; \
 		$(HOST_DIR)/bin/cabextract -q -d "$$TEMP_EXTRACT_DIR" "$$TEMP_CAB" || exit 1; \
 		if [ -f "$$TEMP_EXTRACT_DIR/$$FILENAME" ]; then \
 			echo "$$HASH  $$TEMP_EXTRACT_DIR/$$FILENAME" | sha256sum -c - || exit 1; \
@@ -68,7 +68,7 @@ XONE_PRE_INSTALL_TARGET_HOOKS += XONE_PREPARE_FIRMWARE
 
 define XONE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/install/modprobe.conf $(TARGET_DIR)/etc/modprobe.d/xone-blacklist.conf
-	mkdir -p $(TARGET_DIR)/lib/firmware
+	$(INSTALL) -d $(TARGET_DIR)/lib/firmware
 	cp -a $(@D)/firmware_files/. $(TARGET_DIR)/lib/firmware/
 endef
 

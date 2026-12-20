@@ -2,17 +2,18 @@ SSL_set1_dnsname() and SSL_set1_ipaddr() are new in OpenSSL 4.0; fall back
 to SSL_set1_host() on older versions, as before eden commit 7a14df1abc.
 
 diff --git a/src/core/hle/service/ssl/ssl_backend_openssl.cpp b/src/core/hle/service/ssl/ssl_backend_openssl.cpp
+index 5717239..a74e057 100644
 --- a/src/core/hle/service/ssl/ssl_backend_openssl.cpp
 +++ b/src/core/hle/service/ssl/ssl_backend_openssl.cpp
-@@ -11,6 +11,11 @@
+@@ -14,6 +14,11 @@
  #include <openssl/ssl.h>
  #include <openssl/x509.h>
-
+ 
 +#if OPENSSL_VERSION_MAJOR < 4
 +#define SSL_set1_dnsname SSL_set1_host
 +#define SSL_set1_ipaddr SSL_set1_host
 +#endif
 +
- #include "common/fs/file.h"
-
  #include "core/hle/service/ssl/ssl_backend.h"
+ #include "core/internal_network/network.h"
+ #include "core/internal_network/sockets.h"

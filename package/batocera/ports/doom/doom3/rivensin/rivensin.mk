@@ -12,7 +12,7 @@ RIVENSIN_LICENSE_FILES = COPYING.txt
 RIVENSIN_DEPENDENCIES = dhewm3
 
 define RIVENSIN_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0755 -D -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/rivensin*.so
+	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/rivensin*.so
 endef
 
 $(eval $(cmake-package))

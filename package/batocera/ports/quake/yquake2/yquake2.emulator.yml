@@ -7,9 +7,6 @@ shared_features:
   - platformprofile
   - videomode
 file_extensions:
-  - 7zip
-  - game
   - quake2
-  - zip
 systems:
   - quake2

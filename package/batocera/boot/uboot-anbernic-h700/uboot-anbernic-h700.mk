@@ -27,10 +27,10 @@ UBOOT_ANBERNIC_H700_DEPENDENCIES += host-pkgconf host-python-pyelftools host-pyt
 
 # Extract Arm Trusted Firmware
 define UBOOT_ANBERNIC_H700_EXTRACT_TFA
-	mkdir -p $(@D)/tf-a
+	$(INSTALL) -d $(@D)/tf-a
 	$(TAR) -xf $(UBOOT_ANBERNIC_H700_DL_DIR)/$(UBOOT_ANBERNIC_H700_TFA_VERSION).tar.gz \
 		-C $(@D)/tf-a --strip-components=1
-	mkdir -p $(@D)/suspend-stub
+	$(INSTALL) -d $(@D)/suspend-stub
 	$(TAR) -xf $(UBOOT_ANBERNIC_H700_DL_DIR)/$(UBOOT_ANBERNIC_H700_STUB_VERSION).tar.gz \
 		-C $(@D)/suspend-stub --strip-components=1
 endef
@@ -50,12 +50,11 @@ UBOOT_ANBERNIC_H700_TFA_PLAT = sun50i_h616
 UBOOT_ANBERNIC_H700_BL31 = $(@D)/tf-a/build/$(UBOOT_ANBERNIC_H700_TFA_PLAT)/release/bl31.bin
 UBOOT_ANBERNIC_H700_STUB_DIR = $(@D)/suspend-stub
 
-UBOOT_ANBERNIC_H700_MAKE_OPTS = \
-	CROSS_COMPILE="$(TARGET_CROSS)" \
-	HOSTCFLAGS="$(HOST_CFLAGS)" \
-	HOSTLDFLAGS="$(HOST_LDFLAGS)" \
-	BL31=$(UBOOT_ANBERNIC_H700_BL31) \
-	SCP=/dev/null
+UBOOT_ANBERNIC_H700_MAKE_OPTS = CROSS_COMPILE="$(TARGET_CROSS)"
+UBOOT_ANBERNIC_H700_MAKE_OPTS += HOSTCFLAGS="$(HOST_CFLAGS)"
+UBOOT_ANBERNIC_H700_MAKE_OPTS += HOSTLDFLAGS="$(HOST_LDFLAGS)"
+UBOOT_ANBERNIC_H700_MAKE_OPTS += BL31=$(UBOOT_ANBERNIC_H700_BL31)
+UBOOT_ANBERNIC_H700_MAKE_OPTS += SCP=/dev/null
 
 UBOOT_ANBERNIC_H700_BOARDS = \
 	anbernic_rg35xx_h700:anbernic_rg35xx_h700_lpddr4_defconfig \
@@ -64,7 +63,7 @@ UBOOT_ANBERNIC_H700_BOARDS = \
 define UBOOT_ANBERNIC_H700_BUILD_CMDS
 	# One suspend stub per DRAM type; BL31 embeds both and picks the one matching the controller
 	for dram in lpddr4 lpddr3; do \
-		mkdir -p $(UBOOT_ANBERNIC_H700_STUB_DIR)/build-$${dram} && \
+		$(INSTALL) -d $(UBOOT_ANBERNIC_H700_STUB_DIR)/build-$${dram} && \
 		$(TARGET_MAKE_ENV) $(MAKE) -C $(UBOOT_ANBERNIC_H700_STUB_DIR)/build-$${dram} \
 			-f $(UBOOT_ANBERNIC_H700_STUB_DIR)/Makefile \
 			SRC_DIR=$(UBOOT_ANBERNIC_H700_STUB_DIR) \
@@ -92,7 +91,7 @@ define UBOOT_ANBERNIC_H700_BUILD_CMDS
 		$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_ANBERNIC_H700_MAKE_OPTS) mrproper && \
 		$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_ANBERNIC_H700_MAKE_OPTS) $${defconfig} && \
 		$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_ANBERNIC_H700_MAKE_OPTS) && \
-		mkdir -p $(@D)/staging/$${board} && \
+		$(INSTALL) -d $(@D)/staging/$${board} && \
 		cp $(@D)/u-boot-sunxi-with-spl.bin $(@D)/staging/$${board}/ || exit 1; \
 	done
 
@@ -108,7 +107,7 @@ endef
 define UBOOT_ANBERNIC_H700_INSTALL_IMAGES_CMDS
 	for pair in $(UBOOT_ANBERNIC_H700_BOARDS); do \
 		board=$${pair%%:*}; \
-		mkdir -p $(BINARIES_DIR)/$${board}; \
+		$(INSTALL) -d $(BINARIES_DIR)/$${board}; \
 		cp $(@D)/staging/$${board}/u-boot-sunxi-with-spl.bin \
 			$(BINARIES_DIR)/$${board}/u-boot-sunxi-with-spl.bin; \
 	done

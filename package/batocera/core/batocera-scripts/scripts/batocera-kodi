@@ -9,4 +9,4 @@ while fuser -s /dev/snd/pcmC*p 2>/dev/null && [ "$(cut -d. -f1 /proc/uptime)" -l
     sleep 0.1
 done
 
-batocera-launch -system kodi -rom '' "$@"
+batocera-launch -system kodi -emulator kodi -core kodi -rom '' "$@"

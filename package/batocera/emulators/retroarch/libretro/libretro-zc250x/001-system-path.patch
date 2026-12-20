@@ -1,8 +1,7 @@
 diff --git a/libretro.cpp b/libretro.cpp
-index 16c946f..0a0937c 100644
 --- a/libretro.cpp
 +++ b/libretro.cpp
-@@ -84,12 +84,12 @@ void retro_init(void)
+@@ -87,12 +87,12 @@ void retro_init(void)
        save_path = default_path;
     }
  

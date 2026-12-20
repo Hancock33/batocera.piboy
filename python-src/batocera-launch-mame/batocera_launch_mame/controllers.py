@@ -100,7 +100,13 @@ class MAMEControllers(MAMEBase):
                     system_video,
                     'target',
                     index='0',
-                    view='Main Screen Standard (4:3)' if self.bezel_set == 'none' else 'Upright_Artwork',
+                    view=(
+                        'Main Screen + LCD'
+                        if self.config.get_str('cdi_view', 'standard') == 'lcd'
+                        else 'Main Screen Standard (4:3)'
+                        if self.bezel_set == 'none'
+                        else 'bezel'
+                    ),
                 )
 
             # If using BBC keyboard controls, enable keyboard to gamepad

@@ -10,8 +10,8 @@ GUNCON_LICENSE = GPL-2.0
 GUNCON_LICENSE_FILES = LICENSE
 
 define GUNCON_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D $(GUNCON_PKGDIR)/99-guncon.rules $(TARGET_DIR)/etc/udev/rules.d/99-guncon.rules
-	$(INSTALL) -m 0755 -D $(GUNCON_PKGDIR)/guncon-add $(TARGET_DIR)/usr/bin/guncon-add
+	$(INSTALL) -D -m 0644 $(GUNCON_PKGDIR)/99-guncon.rules $(TARGET_DIR)/etc/udev/rules.d/99-guncon.rules
+	$(INSTALL) -D -m 0755 $(GUNCON_PKGDIR)/guncon-add $(TARGET_DIR)/usr/bin/guncon-add
 	$(INSTALL) -D -m 0755 $(@D)/guncon2_calibrate.sh $(TARGET_DIR)/usr/bin/guncon2_calibrate.sh
 	$(INSTALL) -D -m 0755 $(@D)/calibrate.py $(TARGET_DIR)/usr/bin/calibrate.py
 endef

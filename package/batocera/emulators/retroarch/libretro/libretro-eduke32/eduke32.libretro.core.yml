@@ -67,10 +67,6 @@ custom_features:
       Bright Red: '21'
       Yellow: '23'
 file_extensions:
-  - grp
-  - con
-  - zip
-  - pk3
-  - pk4
+  - eduke32
 systems:
   - eduke32

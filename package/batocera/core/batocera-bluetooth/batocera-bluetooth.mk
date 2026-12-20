@@ -3,12 +3,10 @@
 # batocera-bluetooth
 #
 ################################################################################
-
+# Version: Commits on Jan 10, 2026
 BATOCERA_BLUETOOTH_VERSION = 2.5
 BATOCERA_BLUETOOTH_SOURCE =
 BATOCERA_BLUETOOTH_LICENSE = GPL
-
-BATOCERA_BLUETOOTH_STACK =
 
 # tinkerboard only ??
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3288),y)
@@ -24,6 +22,7 @@ BATOCERA_BLUETOOTH_STACK = bcm4345c0
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3588),y)
 BATOCERA_BLUETOOTH_STACK = aic8800
 endif
+
 define BATOCERA_BLUETOOTH_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(BATOCERA_BLUETOOTH_PKGDIR)/S29namebluetooth $(TARGET_DIR)/etc/init.d/S29namebluetooth
 	$(INSTALL) -D -m 0755 $(BATOCERA_BLUETOOTH_PKGDIR)/S32bluetooth.template $(TARGET_DIR)/etc/init.d/S32bluetooth

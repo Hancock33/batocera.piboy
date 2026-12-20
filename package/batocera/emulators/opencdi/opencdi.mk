@@ -3,8 +3,8 @@
 # opencdi
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-OPENCDI_VERSION = v0.4.5
+# Version: Commits on Dec 18, 2026
+OPENCDI_VERSION = v0.4.6
 OPENCDI_SITE = $(call github,sigsantilio,opencdi,$(OPENCDI_VERSION))
 OPENCDI_LICENSE = MIT
 OPENCDI_LICENSE_FILES = LICENSE
@@ -18,8 +18,7 @@ OPENCDI_CARGO_MODE = $(if $(BR2_ENABLE_DEBUG),debug,release)
 OPENCDI_BIN_DIR = target/$(RUSTC_TARGET_NAME)/$(OPENCDI_CARGO_MODE)
 
 define OPENCDI_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 $(@D)/$(OPENCDI_BIN_DIR)/opencdi \
-		$(TARGET_DIR)/usr/bin/opencdi
+	$(INSTALL) -D -m 0755 $(@D)/$(OPENCDI_BIN_DIR)/opencdi $(TARGET_DIR)/usr/bin/opencdi
 endef
 
 $(eval $(cargo-package))

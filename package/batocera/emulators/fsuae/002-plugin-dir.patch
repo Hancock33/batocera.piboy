@@ -1,4 +1,5 @@
 diff --git a/src/fs-uae/paths.c b/src/fs-uae/paths.c
+index 6edcf6d74..57c4e28b9 100644
 --- a/src/fs-uae/paths.c
 +++ b/src/fs-uae/paths.c
 @@ -451,12 +451,7 @@ const char *fs_uae_themes_dir()

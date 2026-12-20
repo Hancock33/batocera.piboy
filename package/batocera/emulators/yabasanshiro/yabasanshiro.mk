@@ -16,32 +16,32 @@ YABASANSHIRO_EMULATOR_INFO = yabasanshiro.emulator.yml
 YABASANSHIRO_SUBDIR = yabause
 YABASANSHIRO_CMAKE_BACKEND = make
 
-YABASANSHIRO_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
-YABASANSHIRO_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
 YABASANSHIRO_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
+YABASANSHIRO_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
+YABASANSHIRO_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 YABASANSHIRO_CONF_OPTS += -DCMAKE_INSTALL_PREFIX="/usr/bin/yabasanshiro"
-YABASANSHIRO_CONF_OPTS += -Dpng_STATIC_LIBRARIES=$(STAGING_DIR)/usr/lib/libpng16.a
 YABASANSHIRO_CONF_OPTS += -DUSE_EGL=ON -DUSE_OPENGL=ON
 YABASANSHIRO_CONF_OPTS += -DYAB_PORTS=retro_arena
+YABASANSHIRO_CONF_OPTS += -Dpng_STATIC_LIBRARIES=$(STAGING_DIR)/usr/lib/libpng16.a
 
 YABASANSHIRO_TARGET_CFLAGS = $(TARGET_CFLAGS) -D__RETORO_ARENA__ -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-int-conversion
 
 ifeq ($(BR2_arm)$(BR2_aarch64),y)
-YABASANSHIRO_CONF_OPTS += -DYAB_WANT_DYNAREC_DEVMIYAX=ON
-YABASANSHIRO_CONF_OPTS += -DCMAKE_C_FLAGS="$(YABASANSHIRO_TARGET_CFLAGS) -D__RP64__"
 YABASANSHIRO_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(YABASANSHIRO_TARGET_CFLAGS) -D__RP64__"
+YABASANSHIRO_CONF_OPTS += -DCMAKE_C_FLAGS="$(YABASANSHIRO_TARGET_CFLAGS) -D__RP64__"
+YABASANSHIRO_CONF_OPTS += -DYAB_WANT_DYNAREC_DEVMIYAX=ON
 else ifeq ($(BR2_x86_64),y)
-YABASANSHIRO_CONF_OPTS += -DCMAKE_C_FLAGS="$(YABASANSHIRO_TARGET_CFLAGS) -D__PC__"
 YABASANSHIRO_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(YABASANSHIRO_TARGET_CFLAGS) -D__PC__"
+YABASANSHIRO_CONF_OPTS += -DCMAKE_C_FLAGS="$(YABASANSHIRO_TARGET_CFLAGS) -D__PC__"
 endif
 
 define YABASANSHIRO_GIT_HASH
-	sed -i "s|CMAKE_C_FLAGS}|CMAKE_C_FLAGS} -DCMAKE_TOOLCHAIN_FILE=$(HOST_DIR)/share/buildroot/toolchainfile.cmake|" $(@D)/yabause/CMake/Packages/external_libchdr.cmake
-	sed -i "s|COMMAND m68kmake|COMMAND $(@D)/m68kmake_host|" $(@D)/yabause/src/musashi/CMakeLists.txt
-	sed -i "s|COMMAND ./bin2c|COMMAND $(@D)/bin2c_host|" $(@D)/yabause/src/retro_arena/nanogui-sdl/CMakeLists.txt
+	$(SED) "s|CMAKE_C_FLAGS}|CMAKE_C_FLAGS} -DCMAKE_TOOLCHAIN_FILE=$(HOST_DIR)/share/buildroot/toolchainfile.cmake|" $(@D)/yabause/CMake/Packages/external_libchdr.cmake
+	$(SED) "s|COMMAND m68kmake|COMMAND $(@D)/m68kmake_host|" $(@D)/yabause/src/musashi/CMakeLists.txt
+	$(SED) "s|COMMAND ./bin2c|COMMAND $(@D)/bin2c_host|" $(@D)/yabause/src/retro_arena/nanogui-sdl/CMakeLists.txt
 	$(HOSTCC) $(@D)/yabause/src/retro_arena/nanogui-sdl/resources/bin2c.c -o $(@D)/bin2c_host > /dev/null 2>&1
 	$(HOSTCC) $(@D)/yabause/src/musashi/m68kmake.c -o $(@D)/m68kmake_host  > /dev/null 2>&1
-	sed -i 's/@GIT_SHA1@/$(shell echo "$(YABASANSHIRO_VERSION)" | cut -c1-7)/g' $(@D)/yabause/src/config.h.in
+	$(SED) 's/@GIT_SHA1@/$(shell echo "$(YABASANSHIRO_VERSION)" | cut -c1-7)/g' $(@D)/yabause/src/config.h.in
 endef
 
 YABASANSHIRO_PRE_CONFIGURE_HOOKS = YABASANSHIRO_GIT_HASH

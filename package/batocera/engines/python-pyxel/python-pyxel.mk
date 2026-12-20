@@ -3,8 +3,8 @@
 # python-pyxel
 #
 ################################################################################
-# Version: Commits on Dec 04, 2026
-PYTHON_PYXEL_VERSION = v3.0.6
+# Version: Commits on Dec 16, 2026
+PYTHON_PYXEL_VERSION = v3.0.8
 PYTHON_PYXEL_SITE = $(call github,kitao,pyxel,$(PYTHON_PYXEL_VERSION))
 PYTHON_PYXEL_LICENSE = MIT
 PYTHON_PYXEL_DEPENDENCIES = evmapy sdl2
@@ -16,17 +16,17 @@ PYTHON_PYXEL_CARGO_MANIFEST_PATH = crates/pyxel-core/Cargo.toml
 
 PYTHON_PYXEL_SUBDIR = python
 
-PYTHON_PYXEL_ENV += BINDGEN_EXTRA_CLANG_ARGS="--sysroot=$(STAGING_DIR) -I$(STAGING_DIR)/usr/include -I$(STAGING_DIR)/usr/include/SDL2" LIBRARY_PATH="$(STAGING_DIR)/usr/lib"
+PYTHON_PYXEL_ENV += BINDGEN_EXTRA_CLANG_ARGS="--sysroot=$(STAGING_DIR) -I$(STAGING_DIR)/usr/include -I$(STAGING_DIR)/usr/include/SDL2"
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
-PYXEL_CARGO_TARGET = x86_64-unknown-linux-gnu
+PYTHON_PYXEL_CARGO_TARGET = x86_64-unknown-linux-gnu
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3288),y)
-PYXEL_CARGO_TARGET = aarch64-unknown-linux-gnu
+PYTHON_PYXEL_CARGO_TARGET = aarch64-unknown-linux-gnu
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3399),y)
-PYXEL_CARGO_TARGET = aarch64-unknown-linux-gnu
+PYTHON_PYXEL_CARGO_TARGET = aarch64-unknown-linux-gnu
 endif
 
-PYTHON_PYXEL_ENV = CARGO_HOME=$(@D) TARGET=$(PYXEL_CARGO_TARGET)
+PYTHON_PYXEL_ENV += CARGO_HOME=$(@D) TARGET=$(PYTHON_PYXEL_CARGO_TARGET)
 
 # upstream's own `make build` stages these into the package dir before running maturin
 define PYTHON_PYXEL_STAGE_PACKAGE_FILES

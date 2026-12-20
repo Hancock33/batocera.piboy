@@ -9,20 +9,20 @@ UBOOT_RK356X_SOURCE = u-boot-$(UBOOT_RK356X_VERSION).tar.bz2
 UBOOT_RK356X_SITE = https://u-boot.osuosl.org
 UBOOT_RK356X_LICENSE = GPL-2.0+
 UBOOT_RK356X_LICENSE_FILES = Licenses/README
-UBOOT_RK356X_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls
-UBOOT_RK356X_DEPENDENCIES += host-openssl host-pkgconf host-python-pyelftools host-python-setuptools host-swig
+UBOOT_RK356X_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls host-openssl
+UBOOT_RK356X_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
+UBOOT_RK356X_DL_SUBDIR = uboot
 UBOOT_RK356X_INSTALL_IMAGES = YES
 
 # RK356x Specific BL31 Path
 UBOOT_RK356X_BL31 = $(BATOCERA_RKBIN_DIR)/bin/rk35/rk3568_bl31_v1.46.elf
 
-UBOOT_RK356X_MAKE_OPTS = \
-	CROSS_COMPILE="$(TARGET_CROSS)" \
-	HOSTCC="$(HOSTCC)" \
-	HOSTCFLAGS="$(HOST_CFLAGS)" \
-	HOSTLDFLAGS="$(HOST_LDFLAGS)" \
-	BL31=$(UBOOT_RK356X_BL31)
+UBOOT_RK356X_MAKE_OPTS = CROSS_COMPILE="$(TARGET_CROSS)"
+UBOOT_RK356X_MAKE_OPTS += HOSTCC="$(HOSTCC)"
+UBOOT_RK356X_MAKE_OPTS += HOSTCFLAGS="$(HOST_CFLAGS)"
+UBOOT_RK356X_MAKE_OPTS += HOSTLDFLAGS="$(HOST_LDFLAGS)"
+UBOOT_RK356X_MAKE_OPTS += BL31=$(UBOOT_RK356X_BL31)
 
 # Board/Defconfig/TPL triplets
 # (Output directory name / U-Boot defconfig / Rockchip DDR binary file)
@@ -48,7 +48,7 @@ define UBOOT_RK356X_BUILD_BOOTLOADER
 	$(@D)/scripts/config --file $(@D)/.config --disable CONFIG_TOOLS_MKEFICAPSULE
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_RK356X_MAKE_OPTS) ROCKCHIP_TPL=$(BATOCERA_RKBIN_DIR)/bin/rk35/$(tpl) olddefconfig
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(UBOOT_RK356X_MAKE_OPTS) ROCKCHIP_TPL=$(BATOCERA_RKBIN_DIR)/bin/rk35/$(tpl)
-	mkdir -p $(@D)/staging/$(board)
+	$(INSTALL) -d $(@D)/staging/$(board)
 	cp $(@D)/u-boot-rockchip.bin $(@D)/staging/$(board)/
 	# Binman generates the SPI binary if CONFIG_ROCKCHIP_SPI_IMAGE is enabled
 	if [ -f $(@D)/u-boot-rockchip-spi.bin ]; then cp $(@D)/u-boot-rockchip-spi.bin $(@D)/staging/$(board)/; \
@@ -56,14 +56,14 @@ define UBOOT_RK356X_BUILD_BOOTLOADER
 endef
 
 define UBOOT_RK356X_BUILD_CMDS
-	mkdir -p $(@D)/staging
+	$(INSTALL) -d $(@D)/staging
 	$(foreach pair, $(UBOOT_RK356X_BUILDPAIR), $(UBOOT_RK356X_BUILD_BOOTLOADER))
 endef
 
 define UBOOT_RK356X_INSTALL_IMAGES_CMDS
 	$(foreach pair, $(UBOOT_RK356X_BUILDPAIR), \
 		board=$$(echo $(pair) | cut -d'/' -f1); \
-		mkdir -p $(BINARIES_DIR)/$$board; \
+		$(INSTALL) -d $(BINARIES_DIR)/$$board; \
 		cp $(@D)/staging/$$board/u-boot-rockchip.bin $(BINARIES_DIR)/$$board/; \
 		if [ -f $(@D)/staging/$$board/u-boot-rockchip-spi.bin ]; then \
 			cp $(@D)/staging/$$board/u-boot-rockchip-spi.bin $(BINARIES_DIR)/$$board/; \

@@ -3,8 +3,8 @@
 # yquake2
 #
 ################################################################################
-# Version: Commits on Dec 11, 2026
-YQUAKE2_VERSION = de039e359425e5540d2e491d88c4751bb4151818
+# Version: Commits on Dec 19, 2026
+YQUAKE2_VERSION = 1a3de871d77c575be5006ac0c373f123f5df1104
 YQUAKE2_SITE = $(call github,yquake2,yquake2remaster,$(YQUAKE2_VERSION))
 YQUAKE2_LICENSE = GPL-2.0
 YQUAKE2_LICENSE_FILES = LICENSE
@@ -46,7 +46,7 @@ YQUAKE2_CONF_OPTS += -DVK_RENDERER=ON
 endif
 
 define YQUAKE2_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/bin/yquake2/baseq2
+	$(INSTALL) -d $(TARGET_DIR)/usr/bin/yquake2/baseq2
 	$(INSTALL) -D $(@D)/release/quake2                 $(TARGET_DIR)/usr/bin/yquake2/
 	$(INSTALL) -D -m 0644 $(@D)/release/ref_*.so       $(TARGET_DIR)/usr/bin/yquake2/
 	$(INSTALL) -D -m 0644 $(@D)/release/baseq2/game.so $(TARGET_DIR)/usr/bin/yquake2/baseq2/

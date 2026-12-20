@@ -3,8 +3,8 @@
 # flycast
 #
 ################################################################################
-# Version: Commits on Dec 12, 2026
-FLYCAST_VERSION = 3ca60892cc2d852cec41a49f9398ec0cf22ed15b
+# Version: Commits on Dec 19, 2026
+FLYCAST_VERSION = ec8e7148994762bc5f6778add4f460558a19c96a
 FLYCAST_SITE = https://github.com/flyinghead/flycast.git
 FLYCAST_SITE_METHOD = git
 FLYCAST_GIT_SUBMODULES = YES
@@ -27,8 +27,8 @@ FLYCAST_CONF_OPTS += -DUSE_OPENMP=ON
 # The tarball has no .git, so pass the version in (see 002-add-version.patch)
 FLYCAST_GIT_HASH = $(shell echo $(FLYCAST_VERSION) | cut -c1-9)
 FLYCAST_GIT_TAG = $(shell $(BR2_GIT) -C $(FLYCAST_DL_DIR)/git describe --tags --always $(FLYCAST_VERSION) 2>/dev/null || echo $(FLYCAST_GIT_HASH))
-FLYCAST_CONF_OPTS += -DGIT_VERSION=$(FLYCAST_GIT_TAG)
 FLYCAST_CONF_OPTS += -DGIT_HASH=$(FLYCAST_GIT_HASH)
+FLYCAST_CONF_OPTS += -DGIT_VERSION=$(FLYCAST_GIT_TAG)
 
 # OpenGL backend
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)

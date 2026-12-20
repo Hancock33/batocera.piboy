@@ -1,7 +1,7 @@
 diff --git a/src/Backends/WaylandBackend.cpp b/src/Backends/WaylandBackend.cpp
 --- a/src/Backends/WaylandBackend.cpp
 +++ b/src/Backends/WaylandBackend.cpp
-@@ -3459,3 +3459,10 @@ namespace gamescope
+@@ -3498,3 +3498,10 @@ namespace gamescope
          return Set( new CWaylandBackend{} );
      }
  }
@@ -35,7 +35,7 @@ diff --git a/src/meson.build b/src/meson.build
  eis_dep = dependency('libeis-1.0', required : get_option('input_emulation'))
  
  wayland_server = dependency('wayland-server', version: '>=1.21')
-@@ -198,7 +199,7 @@ gamescope_version = configure_file(
+@@ -213,7 +214,7 @@ gamescope_version = configure_file(
      include_directories : [reshade_include, sol2_include],
      dependencies: [
        dep_wayland, dep_x11, dep_xdamage, dep_xcomposite, dep_xrender, dep_xext, dep_xfixes,
@@ -77,7 +77,7 @@ diff --git a/src/rendervulkan.cpp b/src/rendervulkan.cpp
 diff --git a/src/wlserver.cpp b/src/wlserver.cpp
 --- a/src/wlserver.cpp
 +++ b/src/wlserver.cpp
-@@ -435,6 +435,7 @@ std::atomic<bool> g_bPendingTouchMovement = { false };
+@@ -513,6 +513,7 @@ std::atomic<bool> g_bPendingTouchMovement = { false };
  
  static void wlserver_touch_associate_connector(struct wlserver_touch *touch)
  {
@@ -85,7 +85,7 @@ diff --git a/src/wlserver.cpp b/src/wlserver.cpp
  	if (touch->connector != nullptr) return;
  
  	// Heuristic to associate a monitor to a touch input device:
-@@ -466,6 +467,7 @@ static void wlserver_touch_associate_connector(struct wlserver_touch *touch)
+@@ -544,6 +545,7 @@ static void wlserver_touch_associate_connector(struct wlserver_touch *touch)
  			connector->GetName(), connector->GetMake(), connector->GetModel(),
  			libinput_device_get_name(lidev));
  	}

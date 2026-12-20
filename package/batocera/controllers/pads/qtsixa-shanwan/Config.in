@@ -1,5 +1,5 @@
 config BR2_PACKAGE_QTSIXA_SHANWAN
-	bool "qtsixashanwan"
+	bool "qtsixa-shanwan"
 	depends on BR2_PACKAGE_BLUEZ5_UTILS
 	select BR2_PACKAGE_LIBUSB
 	select BR2_PACKAGE_LIBUSB_COMPAT

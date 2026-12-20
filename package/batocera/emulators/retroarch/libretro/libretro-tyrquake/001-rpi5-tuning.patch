@@ -1,8 +1,7 @@
 diff --git a/Makefile b/Makefile
-index 54667cb31d..e4c47f776d 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -280,6 +280,15 @@ else ifeq ($(platform), rpi4_64)
+@@ -285,6 +285,15 @@ else ifeq ($(platform), rpi4_64)
          CFLAGS += -march=armv8-a+crc+simd -mtune=cortex-a72
          CFLAGS += -fomit-frame-pointer
  

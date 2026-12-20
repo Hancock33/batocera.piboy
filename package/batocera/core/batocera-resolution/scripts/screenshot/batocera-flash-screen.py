@@ -76,7 +76,7 @@ def build_text_popup_top_center(text: str, text_color: str, font_pt: int) -> Gtk
     out_x, out_y, out_w, _ = get_primary_geometry()
     height_px = max(12, font_pt + 10)
 
-    # Popup bypasses WM (override-redirect) - avoids fullscreen/decoration behavior
+    # Popup bypasses WM (override-redirect) - avoids fullscreen/decoration behaviour
     if os.environ.get("WAYLAND_DISPLAY"):
         win = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
     else:
@@ -84,7 +84,7 @@ def build_text_popup_top_center(text: str, text_color: str, font_pt: int) -> Gtk
 
     win.set_title(WINDOW_TITLE_OSD)
     win.set_decorated(False)
-    win.set_app_paintable(True) # allow CSS color
+    win.set_app_paintable(True) # allow CSS colour
     root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     root.set_size_request(out_w, height_px)
     root.set_hexpand(True); root.set_vexpand(True)
@@ -114,7 +114,7 @@ def build_text_popup_top_center(text: str, text_color: str, font_pt: int) -> Gtk
 
     root.pack_start(label, True, True, 0)
 
-    # Place after map: compute window size then center horizontally
+    # Place after map: compute window size then centre horizontally
     def place_top_center(_w):
         if os.environ.get("WAYLAND_DISPLAY"):
             # Wayland/labwc: only size, don't move

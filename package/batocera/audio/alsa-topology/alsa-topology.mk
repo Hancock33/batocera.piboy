@@ -10,7 +10,7 @@ ALSA_TOPOLOGY_LICENSE = BSD-3-Clause
 ALSA_TOPOLOGY_LICENSE_FILES = LICENSE
 
 define ALSA_TOPOLOGY_INSTALL_TARGET_CMDS
-	mkdir -p $(TARGET_DIR)/usr/share/alsa
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/alsa
 	rsync -a $(@D)/topology/* $(TARGET_DIR)/usr/share/alsa/topology/
 endef
 

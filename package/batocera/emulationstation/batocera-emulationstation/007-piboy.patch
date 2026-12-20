@@ -1,7 +1,7 @@
 Add PIBOY and NOUPDATE build options
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index fba667d..a1eac30 100644
+index 19b1625..2d826f1 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -20,6 +20,8 @@ option(BCM "BCM host" OFF)
@@ -13,7 +13,7 @@ index fba667d..a1eac30 100644
  
  option(ENABLE_FILEMANAGER "Set to ON to enable f1 shortcut for filesystem" OFF)
  option(DISABLE_KODI "Set to ON to disable kodi in menu" OFF)
-@@ -112,6 +114,16 @@ if(RETROBAT)
+@@ -110,6 +112,16 @@ if(RETROBAT)
    add_definitions(-DRETROBAT)
  endif()
  

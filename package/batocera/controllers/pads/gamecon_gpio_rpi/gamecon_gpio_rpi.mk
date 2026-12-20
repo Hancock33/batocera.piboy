@@ -6,6 +6,7 @@
 # Version: Commits on Oct 09, 2024
 GAMECON_GPIO_RPI_VERSION = v1.5
 GAMECON_GPIO_RPI_SITE = $(call github,marqs85,gamecon_gpio_rpi,$(GAMECON_GPIO_RPI_VERSION))
+GAMECON_GPIO_RPI_LICENSE = GPL-2.0+
 
 define GAMECON_GPIO_RPI_FIX_EXTRACT
 	mv $(@D)/gamecon_gpio_rpi/* $(@D)/

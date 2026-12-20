@@ -1,5 +1,5 @@
 diff --git a/src/gui/sdlmain.cpp b/src/gui/sdlmain.cpp
-index 7a0563a..e133afa 100755
+index bbf4d15..2870de2 100755
 --- a/src/gui/sdlmain.cpp
 +++ b/src/gui/sdlmain.cpp
 @@ -52,7 +52,7 @@

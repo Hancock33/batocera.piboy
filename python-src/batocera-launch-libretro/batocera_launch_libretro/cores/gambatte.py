@@ -39,21 +39,21 @@ class Gambatte(RACore):
         core_options.set_from_config('gambatte_mix_frames', 'gb_mix_frames', default='disabled')
 
         if self.system == 'gbc':
-            # GBC Color Correction
+            # GBC Colour Correction
             core_options.set_from_config('gambatte_gbc_color_correction', 'gbc_color_correction', default='disabled')
         elif self.system == 'gb':
             core_options.set('gambatte_gbc_color_correction', 'disabled')
 
         if self.system == 'gb':
-            # GB: Colorization of GB games
+            # GB: Colourisation of GB games
             match self.config.get('gb_colorization', 'GB - DMG'):
                 case 'none':  # No Selection --> Classic Green
                     colorization = 'internal'
                     palette = 'Special 1'
-                case 'GB - Disabled':  # Disabled --> Black and White Color
+                case 'GB - Disabled':  # Disabled --> Black and White Colour
                     colorization = 'disabled'
                     palette = 'Special 1'
-                case 'GB - SmartColor':  # Smart Coloring --> Gambatte's most colorful/appropriate color
+                case 'GB - SmartColor':  # Smart Colouring --> Gambatte's most colourful/appropriate colour
                     colorization = 'auto'
                     palette = 'Special 1'
                 case (

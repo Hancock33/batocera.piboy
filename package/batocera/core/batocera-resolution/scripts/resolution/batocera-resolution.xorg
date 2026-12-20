@@ -150,10 +150,10 @@ f_minTomaxResolution() {
         if [ -n "${BOOTRESOLUTION}" ]; then
             [ -n "${BOOT_RATE}" ] || BOOT_RATE=$(_listed_rate "${BOOT_RES}")
             if [ -n "$BOOT_RATE" ]; then
-                echo "es.resolution setting found. Initializing screen to: ${BOOT_RES} @ ${BOOT_RATE}Hz" >> "$log"
+                echo "es.resolution setting found. Initialising screen to: ${BOOT_RES} @ ${BOOT_RATE}Hz" >> "$log"
                 xrandr --output "${PSCREEN}" --mode "${BOOT_RES}" --rate "${BOOT_RATE}"
             else
-                echo "es.resolution setting found. Initializing screen to: ${BOOT_RES}" >> "$log"
+                echo "es.resolution setting found. Initialising screen to: ${BOOT_RES}" >> "$log"
                 xrandr --output "${PSCREEN}" --mode "${BOOT_RES}"
             fi
         else

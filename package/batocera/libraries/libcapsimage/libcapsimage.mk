@@ -13,7 +13,7 @@ LIBCAPSIMAGE_INSTALL_STAGING = YES
 
 define LIBCAPSIMAGE_FSUAE
 	# FS-UAE specific install
-	mkdir -p $(TARGET_DIR)/usr/share/fs-uae/Plugins
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/fs-uae/Plugins
 	ln -sf /usr/lib/libcapsimage.so.5.1 $(TARGET_DIR)/usr/share/fs-uae/Plugins/capsimg.so
 	echo 5.1 > $(TARGET_DIR)/usr/share/fs-uae/Plugins/Version.txt
 endef

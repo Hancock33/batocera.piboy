@@ -22,7 +22,7 @@ SINDEN_GUNS_LIBS_ARCH_DIR = undefined
 endif
 
 define SINDEN_GUNS_LIBS_INSTALL_TARGET_CMDS
-	$(INSTALL) -m 0644 -D $(@D)/$(SINDEN_GUNS_LIBS_ARCH_DIR)/libCameraInterface.so $(TARGET_DIR)/usr/share/sinden/libCameraInterface.so
+	$(INSTALL) -D -m 0644 $(@D)/$(SINDEN_GUNS_LIBS_ARCH_DIR)/libCameraInterface.so $(TARGET_DIR)/usr/share/sinden/libCameraInterface.so
 endef
 
 $(eval $(generic-package))

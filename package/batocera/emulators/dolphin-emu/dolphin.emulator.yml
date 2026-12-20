@@ -330,7 +330,7 @@ cores:
     systems:
       - name: wiiware
         file_extensions:
-        add:
+          add:
             - wad
       - name: gamecube
         file_extensions: &gamecube

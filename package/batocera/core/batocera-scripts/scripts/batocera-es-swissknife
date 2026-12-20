@@ -160,7 +160,7 @@ case ${1,,} in
 		  --emukill  <s>  will exit any running EMULATORS
 		  --espid         checks if EmulationStation is currently active
 		                    This number is the real PID of the binary!
-		                    If the ouput is 0 or return 1 then ES isn't active
+		                    If the output is 0 or return 1 then ES isn't active
 		  --emupid        to check if an Emulator is running
 		                    The output is the full process-list till emulator
 		                    If output is 0 or return not eq 0 no emulator active!

@@ -20,7 +20,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import ROMS
@@ -32,23 +32,39 @@ if TYPE_CHECKING:
     from batocera_launch import LibretroConfig
 
 
+_NAME_FALLBACKS: Final = (
+    ('reckoning', 'xatrix'),
+    ('zaero', 'zaero'),
+    ('zero', 'rogue'),
+    ('destruction', 'smd'),
+)
+
+
+def _game_directory(rom: Path) -> str:
+    # .quake2 files hold the game folder, e.g. xatrix. Empty files fall back to the file name.
+    lines = rom.read_text(encoding='utf-8').splitlines() if rom.is_file() else []
+    directory = lines[0].strip().strip('/').lower() if lines else ''
+
+    if directory and '/' not in directory and directory not in {'.', '..'}:
+        return directory
+
+    name = rom.name.lower()
+    return next((folder for word, folder in _NAME_FALLBACKS if word in name), 'baseq2')
+
+
+# Mission packs that have their own core.
+_MISSION_CORES: Final = {'xatrix', 'rogue', 'zaero'}
+
+
 @cached_dataclass
 class Vitaquake2(Core):
     @cached_property
     def _mission(self) -> tuple[str, Path]:
-        # vitaquake2 - choose core based on directory
-        name = self.config.rom.name.lower()
+        # vitaquake2 - each mission pack has its own core. Other folders play on the base core.
+        directory = _game_directory(self.config.rom)
+        core = f'vitaquake2-{directory}' if directory in _MISSION_CORES else self.emulator.core
 
-        if 'reckoning' in name:
-            return 'vitaquake2-xatrix', ROMS / 'quake2' / 'xatrix' / 'pak0.pak'
-
-        if 'zero' in name:
-            return 'vitaquake2-rogue', ROMS / 'quake2' / 'rogue' / 'pak0.pak'
-
-        if 'zaero' in name:
-            return 'vitaquake2-zaero', ROMS / 'quake2' / 'zaero' / 'pak0.pak'
-
-        return self.emulator.core, ROMS / 'quake2' / 'baseq2' / 'pak0.pak'
+        return core, ROMS / 'ports' / 'quake2' / directory / 'pak0.pak'
 
     @cached_property
     def library_prefix(self) -> str:
