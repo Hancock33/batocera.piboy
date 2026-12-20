@@ -1,8 +1,8 @@
 diff --git a/drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c b/drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c
-index 1b8e843020d6..41767571842a 100644
+index 1ff1a6c23c65..902490449c5a 100644
 --- a/drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c
 +++ b/drivers/gpu/drm/amd/display/dc/basics/dce_calcs.c
-@@ -2869,7 +2869,8 @@ static void populate_initial_data(
+@@ -2870,7 +2870,8 @@ static void populate_initial_data(
  			data->bytes_per_pixel[num_displays + 4] = 4;
  			break;
  		}
@@ -12,7 +12,7 @@ index 1b8e843020d6..41767571842a 100644
  		data->stereo_mode[num_displays + 4] = bw_def_mono;
  
  
-@@ -2998,7 +2999,8 @@ static void populate_initial_data(
+@@ -3000,7 +3001,8 @@ static void populate_initial_data(
  			data->bytes_per_pixel[num_displays + 4] = 4;
  		}
  
@@ -154,10 +154,10 @@ index e691a1cf3356..c07ab413a6cc 100644
  
  static void dce60_timing_generator_enable_advanced_request(
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-index f593aae34745..446c81a6560f 100644
+index f36af673485b..b86c12d57b31 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-@@ -3173,6 +3173,19 @@ static void dce110_program_front_end_for_pipe(
+@@ -3174,6 +3174,19 @@ static void dce110_program_front_end_for_pipe(
  
  	pipe_ctx->plane_res.scl_data.lb_params.alpha_en = pipe_ctx->bottom_pipe != NULL;
  

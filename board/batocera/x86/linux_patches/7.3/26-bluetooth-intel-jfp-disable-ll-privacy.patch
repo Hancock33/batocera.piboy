@@ -31,7 +31,7 @@ index 6b49e662a98b..940dc0fa090f 100644
  		hdev->set_bdaddr = btusb_set_bdaddr_marvell;
  
 diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
-index 508f743e28b4..0241dba0f494 100644
+index 3fc7d3dd92ef..6863d9a915ea 100644
 --- a/include/net/bluetooth/hci.h
 +++ b/include/net/bluetooth/hci.h
 @@ -375,6 +375,16 @@ enum {
@@ -52,10 +52,10 @@ index 508f743e28b4..0241dba0f494 100644
  };
  
 diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index d2811f3e90b7..41554f66de1f 100644
+index 6daaa459177e..6fdb2e3a172d 100644
 --- a/include/net/bluetooth/hci_core.h
 +++ b/include/net/bluetooth/hci_core.h
-@@ -2015,7 +2015,9 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
+@@ -2022,7 +2022,9 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
  #define scan_coded(dev) (((dev)->le_tx_def_phys & HCI_LE_SET_PHY_CODED) || \
  			 ((dev)->le_rx_def_phys & HCI_LE_SET_PHY_CODED))
  
