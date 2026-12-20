@@ -21,20 +21,20 @@ HOST_RAZE_CONF_OPTS += -DSKIP_INSTALL_ALL=ON
 # The TOOLS_ONLY=ON option is not implemented in Raze yet.
 # This does in fact build the entire engine, not just the build tools.
 # We disable Vulkan to avoid having to depend on `host-xlib_libX11`.
-HOST_RAZE_CONF_OPTS += -DTOOLS_ONLY=ON
 HOST_RAZE_CONF_OPTS += -DHAVE_VULKAN=OFF
+HOST_RAZE_CONF_OPTS += -DTOOLS_ONLY=ON
 HOST_RAZE_SUPPORTS_IN_SOURCE_BUILD = NO
 
 define HOST_RAZE_INSTALL_CMDS
 	# Skip install as we only need `ImportExecutables.cmake` from the build directory.
 endef
 
-RAZE_CONF_OPTS += -DNO_GTK=ON
-RAZE_CONF_OPTS += -DFORCE_CROSSCOMPILE=ON
 RAZE_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
+RAZE_CONF_OPTS += -DFORCE_CROSSCOMPILE=ON
 RAZE_CONF_OPTS += -DIMPORT_EXECUTABLES="$(HOST_RAZE_BUILDDIR)/ImportExecutables.cmake"
-RAZE_CONF_OPTS += -DINSTALL_SOUNDFONT_PATH="/usr/share/raze"
 RAZE_CONF_OPTS += -DINSTALL_PK3_PATH="/usr/share/raze/"
+RAZE_CONF_OPTS += -DINSTALL_SOUNDFONT_PATH="/usr/share/raze"
+RAZE_CONF_OPTS += -DNO_GTK=ON
 RAZE_CONF_OPTS += -DPROGDIR="/usr/share/raze"
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)

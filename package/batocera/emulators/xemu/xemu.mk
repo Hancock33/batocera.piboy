@@ -17,11 +17,11 @@ XEMU_EMULATOR_INFO = xemu.emulator.yml
 
 XEMU_EXTRA_DOWNLOADS = https://github.com/xemu-project/xemu-dashboard/releases/download/v20250806-0635/xbox_hdd.qcow2
 
-XEMU_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
-XEMU_CONF_OPTS += --target-list=i386-softmmu
 XEMU_CONF_OPTS += --disable-werror
 XEMU_CONF_OPTS += --enable-lto
 XEMU_CONF_OPTS += --enable-pixman
+XEMU_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
+XEMU_CONF_OPTS += --target-list=i386-softmmu
 
 # Vulkan
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86),y)

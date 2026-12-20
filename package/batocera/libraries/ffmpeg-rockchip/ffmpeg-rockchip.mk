@@ -25,38 +25,38 @@ FFMPEG_ROCKCHIP_INSTALL_STAGING = YES
 FFMPEG_ROCKCHIP_CPE_ID_VENDOR = ffmpeg
 
 FFMPEG_ROCKCHIP_CONF_OPTS = --prefix=/usr
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-avfilter
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-version3
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-logging
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-optimizations
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-extra-warnings
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-avdevice
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-avcodec
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-avformat
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-network
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-gray
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-swscale-alpha
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-small
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-dxva2
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-runtime-cpudetect
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-hardcoded-tables
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mipsdsp
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mipsdspr2
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-msa
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-hwaccels
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-avisynth
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-cuda
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-cuvid
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-nvenc
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-avisynth
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-doc
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-dxva2
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-extra-warnings
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-frei0r
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libopencore-amrnb
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libopencore-amrwb
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-gray
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-hardcoded-tables
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libdc1394
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libgsm
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libilbc
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libopencore-amrnb
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libopencore-amrwb
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvo-amrwbenc
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mipsdsp
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mipsdspr2
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-msa
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-nvenc
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-small
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-symver
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-doc
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-version3
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-avcodec
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-avdevice
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-avfilter
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-avformat
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-hwaccels
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-logging
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-network
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-optimizations
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-runtime-cpudetect
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-swscale-alpha
 
 # batocera - ensure rockchip hwaccel is enabled
 ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA)$(BR2_PACKAGE_ROCKCHIP_MPP),yy)
@@ -138,43 +138,43 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --disable-swscale
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_ENCODERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-encoders
 FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_ENCODERS)),--enable-encoder=$(x))
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-encoders
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DECODERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-decoders
 FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DECODERS)),--enable-decoder=$(x))
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-decoders
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_MUXERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-muxers
 FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_MUXERS)),--enable-muxer=$(x))
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-muxers
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DEMUXERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-demuxers
 FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DEMUXERS)),--enable-demuxer=$(x))
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-demuxers
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PARSERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-parsers
 FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PARSERS)),--enable-parser=$(x))
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-parsers
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_BSFS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-bsfs
 FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_BSFS)),--enable-bsf=$(x))
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-bsfs
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PROTOCOLS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-protocols
 FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PROTOCOLS)),--enable-protocol=$(x))
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-protocols
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_FILTERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-filters
 FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_FILTERS)),--enable-filter=$(x))
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-filters
 endif
 
 ifeq ($(BR2_PACKAGE_FFMPEG_ROCKCHIP_INDEVS),y)
@@ -270,9 +270,9 @@ endif
 
 ifeq ($(BR2_PACKAGE_LIBVORBIS),y)
 FFMPEG_ROCKCHIP_DEPENDENCIES += libvorbis
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-encoder=libvorbis
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libvorbis
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-muxer=ogg
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-encoder=libvorbis
 endif
 
 ifeq ($(BR2_PACKAGE_LIBVA),y)
@@ -435,8 +435,8 @@ ifeq ($(BR2_X86_CPU_HAS_MMX),y)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-x86asm
 FFMPEG_ROCKCHIP_DEPENDENCIES += host-nasm
 else
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-x86asm
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mmx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-x86asm
 endif
 
 ifeq ($(BR2_X86_CPU_HAS_SSE),y)

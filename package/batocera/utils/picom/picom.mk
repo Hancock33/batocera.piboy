@@ -12,12 +12,12 @@ PICOM_DEPENDENCIES += libconfig libev libxcb pixman uthash xcb-util xcb-util-ima
 PICOM_DEPENDENCIES += xlib_libXcomposite xlib_libXdamage xlib_libXext xlib_libXfixes xlib_libXpresent
 PICOM_DEPENDENCIES += xlib_libXrandr xlib_libXrender xorgproto
 
-PICOM_CONF_OPTS += -Dsanitize=false
 PICOM_CONF_OPTS += -Dcompton=true
-PICOM_CONF_OPTS += -Dwith_docs=false
-PICOM_CONF_OPTS += -Dunittest=false
-PICOM_CONF_OPTS += -Dmodularize=false
 PICOM_CONF_OPTS += -Dllvm_coverage=false
+PICOM_CONF_OPTS += -Dmodularize=false
+PICOM_CONF_OPTS += -Dsanitize=false
+PICOM_CONF_OPTS += -Dunittest=false
+PICOM_CONF_OPTS += -Dwith_docs=false
 
 ifeq ($(BR2_PACKAGE_DBUS),y)
 PICOM_DEPENDENCIES += dbus

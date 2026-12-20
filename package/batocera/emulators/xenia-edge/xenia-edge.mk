@@ -17,8 +17,8 @@ XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
 XENIA_EDGE_CONF_OPTS += -DPython3_EXECUTABLE=$(HOST_DIR)/bin/python3
 XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_MISC=OFF
 XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_TESTS=OFF
-XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_PROFILER=OFF
 XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_LTO=ON
+XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_PROFILER=OFF
 
 XENIA_EDGE_SLANG_VERSION = 2026.8
 XENIA_EDGE_SLANG_SOURCE = slang-$(XENIA_EDGE_SLANG_VERSION)-linux-$(HOSTARCH).tar.gz
@@ -49,11 +49,11 @@ define XENIA_EDGE_POST_PROCESS
 	rm -rf $(TARGET_DIR)/usr/bin/xenia-edge/patches && $(INSTALL) -d $(TARGET_DIR)/usr/bin/xenia-edge/patches
 	rm -rf $(@D)/temp && $(INSTALL) -d $(@D)/temp
 	( cd $(@D)/temp && git init && \
-	  git remote add origin https://github.com/xenia-canary/game-patches.git && \
-	  git config core.sparsecheckout true && \
-	  echo "patches/*.toml" >> .git/info/sparse-checkout && \
-	  git pull --depth=1 origin main && \
-	  mv -f patches/*.toml $(TARGET_DIR)/usr/bin/xenia-edge/patches \
+		git remote add origin https://github.com/xenia-canary/game-patches.git && \
+		git config core.sparsecheckout true && \
+		echo "patches/*.toml" >> .git/info/sparse-checkout && \
+		git pull --depth=1 origin main && \
+		mv -f patches/*.toml $(TARGET_DIR)/usr/bin/xenia-edge/patches \
 	)
 
 	# Clean up the temporary directory

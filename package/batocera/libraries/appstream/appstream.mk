@@ -16,8 +16,8 @@ APPSTREAM_INSTALL_STAGING = YES
 
 APPSTREAM_CONF_OPTS = -Dstemming=false -Dsystemd=false -Dvapi=false -Dqt=false
 APPSTREAM_CONF_OPTS += -Dcompose=false -Dblake3-support=false -Dbash-completion=false
-APPSTREAM_CONF_OPTS += -Dgir=false -Dtools=false -Ddisplay-detection=none
 APPSTREAM_CONF_OPTS += -Ddocs=false -Dapidocs=false -Dinstall-docs=false -Dman=false
+APPSTREAM_CONF_OPTS += -Dgir=false -Dtools=false -Ddisplay-detection=none
 
 ifeq ($(BR2_PACKAGE_ZSTD),y)
 APPSTREAM_CONF_OPTS += -Dzstd-support=true

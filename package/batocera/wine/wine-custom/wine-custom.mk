@@ -27,6 +27,8 @@ HOST_WINE_CUSTOM_PRE_CONFIGURE_HOOKS += WINE_CUSTOM_AUTOGEN
 # Wine needs its own directory structure and tools for cross compiling
 WINE_CUSTOM_CONF_OPTS = --with-wine-tools=$(BUILD_DIR)/host-wine-custom-$(WINE_CUSTOM_VERSION)
 WINE_CUSTOM_CONF_OPTS += --disable-tests
+WINE_CUSTOM_CONF_OPTS += --exec-prefix=/usr/wine/wine-custom
+WINE_CUSTOM_CONF_OPTS += --prefix=/usr/wine/wine-custom
 WINE_CUSTOM_CONF_OPTS += --without-capi
 WINE_CUSTOM_CONF_OPTS += --without-coreaudio
 WINE_CUSTOM_CONF_OPTS += --without-gettext
@@ -35,12 +37,10 @@ WINE_CUSTOM_CONF_OPTS += --without-gphoto
 WINE_CUSTOM_CONF_OPTS += --without-mingw
 WINE_CUSTOM_CONF_OPTS += --without-opencl
 WINE_CUSTOM_CONF_OPTS += --without-oss
-WINE_CUSTOM_CONF_OPTS += --prefix=/usr/wine/wine-custom
-WINE_CUSTOM_CONF_OPTS += --exec-prefix=/usr/wine/wine-custom
 
 ifeq ($(BR2_x86_64),y)
-WINE_CUSTOM_CONF_OPTS += --enable-win64
 WINE_CUSTOM_CONF_OPTS += --enable-tools
+WINE_CUSTOM_CONF_OPTS += --enable-win64
 else
 WINE_CUSTOM_CONF_OPTS += --disable-win64
 endif

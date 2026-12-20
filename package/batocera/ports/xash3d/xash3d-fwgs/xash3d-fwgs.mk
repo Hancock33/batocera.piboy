@@ -14,9 +14,9 @@ XASH3D_FWGS_DEPENDENCIES += opusfile sdl2 sdl2_image sdl2_mixer sdl2_ttf zlib
 XASH3D_FWGS_EMULATOR_INFO = xash3d_fwgs.emulator.yml
 
 XASH3D_FWGS_CONF_OPTS += --build-type=release
+XASH3D_FWGS_CONF_OPTS += --disable-menu-changegame
 XASH3D_FWGS_CONF_OPTS += --enable-packaging
 XASH3D_FWGS_CONF_OPTS += --sdl2=$(STAGING_DIR)/usr
-XASH3D_FWGS_CONF_OPTS += --disable-menu-changegame
 
 ifeq ($(BR2_ARCH_IS_64),y)
 XASH3D_FWGS_CONF_OPTS += --64bits

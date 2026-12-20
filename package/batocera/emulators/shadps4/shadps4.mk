@@ -27,8 +27,8 @@ SHADPS4_CONF_OPTS += -DENABLE_UPDATER=OFF
 # Code generators must run on the build machine, not the target:
 # - 002-Allow-using-system-protobuf-and-a-host-protoc.patch
 # - 003-host_shaders-allow-overriding-GLSLANG_COMPILER.patch
-SHADPS4_CONF_OPTS += -DSHADPS4_PROTOC_EXECUTABLE=$(HOST_DIR)/bin/protoc
 SHADPS4_CONF_OPTS += -DGLSLANG_COMPILER=$(HOST_DIR)/bin/glslang
+SHADPS4_CONF_OPTS += -DSHADPS4_PROTOC_EXECUTABLE=$(HOST_DIR)/bin/protoc
 
 # Dear_ImGui_FontEmbed is a build-time code generator too. Rather than adding
 # a host- package just for it, build it with the host compiler before

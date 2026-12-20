@@ -16,19 +16,19 @@ $(eval $(call register,libretro.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,gfxbackend.libretro.emulator.yml))
 
 RETROARCH_CONF_OPTS = --prefix=/usr
+RETROARCH_CONF_OPTS += --disable-cdrom
+RETROARCH_CONF_OPTS += --disable-discord
+RETROARCH_CONF_OPTS += --disable-gamemode
 RETROARCH_CONF_OPTS += --disable-oss
 RETROARCH_CONF_OPTS += --disable-qt
-RETROARCH_CONF_OPTS += --enable-threads
-RETROARCH_CONF_OPTS += --enable-ozone
-RETROARCH_CONF_OPTS += --enable-xmb
-RETROARCH_CONF_OPTS += --disable-discord
 RETROARCH_CONF_OPTS += --enable-flac
 RETROARCH_CONF_OPTS += --enable-lua
 RETROARCH_CONF_OPTS += --enable-networking
-RETROARCH_CONF_OPTS += --enable-translate
+RETROARCH_CONF_OPTS += --enable-ozone
 RETROARCH_CONF_OPTS += --enable-rgui
-RETROARCH_CONF_OPTS += --disable-cdrom
-RETROARCH_CONF_OPTS += --disable-gamemode
+RETROARCH_CONF_OPTS += --enable-threads
+RETROARCH_CONF_OPTS += --enable-translate
+RETROARCH_CONF_OPTS += --enable-xmb
 
 ifeq ($(BR2_ENABLE_DEBUG),y)
 RETROARCH_CONF_OPTS += --enable-debug

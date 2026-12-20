@@ -16,11 +16,11 @@ MONO_SRC_CPE_ID_VENDOR = mono-project
 MONO_SRC_AUTORECONF = YES
 
 MONO_SRC_COMMON_CONF_OPTS = --with-mcs-docs=no
-MONO_SRC_COMMON_CONF_OPTS += --with-ikvm-native=no
-MONO_SRC_COMMON_CONF_OPTS += --enable-minimal=profiler,debug
-MONO_SRC_COMMON_CONF_OPTS += --enable-static
 MONO_SRC_COMMON_CONF_OPTS += --disable-btls
 MONO_SRC_COMMON_CONF_OPTS += --disable-system-aot
+MONO_SRC_COMMON_CONF_OPTS += --enable-minimal=profiler,debug
+MONO_SRC_COMMON_CONF_OPTS += --enable-static
+MONO_SRC_COMMON_CONF_OPTS += --with-ikvm-native=no
 
 # Disable managed code (mcs folder) from building
 MONO_SRC_CONF_OPTS = $(MONO_SRC_COMMON_CONF_OPTS) --disable-mcs-build

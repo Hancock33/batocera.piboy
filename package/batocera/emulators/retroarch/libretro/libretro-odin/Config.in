@@ -12,5 +12,5 @@ config BR2_PACKAGE_LIBRETRO_ODIN
 	  https://github.com/WizzardSK/odin-libretro
 
 comment "LIBRETRO_ODIN needs a toolchain w/ C++ and OpenGL"
-	depends on BR2_x86_64
 	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_PACKAGE_HAS_LIBGL
+	depends on BR2_x86_64

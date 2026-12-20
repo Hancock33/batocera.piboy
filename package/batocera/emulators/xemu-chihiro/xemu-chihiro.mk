@@ -15,11 +15,11 @@ XEMU_CHIHIRO_DEPENDENCIES += host-cmake host-meson host-pkgconf host-python-dist
 XEMU_CHIHIRO_DEPENDENCIES += host-python3
 XEMU_CHIHIRO_EMULATOR_INFO = xemu-chihiro.emulator.yml
 
-XEMU_CHIHIRO_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
-XEMU_CHIHIRO_CONF_OPTS += --target-list=i386-softmmu
 XEMU_CHIHIRO_CONF_OPTS += --disable-werror
 XEMU_CHIHIRO_CONF_OPTS += --enable-lto
 XEMU_CHIHIRO_CONF_OPTS += --enable-pixman
+XEMU_CHIHIRO_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
+XEMU_CHIHIRO_CONF_OPTS += --target-list=i386-softmmu
 
 # Vulkan
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86),y)

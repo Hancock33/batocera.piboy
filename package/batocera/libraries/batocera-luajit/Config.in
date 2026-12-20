@@ -7,16 +7,16 @@ config BR2_PACKAGE_BATOCERA_LUAJIT_ARCH_SUPPORTS
 	default y if BR2_powerpc
 	# -m32 flag is used for 32bit builds and host-luajit has
 	# limited architecture support
-	depends on BR2_HOSTARCH = "x86_64" || BR2_HOSTARCH = "x86" || BR2_HOSTARCH = "aarch64"
 	# Building for 64-bit target requires a 64-bit host
 	depends on !BR2_ARCH_IS_64 || BR2_HOSTARCH = "x86_64" || BR2_HOSTARCH = "aarch64"
+	depends on BR2_HOSTARCH = "x86_64" || BR2_HOSTARCH = "x86" || BR2_HOSTARCH = "aarch64"
 
 config BR2_PACKAGE_BATOCERA_LUAJIT
 	bool "batocera-luajit"
-	depends on !BR2_STATIC_LIBS # dlopen
 	# Luajit is only available for some target architectures, and
 	# has some complexity wrt 32/64. See luajit.mk for details.
 	depends on BR2_PACKAGE_BATOCERA_LUAJIT_ARCH_SUPPORTS
+	depends on !BR2_STATIC_LIBS # dlopen
 	# luajit.mk uses the "-m32" compiler option to build 32bit
 	# binaries, so check if that option is supported. See
 	# luajit.mk for details.

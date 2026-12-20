@@ -167,6 +167,9 @@ config BR2_PACKAGE_DUCKSTATION
 - Attributes are indented with one tab; help text with one tab plus two
   spaces.
 - The prompt is the package name in lower case.
+- Wrap help text at 72 columns, counting the tab as 8, so at most 62
+  characters of text per line.
+- End the help text with the upstream URL, after an empty line.
 - One `select` per line.
 - **`select` lines are sorted alphabetically** by the full symbol name, e.g.
   `BR2_PACKAGE_BATOCERA_SDL3` comes before `BR2_PACKAGE_BOOST`. Conditional

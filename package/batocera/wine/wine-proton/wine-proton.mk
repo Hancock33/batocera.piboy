@@ -29,6 +29,8 @@ HOST_WINE_PROTON_PRE_CONFIGURE_HOOKS += WINE_PROTON_AUTOGEN
 # Wine needs its own directory structure and tools for cross compiling
 WINE_PROTON_CONF_OPTS = --with-wine-tools=$(BUILD_DIR)/host-wine-proton-$(WINE_PROTON_VERSION)
 WINE_PROTON_CONF_OPTS += --disable-tests
+WINE_PROTON_CONF_OPTS += --exec-prefix=/usr/wine/wine-proton
+WINE_PROTON_CONF_OPTS += --prefix=/usr/wine/wine-proton
 WINE_PROTON_CONF_OPTS += --without-capi
 WINE_PROTON_CONF_OPTS += --without-coreaudio
 WINE_PROTON_CONF_OPTS += --without-gettext
@@ -37,8 +39,6 @@ WINE_PROTON_CONF_OPTS += --without-gphoto
 WINE_PROTON_CONF_OPTS += --without-mingw
 WINE_PROTON_CONF_OPTS += --without-opencl
 WINE_PROTON_CONF_OPTS += --without-oss
-WINE_PROTON_CONF_OPTS += --prefix=/usr/wine/wine-proton
-WINE_PROTON_CONF_OPTS += --exec-prefix=/usr/wine/wine-proton
 
 ifeq ($(BR2_x86_64),y)
 WINE_PROTON_CONF_OPTS += --enable-archs=x86_64,i386
