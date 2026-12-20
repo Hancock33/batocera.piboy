@@ -28,9 +28,7 @@ WIRINGOP_PYTHON_DEPENDENCIES += host-swig
 
 WIRINGOP_PYTHON_SETUP_TYPE = setuptools
 
-# Add the flag to ignore implicit function declaration errors
-WIRINGOP_PYTHON_ENV = \
-	CFLAGS="$(TARGET_CFLAGS) -Wno-error=implicit-function-declaration"
+WIRINGOP_PYTHON_ENV = CFLAGS="$(TARGET_CFLAGS)"
 
 define WIRINGOP_PYTHON_BINDINGS
 	cd $(@D) && $(HOST_DIR)/bin/python3 generate-bindings.py > $(@D)/bindings.i

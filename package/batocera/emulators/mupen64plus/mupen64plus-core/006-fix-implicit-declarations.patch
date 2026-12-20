@@ -1,0 +1,33 @@
+diff --git a/src/main/main.c b/src/main/main.c
+--- a/src/main/main.c
++++ b/src/main/main.c
+@@ -35,6 +35,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <libgen.h>
+ 
+ #define M64P_CORE_PROTOTYPES 1
+ #include "api/callbacks.h"
+diff --git a/src/main/savestates.c b/src/main/savestates.c
+--- a/src/main/savestates.c
++++ b/src/main/savestates.c
+@@ -43,6 +43,7 @@
+ #include "device/device.h"
+ #include "main/list.h"
+ #include "main/main.h"
++#include "main/screenshot.h"
+ #include "osal/files.h"
+ #include "osal/preproc.h"
+ #include "osd/osd.h"
+diff --git a/src/main/screenshot.c b/src/main/screenshot.c
+--- a/src/main/screenshot.c
++++ b/src/main/screenshot.c
+@@ -34,6 +34,7 @@
+ #include "api/m64p_types.h"
+ #include "main/main.h"
+ #include "main/rom.h"
++#include "main/screenshot.h"
+ #include "main/util.h"
+ #include "osal/files.h"
+ #include "osal/preproc.h"

@@ -1,0 +1,13 @@
+diff --git a/platform/common/mp3_drmp3.c b/platform/common/mp3_drmp3.c
+--- a/platform/common/mp3_drmp3.c
++++ b/platform/common/mp3_drmp3.c
+@@ -15,6 +15,9 @@
+ #define __acrt_iob_func __acrt_iob_func2
+ #define _wfopen_s(p,m)	NULL
+ #define _wfopen(p,m)	NULL
++// fopen is remapped to rfopen, fopen64 is not: route it through fopen too
++#undef fopen64
++#define fopen64 fopen
+ #endif
+ #ifdef __GP2X__
+ #define mp3dec_decode _mp3dec_decode
