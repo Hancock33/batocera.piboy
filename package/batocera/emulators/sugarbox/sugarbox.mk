@@ -3,8 +3,8 @@
 # sugarbox
 #
 ################################################################################
-# Version: Commits on Dec 18, 2026
-SUGARBOX_VERSION = f0798bb089761bb6228d0de55ebf63c0981713a4
+# Version: Commits on Dec 19, 2026
+SUGARBOX_VERSION = fef0e63975cd9a0502329b48fc50ad49b00ceff8
 SUGARBOX_SITE = https://github.com/Tom1975/SugarboxV2.git
 SUGARBOX_SITE_METHOD = git
 SUGARBOX_GIT_SUBMODULES = YES
