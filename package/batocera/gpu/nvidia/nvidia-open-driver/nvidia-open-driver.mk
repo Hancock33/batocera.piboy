@@ -150,11 +150,10 @@ endif
 # They can't do everything like everyone. They need those variables,
 # because they don't recognise the usual variables set by the kernel
 # build system. We also need to tell them what modules to build.
-NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS = \
-	NV_KERNEL_SOURCES="$(LINUX_DIR)" \
-	NV_KERNEL_OUTPUT="$(LINUX_DIR)" \
-	NV_KERNEL_MODULES="$(NVIDIA_OPEN_DRIVER_MODULES)" \
-	IGNORE_CC_MISMATCH="1"
+NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS = NV_KERNEL_SOURCES="$(LINUX_DIR)"
+NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS += NV_KERNEL_OUTPUT="$(LINUX_DIR)"
+NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS += NV_KERNEL_MODULES="$(NVIDIA_OPEN_DRIVER_MODULES)"
+NVIDIA_OPEN_DRIVER_MODULE_MAKE_OPTS += IGNORE_CC_MISMATCH="1"
 
 # move to the kernel-open modules since 560.35.03
 NVIDIA_OPEN_DRIVER_MODULE_SUBDIRS = kernel-open

@@ -150,11 +150,10 @@ endif
 # They can't do everything like everyone. They need those variables,
 # because they don't recognise the usual variables set by the kernel
 # build system. We also need to tell them what modules to build.
-NVIDIA580_LEGACY_DRIVER_MODULE_MAKE_OPTS = \
-	NV_KERNEL_SOURCES="$(LINUX_DIR)" \
-	NV_KERNEL_OUTPUT="$(LINUX_DIR)" \
-	NV_KERNEL_MODULES="$(NVIDIA580_LEGACY_DRIVER_MODULES)" \
-	IGNORE_CC_MISMATCH="1"
+NVIDIA580_LEGACY_DRIVER_MODULE_MAKE_OPTS = NV_KERNEL_SOURCES="$(LINUX_DIR)"
+NVIDIA580_LEGACY_DRIVER_MODULE_MAKE_OPTS += NV_KERNEL_OUTPUT="$(LINUX_DIR)"
+NVIDIA580_LEGACY_DRIVER_MODULE_MAKE_OPTS += NV_KERNEL_MODULES="$(NVIDIA580_LEGACY_DRIVER_MODULES)"
+NVIDIA580_LEGACY_DRIVER_MODULE_MAKE_OPTS += IGNORE_CC_MISMATCH="1"
 
 # use kernel proprietary drivers for GTX 10-series (Pascal), GTX 900 (Maxwell) etc
 NVIDIA580_LEGACY_DRIVER_MODULE_SUBDIRS = kernel

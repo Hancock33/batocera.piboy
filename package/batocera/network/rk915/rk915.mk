@@ -9,9 +9,8 @@ RK915_SITE = $(call github,ImanolBarba,rk915,$(RK915_VERSION))
 RK915_LICENSE = GPL-2.0
 RK915_LICENSE_FILES = LICENSE
 
-RK915_MODULE_MAKE_OPTS = \
-	CONFIG_RK915=m \
-	USER_EXTRA_CFLAGS="-Wno-error"
+RK915_MODULE_MAKE_OPTS = CONFIG_RK915=m
+RK915_MODULE_MAKE_OPTS += USER_EXTRA_CFLAGS="-Wno-error"
 
 # Install firmware files to /lib/firmware/ when the source ships them under
 # firmware/ (they come from the stock R36 Ultra ROM)
