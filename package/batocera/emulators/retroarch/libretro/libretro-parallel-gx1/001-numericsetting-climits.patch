@@ -1,0 +1,11 @@
+diff --git a/Source/Core/InputCommon/ControllerEmu/Setting/NumericSetting.cpp b/Source/Core/InputCommon/ControllerEmu/Setting/NumericSetting.cpp
+--- a/Source/Core/InputCommon/ControllerEmu/Setting/NumericSetting.cpp
++++ b/Source/Core/InputCommon/ControllerEmu/Setting/NumericSetting.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "Common/StringUtil.h"
+ 
++#include <climits>
+ #include <cstdlib>
+ #include <cstring>
+ 
