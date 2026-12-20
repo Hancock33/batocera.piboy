@@ -168,7 +168,7 @@ config BR2_PACKAGE_DUCKSTATION
   spaces.
 - The prompt is the package name in lower case.
 - Wrap help text at 72 columns, counting the tab as 8, so at most 62
-  characters of text per line.
+  characters of text per line. URLs are not wrapped, even if longer.
 - End the help text with the upstream URL, after an empty line.
 - One `select` per line.
 - **`select` lines are sorted alphabetically** by the full symbol name, e.g.
