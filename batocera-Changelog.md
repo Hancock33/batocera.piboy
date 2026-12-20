@@ -46,7 +46,7 @@
 - Handheld LED battery mode: the joystick LEDs show the battery level, with levels, colours and effects set in EmulationStation, and LED colour presets
 - Ikemen GO options for VSync, stretch to screen, scaling filter and match aspect ratio
 - Install Batocera to the internal Android storage from the install menu
-- Internet radio, Plex and Jellyfin as EmulationStation music sources, with the option to keep the music playing in games at its own volume
+- Internet radio, Plex, Jellyfin and Audius as EmulationStation music sources, with the option to keep the music playing in games at its own volume
 - Keisho Model 3 emulation, with surround sound and cabinet outputs options
 - KICKPI K3B Wi-Fi and Bluetooth
 - Libretro core options: MelonDS-DS rumble, PS2 multitap, EyeToy, system memory and analog button combo, Hatari floppy sound, drive LEDs and virtual keyboard, Cap32 tape loading speed and 464 DDI / 664 models, PUAE A500 ECS and A600 models, Gearsystem Game Gear link cable, Opera CEL engine speed, PCSX ReARMed width or height only enhanced resolution
@@ -123,6 +123,7 @@
 - PCSX2 could lose memory card saves when closed during a write
 - PPSSPP exit hotkey did nothing when no controller was connected
 - Qualcomm devices crashed recording 720p video with the hardware encoder
+- Radxa ROCK 4C+ had no 3.5 mm analogue audio
 - Rapture CYPHER controller had no rumble, motion sensors or touchpad on its 2.4 GHz dongle
 - Recordings were lost when the x86 hardware HEVC encoder crashed
 - Restarting EmulationStation from its init script failed on Wayland (labwc)
@@ -130,6 +131,7 @@
 - RetroArch cores that switch to Vulkan by themselves, like the Parallel graphics plugins of Parallel N64 and Mupen64Plus-Next, ran on the integrated GPU instead of the discrete one
 - RetroArch held the left stick up on Bluetooth Xbox controllers (xpadneo)
 - Retroid Pocket Classic speaker only played one audio channel
+- RK3399 HDMI monitors were missing 1280x1024 when it needs a 108 MHz pixel clock
 - RPCS3 data move copied symlinked dev_hdd0 folders (e.g. games on another drive) in full, and failed when dev_hdd0 itself was a link
 - Screenshots and batocera-resolution failed on Wayland without a login environment (e.g. over SSH)
 - SDLPoP was stretched to 16:10 behind its 4:3 bezel

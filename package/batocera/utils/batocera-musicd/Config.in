@@ -4,6 +4,6 @@ config BR2_PACKAGE_BATOCERA_MUSICD
 	select BR2_PACKAGE_MPV
 
 	help
-	  Internet radio (radio-browser.info), Plex and Jellyfin music
-	  for EmulationStation, played by mpv behind a small local
-	  REST API.
+	  Internet radio (radio-browser.info), Plex, Jellyfin and Audius
+	  music for EmulationStation, played by mpv behind a small
+	  local REST API.
