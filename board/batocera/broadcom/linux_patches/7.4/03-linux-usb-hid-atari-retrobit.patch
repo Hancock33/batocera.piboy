@@ -1,5 +1,5 @@
 diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
-index 4c1c9dff6e25..7eb99aab35b7 100644
+index 89b98090d2fe..497b359767ce 100644
 --- a/drivers/hid/hid-input.c
 +++ b/drivers/hid/hid-input.c
 @@ -1629,8 +1629,10 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct
