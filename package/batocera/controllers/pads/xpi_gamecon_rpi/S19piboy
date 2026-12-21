@@ -1,11 +1,17 @@
 #!/bin/sh
 DAEMON=/usr/bin/piboy-dmgcontrol.py
 PIDFILE=/var/run/piboy-dmgcontrol.pid
+LOGFILE=/userdata/system/logs/piboy.log
 enabled="$(batocera-settings-get -f /boot/batocera-boot.conf key piboy.enabled)"
 enabledxrs="$(batocera-settings-get -f /boot/batocera-boot.conf key piboyxrs.enabled)"
 
 start_daemon() {
-	start-stop-daemon -S -q -b -m -p "$PIDFILE" --startas /usr/bin/python -- "$DAEMON"
+	# keep the previous boot's log: it holds the reason for the last shutdown
+	mkdir -p "${LOGFILE%/*}"
+	[ -f "$LOGFILE" ] && mv -f "$LOGFILE" "$LOGFILE.old"
+	# exec keeps the pidfile pointing at python itself
+	start-stop-daemon -S -q -b -m -p "$PIDFILE" --startas /bin/sh -- \
+		-c "exec /usr/bin/python \"$DAEMON\" >>\"$LOGFILE\" 2>&1"
 }
 
 case "$1" in
