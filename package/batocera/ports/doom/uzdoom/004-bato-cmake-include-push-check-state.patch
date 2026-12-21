@@ -7,7 +7,7 @@ so a host build without bzip2 fails to configure.
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -108,6 +108,7 @@ find_package(Python3 3.6 REQUIRED)
+@@ -130,6 +130,7 @@ find_package(Python3 3.6 REQUIRED)
  list( APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake )
  include( FindPackageHandleStandardArgs )
  include( CheckSourceCompiles )
