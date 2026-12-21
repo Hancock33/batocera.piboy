@@ -2300,7 +2300,7 @@ config BR2_PACKAGE_BATOCERA_XWAYLAND
     select BR2_PACKAGE_L3AFPAD                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # gtk3 text editor
     select BR2_PACKAGE_PCMANFM                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # file manager
     select BR2_PACKAGE_GVFS                                 if !BR2_PACKAGE_BATOCERA_LIB32             # file systems (trash, smb, ... in pcmanfm)
-    select BR2_PACKAGE_ADWAITA_ICON_THEME_LIGHT             if !BR2_PACKAGE_BATOCERA_LIB32             # theme for file manager
+    select BR2_PACKAGE_ADWAITA_ICON_THEME_LIGHT             if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_ADWAITA_ICON_THEME # theme for file manager
     select BR2_PACKAGE_XTERM                                if !BR2_PACKAGE_BATOCERA_LIB32             # terminal
 
 config BR2_PACKAGE_BATOCERA_XORG
@@ -2341,7 +2341,7 @@ config BR2_PACKAGE_BATOCERA_XORG
     select BR2_PACKAGE_L3AFPAD                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # gtk3 text editor
     select BR2_PACKAGE_PCMANFM                              if !BR2_PACKAGE_BATOCERA_LIB32 && !BR2_PACKAGE_BATOCERA_LITE # file manager
     select BR2_PACKAGE_GVFS                                 if  BR2_PACKAGE_PCMANFM                     # file systems (trash, smb, ... in pcmanfm)
-    select BR2_PACKAGE_ADWAITA_ICON_THEME_LIGHT             if  BR2_PACKAGE_PCMANFM                     # theme for file manager
+    select BR2_PACKAGE_ADWAITA_ICON_THEME_LIGHT             if  BR2_PACKAGE_PCMANFM && !BR2_PACKAGE_ADWAITA_ICON_THEME # theme for file manager
     select BR2_PACKAGE_XTERM                                if !BR2_PACKAGE_BATOCERA_LIB32              # terminal
     select BR2_PACKAGE_OPENBOX                              if !BR2_PACKAGE_BATOCERA_LIB32              # window manager
     select BR2_PACKAGE_PICOM                                if !BR2_PACKAGE_BATOCERA_LIB32              # window compositor
