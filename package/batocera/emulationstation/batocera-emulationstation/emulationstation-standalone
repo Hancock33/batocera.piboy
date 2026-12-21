@@ -14,8 +14,8 @@ touch "${REBOOT_FLAG}" || exit 1
 # Environment
 export HOME=/userdata/system
 
-# Picom for Xorg
-if [ -z "$WAYLAND_DISPLAY" ] && which picom > /dev/null 2>&1; then
+# Picom for Xorg (not on piboy4: no bezels, and it stacks another vsync on vc4)
+if [ -z "$WAYLAND_DISPLAY" ] && [ "$(cat /boot/boot/batocera.board 2>/dev/null)" != "piboy4" ] && which picom > /dev/null 2>&1; then
     if ! pgrep -x picom > /dev/null; then
         echo "Standalone: Starting Picom compositor for transparent overlays..." >> "$log"
         # the compositor stays on the GPU driving the screen, PRIME offload is for ES and games
