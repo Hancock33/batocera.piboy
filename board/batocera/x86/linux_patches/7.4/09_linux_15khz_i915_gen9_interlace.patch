@@ -20,10 +20,10 @@ diff --git a/drivers/gpu/drm/i915/display/intel_display_params.h b/drivers/gpu/d
 index 16759e94c025..906d6a86a8d6 100644
 --- a/drivers/gpu/drm/i915/display/intel_display_params.h
 +++ b/drivers/gpu/drm/i915/display/intel_display_params.h
-@@ -51,6 +51,7 @@ struct drm_printer;
- 	param(bool, psr_safest_params, false, 0400) \
- 	param(bool, enable_psr2_sel_fetch, true, 0400) \
- 	param(int, enable_dmc_wl, -1, 0400) \
+@@ -56,6 +56,7 @@ struct drm_printer;
+ 	 * in intel_display_params.c on purpose. Runtime-toggle via debugfs.
+ 	 */ \
+ 	param(bool, enable_periodic_assdp, false, 0600) \
 +	param(bool, no_ytiled_scanout, false, 0400) \
  
  #define MEMBER(T, member, ...) T member;
