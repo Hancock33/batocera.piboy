@@ -10,15 +10,3 @@ index ccff80ae..38431221 100644
  #include "enums.h"
  #include "message.h"
  #include "touch.h"
-diff --git a/src/platform/git_version.h.in b/src/platform/git_version.h.in
-index 99f8728f..583d3c49 100644
---- a/src/platform/git_version.h.in
-+++ b/src/platform/git_version.h.in
-@@ -4,6 +4,6 @@
- #define _BUILD_BRANCH "@BRANCH@"
- #define _BUILD_HASH   "@HASH@"
- #define _BUILD_VER    "@LATEST_TAG@"
--#define _BUILD_DATE   @DATE@
-+#define _BUILD_DATE   "@DATE@"
- 
- #define CI_BUILD @CI_BUILD@

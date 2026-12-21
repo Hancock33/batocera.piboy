@@ -1,5 +1,5 @@
 diff --git a/src/game_config.cc b/src/game_config.cc
-index 229507d8..f895cb1c 100644
+index 89f6b782..84a851cf 100644
 --- a/src/game_config.cc
 +++ b/src/game_config.cc
 @@ -126,31 +126,7 @@ bool gameConfigInit(bool isMapper, int argc, char** argv)
