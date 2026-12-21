@@ -99,11 +99,23 @@ mv "${BOOT_DIR}" "${BATOCERA_BINARIES_DIR}/boot_${BOARD}"
 cp "${VERSION_FILE}" "${IMAGES_DIR}/"
 
 #### sha256 ####################
+# hash both files at once, then write SHA256SUMS in a fixed order
+PIDS=()
 for FILE in "${BOOT_TAR}" "${IMG}.xz"
 do
     echo "creating ${FILE}.sha256"
-    CKS=$(sha256sum "${FILE}" | cut -d ' ' -f 1)
-    echo "${CKS}" > "${FILE}.sha256"
+    (set -o pipefail; sha256sum "${FILE}" | cut -d ' ' -f 1 > "${FILE}.sha256") &
+    PIDS+=($!)
+done
+# wait on each one so that a failure stops the script
+for PID in "${PIDS[@]}"
+do
+    wait "${PID}"
+done
+
+for FILE in "${BOOT_TAR}" "${IMG}.xz"
+do
+    CKS=$(cat "${FILE}.sha256")
     echo "${CKS}  $(basename "${FILE}")" >> "${BATOCERA_BINARIES_DIR}/SHA256SUMS"
 done
 

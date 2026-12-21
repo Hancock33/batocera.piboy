@@ -20,6 +20,8 @@ export BATOCERA_RUFOMACULATA_DIRS := \
 
 # This variable needs to be here so that `-e ...` is the very last argument
 # appended to it
+# must stay before -e, which takes every argument after it as an exclusion
+ROOTFS_SQUASHFS_ARGS += -Xcompression-level 6
 ROOTFS_SQUASHFS_ARGS += -wildcards -e $(BATOCERA_RUFOMACULATA_DIRS)
 
 include $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/pkg-boot.mk
