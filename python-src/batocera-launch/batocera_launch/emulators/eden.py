@@ -94,8 +94,8 @@ def _button(pad: Controller, key: str, port: int, /) -> str:
 
 
 def _axis(pad: Controller, key: str, port: int, /) -> str:
-    x = pad.inputs.get(f'{key}left', '0')
-    y = pad.inputs.get(f'{key}up', '0')
+    x = inp.id if (inp := pad.inputs.get(f'{key}left')) else '0'
+    y = inp.id if (inp := pad.inputs.get(f'{key}up')) else '0'
     return (
         'engine:sdl,range:1.000000,deadzone:0.100000,invert_y:+,invert_x:+,'
         f'offset_y:-0.000000,axis_y:{y},offset_x:-0.000000,axis_x:{x},guid:{pad.guid},port:{port}'
@@ -160,6 +160,7 @@ class Eden(Emulator):
                 'XDG_DATA_HOME': _SAVES,
                 'XDG_CACHE_HOME': CACHE,
                 'USER': 'root',
+                'SDL_JOYSTICK_HIDAPI': '0',
             },
         )
 
