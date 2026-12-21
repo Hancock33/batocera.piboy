@@ -184,7 +184,7 @@ IMAGE_LIGHT = BASE_LIGHT + (
     "batocera-*", "gobject-introspection*", "host-perl-parse-yapp-*",
     "mupen64plus-core*", "openmsx*", "libretro-core-info*",
     "libretro-duckstation*", "redream-*", "scummvm-*",
-    "adwaita-icon-theme-light*", "*firmware*",
+    "adwaita-icon-theme*", "*firmware*",
 )
 ARCH_EXTRA = {
     "rpi": (),

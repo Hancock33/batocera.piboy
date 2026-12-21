@@ -420,7 +420,6 @@ Libraries|[tomlplusplus](http://github.com/marzer/tomlplusplus)|v3.5.1|Nov 22, 2
 Libraries|[wxwidgets](https://github.com/wxWidgets/wxWidgets)|v3.4.0|Dec 12, 2026
 Libraries|[zycore-c](http://github.com/zyantific/zycore-c)|v1.5.2|Feb 09, 2025
 Libraries|[zydis](http://github.com/zyantific/zydis)|v4.1.1|Feb 16, 2025
-Looks|[adwaita-icon-theme-light](https://ftp.gnome.org/pub/gnome/sources/adwaita-icon-theme/)|$(ADWAITA_ICON_THEME_LIGHT_VERSION_MAJOR).0|Sept 10, 2021
 Looks|[hypseus-singe-bezels](http://github.com/Tovarichtch/hypseus_singe_daphne_bezels)|8a9734de377bf74ba720661917751bffac856f5d|Dec 25, 2025
 Looks|[lightgun-controllers-art](http://github.com/batocera-linux/lightgun-controllers-art)|04dd1e9554ac45ce3e2afadc32d9bc2cb1203233|Feb 16, 2026
 Looks|[nanum-font](http://github.com/bulzipke/nanum-font)|2385eb085e4bf326590a2db6d4514e8477d9922f|Feb 02, 2025
