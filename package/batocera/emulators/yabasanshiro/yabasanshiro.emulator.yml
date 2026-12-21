@@ -32,12 +32,42 @@ custom_features:
       "Original": 3
       "720p":  4
       "1080p": 5
+  yaba_rbg_resolution:
+    prompt:   ROTATED BACKGROUND RESOLUTION
+    description: Enhancement. Rendering resolution of the rotating background layer (RBG), used for 3D floors and skies.
+    choices:
+      "Original": 0
+      "2x":    1
+      "720p":  2
+      "1080p": 3
+      "Match render resolution": 4
   yaba_shader:
     prompt:   COMPUTE SHADER
     description: Enhancement. Use the compute shader.
     choices:
-      "On":  False
-      "Off": True
+      "Off": False
+      "On":  True
+  yaba_bios:
+    prompt:   BIOS
+    description: Use a real Saturn BIOS from the bios folder instead of the built-in emulated one. Needs mpr-17933.bin (US/Europe) or sega_101.bin (Japan); falls back to emulated if the file is missing.
+    choices:
+      "Emulated": emulated
+      "Real (US/Europe)": us_eu
+      "Real (Japan)": japan
+  yaba_frameskip:
+    prompt:   AUTO FRAME SKIP
+    description: Skip drawing frames when the emulator falls behind, to keep full speed.
+    choices:
+      "On":  True
+      "Off": False
+  yaba_scsp_sync:
+    prompt:   SOUND SYNC PER FRAME
+    description: How often the sound chip syncs with the CPUs each frame. Higher fixes sound in some games but is slower.
+    choices:
+      "1 (fastest)": 1
+      "2": 2
+      "4": 4
+      "8": 8
   yaba_player1:
     prompt:   CONTROLLER 1 TYPE
     description: Choose the controller 1 user mode.

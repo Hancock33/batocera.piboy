@@ -5,11 +5,17 @@ from pathlib import Path
 from typing import Any, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import CONFIGS
+from batocera_common.paths import BIOS, CONFIGS
 from batocera_launch import Command, Emulator, HotkeysContext
 
 _YABASANSHIRO_BIN: Final = Path('/usr/bin/yabasanshiro/yabasanshiro')
 _CONFIG_DIR: Final = CONFIGS / 'yabasanshiro'
+
+# Real BIOS files for yaba_bios; without one the built-in emulated BIOS is used
+_BIOS_FILES: Final[dict[str, str]] = {
+    'us_eu': 'mpr-17933.bin',
+    'japan': 'sega_101.bin',
+}
 
 
 _CONTROLLER_MAPPING: Final[dict[str, str]] = {
@@ -46,7 +52,8 @@ class Yabasanshiro(Emulator):
     async def configure(self) -> Command:
         _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 
-        config_file = _CONFIG_DIR / f'{self.rom.stem}.config'
+        # The emulator reads '<rom file name>.config', extension included
+        config_file = _CONFIG_DIR / f'{self.rom.name}.config'
         ctrl_config_file = _CONFIG_DIR / 'keymapv2.json'
 
         if config_file.exists():
@@ -65,7 +72,7 @@ class Yabasanshiro(Emulator):
         config['Aspect rate'] = self.config.get_int('yaba_aspect', 0)
         config['Resolution'] = self.config.get_int('yaba_resolution', 3)
         config['Rotate screen'] = False
-        config['Rotate screen resolution'] = 0
+        config['Rotate screen resolution'] = self.config.get_int('yaba_rbg_resolution', 0)
         config['Use compute shader'] = self.config.get_bool('yaba_shader', False)
 
         with config_file.open('w') as f:
@@ -106,7 +113,17 @@ class Yabasanshiro(Emulator):
         with ctrl_config_file.open('w') as f:
             json.dump(data, f, indent=2)
 
-        return Command(
-            [_YABASANSHIRO_BIN, '-i', self.rom],
-            env={'LD_LIBRARY_PATH': '/usr/bin/yabasanshiro:/usr/lib:/lib'},
-        )
+        args: list[str | Path] = [_YABASANSHIRO_BIN, '-i', self.rom]
+
+        bios_file = _BIOS_FILES.get(self.config.get_str('yaba_bios', 'emulated'))
+        if bios_file is not None and (BIOS / bios_file).exists():
+            args += ['-b', BIOS / bios_file]
+
+        if not self.config.get_bool('yaba_frameskip', True):
+            args.append('-nf')
+
+        scsp_sync = self.config.get_int('yaba_scsp_sync', 1)
+        if scsp_sync > 1:
+            args += ['-s', str(scsp_sync)]
+
+        return Command(args)
