@@ -4,8 +4,8 @@
 #
 ################################################################################
 # Version: Commits on Dec 21, 2026
-YABASANSHIRO_VERSION = 1.9.6.11
-YABASANSHIRO_GIT_SHA1 = f2cac1b
+YABASANSHIRO_VERSION = 1.9.6.15
+YABASANSHIRO_GIT_SHA1 = 0435223
 YABASANSHIRO_SITE = $(call github,Hancock33,yabause,$(YABASANSHIRO_VERSION))
 YABASANSHIRO_LICENSE = GPL-2.0
 YABASANSHIRO_LICENSE_FILES = LICENSE yabause/COPYING.txt
