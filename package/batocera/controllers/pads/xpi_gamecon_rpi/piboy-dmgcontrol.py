@@ -32,6 +32,7 @@ SWITCH_DEBOUNCE_S = 1.5   # power switch must be off this long to trigger
 SINK_PIN_S = 30.0         # re-pin the built-in sink at most this often
 LOW_BATT_PCT = 5          # clean shutdown below this charge
 LOW_BATT_MV = 3150        # terminal-voltage floor, protects the cell
+LOW_BATT_MV_HOLD_S = 5.0  # must stay below the floor this long: ignores load sag
 POWER_CONF = "/userdata/system/piboy-power.conf"
 # low_battery_warning in piboy-power.conf -> warning levels while discharging
 LOW_BATT_WARN_LEVELS = {"10": (10, 7), "15": (15, 10), "20": (20, 10), "0": ()}
@@ -704,6 +705,7 @@ def main():
     seen_volume = None        # previous poll's reading, to detect a moving wheel
     next_sink_pin = 0.0
     switch_held_since = None
+    low_mv_since = None
     next_battery_publish = next_fan_update = next_state_save = next_led = 0.0
     warned = set()
     _save, warn_levels = load_power_config()
@@ -743,9 +745,18 @@ def main():
                     break
                 # Backstop on measured voltage: the percentage is inferred.
                 millivolts = read_int(xpi("battery"))
-                if millivolts is not None and millivolts < LOW_BATT_MV:
-                    shutdown("battery terminal %dmV" % millivolts)
+                if millivolts is None or millivolts >= LOW_BATT_MV:
+                    low_mv_since = None
+                elif low_mv_since is None:
+                    low_mv_since = now
+                    log("battery: %dmV is below the %dmV floor, holding %.0fs"
+                        % (millivolts, LOW_BATT_MV, LOW_BATT_MV_HOLD_S))
+                elif now - low_mv_since >= LOW_BATT_MV_HOLD_S:
+                    shutdown("battery terminal %dmV for %.0fs"
+                             % (millivolts, now - low_mv_since))
                     break
+            else:
+                low_mv_since = None
 
         if now >= next_state_save:
             next_state_save = now + BATT_STATE_SAVE_S
