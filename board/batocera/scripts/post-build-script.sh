@@ -157,6 +157,7 @@ if ! [[ -z "${SYSTEM_GETTY_PORT}" ]]; then
 fi
 
 # miscellaneous stuff
+rm -rf "${TARGET_DIR}/usr/share/icons/Adwaita/cursors/*" || exit 1
 rm -rf "${TARGET_DIR}/usr/bin/mame/docs" || exit 1
 rm -rf "${TARGET_DIR}/usr/wine/wine-custom/share/man" || exit 1
 rm -rf "${TARGET_DIR}/usr/wine/wine-proton/share/man" || exit 1
