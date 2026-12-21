@@ -3,8 +3,8 @@
 # tsugaru
 #
 ################################################################################
-# Version: Commits on Oct 31, 2026
-TSUGARU_VERSION = 1ca4ec4f05cc55458e0d4a7a661559af9b068529
+# Version: Commits on Dec 21, 2026
+TSUGARU_VERSION = 778cfd689891dbc055a0403b5ea31cc10bae3410
 TSUGARU_SITE = $(call github,captainys,TOWNSEMU,$(TSUGARU_VERSION))
 TSUGARU_LICENSE = GPL-2.0
 TSUGARU_DEPENDENCIES = alsa-lib libglu

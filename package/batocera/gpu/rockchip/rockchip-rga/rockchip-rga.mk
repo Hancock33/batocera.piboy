@@ -3,8 +3,8 @@
 # rockchip-rga
 #
 ################################################################################
-# Version: Commits on Dec 23, 2025
-ROCKCHIP_RGA_VERSION = 57a1067a246c71fa6c9a355d1668884fda155dd5
+# Version: Commits on Nov 13, 2026
+ROCKCHIP_RGA_VERSION = 20e4758717b17edef8e5002cfa701fd0397fd150
 ROCKCHIP_RGA_BRANCH = linux-rga-multi
 ROCKCHIP_RGA_SITE = $(call github,JeffyCN,mirrors,$(ROCKCHIP_RGA_VERSION))
 

@@ -3,8 +3,8 @@
 # firmware-armbian
 #
 ################################################################################
-# Version: Commits on Dec 12, 2026
-FIRMWARE_ARMBIAN_VERSION = 316863bcae02ba6829e65f479e35cac8ebf4d657
+# Version: Commits on Dec 21, 2026
+FIRMWARE_ARMBIAN_VERSION = 89e12409938625191885ecf46b9e6bd908602cac
 FIRMWARE_ARMBIAN_SITE = https://github.com/armbian/firmware
 FIRMWARE_ARMBIAN_SITE_METHOD = git
 FIRMWARE_ARMBIAN_LICENSE = PROPRIETARY

@@ -3,8 +3,8 @@
 # uzdoom
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-UZDOOM_VERSION = d92c0cfced19a71db9f7767455346dceae4adada
+# Version: Commits on Dec 05, 2026
+UZDOOM_VERSION = 986311bbfa15f22031e96773a0c355446f107afc
 UZDOOM_SITE = https://github.com/UZDoom/UZDoom.git
 UZDOOM_SITE_METHOD = git
 UZDOOM_LICENSE = GPL-3.0

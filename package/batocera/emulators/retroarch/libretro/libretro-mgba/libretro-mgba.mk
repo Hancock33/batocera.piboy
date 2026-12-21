@@ -3,8 +3,8 @@
 # libretro-mgba
 #
 ################################################################################
-# Version: Commits on Dec 18, 2026
-LIBRETRO_MGBA_VERSION = d1ffd5840ab672d51bdbb772d28f761222cfead9
+# Version: Commits on Dec 10, 2026
+LIBRETRO_MGBA_VERSION = e86d28f1387a6b68c49a255e1b3edf56d9469b26
 LIBRETRO_MGBA_SITE = $(call github,mgba-emu,mgba,$(LIBRETRO_MGBA_VERSION))
 LIBRETRO_MGBA_LICENSE = MPL-2.0
 LIBRETRO_MGBA_DEPENDENCIES = libpng zlib
