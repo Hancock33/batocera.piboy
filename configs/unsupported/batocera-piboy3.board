@@ -1,4 +1,5 @@
 include batocera-board.common
+include batocera-toolchain.common
 
 # Target definition
 BR2_aarch64=y
@@ -7,18 +8,12 @@ BR2_ARM_FPU_NEON_FP_ARMV8=y
 BR2_PACKAGE_BATOCERA_TARGET_BCM2837=y
 
 # Toolchain definition
-BR2_GCC_VERSION_11_X=y
-BR2_BINUTILS_VERSION_2_39_X=y
-BR2_TARGET_OPTIMIZATION="-pipe -fsigned-char -mcpu=cortex-a53 -mtune=cortex-a53 -w"
-#BR2_TARGET_GENERIC_GETTY_PORT="tty1"
-BR2_TARGET_GENERIC_GETTY_BAUDRATE_115200=y
-BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/patches"
-BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/fsoverlay $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/broadcom/piboy3/fsoverlay"
-BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/scripts/post-image-script-piboy3.sh"
-BR2_TARGET_ROOTFS_SQUASHFS4_ZSTD=y
+BR2_TARGET_OPTIMIZATION="-mcpu=cortex-a53 -fsigned-char -fno-semantic-interposition"
+BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/patches $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/broadcom/patches $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/broadcom/piboy3/patches"
 
-# Linux headers same as kernel, 7.4 series
-BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_7_3=y
+# System
+BR2_TARGET_GENERIC_GETTY_BAUDRATE_115200=y
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/fsoverlay $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/broadcom/piboy4/fsoverlay"
 
 # Kernel 7.4
 BR2_LINUX_KERNEL=y
@@ -26,10 +21,8 @@ BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,5bb9920988815b5d166d833422b944e94a57ffe0)/5bb9920988815b5d166d833422b944e94a57ffe0.tar.gz"
 BR2_LINUX_KERNEL_DEFCONFIG="bcmrpi3"
 BR2_LINUX_KERNEL_PATCH="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/broadcom/linux_patches/7.4"
-BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/broadcom/linux-defconfig-fragment.config"
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/linux-defconfig-fragment.config $(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/broadcom/linux-defconfig-fragment.config"
 BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
-
-# Kernel image
 BR2_LINUX_KERNEL_IMAGE_TARGET_CUSTOM=y
 BR2_LINUX_KERNEL_IMAGE_TARGET_NAME="Image"
 
@@ -45,18 +38,12 @@ BR2_PACKAGE_RPI_FIRMWARE_BOOTCODE_BIN=y
 BR2_PACKAGE_RPI_FIRMWARE_VARIANT_PI=y
 BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE="$(BR2_EXTERNAL_BATOCERA_PATH)/board/batocera/broadcom/piboy3/boot/config.txt"
 
-# gpu
+# Batocera packages
+BR2_PACKAGE_BATOCERA_KODI=y
 BR2_PACKAGE_BATOCERA_RPI_MESA3D=y
-BR2_PACKAGE_BATOCERA_WAYLAND=y
-
-# batocera splash screen
+BR2_PACKAGE_BATOCERA_SBC_XORG=y
 BR2_PACKAGE_BATOCERA_SPLASH_MPV=y
-
-# GPIO Kernel Module
 BR2_PACKAGE_XPI_GAMECON_RPI=y
 
-# Batocera system
-BR2_PACKAGE_BATOCERA_KODI=y
-
-# Batocera dev
-BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL=y
+# Enables ccache
+BR2_CCACHE_DIR="$(HOME)/build-dir/ccache/rpi3"
