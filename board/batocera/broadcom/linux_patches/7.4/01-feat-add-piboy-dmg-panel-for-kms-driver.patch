@@ -1,8 +1,8 @@
 diff --git a/arch/arm/boot/dts/overlays/Makefile b/arch/arm/boot/dts/overlays/Makefile
-index c5a670a1ad5c..b8abbd499684 100644
+index 61b5ea1cd222..d5f76e085ffa 100644
 --- a/arch/arm/boot/dts/overlays/Makefile
 +++ b/arch/arm/boot/dts/overlays/Makefile
-@@ -350,6 +350,7 @@ dtbo-$(CONFIG_ARCH_BCM2835) += \
+@@ -353,6 +353,7 @@ dtbo-$(CONFIG_ARCH_BCM2835) += \
  	vc4-kms-dpi-hyperpixel4.dtbo \
  	vc4-kms-dpi-hyperpixel4sq.dtbo \
  	vc4-kms-dpi-panel.dtbo \
@@ -61,10 +61,10 @@ index 000000000000..a4e727dda7d7
 +	};
 +};
 diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index 52693af38a42..211628b091b9 100644
+index b3b61e137789..c6eda45c7d74 100644
 --- a/drivers/gpu/drm/panel/panel-simple.c
 +++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -2783,6 +2783,38 @@ static const struct panel_desc innolux_at043tn24 = {
+@@ -2808,6 +2808,38 @@ static const struct panel_desc innolux_at043tn24 = {
  	.bus_flags = DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_PIXDATA_DRIVE_POSEDGE,
  };
  
@@ -103,7 +103,7 @@ index 52693af38a42..211628b091b9 100644
  static const struct display_timing innolux_at056tn53v1_timing = {
  	.pixelclock = { 39700000, 39700000, 39700000},
  	.hactive = { 640, 640, 640 },
-@@ -6050,6 +6082,9 @@ static const struct of_device_id platform_of_match[] = {
+@@ -6107,6 +6139,9 @@ static const struct of_device_id platform_of_match[] = {
  	}, {
  		.compatible = "innolux,at043tn24",
  		.data = &innolux_at043tn24,

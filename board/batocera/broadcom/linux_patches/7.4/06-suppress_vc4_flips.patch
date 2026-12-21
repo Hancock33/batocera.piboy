@@ -1,8 +1,8 @@
 diff --git a/drivers/gpu/drm/vc4/vc4_firmware_kms.c b/drivers/gpu/drm/vc4/vc4_firmware_kms.c
-index 2c56b607eab0..4464e7e969a2 100644
+index 8f1ea29700c7..ca7ca53544c4 100644
 --- a/drivers/gpu/drm/vc4/vc4_firmware_kms.c
 +++ b/drivers/gpu/drm/vc4/vc4_firmware_kms.c
-@@ -1294,7 +1294,7 @@ static int vc4_fkms_page_flip(struct drm_crtc *crtc,
+@@ -1300,7 +1300,7 @@ static int vc4_fkms_page_flip(struct drm_crtc *crtc,
  			      struct drm_modeset_acquire_ctx *ctx)
  {
  	if (flags & DRM_MODE_PAGE_FLIP_ASYNC) {
