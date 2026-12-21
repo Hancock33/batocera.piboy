@@ -69,7 +69,7 @@ echo   "${BOARD}" > "${BOOT_DIR}/boot/batocera.board"
 #### boot.tar.xz ###############
 # must be created before the .update files are renamed below
 echo "creating ${BOOT_TAR}"
-(cd "${BOOT_DIR}" && XZ_DEFAULTS="-7 -T$(nproc) -v" tar -cJf "${BOOT_TAR}" *)
+(cd "${BOOT_DIR}" && XZ_DEFAULTS="-1 -T$(nproc) -v" tar -cJf "${BOOT_TAR}" *)
 
 # rename the squashfs : the .update is the version that will be renamed at boot to replace the old version
 mv "${BOOT_DIR}/boot/batocera.update"     "${BOOT_DIR}/boot/batocera"
@@ -90,7 +90,7 @@ run_genimage genimage.cfg
 
 rm -f "${BATOCERA_BINARIES_DIR}/boot.vfat" "${BATOCERA_BINARIES_DIR}/userdata.ext4"
 mv "${BATOCERA_BINARIES_DIR}/batocera.img" "${IMG}"
-xz -T"$(nproc)" -7 -v "${IMG}"
+xz -T"$(nproc)" -1 -v "${IMG}"
 
 # rename the boot to boot_arch
 mv "${BOOT_DIR}" "${BATOCERA_BINARIES_DIR}/boot_${BOARD}"

@@ -1,4 +1,5 @@
-#!/bin/bash -e
+#!/bin/bash
+set -e
 
 # PWD = source dir
 # BASE_DIR = build dir
@@ -7,164 +8,185 @@
 # BINARIES_DIR = images dir
 # TARGET_DIR = target dir
 
-##### constants ################
-BATOCERA_BINARIES_DIR="${BINARIES_DIR}/batocera"
-GENIMAGE_TMP="${BUILD_DIR}/genimage.tmp"
-################################
+BATOCERA_TARGET=$(sed -n 's/^BR2_PACKAGE_BATOCERA_TARGET_\([A-Z_0-9]*\)=y$/\1/p' "${BR2_CONFIG}")
+INITD="${TARGET_DIR}/etc/init.d"
 
-##### find images to build #####
-BATOCERA_TARGET=$(grep -E "^BR2_PACKAGE_BATOCERA_TARGET_[A-Z_0-9]*=y$" "${BR2_CONFIG}" | grep -vE "_ANY=" | grep -vE "_GLES[0-9]*=" | grep -vE "_PLATFORM=" | sed -e s+'^BR2_PACKAGE_BATOCERA_TARGET_\([A-Z_0-9]*\)=y$'+'\1'+)
-BATOCERA_LOWER_TARGET=$(echo "${BATOCERA_TARGET}" | tr '[:upper:]' '[:lower:]')
-BATOCERA_IMAGES_TARGETS=$(grep -E "^BR2_TARGET_BATOCERA_IMAGES[ ]*=[ ]*\".*\"[ ]*$" "${BR2_CONFIG}" | sed -e s+"^BR2_TARGET_BATOCERA_IMAGES[ ]*=[ ]*\"\(.*\)\"[ ]*$"+"\1"+)
-if test -z "${BATOCERA_IMAGES_TARGETS}"
-then
-    echo "no BR2_TARGET_BATOCERA_IMAGES defined." >&2
-    exit 1
-fi
-################################
-
-#### common parent dir to al images #
-if echo "${BATOCERA_IMAGES_TARGETS}" | grep -qE '^[^ ]*$'
-then
-    # single board directory
-    IMGMODE=single
-else
-    # when there are several one, the first one is the common directory where to find the create-boot-script.sh directory
-    IMGMODE=multi
-fi
-
-#### clean the (previous if exists) target directory ###
-if test -d "${BATOCERA_BINARIES_DIR}"
-then
-    rm -rf "${BATOCERA_BINARIES_DIR}" || exit 1
-fi
-mkdir -p "${BATOCERA_BINARIES_DIR}/images" || exit 1
-
-##### build images #############
-SUFFIXVERSION=$(cat "${TARGET_DIR}/usr/share/batocera/batocera.version" | sed -e s+'^\([0-9\.]*\).*$'+'\1'+) # xx.yy version
-SUFFIXDATE=$(date +%Y%m%d)
-
-#### build the images ###########
-for BATOCERA_PATHSUBTARGET in ${BATOCERA_IMAGES_TARGETS}
-do
-    BATOCERA_SUBTARGET=$(basename "${BATOCERA_PATHSUBTARGET}")
-
-    #### prepare the boot dir ######
-    BOOTNAMEDDIR="${BATOCERA_BINARIES_DIR}/boot_${BATOCERA_SUBTARGET}"
-    rm -rf "${BOOTNAMEDDIR}" || exit 1 # remove in case or rerun
-    BATOCERA_POST_IMAGE_SCRIPT="${BR2_EXTERNAL_BATOCERA_PATH}/board/batocera/${BATOCERA_PATHSUBTARGET}/create-boot-script.sh"
-    bash "${BATOCERA_POST_IMAGE_SCRIPT}" "${HOST_DIR}" "${BR2_EXTERNAL_BATOCERA_PATH}/board/batocera/${BATOCERA_PATHSUBTARGET}" "${BUILD_DIR}" "${BINARIES_DIR}" "${TARGET_DIR}" "${BATOCERA_BINARIES_DIR}" || exit 1
-    # add some common files
-    cp -pr "${BINARIES_DIR}/tools"              "${BATOCERA_BINARIES_DIR}/boot/" || exit 1
-    cp     "${BINARIES_DIR}/batocera-boot.conf" "${BATOCERA_BINARIES_DIR}/boot/" || exit 1
-    echo   "${BATOCERA_SUBTARGET}" > "${BATOCERA_BINARIES_DIR}/boot/boot/batocera.board" || exit 1
-
-    #### boot.tar.xz ###############
-    echo "creating images/${BATOCERA_SUBTARGET}/boot.tar.xz"
-    mkdir -p "${BATOCERA_BINARIES_DIR}/images/${BATOCERA_SUBTARGET}" || exit 1
-    (cd "${BATOCERA_BINARIES_DIR}/boot" && tar -I "xz -T0" -cf "${BATOCERA_BINARIES_DIR}/images/${BATOCERA_SUBTARGET}/boot.tar.xz" *) || exit 1
-
-    # rename the squashfs : the .update is the version that will be renamed at boot to replace the old version
-    mv "${BATOCERA_BINARIES_DIR}/boot/boot/batocera.update"     "${BATOCERA_BINARIES_DIR}/boot/boot/batocera"     || exit 1
-    mv "${BATOCERA_BINARIES_DIR}/boot/boot/rufomaculata.update" "${BATOCERA_BINARIES_DIR}/boot/boot/rufomaculata" || exit 1
-
-    # create *.img
-    if [ "${BATOCERA_LOWER_TARGET}" = "${BATOCERA_SUBTARGET}" ]; then
-        BATOCERAIMG="${BATOCERA_BINARIES_DIR}/images/${BATOCERA_SUBTARGET}/batocera-${BATOCERA_SUBTARGET}-${SUFFIXVERSION}-${SUFFIXDATE}.img"
-    else
-        BATOCERAIMG="${BATOCERA_BINARIES_DIR}/images/${BATOCERA_SUBTARGET}/batocera-${BATOCERA_LOWER_TARGET}-${BATOCERA_SUBTARGET}-${SUFFIXVERSION}-${SUFFIXDATE}.img"
-    fi
-    echo "creating images/${BATOCERA_SUBTARGET}/"$(basename "${BATOCERAIMG}")"..." >&2
-    rm -rf "${GENIMAGE_TMP}" || exit 1
-    GENIMAGEDIR="${BR2_EXTERNAL_BATOCERA_PATH}/board/batocera/${BATOCERA_PATHSUBTARGET}"
-    GENIMAGEFILE="${GENIMAGEDIR}/genimage.cfg"
-    FILES=$(find "${BATOCERA_BINARIES_DIR}/boot" -type f | sed -e s+"^${BATOCERA_BINARIES_DIR}/boot/\(.*\)$"+"file \1 \{ image = '\1' }"+ | tr '\n' '@')
-    cat "${GENIMAGEFILE}" | sed -e s+'@files'+"${FILES}"+ | tr '@' '\n' > "${BATOCERA_BINARIES_DIR}/genimage.cfg" || exit 1
-
-    # install syslinux
-    if grep -qE "^BR2_TARGET_SYSLINUX=y$" "${BR2_CONFIG}"
+# rename an init script to change its boot order, if it exists
+move_initd() {
+    if test -e "${INITD}/$1"
     then
-	GENIMAGEBOOTFILE="${GENIMAGEDIR}/genimage-boot.cfg"
-	echo "installing syslinux" >&2
-	cat "${GENIMAGEBOOTFILE}" | sed -e s+'@files'+"${FILES}"+ | tr '@' '\n' > "${BATOCERA_BINARIES_DIR}/genimage-boot.cfg" || exit 1
-    "${HOST_DIR}/bin/genimage" --rootpath="${TARGET_DIR}" --inputpath="${BATOCERA_BINARIES_DIR}/boot" --outputpath="${BATOCERA_BINARIES_DIR}" --config="${BATOCERA_BINARIES_DIR}/genimage-boot.cfg" --tmppath="${GENIMAGE_TMP}" || exit 1
-    "${HOST_DIR}/bin/syslinux" -i "${BATOCERA_BINARIES_DIR}/boot.vfat" -d "/boot/syslinux" || exit 1
-    # remove genimage temp path as sometimes genimage v14 fails to start
-    rm -rf ${GENIMAGE_TMP}
-    mkdir ${GENIMAGE_TMP}
+        mv "${INITD}/$1" "${INITD}/$2"
     fi
-    ###
-    "${HOST_DIR}/bin/genimage" --rootpath="${TARGET_DIR}" --inputpath="${BATOCERA_BINARIES_DIR}/boot" --outputpath="${BATOCERA_BINARIES_DIR}" --config="${BATOCERA_BINARIES_DIR}/genimage.cfg" --tmppath="${GENIMAGE_TMP}" || exit 1
+}
 
-    rm -f "${BATOCERA_BINARIES_DIR}/boot.vfat" || exit 1
-    rm -f "${BATOCERA_BINARIES_DIR}/userdata.ext4" || exit 1
-    mv "${BATOCERA_BINARIES_DIR}/batocera.img" "${BATOCERAIMG}" || exit 1
-    gzip "${BATOCERAIMG}" || exit 1
+# For the root user:
+# 1. Use Bash instead of Dash for interactive use.
+# 2. Set home directory to /userdata/system instead of /root.
+sed -i "s|^root:x:.*$|root:x:0:0:root:/userdata/system:/bin/bash|g" "${TARGET_DIR}/etc/passwd"
 
-    # rename the boot to boot_arch
-    mv "${BATOCERA_BINARIES_DIR}/boot" "${BOOTNAMEDDIR}" || exit 1
+rm -rf "${TARGET_DIR}/etc/dropbear"
+ln -sfn "/userdata/system/.ssh" "${TARGET_DIR}/etc/dropbear"
 
-    # copy the version file needed for version check
-    cp "${TARGET_DIR}/usr/share/batocera/batocera.version" "${BATOCERA_BINARIES_DIR}/images/${BATOCERA_SUBTARGET}" || exit 1
-done
+# -n: on a rebuild, replace an existing link instead of following it
+mkdir -p "${TARGET_DIR}/etc/emulationstation"
+ln -sfn "/usr/share/emulationstation/es_systems.cfg" "${TARGET_DIR}/etc/emulationstation/es_systems.cfg"
+ln -sfn "/usr/share/emulationstation/themes"         "${TARGET_DIR}/etc/emulationstation/themes"
+mkdir -p "${TARGET_DIR}/usr/share/batocera/datainit/cheats"
+ln -sfn "/userdata/cheats" "${TARGET_DIR}/usr/share/batocera/datainit/cheats/custom"
 
-#### md5 and sha256 #######################
-for FILE in "${BATOCERA_BINARIES_DIR}/images/"*"/boot.tar.xz" "${BATOCERA_BINARIES_DIR}/images/"*"/batocera-"*".img.gz"
+# make sure service scripts are executable
+chmod 775 "${INITD}"/*
+chmod 644 "${TARGET_DIR}"/usr/share/libretro/info/*.info
+
+# init scripts we don't want:
+#  S10triggerhappy, S40bluetoothd, S40xorg
+#  S20urandom: we have custom urandom scripts
+#  S50kodi:    we don't want the kodi startup script
+#  S81cupsd:   we don't use cups / printing
+for SCRIPT in S10triggerhappy S20urandom S40bluetoothd S40xorg S50kodi S81cupsd
 do
-    echo "creating ${FILE}.md5"
-    CKS=$(md5sum "${FILE}" | sed -e s+'^\([^ ]*\) .*$'+'\1'+)
-    echo "${CKS}" > "${FILE}.md5"
-    echo "${CKS}  $(basename "${FILE}")" >> "${BATOCERA_BINARIES_DIR}/MD5SUMS"
-    echo "creating ${FILE}.sha256"
-    CKS=$(sha256sum "${FILE}" | sed -e s+'^\([^ ]*\) .*$'+'\1'+)
-    echo "${CKS}" > "${FILE}.sha256"
-    echo "${CKS}  $(basename "${FILE}")" >> "${BATOCERA_BINARIES_DIR}/SHA256SUMS"
+    rm -f "${INITD}/${SCRIPT}"
 done
 
-#### torrent #######################
-if grep -q -- '-dev' "${TARGET_DIR}/usr/share/batocera/batocera.version"
+rm -rf "${TARGET_DIR}/usr/share/cups"
+
+# remove mono-api
+rm -rf "${TARGET_DIR}/usr/lib/mono/lldb"
+rm -rf "${TARGET_DIR}/usr/lib/tbb"
+rm -rf "${TARGET_DIR}/usr/share/clc"
+
+# use /userdata/system/iptables.conf for S35iptables
+ln -sfn "/userdata/system/iptables.conf" "${TARGET_DIR}/etc/iptables.conf"
+
+# aarch64 cython fix up
+if test -e "${INITD}/S19piboy" || test "${BATOCERA_TARGET}" = "RPI4"
 then
-    echo "Skip building torrent on -dev versions" >&2
-else
-    for FILE in "${BATOCERA_BINARIES_DIR}/images/"*"/boot.tar.xz"
-    do
-	# upper dir
-	BOOTDIR=$(dirname "${FILE}")
-	SUBTARGET=$(basename "${BOOTDIR}")
-
-	TORRENT_UPDATE_BOOT_FILE="boot-${SUBTARGET}-${SUFFIXVERSION}.tar.xz"
-
-	echo "creating ${TORRENT_UPDATE_BOOT_FILE}.torrent"
-	(cd "${BOOTDIR}" || exit 1
-	 ln -f "boot.tar.xz" "${TORRENT_UPDATE_BOOT_FILE}" || exit 1
-	 mktorrent -a udp://tracker.opentrackr.org:1337/announce \
-		   -a udp://tracker.openbittorrent.com:6969/announce \
-		   -a udp://tracker.torrent.eu.org:451/announce \
-		   -a udp://open.stealth.si:80/announce \
-		   -a http://tracker.opentrackr.org:1337/announce \
-		   -a http://open.acgnxtracker.com/announce \
-		   -o "${TORRENT_UPDATE_BOOT_FILE}.torrent" "${TORRENT_UPDATE_BOOT_FILE}" || exit 1
-	 unlink "${TORRENT_UPDATE_BOOT_FILE}" || exit 1
-	)
-    done
-
-    for FILE in "${BATOCERA_BINARIES_DIR}/images/"*"/batocera-"*".img.gz"
-    do
-	BOOTDIR=$(dirname "${FILE}")
-	TORRENT_IMG_FILE=$(basename "${FILE}")
-
-	echo "creating ${TORRENT_IMG_FILE}.torrent"
-	(cd "${BOOTDIR}" || exit 1
-	 mktorrent -a udp://tracker.opentrackr.org:1337/announce \
-		   -a udp://tracker.openbittorrent.com:6969/announce \
-		   -a udp://tracker.torrent.eu.org:451/announce \
-		   -a udp://open.stealth.si:80/announce \
-		   -a http://tracker.opentrackr.org:1337/announce \
-		   -a http://open.acgnxtracker.com/announce \
-		   -o "${TORRENT_IMG_FILE}.torrent" "${TORRENT_IMG_FILE}" || exit 1
-	)
-    done
+    find "${TARGET_DIR}/usr/lib" -iname "*-x86_64-linux-gnu.so" -exec rename 's/-x86_64-linux-gnu.so/-aarch64-linux-gnu.so/g' '{}' \;
 fi
 
-#### update the target dir with some information files
-cp "${TARGET_DIR}/usr/share/batocera/batocera.version" "${BATOCERA_BINARIES_DIR}" || exit 1
+# only keep the emulationstation translations
+find "${TARGET_DIR}/usr/share/locale" -type f -not -name 'emulationstation2.mo' -delete
+find "${TARGET_DIR}/usr/share/locale" -xtype l -delete
+find "${TARGET_DIR}/usr/share/locale" -empty -type d -delete
+
+# we don't want default xorg files
+rm -f "${TARGET_DIR}/etc/X11/xorg.conf"
+
+# we want an empty boot directory (grub installation copy some files in the target boot directory)
+rm -rf "${TARGET_DIR}/boot/grub"
+
+# reorder the boot scripts for the network boot
+move_initd S02acpid       S05acpid       # acpid requires /var/run, so, requires S03populate
+move_initd S10udevd       S05udevd       # move to make number spaces
+move_initd S30dbus-daemon S01dbus-daemon # move really before for network (connman prerequisite) and pipewire
+move_initd S40network     S07network     # move to make ifaces up sooner, mainly mountable/unmountable before/after share
+
+# connman must start before share; drop the duplicate if S08connman is already there
+if test -e "${INITD}/S08connman"
+then
+    rm -f "${INITD}/S45connman"
+else
+    move_initd S45connman S08connman
+fi
+
+if test -e "${INITD}/S21rngd"
+then
+    move_initd S21rngd S33rngd # move because it takes several seconds (on odroidgoa for example)
+    # set rngd niceness to 10 (to decrease slowdown of other processes)
+    sed -i "s/start-stop-daemon -S -q /start-stop-daemon -S -q -N 10 /g" "${INITD}/S33rngd"
+fi
+
+# remove kodi default joystick configuration files
+# while as a minimum, the file joystick.Sony.PLAYSTATION(R)3.Controller.xml makes references to PS4 controllers with axes which doesn't exist (making kodi crashing)
+# i prefer to put it here than in packages/kodi while there are already a lot a lot of things
+rm -f "${TARGET_DIR}/usr/share/kodi/system/keymaps/joystick."*.xml
+
+# tmpfs or sysfs is mounted over theses directories
+# clear these directories is required for the upgrade (otherwise, tar xf fails)
+rm -rf "${TARGET_DIR}/"{var,run,sys,tmp}
+mkdir "${TARGET_DIR}/"{var,run,sys,tmp}
+
+# make /etc/shadow a file generated from /boot/batocera-boot.conf for security
+touch "${TARGET_DIR}/run/batocera.shadow"
+ln -sfn "../run/batocera.shadow" "${TARGET_DIR}/etc/shadow"
+
+# fix pixbuf : Unable to load image-loading module: /lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-png.so
+# this fix is to be removed once fixed. i've not found the exact source in buildroot. it prevents to display icons in filemanager and some others
+if test "${BATOCERA_TARGET}" = "X86" || test "${BATOCERA_TARGET}" = "X86_64"
+then
+    ln -sfn "/usr/lib/gdk-pixbuf-2.0" "${TARGET_DIR}/lib/gdk-pixbuf-2.0"
+fi
+
+# timezone
+# file generated from the output directory and compared to https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+# because i don't know how to list correctly them
+(cd "${TARGET_DIR}/usr/share/zoneinfo" && find . -type f | grep -vE '/right/|/posix/|\.tab|Factory' | sed 's|^\./||' | sort) > "${TARGET_DIR}/usr/share/batocera/tz"
+
+# alsa lib
+# on x86_64, pcsx2 has no sound because getgrnam_r returns successfully but the result parameter is not filled for an unknown reason (in alsa-lib)
+AUDIOGROUP=$(grep -E "^audio:" "${TARGET_DIR}/etc/group" | cut -d : -f 3)
+sed -i "s/defaults.pcm.ipc_gid .*$/defaults.pcm.ipc_gid ${AUDIOGROUP}/" "${TARGET_DIR}/usr/share/alsa/alsa.conf"
+
+# bios file
+mkdir -p "${TARGET_DIR}/usr/share/batocera/datainit/bios"
+python "${BR2_EXTERNAL_BATOCERA_PATH}/package/batocera/core/batocera-scripts/scripts/batocera-systems" --createReadme > "${TARGET_DIR}/usr/share/batocera/datainit/bios/readme.txt"
+
+# enable serial console
+SYSTEM_GETTY_PORT=$(sed -n 's/^BR2_TARGET_GENERIC_GETTY_PORT="\(.*\)"$/\1/p' "${BR2_CONFIG}")
+if test -n "${SYSTEM_GETTY_PORT}"
+then
+    SYSTEM_GETTY_BAUDRATE=$(sed -n 's/^BR2_TARGET_GENERIC_GETTY_BAUDRATE_\([0-9]*\)=y$/\1/p' "${BR2_CONFIG}")
+    sed -i -e '/# GENERIC_SERIAL$/s~^.*#~S0::respawn:/sbin/getty -n -L -l /usr/bin/batocera-autologin '"${SYSTEM_GETTY_PORT} ${SYSTEM_GETTY_BAUDRATE}"' vt100 #~' \
+        "${TARGET_DIR}/etc/inittab"
+fi
+
+# empty the Adwaita cursors directory
+rm -rf "${TARGET_DIR}/usr/share/icons/Adwaita/cursors"
+mkdir -p "${TARGET_DIR}/usr/share/icons/Adwaita/cursors"
+
+# remove documentation and examples
+rm -rf \
+    "${TARGET_DIR}/usr/bin/mame/docs" \
+    "${TARGET_DIR}/usr/bin/mame/ini/examples" \
+    "${TARGET_DIR}/usr/bin/pcsx2/resources/docs" \
+    "${TARGET_DIR}/usr/lib/python3."*/site-packages/numpy/doc \
+    "${TARGET_DIR}/usr/lib/python3."*/site-packages/numpy/_core/tests/examples \
+    "${TARGET_DIR}/usr/libexec/lzo/examples" \
+    "${TARGET_DIR}/usr/share/batocera/shaders/bezel/Mega_Bezel/resource/docs" \
+    "${TARGET_DIR}/usr/share/batocera/shaders/docs" \
+    "${TARGET_DIR}/usr/share/examples" \
+    "${TARGET_DIR}/usr/share/kde4" \
+    "${TARGET_DIR}/usr/share/ledspicer/doc" \
+    "${TARGET_DIR}/usr/share/lirc/python-pkg/lirc/doc" \
+    "${TARGET_DIR}/usr/share/mc/examples" \
+    "${TARGET_DIR}/usr/share/qt6/doc" \
+    "${TARGET_DIR}/usr/share/vpl" \
+    "${TARGET_DIR}/usr/wine/wine-custom/share/man" \
+    "${TARGET_DIR}/usr/wine/wine-proton/share/man"
+
+# remove build logs and static libraries
+find "${TARGET_DIR}/usr" -type f \( -name ".applied_patches_list" -o -name ".stamp_*" -o -name "*.a" \) -delete
+
+# remove changelogs, readmes, licenses and file lists
+find "${TARGET_DIR}" -type f \( -name "CHANGELOG*" -o -name "changelog.txt" -o -name "README*" \
+    -o -name "LICENSE*" -o -name "license*" -o -name ".files-list*.before" \) -delete
+
+## split target dir in 2 cause of the 4GB image size limit
+# in initrd, the 2 targets will be mounted as one
+
+# generate the image 2
+echo "Generating ${BINARIES_DIR}/rufomaculata..."
+set -o pipefail
+# BATOCERA_RUFOMACULATA_DIRS comes from external.mk; unquoted to split into one argument per directory
+tar -C "${TARGET_DIR}" --ignore-failed-read -c ${BATOCERA_RUFOMACULATA_DIRS:?} \
+    | "${HOST_DIR}/bin/mksquashfs" - "${BINARIES_DIR}/rufomaculata" -tar -noappend -b 128K -comp zstd -Xcompression-level 6
+
+# With PARALLEL_BUILD it is difficult to control which of two
+# conflicting files from different packages will be the one ending up
+# in the final image.  We take any files written to a special
+# directory ${BINARIES_DIR}/batocera-target/ and overwrite those
+# in the main target tree.
+
+if [ -d "${BINARIES_DIR}/batocera-target" ]; then
+    cp -pr "${BINARIES_DIR}/batocera-target/./" "${TARGET_DIR}/./"
+fi
