@@ -3,13 +3,13 @@
 Update the raspberrypi/linux commit id used in Batocera .board files.
 
 Examples:
-    python update_rpi_kernel.py --dry-run                          # uses default branch rpi-7.3.y
-    python update_rpi_kernel.py --branch rpi-7.3.y --dry-run
-    python update_rpi_kernel.py --branch rpi-7.3.y                 # edit, commit and push
-    python update_rpi_kernel.py --branch rpi-7.3.y --no-push       # edit and commit only
-    python update_rpi_kernel.py --branch rpi-7.3.y --no-commit     # edit files only
-    python update_rpi_kernel.py --branch rpi-7.3.y --root V:\\github\\batocera.se
-    python update_rpi_kernel.py --branch rpi-7.3.y --old e4d5c8fdad5e5a5bffe85bb1a755feb1a65eed1b
+    python update_rpi_kernel.py --dry-run                          # uses default branch rpi-7.4.y
+    python update_rpi_kernel.py --branch rpi-7.4.y --dry-run
+    python update_rpi_kernel.py --branch rpi-7.4.y                 # edit, commit and push
+    python update_rpi_kernel.py --branch rpi-7.4.y --no-push       # edit and commit only
+    python update_rpi_kernel.py --branch rpi-7.4.y --no-commit     # edit files only
+    python update_rpi_kernel.py --branch rpi-7.4.y --root V:\\github\\batocera.se
+    python update_rpi_kernel.py --branch rpi-7.4.y --old e4d5c8fdad5e5a5bffe85bb1a755feb1a65eed1b
 
 By default the old commit id is auto-detected from the
 "$(call github,raspberrypi,linux,<sha>)/<sha>.tar.gz" lines in the board files.
@@ -149,7 +149,7 @@ def git_commit_and_push(args, changed_files, olds, new):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--branch", default="rpi-7.3.y", help="raspberrypi/linux branch (default: rpi-7.3.y)")
+    ap.add_argument("--branch", default="rpi-7.4.y", help="raspberrypi/linux branch (default: rpi-7.4.y)")
     ap.add_argument("--root", default=".", help="directory to search for board files (default: .)")
     ap.add_argument("--ext", nargs="+", default=[".board"], help="file suffixes to scan (default: .board)")
     ap.add_argument("--old", help="old commit id to replace (default: auto-detect)")
