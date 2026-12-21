@@ -154,7 +154,7 @@ index e691a1cf3356..c07ab413a6cc 100644
  
  static void dce60_timing_generator_enable_advanced_request(
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-index f36af673485b..b86c12d57b31 100644
+index 8667252fd2b0..49d8d38aa22a 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
 @@ -3174,6 +3174,19 @@ static void dce110_program_front_end_for_pipe(
@@ -178,7 +178,7 @@ index f36af673485b..b86c12d57b31 100644
  
  	mi->funcs->mem_input_program_surface_config(
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce60/dce60_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dce60/dce60_hwseq.c
-index 1652e47716a0..72c09d3c691b 100644
+index b73a10b0acbd..206ccac48b5f 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dce60/dce60_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dce60/dce60_hwseq.c
 @@ -310,6 +310,9 @@ dce60_program_front_end_for_pipe(

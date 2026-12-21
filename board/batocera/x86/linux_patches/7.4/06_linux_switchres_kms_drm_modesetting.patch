@@ -1,5 +1,5 @@
 diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index f10b0452e26f..1dda8df88f8b 100644
+index 893716a9e489..877d74b4d042 100644
 --- a/drivers/gpu/drm/drm_connector.c
 +++ b/drivers/gpu/drm/drm_connector.c
 @@ -278,6 +278,7 @@ static int drm_connector_init_only(struct drm_device *dev,
@@ -10,7 +10,7 @@ index f10b0452e26f..1dda8df88f8b 100644
  	INIT_LIST_HEAD(&connector->modes);
  	mutex_init(&connector->mutex);
  	mutex_init(&connector->cec.mutex);
-@@ -797,6 +798,11 @@ void drm_connector_cleanup(struct drm_connector *connector)
+@@ -944,6 +945,11 @@ void drm_connector_cleanup(struct drm_connector *connector)
  	list_for_each_entry_safe(mode, t, &connector->probed_modes, head)
  		drm_mode_remove(connector, mode);
  
@@ -281,7 +281,7 @@ index c1317c2e559b..2379c50a5fca 100644
  EXPORT_SYMBOL(drm_connector_list_update);
  
 diff --git a/drivers/gpu/drm/drm_probe_helper.c b/drivers/gpu/drm/drm_probe_helper.c
-index 0d50e694cbfe..017cc3c1efdf 100644
+index a6fef279d6b2..2a6ff04e99b2 100644
 --- a/drivers/gpu/drm/drm_probe_helper.c
 +++ b/drivers/gpu/drm/drm_probe_helper.c
 @@ -386,6 +386,23 @@ drm_helper_probe_detect_ctx(struct drm_connector *connector, bool force)
@@ -308,7 +308,7 @@ index 0d50e694cbfe..017cc3c1efdf 100644
  /**
   * drm_helper_probe_detect - probe connector status
   * @connector: connector to probe
-@@ -580,6 +597,8 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
+@@ -581,6 +598,8 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
  
  	drm_modeset_acquire_init(&ctx, 0);
  
@@ -317,7 +317,7 @@ index 0d50e694cbfe..017cc3c1efdf 100644
  	drm_dbg_kms(dev, "[CONNECTOR:%d:%s]\n", connector->base.id,
  		    connector->name);
  
-@@ -597,6 +616,10 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
+@@ -598,6 +617,10 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
  
  	old_status = connector->status;
  
@@ -328,7 +328,7 @@ index 0d50e694cbfe..017cc3c1efdf 100644
  	if (connector->force) {
  		if (connector->force == DRM_FORCE_ON ||
  		    connector->force == DRM_FORCE_ON_DIGITAL)
-@@ -712,7 +735,13 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
+@@ -725,7 +748,13 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
  
  	drm_mode_sort(&connector->modes);
  
@@ -344,10 +344,10 @@ index 0d50e694cbfe..017cc3c1efdf 100644
  
  	list_for_each_entry(mode, &connector->modes, head) {
 diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index 7b82e1295785..79027e4d33e5 100644
+index 40ca6711eca6..6ee14a3ae48c 100644
 --- a/include/drm/drm_connector.h
 +++ b/include/drm/drm_connector.h
-@@ -2281,6 +2281,14 @@ struct drm_connector {
+@@ -2422,6 +2422,14 @@ struct drm_connector {
  	 */
  	struct list_head probed_modes;
  

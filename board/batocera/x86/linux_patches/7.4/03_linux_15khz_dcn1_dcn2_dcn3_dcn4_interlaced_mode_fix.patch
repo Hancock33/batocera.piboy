@@ -1,5 +1,5 @@
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index d2a27a6dd8f6..d9ab67d09c4e 100644
+index 7242d6188b2c..8dcec25d3699 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 @@ -935,6 +935,8 @@ STATIC_IFN_KUNIT void fill_stream_properties_from_drm_display_mode(
@@ -11,7 +11,7 @@ index d2a27a6dd8f6..d9ab67d09c4e 100644
  	}
  
  	if (stream->signal == SIGNAL_TYPE_HDMI_TYPE_A ||
-@@ -1584,6 +1586,8 @@ create_stream_for_sink(struct drm_connector *connector,
+@@ -1590,6 +1592,8 @@ create_stream_for_sink(struct drm_connector *connector,
  
  	if (recalculate_timing)
  		drm_mode_set_crtcinfo(&saved_mode, 0);
@@ -20,7 +20,7 @@ index d2a27a6dd8f6..d9ab67d09c4e 100644
  
  	/*
  	 * If scaling is enabled and refresh rate didn't change
-@@ -2526,8 +2530,7 @@ enum drm_mode_status amdgpu_dm_connector_mode_valid(struct drm_connector *connec
+@@ -2534,8 +2538,7 @@ enum drm_mode_status amdgpu_dm_connector_mode_valid(struct drm_connector *connec
  	 */
  	struct amdgpu_dm_connector *aconnector = to_amdgpu_dm_connector(connector);
  
@@ -30,7 +30,7 @@ index d2a27a6dd8f6..d9ab67d09c4e 100644
  		return result;
  
  	/*
-@@ -3243,7 +3246,7 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
+@@ -3265,7 +3268,7 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
  	aconnector->connector_id = link_index;
  	aconnector->bl_idx = -1;
  	aconnector->dc_link = link;
@@ -93,10 +93,10 @@ index c42884dc16b2..a868651c8a8b 100644
  		mode_lib->vba.htaps[mode_lib->vba.NumberOfActivePlanes] = taps->htaps;
  		mode_lib->vba.vtaps[mode_lib->vba.NumberOfActivePlanes] = taps->vtaps;
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-index 711257ea7fc5..fc881530184c 100644
+index f7cffd6bf1bd..f5ee17d2258d 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-@@ -3033,6 +3033,9 @@ static void update_scaler(struct pipe_ctx *pipe_ctx)
+@@ -3052,6 +3052,9 @@ static void update_scaler(struct pipe_ctx *pipe_ctx)
  	pipe_ctx->plane_res.scl_data.lb_params.alpha_en = per_pixel_alpha;
  	pipe_ctx->plane_res.scl_data.lb_params.depth = LB_PIXEL_DEPTH_36BPP;
  	/* scaler configuration */
@@ -107,10 +107,10 @@ index 711257ea7fc5..fc881530184c 100644
  			pipe_ctx->plane_res.dpp, &pipe_ctx->plane_res.scl_data);
  }
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
-index c56279cb9f29..2f44c26ddc0a 100644
+index e8b9495c799f..74d217afff07 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
-@@ -1776,6 +1776,9 @@ void dcn20_update_dchubp_dpp(
+@@ -1815,6 +1815,9 @@ void dcn20_update_dchubp_dpp(
  		pipe_ctx->plane_res.scl_data.lb_params.alpha_en = pipe_ctx->plane_state->per_pixel_alpha;
  		ASSERT(pipe_ctx->plane_res.scl_data.lb_params.depth == LB_PIXEL_DEPTH_36BPP);
  		/* scaler configuration */
@@ -156,7 +156,7 @@ index b801989f10cf..8ff34590eb30 100644
  	SF(OTG0_OTG_CONTROL, OTG_START_POINT_CNTL, mask_sh),\
  	SF(OTG0_OTG_CONTROL, OTG_DISABLE_POINT_CNTL, mask_sh),\
 diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.h b/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.h
-index 85223414c909..a95e714f05e6 100644
+index c56512455338..db23e1340772 100644
 --- a/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.h
 +++ b/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.h
 @@ -47,6 +47,7 @@

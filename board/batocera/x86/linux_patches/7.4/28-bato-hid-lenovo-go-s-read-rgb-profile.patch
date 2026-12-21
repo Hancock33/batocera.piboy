@@ -1,5 +1,5 @@
 diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-index 9ad466416a22..892a0848626d 100644
+index 7bc8bab157c3..b7d73b27035b 100644
 --- a/drivers/hid/hid-lenovo-go-s.c
 +++ b/drivers/hid/hid-lenovo-go-s.c
 @@ -1704,6 +1704,13 @@ static void cfg_setup(struct work_struct *work)

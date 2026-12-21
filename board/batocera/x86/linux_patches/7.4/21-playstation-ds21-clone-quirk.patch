@@ -1,5 +1,5 @@
 diff --git a/drivers/hid/hid-playstation.c b/drivers/hid/hid-playstation.c
-index 53c8ac2364b4..e049b27ae358 100644
+index 16f04a1bcb30..21b314da25d5 100644
 --- a/drivers/hid/hid-playstation.c
 +++ b/drivers/hid/hid-playstation.c
 @@ -414,6 +414,7 @@ struct dualshock4 {

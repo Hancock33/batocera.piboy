@@ -1,31 +1,3 @@
-From b4f5e1c9723d0421d1e35a60cecb2c82d24eac36 Mon Sep 17 00:00:00 2001
-From: Masahito S <firelzrd@gmail.com>
-Date: Sun, 20 Dec 2026 16:05:14 +0900
-Subject: [PATCH] bore-cachy
-
-Rebase BORE 7.0.4 (stable) onto cachyos-7.4-rc7-1.
-
-Link: https://github.com/firelzrd/bore-scheduler/commit/19cfa07068e359e7c0b00fd12b1738f1416a0e5d
-Signed-off-by: Peter Jung <ptr1337@cachyos.org>
----
- include/linux/sched.h        |  29 ++
- include/linux/sched/bore.h   |  64 +++++
- init/Kconfig                 |  17 ++
- kernel/Kconfig.hz            |  17 ++
- kernel/exit.c                |   4 +
- kernel/fork.c                |  13 +
- kernel/futex/waitwake.c      |  11 +
- kernel/sched/Makefile        |   1 +
- kernel/sched/bore.c          | 539 +++++++++++++++++++++++++++++++++++
- kernel/sched/build_utility.c |   4 +
- kernel/sched/core.c          |  12 +
- kernel/sched/debug.c         |  61 ++++
- kernel/sched/fair.c          | 197 +++++++++++--
- kernel/sched/sched.h         |   9 +
- 14 files changed, 959 insertions(+), 19 deletions(-)
- create mode 100644 include/linux/sched/bore.h
- create mode 100644 kernel/sched/bore.c
-
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 index aad923bdebb3..5dcbed3d212a 100644
 --- a/include/linux/sched.h
@@ -213,7 +185,7 @@ index d5e7bc2af804..8bec67f213d4 100644
  	}
  	list_del_rcu(&p->thread_node);
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 306af5c2f4d3..c5e0369371a5 100644
+index 1b4dc6c23396..bde3cfe137bb 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
 @@ -120,6 +120,10 @@
@@ -851,7 +823,7 @@ index e2cf3b08d4e9..aad22593027a 100644
  
  #ifdef CONFIG_CGROUP_CPUACCT
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index f1fe4234a23c..26f9bc69fa63 100644
+index 2f140b2f7691..140eda269709 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -99,6 +99,10 @@
@@ -877,7 +849,7 @@ index f1fe4234a23c..26f9bc69fa63 100644
  	struct load_weight lw;
  
  	if (task_has_idle_policy(p)) {
-@@ -8970,6 +8978,10 @@ void __init sched_init(void)
+@@ -8975,6 +8983,10 @@ void __init sched_init(void)
  	BUG_ON(!sched_class_above(&ext_sched_class, &idle_sched_class));
  #endif
  
@@ -1408,5 +1380,3 @@ index 2c0a5e35f768..bef17222fed5 100644
  
  extern int sysctl_resched_latency_warn_ms;
  extern int sysctl_resched_latency_warn_once;
--- 
-2.56.1

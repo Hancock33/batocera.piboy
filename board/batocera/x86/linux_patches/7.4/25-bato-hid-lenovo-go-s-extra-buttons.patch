@@ -1,5 +1,5 @@
 diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-index 7102786ce124..a019564b7e04 100644
+index c922ed6ef83f..895cab62cbb9 100644
 --- a/drivers/hid/hid-lenovo-go-s.c
 +++ b/drivers/hid/hid-lenovo-go-s.c
 @@ -15,11 +15,14 @@

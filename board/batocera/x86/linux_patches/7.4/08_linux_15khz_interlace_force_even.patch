@@ -1,5 +1,5 @@
 diff --git a/drivers/gpu/drm/amd/display/dc/dio/dcn10/dcn10_stream_encoder.c b/drivers/gpu/drm/amd/display/dc/dio/dcn10/dcn10_stream_encoder.c
-index d913f065ecca..14a9023150cd 100644
+index c937788d0763..620117be5d3d 100644
 --- a/drivers/gpu/drm/amd/display/dc/dio/dcn10/dcn10_stream_encoder.c
 +++ b/drivers/gpu/drm/amd/display/dc/dio/dcn10/dcn10_stream_encoder.c
 @@ -264,6 +264,10 @@ void enc1_stream_encoder_dp_set_stream_attribute(
@@ -14,10 +14,10 @@ index d913f065ecca..14a9023150cd 100644
  		hw_crtc_timing.v_total /= 2;
  		hw_crtc_timing.v_border_top /= 2;
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-index fc881530184c..0c7ab897239f 100644
+index f5ee17d2258d..72c6b0ee23b6 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-@@ -3986,6 +3986,10 @@ static void apply_front_porch_workaround(
+@@ -4008,6 +4008,10 @@ static void apply_front_porch_workaround(
  	if (timing->flags.INTERLACE == 1) {
  		if (timing->v_front_porch < 2)
  			timing->v_front_porch = 2;
