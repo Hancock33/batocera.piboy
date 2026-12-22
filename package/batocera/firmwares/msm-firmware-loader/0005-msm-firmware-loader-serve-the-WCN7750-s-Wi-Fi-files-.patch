@@ -16,7 +16,7 @@ the modem's copy.
  1 file changed, 42 insertions(+)
 
 diff --git a/msm-firmware-loader.sh b/msm-firmware-loader.sh
-index 7a5054a..8ea1bee 100644
+index 01447f7..df0815f 100644
 --- a/msm-firmware-loader.sh
 +++ b/msm-firmware-loader.sh
 @@ -393,12 +393,16 @@ then
@@ -36,7 +36,7 @@ index 7a5054a..8ea1bee 100644
  	if [ -z "${FW_PARTITIONS##*"$PARTNAME"*}" ] && [ -n "$PARTNAME" ] && [ ! -d "$BASEDIR/mnt/$PARTNAME" ]
  	then
  		mkdir -p "$BASEDIR/mnt/$PARTNAME"
-@@ -519,6 +523,40 @@ do
+@@ -516,6 +520,40 @@ do
  	ln -s "$@" "$BASEDIR/target/qca/" 2>/dev/null || :
  done
  

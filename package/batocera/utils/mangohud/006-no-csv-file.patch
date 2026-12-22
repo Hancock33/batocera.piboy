@@ -1,19 +1,14 @@
 diff --git a/src/logging.cpp b/src/logging.cpp
-index f542fcf..65fe955 100644
+index de82fa4..b78aa40 100644
 --- a/src/logging.cpp
 +++ b/src/logging.cpp
-@@ -290,11 +290,11 @@ void Logger::stop_logging() {
-   } catch (...) {
+@@ -312,7 +312,8 @@ void Logger::finish_logging() {
      SPDLOG_INFO("Something went wrong when closing output_file");
    }
--
--  if (!m_log_files.empty())
-+  // Batocera: skip that
-+  /*if (!m_log_files.empty())
-     writeSummary(m_log_files.back());
-   else
--    SPDLOG_INFO("Can't write summary because m_log_files is empty");
-+    SPDLOG_INFO("Can't write summary because m_log_files is empty");*/
  
-   clear_log_data();
+-  writeSummary(m_log_files.back(), m_log_array);
++  // Batocera: don't write the summary csv file
++  //writeSummary(m_log_files.back(), m_log_array);
+ 
+   m_log_array.clear();
  #ifdef __linux__

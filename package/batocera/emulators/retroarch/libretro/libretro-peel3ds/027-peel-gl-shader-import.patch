@@ -1,0 +1,79 @@
+Peel-3DS v0.3.0: gl-shader-import
+
+Prioritize completed GL binaries by demand while keeping the existing import interval.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/23-gl-shader-import.patch
+GPL-3.0-or-later, as the core.
+
+diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+index 6a7b9d9..7038578 100644
+--- a/src/video_core/renderer_opengl/gl_shader_manager.cpp
++++ b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+@@ -727,6 +727,7 @@ public:
+         bool accurate_mul{};
+         double milliseconds{};
+         bool stage{}; // a separable program of one shader
++        u32 wanted{}; // draws still using a stand-in before import
+     };
+ 
+     explicit AsyncCompiler(u32 workers = 1, u32 third_worker_floor_kb = 0)
+@@ -778,8 +779,14 @@ public:
+         std::scoped_lock lock{mutex};
+         for (Job& job : jobs) {
+             if (job.unique_identifier == unique_identifier) {
+-                job.wanted++;
+-                break;
++                ++job.wanted;
++                return;
++            }
++        }
++        for (Result& ready : results) {
++            if (ready.unique_identifier == unique_identifier) {
++                ++ready.wanted;
++                return;
+             }
+         }
+     }
+@@ -814,12 +821,33 @@ public:
+         return taken;
+     }
+ 
++    // Keep the import rate unchanged. While several binaries are ready, spend
++    // up to three paced imports on the programs displacing the most stand-ins.
++    // Every fourth contested slot is FIFO, even during continuous compilation.
++    unsigned priority_slots{};
++    std::size_t NextImport() {
++        if (priority_slots == 3) {
++            priority_slots = 0;
++            return 0;
++        }
++        const auto best = std::max_element(results.begin(), results.end(),
++            [](const Result& a, const Result& b) { return a.wanted < b.wanted; });
++        const auto index = static_cast<std::size_t>(best - results.begin());
++        priority_slots = index ? priority_slots + 1 : 0;
++        return index;
++    }
++
+     std::vector<Result> TakeResults(std::size_t most = SIZE_MAX) {
+         std::vector<Result> taken;
+         {
+             std::scoped_lock lock{mutex};
+             if (results.size() <= most) {
+                 taken.swap(results);
++                priority_slots = 0;
++            } else if (most == 1 && PeelGL::GeneralFs()) {
++                const auto next = results.begin() + NextImport();
++                taken.push_back(std::move(*next));
++                results.erase(next);
+             } else {
+                 const auto end = results.begin() + static_cast<std::ptrdiff_t>(most);
+                 taken.assign(std::make_move_iterator(results.begin()),
+@@ -1018,7 +1046,7 @@ private:
+             }
+             worked = true;
+             Result result{.unique_identifier = job.unique_identifier,
+-                          .accurate_mul = job.accurate_mul};
++                          .accurate_mul = job.accurate_mul, .wanted = job.wanted};
+             const auto start = std::chrono::steady_clock::now();
+             if (context) {
+                 Compile(job, result);

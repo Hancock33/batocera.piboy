@@ -1,0 +1,422 @@
+Peel-3DS v0.3.0: target-scale
+
+Track OpenGL display targets for independent automatic scaling.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/target-scale.patch
+GPL-3.0-or-later, as the core.
+
+diff --git a/src/video_core/peel_dynamic.h b/src/video_core/peel_dynamic.h
+index 8aba006..de2f620 100644
+--- a/src/video_core/peel_dynamic.h
++++ b/src/video_core/peel_dynamic.h
+@@ -43,11 +43,11 @@ struct ScaleControl {
+     float bottomScale() const { return bottomSteps()*0.25f; }
+     uint64_t holdUntil{}, last{}, bottomSeen{};
+     bool blocked{}, failed{}, observed{}, upperWork{}, lowerWork{}, transition{};
+-    unsigned samples{}, busy{}, clear{}, settled{}, independent{}, upperSamples{}, upperBusy{};
++    unsigned samples{}, busy{}, clear{}, settled{}, independent{}, upperSamples{}, upperBusy{}, upperLong{};
+     bool freshBottom{}, recoveryWindow{};
+ 
+     void clearVotes() {
+-        samples=busy=clear=settled=independent=upperSamples=upperBusy=0;
++        samples=busy=clear=settled=independent=upperSamples=upperBusy=upperLong=0;
+         upperWork=freshBottom=recoveryWindow=false;
+     }
+     void begin(int request,uint64_t now,bool supported,float maximum=1.f) {
+@@ -79,9 +79,9 @@ struct ScaleControl {
+         if (down) {
+             const bool lower=bottomSteps()>3 && independent>=12 && recentBottom(now);
+             // Prefer the bottom on ties. Without a reducible lower target,
+-            // require upper 3D draws in at least 16 GPU-bound samples.
++            // require repeated GPU pressure on upper 3D draws.
+             const bool upper=mode==2 && topSteps()>topFloor &&
+-                (lower ? topSteps()>bottomSteps() && upperSamples>=12 : upperBusy>=16);
++                (lower ? topSteps()>bottomSteps() && upperSamples>=12 : upperBusy>=16 || upperLong>=12);
+             if (upper) {
+                 ++topDrop;
+                 upperReduced=true;
+@@ -112,6 +112,11 @@ struct ScaleControl {
+         if (mode && !failed && now>=holdUntil &&
+             (level || (bottomSteps()>3 && recentBottom(now)) || (mode==2 && topSteps()>topFloor && upperWork)))
+             return true;
++        // A slow fence can complete on the same tick as the next probe is
++        // due. sample() consumed upperWork. Skip that submission without
++        // discarding the window, but expire it after a real gap.
++        if (mode==2 && !failed && now>=holdUntil && samples && last &&
++            now>=last && now-last<=250000) return false;
+         clearVotes();
+         last=0; // a deliberate pause is not a late frame
+         return false;
+@@ -119,10 +124,13 @@ struct ScaleControl {
+     // A late CPU frame by itself never votes to reduce resolution. Only a submitted
+     // GPU fence still outstanding beyond one display budget counts as pressure.
+     bool sample(uint64_t now,uint64_t age,bool pending) {
+-        return vote(now, pending && age>=16000, !pending && age<=19000, age>60000,
+-                    !pending && age<=37000);
++        // Slow scenes can take several VBlanks to poll a fence. Only a fence
++        // still pending at the poll is evidence; a late CPU frame never is.
++        const bool slow = mode==2 && upperWork && age>=32000;
++        return vote(now, pending && age>=16000, !pending && age<=19000,
++                    age>(slow ? 150000u : 60000u), !pending && age<=37000, slow && pending);
+     }
+-    bool vote(uint64_t now,bool pressure,bool headroom,bool stale,bool completed=false) {
++    bool vote(uint64_t now,bool pressure,bool headroom,bool stale,bool completed=false,bool longWait=false) {
+         if (!mode) return false;
+         bool gap=last && (now<=last || now-last>500000);
+         last=now;
+@@ -138,13 +146,14 @@ struct ScaleControl {
+         if (upperWork) {
+             ++upperSamples;
+             if (pressure) ++upperBusy;
++            if (longWait) ++upperLong;
+         }
+         upperWork=false;
+         if (pressure) ++busy;
+         else if (headroom) ++clear;
+         if (completed) ++settled;
+         if (++samples<24) return false;
+-        if (busy>=16) return step(true,now);
++        if (busy>=16 || upperLong>=12) return step(true,now);
+         // Recover one step after two clean 30 Hz fence windows.
+         const bool stable=level && settled==24 && !busy;
+         if (level && !busy && (clear>=22 || (stable && recoveryWindow)))
+diff --git a/src/video_core/rasterizer_cache/peel_bottom.h b/src/video_core/rasterizer_cache/peel_bottom.h
+index 4b02766..ff2fdd0 100644
+--- a/src/video_core/rasterizer_cache/peel_bottom.h
++++ b/src/video_core/rasterizer_cache/peel_bottom.h
+@@ -15,15 +15,31 @@ inline float BottomScale() {
+ }
+ 
+ // ResolutionScale clamps to 1x. Use the same 3/4 surface transform as the
+-// global 0.75x mode, independently of the top screen and its half-scale flags.
++// global 0.75x mode. Preserve the half axes of an oversized upper 3D scene:
++// clearing them when dropping from 2x to 1.75x would increase the work.
+ template <typename Params>
+-inline void ApplyBottomScale(Params& target, float scale) {
++inline void ApplyUpperScale(Params& target, float scale) {
+     target.reduced_scale = scale == 0.75f;
+     target.res_scale = target.reduced_scale ? Common::ResolutionScale{}
+                                             : Common::ResolutionScale::Closest(scale);
++}
++
++template <typename Params>
++inline void ApplyBottomScale(Params& target, float scale) {
++    ApplyUpperScale(target, scale);
+     target.half_scale_x = target.half_scale_y = false;
+ }
+ 
++// A validation copy from the previous, larger image must not promote the
++// new color or depth buffer back to the old scale on every draw.
++template <typename Params>
++inline bool IsAdaptiveScale(const Params& target) {
++    const auto& ctl = dynamicScale;
++    if (!ctl.mode || !ctl.topDrop) return false;
++    const auto steps = ctl.topSteps();
++    return target.res_scale.Steps() == std::max(steps, 4u) && target.reduced_scale == (steps == 3);
++}
++
+ // Only learn from a complete display transfer into a known LCD buffer. An address
+ // shared by both screens is never evidence for a bottom-only render target.
+ class BottomTargets {
+@@ -34,28 +50,67 @@ class BottomTargets {
+     std::array<Target, 12> recent{};
+     std::array<u32, 4> upper{};
+     std::array<u32, 2> lower{};
+-    u32 width{}, height{};
++    u32 width{}, height{}, top_width{}, top_height{};
++
++    // A triple-buffered game writes the next LCD image before selecting it.
++    // Remember recently displayed addresses, never infer a screen from size alone.
++    struct Screens {
++        std::array<u32, 4> top{};
++        std::array<u32, 2> bottom{};
++        unsigned age{};
++    };
++    std::array<Screens, 3> history{};
++    unsigned cursor{};
++    unsigned Screen(u32 addr) const {
++        if (!addr) return 0;
++        unsigned mask = 0;
++        auto include = [&](const auto& a, const auto& b) {
++            if (std::find(a.begin(), a.end(), addr) != a.end()) mask |= 1;
++            if (std::find(b.begin(), b.end(), addr) != b.end()) mask |= 2;
++        };
++        include(upper, lower);
++        if (dynamicScale.mode) {
++            for (const auto& h : history) if (h.age) include(h.top, h.bottom);
++        }
++        return mask;
++    }
+ public:
+     template <typename Config>
+     bool SetScreens(const Config& top, const Config& bottom) {
+         const std::array<u32, 4> a{top.address_left1, top.address_left2,
+                                    top.address_right1, top.address_right2};
+         const std::array<u32, 2> b{bottom.address_left1, bottom.address_left2};
+-        if (upper == a && lower == b && width == bottom.width && height == bottom.height)
+-            return false;
++        const bool resized = width != bottom.width || height != bottom.height ||
++                             top_width != top.width || top_height != top.height;
++        if (upper == a && lower == b && !resized) return false;
++        if (resized || !dynamicScale.mode) {
++            history = {};
++            recent = {};
++        } else {
++            history[cursor++ % history.size()] = {upper, lower, 6};
++        }
++        top_width = top.width;
++        top_height = top.height;
+         upper = a;
+         lower = b;
+         width = bottom.width;
+         height = bottom.height;
+-        recent = {};
+         return true;
+     }
+     bool IsOutput(u32 addr) const {
+-        return addr && std::find(lower.begin(), lower.end(), addr) != lower.end() &&
+-               std::find(upper.begin(), upper.end(), addr) == upper.end();
++        return Screen(addr) == 2;
++    }
++    template <typename Params>
++    bool LowerOutput(const Params& dst) const {
++        return !dst.is_tiled && dst.width == width && dst.height == height && IsOutput(dst.addr);
++    }
++    template <typename Params>
++    bool UpperOutput(const Params& dst) const {
++        return !dst.is_tiled && dst.width == top_width && dst.height == top_height && Screen(dst.addr) == 1;
+     }
+     bool Tick() {
+         bool changed = false;
++        for (auto& h : history) if (h.age && !--h.age) changed = true;
+         for (auto& item : recent) {
+             if (item.addr && ++item.age > 4) {
+                 item = {};
+@@ -64,20 +119,23 @@ public:
+         }
+         return changed;
+     }
+-    template <typename Params>
+-    bool Transfer(const Params& src, const Params& dst, bool& changed) {
++    template <typename Params, typename Output>
++    bool Transfer(const Params& src, const Output& dst, bool& changed) {
+         if (!dst.addr || !src.addr || !src.is_tiled || dst.is_tiled) return false;
+-        const bool top = std::find(upper.begin(), upper.end(), dst.addr) != upper.end();
+-        const bool overlap = top && std::find(lower.begin(), lower.end(), dst.addr) != lower.end();
+-        const bool bottom = !top && dst.width == width && dst.height == height &&
+-            std::find(lower.begin(), lower.end(), dst.addr) != lower.end();
++        const auto screen = Screen(dst.addr);
++        const bool top = (screen & 1) != 0;
++        const bool overlap = screen == 3;
++        const bool bottom = screen == 2 && dst.width == width && dst.height == height;
+         if (!top && !bottom) return false;
+         Target* free_slot = nullptr;
+         for (auto& item : recent) {
+             if (!item.addr) free_slot = &item;
+             if (item.addr != src.addr) continue;
+-            if (overlap || item.upper_only != top || item.stride != src.stride || item.height != src.height ||
+-                item.format != static_cast<u32>(src.pixel_format)) {
++            // A 256x416 3D pass and a 240x320 map can reuse the same VRAM.
++            const bool same = item.stride == src.stride && item.height == src.height &&
++                              item.format == static_cast<u32>(src.pixel_format);
++            if (dynamicScale.mode && !same) continue;
++            if (!same || overlap || item.upper_only != top) {
+                 changed |= !item.shared;
+                 item.shared = true;
+             }
+@@ -94,13 +152,29 @@ public:
+     // A later UI pass without depth must keep the 3D target's scale.
+     template <typename Params>
+     bool Upper3D(const Params& color, bool depth) {
+-        if (!Matches(color, true)) return false;
++        if (!color.addr || !color.is_tiled) return false;
++        Target* available = nullptr;
++        bool separate_map = false;
+         for (auto& t : recent) {
++            if (!t.addr) { available = &t; continue; }
+             if (t.addr != color.addr) continue;
++            if (t.stride != color.stride || t.height != color.height ||
++                t.format != static_cast<u32>(color.pixel_format)) {
++                separate_map |= !t.shared && !t.upper_only && t.height == height && t.stride == width;
++                continue;
++            }
++            if (t.shared || !t.upper_only) return false;
+             t.depth_seen |= depth;
+             return t.depth_seen;
+         }
+-        return false;
++        // A padded 3D pass may reach the display through an intermediate blit.
++        // Require a distinct map at the same address and a tile border on each side.
++        if (!available || !depth || !separate_map || top_width != 240 || top_height != 400 ||
++            color.width != top_width + 16 || color.height != top_height + 16 ||
++            color.stride != color.width || Screen(color.addr)) return false;
++        *available = {color.addr, color.stride, color.height, static_cast<u32>(color.pixel_format),
++                      0, false, true, true};
++        return true;
+     }
+     template <typename Params>
+     bool Matches(const Params& color, bool top = false) const {
+diff --git a/src/video_core/rasterizer_cache/rasterizer_cache.h b/src/video_core/rasterizer_cache/rasterizer_cache.h
+index 1385897..01e16ca 100644
+--- a/src/video_core/rasterizer_cache/rasterizer_cache.h
++++ b/src/video_core/rasterizer_cache/rasterizer_cache.h
+@@ -164,10 +164,14 @@ RasterizerCache<T>::~RasterizerCache() {
+ 
+ template <class T>
+ void RasterizerCache<T>::TickFrame() {
+-    // Commit a scale transition between frames. Flush dirty guest memory before evicting.
++    // Switch at a frame boundary. Preserve dirty surfaces for ValidateSurface
++    // to copy on demand. Flushing every texture here can exhaust a 1 GB device.
+     if (PeelGL::dynamicScale.transition) {
+         PeelGL::dynamicScale.transition = false;
+-        UnregisterAll();
++        last_target.valid = false;
++        ++surface_set_epoch;
++        BumpCacheEpoch(13);
++        ForgetInvalidateMemos();
+     }
+     if (PeelGL::BottomScale() && bottom_targets.Tick()) last_target.valid = false;
+     // What was looked up holds for a frame at the most: a texture whose replacement was
+@@ -389,8 +393,11 @@ bool RasterizerCache<T>::AccelerateTextureCopy(const Pica::DisplayTransferConfig
+     dst_params.res_scale = src_info.res_scale;
+     dst_params.UpdateParams();
+ 
++    // A column copied from a scaled 3D pass must not land in the larger
++    // image left over from the previous frame. Keep both rectangles aligned.
++    const bool exact_copy = dst_params.reduced_scale || PeelGL::IsAdaptiveScale(src_info);
+     auto [dst_surface_id, dst_rect] = GetSurfaceSubRect(
+-        dst_params, dst_params.reduced_scale ? ScaleMatch::Exact : ScaleMatch::Upscale, false);
++        dst_params, exact_copy ? ScaleMatch::Exact : ScaleMatch::Upscale, false);
+     if (!dst_surface_id) {
+         return false;
+     }
+@@ -551,17 +558,28 @@ bool RasterizerCache<T>::AccelerateDisplayTransfer(const Pica::DisplayTransferCo
+     dst_params.reduced_scale = !native_copy && !dst_params.is_tiled && input.reduced_scale;
+ 
+     bool changed = false;
+-    const bool lower = PeelGL::BottomScale() && sample_count == 1 &&
+-                       !config.crop_input_lines &&
+-                       bottom_targets.Transfer(src_params, dst_params, changed);
++    const bool automatic = PeelGL::dynamicScale.mode && sample_count == 1;
++    const bool cropped = config.crop_input_lines;
++    bool lower = false;
++    if (automatic && cropped) {
++        // The LCD copy can be a window into a larger image. Scale the lower
++        // destination only; never tag its parent as a dedicated lower target.
++        lower = bottom_targets.LowerOutput(dst_params);
++        if (bottom_targets.UpperOutput(dst_params) && input.is_tiled && !input.IsCustom()) {
++            bottom_targets.Transfer(input, dst_params, changed);
++        }
++    } else if (!cropped && PeelGL::BottomScale() && sample_count == 1) {
++        lower = bottom_targets.Transfer(src_params, dst_params, changed);
++    }
+     if (changed) {
+         last_target.valid = false;
+         ++surface_set_epoch;
+     }
+-    if (lower && (!PeelGL::dynamicScale.mode || bottom_targets.Matches(src_params))) {
++    if (lower) {
+         PeelGL::ApplyBottomScale(dst_params, PeelGL::BottomScale());
+     }
+-    const auto match = native_copy || dst_params.reduced_scale || lower
++    const bool upper = automatic && PeelGL::dynamicScale.topDrop && bottom_targets.UpperOutput(dst_params);
++    const auto match = native_copy || dst_params.reduced_scale || lower || upper
+                            ? ScaleMatch::Exact : ScaleMatch::Upscale;
+     const auto [dst_surface_id, dst_rect] = GetSurfaceSubRect(dst_params, match, false);
+     if (!dst_surface_id) {
+@@ -588,6 +606,7 @@ bool RasterizerCache<T>::AccelerateDisplayTransfer(const Pica::DisplayTransferCo
+         .src_rect = src_rect,
+         .dst_rect = dst_rect,
+     };
++    if (automatic && lower) PeelGL::dynamicScale.lowerWork = true;
+     if (native_copy) {
+         // Guest buffers may overlap even when their different pitches require separate
+         // host textures. A blit into the very same host image needs the software path.
+@@ -738,7 +757,8 @@ void RasterizerCache<T>::CopySurface(Surface& src_surface, Surface& dst_surface,
+     // kept small on purpose: that one is filled by shrinking
+     if (((src_scale > dst_scale) || (src_sample_count > dst_sample_count)) &&
+         !(PeelGL::BottomScale() && dst_sample_count == 1 && src_sample_count == 1 &&
+-          (bottom_targets.IsOutput(dst_surface.addr) || bottom_targets.Matches(dst_surface))) &&
++          (bottom_targets.IsOutput(dst_surface.addr) || bottom_targets.Matches(dst_surface) ||
++           PeelGL::IsAdaptiveScale(dst_surface))) &&
+         !IsNativeScaleShadowMap(dst_surface) &&
+         !(dst_scale.IsNative() && IsNativeDownscale(dst_surface))) {
+         dst_surface.ScaleUp(src_scale, src_sample_count);
+@@ -1214,8 +1234,8 @@ FramebufferHelper<T> RasterizerCache<T>::GetFramebufferSurfaces(bool using_color
+                !shadow_rendering && sample_count == 1 && bottom_targets.Upper3D(color_params, using_depth_fb)) {
+         PeelGL::dynamicScale.upperWork = true;
+         if (PeelGL::dynamicScale.topDrop) {
+-            PeelGL::ApplyBottomScale(color_params, PeelGL::dynamicScale.topScale());
+-            PeelGL::ApplyBottomScale(depth_params, PeelGL::dynamicScale.topScale());
++            PeelGL::ApplyUpperScale(color_params, PeelGL::dynamicScale.topScale());
++            PeelGL::ApplyUpperScale(depth_params, PeelGL::dynamicScale.topScale());
+         }
+     }
+ 
+@@ -1734,11 +1754,13 @@ SurfaceId RasterizerCache<T>::FindMatch(const SurfaceParams& params, ScaleMatch
+                 match_interval = surface_interval;
+             };
+ 
+-            // Prefer the valid copy over an old higher-resolution image after
+-            // a bottom buffer has moved to its dedicated scale.
++            // Prefer the valid copy over an obsolete higher-resolution image
++            // when a display buffer or an intermediate changes scale.
+             if (PeelGL::BottomScale() && match_scale_type == ScaleMatch::Ignore &&
+                 match_id && is_valid != match_valid && (bottom_targets.IsOutput(params.addr) ||
+-                                            bottom_targets.Matches(params))) {
++                                            bottom_targets.Matches(params) ||
++                                            PeelGL::IsAdaptiveScale(surface) ||
++                                            PeelGL::IsAdaptiveScale(slot_surfaces[match_id]))) {
+                 if (is_valid) UpdateMatch();
+                 return;
+             }
+@@ -2469,7 +2491,8 @@ bool RasterizerCache<T>::ValidateByReinterpretation(SurfaceId surface_id, Surfac
+         const u8 sample_count = src_surface.sample_count;
+         if (res_scale > surface.res_scale &&
+             ((PeelGL::BottomScale() && (bottom_targets.IsOutput(surface.addr) ||
+-                                        bottom_targets.Matches(surface))) ||
++                                        bottom_targets.Matches(surface) ||
++                                        PeelGL::IsAdaptiveScale(surface))) ||
+              IsNativeScaleShadowMap(surface) ||
+              (surface.res_scale.IsNative() && IsNativeDownscale(surface)))) {
+             return false;
+diff --git a/src/video_core/renderer_opengl/gl_rasterizer.cpp b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+index dc5d2d0..2fa0b38 100644
+--- a/src/video_core/renderer_opengl/gl_rasterizer.cpp
++++ b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+@@ -648,7 +648,7 @@ namespace {
+ struct ScaleProbe {
+     GLsync fence{};
+     uint64_t sent{}, next{};
+-    unsigned submitted{}, deferred{};
++    unsigned submitted{}, deferred{}, upper{}, lower{}, pending{}, windows{};
+     bool started{};
+     void clear() {
+         if (fence) glDeleteSync(fence);
+@@ -665,13 +665,17 @@ struct ScaleProbe {
+         }
+         if (ctl.mode && !supported) ctl.failed = true;
+         if (ctl.mode && !ctl.failed) {
++            if (ctl.upperWork) ++upper;
+             if (ctl.lowerWork) {
++                ++lower;
+                 ctl.bottom(now);
+                 ctl.lowerWork = false;
+             }
+             if (fence && now-sent >= 16000) {
+                 const auto state = glClientWaitSync(fence, 0, 0);
+                 clear();
++                if (state == GL_TIMEOUT_EXPIRED) ++pending;
++                if (ctl.samples == 23) ++windows;
+                 if (state == GL_WAIT_FAILED) ctl.failed = true;
+                 else ctl.transition = ctl.sample(now, now-sent, state == GL_TIMEOUT_EXPIRED);
+             }
+@@ -717,6 +721,8 @@ RasterizerOpenGL::~RasterizerOpenGL() {
+                      static_cast<unsigned long long>(vertex_committed));
+     }
+     if (probe.started && PeelGL::Metrics()) {
++        std::fprintf(stderr, "peel-targets upper=%u lower=%u pending=%u windows=%u\n",
++                     probe.upper, probe.lower, probe.pending, probe.windows);
+         std::fprintf(stderr, "peel-probes submitted=%u deferred=%u changes=%u failure=%d\n",
+                      probe.submitted, probe.deferred, PeelGL::dynamicScale.changes,
+                      int(PeelGL::dynamicScale.failed));

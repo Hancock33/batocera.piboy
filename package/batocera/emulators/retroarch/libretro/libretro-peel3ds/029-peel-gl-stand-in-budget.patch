@@ -1,0 +1,65 @@
+Peel-3DS v0.3.0: gl-stand-in-budget
+
+Age unused GL fallback vertex programs in stages under RAM pressure. Preserve fragment stages.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/25-gl-stand-in-budget.patch
+GPL-3.0-or-later, as the core.
+
+diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+index 7038578..086febd 100644
+--- a/src/video_core/renderer_opengl/gl_shader_manager.cpp
++++ b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+@@ -2245,30 +2245,48 @@ public:
+     }
+     std::chrono::steady_clock::time_point last_general{};
+ 
++    // Enter a tier immediately, but wait for another 24 MiB of headroom
++    // before relaxing it. Never collect based on a failed /proc read.
++    struct StandInBudget {
++        unsigned tier{};
++        unsigned RetainFrames(u32 kb) {
++            if (kb == ~0u) return 0;
++            if (kb <= 120 * 1024) tier = 3;
++            else if (kb <= 160 * 1024) tier = tier == 3 && kb < 144 * 1024 ? 3 : 2;
++            else if (kb <= 200 * 1024) tier = tier >= 2 && kb < 184 * 1024 ? 2 : 1;
++            else if (kb >= 224 * 1024) tier = 0;
++            else if (tier) tier = 1;
++            return tier == 3 ? 60 : tier == 2 ? 300 : tier == 1 ? 900 : 0;
++        }
++    };
++    StandInBudget stand_in_budget;
++
+     /// The stand-ins are let go when none has been needed for a while: the driver keeps some
+     /// hundred kilobytes for each, and has them in its disk cache should they be needed again
+     void DropStandIns() {
+         const auto now = std::chrono::steady_clock::now();
+-        if (stage_programs.size() < 12 || PeelGL::GeneralFsAlways() || PeelGL::GeneralFsCheck() ||
++        if (stage_programs.empty() || PeelGL::GeneralFsAlways() || PeelGL::GeneralFsCheck() ||
+             now - last_drop_look < std::chrono::seconds{1}) {
+             return;
+         }
+         last_drop_look = now;
+-        const u32 available = AsyncMemAvailableKb();
+-        if (available > 160 * 1024) {
++        const u64 retain = stand_in_budget.RetainFrames(AsyncMemAvailableKb());
++        if (!retain || (retain > 300 && stage_programs.size() < 12)) {
+             return;
+         }
+-        const u64 LONG_UNUSED = available > 120 * 1024 ? 300 : 60; // frames
+         // (The fragment shaders are few, and take the longest to make)
+         std::unordered_set<u64> kept;
+         for (const auto& [config, source] : general_by_config) {
+             kept.insert(StageId(source));
+         }
+         const auto gone = [&](u64 id) {
+-            return !kept.contains(id) && stage_used[id] + LONG_UNUSED < frame_count;
++            return !kept.contains(id) && stage_used[id] + retain < frame_count;
+         };
+         std::erase_if(stage_pipelines, [&](const auto& entry) { return gone(entry.first.vs); });
+         if (std::erase_if(stage_programs, [&](const auto& entry) { return gone(entry.first); })) {
++            std::erase_if(stage_used, [&](const auto& entry) {
++                return !stage_programs.contains(entry.first);
++            });
+             stand_ins_dropped++;
+         }
+     }

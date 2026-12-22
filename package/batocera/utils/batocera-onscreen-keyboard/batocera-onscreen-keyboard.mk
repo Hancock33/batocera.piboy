@@ -12,7 +12,6 @@ BATOCERA_ONSCREEN_KEYBOARD_DEPENDENCIES = cairo libxkbcommon pango wayland
 BATOCERA_ONSCREEN_KEYBOARD_DEPENDENCIES += host-pkgconf
 
 # Build using make
-# Patch 003 makes wvkbd respect PKG_CONFIG variable for cross-compilation
 define BATOCERA_ONSCREEN_KEYBOARD_BUILD_CMDS
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) \
 		CC="$(TARGET_CC)" \

@@ -1,5 +1,5 @@
 diff --git a/layout.mobintl.h b/layout.mobintl.h
-index 913f392..6200c6e 100644
+index d42c19f..e04a8f3 100644
 --- a/layout.mobintl.h
 +++ b/layout.mobintl.h
 @@ -22,7 +22,6 @@ enum layout_id {
@@ -551,7 +551,7 @@ index 913f392..6200c6e 100644
    {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
    {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]},
 @@ -1178,10 +1128,9 @@ static struct key keys_landscape_special[] = {
-   {"Tab", "Tab", 1.0, Code, KEY_TAB, .scheme = 1},
+   {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1},
    {"", "", 0.0, EndRow},
  
 -  {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1},

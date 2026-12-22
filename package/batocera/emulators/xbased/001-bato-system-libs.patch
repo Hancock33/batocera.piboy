@@ -5,30 +5,30 @@ Subject: [PATCH] cmake: build against the system's libraries
  (XBASED_SYSTEM_LIBS)
 
 ---
- hw/xbox/hle/pb/pbdraw.c   |  2 +-
- hw/xbox/hle/shader/uber.c |  2 +-
- hw/xbox/hle/shader/vsh.c  |  2 +-
- native/CMakeLists.txt     | 96 +++++++++++++++++++++++----------------
- native/cmake/hle.cmake    | 70 +++++++++++++++++++---------
- native/cmake/linux.cmake  | 49 ++++++++++++--------
- tests/hle/CMakeLists.txt  |  2 +-
- 7 files changed, 142 insertions(+), 81 deletions(-)
+ hw/xbox/hle/pb/pbdraw.c   |   2 +-
+ hw/xbox/hle/shader/uber.c |   2 +-
+ hw/xbox/hle/shader/vsh.c  |   2 +-
+ native/CMakeLists.txt     | 108 +++++++++++++++++++++++++++-------------------
+ native/cmake/hle.cmake    |  70 +++++++++++++++++++++---------
+ native/cmake/linux.cmake  |  49 +++++++++++++--------
+ tests/hle/CMakeLists.txt  |   2 +-
+ 7 files changed, 148 insertions(+), 87 deletions(-)
 
 diff --git a/hw/xbox/hle/pb/pbdraw.c b/hw/xbox/hle/pb/pbdraw.c
-index f78b8b1..fae9f76 100644
+index c2d2942..4082b5e 100644
 --- a/hw/xbox/hle/pb/pbdraw.c
 +++ b/hw/xbox/hle/pb/pbdraw.c
-@@ -27,7 +27,7 @@
- #include "hw/xbox/hle/shader/ffhw.h"
+@@ -28,7 +28,7 @@
  #include "hw/xbox/hle/shader/vsh.h"
  
+ #include "native/core/devenv.h"
 -#include "subprojects/nv2a_vsh_cpu/src/nv2a_vsh_emulator.h"
 +#include "nv2a_vsh_emulator.h"
  
  #define XXH_INLINE_ALL
  #include "xxhash.h"                     /* span_hash */
 diff --git a/hw/xbox/hle/shader/uber.c b/hw/xbox/hle/shader/uber.c
-index 3c1119f..1fa1a2f 100644
+index 061c053..573a2fc 100644
 --- a/hw/xbox/hle/shader/uber.c
 +++ b/hw/xbox/hle/shader/uber.c
 @@ -17,7 +17,7 @@
@@ -41,7 +41,7 @@ index 3c1119f..1fa1a2f 100644
  typedef struct Buf {
      char *p;
 diff --git a/hw/xbox/hle/shader/vsh.c b/hw/xbox/hle/shader/vsh.c
-index f3482b2..bf0d52f 100644
+index 716ecf8..87817b5 100644
 --- a/hw/xbox/hle/shader/vsh.c
 +++ b/hw/xbox/hle/shader/vsh.c
 @@ -18,7 +18,7 @@
@@ -54,7 +54,7 @@ index f3482b2..bf0d52f 100644
  typedef struct Buf {
      char *p;
 diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
-index 3c61b38..f9d49a0 100644
+index fee4c9a..8828ab3 100644
 --- a/native/CMakeLists.txt
 +++ b/native/CMakeLists.txt
 @@ -16,6 +16,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -67,7 +67,7 @@ index 3c61b38..f9d49a0 100644
  # The dev tools' control of a run (app/win_devctl.c, hw/xbox/hle/vk/devcap.h;
  # a local tool drives it): off, and never in a release.
  option(XBASED_DEVCTL "the dev tools' control of a run (not for releases)" OFF)
-@@ -101,41 +104,48 @@ else()
+@@ -101,47 +104,54 @@ else()
  endif()
  include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/hle.cmake")
  
@@ -109,6 +109,12 @@ index 3c61b38..f9d49a0 100644
 -target_include_directories(nc_slirp PUBLIC "${CMAKE_BINARY_DIR}/slirp")
 -target_link_libraries(nc_slirp PRIVATE nc_glib)
 -target_compile_options(nc_slirp PRIVATE -w)
+-if(APPLE)
+-  # macOS gives a ping's answer with its IP header on (ip_icmp.c takes it off
+-  # with this; libslirp's own build no longer sets it): the console got 20
+-  # bytes of header before each answer
+-  target_compile_definitions(nc_slirp PRIVATE CONFIG_BSD)
+-endif()
 -if(NC_LINUX OR NC_MACOS)
 -  target_compile_options(nc_slirp PRIVATE "SHELL:-include signal.h")   # misc.c's
 +  # libslirp (NC_DEPS/libslirp, 4.7.0, unmodified): the NAT backend's TCP/IP
@@ -144,13 +150,19 @@ index 3c61b38..f9d49a0 100644
 +  target_include_directories(nc_slirp PUBLIC "${CMAKE_BINARY_DIR}/slirp")
 +  target_link_libraries(nc_slirp PRIVATE nc_glib)
 +  target_compile_options(nc_slirp PRIVATE -w)
++  if(APPLE)
++    # macOS gives a ping's answer with its IP header on (ip_icmp.c takes it off
++    # with this; libslirp's own build no longer sets it): the console got 20
++    # bytes of header before each answer
++    target_compile_definitions(nc_slirp PRIVATE CONFIG_BSD)
++  endif()
 +  if(NC_LINUX OR NC_MACOS)
 +    target_compile_options(nc_slirp PRIVATE "SHELL:-include signal.h")   # misc.c's
 +  endif()
  endif()
  
  # NC_INTERP_SOURCES: the interpreter as another back end's fallback (interp.h);
-@@ -241,7 +251,7 @@ add_library(xbased_native STATIC
+@@ -247,7 +257,7 @@ add_library(xbased_native STATIC
  )
  target_include_directories(xbased_native PUBLIC "${NC_REPO}")
  # xxhash (single header): the savestates' blob store (state/cache.c)
@@ -159,7 +171,7 @@ index 3c61b38..f9d49a0 100644
  # hw/xbox/hle/core/xbe.c here as in the host tests (hle_pure.h: the C library alone)
  target_compile_definitions(xbased_native PRIVATE HLE_HOST_TEST)
  # Zydis: the translator's, and the guest code the mods fit (app/mod_fit.c) on every host
-@@ -252,7 +262,12 @@ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold
+@@ -258,7 +268,12 @@ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold
  # libchdr (NC_DEPS/libchdr, BSD-3, unmodified): CHD disc images
  # (core/chd_image.c), with its own LZMA, Zstandard and FLAC decoders and the
  # system's zlib. Without it, CHD files aren't read.
@@ -173,7 +185,7 @@ index 3c61b38..f9d49a0 100644
    set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
    set(WITH_SYSTEM_ZLIB ON CACHE BOOL "" FORCE)
    set(CHDR_WANT_TESTS OFF CACHE BOOL "" FORCE)
-@@ -329,7 +344,9 @@ target_sources(xbased_native PRIVATE arcade/gdrom.c arcade/des.c arcade/pic.c ar
+@@ -335,7 +350,9 @@ target_sources(xbased_native PRIVATE arcade/gdrom.c arcade/des.c arcade/pic.c ar
                                       arcade/arcstate.c)
  
  target_link_libraries(xbased_hle PUBLIC xbased_native)
@@ -184,20 +196,20 @@ index 3c61b38..f9d49a0 100644
  
  # The xbased executable (native/app/win_main.c, cmake/app_win.cmake).
  include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/app_win.cmake")
-@@ -398,7 +415,10 @@ if(WIN32)
+@@ -417,7 +434,10 @@ if(WIN32)
      nc_win_compat(xbased)
    endif()
  elseif(NC_LINUX)
--  nc_linux_compat(xbased_native xbased_hle xbased_apu nc_glib nc_slirp xbased)
-+  nc_linux_compat(xbased_native xbased_hle xbased_apu nc_glib xbased)
+-  nc_linux_compat(xbased_native xbased_hle xbased_apu nc_glib nc_slirp xbased nettest dsptest)
++  nc_linux_compat(xbased_native xbased_hle xbased_apu nc_glib xbased nettest dsptest)
 +  if(NOT XBASED_SYSTEM_LIBS)
 +    nc_linux_compat(nc_slirp)
 +  endif()
  elseif(NC_MACOS)
-   nc_macos_compat(xbased_native xbased_hle xbased_apu nc_glib nc_slirp xbased a64diff)
+   nc_macos_compat(xbased_native xbased_hle xbased_apu nc_glib nc_slirp xbased a64diff nettest dsptest)
  endif()
 diff --git a/native/cmake/hle.cmake b/native/cmake/hle.cmake
-index 5cfb850..0b52187 100644
+index 1bc01f0..c8440a4 100644
 --- a/native/cmake/hle.cmake
 +++ b/native/cmake/hle.cmake
 @@ -5,8 +5,14 @@
@@ -392,4 +404,3 @@ index 8e185fe..e7a01ed 100644
                        -Wno-unused-function)
 -- 
 2.56.1
-

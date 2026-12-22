@@ -1,0 +1,134 @@
+Peel-3DS v0.3.0: gl-shader-jobs
+
+Promote blocking shader jobs above speculative work. Decode packed shader text
+into its final buffer. Retain plain text if packing would cost more memory.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/17-gl-shader-jobs.patch
+GPL-3.0-or-later, as the core.
+
+diff --git a/src/common/zstd_compression.cpp b/src/common/zstd_compression.cpp
+index 24ff0ae..67fb2d6 100644
+--- a/src/common/zstd_compression.cpp
++++ b/src/common/zstd_compression.cpp
+@@ -87,6 +87,19 @@ std::vector<u8> DecompressDataZSTD(std::span<const u8> compressed) {
+     return decompressed;
+ }
+ 
++std::string DecompressTextZSTD(std::span<const u8> compressed, std::size_t size) {
++    if (compressed.empty() || !size || GetDecompressedSize(compressed) != size) {
++        return {};
++    }
++    std::string text(size, '\0');
++    const auto written = ZSTD_decompress(text.data(), size, compressed.data(), compressed.size());
++    if (ZSTD_isError(written) || written != size) {
++        LOG_ERROR(Common, "Cannot unpack shader source of {} bytes", size);
++        return {};
++    }
++    return text;
++}
++
+ } // namespace Common::Compression
+ 
+ namespace FileUtil {
+diff --git a/src/common/zstd_compression.h b/src/common/zstd_compression.h
+index 606bb5f..fcb50e0 100644
+--- a/src/common/zstd_compression.h
++++ b/src/common/zstd_compression.h
+@@ -9,6 +9,7 @@
+ #pragma once
+ 
+ #include <span>
++#include <string>
+ #include <unordered_map>
+ #include <vector>
+ 
+@@ -57,6 +58,9 @@ namespace Common::Compression {
+  */
+ [[nodiscard]] std::vector<u8> DecompressDataZSTD(std::span<const u8> compressed);
+ 
++/// Unpack a known-length text directly into its final storage.
++[[nodiscard]] std::string DecompressTextZSTD(std::span<const u8> compressed, std::size_t size);
++
+ } // namespace Common::Compression
+ 
+ namespace FileUtil {
+diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+index 6434515..a92385f 100644
+--- a/src/video_core/renderer_opengl/gl_shader_manager.cpp
++++ b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+@@ -680,7 +680,7 @@ public:
+         }
+         // (The text only changes here, where one thread at a time comes)
+         std::vector<u8> bytes = Packed({reinterpret_cast<const u8*>(next->text.data()), next->size});
+-        if (!bytes.empty()) {
++        if (!bytes.empty() && bytes.capacity() < next->size) {
+             std::scoped_lock lock{next->mutex};
+             next->packed = std::move(bytes);
+             std::string{}.swap(next->text);
+@@ -693,8 +693,7 @@ public:
+         if (packed.empty()) {
+             return text;
+         }
+-        const std::vector<u8> bytes = Unpacked(packed);
+-        return {reinterpret_cast<const char*>(bytes.data()), bytes.size()};
++        return Common::Compression::DecompressTextZSTD(packed, size);
+     }
+     bool Is(const std::string& text) const {
+         return size == text.size() && Text() == text;
+@@ -831,15 +830,10 @@ public:
+ 
+     /// Has the program made next
+     void Prioritize(u64 unique_identifier) {
+-        std::scoped_lock lock{mutex};
+-        const auto it = std::find_if(jobs.begin(), jobs.end(), [&](const Job& job) {
+-            return job.unique_identifier == unique_identifier;
+-        });
+-        if (it != jobs.end()) {
+-            it->urgent = it->urgent || PeelGL::GeneralFs();
+-            it->lazy = false;
+-            if (it != jobs.begin()) {
+-                std::rotate(jobs.begin(), it, it + 1);
++        {
++            std::scoped_lock lock{mutex};
++            if (!PromoteLocked(unique_identifier)) {
++                return;
+             }
+         }
+         wake.notify_all();
+@@ -864,12 +858,8 @@ public:
+             return true;
+         }
+         if (limit == std::chrono::microseconds::max()) {
+-            const auto it = std::find_if(jobs.begin(), jobs.end(), [&](const Job& job) {
+-                return job.unique_identifier == unique_identifier;
+-            });
+-            if (it != jobs.end() && it != jobs.begin()) {
+-                std::rotate(jobs.begin(), it, it + 1);
+-            }
++            // A blocking draw must never wait behind lazy-job memory gates.
++            PromoteLocked(unique_identifier);
+         }
+         PEEL_STALL_SCOPE("shader-wait", unique_identifier);
+         waiters++;
+@@ -919,6 +909,21 @@ private:
+         bool lazy{};   // (these are the last in the queue)
+         u32 wanted{}; // draws that have been done with a stand-in meanwhile
+     };
++    // Called with mutex held. A job already running cannot be reordered.
++    bool PromoteLocked(u64 id) {
++        const auto it = std::find_if(jobs.begin(), jobs.end(),
++                                     [id](const Job& job) { return job.unique_identifier == id; });
++        if (it == jobs.end()) {
++            return false;
++        }
++        it->urgent = true;
++        it->lazy = false;
++        if (it != jobs.begin()) {
++            std::rotate(jobs.begin(), it, it + 1);
++        }
++        return true;
++    }
++
+     static constexpr std::size_t MOST_RESULTS = 8;
+ 
+     void Loop(u32 index) {

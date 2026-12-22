@@ -6,10 +6,10 @@ touches on the emulated touchscreen. Without a second display the core keeps the
 default layout.
 
 diff --git a/src/citra_libretro/CMakeLists.txt b/src/citra_libretro/CMakeLists.txt
-index 3dcac66d..9c48a133 100644
+index 36ee31e..563098a 100644
 --- a/src/citra_libretro/CMakeLists.txt
 +++ b/src/citra_libretro/CMakeLists.txt
-@@ -65,6 +65,34 @@ endif()
+@@ -67,6 +67,34 @@ endif()
  set_target_properties(citra_libretro PROPERTIES PREFIX "")
  target_compile_definitions(citra_libretro PRIVATE HAVE_LIBRETRO)
  
@@ -45,10 +45,10 @@ index 3dcac66d..9c48a133 100644
  if(LIBRETRO_GLES AND NOT ANDROID)
    target_compile_definitions(citra_libretro_common PRIVATE USING_GLES)
 diff --git a/src/citra_libretro/citra_libretro.cpp b/src/citra_libretro/citra_libretro.cpp
-index e1a9f67f..d39d0d9d 100644
+index e9b5388..a21006d 100644
 --- a/src/citra_libretro/citra_libretro.cpp
 +++ b/src/citra_libretro/citra_libretro.cpp
-@@ -33,6 +33,9 @@
+@@ -41,6 +41,9 @@
  #include "video_core/video_core.h"
  
  #include "citra_libretro/citra_libretro.h"
@@ -58,7 +58,7 @@ index e1a9f67f..d39d0d9d 100644
  #include "citra_libretro/core_settings.h"
  #include "citra_libretro/environment.h"
  #include "citra_libretro/input/input_factory.h"
-@@ -71,6 +74,9 @@ public:
+@@ -80,6 +83,9 @@ public:
  
      Common::Log::Filter log_filter;
      std::unique_ptr<EmuWindow_LibRetro> emu_window;
@@ -68,7 +68,7 @@ index e1a9f67f..d39d0d9d 100644
      bool game_loaded = false;
      bool first_run_loop = true;
      bool governing_video_clock = false;
-@@ -79,6 +85,14 @@ public:
+@@ -105,6 +111,14 @@ void Stop();
  
  CitraLibRetro* emu_instance;
  
@@ -83,7 +83,7 @@ index e1a9f67f..d39d0d9d 100644
  void retro_init() {
      Common::PeelExit::Open(std::getenv("PEEL_EXIT_RECORD"));
      emu_instance = new CitraLibRetro();
-@@ -243,6 +257,23 @@ static void UpdateSettings() {
+@@ -328,6 +342,23 @@ static void UpdateSettings() {
          emu_instance->emu_window = std::make_unique<EmuWindow_LibRetro>();
      }
  
@@ -107,7 +107,7 @@ index e1a9f67f..d39d0d9d 100644
      // Update the framebuffer sizing.
      emu_instance->emu_window->UpdateLayout();
  
-@@ -450,7 +481,8 @@ static bool do_load_game() {
+@@ -568,7 +599,8 @@ static bool do_load_game() {
          FileSys::PeelMods::status = FileSys::PeelMods::started = {};
      }
      const Core::System::ResultStatus load_result{
@@ -117,7 +117,7 @@ index e1a9f67f..d39d0d9d 100644
      if (load_result != Core::System::ResultStatus::Success) {
          const auto refusal = FileSys::PeelMods::Refusal();
          NoteLoadError(load_result, refusal.empty()
-@@ -611,7 +643,8 @@ static void context_reset() {
+@@ -744,7 +776,8 @@ static void context_reset() {
      } else {
          // Game is already loaded, just recreate the renderer for the new GL context
          if (Settings::values.graphics_api.GetValue() == Settings::GraphicsAPI::OpenGL) {
@@ -127,7 +127,7 @@ index e1a9f67f..d39d0d9d 100644
          }
      }
  }
-@@ -622,6 +655,11 @@ static void context_destroy() {
+@@ -755,6 +788,11 @@ static void context_destroy() {
          Settings::values.graphics_api.GetValue() == Settings::GraphicsAPI::OpenGL) {
          // Release the renderer's OpenGL resources
          Core::System::GetInstance().GPU().ReleaseRenderer();
@@ -140,7 +140,7 @@ index e1a9f67f..d39d0d9d 100644
  #ifdef ENABLE_VULKAN
      if (LibRetro::VkBridge::Active()) {
 diff --git a/src/citra_libretro/core_settings.cpp b/src/citra_libretro/core_settings.cpp
-index a13a819b..a4c6c135 100644
+index a13a819..a4c6c13 100644
 --- a/src/citra_libretro/core_settings.cpp
 +++ b/src/citra_libretro/core_settings.cpp
 @@ -507,6 +507,7 @@ static constexpr retro_core_option_v2_definition option_definitions[] = {
@@ -162,7 +162,7 @@ index a13a819b..a4c6c135 100644
  
 diff --git a/src/citra_libretro/emu_window/bottom_window.cpp b/src/citra_libretro/emu_window/bottom_window.cpp
 new file mode 100644
-index 00000000..f373abbb
+index 0000000..f373abb
 --- /dev/null
 +++ b/src/citra_libretro/emu_window/bottom_window.cpp
 @@ -0,0 +1,493 @@
@@ -661,7 +661,7 @@ index 00000000..f373abbb
 +}
 diff --git a/src/citra_libretro/emu_window/bottom_window.h b/src/citra_libretro/emu_window/bottom_window.h
 new file mode 100644
-index 00000000..ed57dea8
+index 0000000..ed57dea
 --- /dev/null
 +++ b/src/citra_libretro/emu_window/bottom_window.h
 @@ -0,0 +1,117 @@
@@ -783,7 +783,7 @@ index 00000000..ed57dea8
 +    bool touching{};
 +};
 diff --git a/src/citra_libretro/emu_window/libretro_window.cpp b/src/citra_libretro/emu_window/libretro_window.cpp
-index 06c66811..2f117336 100644
+index 06c6681..2f11733 100644
 --- a/src/citra_libretro/emu_window/libretro_window.cpp
 +++ b/src/citra_libretro/emu_window/libretro_window.cpp
 @@ -309,6 +309,7 @@ LayoutGeometry ComputeLayoutGeometry() {
@@ -795,10 +795,10 @@ index 06c66811..2f117336 100644
              baseX = Core::kScreenBottomWidth;
              baseY = Core::kScreenBottomHeight;
 diff --git a/src/video_core/renderer_opengl/renderer_opengl.cpp b/src/video_core/renderer_opengl/renderer_opengl.cpp
-index f9fc77fd..49625162 100644
+index 5bf77ec..6c0141f 100644
 --- a/src/video_core/renderer_opengl/renderer_opengl.cpp
 +++ b/src/video_core/renderer_opengl/renderer_opengl.cpp
-@@ -223,6 +223,7 @@ void RendererOpenGL::SwapBuffers() {
+@@ -232,6 +232,7 @@ void RendererOpenGL::SwapBuffers() {
      RenderScreenshot();
  #ifdef HAVE_LIBRETRO
      DrawScreens(render_window.GetFramebufferLayout(), false);
@@ -806,7 +806,7 @@ index f9fc77fd..49625162 100644
      render_window.SwapBuffers();
  #else
  
-@@ -382,6 +383,7 @@ void RendererOpenGL::ComposeFrame(u64 vblank) {
+@@ -391,6 +392,7 @@ void RendererOpenGL::ComposeFrame(u64 vblank) {
      if (PeelRenderCheck::Every() != 0) [[unlikely]] {
          render_check.Run(screen_infos[0].display_texture, screen_infos[0].display_texcoords);
      }
@@ -814,7 +814,7 @@ index f9fc77fd..49625162 100644
      const s64 tl_sync_start = VideoCore::Timeline::Enabled() ? VideoCore::Timeline::Now() : 0;
      const int nodrain_mode = PeelSwitch::ComposeNoDrain();
      const auto nd_start = nodrain_mode != 0 ? std::chrono::steady_clock::now()
-@@ -1173,6 +1175,21 @@ void RendererOpenGL::DrawSingleScreenStereo(const ScreenInfo& screen_info_l,
+@@ -1273,6 +1275,21 @@ void RendererOpenGL::DrawSingleScreenStereo(const ScreenInfo& screen_info_l,
  /**
   * Draws the emulated screens to the emulator window.
   */
@@ -837,7 +837,7 @@ index f9fc77fd..49625162 100644
      screen_quad_next = 0;
      if (settings.bg_color_update_requested.exchange(false)) {
 diff --git a/src/video_core/renderer_opengl/renderer_opengl.h b/src/video_core/renderer_opengl/renderer_opengl.h
-index bb91ff65..dda7eaf7 100644
+index 2882c11..94b7d1a 100644
 --- a/src/video_core/renderer_opengl/renderer_opengl.h
 +++ b/src/video_core/renderer_opengl/renderer_opengl.h
 @@ -77,6 +77,8 @@ private:

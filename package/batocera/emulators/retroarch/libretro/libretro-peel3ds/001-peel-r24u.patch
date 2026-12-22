@@ -1,7 +1,7 @@
 Peel-3DS r24u: Noctil Patchworks' RG DS Plus port of Azahar RF (GLES renderer, AArch64 PICA JIT and Dynarmic backports, geometry shader fast emit, general fragment shaders, shader lookahead).
 
 From the core of https://github.com/ievy3/Peel-3DS/releases/download/v0.1.4/Peel-3DS-v0.1.4-source.tar.gz
-GPL-3.0-or-later, as the core. The Peel-3DS repository is offline since December 2026.
+GPL-3.0-or-later, as the core. The comment wording follows the base of Peel-3DS v0.3.0.
 
 diff --git a/CMakeModules/GenerateSCMRev.cmake b/CMakeModules/GenerateSCMRev.cmake
 index b9a93649..c0a44456 100644
@@ -11824,6 +11824,19 @@ index 5739a43f..73ffae16 100644
          }
      }
  
+diff --git a/src/video_core/rasterizer_cache/node_pool.h b/src/video_core/rasterizer_cache/node_pool.h
+index 148bb60..e5ae053 100644
+--- a/src/video_core/rasterizer_cache/node_pool.h
++++ b/src/video_core/rasterizer_cache/node_pool.h
+@@ -17,7 +17,7 @@ namespace VideoCore {
+  * nodes as were in use at the most.
+  *
+  * With the general allocator every row of a texture copy that changes owner was an allocation
+- * and a release (measured in Luigi's Mansion: 3.6% of the emulation thread in those two alone).
++ * and a release (measured in a test title: 3.6% of the emulation thread in those two alone).
+  *
+  * The lists are one a thread and a node size, so nothing is locked. A node released by another
+  * thread than the one that took it goes to that thread's list.
 diff --git a/src/video_core/rasterizer_cache/peel_bottom.h b/src/video_core/rasterizer_cache/peel_bottom.h
 new file mode 100644
 index 00000000..780985ce
@@ -25742,7 +25755,7 @@ index c3a709a0..c96a29ff 100644
  };
  
 diff --git a/src/video_core/shader/generator/glsl_shader_decompiler.cpp b/src/video_core/shader/generator/glsl_shader_decompiler.cpp
-index 0e0c8141..5d27c575 100644
+index 0e0c814..cbb8489 100644
 --- a/src/video_core/shader/generator/glsl_shader_decompiler.cpp
 +++ b/src/video_core/shader/generator/glsl_shader_decompiler.cpp
 @@ -8,6 +8,7 @@
@@ -25839,6 +25852,24 @@ index 0e0c8141..5d27c575 100644
          if (subroutine.exit_method == ExitMethod::AlwaysEnd) {
              shader.AddLine("{}();", subroutine.GetName());
              shader.AddLine("return true;");
+@@ -581,7 +633,7 @@ private:
+             case OpCode::Id::RCP: {
+                 if (!sanitize_mul) {
+                     // When accurate multiplication is OFF, NaN are not really handled. This is a
+-                    // workaround to cheaply avoid NaN. Fixes graphical issues in Ocarina of Time.
++                    // workaround to cheaply avoid NaN. Fixes graphical issues in one title.
+                     shader.AddLine("if ({}.x != 0.0)", src1);
+                 }
+                 SetDest(swizzle, dest_reg, fmt::format("(1.0 / {}.x)", src1), 4, 1);
+@@ -591,7 +643,7 @@ private:
+             case OpCode::Id::RSQ: {
+                 if (!sanitize_mul) {
+                     // When accurate multiplication is OFF, NaN are not really handled. This is a
+-                    // workaround to cheaply avoid NaN. Fixes graphical issues in Ocarina of Time.
++                    // workaround to cheaply avoid NaN. Fixes graphical issues in one title.
+                     shader.AddLine("if ({}.x > 0.0)", src1);
+                 }
+                 SetDest(swizzle, dest_reg, fmt::format("inversesqrt({}.x)", src1), 4, 1);
 @@ -726,8 +778,11 @@ private:
              case OpCode::Id::JMPU: {
                  if (const auto jumps = ResolveBoolTest(instr, known_bools)) {

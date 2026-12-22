@@ -4,10 +4,10 @@ otherwise CMake gives it conflicting module maps and clang crashes.
 
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -217,6 +217,12 @@
+@@ -224,6 +224,12 @@ else()
          endif()
      endif()
-
+ 
 +    # Batocera - Qt forces -fPIC onto consumers on Linux, so match it everywhere
 +    # otherwise qt_common gets conflicting module maps and clang crashes
 +    if (ENABLE_QT AND LINUX)

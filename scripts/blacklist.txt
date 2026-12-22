@@ -16,6 +16,7 @@ libframeutil.mk
 libmysofa.mk
 libpinmame.mk
 libpupdmd.mk
+libretro-peel3ds.mk
 libserum.mk
 libvni.mk
 libwinevbs.mk

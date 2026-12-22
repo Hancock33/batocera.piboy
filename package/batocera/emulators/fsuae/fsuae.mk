@@ -3,8 +3,8 @@
 # fsuae
 #
 ################################################################################
-# Version: Commits on Dec 10, 2026
-FSUAE_VERSION = v5.0.8
+# Version: Commits on Sept 07, 2025
+FSUAE_VERSION = v3.2.35
 FSUAE_SITE = $(call github,FrodeSolheim,fs-uae,$(FSUAE_VERSION))
 FSUAE_LICENSE = GPL-2.0
 FSUAE_DEPENDENCIES += libcapsimage libglib2 libmpeg2 libpng openal sdl2 sdl2_ttf zlib

@@ -11,7 +11,7 @@ Pocket ACE, 7.3.4: ADSP asleep 0 % without the entry and 99 % with it (audio sto
 
 --- a/msm-firmware-loader.sh
 +++ b/msm-firmware-loader.sh
-@@ -201,6 +201,16 @@
+@@ -312,6 +312,16 @@ then
  		then
  			mkdir -p "$BASEDIR/hexagonrpc/sensors"
  			cp -a "$sensors" "$BASEDIR/hexagonrpc/sensors/persist"

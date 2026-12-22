@@ -1,0 +1,24 @@
+Peel-3DS v0.3.0: save-size
+
+Accept same-size read-only save probes. Adapted from rfandango/azahar-rf 266dfd6.
+Keep error reporting and the write/flush/sync path for writable files.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/13-save-size.patch
+GPL-3.0-or-later, as the core.
+
+diff --git a/src/core/file_sys/disk_archive.cpp b/src/core/file_sys/disk_archive.cpp
+index 68615ed..dbcc5ad 100644
+--- a/src/core/file_sys/disk_archive.cpp
++++ b/src/core/file_sys/disk_archive.cpp
+@@ -66,6 +66,11 @@ u64 DiskFile::GetSize() const {
+ }
+ 
+ bool DiskFile::SetSize(const u64 size) const {
++    // A read-only probe of an existing save is a no-op. FS caches the requested
++    // length on success, so never acknowledge a change we cannot actually make.
++    if (!mode.write_flag) {
++        return file->IsOpen() && file->IsGood() && file->GetSize() == size;
++    }
+     if (!file->Resize(size) || !file->Flush()) {
+         LOG_ERROR(Service_FS, "SetSize({}) failed on {}", size, file->Filename());
+         return false;

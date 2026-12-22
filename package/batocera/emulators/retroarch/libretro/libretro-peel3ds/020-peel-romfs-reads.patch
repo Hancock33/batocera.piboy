@@ -1,0 +1,330 @@
+Peel-3DS v0.3.0: romfs-reads
+
+Adapt rfandango/azahar-rf 659a3b6 for 128 KiB readers. Coalesce concurrent page
+misses, reject incomplete cache entries and serialize access to the shared Z3DS decoder.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/16-romfs-reads.patch
+GPL-3.0-or-later, as the core.
+
+diff --git a/src/common/file_derived.cpp b/src/common/file_derived.cpp
+index 09d84ee..ce670a0 100644
+--- a/src/common/file_derived.cpp
++++ b/src/common/file_derived.cpp
+@@ -797,6 +797,7 @@ struct Z3DSReadIOFile::Z3DSReadIOFileImpl {
+     size_t Read(void* data, std::size_t length) {
+         if (!m_good)
+             return 0;
++        std::scoped_lock lock(read_mutex);
+         size_t result = ZSTD_seekable_decompress(seekable, data, length, uncompressed_pos);
+         if (ZSTD_isError(result)) {
+             LOG_ERROR(Common_Filesystem, "ZSTD_seekable_decompress() error : {}",
+@@ -824,6 +825,7 @@ struct Z3DSReadIOFile::Z3DSReadIOFileImpl {
+     }
+ 
+     bool Seek(s64 off, int origin) {
++        std::scoped_lock lock(read_mutex);
+         s64 start = 0;
+         switch (origin) {
+         case SEEK_SET:
+@@ -949,6 +951,7 @@ bool Z3DSReadIOFile::Seek(s64 off, int origin) {
+ }
+ 
+ u64 Z3DSReadIOFile::Tell() const {
++    std::scoped_lock lock(impl->read_mutex);
+     return impl->uncompressed_pos;
+ }
+ 
+diff --git a/src/common/static_lru_cache.h b/src/common/static_lru_cache.h
+index bd692e9..d1d2ec8 100644
+--- a/src/common/static_lru_cache.h
++++ b/src/common/static_lru_cache.h
+@@ -52,14 +52,27 @@ public:
+         return find(key) != m_list.end();
+     }
+ 
++    // Looks up an element without inserting on a miss. Moves a hit to the front of the LRU list
++    // without allocating list nodes.
++    value_type* try_get(const key_type& key) {
++        auto i = find_mut(key);
++        if (i == m_list.end()) {
++            return nullptr;
++        }
++        if (i != m_list.begin()) {
++            m_list.splice(m_list.begin(), m_list, i);
++        }
++        return &m_array[i->second];
++    }
++
+     // Requests an element from the cache. If it is not found,
+     // the element is inserted using its key.
+     // Returns whether the element was present in the cache
+     // and a reference to the element itself.
+     std::pair<bool, value_type&> request(const key_type& key) {
+         // lookup value in the cache
+-        auto i = find(key);
+-        if (i == m_list.cend()) {
++        auto i = find_mut(key);
++        if (i == m_list.end()) {
+             std::size_t next_index = size();
+             // insert item into the cache, but first check if it is full
+             if (next_index >= capacity()) {
+@@ -73,19 +86,10 @@ public:
+         }
+         // return the value, but first update its place in the most
+         // recently used list
+-        if (i != m_list.cbegin()) {
+-            // move item to the front of the most recently used list
+-            auto backup = *i;
+-            m_list.erase(i);
+-            m_list.push_front(backup);
+-
+-            // return the value
+-            return std::pair<bool, value_type&>(true, m_array[backup.second]);
+-        } else {
+-            // the item is already at the front of the most recently
+-            // used list so just return it
+-            return std::pair<bool, value_type&>(true, m_array[i->second]);
++        if (i != m_list.begin()) {
++            m_list.splice(m_list.begin(), m_list, i);
+         }
++        return std::pair<bool, value_type&>(true, m_array[i->second]);
+     }
+ 
+     void clear() {
+@@ -98,6 +102,11 @@ private:
+                             [&key](const auto& el) { return el.first == key; });
+     }
+ 
++    typename list_type::iterator find_mut(const key_type& key) {
++        return std::find_if(m_list.begin(), m_list.end(),
++                            [&key](const auto& el) { return el.first == key; });
++    }
++
+     std::size_t evict() {
+         // evict item from the end of most recently used list
+         typename list_type::iterator i = --m_list.end();
+diff --git a/src/core/file_sys/romfs_reader.cpp b/src/core/file_sys/romfs_reader.cpp
+index 40297f9..6568415 100644
+--- a/src/core/file_sys/romfs_reader.cpp
++++ b/src/core/file_sys/romfs_reader.cpp
+@@ -19,92 +19,74 @@ SERIALIZE_EXPORT_IMPL(FileSys::DirectRomFSReader)
+ namespace FileSys {
+ 
+ std::size_t DirectRomFSReader::ReadFile(std::size_t offset, std::size_t length, u8* buffer) {
+-    length = std::min(length, GetSize() - offset);
+-    if (length == 0)
+-        return 0; // Crypto++ does not like zero size buffer
+-
+-    const auto segments = BreakupRead(offset, length);
+-    std::size_t read_progress = 0;
+-
+-    // Skip cache if the read is too big
+-    if (segments.size() == 1 && segments[0].second > cache_line_size) {
+-        length = file->ReadAtBytes(buffer, length, offset);
+-        LOG_TRACE(Service_FS, "RomFS Cache SKIP: offset={}, length={}", offset, length);
+-        return length;
++    if (!length || offset >= file_size) {
++        return 0;
++    }
++    length = std::min(length, file_size - offset);
++    if (length > cache_line_size) {
++        std::scoped_lock io_lock(io_mutex);
++        const auto n = file->ReadAtBytes(buffer, length, offset);
++        return n <= length ? n : 0;
+     }
+ 
+-    // TODO(PabloMK7): Make cache thread safe, read the comment in CacheReady function.
+-    // std::unique_lock<std::shared_mutex> read_guard(cache_mutex);
+-    for (const auto& seg : segments) {
+-        std::size_t read_size = cache_line_size;
+-        std::size_t page = OffsetToPage(seg.first);
+-        // Check if segment is in cache
+-        auto cache_entry = cache.request(page);
+-        if (!cache_entry.first) {
+-            // If not found, read from disk and cache the data
+-            read_size = file->ReadAtBytes(cache_entry.second.data(), read_size, page);
+-            LOG_TRACE(Service_FS, "RomFS Cache MISS: page={}, length={}, into={}", page, seg.second,
+-                      (seg.first - page));
+-        } else {
+-            LOG_TRACE(Service_FS, "RomFS Cache HIT: page={}, length={}, into={}", page, seg.second,
+-                      (seg.first - page));
++    std::size_t done = 0;
++    while (done < length) {
++        const auto page = OffsetToPage(offset + done);
++        const auto start = offset + done - page;
++        const auto count = std::min(length - done, cache_line_size - start);
++        auto copy_hit = [&] {
++            std::unique_lock lock(cache_mutex);
++            const auto* hit = cache.try_get(page);
++            if (!hit) {
++                return false;
++            }
++            std::memcpy(buffer + done, hit->data() + start, count);
++            return true;
++        };
++        if (!copy_hit()) {
++            // Another worker may have filled this page while we waited. Never
++            // hold the LRU lock across I/O, or wait for I/O while holding it.
++            std::scoped_lock io_lock(io_mutex);
++            if (!copy_hit()) {
++                CachePage fetched;
++                const auto want = std::min(cache_line_size, file_size - page);
++                const auto n = file->ReadAtBytes(fetched.data(), want, page);
++                if (n > want || n <= start) {
++                    return done;
++                }
++                const auto available = std::min(count, n - start);
++                std::memcpy(buffer + done, fetched.data() + start, available);
++                if (n == want) {
++                    std::unique_lock lock(cache_mutex);
++                    auto& slot = cache.request(page).second;
++                    std::memcpy(slot.data(), fetched.data(), n);
++                } else if (available < count) {
++                    // Never cache an incomplete page or stitch data across a gap.
++                    return done + available;
++                }
++            }
+         }
+-        std::size_t copy_amount =
+-            (read_size > (seg.first - page))
+-                ? std::min((seg.first - page) + seg.second, read_size) - (seg.first - page)
+-                : 0;
+-        std::memcpy(buffer + read_progress, cache_entry.second.data() + (seg.first - page),
+-                    copy_amount);
+-        read_progress += copy_amount;
++        done += count;
+     }
+-    return read_progress;
++    return done;
+ }
+ 
+ bool DirectRomFSReader::AllowsCachedReads() const {
+     return true;
+ }
+ 
+-bool DirectRomFSReader::CacheReady(std::size_t file_offset, std::size_t length) {
+-    auto segments = BreakupRead(file_offset, length);
+-    if (segments.size() == 1 && segments[0].second > cache_line_size) {
+-        return false;
+-    } else {
+-        // TODO(PabloMK7): Since the LRU cache is not thread safe, a lock must be used.
+-        // However, this completely breaks the point of using a cache, because
+-        // smaller reads may be blocked by bigger reads. For now, always return
+-        // data being in cache to prevent the need of a lock, and only read data
+-        // asynchronously if it is too big to use the cache.
+-        /*
+-        std::shared_lock<std::shared_mutex> read_guard(cache_mutex);
+-        for (auto it = segments.begin(); it != segments.end(); it++) {
+-            if (!cache.contains(OffsetToPage(it->first)))
+-                return false;
+-        }
+-        */
++bool DirectRomFSReader::CacheReady(std::size_t offset, std::size_t length) {
++    if (!length || offset >= file_size) {
+         return true;
+     }
+-}
+-
+-std::vector<std::pair<std::size_t, std::size_t>> DirectRomFSReader::BreakupRead(
+-    std::size_t offset, std::size_t length) {
+-
+-    std::vector<std::pair<std::size_t, std::size_t>> ret;
+-
+-    // Reads bigger than the cache line size will probably never hit again
++    length = std::min(length, file_size - offset);
+     if (length > cache_line_size) {
+-        ret.push_back(std::make_pair(offset, length));
+-        return ret;
+-    }
+-
+-    std::size_t curr_offset = offset;
+-    while (length) {
+-        std::size_t next_page = OffsetToPage(curr_offset + cache_line_size);
+-        std::size_t curr_page_len = std::min(length, next_page - curr_offset);
+-        ret.push_back(std::make_pair(curr_offset, curr_page_len));
+-        curr_offset = next_page;
+-        length -= curr_page_len;
++        return false;
+     }
+-    return ret;
++    const auto first = OffsetToPage(offset);
++    const auto last = OffsetToPage(offset + length - 1);
++    std::shared_lock lock(cache_mutex);
++    return cache.contains(first) && (first == last || cache.contains(last));
+ }
+ 
+ ArticRomFSReader::ArticRomFSReader(std::shared_ptr<Network::ArticBase::Client>& cli,
+diff --git a/src/core/file_sys/romfs_reader.h b/src/core/file_sys/romfs_reader.h
+index b0e4930..fbe3c14 100644
+--- a/src/core/file_sys/romfs_reader.h
++++ b/src/core/file_sys/romfs_reader.h
+@@ -5,6 +5,7 @@
+ #pragma once
+ 
+ #include <array>
++#include <mutex>
+ #include <shared_mutex>
+ #include <boost/serialization/array.hpp>
+ #include <boost/serialization/base_object.hpp>
+@@ -45,12 +46,14 @@ private:
+  */
+ class DirectRomFSReader : public RomFSReader {
+ public:
+-    DirectRomFSReader(std::unique_ptr<FileUtil::IOFileBase>&& file) : file(std::move(file)) {}
++    DirectRomFSReader(std::unique_ptr<FileUtil::IOFileBase>&& file) : file(std::move(file)) {
++        file_size = this->file->GetSize();
++    }
+ 
+     ~DirectRomFSReader() override = default;
+ 
+     std::size_t GetSize() const override {
+-        return file->GetSize();
++        return file_size;
+     }
+ 
+     std::size_t ReadFile(std::size_t offset, std::size_t length, u8* buffer) override;
+@@ -62,27 +65,35 @@ public:
+ private:
+     std::unique_ptr<FileUtil::IOFileBase> file;
+ 
+-    // Total cache size: 128KB
+-    static constexpr std::size_t cache_line_size = (1 << 13); // About 8KB
++    // RomFS is immutable. Keep size queries off the backing stream during async reads.
++    std::size_t file_size{};
++    // Keep the original 128 KiB budget, even with several archives open.
++    static constexpr std::size_t cache_line_size = (1 << 13); // 8KB
+     static constexpr std::size_t cache_line_count = 16;
+ 
+-    Common::StaticLRUCache<std::size_t, std::array<u8, cache_line_size>, cache_line_count> cache;
+-    // TODO(PabloMK7): Make cache thread safe, read the comment in CacheReady function.
+-    // std::shared_mutex cache_mutex;
++    using CachePage = std::array<u8, cache_line_size>;
++
++    Common::StaticLRUCache<std::size_t, CachePage, cache_line_count> cache;
++    // Protects only the in-memory LRU cache (never held across disk I/O so slow misses and big
++    // reads never block CacheReady() or cache hits).
++    mutable std::shared_mutex cache_mutex;
++    // Serializes underlying IOFileBase::ReadAtBytes for stateful wrappers (CryptoIOFile/Z3DS).
++    std::mutex io_mutex;
+ 
+     DirectRomFSReader() = default;
+ 
+-    std::size_t OffsetToPage(std::size_t offset) {
++    static std::size_t OffsetToPage(std::size_t offset) {
+         return Common::AlignDown<std::size_t>(offset, cache_line_size);
+     }
+ 
+-    std::vector<std::pair<std::size_t, std::size_t>> BreakupRead(std::size_t offset,
+-                                                                 std::size_t length);
+-
+     template <class Archive>
+     void serialize(Archive& ar, const unsigned int) {
+         ar& boost::serialization::base_object<RomFSReader>(*this);
+         ar & file;
++        if constexpr (Archive::is_loading::value) {
++            file_size = file->GetSize();
++            cache.clear();
++        }
+     }
+     friend class boost::serialization::access;
+ };

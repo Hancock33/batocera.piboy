@@ -1,0 +1,133 @@
+Peel-3DS v0.3.0: stable-targets
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/stable-targets.patch
+GPL-3.0-or-later, as the core.
+
+diff --git a/src/video_core/peel_dynamic.h b/src/video_core/peel_dynamic.h
+index de2f620..84827b4 100644
+--- a/src/video_core/peel_dynamic.h
++++ b/src/video_core/peel_dynamic.h
+@@ -31,10 +31,21 @@ inline unsigned ConfiguredTopFloor() {
+     return 4;
+ }
+ 
++// A per-game minimum takes precedence over the shared bottom setting in
++// Auto, but cannot raise the internal resolution selected by the user.
++inline unsigned ConfiguredBottomFloor() {
++    const char* env=std::getenv("PEEL_BOTTOM_MIN");
++    const std::string_view s=env?env:"";
++    if (s=="1") return 4;
++    if (s=="1.25") return 5;
++    if (s=="1.5") return 6;
++    return 3;
++}
++
+ struct ScaleControl {
+     int mode{}; // 0 fixed, 1 lower only, 2 both
+     // Count only adaptive drops. A user ceiling is not a reduction to undo.
+-    unsigned ceiling{4}, topFloor{4}, bottomCeiling{4}, level{}, topDrop{}, changes{};
++    unsigned ceiling{4}, topFloor{4}, bottomCeiling{4}, bottomFloor{3}, level{}, topDrop{}, changes{};
+     bool lowerReduced{}, upperReduced{};
+     unsigned bottomDrop() const { return level-topDrop; }
+     unsigned topSteps() const { return ceiling-topDrop; }
+@@ -59,7 +70,10 @@ struct ScaleControl {
+             const unsigned floor=ConfiguredTopFloor();
+             topFloor=floor<ceiling ? floor : ceiling;
+             const unsigned limit=static_cast<unsigned>(ConfiguredBottomScale()*4);
++            const unsigned requested=ConfiguredBottomFloor();
++            bottomFloor=requested<ceiling ? requested : ceiling;
+             bottomCeiling=limit && limit<ceiling ? limit : ceiling;
++            if (bottomCeiling<bottomFloor) bottomCeiling=bottomFloor;
+             mode=request;
+             holdUntil=now+4000000;
+         }
+@@ -77,7 +91,7 @@ struct ScaleControl {
+     }
+     bool step(bool down,uint64_t now) {
+         if (down) {
+-            const bool lower=bottomSteps()>3 && independent>=12 && recentBottom(now);
++            const bool lower=bottomSteps()>bottomFloor && independent>=12 && recentBottom(now);
+             // Prefer the bottom on ties. Without a reducible lower target,
+             // require repeated GPU pressure on upper 3D draws.
+             const bool upper=mode==2 && topSteps()>topFloor &&
+@@ -110,7 +124,7 @@ struct ScaleControl {
+             if (holdUntil<now+1500000) holdUntil=now+1500000;
+         }
+         if (mode && !failed && now>=holdUntil &&
+-            (level || (bottomSteps()>3 && recentBottom(now)) || (mode==2 && topSteps()>topFloor && upperWork)))
++            (level || (bottomSteps()>bottomFloor && recentBottom(now)) || (mode==2 && topSteps()>topFloor && upperWork)))
+             return true;
+         // A slow fence can complete on the same tick as the next probe is
+         // due. sample() consumed upperWork. Skip that submission without
+diff --git a/src/video_core/rasterizer_cache/peel_bottom.h b/src/video_core/rasterizer_cache/peel_bottom.h
+index e3aa17c..076158c 100644
+--- a/src/video_core/rasterizer_cache/peel_bottom.h
++++ b/src/video_core/rasterizer_cache/peel_bottom.h
+@@ -110,6 +110,15 @@ public:
+     bool UpperOutput(const Params& dst) const {
+         return !dst.is_tiled && dst.width == top_width && dst.height == top_height && Screen(dst.addr) == 1;
+     }
++    // If two valid copies of a complete LCD image coexist, a larger
++    // validation copy must not win just because its nominal scale is higher.
++    // Never apply this preference to a tiled parent or a partial copy.
++    template <typename Params>
++    bool AtLowerScale(const Params& p, float scale) const {
++        return LowerOutput(p) && !p.half_scale_x && !p.half_scale_y &&
++               p.reduced_scale == (scale == 0.75f) &&
++               p.res_scale.Steps() == std::max(4u, static_cast<unsigned>(scale * 4));
++    }
+     bool Tick() {
+         bool changed = false;
+         for (auto& h : history) if (h.age && !--h.age) changed = true;
+diff --git a/src/video_core/rasterizer_cache/rasterizer_cache.h b/src/video_core/rasterizer_cache/rasterizer_cache.h
+index 53f1bb0..c62b986 100644
+--- a/src/video_core/rasterizer_cache/rasterizer_cache.h
++++ b/src/video_core/rasterizer_cache/rasterizer_cache.h
+@@ -572,11 +572,11 @@ bool RasterizerCache<T>::AccelerateDisplayTransfer(const Pica::DisplayTransferCo
+         }
+     }
+     bool lower = false;
+-    if (automatic && cropped) {
++    if (cropped && sample_count == 1 && PeelGL::BottomScale()) {
+         // The LCD copy can be a window into a larger image. Scale the lower
+         // destination only; never tag its parent as a dedicated lower target.
+         lower = bottom_targets.LowerOutput(dst_params);
+-        if (bottom_targets.UpperOutput(dst_params) && input.is_tiled && !input.IsCustom()) {
++        if (automatic && bottom_targets.UpperOutput(dst_params) && input.is_tiled && !input.IsCustom()) {
+             bottom_targets.Transfer(input, dst_params, changed);
+         }
+     } else if (!cropped && PeelGL::BottomScale() && sample_count == 1) {
+@@ -1775,6 +1775,20 @@ SurfaceId RasterizerCache<T>::FindMatch(const SurfaceParams& params, ScaleMatch
+                 if (is_valid) UpdateMatch();
+                 return;
+             }
++            if (match_id && is_valid && match_valid && match_scale_type == ScaleMatch::Ignore &&
++                !True(find_flags & MatchFlags::Copy) && sample_count == 1 && !params.is_tiled &&
++                PeelGL::BottomScale() && bottom_targets.LowerOutput(params)) {
++                const auto& prior = slot_surfaces[match_id];
++                if (surface.addr == params.addr && prior.addr == params.addr &&
++                    bottom_targets.LowerOutput(surface) && bottom_targets.LowerOutput(prior)) {
++                    const float scale = PeelGL::BottomScale();
++                    const bool exact = bottom_targets.AtLowerScale(surface, scale);
++                    if (exact != bottom_targets.AtLowerScale(prior, scale)) {
++                        if (exact) UpdateMatch();
++                        return;
++                    }
++                }
++            }
+             if (surface.res_scale > match_scale) {
+                 UpdateMatch();
+                 return;
+diff --git a/src/video_core/rasterizer_cache/rasterizer_cache_base.h b/src/video_core/rasterizer_cache/rasterizer_cache_base.h
+index d1a67bf..bbda614 100644
+--- a/src/video_core/rasterizer_cache/rasterizer_cache_base.h
++++ b/src/video_core/rasterizer_cache/rasterizer_cache_base.h
+@@ -112,7 +112,7 @@ public:
+     template <typename Config>
+     void SetScreens(const Config& top, const Config& bottom) {
+         if (PeelGL::VertMode()) vert_targets.SetScreens(top, bottom, true);
+-        if (PeelGL::BottomScale() && bottom_targets.SetScreens(top, bottom)) {
++        if (PeelGL::BottomScale() && bottom_targets.SetScreens(top, bottom, true)) {
+             last_target.valid = false;
+             ++surface_set_epoch;
+         }
