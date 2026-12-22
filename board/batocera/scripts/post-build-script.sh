@@ -179,7 +179,7 @@ echo "Generating ${BINARIES_DIR}/rufomaculata..."
 set -o pipefail
 # BATOCERA_RUFOMACULATA_DIRS comes from external.mk; unquoted to split into one argument per directory
 tar -C "${TARGET_DIR}" --ignore-failed-read -c ${BATOCERA_RUFOMACULATA_DIRS:?} \
-    | "${HOST_DIR}/bin/mksquashfs" - "${BINARIES_DIR}/rufomaculata" -tar -noappend -b 128K -comp zstd -Xcompression-level 9
+    | "${HOST_DIR}/bin/mksquashfs" - "${BINARIES_DIR}/rufomaculata" -tar -noappend -b 128K -comp zstd
 
 # With PARALLEL_BUILD it is difficult to control which of two
 # conflicting files from different packages will be the one ending up
