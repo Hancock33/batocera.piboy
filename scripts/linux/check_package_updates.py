@@ -103,9 +103,6 @@ GROUPS = {
         "wiimotes-rules", "xgunner-lightguns", "xone", "xpadneo",
         "xpad-noone"
     ],
-    "WINE": [
-        "dxvk", "dxvk-nvapi", "faudio", "mf", "rtkit", "vkd3d-proton", "wine-tkg"
-    ],
     "UTILS": [
         "box64", "btop", "mangohud", "moonlight-embedded", "moonlight-qt", "ryzenadj",
         "switchres", "syncthing", "winetricks"

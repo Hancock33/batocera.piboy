@@ -1,0 +1,27 @@
+name: Python lint
+
+# No path filter: some of the scripts have no .py extension.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python Environment
+        uses: './.github/actions/setup-python'
+
+      - name: Lint every Python script
+        env:
+          UV_NO_SYNC: 1
+        run: bash scripts/dev/lint_python.sh --output-format=github

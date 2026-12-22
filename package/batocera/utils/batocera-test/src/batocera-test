@@ -67,7 +67,7 @@ class BatoceraTest():
         try:
             print(f"creating directory {resultDir}")
             os.makedirs(resultDir)
-        except:
+        except Exception:
             raise Exception(f"unable to create the directory {resultDir}")
 
         results = []
@@ -110,7 +110,7 @@ class BatoceraTest():
         time.sleep(timeGame)
 
         try:
-            print(f"checking that the game is still running")
+            print("checking that the game is still running")
             x = requests.get("http://localhost:1234/runningGame")
             if not x.ok:
                 raise Exception("fail call es")
@@ -125,18 +125,18 @@ class BatoceraTest():
             stillRunning = False
 
         if stillRunning:
-            print(f"taking a screenshot")
+            print("taking a screenshot")
             if (screenshot):
                 BatoceraTest.screenshot(resultDir, system)
                 isSuccess = True # yep, we manage to take a screenshot of the game
                 time.sleep(2) # delay to take a screenshot
 
         # stop the game
-        print(f"exiting the game")
-        code = os.system("hotkeygen --send exit")
+        print("exiting the game")
+        os.system("hotkeygen --send exit")
 
         while stillRunning:
-            print(f"waiting 10 seconds")
+            print("waiting 10 seconds")
             time.sleep(10) # delay to quit
             x = requests.get("http://localhost:1234/runningGame")
             if not x.ok:
@@ -147,7 +147,7 @@ class BatoceraTest():
             else:
                 stillRunning = False
 
-        print(f"end of test")
+        print("end of test")
 
         return isSuccess
 

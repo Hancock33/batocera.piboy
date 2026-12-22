@@ -2,7 +2,6 @@
 
 import gpiod
 from gpiod.line import Bias, Edge, Direction, Value
-import os
 from datetime import timedelta
 import subprocess
 

@@ -146,7 +146,7 @@ def main():
         return 1
 
     if os.path.realpath(out_dir) != "/userdata/roms/ps3":
-        print(f"Error: This action is only supported for /userdata/roms/ps3")
+        print("Error: This action is only supported for /userdata/roms/ps3")
         print(f"Current folder: {os.path.realpath(out_dir)}")
         return 1
 

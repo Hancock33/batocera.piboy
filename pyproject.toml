@@ -158,6 +158,14 @@ select = [
 ]
 ignore = ["SIM105", "SIM108", "E501", "RUF051", "docstring-in-stub"]
 
+# Scripts outside the packages mostly come from upstream. Only check them for
+# likely bugs: restyling them would cause merge conflicts.
+[tool.ruff.lint.per-file-ignores]
+"!{python-src,package/batocera/utils/hotkeygen}/**" = [
+    "TC", "PYI", "I", "UP", "FA", "W", "C4", "SIM", "PTH", "G", "PERF", "PIE", "RET", "PT", "RUF",
+    "E1", "E2", "E3", "E4", "E70", "E731", "E741", "B007", "B904", "B905"
+]
+
 [tool.ruff.lint.isort]
 extra-standard-library = ["typing_extensions", "_typeshed"]
 known-first-party = [

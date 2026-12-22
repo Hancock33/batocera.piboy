@@ -22,7 +22,6 @@
 import os
 import re
 import sys
-from pathlib import Path
 from collections import defaultdict
 
 def find_multi_cd_games(root_dir):
@@ -89,11 +88,11 @@ def create_m3u_files(root_dir, games):
                     f.write(f"{rel_path}\n")
 
             created_files.append(m3u_path)
-            print(f"âo" Created: {os.path.relpath(m3u_path, root_dir)}")
+            print(f"âœ“ Created: {os.path.relpath(m3u_path, root_dir)}")
             print(f"  Contains {len(cds_sorted)} CD(s)")
 
         except Exception as e:
-            print(f"âo- Error creating {m3u_path}: {e}")
+            print(f"âœ— Error creating {m3u_path}: {e}")
 
     return created_files
 
@@ -126,7 +125,7 @@ def main():
 
     for game_name, cds in games.items():
         if len(cds) >= 2:
-            print(f"â?¢ {game_name} ({len(cds)} CDs)")
+            print(f"â€¢ {game_name} ({len(cds)} CDs)")
 
     print("\n" + "-" * 60)
     print("Creating .m3u files...\n")

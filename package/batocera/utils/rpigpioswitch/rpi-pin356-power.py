@@ -4,7 +4,6 @@ import gpiod
 from gpiod.line import Edge, Direction, Value
 from datetime import timedelta
 import subprocess
-import time
 
 # Pin Configuration
 POWER_CHIP = "/dev/gpiochip0"

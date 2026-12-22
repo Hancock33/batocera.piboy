@@ -52,7 +52,7 @@ def check_interrupt(expected_mode):
                 val = float(line)
                 if val > 0 and (time.time() - val) < LED_CHANGE_TIME:
                     return True
-    except:
+    except Exception:
         pass
     return False
 
@@ -161,11 +161,11 @@ def batoconf(key):
 
 def batoconf_color():
     rgb = batoconf("led.colour")
-    if rgb == None:
+    if rgb is None:
         rgb = DEFAULT_ES_COLOR
     try:
         [ r, g, b ] = rgb.split(" ")
-    except:
+    except Exception:
         if len (rgb) == 6:
             r, g, b = hex_to_dec(rgb[0:2]), hex_to_dec(rgb[2:4]), hex_to_dec(rgb[4:6])
         else:
@@ -903,7 +903,7 @@ class multiled(object):
                     f.write(str(brightness))
                 with open(p + 'multi_intensity', 'w') as f:
                     f.write(color_str)
-            except:
+            except Exception:
                 pass
 
     def set_color(self, rgb):
@@ -935,7 +935,7 @@ class multiled(object):
             r, g, b = [int(x) for x in rgb_str.split()]
             b_conf = batoconf_brightness()
             self._write_hardware(b_conf, r, g, b)
-        except:
+        except Exception:
             pass
 
     def get_color(self):
@@ -943,7 +943,7 @@ class multiled(object):
             with open(self.all_paths[0] + 'multi_intensity', 'r') as f:
                 r, g, b = f.readline().strip().split()
                 return f"{dec_to_hex(r)}{dec_to_hex(g)}{dec_to_hex(b)}"
-        except:
+        except Exception:
             return "000000"
 
     def get_color_dec(self):
@@ -951,7 +951,7 @@ class multiled(object):
             with open(self.all_paths[0] + 'multi_intensity', 'r') as f:
                 b, g, r = f.readline().strip().split()
                 return f"{r} {g} {b}"
-        except:
+        except Exception:
             return "0 0 0"
 
     def rainbow_effect(self):
@@ -1038,7 +1038,7 @@ class multiled(object):
             with open(self.all_paths[0] + 'brightness', 'r') as f:
                 b = f.readline().strip()
             return (b, "255")
-        except:
+        except Exception:
             return ("-1", "-1")
 
 ####################
@@ -1129,7 +1129,7 @@ class legiongo_family_led(object):
             with open(self.enabled_file, 'r') as f:
                 if f.read().strip() == 'false':
                     return "000000"
-        except:
+        except Exception:
             pass
 
         try:
@@ -1138,7 +1138,7 @@ class legiongo_family_led(object):
                 [ r, g, b ] = rgb.split(" ")
                 out = f'{dec_to_hex(r)}{dec_to_hex(g)}{dec_to_hex(b)}'
                 return (out)
-        except:
+        except Exception:
             return "000000"
 
     def set_color_dec (self, rgb):
@@ -1163,13 +1163,13 @@ class legiongo_family_led(object):
             with open(self.enabled_file, 'r') as f:
                 if f.read().strip() == 'false':
                     return "0 0 0"
-        except:
+        except Exception:
             pass
 
         try:
             with open (self.color_file, 'r') as p:
                 return p.readline().strip()
-        except:
+        except Exception:
             return "0 0 0"
 
     def rainbow_effect(self):
@@ -1223,7 +1223,7 @@ class legiongo_family_led(object):
             percentage = max(0, min(100, float(conf)))
             scaled_value = int((percentage / 100.0) * max_v)
             self.set_brightness(scaled_value)
-        except:
+        except Exception:
             self.set_brightness(255)
 
     def get_brightness (self):
@@ -1233,7 +1233,7 @@ class legiongo_family_led(object):
             with open (self.max_brightness, 'r') as m:
                 x = m.readline().strip()
             return (b, x)
-        except:
+        except Exception:
             return ("-1", "-1")
 
 class legiongosled(legiongo_family_led):
@@ -1322,7 +1322,7 @@ class r36ultraled():
             with open (self.modepath, 'r') as f:
                 mode = f.readline().strip()
             return list(self.modemap.keys())[list(self.modemap.values()).index(int(mode))]
-        except:
+        except Exception:
             return "000000"
 
     def set_color_dec(self, rgb: str) -> None:
@@ -1442,7 +1442,6 @@ class rgbled(object):
             return (out)
 
     def rainbow_effect(self):
-        prev = self.get_color()
         for i in range (0, EFFECT_STEP):
             if check_interrupt("rainbow"):
                 break
@@ -1498,7 +1497,7 @@ class rgbled(object):
             percentage = max(0, min(100, float(conf)))
             scaled_value = int((percentage / 100.0) * max_v)
             self.set_brightness(scaled_value)
-        except:
+        except Exception:
             self.set_brightness(255)
 
     def get_brightness (self):
@@ -1550,10 +1549,9 @@ class pwmled(object):
                         ex.write(str(i))
                 with open (p + '/enable', 'w') as pe, \
                         open (p + '/period', 'w') as pp, \
-                        open (p + '/duty_cycle', 'w') as pd:
+                        open (p + '/duty_cycle', 'w'):
                     pe.write('1')
                     pp.write(str(self.period))
-                    # pd.write('0')
         except Exception as e:
             if (DEBUG):
                 print('Error: PWM device is not a supported LED: {} ({})'.format(self.base, e))
@@ -1565,7 +1563,7 @@ class pwmled(object):
         if val is None: return 1.0
         try:
             return max(0, min(100, float(val))) / 100.0
-        except: return 1.0
+        except Exception: return 1.0
 
     def set_color (self, rgb):
         if len(rgb) != 6 and rgb not in [ "PULSE", "RAINBOW", "CHROMA", "OFF", "ESCOLOR" ]:
@@ -1611,11 +1609,11 @@ class pwmled(object):
         if not self.led:
             return "000000"
         l = self.led[0]
-        with open (l + f'/pwm0/duty_cycle', 'r') as p:
+        with open (l + '/pwm0/duty_cycle', 'r') as p:
                 r = p.readline().strip()
-        with open (l + f'/pwm1/duty_cycle', 'r') as p:
+        with open (l + '/pwm1/duty_cycle', 'r') as p:
                 g = p.readline().strip()
-        with open (l + f'/pwm2/duty_cycle', 'r') as p:
+        with open (l + '/pwm2/duty_cycle', 'r') as p:
                 b = p.readline().strip()
         out = f'{pwm_to_hex(r, self.period)}{pwm_to_hex(g, self.period)}{pwm_to_hex(b, self.period)}'
         return(out)
@@ -1646,17 +1644,16 @@ class pwmled(object):
 
     def get_color_dec (self) -> str:
         l = self.led[0]
-        with open (l + f'/pwm0/duty_cycle', 'r') as p:
+        with open (l + '/pwm0/duty_cycle', 'r') as p:
                 r = p.readline().strip()
-        with open (l + f'/pwm1/duty_cycle', 'r') as p:
+        with open (l + '/pwm1/duty_cycle', 'r') as p:
                 g = p.readline().strip()
-        with open (l + f'/pwm2/duty_cycle', 'r') as p:
+        with open (l + '/pwm2/duty_cycle', 'r') as p:
                 b = p.readline().strip()
         out = f'{pwm_to_dec(r, self.period)} {pwm_to_dec(g, self.period)} {pwm_to_dec(b, self.period)}'
         return(out)
 
     def rainbow_effect(self):
-        prev = self.get_color()
         for i in range (0, EFFECT_STEP):
             if check_interrupt("rainbow"):
                 break
@@ -1669,7 +1666,6 @@ class pwmled(object):
             self.set_color("ESCOLOR")
 
     def chroma_effect(self):
-        prev = self.get_color()
         for i in range (0, CHROMA_STEP):
             if check_interrupt("chroma"):
                 break
@@ -1745,7 +1741,7 @@ class rg55g1led(object):
         if val is None: return 100
         try:
             return max(0, min(100, int(float(val))))
-        except: return 100
+        except Exception: return 100
 
     def _apply(self, r, g, b):
         self.r, self.g, self.b = int(r), int(g), int(b)
@@ -1892,7 +1888,7 @@ class rgbledaddr(object):
                 max_path = test_paths[0].replace('brightness', 'max_brightness')
                 with open(max_path, 'r') as f:
                     return int(f.readline().strip())
-            except: pass
+            except Exception: pass
         return 255
 
     def _get_factor(self):
@@ -1904,7 +1900,7 @@ class rgbledaddr(object):
             f_val = float(val)
             f_val = max(0, min(100, f_val)) # Clamp to 0-100 range
             return f_val / 100.0
-        except:
+        except Exception:
             return 1.0
 
     def _write_scaled(self, r, g, b):
@@ -1919,15 +1915,15 @@ class rgbledaddr(object):
         for path in self.all_r:
             try:
                 with open(path, 'w') as f: f.write(rs)
-            except: pass
+            except Exception: pass
         for path in self.all_g:
             try:
                 with open(path, 'w') as f: f.write(gs)
-            except: pass
+            except Exception: pass
         for path in self.all_b:
             try:
                 with open(path, 'w') as f: f.write(bs)
-            except: pass
+            except Exception: pass
 
     def turn_off(self):
         self._write_scaled(0, 0, 0)
@@ -1952,7 +1948,7 @@ class rgbledaddr(object):
         try:
             r, g, b = [int(x) for x in rgb_str.split()]
             self._write_scaled(r, g, b)
-        except: pass
+        except Exception: pass
 
     def get_color(self):
         try:
@@ -1964,7 +1960,7 @@ class rgbledaddr(object):
             g_norm = int((g / self.max_val) * 255)
             b_norm = int((b / self.max_val) * 255)
             return f"{dec_to_hex(r_norm)}{dec_to_hex(g_norm)}{dec_to_hex(b_norm)}"
-        except: return "000000"
+        except Exception: return "000000"
 
     def get_color_dec(self):
         try:
@@ -1972,7 +1968,7 @@ class rgbledaddr(object):
             with open(self.all_g[0], 'r') as f: g = f.readline().strip()
             with open(self.all_b[0], 'r') as f: b = f.readline().strip()
             return f"{r} {g} {b}"
-        except: return "0 0 0"
+        except Exception: return "0 0 0"
 
     def rainbow_effect(self):
         factor = self._get_factor()
@@ -1998,7 +1994,7 @@ class rgbledaddr(object):
                         with open(f'/sys/class/leds/{side}:r{j}/brightness', 'w') as f: f.write(rs)
                         with open(f'/sys/class/leds/{side}:g{j}/brightness', 'w') as f: f.write(gs)
                         with open(f'/sys/class/leds/{side}:b{j}/brightness', 'w') as f: f.write(bs)
-                    except:
+                    except Exception:
                         pass
             time.sleep(self.rainbow_duration / EFFECT_STEP)
 

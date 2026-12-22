@@ -352,7 +352,7 @@ def new_hash_text(pkg, new, workdir, label=""):
                 ndig = digest(t.extractfile(member), algo)
             nname = fname
         line = line.replace(dig, ndig, 1)
-        line = re.sub(rf"(\s){re.escape(fname)}(\s*)$", lambda m: m.group(1) + nname + m.group(2), line)
+        line = re.sub(rf"(\s){re.escape(fname)}(\s*)$", lambda m, nname=nname: m.group(1) + nname + m.group(2), line)
         out.append(line)
     return "".join(out)
 

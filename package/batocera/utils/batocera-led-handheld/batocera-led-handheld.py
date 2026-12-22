@@ -116,16 +116,16 @@ def load_config(fname: Path) -> list[str]:
                     tempval = int(tmppair[0])
                     if tempval < 0 or tempval > 100:
                         continue
-                except:
+                except Exception:
                     continue
                 try:
                     fanval = tmppair[1]
-                except:
+                except Exception:
                     continue
                 newconfig.append(f'{tempval:3.0f}={fanval}')
         if len(newconfig) > 0:
             newconfig.sort(reverse=True)
-    except:
+    except Exception:
         return []
     return newconfig
 
@@ -258,7 +258,7 @@ def color_changes_allowed():
             with open(BLOCK_FILE, "w+") as fp:
                 fp.write("0")
         return (True)
-    except:
+    except Exception:
         return (True)
 
 # argument: start, stop, or no argument = show battery %

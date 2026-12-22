@@ -96,18 +96,18 @@ def load_config(fname):
                     tempval = float(tmppair[0])
                     if tempval < 0 or tempval > 100:
                         continue
-                except:
+                except Exception:
                     continue
                 try:
                     fanval = int(float(tmppair[1]))
                     if fanval < 0 or fanval > 100:
                         continue
-                except:
+                except Exception:
                     continue
                 newconfig.append("{:5.1f}={}".format(tempval, fanval))
         if len(newconfig) > 0:
             newconfig.sort(reverse=True)
-    except:
+    except Exception:
         return []
     return newconfig
 

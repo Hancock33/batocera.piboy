@@ -31,7 +31,7 @@ def parse_batoexec():
     try:
         key, val = data[0].partition('=')[::2]
         datastr = ''.join([str(el) for el in data[1:]])
-    except Exception as e:
+    except Exception:
         print ("WARNING: ignoring BATOEXEC file.")
         key, val, datastr = 'noop', '', ''
     return (key.strip(), val.strip(), datastr)
@@ -112,7 +112,7 @@ def gamelist_xml_es(system, data, mode):
     newroot = tree.getroot()
     match newroot.tag:
         case 'gameList' | 'gamelist' | 'game':
-            r = call_es(system, newroot, mode)
+            call_es(system, newroot, mode)
             return (0)
         case _:
             print ("ERROR: BATOEXEC gamefile expects either a <gameList> or <game> root")
@@ -159,7 +159,7 @@ if __name__ == "__main__":
     try:
         mode = sys.argv[1]
         BATOEXEC = '/'+sys.argv[2]
-    except:
+    except Exception:
         print ("ERROR: batocera-pacman-batoexec [install | uninstall] [batoexec_file]")
         exit (1)
     key, val, data=parse_batoexec()

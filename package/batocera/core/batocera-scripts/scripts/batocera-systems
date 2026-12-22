@@ -2021,7 +2021,7 @@ def checkBios(systems, prefix, filterROMs):
                         emulatorName = emulatorTag.attrib['name']
                         for coreTag in emulatorTag[0]:
                             if emulatorName in emuDict.keys():
-                                if not coreTag.text in emuDict[emulatorName]:
+                                if coreTag.text not in emuDict[emulatorName]:
                                     emuDict[emulatorName].append(coreTag.text)
                             else:
                                 emuDict[emulatorName] = [coreTag.text]
@@ -2032,12 +2032,12 @@ def checkBios(systems, prefix, filterROMs):
     missingBios = {}
     for system in systems.keys():
         if system in systemDict.keys():
-            if coreExists(systems[system], emuDict) or filterROMs == False:
+            if coreExists(systems[system], emuDict) or not filterROMs:
                 for file in systems[system]["biosFiles"]:
-                    if coreExists(file, emuDict) or filterROMs == False:
+                    if coreExists(file, emuDict) or not filterROMs:
                         filepath = prefix + "/" + file["file"]
                         if isfile(filepath):
-                            if not "zippedFile" in file:
+                            if "zippedFile" not in file:
                                 md5 = md5sum(filepath)
                                 if not md5Matches(md5, file["md5"]) and file["md5"] != "" and file["md5"] != []:
                                     if system not in missingBios:

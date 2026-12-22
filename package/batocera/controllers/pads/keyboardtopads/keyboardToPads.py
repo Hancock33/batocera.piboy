@@ -2,7 +2,6 @@
 
 import yaml
 import argparse
-import json
 import subprocess
 import sys
 import os
@@ -88,7 +87,7 @@ class KeyboardController:
                     for key in infos["mapping"]:
                         key_value = infos["mapping"][key]
                         print(f"    <key name=\"{key}\" value=\"{key_value}\" />")
-                    print(f"  </device>")
+                    print("  </device>")
         print("</keyboardtopad>")
 
     def generateCommand(self, configFile, inputFile) -> list[str]:
@@ -178,7 +177,7 @@ class KeyboardController:
                         if sys.stdout.isatty():
                             print(f"  user config found at {userconfig}")
                         try:
-                            cmd = KeyboardController().generateCommand(userconfig, device.device_node)
+                            KeyboardController().generateCommand(userconfig, device.device_node)
                         except Exception as e:
                             print(f"\n\nSome errors were found in the user configuration file {userconfig}:", file=sys.stderr)
                             print(e, file=sys.stderr)
