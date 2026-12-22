@@ -250,10 +250,6 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --disable-openssl
 endif
 endif
 
-ifeq ($(BR2_PACKAGE_FFMPEG_ROCKCHIP_GPL)$(BR2_PACKAGE_LIBEBUR128),yy)
-FFMPEG_ROCKCHIP_DEPENDENCIES += libebur128
-endif
-
 ifeq ($(BR2_PACKAGE_LIBDRM),y)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libdrm
 FFMPEG_ROCKCHIP_DEPENDENCIES += libdrm
@@ -291,14 +287,7 @@ endif
 
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mmal --disable-omx --disable-omx-rpi
 
-# To avoid a circular dependency only use opencv if opencv itself does
-# not depend on ffmpeg.
-ifeq ($(BR2_PACKAGE_OPENCV3_LIB_IMGPROC)x$(BR2_PACKAGE_OPENCV3_WITH_FFMPEG),yx)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libopencv
-FFMPEG_ROCKCHIP_DEPENDENCIES += opencv3
-else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libopencv
-endif
 
 ifeq ($(BR2_PACKAGE_OPUS),y)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libopus
