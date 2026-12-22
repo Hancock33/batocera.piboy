@@ -1,0 +1,41 @@
+name: Build configs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**/Config*.in*'
+      - 'configs/**'
+      - 'buildroot'
+      - 'build.sh'
+      - 'external.desc'
+      - 'scripts/dev/check_defconfigs.py'
+      - '.github/workflows/defconfigs.yml'
+  pull_request:
+    paths:
+      - '**/Config*.in*'
+      - 'configs/**'
+      - 'buildroot'
+      - 'build.sh'
+      - 'external.desc'
+      - 'scripts/dev/check_defconfigs.py'
+      - '.github/workflows/defconfigs.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  defconfigs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Load the config of every board
+        run: python3 scripts/dev/check_defconfigs.py
