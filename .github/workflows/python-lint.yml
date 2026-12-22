@@ -1,9 +1,51 @@
 name: Python lint
 
-# No path filter: some of the scripts have no .py extension.
+# Some scripts have no .py extension, so instead of listing them, skip the
+# file types that never hold one. The last matching pattern wins.
 on:
+  workflow_dispatch:
   push:
+    paths:
+      - '**'
+      - '!buildroot'
+      - '!**.board'
+      - '!**.cfg'
+      - '!**.conf'
+      - '!**.hash'
+      - '!**.in'
+      - '!**.keys'
+      - '!**.md'
+      - '!**.mk'
+      - '!**.patch'
+      - '!**.png'
+      - '!**.po'
+      - '!**.sh'
+      - '!**.xml'
+      - '!**.yml'
+      - '.github/actions/setup-python/action.yml'
+      - '.github/workflows/python-lint.yml'
+      - 'scripts/dev/lint_python.sh'
   pull_request:
+    paths:
+      - '**'
+      - '!buildroot'
+      - '!**.board'
+      - '!**.cfg'
+      - '!**.conf'
+      - '!**.hash'
+      - '!**.in'
+      - '!**.keys'
+      - '!**.md'
+      - '!**.mk'
+      - '!**.patch'
+      - '!**.png'
+      - '!**.po'
+      - '!**.sh'
+      - '!**.xml'
+      - '!**.yml'
+      - '.github/actions/setup-python/action.yml'
+      - '.github/workflows/python-lint.yml'
+      - 'scripts/dev/lint_python.sh'
 
 permissions:
   contents: read

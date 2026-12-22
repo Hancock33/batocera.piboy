@@ -1,9 +1,49 @@
 name: Shell syntax
 
-# No path filter: most scripts (init.d, services) have no file extension.
+# Most scripts (init.d, services) have no file extension, so instead of listing them, skip the
+# file types that never hold one. The last matching pattern wins.
 on:
+  workflow_dispatch:
   push:
+    paths:
+      - '**'
+      - '!buildroot'
+      - '!**.board'
+      - '!**.cfg'
+      - '!**.conf'
+      - '!**.hash'
+      - '!**.in'
+      - '!**.keys'
+      - '!**.md'
+      - '!**.mk'
+      - '!**.patch'
+      - '!**.png'
+      - '!**.po'
+      - '!**.py'
+      - '!**.pyi'
+      - '!**.xml'
+      - '!**.yml'
+      - '.github/workflows/shell-syntax.yml'
   pull_request:
+    paths:
+      - '**'
+      - '!buildroot'
+      - '!**.board'
+      - '!**.cfg'
+      - '!**.conf'
+      - '!**.hash'
+      - '!**.in'
+      - '!**.keys'
+      - '!**.md'
+      - '!**.mk'
+      - '!**.patch'
+      - '!**.png'
+      - '!**.po'
+      - '!**.py'
+      - '!**.pyi'
+      - '!**.xml'
+      - '!**.yml'
+      - '.github/workflows/shell-syntax.yml'
 
 permissions:
   contents: read
