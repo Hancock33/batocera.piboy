@@ -12,7 +12,7 @@ PCSX2X6_GIT_SUBMODULES = YES
 PCSX2X6_LICENSE = GPL-3.0
 PCSX2X6_LICENSE_FILES = COPYING.GPLv3
 PCSX2X6_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
-PCSX2X6_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
+PCSX2X6_DEPENDENCIES += libpcap libpng lz4 pcsx2x6-patches plutosvg plutovg qt6base qt6svg
 PCSX2X6_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
 PCSX2X6_DEPENDENCIES += host-clang
 PCSX2X6_EMULATOR_INFO = pcsx2x6.emulator.yml
@@ -97,15 +97,6 @@ define PCSX2X6_INSTALL_TARGET_CMDS
 	# use our SDL config
 	rm -f $(TARGET_DIR)/usr/bin/pcsx2x6/resources/game_controller_db.txt
 endef
-
-# Game patches, shipped in the bios folder. -f makes a failed download fail the
-# build instead of saving the error page as patches.zip.
-define PCSX2X6_INSTALL_PATCHES
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6
-	curl -fsSL --retry 3 -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6/patches.zip \
-		https://github.com/PS2Homebrew-arcade/pcsx2x6_patches/releases/download/latest/patches.zip
-endef
-PCSX2X6_POST_INSTALL_TARGET_HOOKS += PCSX2X6_INSTALL_PATCHES
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

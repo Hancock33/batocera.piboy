@@ -10,7 +10,7 @@ LIBRETRO_ARMSX2_SITE_METHOD = git
 LIBRETRO_ARMSX2_GIT_SUBMODULES = YES
 LIBRETRO_ARMSX2_LICENSE = GPL-2.0
 LIBRETRO_ARMSX2_DEPENDENCIES = dbus fontconfig freetype jpeg libcurl libpcap libpng lz4
-LIBRETRO_ARMSX2_DEPENDENCIES += plutosvg plutovg sdl3 udev webp zlib zstd
+LIBRETRO_ARMSX2_DEPENDENCIES += pcsx2-patches plutosvg plutovg sdl3 udev webp zlib zstd
 LIBRETRO_ARMSX2_EMULATOR_INFO = armsx2.libretro.core.yml
 
 LIBRETRO_ARMSX2_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -68,12 +68,6 @@ define LIBRETRO_ARMSX2_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/buildroot-build/bin/armsx2_libretro.so $(TARGET_DIR)/usr/lib/libretro/armsx2_libretro.so
 	$(INSTALL) -D $(@D)/armsx2_libretro.info $(TARGET_DIR)/usr/share/libretro/info/armsx2_libretro.info
 	cp -pr $(@D)/bin/resources $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
-endef
-
-LIBRETRO_ARMSX2_POST_INSTALL_TARGET_HOOKS += LIBRETRO_ARMSX2_PATCHES
-define LIBRETRO_ARMSX2_PATCHES
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
-	curl -fsSL --retry 3 https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip
 endef
 
 $(eval $(cmake-package))

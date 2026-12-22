@@ -11,10 +11,10 @@ ARMSX2_GIT_SUBMODULES = YES
 ARMSX2_LICENSE = GPL-3.0
 ARMSX2_LICENSE_FILES = COPYING.GPLv3
 ARMSX2_DEPENDENCIES += alsa-lib ecm fmt freetype kddockwidgets libaio libbacktrace
-ARMSX2_DEPENDENCIES += libcurl libgtk3 libpcap libpng libsamplerate libsoundtouch plutosvg
+ARMSX2_DEPENDENCIES += libcurl libgtk3 libpcap libpng libsamplerate libsoundtouch pcsx2-patches plutosvg
 ARMSX2_DEPENDENCIES += portaudio qt6base qt6svg qt6tools rapidyaml sdl3
 ARMSX2_DEPENDENCIES += shaderc webp wxwidgets xorgproto yaml-cpp zlib
-ARMSX2_DEPENDENCIES += host-clang host-libcurl
+ARMSX2_DEPENDENCIES += host-clang
 ARMSX2_EMULATOR_INFO = armsx2.emulator.yml
 
 ARMSX2_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -67,16 +67,6 @@ define ARMSX2_INSTALL_TARGET_CMDS
 	# use our SDL config
 	rm -f $(TARGET_DIR)/usr/armsx2/bin/resources/game_controller_db.txt
 endef
-
-# Download and copy PCSX2 patches.zip to BIOS folder (ARMSX2 shares the PS2 game database)
-define ARMSX2_PATCHES
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
-	$(HOST_DIR)/bin/curl -fsSL --retry 3 \
-		https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip -o \
-		$(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip
-endef
-
-ARMSX2_POST_INSTALL_TARGET_HOOKS += ARMSX2_PATCHES
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

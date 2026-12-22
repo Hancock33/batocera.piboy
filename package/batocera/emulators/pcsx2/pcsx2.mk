@@ -12,7 +12,7 @@ PCSX2_GIT_SUBMODULES = YES
 PCSX2_LICENSE = GPL-3.0
 PCSX2_LICENSE_FILES = COPYING.GPLv3
 PCSX2_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
-PCSX2_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
+PCSX2_DEPENDENCIES += libpcap libpng lz4 pcsx2-patches plutosvg plutovg qt6base qt6svg
 PCSX2_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
 PCSX2_DEPENDENCIES += host-clang
 PCSX2_EMULATOR_INFO = pcsx2.emulator.yml
@@ -97,15 +97,6 @@ define PCSX2_INSTALL_TARGET_CMDS
 	# use our SDL config
 	rm -f $(TARGET_DIR)/usr/bin/pcsx2/resources/game_controller_db.txt
 endef
-
-# Game patches, shipped in the bios folder. -f makes a failed download fail the
-# build instead of saving the error page as patches.zip.
-define PCSX2_INSTALL_PATCHES
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
-	curl -fsSL --retry 3 -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip \
-		https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip
-endef
-PCSX2_POST_INSTALL_TARGET_HOOKS += PCSX2_INSTALL_PATCHES
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))
