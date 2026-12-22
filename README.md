@@ -35,6 +35,7 @@ Emulators|[duckstation](http://github.com/stenzek/duckstation)|2bfeb04528958a87c
 Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|8bc56280e7287cc887479d5a2821858e279c67d8|Dec 22, 2026
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|fa8d3996cf10867a296bfb200ec960c9a6c825fe|Dec 22, 2026
 Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.258|Dec 22, 2026
+Emulators|[yabasanshiro](http://github.com/Hancock33/yabause)|1.9.6.16|Dec 22, 2026
 Hardware|[pironman5](http://github.com/sunfounder/pironman5)|v1.4.2|Dec 22, 2026
 Ports|[sdlpop](http://github.com/NagyD/SDLPoP)|aa2a17b55aaa89d52fa8ad8bf632fc2cc41ed818|Dec 22, 2026
 Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261222|Dec 22, 2026
@@ -66,7 +67,6 @@ Emulators|[tsugaru](http://github.com/captainys/TOWNSEMU)|778cfd689891dbc055a040
 Emulators|[vita3k](https://github.com/vita3k/vita3k)|187b09edef29b162c7d169c7aa3f30a197e218a0|Dec 21, 2026
 Emulators|[xbased](http://github.com/crazyriddler/xbased)|v1.4.5|Dec 21, 2026
 Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|e5158a608867d11e7004cf75ef1e1ab80f8c6349|Dec 21, 2026
-Emulators|[yabasanshiro](http://github.com/Hancock33/yabause)|1.9.6.15|Dec 21, 2026
 Engines|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|14fddddf941c897bfb0e54e1449406da93e1a85b|Dec 21, 2026
 Firmwares|[firmware-armbian](https://github.com/armbian/firmware)|89e12409938625191885ecf46b9e6bd908602cac|Dec 21, 2026
 Ports|[etlegacy](https://github.com/etlegacy/etlegacy.git)|5ad5dd2a65af708fbbdbfac0bdd3714f8908ca9b|Dec 21, 2026
