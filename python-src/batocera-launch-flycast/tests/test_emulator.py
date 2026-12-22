@@ -97,6 +97,21 @@ async def test_defaults(flycast: Flycast) -> None:
     assert config['achievements']['Enabled'] == 'no'
 
 
+@pytest.mark.parametrize(
+    ('content', 'warned'), [('[config]\nrend.Fog = yes\n', False), ('\0\0\0\0', True)], ids=['good', 'damaged']
+)
+async def test_damaged_config_is_logged(
+    caplog: pytest.LogCaptureFixture, flycast: Flycast, content: str, warned: bool
+) -> None:
+    _CONFIG_PATH.parent.mkdir(parents=True)
+    _CONFIG_PATH.write_text(content)
+
+    _, config = await _configure(flycast)
+
+    assert ('Could not read all of' in caplog.text) is warned
+    assert config['window']['fullscreen'] == 'yes'
+
+
 async def test_vmus_are_created_once(flycast: Flycast) -> None:
     flycast.saves_dir.mkdir(parents=True)
     flycast.vmua1_path.write_bytes(b'saved game')

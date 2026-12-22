@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+import logging
 from importlib import resources
 from shutil import copyfile
 from typing import TYPE_CHECKING, Final
@@ -40,6 +41,8 @@ from .controllers import generate_controller_config, generate_keyboard_config
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+_logger: Final = logging.getLogger(__name__)
 
 VMU_BLANK: Final = resources.files() / 'data' / 'vmu_save_blank.bin'
 
@@ -90,8 +93,8 @@ class Flycast(Emulator):
         if config_path.exists():
             try:
                 config.read(config_path)
-            except Exception:
-                pass  # give up the file
+            except Exception as e:
+                _logger.warning('Could not read all of %s, some settings are reset: %s', config_path, e)
 
         if not config.has_section('input'):
             config.add_section('input')
