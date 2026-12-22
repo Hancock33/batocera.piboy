@@ -384,7 +384,7 @@ index 0000000..c12ca07
 +
 +bool GL_LoadTextureFromFile(const char* filename, GLuint* out_texture, int* out_width, int* out_height, int maxwidth);
 diff --git a/src/meson.build b/src/meson.build
-index a36d951..1e7db0e 100644
+index a36d951..529ccc4 100644
 --- a/src/meson.build
 +++ b/src/meson.build
 @@ -104,6 +104,7 @@ if is_unixy
@@ -403,8 +403,8 @@ index a36d951..1e7db0e 100644
  mangohud_static_lib = static_library(
    'MangoHud',
    mangohud_version,
-@@ -243,11 +245,13 @@ mangohud_opengl_shared_lib = shared_library(
-   util_files,
+@@ -197,12 +199,14 @@ mangohud_static_lib = static_library(
+   overlay_spv,
    c_args : [
      pre_args,
 -    vulkan_wsi_args
@@ -412,21 +412,22 @@ index a36d951..1e7db0e 100644
 +    '-DHAVE_VULKAN'
      ],
    cpp_args : [
+     '-DMANGOHUD_VULKAN_COLOR_TRACKING',
      pre_args,
 -    vulkan_wsi_args
 +    vulkan_wsi_args,
 +    '-DHAVE_VULKAN'
      ],
+   gnu_symbol_visibility : 'hidden',
    dependencies : [
-     mangohud_version_dep,
-@@ -268,6 +272,7 @@ mangohud_opengl_shared_lib = shared_library(
+@@ -225,6 +229,7 @@ mangohud_static_lib = static_library(
    install_dir : libdir_mangohud,
-   install: true
+   install : false
  )
 +endif
  
- if get_option('mangoapp')
-   if not get_option('with_x11').enabled()
+ mangohud_shared_lib = shared_library(
+   'MangoHud',
 diff --git a/src/overlay.frag b/src/overlay.frag
 index 6a61ea4..b3ba1c8 100644
 --- a/src/overlay.frag
