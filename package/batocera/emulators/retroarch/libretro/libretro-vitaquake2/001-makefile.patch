@@ -1,7 +1,7 @@
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -86,6 +86,36 @@ else ifneq (,$(findstring rockchip,$(platform)))
+@@ -81,6 +81,36 @@ else ifneq (,$(findstring rockchip,$(platform)))
         GLES31 := 1
     endif
  
@@ -38,7 +38,7 @@ diff --git a/Makefile b/Makefile
  else ifneq (,$(findstring osx,$(platform)))
     TARGET := $(TARGET_NAME)_libretro.dylib
     fpic := -fPIC
-@@ -281,7 +311,7 @@ endif
+@@ -282,7 +312,7 @@ endif
  ifeq ($(GLES), 1)
     HAVE_OPENGL = 0
     CFLAGS += -DHAVE_OPENGLES

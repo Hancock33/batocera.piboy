@@ -1,8 +1,8 @@
 diff --git a/input/drivers_joypad/udev_joypad.c b/input/drivers_joypad/udev_joypad.c
-index f5ab7c6..d1dec03 100644
+index 44ec9a9..ef30365 100644
 --- a/input/drivers_joypad/udev_joypad.c
 +++ b/input/drivers_joypad/udev_joypad.c
-@@ -96,6 +96,8 @@ struct udev_axis_map
+@@ -97,6 +97,8 @@ struct udev_axis_map
     uint32_t range; /* zero for an unmapped evdev code */
     uint8_t index;
     uint8_t trigger;
@@ -11,7 +11,7 @@ index f5ab7c6..d1dec03 100644
  };
  
  struct udev_joypad
-@@ -848,6 +850,7 @@ static void udev_joypad_bind_axis(struct udev_joypad *pad, unsigned code,
+@@ -855,6 +857,7 @@ static void udev_joypad_bind_axis(struct udev_joypad *pad, unsigned code,
     map->range   = (uint32_t)info->maximum - (uint32_t)info->minimum;
     map->index   = (uint8_t)index;
     map->trigger = UDEV_TRIGGER_NONE;
@@ -19,7 +19,7 @@ index f5ab7c6..d1dec03 100644
     value = udev_compute_axis(map, info->value);
     /* A negative initial Z or RZ may be a released analog trigger. */
     if ((code == ABS_Z || code == ABS_RZ) && value < -1300)
-@@ -855,6 +858,16 @@ static void udev_joypad_bind_axis(struct udev_joypad *pad, unsigned code,
+@@ -862,6 +865,16 @@ static void udev_joypad_bind_axis(struct udev_joypad *pad, unsigned code,
        map->trigger = UDEV_TRIGGER_PENDING;
        value = (value + 0x7fff) / 2;
     }
@@ -36,7 +36,7 @@ index f5ab7c6..d1dec03 100644
     udev_joypad_store_axis(pad, index, value);
  }
  
-@@ -876,6 +889,10 @@ static INLINE void udev_joypad_axis_event(struct udev_joypad *pad,
+@@ -883,6 +896,10 @@ static INLINE void udev_joypad_axis_event(struct udev_joypad *pad,
        if (map->trigger)
           scaled = (scaled + 0x7fff) / 2;
     }

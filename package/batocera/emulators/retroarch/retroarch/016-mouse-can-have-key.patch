@@ -1,8 +1,8 @@
 diff --git a/input/drivers/udev_input.c b/input/drivers/udev_input.c
-index 3f42254ec0..148ef544fc 100644
+index d6059de..a131d00 100644
 --- a/input/drivers/udev_input.c
 +++ b/input/drivers/udev_input.c
-@@ -3401,11 +3401,8 @@ static int udev_input_add_device(udev_input_t *udev,
+@@ -3426,11 +3426,8 @@ static int udev_input_add_device(udev_input_t *udev,
     {
        bool mouse = 0;
        bool touch = 0;

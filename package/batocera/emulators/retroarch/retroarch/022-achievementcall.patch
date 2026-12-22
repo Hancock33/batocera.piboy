@@ -17,10 +17,10 @@ index a6c4898..985100c 100644
     /* Play the unlock sound */
     if (settings->bools.cheevos_unlock_sound_enable)
 diff --git a/configuration.c b/configuration.c
-index d13dd61..81bb767 100644
+index ee6ca09..ab497f6 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -2188,6 +2188,7 @@ static struct config_array_setting *populate_settings_array_into(
+@@ -2231,6 +2231,7 @@ static struct config_array_setting *populate_settings_array_into(
  
  #ifdef HAVE_CHEEVOS
     SETTING_ARRAY("cheevos_custom_host",                   settings->arrays.cheevos_custom_host, false, NULL, true);
@@ -29,10 +29,10 @@ index d13dd61..81bb767 100644
     SETTING_ARRAY_SENSITIVE("cheevos_password",            settings->arrays.cheevos_password, false, NULL, true);
     SETTING_ARRAY_SENSITIVE("cheevos_token",               settings->arrays.cheevos_token, false, NULL, true);
 diff --git a/configuration.h b/configuration.h
-index 252d502..540f409 100644
+index bf96766..48f4ace 100644
 --- a/configuration.h
 +++ b/configuration.h
-@@ -1419,6 +1419,7 @@ typedef struct settings
+@@ -1425,6 +1425,7 @@ typedef struct settings
        char cheevos_unlock_sound[128];
        char cheevos_token[32];
        char cheevos_leaderboards_enable[32];

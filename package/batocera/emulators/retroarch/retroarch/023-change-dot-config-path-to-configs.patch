@@ -21,10 +21,10 @@ index 9e3162f..2c1d443 100644
  If RetroArch creates a new default config file, it will attempt to load the skeleton config file /etc/retroarch.cfg and use that as a basis.
  This allows distributions to set up default paths for libretro cores, and similar things.
 diff --git a/file_path_special.c b/file_path_special.c
-index 72ff4ad..1ad0099 100644
+index 057acac..dc98147 100644
 --- a/file_path_special.c
 +++ b/file_path_special.c
-@@ -162,7 +162,7 @@ bool fill_pathname_application_data(char *s, size_t len)
+@@ -167,7 +167,7 @@ bool fill_pathname_application_data(char *s, size_t len)
     const char *xdg     = getenv("XDG_CONFIG_HOME");
     const char *appdata = getenv("HOME");
  
@@ -33,7 +33,7 @@ index 72ff4ad..1ad0099 100644
     /* On Haiku, it is set by default to /home/user/config/settings */
     if (xdg)
     {
-@@ -178,7 +178,7 @@ bool fill_pathname_application_data(char *s, size_t len)
+@@ -183,7 +183,7 @@ bool fill_pathname_application_data(char *s, size_t len)
              "config/settings/retroarch/", len);
  #else
        fill_pathname_join(s, appdata,
@@ -43,10 +43,10 @@ index 72ff4ad..1ad0099 100644
        return true;
     }
 diff --git a/frontend/drivers/platform_unix.c b/frontend/drivers/platform_unix.c
-index ec76d79..fa414fb 100644
+index 641caf5..50d5e9d 100644
 --- a/frontend/drivers/platform_unix.c
 +++ b/frontend/drivers/platform_unix.c
-@@ -3284,7 +3284,7 @@ static void frontend_unix_get_env(int *argc,
+@@ -3305,7 +3305,7 @@ static void frontend_unix_get_env(int *argc,
     else if (home)
     {
        size_t _len = strlcpy(base_path, home, sizeof(base_path));
@@ -55,7 +55,7 @@ index ec76d79..fa414fb 100644
     }
     else
        strlcpy_lit(base_path, "retroarch", sizeof(base_path));
-@@ -4065,7 +4065,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
+@@ -4090,7 +4090,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
     else if (home)
     {
        size_t _len = strlcpy(base_path, home, sizeof(base_path));
@@ -80,10 +80,10 @@ index bbdc9ac..42992c5 100644
     s|^# video_fullscreen =.*|video_fullscreen = "true"|;
     s|^# menu_driver =.*|menu_driver = "glui"|;
 diff --git a/retroarch.c b/retroarch.c
-index 40e043d..d71c30a 100644
+index 2d1e913..b4db39d 100644
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -8374,7 +8374,7 @@ static void retroarch_print_help(const char *arg0)
+@@ -8317,7 +8317,7 @@ static void retroarch_print_help(const char *arg0)
           "                                 "
           "  $XDG_CONFIG_HOME/retroarch/retroarch.cfg,\n"
           "                                 "

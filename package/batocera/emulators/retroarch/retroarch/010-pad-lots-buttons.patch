@@ -1,8 +1,8 @@
 diff --git a/input/drivers_joypad/udev_joypad.c b/input/drivers_joypad/udev_joypad.c
-index b099313..f5ab7c6 100644
+index c73a9e9..44ec9a9 100644
 --- a/input/drivers_joypad/udev_joypad.c
 +++ b/input/drivers_joypad/udev_joypad.c
-@@ -67,7 +67,7 @@
+@@ -68,7 +68,7 @@
   * Code adapted from SDL 2.0's implementation.
   */
  
