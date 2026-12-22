@@ -73,7 +73,7 @@ endef
 LIBRETRO_ARMSX2_POST_INSTALL_TARGET_HOOKS += LIBRETRO_ARMSX2_PATCHES
 define LIBRETRO_ARMSX2_PATCHES
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
-	curl -L https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip
+	curl -fsSL --retry 3 https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip
 endef
 
 $(eval $(cmake-package))
