@@ -1194,8 +1194,9 @@ cleanAndExit() {
             [[ -n "${WINEPOINT}" ]] && [[ -d "${WINEPOINT}" ]] && rm -rf "${WINEPOINT}"
             ;;
     esac
+    local ret=$?
     echo "WineServer was ${SECONDS}s active"
-    return $?
+    return "${ret}"
 }
 
 init_wine() {
