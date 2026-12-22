@@ -20,6 +20,9 @@ on:
       - '.github/workflows/checks.yml'
       - '.github/actions/setup-python/action.yml'
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

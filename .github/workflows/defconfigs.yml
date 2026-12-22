@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '**/Config*.in*'
+      - '**/*.mk'
       - 'configs/**'
       - 'buildroot'
       - 'build.sh'
@@ -14,6 +15,7 @@ on:
   pull_request:
     paths:
       - '**/Config*.in*'
+      - '**/*.mk'
       - 'configs/**'
       - 'buildroot'
       - 'build.sh'
@@ -37,5 +39,5 @@ jobs:
         with:
           submodules: true
 
-      - name: Load the config of every board
+      - name: Load the config and recipes of every board
         run: python3 scripts/dev/check_defconfigs.py

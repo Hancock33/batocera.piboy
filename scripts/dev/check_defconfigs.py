@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load the config of every supported board and report what is wrong with it.
+"""Load the config and recipes of every supported board and report what is wrong.
 
     check_defconfigs.py                 check every configs/*.board
     check_defconfigs.py x86_64 piboy4   check only these
@@ -10,6 +10,8 @@ Nothing is built. Fails when:
   * a board, or a file it includes, can't be read
   * Buildroot can't load the config, or finds a recursive dependency
   * a config enables an option Buildroot has removed (BR2_LEGACY)
+  * a .mk file can't be read, or a package depends on one that does not exist,
+    is not selected in Config.in, or depends back on it
 
 Options a board sets that are missing from the loaded config, usually because
 of an unmet dependency, are only warnings.
@@ -32,6 +34,7 @@ SELECTED = re.compile(r'^\s*select\s+(\w+)', re.M)
 SETTING = re.compile(r'^(BR2_\w+)=(.*)$')
 UNSET = re.compile(r'^# (BR2_\w+) is not set$')
 LOAD_ERROR = re.compile(r'recursive dependency detected|:\s*error:')
+RECIPE_ERROR = re.compile(r'\*\*\* |^make.*Circular .* dependency dropped')
 
 
 def annotate(level: str, message: str) -> None:
@@ -90,6 +93,25 @@ def lost_settings(wanted: dict[str, str], loaded: dict[str, str]) -> list[str]:
     return lost
 
 
+def check_recipes(target: str, output: Path) -> bool:
+    """Read the .mk files, and follow the dependencies of every enabled package."""
+    result = subprocess.run(
+        # Buildroot only checks the dependencies by itself in a full build
+        ['make', '--no-print-directory', '-C', output, 'BR_FORCE_CHECK_DEPENDENCIES=YES', 'show-build-order'],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        env={**os.environ, 'LC_ALL': 'C'},
+        text=True,
+        check=False,
+    )
+    errors = [line for line in result.stdout.splitlines() if RECIPE_ERROR.search(line)]
+    if result.returncode or errors:
+        print(result.stdout[-5000:])
+        annotate('error', f'{target}: {errors[0] if errors else "the recipes could not be read, see the log"}')
+        return False
+    return True
+
+
 def check_target(target: str, tmp: Path) -> bool:
     print(f'== {target}', flush=True)
     user = tmp / 'user_defconfig'
@@ -133,7 +155,7 @@ def check_target(target: str, tmp: Path) -> bool:
         annotate('warning', f'{target}: {message}')
 
     print(f'{target}: loaded, {sum(value == "y" for value in loaded.values())} options on', flush=True)
-    return True
+    return check_recipes(target, output)
 
 
 def main() -> int:
@@ -157,7 +179,7 @@ def main() -> int:
     if failed:
         print(f'Failed: {", ".join(failed)}', file=sys.stderr)
         return 1
-    print(f'All configs OK: {", ".join(targets)}')
+    print(f'All configs and recipes OK: {", ".join(targets)}')
     return 0
 
 
