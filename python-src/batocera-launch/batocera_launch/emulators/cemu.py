@@ -305,8 +305,8 @@ class Cemu(Emulator):
         if config_file.exists():
             try:
                 config = minidom.parse(str(config_file))
-            except Exception:
-                pass  # reinit the file
+            except Exception as e:
+                _logger.warning('Could not read %s, its settings are reset: %s', config_file, e)
 
         ## [ROOT]
         xml_root = _xml_root(config, 'content')
