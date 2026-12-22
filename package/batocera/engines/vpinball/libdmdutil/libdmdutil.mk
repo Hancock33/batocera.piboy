@@ -3,8 +3,8 @@
 # libdmdutil
 #
 ################################################################################
-# Version: Commits on Dec 12, 2026
-LIBDMDUTIL_VERSION = 120d0ca20339cc581c435ebfa5a8cee88b1cb522
+# Version: Commits on Dec 21, 2026
+LIBDMDUTIL_VERSION = 4e949b92bef9fd2e3ac5460c54d088d097243f07
 LIBDMDUTIL_SITE = $(call github,vpinball,libdmdutil,$(LIBDMDUTIL_VERSION))
 LIBDMDUTIL_LICENSE = BSD-3-Clause
 LIBDMDUTIL_LICENSE_FILES = LICENSE

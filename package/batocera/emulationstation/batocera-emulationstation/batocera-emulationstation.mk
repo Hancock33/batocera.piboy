@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 21, 2026
-BATOCERA_EMULATIONSTATION_VERSION = 847c1c575ad1ca900b80451617d8026abe28d121
+BATOCERA_EMULATIONSTATION_VERSION = 3c3cfa85cbc1218645966fbe0db13b04245ea4d2
 BATOCERA_EMULATIONSTATION_SITE = https://github.com/batocera-linux/batocera-emulationstation
 BATOCERA_EMULATIONSTATION_SITE_METHOD = git
 BATOCERA_EMULATIONSTATION_GIT_SUBMODULES = YES

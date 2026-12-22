@@ -3,8 +3,8 @@
 # winetricks
 #
 ################################################################################
-# Version: Commits on Aug 10, 2026
-WINETRICKS_VERSION = f3890f670867b5ffbc3938726db45c0f7d16c8ba
+# Version: Commits on Sept 23, 2026
+WINETRICKS_VERSION = cee3f9a8dccb085f0a432dfa27fc5a20064f2700
 WINETRICKS_SITE = $(call github,Winetricks,winetricks,$(WINETRICKS_VERSION))
 WINETRICKS_LICENSE = LGPL-2.1+
 WINETRICKS_LICENSE_FILES = COPYING

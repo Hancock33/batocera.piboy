@@ -3,10 +3,10 @@
 # python-adafruit-blinka
 #
 ################################################################################
-# Version: Commits on Dec 18, 2026
-PYTHON_ADAFRUIT_BLINKA_VERSION = 10.5.0
+# Version: Commits on Dec 21, 2026
+PYTHON_ADAFRUIT_BLINKA_VERSION = 10.6.0
 PYTHON_ADAFRUIT_BLINKA_SOURCE = adafruit_blinka-$(PYTHON_ADAFRUIT_BLINKA_VERSION).tar.gz
-PYTHON_ADAFRUIT_BLINKA_SITE = https://files.pythonhosted.org/packages/a8/a0/a8f402d155e3748988a0fa5c9d58306a9096b4e9e791df93b1a83a57ea88
+PYTHON_ADAFRUIT_BLINKA_SITE = https://files.pythonhosted.org/packages/57/38/be6baa6fa86d61fc6a5a1752baf781c9fd7255157be7cf1e206e5685ce2d
 PYTHON_ADAFRUIT_BLINKA_LICENSE = MIT
 PYTHON_ADAFRUIT_BLINKA_LICENSE_FILES = LICENSE
 PYTHON_ADAFRUIT_BLINKA_DEPENDENCIES += python-adafruit-platformdetect python-numpy

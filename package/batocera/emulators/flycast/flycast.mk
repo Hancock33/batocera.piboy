@@ -3,8 +3,8 @@
 # flycast
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-FLYCAST_VERSION = ec8e7148994762bc5f6778add4f460558a19c96a
+# Version: Commits on Dec 21, 2026
+FLYCAST_VERSION = 6c97987589022eb883dcdc02c02ed69f1c44d247
 FLYCAST_SITE = https://github.com/flyinghead/flycast.git
 FLYCAST_SITE_METHOD = git
 FLYCAST_GIT_SUBMODULES = YES

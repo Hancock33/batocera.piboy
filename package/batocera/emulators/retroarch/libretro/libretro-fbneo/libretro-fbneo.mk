@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 21, 2026
-LIBRETRO_FBNEO_VERSION = d6aa371030093202da0f6effa3f89c4483252abb
+LIBRETRO_FBNEO_VERSION = 88e7f4a5966d1f5f6e9a6ea889c406dce7b3d4ab
 LIBRETRO_FBNEO_SITE = $(call github,libretro,FBNeo,$(LIBRETRO_FBNEO_VERSION))
 LIBRETRO_FBNEO_LICENSE = Non-commercial
 LIBRETRO_FBNEO_EMULATOR_INFO = fbneo.libretro.core.yml
