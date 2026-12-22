@@ -7,24 +7,29 @@ import requests
 ESURL="http://127.0.0.1:1234/runningGame"
 
 async def handler(websocket):
-    # create periodic task:
-    asyncio.create_task(send(websocket))
-    while True:
-        try:
+    # create periodic task (keep a reference, or it can be garbage collected):
+    task = asyncio.create_task(send(websocket))
+    try:
+        while True:
             message = await websocket.recv()
             print(message)
-        # client disconnected
-        except websockets.ConnectionClosedOK:
-            break
+    # client disconnected
+    except websockets.ConnectionClosed:
+        pass
+    finally:
+        task.cancel()
 
 async def send(websocket):
     while True:
-        r = requests.get(ESURL)
-        data = r.json()
         try:
-            await websocket.send(json.dumps(data))
+            # run in a thread, so that a slow answer does not block the other clients
+            r = await asyncio.to_thread(requests.get, ESURL, timeout=5)
+            await websocket.send(json.dumps(r.json()))
+        # ES is not available (restarting, for example): try again later
+        except requests.RequestException as e:
+            print(f"unable to read {ESURL}: {e}")
         # client disconnected
-        except websockets.ConnectionClosedOK:
+        except websockets.ConnectionClosed:
             break
         await asyncio.sleep(1)
 
