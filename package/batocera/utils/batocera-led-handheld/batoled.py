@@ -949,7 +949,7 @@ class multiled(object):
     def get_color_dec(self):
         try:
             with open(self.all_paths[0] + 'multi_intensity', 'r') as f:
-                b, g, r = f.readline().strip().split()
+                r, g, b = f.readline().strip().split()
                 return f"{r} {g} {b}"
         except Exception:
             return "0 0 0"
