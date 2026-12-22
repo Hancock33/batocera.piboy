@@ -64,6 +64,7 @@ pigpio-rpi.mk
 pironman5.mk
 plutosvg.mk
 plutovg.mk
+pm_auto.mk
 ppsspp.mk
 python-cog.mk
 python-ndeflib.mk

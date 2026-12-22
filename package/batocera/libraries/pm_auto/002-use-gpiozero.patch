@@ -1,0 +1,116 @@
+diff --git a/pm_auto/libs/pin.py b/pm_auto/libs/pin.py
+index 2c3c6e7..4c131c6 100644
+--- a/pm_auto/libs/pin.py
++++ b/pm_auto/libs/pin.py
+@@ -1,82 +1,45 @@
+-# To fix raspberry Pi chaos pin library
++# batocera: RPi.GPIO does not support the Raspberry Pi 5, use gpiozero instead
+ 
+ from enum import Enum
+ 
++from .utils import softlink_gpiochip0_to_gpiochip4
++
+ class PinMode(Enum):
+     IN = 0
+     OUT = 1
+ 
+ class Pin:
+     def __init__(self, pin: int, mode: PinMode):
++        self._device = None
+         self._pin = pin
+         self._mode = mode
+-        self._value = None
+-
+-        from RPi import GPIO
+-        self.gpio = GPIO
+ 
+-        self.gpio.setmode(self.gpio.BCM)
+-        if self._mode == PinMode.OUT:
+-            self.gpio.setup(self._pin, self.gpio.OUT)
+-        elif self._mode == PinMode.IN:
+-            self.gpio.setup(self._pin, self.gpio.IN)
+-        else:
+-            pass
++        import gpiozero
+ 
++        # Fix gpiozero reads gpiochip4 while new kernel changed to gpiochip0
++        softlink_gpiochip0_to_gpiochip4()
+ 
++        if mode == PinMode.OUT:
++            self._device = gpiozero.DigitalOutputDevice(pin)
++        else:
++            self._device = gpiozero.DigitalInputDevice(pin)
+ 
+     @property
+     def value(self):
+-        if self.mode == PinMode.OUT:
+-            return self._value
+-        elif self.mode == PinMode.IN:
+-            return self.gpio.input(self._pin)
+-        else:
+-            # auto setmode to input
+-            self.gpio.setup(self._pin, self.gpio.IN)
+-            self.mode = PinMode.IN
+-            return self.gpio.input(self._pin)
++        return self._device.value
+ 
+     @value.setter
+     def value(self, value):
+-        if self.mode == PinMode.OUT:
+-            self._value = value
+-            self.gpio.output(self._pin, value)
+-        else:
+-            # auto setmode to output
+-            self.gpio.setup(self._pin, self.gpio.OUT)
+-            self.mode = PinMode.OUT
+-            self.gpio.output(self._pin, value)
++        self._device.value = value
+ 
+     @property
+     def mode(self):
+         return self._mode
+ 
+-    @mode.setter
+-    def mode(self, value):
+-        if value == PinMode.OUT:
+-            self.gpio.setup(self._pin, self.gpio.OUT)
+-        elif value == PinMode.IN:
+-            self.gpio.setup(self._pin, self.gpio.IN)
+-        else:
+-            pass
+-        self._mode = value
+-
+     @property
+     def pin(self):
+         return self._pin
+ 
+-    @pin.setter
+-    def pin(self, value):
+-        self._pin = value
+-        self.gpio.setmode(self.gpio.BCM)
+-        if self.mode == PinMode.OUT:
+-            self.gpio.setup(self.pin, self.gpio.OUT)
+-        elif self.mode == PinMode.IN:
+-            self.gpio.setup(self.pin, self.gpio.IN)
+-        else:
+-            pass
+-
+     def set_value(self, value):
+         self.value = value
+ 
+@@ -96,10 +59,11 @@ class Pin:
+         self.value = not self.value
+ 
+     def close(self):
+-        if self._mode and self._mode == PinMode.OUT:
+-            self.off()
+-        if self.gpio and self._pin:
+-            self.gpio.cleanup(self._pin)
++        if self._device is not None:
++            if self._mode == PinMode.OUT and not self._device.closed:
++                self.off()
++            self._device.close()
++            self._device = None
+ 
+     def __del__(self):
+         self.close()

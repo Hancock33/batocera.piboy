@@ -1,8 +1,8 @@
-diff --git a/pm_auto/utils.py b/pm_auto/utils.py
-index 9aef686ea6..12750e5536 100644
---- a/pm_auto/utils.py
-+++ b/pm_auto/utils.py
-@@ -92,12 +92,26 @@ class DebounceRunner():
+diff --git a/pm_auto/libs/utils.py b/pm_auto/libs/utils.py
+index f3abf29..612b249 100644
+--- a/pm_auto/libs/utils.py
++++ b/pm_auto/libs/utils.py
+@@ -106,15 +106,29 @@ class DebounceRunner():
      def __call__(self):
          return self.run()
  
@@ -34,4 +34,7 @@ index 9aef686ea6..12750e5536 100644
 +                    pass
 +            time.sleep(delay)
 +
-+        raise RuntimeError(f'Failed to create symlink /dev/gpiochip4 → /dev/gpiochip0 after {retries} attempts: {result}')
++        raise RuntimeError(f'Failed to create symlink /dev/gpiochip4 -> /dev/gpiochip0 after {retries} attempts: {result}')
+ 
+ def hex_to_rgb(hex):
+     ''' str or hex, eg: 'ffffff', '#ffffff', '#FFFFFF' '''

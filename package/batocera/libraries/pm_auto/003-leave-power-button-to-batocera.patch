@@ -1,0 +1,15 @@
+diff --git a/pm_auto/addons/__init__.py b/pm_auto/addons/__init__.py
+index 361243a..d7b3d41 100644
+--- a/pm_auto/addons/__init__.py
++++ b/pm_auto/addons/__init__.py
+@@ -15,9 +15,7 @@ def get_addons(peripherals: List[str]) -> List[Type[Addon]]:
+     if 'oled' in peripherals:
+         from .oled import OLEDAddon
+         addons.append(OLEDAddon)
+-    if 'pi5_power_button' in peripherals:
+-        from .pi5_power_button import Pi5PowerButtonAddon
+-        addons.append(Pi5PowerButtonAddon)
++    # batocera: triggerhappy handles the power button, the addon would grab it
+     if 'pipower5' in peripherals:
+         from .pipower5 import PiPower5Addon
+         addons.append(PiPower5Addon)
