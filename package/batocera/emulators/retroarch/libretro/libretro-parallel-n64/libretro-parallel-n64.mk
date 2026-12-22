@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 22, 2026
-LIBRETRO_PARALLEL_N64_VERSION = 65136ae364ba0c911452a3d434832489370390b0
+LIBRETRO_PARALLEL_N64_VERSION = 5aa41e1155ece3309a29abadc9897adfde998c80
 LIBRETRO_PARALLEL_N64_SITE = $(call github,libretro,parallel-n64,$(LIBRETRO_PARALLEL_N64_VERSION))
 LIBRETRO_PARALLEL_N64_LICENSE = GPL-2.0
 LIBRETRO_PARALLEL_N64_EMULATOR_INFO = parallel_n64.libretro.core.yml
