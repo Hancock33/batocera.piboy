@@ -7,7 +7,7 @@
 MAME_VERSION = mame0289
 MAME_SITE = https://github.com/Hancock33/batocera-mame-builds/releases/download/$(MAME_VERSION)
 MAME_LICENSE = MAME
-MAME_DEPENDENCIES += expat flac fontconfig glm jpeg libpng lua
+MAME_DEPENDENCIES += expat flac fontconfig glm jpeg libpng lua mame-history
 MAME_DEPENDENCIES += pulseaudio rapidjson sdl2 sdl2_ttf sqlite zlib
 
 $(eval $(call register,mame.emulator.yml))
@@ -46,7 +46,7 @@ define MAME_INSTALL_TARGET_CMDS
 
 	# Copy data plugin information
 	cp -r $(MAME_PKGDIR)/dats			$(TARGET_DIR)/usr/bin/mame/
-	cp -r $(MAME_PKGDIR)/history			$(TARGET_DIR)/usr/bin/mame/
+	$(INSTALL) -D -m 0644 $(MAME_HISTORY_DIR)/history.xml $(TARGET_DIR)/usr/bin/mame/history/history.xml
 
 	# Copy user -autoboot_command overrides (batocera.linux/batocera.linux#11706)
 	$(INSTALL) -d $(MAME_CONF_INIT)/autoload

@@ -38,6 +38,9 @@ Add a line here whenever a change is made that upstream would not make.
 - `batocera-upgrade` and `batocera-upgrade-torrent` only go online when
   `updates.url` is set: the official server would replace this build with
   official Batocera.
+- MAME's `history.xml` is downloaded by `mame-history` instead of being kept
+  in the `mame` package directory. Upstream changes to that file can be
+  dropped when merging.
 
 ## Keeping this file and the tree honest
 

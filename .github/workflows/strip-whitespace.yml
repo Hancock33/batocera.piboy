@@ -28,7 +28,6 @@ jobs:
         run: |
           find package/batocera python-src -type f \
             \( -name '*.mk' -o -name '*.in' -o -name '*.py' -o -name '*.yml' \) \
-            ! -path 'package/batocera/emulators/mame/history/*' \
             -print0 \
             | xargs -0 sed -i -E 's/[ \t]+(\r?)$/\1/'
 

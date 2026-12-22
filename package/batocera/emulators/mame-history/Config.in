@@ -1,0 +1,7 @@
+config BR2_PACKAGE_MAME_HISTORY
+	bool "mame-history"
+
+	help
+	  Game history, trivia and tips shown by the MAME data plugin.
+
+	  https://www.arcade-history.com
