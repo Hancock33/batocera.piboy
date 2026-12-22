@@ -207,7 +207,7 @@ if grep -qE '^[ ]*autoresize[ ]*=[ ]*true[ ]*$' "${BOOTCONF}"; then
             fi
             ;;
         7)
-            if test "${PARTTYPE}" = "ext4" && "$FORMAT_ALLOWED" = true
+            if test "${PARTTYPE}" = "ext4" && test "${FORMAT_ALLOWED}" = true
             then
                 echo "Step $i: Formatting the ext4 file system" >> "$LOG"
                 textoutput $i 60 "mkfs.ext4 -L SHARE -q -F -F ${PART}"
