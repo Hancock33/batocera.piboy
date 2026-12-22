@@ -229,6 +229,20 @@ async def test_wheel(mocker: MockerFixture, pcsx2: Pcsx2) -> None:
     assert 'SDL_GAMECONTROLLERCONFIG' not in command.env
 
 
+@pytest.mark.parametrize(
+    ('usb_type', 'subtype', 'kept'),
+    [('Pad', '0', False), ('Pad', '1', False), ('Pad', '3', False), ('Pad', '2', True), ('Msd', '0', True)],
+    ids=['DrivingForce', 'DrivingForcePro', 'GTForce', 'other wheel', 'other device'],
+)
+async def test_wheel_of_a_previous_game_is_removed(pcsx2: Pcsx2, usb_type: str, subtype: str, kept: bool) -> None:
+    _INI_PATH.parent.mkdir(parents=True)
+    _INI_PATH.write_text(''.join(f'[{usb}]\nType = {usb_type}\nPad_subtype = {subtype}\n' for usb in ('USB1', 'USB2')))
+
+    _, ini = await _configure(pcsx2)
+
+    assert [ini.has_option(usb, 'Type') for usb in ('USB1', 'USB2')] == [kept, kept]
+
+
 @pytest.mark.launch_config_user_settings(
     {'retroachievements': '1', 'retroachievements.username': 'player', 'retroachievements.hardcore': '1'}
 )

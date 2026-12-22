@@ -574,7 +574,7 @@ class Pcsx2(Emulator):
             if (
                 pcsx2_ini_config.has_section(usb)
                 and pcsx2_ini_config.get(usb, 'Type', fallback=None) == 'Pad'
-                and pcsx2_ini_config.get(usb, 'Pad_subtype', fallback=None) == '1'
+                and pcsx2_ini_config.get(usb, 'Pad_subtype', fallback=None) in _WHEEL_TYPE_MAPPING.values()
             ):
                 pcsx2_ini_config.remove_option(usb, 'Type')
         ###
