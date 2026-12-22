@@ -44,7 +44,7 @@ index 057dc80..7f9fa64 100644
            char pngname[256];
            snprintf(pngname,256,"%s/%s_%d.png", s_savepath, cdip->itemnum, e.user.code);
 -          fs::copy(tmpfilename, pngname, fs::copy_options::overwrite_existing );
-+           system((std::string("cp -f ") + tmpfilename + " " + pngname).c_str());
++          system((std::string("cp -f ") + tmpfilename + " " + pngname).c_str());
          }
          hideMenuScreen();
        }

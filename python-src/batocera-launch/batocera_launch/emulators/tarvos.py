@@ -8,7 +8,8 @@ from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import BIOS, CONFIGS
 from batocera_launch import Command, Emulator, HotkeysContext
 
-_YABASANSHIRO_BIN: Final = Path('/usr/bin/yabasanshiro/yabasanshiro')
+_TARVOS_BIN: Final = Path('/usr/bin/tarvos')
+# Keeps the old name: existing save states live here, and the path is patched into the emulator
 _CONFIG_DIR: Final = CONFIGS / 'yabasanshiro'
 
 # Real BIOS files for yaba_bios; without one the built-in emulated BIOS is used
@@ -37,15 +38,23 @@ _CONTROLLER_MAPPING: Final[dict[str, str]] = {
     'joystick1left': 'analogx',
 }
 
+# RetroArch's Saturn cores have C and Z on the opposite shoulder buttons
+_RETROARCH_MAPPING: Final[dict[str, str]] = {
+    **_CONTROLLER_MAPPING,
+    'pageup': 'z',
+    'pagedown': 'c',
+}
+
 
 @cached_dataclass
-class Yabasanshiro(Emulator):
+class Tarvos(Emulator):
     needs_sdl_game_controller_config = True
+    display_name = 'Tarvos'
 
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
         return {
-            'name': 'yabasanshiro',
+            'name': 'tarvos',
             'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4']},
         }
 
@@ -78,6 +87,12 @@ class Yabasanshiro(Emulator):
         with config_file.open('w') as f:
             json.dump(config, f, indent=2)
 
+        mapping = (
+            _RETROARCH_MAPPING
+            if self.config.get_str('yaba_controller_layout', 'default') == 'retroarch'
+            else _CONTROLLER_MAPPING
+        )
+
         # Configure the first two controllers
         data: dict[str, Any] = {}
         analog_args: list[str] = []
@@ -101,10 +116,10 @@ class Yabasanshiro(Emulator):
             }
 
             for input_name, inp in pad.inputs.items():
-                if input_name not in _CONTROLLER_MAPPING:
+                if input_name not in mapping:
                     continue
 
-                data[ctrl_id][_CONTROLLER_MAPPING[input_name]] = {
+                data[ctrl_id][mapping[input_name]] = {
                     'id': int(inp.id),
                     'type': inp.type,
                     'value': int(inp.value),
@@ -113,15 +128,17 @@ class Yabasanshiro(Emulator):
         with ctrl_config_file.open('w') as f:
             json.dump(data, f, indent=2)
 
-        args: list[str | Path] = [_YABASANSHIRO_BIN, '-i', self.rom, *analog_args]
+        args: list[str | Path] = [_TARVOS_BIN, '-i', self.rom, *analog_args]
 
-        # OpenGL is the emulator's default, and its fallback without a Vulkan driver
-        if self.config.get_str('yaba_renderer', 'vulkan') == 'opengl':
-            args += ['--renderer', 'opengl']
+        # The emulator falls back to OpenGL without a Vulkan driver
+        args += ['--renderer', self.config.get_str('yaba_renderer', 'opengl')]
 
         bios_file = _BIOS_FILES.get(self.config.get_str('yaba_bios', 'emulated'))
         if bios_file is not None and (BIOS / bios_file).exists():
             args += ['-b', BIOS / bios_file]
+
+        # The emulator's own default is ntsc
+        args += ['--video', self.config.get_str('yaba_video_format', 'auto')]
 
         if not self.config.get_bool('yaba_frameskip', True):
             args.append('-nf')

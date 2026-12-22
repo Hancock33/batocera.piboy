@@ -88,6 +88,7 @@ spirv-cross.mk
 spirv-llvm-translator.mk
 spirv-reflect.mk
 swh-plugins.mk
+tarvos.mk
 tekwar.mk
 theforceengine.mk
 tomlplusplus.mk
@@ -104,7 +105,6 @@ xbased.mk
 xbox-xcloud-client.mk
 xemu.mk
 xxd.mk
-yabasanshiro.mk
 ymir.mk
 zycore-c.mk
 zydis.mk

@@ -60,7 +60,7 @@ Upstream boards with no config at the top level here: a3gen2, bcm2711, bcm2712, 
 | --- | --- |
 | `audio` | alsa-topology |
 | `controllers/pads` | sdl2-gamecontrollerdb, xpi_gamecon_rpi |
-| `emulators` | amiberry-lite, dsperate, eden, lichii, ryujinx, touchhle, yabasanshiro |
+| `emulators` | amiberry-lite, dsperate, eden, lichii, ryujinx, tarvos, touchhle |
 | `emulators/retroarch/libretro` | libretro-2048, libretro-amiberry, libretro-anygm, libretro-armsx2, libretro-bsnes-jg, libretro-cannonball, libretro-clownmdemu, libretro-doublecherrygb, libretro-eduke32, libretro-eka2l1, libretro-freej2me, libretro-gametank, libretro-gearboy, libretro-geargrafx, libretro-gearlynx, libretro-geolith, libretro-gong, libretro-hyperscanemu, libretro-jaxe, libretro-jollycv, libretro-jumpnbump, libretro-mojozork, libretro-mu, libretro-noods, libretro-nuance, libretro-odin, libretro-opencdi, libretro-p2000t, libretro-panda3ds, libretro-parallel-dc, libretro-parallel-gx1, libretro-puae2021, libretro-quicknes, libretro-race, libretro-sameboy, libretro-skyemu, libretro-supafaust, libretro-supermodel, libretro-tamalibretro, libretro-uzdoom, libretro-vaporspec, libretro-vitaquake3, libretro-yabause, libretro-zc250x, libretro-zcdi |
 | `emulators/retroarch/shaders` | retrocrisis |
 | `engines/vpinball` | libfreeimage |
