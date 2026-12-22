@@ -115,6 +115,10 @@ class Yabasanshiro(Emulator):
 
         args: list[str | Path] = [_YABASANSHIRO_BIN, '-i', self.rom]
 
+        # OpenGL is the emulator's default, and its fallback without a Vulkan driver
+        if self.config.get_str('yaba_renderer', 'vulkan') == 'opengl':
+            args += ['--renderer', 'opengl']
+
         bios_file = _BIOS_FILES.get(self.config.get_str('yaba_bios', 'emulated'))
         if bios_file is not None and (BIOS / bios_file).exists():
             args += ['-b', BIOS / bios_file]

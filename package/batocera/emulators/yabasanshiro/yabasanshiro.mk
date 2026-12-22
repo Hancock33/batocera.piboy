@@ -4,12 +4,13 @@
 #
 ################################################################################
 # Version: Commits on Dec 22, 2026
-YABASANSHIRO_VERSION = 1.9.6.16
-YABASANSHIRO_GIT_SHA1 = c7da412
+YABASANSHIRO_VERSION = 1.9.6.21
+YABASANSHIRO_GIT_SHA1 = 0ed117c
 YABASANSHIRO_SITE = $(call github,Hancock33,yabause,$(YABASANSHIRO_VERSION))
 YABASANSHIRO_LICENSE = GPL-2.0
 YABASANSHIRO_LICENSE_FILES = LICENSE yabause/COPYING.txt
-YABASANSHIRO_DEPENDENCIES = boost libegl libgles libpng openal sdl2 zlib
+YABASANSHIRO_DEPENDENCIES = libegl libgles libpng openal sdl2 zlib
+YABASANSHIRO_DEPENDENCIES += glm shaderc vulkan-headers vulkan-loader
 YABASANSHIRO_EMULATOR_INFO = yabasanshiro.emulator.yml
 
 YABASANSHIRO_SUBDIR = yabause
@@ -22,6 +23,7 @@ YABASANSHIRO_CONF_OPTS += -DYAB_GIT_SHA1=$(YABASANSHIRO_GIT_SHA1)
 YABASANSHIRO_CONF_OPTS += -DYAB_INPUT_CONFIG_PATH=/userdata/system/configs/yabasanshiro/input.cfg
 YABASANSHIRO_CONF_OPTS += -DYAB_PORTS=retro_arena
 YABASANSHIRO_CONF_OPTS += -DYAB_WANT_DYNAREC_DEVMIYAX=ON
+YABASANSHIRO_CONF_OPTS += -DYAB_WANT_VULKAN=ON
 
 ifeq ($(BR2_x86_64),y)
 YABASANSHIRO_DEPENDENCIES += host-nasm

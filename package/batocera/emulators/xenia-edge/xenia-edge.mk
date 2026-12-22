@@ -3,8 +3,8 @@
 # xenia-edge
 #
 ################################################################################
-# Version: Commits on Dec 21, 2026
-XENIA_EDGE_VERSION = e5158a608867d11e7004cf75ef1e1ab80f8c6349
+# Version: Commits on Dec 22, 2026
+XENIA_EDGE_VERSION = 26bd53a166f779af03158f516d015445ca5d6922
 XENIA_EDGE_SITE = https://github.com/has207/xenia-edge.git
 XENIA_EDGE_SITE_METHOD = git
 XENIA_EDGE_GIT_SUBMODULES = YES
