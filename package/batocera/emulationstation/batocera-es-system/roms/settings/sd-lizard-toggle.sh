@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 #
 # Toggles the "lizard_mode" parameter of the hid_steam kernel module,
