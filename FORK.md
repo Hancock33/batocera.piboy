@@ -35,6 +35,9 @@ Add a line here whenever a change is made that upstream would not make.
   light guns, wheel calibrator, pcmanfm, l3afpad and the desktop apps.
   Upstream changes to those `select` lines need the guard kept.
 - `x86_64-lite` is left out of the systems report (`Makefile`).
+- `batocera-upgrade` and `batocera-upgrade-torrent` only go online when
+  `updates.url` is set: the official server would replace this build with
+  official Batocera.
 
 ## Keeping this file and the tree honest
 

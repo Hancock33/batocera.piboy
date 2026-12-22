@@ -476,7 +476,7 @@ shift
 
 G_BASE_DIR="/userdata/system/torrent"
 G_BOARD=$(cat /boot/boot/batocera.board)
-G_UPDATEURL="https://updates.batocera.org"
+G_UPDATEURL="$(/usr/bin/batocera-settings-get updates.url)"
 
 # get other flags
 while test "${1}" != ""
@@ -494,6 +494,19 @@ do
 	    exit 1
     esac
 done
+
+# The official server only has official Batocera images, which would replace
+# this build. Only go online when updates.url names a server to use.
+case "${ACTION}" in
+    "--add-from-http"|"--add-from-torrent"|"--update"|"--upgrade"|"--checker-process")
+	if test -z "${G_UPDATEURL}"
+	then
+	    echo "Torrent upgrades are off: they would replace this unofficial build with official Batocera." >&2
+	    echo "To use an update server anyway, set updates.url in batocera.conf." >&2
+	    exit 1
+	fi
+	;;
+esac
 
 case "${ACTION}" in
     # initialise the host as a seed after a http download (required when there is no seeder)

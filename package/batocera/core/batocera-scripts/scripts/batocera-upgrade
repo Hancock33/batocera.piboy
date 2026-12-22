@@ -520,6 +520,16 @@ do_bootloader_update() {
     fi
 }
 
+# The default server only has official Batocera images, which would replace this
+# build. Only go online when updates.url names a server to use.
+require_update_url() {
+    test -n "${G_SETTINGSUPDATEURL}" && return 0
+    echo "Online upgrades are off: they would replace this unofficial build with official Batocera."
+    echo "New builds: https://github.com/Hancock33/batocera.piboy#downloads"
+    echo "To use an update server anyway, set updates.url in batocera.conf."
+    return 1
+}
+
 #####################################################
 #                       MAIN                        #
 #####################################################
@@ -603,6 +613,7 @@ case "${ACTION}" in
         G_PRESERVE_UPGRADE_FILES=1
         [[ ${1,,} == "butterfly" ]] && G_UPDATETYPE=butterfly
     [[ ${1,,} == "stable" ]]    && G_UPDATETYPE=stable
+        require_update_url >&2 || exit 2
         do_upgradecheck_${TERMINAL} "${G_UPDATEURL}/${G_TARGET_BOARD}/${G_UPDATETYPE}/last/batocera.version"
         exit $?
     ;;
@@ -618,6 +629,8 @@ case "${ACTION}" in
     --upgrade)
     SWITCH="${1,,}"
     shift
+        # --url names the download itself, so it is always allowed
+        [[ "${SWITCH}" == "--url" && -n "$1" ]] || require_update_url || exit 1
         case "${SWITCH}" in
             --url) [[ -n "$1" ]] && G_DWD_HTTP_DIR="$1" ;;
             --version) [[ "$1" =~ ^[0-9.]{2,6}$ ]] && G_DWD_HTTP_DIR="${G_UPDATEURL}/${G_TARGET_BOARD}/stable/$1" ;;
