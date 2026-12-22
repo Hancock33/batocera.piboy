@@ -103,8 +103,7 @@ else
 SCUMMVM_CONF_OPTS += --disable-sdlnet
 endif
 
-SCUMMVM_CONF_ENV += \
-	PKG_CONFIG_LIBDIR="$(STAGING_DIR)/usr/lib/pkgconfig:$(STAGING_DIR)/usr/share/pkgconfig"
+SCUMMVM_CONF_ENV += PKG_CONFIG_LIBDIR="$(STAGING_DIR)/usr/lib/pkgconfig:$(STAGING_DIR)/usr/share/pkgconfig"
 
 define SCUMMVM_CONFIGURE_CMDS
 	cd $(@D) && \

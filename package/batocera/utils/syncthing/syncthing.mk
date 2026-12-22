@@ -12,13 +12,12 @@ SYNCTHING_LICENSE_FILES = LICENSE
 # GOFLAGS="-modcacherw" used to fix directory permissions to make sure cleanbuild works.
 # For details see: https://github.com/golang/go/issues/27161 https://github.com/golang/go/issues/27455
 
-SYNCTHING_TARGET_ENV = \
-	GOROOT="$(HOST_GO_ROOT)" \
-	GOPATH="$(HOST_GO_GOPATH)" \
-	PATH=$(BR_PATH) \
-	GOCACHE="$(HOST_GO_TARGET_CACHE)" \
-	GOMODCACHE="$(@D)" \
-	GOFLAGS="-modcacherw"
+SYNCTHING_TARGET_ENV = GOROOT="$(HOST_GO_ROOT)"
+SYNCTHING_TARGET_ENV += GOPATH="$(HOST_GO_GOPATH)"
+SYNCTHING_TARGET_ENV += PATH=$(BR_PATH)
+SYNCTHING_TARGET_ENV += GOCACHE="$(HOST_GO_TARGET_CACHE)"
+SYNCTHING_TARGET_ENV += GOMODCACHE="$(@D)"
+SYNCTHING_TARGET_ENV += GOFLAGS="-modcacherw"
 
 define SYNCTHING_BUILD_CMDS
 	cd $(@D) && $(SYNCTHING_TARGET_ENV) $(GO_BIN) run build.go -goos linux -goarch $(GO_GOARCH) -version $(SYNCTHING_VERSION) build

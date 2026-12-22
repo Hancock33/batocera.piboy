@@ -64,8 +64,9 @@ OPENABL_PARAMS += \
 
 # bin/ holds the unwrapped host clang (buildroot's wrapper adds the target's
 # tuning flags) and the cross ld under the name clang looks for.
-OPENABL_ENV = $(TARGET_MAKE_ENV) PATH=$(@D)/bin:$(BR_PATH) \
-	PYTHON_COMMAND=$(HOST_DIR)/bin/python3
+OPENABL_ENV = $(TARGET_MAKE_ENV)
+OPENABL_ENV += PATH=$(@D)/bin:$(BR_PATH)
+OPENABL_ENV += PYTHON_COMMAND=$(HOST_DIR)/bin/python3
 
 # Qualcomm's code is warning-clean only on upstream's older clang.
 define OPENABL_APPLY_ABL_PATCH
