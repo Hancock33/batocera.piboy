@@ -931,6 +931,16 @@ if [ "${SETACTION}" = "shutdown" ]; then
     exit 0
 fi
 
+# --- PiBoy: piboy-dmgcontrol owns the power slider and debounces it ---
+# The driver also reports the slider as KEY_POWER, where a brief contact glitch
+# would shut down at once. Without the daemon the key still works as usual.
+PIBOY_PIDFILE="/var/run/piboy-dmgcontrol.pid"
+if [ -f "${PIBOY_PIDFILE}" ] && [ "$(ps -o comm= -p ${PPID} 2>/dev/null)" = "thd" ] \
+    && kill -0 "$(cat "${PIBOY_PIDFILE}")" 2>/dev/null; then
+    echo "ignored: the PiBoy service handles the power switch"
+    exit 0
+fi
+
 # --- Handle Direct Action Mode for the GUI ---
 if [ "${SETACTION}" = "gui" ]; then
     case "${SUSPEND_MODE}" in
