@@ -23,6 +23,28 @@ Development builds are updated periodically and are available from the
 > x86-64-v3 (AVX2). Most made since around **2015** do, but some low-end models
 > do not.
 
+## Logging in
+
+Until you enable security, anyone on your network can log in over SSH or open
+the network shares:
+
+- **User:** `root`
+- **Password:** `linux`
+
+To replace it with a password of your own, set this in
+`/userdata/system/batocera.conf` and restart:
+
+```ini
+system.security.enabled=1
+```
+
+A random password is created at the next start. EmulationStation shows it, and
+`batocera-config setRootPassword <password>` changes it from the next restart.
+
+> **Note:** this protects SSH and the main `share` folder. The other network
+> shares, such as `roms` and `bios`, still allow guests, so only use the system
+> on a network you trust. `system.samba.enabled=0` turns the shares off.
+
 ## What is different from Batocera
 
 This fork adds and removes packages, and only supports the boards listed under

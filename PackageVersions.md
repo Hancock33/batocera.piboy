@@ -88,7 +88,7 @@ Emulators|[duckstation](http://github.com/stenzek/duckstation)|a3ebf773ccc3f1157
 Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|8bc56280e7287cc887479d5a2821858e279c67d8|Dec 22, 2026
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|fa8d3996cf10867a296bfb200ec960c9a6c825fe|Dec 22, 2026
 Emulators|[flycast](https://github.com/flyinghead/flycast.git)|6c97987589022eb883dcdc02c02ed69f1c44d247|Dec 21, 2026
-Emulators|[fsuae](http://github.com/FrodeSolheim/fs-uae)|v5.0.8|Dec 10, 2026
+Emulators|[fsuae](http://github.com/FrodeSolheim/fs-uae)|v3.2.35|Sept 07, 2025
 Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|d6d8bc4ae9fb6bcea0d1af45102a2243b509d9b3|Dec 02, 2026
 Emulators|[glsl-shaders](http://github.com/libretro/glsl-shaders)|69d34290a8bb300764b7fcf4171c820874c6e09a|Dec 13, 2026
 Emulators|[gopher64](https://github.com/gopher64/gopher64)|v1.2.6|Dec 18, 2026
@@ -178,7 +178,7 @@ Emulators|[libretro-kronos](http://github.com/FCare/kronos)|e21fe2f983165eb80800
 Emulators|[libretro-lowresnx](http://github.com/timoinutilis/lowres-nx)|63d5988f74e1eea2ecd6ea0445a8ce260b0a9822|Sept 30, 2026
 Emulators|[libretro-lutro](http://github.com/libretro/libretro-lutro)|7784e02033bf9d786ba55ea1fd33cb0c06fc66b4|Dec 09, 2026
 Emulators|[libretro-mame](https://github.com/Hancock33/batocera-mame-builds/releases)|mame0289|Jul 31, 2026
-Emulators|[libretro-mame2003-plus](http://github.com/libretro/mame2003-plus-libretro)|4d2f9af6afd9e256dc3a9052a3be873afa70e5b3|Dec 22, 2026
+Emulators|[libretro-mame2003-plus](http://github.com/libretro/mame2003-plus-libretro)|60b0504c0030b06142e83b1ebd997bdf322d6058|Dec 22, 2026
 Emulators|[libretro-melonds-ds](http://github.com/JesseTG/melonds-ds)|f394adbacb5722ee97c1b37c8064da9a25818310|Sept 27, 2026
 Emulators|[libretro-melonds](http://github.com/libretro/melonds)|4081e8358e66f1ea11879560be6b813dfeaab75a|Nov 15, 2026
 Emulators|[libretro-mesen](http://github.com/libretro/Mesen)|db07fcfce64cb09e95b4c61bff39d94c457eeddb|Nov 25, 2026
@@ -207,7 +207,7 @@ Emulators|[libretro-pc88](http://github.com/libretro/quasi88-libretro)|f1a4c794d
 Emulators|[libretro-pc98](http://github.com/AZO234/NP2kai)|5939e0c6d5985c4c08fc70f289a83290e5d3e6f7|Sept 05, 2026
 Emulators|[libretro-pcsx](http://github.com/libretro/pcsx_rearmed)|e18c57469424764a191275868fa292da5899cb42|Dec 13, 2026
 Emulators|[libretro-pd777](http://github.com/mittonk/pd777)|13910d1cf8b139b7560fc61f7a2e0f6c95e407e5|Oct 30, 2026
-Emulators|[libretro-peel3ds](https://github.com/rfandango/azahar-rf)|c6b535df8e9e157a91fa0f82ff7ab5872749cd73|Dec 20, 2026
+Emulators|[libretro-peel3ds](https://github.com/rfandango/azahar-rf)|249b6c58e719dddc5a4aad1b5d2d432047e42320|Nov 26, 2026
 Emulators|[libretro-picodrive](https://github.com/libretro/picodrive.git)|dbdec263599e9aed2a845899ee7e2c32ee74ef0c|Dec 13, 2026
 Emulators|[libretro-pocketsnes](http://github.com/libretro/snes9x2002)|42779d0fae5da7cb66a5fef21f504a079078d91a|Dec 13, 2026
 Emulators|[libretro-pokemini](http://github.com/libretro/PokeMini)|132111b76343559860532a1ccc094f93f1ed5650|Jul 31, 2026
@@ -278,7 +278,9 @@ Emulators|[odin](http://github.com/Tovarichtch/Odin)|v0.1.2|Dec 03, 2026
 Emulators|[opencdi](http://github.com/sigsantilio/opencdi)|v0.4.6|Dec 18, 2026
 Emulators|[openmsx](http://github.com/openMSX/openMSX)|RELEASE_22_0|Oct 28, 2026
 Emulators|[openraven](http://github.com/wuzzy450/OpenRaven)|v1.1.5|Dec 09, 2026
+Emulators|[pcsx2-patches](http://github.com/PCSX2/pcsx2_patches)|1b2f9080d45ea626df84b818bcedf23c6edd635b|Dec 18, 2026
 Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.258|Dec 22, 2026
+Emulators|[pcsx2x6-patches](http://github.com/PS2Homebrew-arcade/pcsx2x6_patches)|940ecc4c2e7ee3bc6a7a9ca55be576775871b5fe|Sept 01, 2026
 Emulators|[pcsx2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6.git)|v0.4.2|Dec 22, 2026
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0.2|Dec 22, 2026
 Emulators|[redream](https://redream.io/download)|1.5.0-1240-gc41f7f2|Aug 31, 2026
@@ -342,7 +344,7 @@ Firmwares|[extralinuxfirmwares](http://github.com/batocera-linux/extralinuxfirmw
 Firmwares|[firmware-armbian](https://github.com/armbian/firmware)|23b70268dc07e13a7ed4a38c5bf4794443358dfd|Dec 22, 2026
 Firmwares|[firmware-esp8089](http://github.com/jwrdegoede/esp8089)|38cb0c10d70754392932a52d9335a29eed9c3b94|May 24, 2016
 Firmwares|[firmware-orangepi](http://github.com/orangepi-xunlong/firmware)|dc163b0ed2e0272d9ee31977a0e0a04884f0ae61|Sept 28, 2026
-Firmwares|[firmware-radxa-rkwifibt](http://github.com/JeffyCN/mirrors)|e7a4fc70448ca2f66b3df50cabe527916b42bdad|Nov 22, 2018
+Firmwares|[firmware-radxa-rkwifibt](http://github.com/JeffyCN/mirrors)|421b7dd8f3c67f66910710838a0be03f3575a3c9|Mar 10, 2022
 Firmwares|[firmware-radxa](http://github.com/radxa-pkg/radxa-firmware)|0.2.44|Nov 13, 2026
 Firmwares|[meson-firmware](http://github.com/LibreELEC/meson-firmware)|662b843714ac18e92b19887fadc8d8b3d94fc814|Oct 07, 2026
 Firmwares|[msm-firmware-loader](https://gitlab.nura.eco/nura/msm-firmware-loader/-/archive/)|1.9.0|Oct 08, 2026
