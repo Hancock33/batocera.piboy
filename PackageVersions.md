@@ -302,7 +302,7 @@ Emulators|[xemu-chihiro](https://github.com/Tovarichtch/xemu.git)|e66fe47cdaa781
 Emulators|[xemu](https://github.com/xemu-project/xemu.git)|v0.8.141|Nov 26, 2026
 Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|26bd53a166f779af03158f516d015445ca5d6922|Dec 22, 2026
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
-Emulators|[yabasanshiro](http://github.com/Hancock33/yabause)|1.9.6.21|Dec 22, 2026
+Emulators|[yabasanshiro](http://github.com/Hancock33/yabause)|1.9.6.22|Dec 22, 2026
 Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.3|Dec 14, 2026
 Engines|[bgfx](https://github.com/bkaradzic/bgfx.cmake.git)|v1.178.9699-627|Dec 17, 2026
 Engines|[cargs](http://github.com/likle/cargs)|v1.2.0|Jun 19, 2024

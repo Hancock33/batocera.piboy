@@ -76,16 +76,16 @@ custom_features:
       "8": 8
   yaba_player1:
     prompt:   CONTROLLER 1 TYPE
-    description: Choose the controller 1 user mode.
+    description: Analog is the Saturn 3D Control Pad. Choose Digital for games that do not respond to it.
     choices:
+      "Analog (Default)": 1
       "Digital": 0
-      "Analog":  1
   yaba_player2:
     prompt:   CONTROLLER 2 TYPE
-    description: Choose the controller 2 user mode.
+    description: Analog is the Saturn 3D Control Pad. Choose Digital for games that do not respond to it.
     choices:
+      "Analog (Default)": 1
       "Digital": 0
-      "Analog":  1
 file_extensions:
   - chd
   - cue

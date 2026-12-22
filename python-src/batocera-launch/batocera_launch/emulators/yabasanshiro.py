@@ -80,13 +80,17 @@ class Yabasanshiro(Emulator):
 
         # Configure the first two controllers
         data: dict[str, Any] = {}
+        analog_args: list[str] = []
         for pad in self.controllers[:2]:
             ctrl_id = f'{pad.index}_{pad.real_name}_{pad.guid}'
             if ctrl_id not in data:
                 data[ctrl_id] = {}
 
             player_index = int(pad.index) + 1
-            pad_mode = self.config.get_int(f'yaba_player{player_index}', 0)
+            # The emulator starts with digital pads unless told otherwise
+            pad_mode = self.config.get_int(f'yaba_player{player_index}', 1)
+            if pad_mode:
+                analog_args.append(f'--analog{player_index}')
 
             player_key = f'player{player_index}'
             data[player_key] = {
@@ -100,10 +104,6 @@ class Yabasanshiro(Emulator):
                 if input_name not in _CONTROLLER_MAPPING:
                     continue
 
-                if input_name == 'joystick1left':
-                    data[ctrl_id]['analogleft'] = {'id': 4, 'type': 'axis', 'value': 0}
-                    data[ctrl_id]['analogright'] = {'id': 5, 'type': 'axis', 'value': 0}
-
                 data[ctrl_id][_CONTROLLER_MAPPING[input_name]] = {
                     'id': int(inp.id),
                     'type': inp.type,
@@ -113,7 +113,7 @@ class Yabasanshiro(Emulator):
         with ctrl_config_file.open('w') as f:
             json.dump(data, f, indent=2)
 
-        args: list[str | Path] = [_YABASANSHIRO_BIN, '-i', self.rom]
+        args: list[str | Path] = [_YABASANSHIRO_BIN, '-i', self.rom, *analog_args]
 
         # OpenGL is the emulator's default, and its fallback without a Vulkan driver
         if self.config.get_str('yaba_renderer', 'vulkan') == 'opengl':

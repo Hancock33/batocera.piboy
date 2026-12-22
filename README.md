@@ -39,7 +39,7 @@ Emulators|[pcsx2](https://github.com/pcsx2/pcsx2.git)|v2.9.258|Dec 22, 2026
 Emulators|[pcsx2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6.git)|v0.4.2|Dec 22, 2026
 Emulators|[vita3k](https://github.com/vita3k/vita3k)|7546104ee237f8e217caf60e743c16a900de5efc|Dec 22, 2026
 Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|26bd53a166f779af03158f516d015445ca5d6922|Dec 22, 2026
-Emulators|[yabasanshiro](http://github.com/Hancock33/yabause)|1.9.6.21|Dec 22, 2026
+Emulators|[yabasanshiro](http://github.com/Hancock33/yabause)|1.9.6.22|Dec 22, 2026
 Firmwares|[firmware-armbian](https://github.com/armbian/firmware)|23b70268dc07e13a7ed4a38c5bf4794443358dfd|Dec 22, 2026
 Firmwares|[rpi-utils](http://github.com/raspberrypi/utils)|c766eb31efe79da8ad9043ca058351f3811f0382|Dec 22, 2026
 Hardware|[pironman5](http://github.com/sunfounder/pironman5)|v1.4.2|Dec 22, 2026
