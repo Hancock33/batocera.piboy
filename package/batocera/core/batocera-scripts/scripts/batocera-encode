@@ -21,18 +21,19 @@ case "${ACTION}" in
 	if echo "${CODE}" | grep -qE '^enc:'
 	then
 	    PASSWORD=$(getPassword)
-	    if ! echo "${CODE}" | sed -e s+"^enc:"++ | openssl enc -aes-128-cbc -a -d -salt -pass pass:"${PASSWORD}"
+	    if ! echo "${CODE}" | sed -e s+"^enc:"++ | openssl enc -aes-128-cbc -a -A -d -salt -pass pass:"${PASSWORD}"
 	    then
 		exit 1
 	    fi
 	else
-	    echo "${CODE}"
+	    printf '%s\n' "${CODE}"
 	fi
     ;;
 
     "encode")
 	PASSWORD=$(getPassword)
-	CODE=$(echo "${CODE}" | openssl enc -aes-128-cbc -a -salt -pass pass:"${PASSWORD}")
+	# -A keeps the result on one line, printf keeps the backslashes
+	CODE=$(printf '%s\n' "${CODE}" | openssl enc -aes-128-cbc -a -A -salt -pass pass:"${PASSWORD}")
 	echo "enc:${CODE}"
     ;;
 esac
