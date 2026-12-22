@@ -32,6 +32,7 @@ define RUN_DOCKER
 		-w /$(1) \
 		-e HOST_UID=$(UID) \
 		-e HOST_GID=$(GID) \
+		-e BR2_CCACHE_DIR=/home/batocera/.buildroot-ccache \
 		$(2) $(DOCKER_OPTS) \
 		$(DOCKER_IMAGE)
 endef
