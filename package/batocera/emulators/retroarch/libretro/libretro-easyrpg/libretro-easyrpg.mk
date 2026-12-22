@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 22, 2026
-LIBRETRO_EASYRPG_VERSION = 552be7bdd5828c18034a0d25859047cc18f6c459
+LIBRETRO_EASYRPG_VERSION = 63a773fa5ac5de9138e4d592c0267e8bc34ac8a4
 LIBRETRO_EASYRPG_SITE = https://github.com/EasyRPG/Player.git
 LIBRETRO_EASYRPG_SITE_METHOD = git
 LIBRETRO_EASYRPG_GIT_SUBMODULES = YES

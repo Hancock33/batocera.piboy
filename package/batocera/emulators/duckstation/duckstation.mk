@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 22, 2026
-DUCKSTATION_VERSION = d58c5b258990efe8dc03aba4a237c13c74d2b5b5
+DUCKSTATION_VERSION = 2bfeb04528958a87c4de777dd1a20bc2a47392be
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
 DUCKSTATION_LICENSE = GPL-2.0
 DUCKSTATION_DEPENDENCIES += boost cpuinfo duckstation-common ecm ffmpeg fmt freetype harfbuzz
