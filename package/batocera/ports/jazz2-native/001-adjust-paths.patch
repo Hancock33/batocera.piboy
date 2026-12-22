@@ -25,7 +25,7 @@ diff --git a/Sources/Jazz2/ContentResolver.cpp b/Sources/Jazz2/ContentResolver.c
 diff --git a/Sources/Shared/IO/FileSystem.cpp b/Sources/Shared/IO/FileSystem.cpp
 --- a/Sources/Shared/IO/FileSystem.cpp
 +++ b/Sources/Shared/IO/FileSystem.cpp
-@@ -1950,7 +1950,7 @@ namespace Death { namespace IO {
+@@ -1954,7 +1954,7 @@ namespace Death { namespace IO {
  #elif defined(DEATH_TARGET_UNIX) || defined(DEATH_TARGET_EMSCRIPTEN) || defined(DEATH_TARGET_VITA)
  		StringView config = ::getenv("XDG_CONFIG_HOME");
  		if (IsAbsolutePath(config)) {

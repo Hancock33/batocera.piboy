@@ -1,5 +1,5 @@
 diff --git a/yabause/src/retro_arena/Preference.cpp b/yabause/src/retro_arena/Preference.cpp
-index 1108c843..8101a95c 100644
+index 6231dde..efe5504 100644
 --- a/yabause/src/retro_arena/Preference.cpp
 +++ b/yabause/src/retro_arena/Preference.cpp
 @@ -17,7 +17,7 @@ Preference::Preference( const std::string & filename ){
@@ -12,7 +12,7 @@ index 1108c843..8101a95c 100644
    this->filename = home_dir + input_trace_filename + ".config";
  
 diff --git a/yabause/src/retro_arena/main.cpp b/yabause/src/retro_arena/main.cpp
-index 2fd9a119..b6d514c1 100644
+index 057dc80..7f9fa64 100644
 --- a/yabause/src/retro_arena/main.cpp
 +++ b/yabause/src/retro_arena/main.cpp
 @@ -75,7 +75,7 @@ static char last_state_filename[256] = "\0";
@@ -24,7 +24,7 @@ index 2fd9a119..b6d514c1 100644
  static char cdpath[256] = ""; ///home/pigaming/RetroPie/roms/saturn/nights.cue";
  //static char cdpath[256] = "/home/pigaming/RetroPie/roms/saturn/gd.cue";
  //static char cdpath[256] = "/home/pigaming/RetroPie/roms/saturn/Virtua Fighter Kids (1996)(Sega)(JP).ccd";
-@@ -288,12 +288,12 @@ int main(int argc, char** argv)
+@@ -283,12 +283,12 @@ int main(int argc, char** argv)
  
    // Inisialize home directory
    std::string home_dir = getenv("HOME");
@@ -39,7 +39,7 @@ index 2fd9a119..b6d514c1 100644
    strcpy( buppath, bckup_dir.c_str() );
    strcpy( s_savepath, home_dir.c_str() );
    g_keymap_filename = home_dir + "keymapv2.json";
-@@ -592,7 +592,7 @@ int main(int argc, char** argv)
+@@ -583,7 +583,7 @@ int main(int argc, char** argv)
          if( ret == 0 ){
            char pngname[256];
            snprintf(pngname,256,"%s/%s_%d.png", s_savepath, cdip->itemnum, e.user.code);

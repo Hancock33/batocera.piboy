@@ -6,7 +6,7 @@ Allow the package to supply its release tag as GIT_DESCRIBE.
 diff --git a/build.rs b/build.rs
 --- a/build.rs
 +++ b/build.rs
-@@ -283,10 +283,13 @@
+@@ -282,10 +282,13 @@ fn main() {
              .compile("simd");
      }
  
