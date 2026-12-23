@@ -1,4 +1,5 @@
 include batocera-board.common
+include batocera-toolchain.common
 
 # Target definition
 BR2_aarch64=y
@@ -15,7 +16,6 @@ BR2_TARGET_ROOTFS_SQUASHFS4_ZSTD=y
 
 # Linux headers same as kernel, 7.4 series
 BR2_KERNEL_HEADERS_AS_KERNEL=y
-BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_7_4=y
 
 # Kernel 7.4
 BR2_LINUX_KERNEL=y
