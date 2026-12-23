@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+from io import StringIO
 from os import environ
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
@@ -213,7 +214,8 @@ class Duckstation(Emulator):
         return Path('/usr/bin/duckstation/resources/gamecontrollerdb.txt')
 
     def _write_settings(self) -> None:
-        settings = CaseSensitiveConfigParser(interpolation=None)
+        # DuckStation repeats a key that has several values, which a strict parser rejects
+        settings = CaseSensitiveConfigParser(interpolation=None, strict=False)
         settings_path = self.config_dir / 'settings.ini'
         if settings_path.exists():
             settings.read(settings_path)
@@ -437,8 +439,9 @@ class Duckstation(Emulator):
             settings.set('UI', 'UnofficialBuildWarningConfirmed', 'true')
 
         settings_path.parent.mkdir(parents=True, exist_ok=True)
-        with settings_path.open('w') as config_file:
-            settings.write(config_file)
+        content = StringIO()
+        settings.write(content)
+        settings_path.write_text(content.getvalue().replace('\n\t', '\n'))
 
     def _write_pads(self, settings: CaseSensitiveConfigParser, /) -> None:
         for player in range(1, 9):
@@ -499,12 +502,13 @@ class Duckstation(Emulator):
                 # GunCon ROM mapping: BTN_LEFT = Trigger | BTN_RIGHT = A | BTN_MIDDLE = B
                 settings.set(section, 'Type', 'GunCon')
                 settings.set(section, 'B', f'{pointer}/MiddleButton')
-                # Pedal key for button A
+                # Button A is the right button or the pedal key. DuckStation reads a repeated key as one more
+                # binding of the same input; configparser can't write a key twice, hence the newline
+                button_a = f'{pointer}/RightButton'
                 pedal_key = self.config.get_str(f'controllers.pedals{player}', _PEDAL_KEYS.get(player))
                 if pedal_key:
-                    settings.set(section, 'A', f'{pointer}/RightButton & Keyboard/{pedal_key.upper()}')
-                else:
-                    settings.set(section, 'A', f'{pointer}/RightButton')
+                    button_a += f'\nA = Keyboard/{pedal_key.upper()}'
+                settings.set(section, 'A', button_a)
 
             # Crosshairs - RGB colour code. Player 1 red; the others blue.
             settings.set(section, 'CrosshairScale', self.config.get('duckstation_crosshair', '0'))
