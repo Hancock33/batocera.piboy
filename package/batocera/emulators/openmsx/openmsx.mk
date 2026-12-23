@@ -71,7 +71,6 @@ endef
 
 define OPENMSX_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENMSX_PKGDIR)/*.keys
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/openmsx $(OPENMSX_PKGDIR)/settings.xml
 endef
 
 define OPENMSX_POST_INSTALL_CLEANUP

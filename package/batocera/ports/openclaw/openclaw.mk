@@ -18,7 +18,7 @@ define OPENCLAW_INSTALL_TARGET_CMDS
 	rm -f $(@D)/Build_Release/ASSETS.ZIP
 	cd $(@D)/Build_Release/ASSETS && zip -r ../ASSETS.ZIP *
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/game_assets/openclaw_zip $(@D)/Build_Release/ASSETS.ZIP
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/game_assets/openclaw $(@D)/Build_Release/clacon.ttf $(@D)/Build_Release/console02.tga $(@D)/Build_Release/MENU.xml $(@D)/Build_Release/SAVES.XML $(@D)/Build_Release/startup_commands.txt $(OPENCLAW_PKGDIR)/config.xml
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/game_assets/openclaw $(@D)/Build_Release/clacon.ttf $(@D)/Build_Release/console02.tga $(@D)/Build_Release/MENU.xml $(@D)/Build_Release/SAVES.XML $(@D)/Build_Release/startup_commands.txt
 	# evmap config
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENCLAW_PKGDIR)/openclaw.keys
 endef
