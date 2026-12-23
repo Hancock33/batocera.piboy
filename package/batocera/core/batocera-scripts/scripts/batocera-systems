@@ -2,8 +2,10 @@
 
 from __future__ import print_function
 
+from fnmatch import fnmatch
 from hashlib import md5
-from os.path import isfile
+from os import listdir
+from os.path import isdir, isfile
 from collections import OrderedDict
 import sys
 import zipfile
@@ -1297,6 +1299,17 @@ systems = {
         { "md5": "a330779c42ad7d0c4ac6ef9e92788ec6", "zippedFile": "orica/basic11b.rom", "file": "bios/oric1.zip" }
     ] },
 
+    # https://github.com/WizzardSK/eka2l1-libretro
+    "ngage": { "name": "N-Gage", "emulator": "libretro", "core": "eka2l1", "biosFiles": [
+        # any firmware will do, or a phone the core has already installed
+        { "md5": "", "file": "bios/eka2l1/firmware/*.{vpl,rom}", "anyOf": [
+            "bios/eka2l1/devices.yml",
+            "bios/eka2l1/firmware/*.vpl",
+            "bios/eka2l1/firmware/*.rom",
+            "bios/eka2l1/firmware/*.fpsx"
+        ] }
+    ] },
+
     # PC-6001 (Japan)
     "pc60": { "name": "NEC PC-6000", "biosFiles": [
         { "md5": "2a13a60acf99a659144655b6c9e39b92", "zippedFile": "basicrom.60", "file": "bios/pc6001.zip" },
@@ -1685,6 +1698,17 @@ systems = {
         { "md5": "da6cebe6b22a91a34a67074adbbec3a3", "file": "bios/umc6650.zip" }
     ] },
 
+    # https://github.com/WizzardSK/eka2l1-libretro
+    "symbian": { "name": "Symbian", "emulator": "libretro", "core": "eka2l1", "biosFiles": [
+        # any firmware will do, or a phone the core has already installed
+        { "md5": "", "file": "bios/eka2l1/firmware/*.{vpl,rom}", "anyOf": [
+            "bios/eka2l1/devices.yml",
+            "bios/eka2l1/firmware/*.vpl",
+            "bios/eka2l1/firmware/*.rom",
+            "bios/eka2l1/firmware/*.fpsx"
+        ] }
+    ] },
+
     "systemsp": { "name": "Sega System SP", "biosFiles": [
         { "md5": "e10c53c2f8b90bab96ead2d368858623", "file": "bios/dc/dc_boot.bin", "emulator": "libretro" },
         { "md5": [ "eb4099aeb42ef089cfe94f8fe95e51f6", "526eda1e2a7920c92c88178789d71d84" ], "file": "bios/dc/naomi.zip", "emulator": "libretro" },
@@ -1943,6 +1967,16 @@ def md5Matches(computed, expected):
         expectedList = [expected]
     return computed in expectedList
 
+def anyFileExists(prefix, patterns):
+    # patterns may use wildcards in the file name, which is matched case-insensitively
+    for pattern in patterns:
+        folder, name = (prefix + "/" + pattern).rsplit("/", 1)
+        if isdir(folder):
+            for found in listdir(folder):
+                if fnmatch(found.lower(), name.lower()) and isfile(folder + "/" + found):
+                    return True
+    return False
+
 def checkInsideZip(container, fileName, md5sums):
     # Check inside Zip files. md5sums may be a single md5 string or a list of them.
     if not isinstance(md5sums, list):
@@ -2036,6 +2070,8 @@ def checkBios(systems, prefix, filterROMs):
                 for file in systems[system]["biosFiles"]:
                     if coreExists(file, emuDict) or not filterROMs:
                         filepath = prefix + "/" + file["file"]
+                        if "anyOf" in file and anyFileExists(prefix, file["anyOf"]):
+                            continue
                         if isfile(filepath):
                             if "zippedFile" not in file:
                                 md5 = md5sum(filepath)

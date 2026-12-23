@@ -1,0 +1,24 @@
+diff --git a/src/emu/package/src/sis_script_interpreter.cpp b/src/emu/package/src/sis_script_interpreter.cpp
+index 1d3bae1..57872e3 100644
+--- a/src/emu/package/src/sis_script_interpreter.cpp
++++ b/src/emu/package/src/sis_script_interpreter.cpp
+@@ -111,8 +111,17 @@ namespace eka2l1 {
+                 LOG_ERROR(PACKAGE, "Can not intialize inflate stream");
+             }
+ 
+-            flate::inflate_data(&stream, compressed.compressed_data.data(),
+-                compressed.uncompressed_data.data(), static_cast<std::uint32_t>(us));
++            // Not inflate_data: it tells zlib the output has CHUNK_MAX_INFLATED_SIZE
++            // bytes of room. This buffer only has the declared size, and zlib may use
++            // all of the room it is told about.
++            stream.next_in = compressed.compressed_data.data();
++            stream.avail_in = static_cast<uInt>(us);
++            stream.next_out = compressed.uncompressed_data.data();
++            stream.avail_out = static_cast<uInt>(compressed.uncompressed_data.size());
++
++            if (inflate(&stream, Z_FINISH) != Z_STREAM_END) {
++                LOG_ERROR(PACKAGE, "Can not inflate a text file of the package");
++            }
+ 
+             inflateEnd(&stream);
+ 

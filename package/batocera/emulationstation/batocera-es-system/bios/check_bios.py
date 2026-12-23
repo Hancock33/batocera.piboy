@@ -32,6 +32,7 @@ import sys
 import tempfile
 import zipfile
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from fnmatch import fnmatch
 from pathlib import Path
 
 DEFAULT_SYSTEMS = Path(__file__).parent / 'package/batocera/core/batocera-scripts/scripts/batocera-systems'
@@ -153,8 +154,18 @@ class Checker:
         relative = file[len('bios/'):] if file.startswith('bios/') else file
         return self.bios_dir / relative
 
+    def any_file(self, pattern: str) -> bool:
+        # wildcards are allowed in the file name, which is matched case-insensitively
+        path = self.resolve(pattern)
+        return path.parent.is_dir() and any(
+            fnmatch(p.name.lower(), path.name.lower()) and p.is_file() for p in path.parent.iterdir()
+        )
+
     def check(self, entry: dict) -> tuple[str, str | None]:
         """Return (status, actual md5 when it didn't match)."""
+        if 'anyOf' in entry:
+            return (OK if any(map(self.any_file, entry['anyOf'])) else MISSING), None
+
         path = self.resolve(entry['file'])
         if not path.is_file():
             return MISSING, None
