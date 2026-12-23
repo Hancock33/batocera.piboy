@@ -110,6 +110,7 @@ ALLLINUXFIRMWARES_REMOVE_DIRS += \
 	$(@D)/ath12k \
 	$(@D)/c*.bin \
 	$(@D)/cis \
+	$(@D)/dell \
 	$(@D)/dsp56k \
 	$(@D)/HP \
 	$(@D)/i915 \
@@ -187,6 +188,19 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		rm -f $(TARGET_DIR)/lib/firmware/lt9611uxc_fw.bin; \
 	fi
 
+	# Logic for X86_64: Prune firmware whose driver is not built
+	# (Intel sensor hub, AMD NPU, Morse Micro wifi, Neterion 10GbE, RTL8922D)
+	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY)" = "y" ]; then \
+		rm -rf $(TARGET_DIR)/lib/firmware/dell/ish; \
+		rm -rf $(TARGET_DIR)/lib/firmware/HP/ish; \
+		rm -rf $(TARGET_DIR)/lib/firmware/intel/ish; \
+		rm -rf $(TARGET_DIR)/lib/firmware/LENOVO/ish; \
+		rm -rf $(TARGET_DIR)/lib/firmware/amdnpu; \
+		rm -rf $(TARGET_DIR)/lib/firmware/morsemicro; \
+		rm -rf $(TARGET_DIR)/lib/firmware/vxge; \
+		rm -f $(TARGET_DIR)/lib/firmware/rtw89/rtw8922d*; \
+	fi
+
 	# Logic for ARM SM8250: Keep only necessary firmware folders
 	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_SM8250)" = "y" ]; then \
 		find $(TARGET_DIR)/lib/firmware/qcom -maxdepth 1 -mindepth 1 -type d \
@@ -202,7 +216,8 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 	fi
 
 	# Logic for BCM2711: Prune firmware that no module of the rpi4 kernel can load
-	# (laptop audio amps, Intel sensor hub, access point wifi, MediaTek SoCs, RTL8922D)
+	# (laptop audio amps, Intel sensor hub, access point wifi, MediaTek SoCs,
+	# Morse Micro wifi, Neterion 10GbE, RTL8922D)
 	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_BCM2711)" = "y" ]; then \
 		rm -rf $(TARGET_DIR)/lib/firmware/cirrus; \
 		rm -rf $(TARGET_DIR)/lib/firmware/dell; \
@@ -211,6 +226,8 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/mt798*; \
 		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/mt81*; \
 		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/sof*; \
+		rm -rf $(TARGET_DIR)/lib/firmware/morsemicro; \
+		rm -rf $(TARGET_DIR)/lib/firmware/vxge; \
 		rm -f $(TARGET_DIR)/lib/firmware/rtw89/rtw8922d*; \
 	fi
 
