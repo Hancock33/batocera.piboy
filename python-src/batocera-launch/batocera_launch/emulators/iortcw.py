@@ -20,13 +20,88 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+# Keyboard, mouse and the settings that differ from the game's own defaults
+_DEFAULT_CONFIG: Final = r"""
+unbindall
+bind TAB "+scores"
+bind ENTER "+activate"
+bind ESCAPE "togglemenu"
+bind SPACE "+moveup"
+bind ' "+useitem"
+bind , "itemprev"
+bind - "zoomout"
+bind . "itemnext"
+bind 0 "weaponbank 10"
+bind 1 "weaponbank 1"
+bind 2 "weaponbank 2"
+bind 3 "weaponbank 3"
+bind 4 "weaponbank 4"
+bind 5 "weaponbank 5"
+bind 6 "weaponbank 6"
+bind 7 "weaponbank 7"
+bind 8 "weaponbank 8"
+bind 9 "weaponbank 9"
+bind = "zoomin"
+bind [ "weapnext"
+bind \ "+mlook"
+bind ] "weapprev"
+bind ` "toggleconsole"
+bind a "+moveleft"
+bind b "+zoom"
+bind c "+movedown"
+bind d "+moveright"
+bind e "+leanright"
+bind f "+activate"
+bind g "+kick"
+bind n "notebook"
+bind q "+leanleft"
+bind r "+reload"
+bind s "+back"
+bind w "+forward"
+bind x "+kick"
+bind z "weapalt"
+bind ~ "toggleconsole"
+bind CAPSLOCK "+speed"
+bind PAUSE "pause"
+bind UPARROW "+forward"
+bind DOWNARROW "+back"
+bind LEFTARROW "+left"
+bind RIGHTARROW "+right"
+bind ALT "+strafe"
+bind CTRL "+attack"
+bind SHIFT "+sprint"
+bind DEL "+lookdown"
+bind PGDN "+lookup"
+bind END "centerview"
+bind F4 "+scores"
+bind F5 "savegame quicksave"
+bind F9 "loadgame quicksave"
+bind F11 "screenshot"
+bind MOUSE1 "+attack"
+bind MOUSE2 "+moveup"
+bind MOUSE3 "weapalt"
+bind MWHEELDOWN "weapnext"
+bind MWHEELUP "weapprev"
+seta com_recommendedSet "1"
+seta r_texturebits "32"
+seta r_colorbits "32"
+seta r_depthbits "24"
+seta r_dynamiclight "0"
+seta r_textureMode "GL_LINEAR_MIPMAP_NEAREST"
+seta s_musicvolume "0.8"
+seta cg_brassTime "2500"
+seta ui_WolfFirstRun "1"
+seta g_gameskill "1"
+seta r_primitives "0"
+""".lstrip()
 
 
 @cached_dataclass
@@ -107,19 +182,14 @@ class IORTCW(Emulator):
         )
 
     def _update_config_file(self, options_to_set: dict[str, str], /) -> None:
-        if self.config_file.is_file():
-            lines = self.config_file.read_text(encoding='utf-8').splitlines(keepends=True)
+        config = self.config_file.read_text(encoding='utf-8') if self.config_file.is_file() else _DEFAULT_CONFIG
+        lines = config.splitlines(keepends=True)
 
-            for key, value in options_to_set.items():
-                option_line = f'{key} "{value}"\n'
-                if any(key in line for line in lines):
-                    lines = [option_line if key in line else line for line in lines]
-                else:
-                    lines.append(option_line)
+        for key, value in options_to_set.items():
+            option_line = f'{key} "{value}"\n'
+            if any(key in line for line in lines):
+                lines = [option_line if key in line else line for line in lines]
+            else:
+                lines.append(option_line)
 
-            self.config_file.write_text(''.join(lines), encoding='utf-8')
-        else:
-            self.config_file.write_text(
-                ''.join(f'{key} "{value}"\n' for key, value in options_to_set.items()),
-                encoding='utf-8',
-            )
+        self.config_file.write_text(''.join(lines), encoding='utf-8')

@@ -69,8 +69,6 @@ define IORTCW_BUILD_CMDS
 	$(MAKE) $(TARGET_CONFIGURE_OPTS) $(IORTCW_BUILD_ARGS) -C $(@D)/MP
 endef
 
-IORTCW_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/rtcw/main
-
 define IORTCW_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/rtcw
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/rtcw/main
@@ -86,16 +84,10 @@ define IORTCW_INSTALL_TARGET_CMDS
 		$(INSTALL) -D $(@D)/MP/build/release-linux-$(IORTCW_ARCH)/renderer_mp*.so		$(TARGET_DIR)/usr/bin/rtcw/;)
 endef
 
-# required to have fullscreen at 1st start
-define IORTCW_CONFIG_FILE
-	$(INSTALL) -D -m 0644 -t $(IORTCW_CONF_INIT) $(IORTCW_PKGDIR)/wolfconfig.cfg
-endef
-
 define IORTCW_EVMAPY
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(IORTCW_PKGDIR)/rtcw.keys
 endef
 
-IORTCW_POST_INSTALL_TARGET_HOOKS += IORTCW_CONFIG_FILE
 IORTCW_POST_INSTALL_TARGET_HOOKS += IORTCW_EVMAPY
 
 $(eval $(generic-package))
