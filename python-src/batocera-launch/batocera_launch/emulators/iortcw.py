@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 # Controls and the settings that differ from the game's own defaults
-_DEFAULT_CONFIG: Final = r"""
+_DEFAULT_CONFIG: Final[str] = r"""
 unbindall
 bind TAB "+scores"
 bind ENTER "+activate"
