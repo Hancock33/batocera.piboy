@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 23, 2026
-LIBRETRO_PRBOOM_VERSION = a120dc0b7510bae50e3dd73c9cbf6d76c2931b86
+LIBRETRO_PRBOOM_VERSION = 2a900f2e2eaf00347eff354d4b953d353473dd28
 LIBRETRO_PRBOOM_SITE = $(call github,libretro,libretro-prboom,$(LIBRETRO_PRBOOM_VERSION))
 LIBRETRO_PRBOOM_LICENSE = GPL-2.0
 LIBRETRO_PRBOOM_EMULATOR_INFO = prboom.libretro.core.yml

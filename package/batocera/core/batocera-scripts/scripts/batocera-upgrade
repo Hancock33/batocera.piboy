@@ -22,6 +22,7 @@ do_clean() {
     # delete the default target locations if G_PRESERVE_UPGRADE_FILES is empty
     [ -n "${G_PRESERVE_UPGRADE_FILES}" ] && return 0
     rm -f "/userdata/system/upgrade/boot.tar.xz"
+    rm -f "/userdata/system/upgrade/boot.tar.xz.sha256"
     rm -f "/userdata/system/upgrade/boot.tar.xz.md5"
     if test $# -eq 1; then
         [ "$1" = "0" ] && echo "Finally syncing of disk ...>>>100"
@@ -78,6 +79,23 @@ check_freespace() {
     return 0
 }
 
+# Get the checksum file (optional), sha256 if the server has it, else md5
+download_checksum() {
+    local URL="$1"
+    local SUM=
+
+    # one left by an earlier download would not match the new file
+    rm -f "${G_LOCAL_FILE}.sha256" "${G_LOCAL_FILE}.md5"
+    for SUM in sha256:64 md5:32; do
+        local FILE="${G_LOCAL_FILE}.${SUM%:*}"
+        curl -A "batocera-upgrade.${SUM%:*}" -sfL "${URL}.${SUM%:*}" -o "${FILE}"
+        # some servers answer a missing file with a web page instead of an error
+        grep -qE "^[0-9a-fA-F]{${SUM#*:}}([[:space:]]|$)" "${FILE}" 2>/dev/null && return 0
+        rm -f "${FILE}"
+    done
+    return 0
+}
+
 download_upgrades() {
     local URL="${2}/boot.tar.xz"
     local SIZE=$3
@@ -86,10 +104,10 @@ download_upgrades() {
     test -z "${PARENT_DIR}"  && return 1
     mkdir -p "${PARENT_DIR}" || return 1
 
+    download_checksum "${URL}"
+
     if test "$1" = 0
     then
-    #get md5sum file (optional)
-    curl -A "batocera-upgrade.md5" -sfL "${URL}.md5" -o "${G_LOCAL_FILE}.md5"
     touch "${G_LOCAL_FILE}"
     # use real size as download info, factor 105 for real filesize instead of estimated filespace
     do_badgeines $((SIZE * 100 / 105 )) &
@@ -97,26 +115,34 @@ download_upgrades() {
     curl -A "batocera-upgrade" -sfL "${URL}" -o "${G_LOCAL_FILE}" || return 1
     return 0
     else
-    curl -A "batocera-upgrade.md5" -sfL "${URL}.md5" -o "${G_LOCAL_FILE}.md5"
     curl -A "batocera-upgrade" -fL "${URL}" -o "${G_LOCAL_FILE}" || return 1
     return 0
     fi
 }
 
 validate_checksum() {
-    if test -e "${G_LOCAL_FILE}.md5"; then
-        upgmsg "Calculating md5 checksum ..."
-        DISTMD5=$(cat "${G_LOCAL_FILE}.md5")
-        CURRMD5=$(md5sum "${G_LOCAL_FILE}" | sed -e s+' .*$'++)
-        if test "${DISTMD5}" = "${CURRMD5}"; then
-            upgmsg "Checksum validated ..." 2
-        else
-            upgmsg "Checksum error ..." 5
-            G_PRESERVE_UPGRADE_FILES=
-            return 1
-        fi
+    local TYPE=
+    local DISTSUM=
+    local CURRSUM=
+
+    if test -e "${G_LOCAL_FILE}.sha256"; then
+        TYPE=sha256
+    elif test -e "${G_LOCAL_FILE}.md5"; then
+        TYPE=md5
     else
-        upgmsg "Missing md5 file - proceed ..." 3
+        upgmsg "WARNING: no checksum file, upgrade not verified - proceed ..." 3
+        return 0
+    fi
+
+    upgmsg "Calculating ${TYPE} checksum ..."
+    DISTSUM=$(awk 'NR == 1 { print tolower($1) }' "${G_LOCAL_FILE}.${TYPE}")
+    CURRSUM=$("${TYPE}sum" < "${G_LOCAL_FILE}" | cut -d ' ' -f 1)
+    if test -n "${CURRSUM}" && test "${DISTSUM}" = "${CURRSUM}"; then
+        upgmsg "Checksum validated ..." 2
+    else
+        upgmsg "Checksum error ..." 5
+        G_PRESERVE_UPGRADE_FILES=
+        return 1
     fi
     return 0
 }

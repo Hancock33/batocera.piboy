@@ -3,8 +3,8 @@
 # pironman5
 #
 ################################################################################
-# Version: Commits on Dec 22, 2026
-PIRONMAN5_VERSION = v1.4.2
+# Version: Commits on Dec 23, 2026
+PIRONMAN5_VERSION = v1.4.3
 PIRONMAN5_SITE = $(call github,sunfounder,pironman5,$(PIRONMAN5_VERSION))
 PIRONMAN5_LICENSE = GPL-2.0
 PIRONMAN5_LICENSE_FILES = LICENSE

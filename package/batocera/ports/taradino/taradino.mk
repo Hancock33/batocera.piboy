@@ -3,8 +3,8 @@
 # taradino
 #
 ################################################################################
-# Version: Commits on Dec 22, 2026
-TARADINO_VERSION = 170e7b99a5a2cb1175fe03e27580eba57a84ffc8
+# Version: Commits on Dec 23, 2026
+TARADINO_VERSION = 208742462b166f102a92fdf91fbbdbbfbfaf76a7
 TARADINO_SITE = $(call github,fabiangreffrath,taradino,$(TARADINO_VERSION))
 TARADINO_LICENSE = GPL-2.0
 TARADINO_LICENSE_FILES = README.md
