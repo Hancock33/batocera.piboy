@@ -23,6 +23,7 @@ from __future__ import annotations
 import collections
 import re
 import shlex
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
@@ -162,10 +163,12 @@ _MUSIC_AUTOLOAD_SECTIONS: Final = ('[doom.id.doom1.Autoload]', '[doom.id.doom2.c
 _MUSIC_EXTENSIONS: Final = ('mp3', 'ogg', 'flac')
 
 
+@dataclass(slots=True)
 class IniFileEditor:
-    def __init__(self, path: Path) -> None:
-        self.path = path
-        self.sections: dict[str, list[str]] = collections.defaultdict(list)
+    path: Path
+    sections: dict[str, list[str]] = field(default_factory=lambda: collections.defaultdict(list))
+
+    def __post_init__(self) -> None:
         if self.path.exists():
             self._parse()
 
