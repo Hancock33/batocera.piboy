@@ -36,6 +36,8 @@ ln -sfn "/userdata/cheats" "${TARGET_DIR}/usr/share/batocera/datainit/cheats/cus
 
 # make sure service scripts are executable
 chmod 775 "${INITD}"/*
+# pm-utils skips hooks that are not executable
+chmod 755 "${TARGET_DIR}"/etc/pm/sleep.d/*
 chmod 644 "${TARGET_DIR}"/usr/share/libretro/info/*.info
 
 # init scripts we don't want:

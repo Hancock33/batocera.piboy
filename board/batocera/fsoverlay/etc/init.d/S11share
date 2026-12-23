@@ -147,6 +147,7 @@ mountDevicesOrNetwork() {
         do
             XWAIT=4 # N seconds between each try
             XTRY=$((MAXTRY / XWAIT)) # X tries and give up
+            [ "${XTRY}" -lt 1 ] && XTRY=1 # always try once, even with a short sharewait
 
             while [ "${XTRY}" -gt 0 ]
             do
@@ -279,17 +280,20 @@ prepareLUKS() {
     do
         # Wait for network to be up, in case any of our LUKS devices are
         # bound to a networked tang server via clevis for Network-Based
-        # Disk Encryption (NBDE)
-        for waitnet in waitnet_tries
-        do
-            if [ -n "$(ip route)" ]
-            then
-                break
-            fi
-            echo "Waiting for network..."
-            sleep 1
-        done
-        unset waitnet_tries
+        # Disk Encryption (NBDE). Only wait once, whatever the number of devices
+        if clevis luks list -d "${dev}" 2>/dev/null | grep -q tang
+        then
+            for waitnet in ${waitnet_tries}
+            do
+                if [ -n "$(ip route)" ]
+                then
+                    break
+                fi
+                echo "Waiting for network..."
+                sleep 1
+            done
+            waitnet_tries=
+        fi
         # Try to unlock the device automatically via TPM2 or tang, per
         # the volume's bound policies
         if ! clevis luks unlock -d "${dev}"
@@ -407,7 +411,7 @@ then
     then
         # compress-force used here to have the zstd-compressor check the total file size instead of btrfs before committing to compressing
         # btrfs's algorithm can be inaccurate when compared with zstd-compressor
-        mount -o remount,compress-force=zstd,autodefrag /userdata || exit 1
+        mount -o remount,compress-force=zstd,autodefrag /userdata || echo "unable to enable the compression on /userdata" >&2
     fi
 fi
 

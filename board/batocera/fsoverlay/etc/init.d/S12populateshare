@@ -112,7 +112,7 @@ for FILE in music bios extractions kodi library saves screenshots recordings spl
             bios/commanderx16
 do
     # Skip updating specific files
-    if [ "$FILE" = "system/configs/emulationstation/es_settings.cfg" ] || [ "$FILE" = "system/batocera.conf" ] || [ "$FILE" = "system/.kodi/userdata/guisettings.xml" ]; then
+    if [ "$FILE" = "system/configs/emulationstation/es_settings.cfg" ] || [ "$FILE" = "system/batocera.conf" ]; then
         # Check if the file doesn't exist, then create it
         if [ ! -e "${OUT}/${FILE}" ]; then
             mkdir -p "$(dirname "${OUT}/${FILE}")"
@@ -124,6 +124,11 @@ do
         if [ -e "${IN}/${FILE}" ] && { [ ! -e "${OUT}/${FILE}" ] || [ "${IN}/${FILE}" -nt "${OUT}/${FILE}" ]; }; then
             mkdir -p "$(dirname "${OUT}/${FILE}")"
             echo "Updating $OUT/$FILE"
+            # keep the user's kodi settings: cp -u only replaces older files
+            GUISETTINGS="system/.kodi/userdata/guisettings.xml"
+            if [ "$FILE" = "system/.kodi" ] && [ -e "${OUT}/${GUISETTINGS}" ]; then
+                touch -r "${IN}/${GUISETTINGS}" "${OUT}/${GUISETTINGS}"
+            fi
             cp -rfu --preserve=timestamps "${IN}/${FILE}" "$(dirname "${OUT}/${FILE}")"/
         fi
     fi

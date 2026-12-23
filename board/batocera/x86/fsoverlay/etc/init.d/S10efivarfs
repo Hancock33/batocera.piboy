@@ -10,7 +10,7 @@ case "$1" in
     ;;
   stop)
     printf "Stopping efivarfs: "
-    if findmnt --target /sys/firmware/efi/efivars > /dev/null; then
+    if findmnt --mountpoint /sys/firmware/efi/efivars > /dev/null; then
         umount /sys/firmware/efi/efivars
     fi
     echo "OK"

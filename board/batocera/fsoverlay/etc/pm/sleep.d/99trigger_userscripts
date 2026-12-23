@@ -6,15 +6,15 @@ SCRIPTS_BASE_PATH=/userdata/system/configs/emulationstation/scripts
 case "$1" in
     suspend)
         if [[ -d "$SCRIPTS_BASE_PATH/suspend" ]]; then
-            for script in $SCRIPTS_BASE_PATH/suspend/*; do
-                [[ -x "$script" ]] && /bin/bash $script;
+            for script in "$SCRIPTS_BASE_PATH"/suspend/*; do
+                [[ -x "$script" ]] && "$script"
             done
         fi
     ;;
     resume|thaw)
         if [[ -d "$SCRIPTS_BASE_PATH/resume" ]]; then
-            for script in $SCRIPTS_BASE_PATH/resume/*; do
-                [[ -x "$script" ]] && /bin/bash $script;
+            for script in "$SCRIPTS_BASE_PATH"/resume/*; do
+                [[ -x "$script" ]] && "$script"
             done
         fi
     ;;
