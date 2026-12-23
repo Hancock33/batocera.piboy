@@ -301,9 +301,6 @@ class PPSSPP(Emulator):
         # Skip Buffer Effects
         ini_config.set('Graphics', 'SkipBufferEffects', str(self.config.get_bool('skip_buffer_effects', False)))
 
-        # Disable Culling
-        ini_config.set('Graphics', 'DisableRangeCulling', str(self.config.get_bool('disable_culling', False)))
-
         # Skip GPU Readbacks
         ini_config.set('Graphics', 'SkipGPUReadbackMode', self.config.get_str('skip_gpu_readbacks', '0'))
 

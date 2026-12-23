@@ -72,13 +72,6 @@ custom_features:
     choices:
       Buffered rendering: false
       Skip buffer effects: true
-  disable_culling:
-    submenu: SPEED HACKS
-    prompt: DISABLE CULLING
-    description: The PSP will cull triangles that are outside a 4096x4096 clipping box, and also triangles crossing the Z=1 plane if clipping is enabled.
-    choices:
-      'Off': 0
-      'On': 1
   skip_gpu_readbacks:
     submenu: SPEED HACKS
     prompt: SKIP GPU READBACKS
