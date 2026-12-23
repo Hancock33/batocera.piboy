@@ -49,13 +49,6 @@ custom_features:
       HQ2X: hq2x
       HQ3X: hq3x
       HQ4X: hq4x
-  switchres:
-    group: ADVANCED OPTIONS
-    prompt: CRT SWITCHRES
-    description: Allows the use of switchres profiles if present.
-    choices:
-      "Off": 0
-      "On": 1
   multiscreens:
     group: ADVANCED OPTIONS
     prompt: MULTISCREENS
