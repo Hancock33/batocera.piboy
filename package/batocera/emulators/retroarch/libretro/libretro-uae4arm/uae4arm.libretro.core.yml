@@ -72,27 +72,18 @@ file_extensions:
   - uae
   - ipf
   - dms
-  - dmz
   - adz
   - lha
   - hdf
   - exe
-  - m3u
   - zip
-  - raw
-  - scp
 systems:
   - amiga1200
   - amiga500
   - name: amigacd32
     file_extensions: &amigacd32
-      - bin
       - cue
       - iso
-      - chd
       - ccd
   - name: amigacdtv
-    file_extensions:
-      values: *amigacd32
-      add:
-        - m3u
+    file_extensions: *amigacd32
