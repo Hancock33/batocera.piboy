@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
@@ -40,6 +41,41 @@ class Srb2(Emulator):
             start = controller.inputs.get('start')
             if controller.player_number == 1 and start is not None and start.type == 'button':
                 args += ['+setcontrol', 'systemmenu', f'joy{int(start.id) + 1}']
+
+            buttons = tuple(
+                input.id if (input := controller.inputs.get(name)) is not None and input.type == 'button' else None
+                for name in ('y', 'x')
+            )
+            args += self._spin_args(controller.player_number, buttons)
+
+        return args
+
+    @staticmethod
+    def _spin_args(player: int, buttons: tuple[str | None, ...], /) -> list[str]:
+        # Pads number the left and top face buttons in either order. Spin belongs on the left one
+        # and custom2 on the top one, but leave them alone once the player has changed them
+        if buttons not in (('2', '3'), ('3', '2')):
+            return []
+
+        command, prefix = ('setcontrol', 'joy') if player == 1 else ('setcontrol2', 'sec_joy')
+        config = _CONFIG.read_text(encoding='utf-8', errors='replace').lower() if _CONFIG.exists() else ''
+        keys = {'spin': ['lshift'], 'custom2': ['x']} if player == 1 else {'spin': [], 'custom2': []}
+        current = {'spin': [f'{prefix}3'], 'custom2': [f'{prefix}4']}
+
+        for control in keys:
+            if match := re.search(rf'^{command} "{control}" (.*)$', config, re.MULTILINE):
+                names = [name for name in re.findall(r'"([^"]*)"', match[1]) if name != 'key0']
+                keys[control] = [name for name in names if not name.startswith(prefix)]
+                current[control] = [name for name in names if name.startswith(prefix)]
+
+        if sorted(current.values()) != [[f'{prefix}3'], [f'{prefix}4']] or any(
+            name.startswith(('+', '-')) for names in keys.values() for name in names
+        ):
+            return []
+
+        args: list[str] = []
+        for control, button in zip(keys, buttons, strict=True):
+            args += [f'+{command}', control, *keys[control], f'{prefix}{int(button or 0) + 1}']
 
         return args
 
