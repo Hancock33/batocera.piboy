@@ -399,7 +399,7 @@ class Duckstation(Emulator):
         settings.set('InputSources', 'SDLControllerEnhancedMode', 'false')
         settings.set('InputSources', 'Evdev', 'false')
         settings.set('InputSources', 'XInput', 'false')
-        settings.set('InputSources', 'RawInput', 'false')
+        settings.set('InputSources', 'RawInput', 'true' if self.config.use_guns and self.guns else 'false')
 
         ## [MemoryCards]
         settings.set('MemoryCards', 'Directory', '../../../saves/duckstation/memcards')

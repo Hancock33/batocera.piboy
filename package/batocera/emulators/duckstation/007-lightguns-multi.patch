@@ -1,0 +1,568 @@
+diff --git a/src/duckstation-qt/qthost.cpp b/src/duckstation-qt/qthost.cpp
+index b427732..a17d333 100644
+--- a/src/duckstation-qt/qthost.cpp
++++ b/src/duckstation-qt/qthost.cpp
+@@ -1285,6 +1285,12 @@ void CoreThread::onRenderWindowMouseButtonEvent(int button, bool pressed)
+ {
+   DebugAssert(isCurrentThread());
+ 
++#ifdef __linux__
++  // Every gun also clicks the system pointer, which would fire the first gun.
++  if (InputManager::IsUsingRawInput())
++    return;
++#endif
++
+   InputManager::InvokeEvents(InputManager::MakePointerButtonKey(0, button), static_cast<float>(pressed),
+                              GenericInputBinding::Unknown);
+ }
+diff --git a/src/util/CMakeLists.txt b/src/util/CMakeLists.txt
+index c27d143..7bbf184 100644
+--- a/src/util/CMakeLists.txt
++++ b/src/util/CMakeLists.txt
+@@ -120,6 +120,8 @@ target_link_libraries(util PRIVATE CURL::libcurl SDL3::Headers ZLIB::ZLIB zstd::
+ 
+ if(LINUX)
+   target_sources(util PRIVATE
++    linux_gun_input_source.cpp
++    linux_gun_input_source.h
+     x11_tools.cpp
+     x11_tools.h
+   )
+diff --git a/src/util/input_manager.cpp b/src/util/input_manager.cpp
+index d5ed551..ddfa6be 100644
+--- a/src/util/input_manager.cpp
++++ b/src/util/input_manager.cpp
+@@ -298,12 +298,14 @@ struct State
+   Timer::Value macro_recording_start_time = 0;
+   double macro_recording_frame_rate = 0.0;
+ 
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__linux__)
+   // Only written on the core thread, but read from any thread. It only bounds loops over fixed-size arrays and doesn't
+   // publish any other data, so relaxed ordering is enough.
+   std::atomic<u32> pointer_count{0};
+   std::atomic_bool raw_input_enabled{false};
++#endif
+ 
++#ifdef _WIN32
+   // Device notification handle for Windows.
+   std::atomic_bool device_notification_reload_pending{false};
+   HCMNOTIFICATION device_notification_handle = nullptr;
+@@ -874,6 +876,8 @@ static std::array<const char*, static_cast<size_t>(InputSourceType::Count)> s_in
+   "DInput",
+   "XInput",
+   "RawInput",
++#elif defined(__linux__)
++  "RawInput",
+ #endif
+   "SDL",
+ }};
+@@ -1544,7 +1548,7 @@ void InputManager::GenerateRelativeMouseEvents()
+   // Threading: Called in PollSources() on core thread.
+   const bool system_running = System::IsRunning();
+ 
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__linux__)
+   const u32 pointer_count = s_state.pointer_count.load(std::memory_order_relaxed);
+ #else
+   constexpr u32 pointer_count = 1;
+@@ -1590,7 +1594,7 @@ void InputManager::GenerateRelativeMouseEvents()
+ bool InputManager::UpdatePointerCount()
+ {
+   // Threading: Called in ReloadSources() and ReloadDevices() on core thread.
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__linux__)
+   InputSource* ris = s_state.input_sources[static_cast<size_t>(InputSourceType::RawInput)].get();
+   if (!ris)
+   {
+@@ -1613,7 +1617,7 @@ bool InputManager::UpdatePointerCount()
+ 
+ u32 InputManager::GetPointerCount()
+ {
+-#ifdef _WIN32
++#if defined(_WIN32) || defined(__linux__)
+   // Threading: Called by any thread.
+   return s_state.pointer_count.load(std::memory_order_relaxed);
+ #else
+@@ -1635,6 +1639,12 @@ void InputManager::UpdatePointerAbsolutePosition(u32 index, float x, float y, bo
+   if (index >= MAX_POINTER_DEVICES || (s_state.relative_mouse_mode_active && !raw_input)) [[unlikely]]
+     return;
+ 
++#ifdef __linux__
++  // Every gun also moves the system pointer, which would drag the first gun along.
++  if (!raw_input && IsUsingRawInput())
++    return;
++#endif
++
+   DebugAssert(Host::IsOnCoreThread());
+ 
+   const float dx = x - s_state.host_pointer_positions[index][static_cast<u8>(InputPointerAxis::X)].exchange(
+@@ -1750,7 +1760,7 @@ bool InputManager::IsRelativeMouseModeActive()
+ bool InputManager::IsUsingRawInput()
+ {
+   // Threading: Called by any thread, uses atomics for synchronization.
+-#if defined(_WIN32)
++#if defined(_WIN32) || defined(__linux__)
+   return s_state.raw_input_enabled.load(std::memory_order_acquire);
+ #else
+   return false;
+@@ -3108,6 +3118,8 @@ void InputManager::CloseSources()
+ #ifdef _WIN32
+   s_state.raw_input_enabled.store(false, std::memory_order_release);
+   UnregisterDeviceNotificationHandle();
++#elif defined(__linux__)
++  s_state.raw_input_enabled.store(false, std::memory_order_release);
+ #endif
+ }
+ 
+@@ -3374,6 +3386,14 @@ void InputManager::ReloadSources(const SettingsInterface& sources_si, std::uniqu
+       static_cast<bool>(s_state.input_sources[static_cast<size_t>(InputSourceType::RawInput)]),
+       std::memory_order_release);
+   }
++#elif defined(__linux__)
++  if (UpdateInputSourceState(sources_si, settings_lock, InputSourceType::RawInput,
++                             &InputSource::CreateLinuxGunInputSource))
++  {
++    s_state.raw_input_enabled.store(
++      static_cast<bool>(s_state.input_sources[static_cast<size_t>(InputSourceType::RawInput)]),
++      std::memory_order_release);
++  }
+ #endif
+   UpdateInputSourceState(sources_si, settings_lock, InputSourceType::SDL, &InputSource::CreateSDLSource);
+ 
+diff --git a/src/util/input_manager.h b/src/util/input_manager.h
+index 0df94b0..d8d6812 100644
+--- a/src/util/input_manager.h
++++ b/src/util/input_manager.h
+@@ -153,6 +153,8 @@ enum class InputSourceType : u32
+   DInput,
+   XInput,
+   RawInput,
++#elif defined(__linux__)
++  RawInput,
+ #endif
+   SDL,
+   Count,
+diff --git a/src/util/input_source.h b/src/util/input_source.h
+index ead4af5..dd4ed16 100644
+--- a/src/util/input_source.h
++++ b/src/util/input_source.h
+@@ -114,6 +114,8 @@ public:
+   static std::unique_ptr<InputSource> CreateDInputSource();
+   static std::unique_ptr<InputSource> CreateXInputSource();
+   static std::unique_ptr<InputSource> CreateWin32RawInputSource();
++#elif defined(__linux__)
++  static std::unique_ptr<InputSource> CreateLinuxGunInputSource();
+ #endif
+   static std::unique_ptr<InputSource> CreateSDLSource();
+   static void CopySDLSourceSettings(SettingsInterface* dest_si, const SettingsInterface& src_si);
+diff --git a/src/util/linux_gun_input_source.cpp b/src/util/linux_gun_input_source.cpp
+new file mode 100644
+index 0000000..a705271
+--- /dev/null
++++ b/src/util/linux_gun_input_source.cpp
+@@ -0,0 +1,331 @@
++// Batocera: light guns on Linux, each one feeding its own pointer.
++//
++// The window system merges all guns into a single mouse, so they are read from evdev instead. The launcher sets
++// LIGHTGUN1, LIGHTGUN2... to the device nodes, in player order.
++
++#include "linux_gun_input_source.h"
++#include "input_manager_private.h"
++#include "window_info.h"
++
++#include "core/video_thread.h"
++
++#include "common/error.h"
++#include "common/log.h"
++
++#include "fmt/format.h"
++
++#include <algorithm>
++#include <cerrno>
++#include <cstdlib>
++#include <cstring>
++#include <fcntl.h>
++#include <linux/input.h>
++#include <sys/ioctl.h>
++#include <unistd.h>
++
++LOG_CHANNEL(InputManager);
++
++// In pointer button order: left, right, middle.
++static constexpr std::array<u32, InputManager::MAX_POINTER_BUTTONS> s_button_codes = {{BTN_LEFT, BTN_RIGHT, BTN_MIDDLE}};
++
++LinuxGunInputSource::LinuxGunInputSource() = default;
++
++LinuxGunInputSource::~LinuxGunInputSource() = default;
++
++bool LinuxGunInputSource::Initialize(const SettingsInterface& si, std::unique_lock<Threading::Mutex>& settings_lock)
++{
++  std::vector<Gun> guns;
++  bool any_opened = false;
++  for (u32 i = 0; i < InputManager::MAX_POINTER_DEVICES; i++)
++  {
++    const char* path = std::getenv(fmt::format("LIGHTGUN{}", i + 1).c_str());
++    if (!path || path[0] == '\0')
++      break;
++
++    Gun& gun = guns.emplace_back();
++    gun.name = fmt::format("Light Gun {}", i + 1);
++    gun.fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
++    if (gun.fd < 0)
++    {
++      ERROR_LOG("Failed to open light gun {} at {}: {}", i + 1, path, std::strerror(errno));
++      continue;
++    }
++
++    char name[256] = {};
++    if (ioctl(gun.fd, EVIOCGNAME(sizeof(name) - 1), name) >= 0 && name[0] != '\0')
++      gun.name = name;
++
++    ReadState(gun);
++    any_opened = true;
++    INFO_LOG("Light gun {} is '{}' at {}", i + 1, gun.name, path);
++  }
++
++  // Fails without any gun, which leaves the normal mouse in place.
++  if (!any_opened)
++    return false;
++
++  {
++    const auto lock = InputManager::GetSourcesWriteLock();
++    m_guns = std::move(guns);
++  }
++
++  // The guns replace the normal Mouse device added by InputManager.
++  InputManager::OnInputDeviceDisconnected(MakeGenericControllerDeviceKey(InputSourceType::Pointer, 0),
++                                          InputManager::GetPointerDeviceName(0));
++  for (u32 i = 0; i < static_cast<u32>(m_guns.size()); i++)
++  {
++    InputManager::OnInputDeviceConnected(MakeGenericControllerDeviceKey(InputSourceType::Pointer, i),
++                                         InputManager::GetPointerDeviceName(i), m_guns[i].name, std::nullopt);
++  }
++
++  return true;
++}
++
++void LinuxGunInputSource::UpdateSettings(const SettingsInterface& si, std::unique_lock<Threading::Mutex>& settings_lock)
++{
++}
++
++bool LinuxGunInputSource::ReloadDevices()
++{
++  // The device nodes are fixed when the emulator is launched.
++  return false;
++}
++
++void LinuxGunInputSource::Shutdown()
++{
++  std::vector<Gun> guns;
++  {
++    const auto lock = InputManager::GetSourcesWriteLock();
++    std::swap(guns, m_guns);
++  }
++
++  for (const Gun& gun : guns)
++  {
++    if (gun.fd >= 0)
++      close(gun.fd);
++  }
++}
++
++void LinuxGunInputSource::ReadState(Gun& gun)
++{
++  static constexpr u32 BITS_PER_LONG = sizeof(unsigned long) * 8;
++
++  for (u32 i = 0; i < static_cast<u32>(gun.axes.size()); i++)
++  {
++    input_absinfo info = {};
++    if (ioctl(gun.fd, EVIOCGABS(ABS_X + i), &info) < 0)
++      continue;
++
++    gun.axes[i].minimum = info.minimum;
++    gun.axes[i].maximum = info.maximum;
++    gun.axes[i].value = info.value;
++    gun.moved = true;
++  }
++
++  unsigned long keys[KEY_CNT / BITS_PER_LONG + 1] = {};
++  if (ioctl(gun.fd, EVIOCGKEY(sizeof(keys)), keys) >= 0)
++  {
++    gun.buttons = 0;
++    for (u32 i = 0; i < static_cast<u32>(s_button_codes.size()); i++)
++    {
++      if ((keys[s_button_codes[i] / BITS_PER_LONG] >> (s_button_codes[i] % BITS_PER_LONG)) & 1u)
++        gun.buttons |= (1u << i);
++    }
++  }
++}
++
++void LinuxGunInputSource::SendState(Gun& gun, u32 pointer_index)
++{
++  // Position first, so that a shot goes to where the gun is aimed.
++  if (gun.moved)
++  {
++    gun.moved = false;
++
++    const WindowInfo& wi = VideoThread::GetRenderWindowInfo();
++    const std::array<float, 2> size = {{static_cast<float>(wi.surface_width), static_cast<float>(wi.surface_height)}};
++    const auto [current_x, current_y] = InputManager::GetPointerAbsolutePosition(pointer_index);
++    std::array<float, 2> position = {{current_x, current_y}};
++    for (u32 i = 0; i < static_cast<u32>(gun.axes.size()); i++)
++    {
++      Axis& axis = gun.axes[i];
++      if (axis.maximum > axis.minimum)
++      {
++        position[i] = (static_cast<float>(axis.value - axis.minimum) / static_cast<float>(axis.maximum - axis.minimum)) *
++                      size[i];
++      }
++      else
++      {
++        position[i] = std::clamp(position[i] + static_cast<float>(axis.relative), 0.0f, size[i]);
++      }
++      axis.relative = 0;
++    }
++
++    InputManager::UpdatePointerAbsolutePosition(pointer_index, position[0], position[1], true);
++  }
++
++  const u32 changed_buttons = gun.buttons ^ gun.reported_buttons;
++  gun.reported_buttons = gun.buttons;
++  for (u32 i = 0; i < static_cast<u32>(s_button_codes.size()); i++)
++  {
++    if (changed_buttons & (1u << i))
++    {
++      InputManager::InvokeEvents(InputManager::MakePointerButtonKey(pointer_index, i),
++                                 (gun.reported_buttons & (1u << i)) ? 1.0f : 0.0f, GenericInputBinding::Unknown);
++    }
++  }
++}
++
++bool LinuxGunInputSource::PollEvents()
++{
++  for (u32 pointer_index = 0; pointer_index < static_cast<u32>(m_guns.size()); pointer_index++)
++  {
++    Gun& gun = m_guns[pointer_index];
++    while (gun.fd >= 0)
++    {
++      input_event events[64];
++      const ssize_t size = read(gun.fd, events, sizeof(events));
++      if (size < 0 && errno == EINTR)
++        continue;
++      if (size < 0 && errno == EAGAIN)
++        break;
++      if (size <= 0)
++      {
++        // Unplugged. Release the buttons, otherwise they stay held.
++        WARNING_LOG("Lost light gun {}", pointer_index + 1);
++        close(gun.fd);
++        gun.fd = -1;
++        gun.buttons = 0;
++        SendState(gun, pointer_index);
++        break;
++      }
++
++      const size_t count = static_cast<size_t>(size) / sizeof(input_event);
++      for (size_t i = 0; i < count; i++)
++      {
++        const input_event& ev = events[i];
++        if (ev.type == EV_SYN && ev.code == SYN_DROPPED)
++        {
++          gun.dropped = true;
++        }
++        else if (ev.type == EV_SYN && ev.code == SYN_REPORT)
++        {
++          if (gun.dropped)
++          {
++            gun.dropped = false;
++            ReadState(gun);
++          }
++          SendState(gun, pointer_index);
++        }
++        else if (gun.dropped)
++        {
++          continue;
++        }
++        else if (ev.type == EV_ABS && (ev.code == ABS_X || ev.code == ABS_Y))
++        {
++          gun.axes[ev.code - ABS_X].value = ev.value;
++          gun.moved = true;
++        }
++        else if (ev.type == EV_REL && (ev.code == REL_X || ev.code == REL_Y))
++        {
++          gun.axes[ev.code - REL_X].relative += ev.value;
++          gun.moved = true;
++        }
++        else if (ev.type == EV_KEY)
++        {
++          const auto it = std::find(s_button_codes.begin(), s_button_codes.end(), static_cast<u32>(ev.code));
++          if (it != s_button_codes.end())
++          {
++            const u32 bit = 1u << static_cast<u32>(std::distance(s_button_codes.begin(), it));
++            gun.buttons = (ev.value != 0) ? (gun.buttons | bit) : (gun.buttons & ~bit);
++          }
++        }
++      }
++    }
++  }
++
++  return false;
++}
++
++std::optional<float> LinuxGunInputSource::GetCurrentValue(InputBindingKey key)
++{
++  return std::nullopt;
++}
++
++InputManager::DeviceList LinuxGunInputSource::EnumerateDevices()
++{
++  InputManager::DeviceList ret;
++  for (u32 i = 0; i < static_cast<u32>(m_guns.size()); i++)
++  {
++    ret.emplace_back(MakeGenericControllerDeviceKey(InputSourceType::Pointer, i), InputManager::GetPointerDeviceName(i),
++                     m_guns[i].name);
++  }
++
++  return ret;
++}
++
++InputManager::DeviceEffectList LinuxGunInputSource::EnumerateEffects(std::optional<InputBindingType> type,
++                                                                     std::optional<InputBindingKey> for_device)
++{
++  return {};
++}
++
++u32 LinuxGunInputSource::GetPollableDeviceCount() const
++{
++  return static_cast<u32>(m_guns.size());
++}
++
++bool LinuxGunInputSource::GetGenericBindingMapping(std::string_view device, GenericInputBindingMapping* mapping)
++{
++  return false;
++}
++
++void LinuxGunInputSource::UpdateMotorState(InputBindingKey key, float intensity)
++{
++}
++
++void LinuxGunInputSource::UpdateMotorState(InputBindingKey large_key, InputBindingKey small_key, float large_intensity,
++                                           float small_intensity)
++{
++}
++
++void LinuxGunInputSource::UpdateLEDState(InputBindingKey key, float intensity)
++{
++}
++
++bool LinuxGunInputSource::ContainsDevice(std::string_view device) const
++{
++  return false;
++}
++
++std::optional<InputBindingKey> LinuxGunInputSource::ParseKeyString(std::string_view device, std::string_view binding)
++{
++  return std::nullopt;
++}
++
++SmallString LinuxGunInputSource::ConvertKeyToString(InputBindingKey key)
++{
++  return {};
++}
++
++SmallString LinuxGunInputSource::ConvertKeyToDisplayString(InputBindingKey key, bool allow_icon,
++                                                           InputManager::BindingIconMappingFunction mapper)
++{
++  return {};
++}
++
++void LinuxGunInputSource::SetSubclassPollDeviceList(InputSubclass subclass,
++                                                    const std::span<const InputBindingKey>* devices)
++{
++}
++
++std::unique_ptr<ForceFeedbackDevice> LinuxGunInputSource::CreateForceFeedbackDevice(std::string_view device,
++                                                                                    Error* error)
++{
++  Error::SetStringView(error, "Not supported on this input source.");
++  return {};
++}
++
++std::unique_ptr<InputSource> InputSource::CreateLinuxGunInputSource()
++{
++  return std::make_unique<LinuxGunInputSource>();
++}
+diff --git a/src/util/linux_gun_input_source.h b/src/util/linux_gun_input_source.h
+new file mode 100644
+index 0000000..e6213e9
+--- /dev/null
++++ b/src/util/linux_gun_input_source.h
+@@ -0,0 +1,67 @@
++// Batocera: light guns on Linux, each one feeding its own pointer.
++
++#pragma once
++
++#include "input_source.h"
++
++#include <array>
++#include <string>
++#include <vector>
++
++class LinuxGunInputSource final : public InputSource
++{
++public:
++  LinuxGunInputSource();
++  ~LinuxGunInputSource() override;
++
++  bool Initialize(const SettingsInterface& si, std::unique_lock<Threading::Mutex>& settings_lock) override;
++  void UpdateSettings(const SettingsInterface& si, std::unique_lock<Threading::Mutex>& settings_lock) override;
++  bool ReloadDevices() override;
++  void Shutdown() override;
++
++  bool PollEvents() override;
++  std::optional<float> GetCurrentValue(InputBindingKey key) override;
++  InputManager::DeviceList EnumerateDevices() override;
++  InputManager::DeviceEffectList EnumerateEffects(std::optional<InputBindingType> type,
++                                                  std::optional<InputBindingKey> for_device) override;
++  u32 GetPollableDeviceCount() const override;
++  bool GetGenericBindingMapping(std::string_view device, GenericInputBindingMapping* mapping) override;
++  void UpdateMotorState(InputBindingKey key, float intensity) override;
++  void UpdateMotorState(InputBindingKey large_key, InputBindingKey small_key, float large_intensity,
++                        float small_intensity) override;
++  void UpdateLEDState(InputBindingKey key, float intensity) override;
++
++  bool ContainsDevice(std::string_view device) const override;
++  std::optional<InputBindingKey> ParseKeyString(std::string_view device, std::string_view binding) override;
++  SmallString ConvertKeyToString(InputBindingKey key) override;
++  SmallString ConvertKeyToDisplayString(InputBindingKey key, bool allow_icon,
++                                        InputManager::BindingIconMappingFunction mapper) override;
++  void SetSubclassPollDeviceList(InputSubclass subclass, const std::span<const InputBindingKey>* devices) override;
++  std::unique_ptr<ForceFeedbackDevice> CreateForceFeedbackDevice(std::string_view device, Error* error) override;
++
++private:
++  struct Axis
++  {
++    s32 minimum = 0;
++    s32 maximum = 0; // equal to minimum when the device has no such absolute axis
++    s32 value = 0;
++    s32 relative = 0; // movement not yet applied, for devices without absolute axes
++  };
++
++  struct Gun
++  {
++    int fd = -1;
++    std::string name;
++    std::array<Axis, 2> axes;
++    u32 buttons = 0;          // state read from the device
++    u32 reported_buttons = 0; // state sent to the input manager
++    bool moved = false;
++    bool dropped = false; // events were lost, ignore the rest until the next report
++  };
++
++  static void ReadState(Gun& gun);
++  static void SendState(Gun& gun, u32 pointer_index);
++
++  // The index is the pointer index, so a gun which can't be opened or is unplugged keeps its place.
++  std::vector<Gun> m_guns;
++};
