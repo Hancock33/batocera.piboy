@@ -2,27 +2,12 @@ default:
   options:
     hud_support: true
 
-3ds:
-  emulator: azahar
-  core:     azahar
 flash:
   emulator: lightspark
   core:     lightspark
 fmtowns:
   emulator: libretro
   core:     mame
-gamecube:
-  emulator: dolphin
-  core:     dolphin
-model1:
-  emulator: keisho
-  core:     keisho
-model2:
-  emulator: keisho
-  core:     keisho
-model3:
-  emulator: keisho
-  core:     keisho
 nds:
   emulator: dsperate
   core:     dsperate

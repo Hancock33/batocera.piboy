@@ -13,9 +13,6 @@ c128:
 c20:
   emulator: libretro
   core:     vice_xvic
-c64:
-  emulator: libretro
-  core:     vice_x64
 cplus4:
   emulator: libretro
   core:     vice_xplus4
@@ -59,12 +56,6 @@ psx:
   core:     duckstation
   options:
     duckstation_pgxp: "false"
-saturn:
-  emulator: libretro
-  core:     yabasanshiro
-sgb:
-  emulator: libretro
-  core:     mgba
 traider:
   emulator: openlara
   core:     openlara
