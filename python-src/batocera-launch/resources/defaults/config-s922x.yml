@@ -10,9 +10,6 @@ gamecube:
 nds:
   emulator: dsperate
   core:     dsperate
-ps2:
-  emulator: libretro
-  core:     play
 psx:
   options:
     hud_support: false # duckstation doesn't like it on n2+

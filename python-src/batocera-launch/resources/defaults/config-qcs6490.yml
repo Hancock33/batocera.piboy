@@ -92,8 +92,8 @@ pdp1:
   emulator: mame
   core:     mame
 ps2:
-  emulator: libretro
-  core:     play
+  emulator: armsx2
+  core:     armsx2
 psp:
   emulator: libretro
   core:     ppsspp

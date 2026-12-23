@@ -7,6 +7,9 @@ n64:
 n64dd:
   options:
     videomode: max-1920x1080
+nds:
+  emulator: libretro
+  core:     desmume
 pcengine:
   emulator: libretro
   core:     pce

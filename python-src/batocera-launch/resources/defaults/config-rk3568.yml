@@ -18,9 +18,6 @@ model3:
 nds:
   emulator: dsperate
   core:     dsperate
-ps2:
-  emulator: libretro
-  core:     play
 psp:
   options:
     gfxbackend: VULKAN
