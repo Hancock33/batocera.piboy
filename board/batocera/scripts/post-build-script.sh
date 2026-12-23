@@ -172,6 +172,11 @@ rm -rf \
     "${TARGET_DIR}/usr/mkspecs"
 rmdir "${TARGET_DIR}/usr/etc" 2>/dev/null || true
 
+# remove the qt6 qmake and metatype files, only used for building
+rm -rf \
+    "${TARGET_DIR}/usr/lib/qt6/metatypes" \
+    "${TARGET_DIR}/usr/lib/qt6/mkspecs"
+
 # remove the mariadb tools, kodi only needs the client library
 rm -f \
     "${TARGET_DIR}/usr/bin/"{mariadb,mysql}* \

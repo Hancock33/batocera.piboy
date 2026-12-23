@@ -201,6 +201,19 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		rm -f $(TARGET_DIR)/lib/firmware/leia_*.fw; \
 	fi
 
+	# Logic for BCM2711: Prune firmware that no module of the rpi4 kernel can load
+	# (laptop audio amps, Intel sensor hub, access point wifi, MediaTek SoCs, RTL8922D)
+	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_BCM2711)" = "y" ]; then \
+		rm -rf $(TARGET_DIR)/lib/firmware/cirrus; \
+		rm -rf $(TARGET_DIR)/lib/firmware/dell; \
+		rm -rf $(TARGET_DIR)/lib/firmware/ti; \
+		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/mt7996; \
+		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/mt798*; \
+		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/mt81*; \
+		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/sof*; \
+		rm -f $(TARGET_DIR)/lib/firmware/rtw89/rtw8922d*; \
+	fi
+
 	# Some firmware are distributed as a symlink, for drivers to load them using a
 	# defined name other than the real one. Since 9cfefbd7fbda ("Remove duplicate
 	# symlinks") those symlink aren't distributed in linux-firmware but are created
