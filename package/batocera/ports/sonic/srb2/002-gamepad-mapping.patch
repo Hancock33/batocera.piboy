@@ -1,0 +1,189 @@
+diff --git a/src/g_game.c b/src/g_game.c
+--- a/src/g_game.c
++++ b/src/g_game.c
+@@ -408,7 +408,7 @@
+ consvar_t cv_jumpaxis = CVAR_INIT ("joyaxis_jump", "None", CV_SAVE, joyaxis_cons_t, NULL);
+ consvar_t cv_spinaxis = CVAR_INIT ("joyaxis_spin", "None", CV_SAVE, joyaxis_cons_t, NULL);
+ consvar_t cv_fireaxis = CVAR_INIT ("joyaxis_fire", "Z-Rudder", CV_SAVE, joyaxis_cons_t, NULL);
+-consvar_t cv_firenaxis = CVAR_INIT ("joyaxis_firenormal", "Z-Axis", CV_SAVE, joyaxis_cons_t, NULL);
++consvar_t cv_firenaxis = CVAR_INIT ("joyaxis_firenormal", "Y-Rudder", CV_SAVE, joyaxis_cons_t, NULL);
+ consvar_t cv_deadzone = CVAR_INIT ("joy_deadzone", "0.125", CV_FLOAT|CV_SAVE, zerotoone_cons_t, NULL);
+ consvar_t cv_digitaldeadzone = CVAR_INIT ("joy_digdeadzone", "0.25", CV_FLOAT|CV_SAVE, zerotoone_cons_t, NULL);
+ 
+@@ -419,7 +419,7 @@
+ consvar_t cv_jumpaxis2 = CVAR_INIT ("joyaxis2_jump", "None", CV_SAVE, joyaxis_cons_t, NULL);
+ consvar_t cv_spinaxis2 = CVAR_INIT ("joyaxis2_spin", "None", CV_SAVE, joyaxis_cons_t, NULL);
+ consvar_t cv_fireaxis2 = CVAR_INIT ("joyaxis2_fire", "Z-Rudder", CV_SAVE, joyaxis_cons_t, NULL);
+-consvar_t cv_firenaxis2 = CVAR_INIT ("joyaxis2_firenormal", "Z-Axis", CV_SAVE, joyaxis_cons_t, NULL);
++consvar_t cv_firenaxis2 = CVAR_INIT ("joyaxis2_firenormal", "Y-Rudder", CV_SAVE, joyaxis_cons_t, NULL);
+ consvar_t cv_deadzone2 = CVAR_INIT ("joy_deadzone2", "0.125", CV_FLOAT|CV_SAVE, zerotoone_cons_t, NULL);
+ consvar_t cv_digitaldeadzone2 = CVAR_INIT ("joy_digdeadzone2", "0.25", CV_FLOAT|CV_SAVE, zerotoone_cons_t, NULL);
+ 
+diff --git a/src/sdl/i_video.c b/src/sdl/i_video.c
+--- a/src/sdl/i_video.c
++++ b/src/sdl/i_video.c
+@@ -827,16 +827,106 @@
+ 	}
+ }
+ 
++// Batocera: the menus and default controls expect the button order of an Xbox
++// pad and the axis order of SDL, so translate the gamepads with their SDL game
++// controller mapping
++static const char *const xboxbuttons[] = {
++	"a", "b", "x", "y", "leftshoulder", "rightshoulder",
++	"back", "start", "leftstick", "rightstick", "guide",
++	"dpup", "dpdown", "dpleft", "dpright"
++};
++#define NUMXBOXBUTTONS 11 // the names after these are hat directions
++#define NUMXBOXNAMES 15
++
++static const char *const xboxaxes[] = {
++	"leftx", "lefty", "rightx", "righty", "lefttrigger", "righttrigger"
++};
++#define NUMXBOXAXES 6
++#define XBOXLEFTTRIGGER 4
++
++static const char *Impl_GetMapping(SDL_JoystickID which, INT32 player)
++{
++	static SDL_JoystickID ids[2] = {-1, -1};
++	static char *mappings[2] = {NULL, NULL};
++
++	if (ids[player] != which)
++	{
++		SDL_free(mappings[player]);
++		mappings[player] = SDL_GameControllerMappingForGUID(SDL_JoystickGetGUID(SDL_JoystickFromInstanceID(which)));
++		ids[player] = which;
++	}
++
++	return mappings[player];
++}
++
++static boolean Impl_IsMapped(const char *mapping, const char *name, const char *input)
++{
++	char entry[48];
++
++	SDL_snprintf(entry, sizeof (entry), ",%s:%s", name, input);
++	return SDL_strstr(mapping, entry) != NULL;
++}
++
++// Returns the translated button, or -1 to ignore it
++static INT32 Impl_TranslateButton(const char *mapping, INT32 button)
++{
++	char input[16];
++	INT32 i;
++
++	if (!mapping)
++		return button;
++
++	SDL_snprintf(input, sizeof (input), "b%d,", button);
++	for (i = 0; i < NUMXBOXNAMES; i++)
++	{
++		if (Impl_IsMapped(mapping, xboxbuttons[i], input))
++			return (i < NUMXBOXBUTTONS) ? i : JOYBUTTONS + (i - NUMXBOXBUTTONS); // KEY_HAT1 follows the buttons
++	}
++
++	// keep buttons without a mapping apart from the translated ones
++	return (button + NUMXBOXBUTTONS < JOYBUTTONS) ? button + NUMXBOXBUTTONS : -1;
++}
++
++// Returns the translated axis, or -1 to ignore it
++static INT32 Impl_TranslateAxis(const char *mapping, INT32 axis, Sint16 *value)
++{
++	char input[16];
++	INT32 i;
++
++	if (!mapping)
++		return axis;
++
++	for (i = 0; i < NUMXBOXAXES; i++)
++	{
++		SDL_snprintf(input, sizeof (input), "a%d,", axis);
++		if (Impl_IsMapped(mapping, xboxaxes[i], input))
++			return i;
++
++		SDL_snprintf(input, sizeof (input), "a%d~,", axis);
++		if (Impl_IsMapped(mapping, xboxaxes[i], input))
++		{
++			*value = (Sint16)(-1 - *value); // inverted
++			return i;
++		}
++	}
++
++	// an axis without a mapping must not act as one that has its own input
++	if (axis < NUMXBOXAXES && Impl_IsMapped(mapping, xboxaxes[axis], ""))
++		return -1;
++
++	return axis;
++}
++
+ static void Impl_HandleJoystickAxisEvent(SDL_JoyAxisEvent evt)
+ {
+ 	event_t event;
++	INT32 axis;
+ 	SDL_JoystickID joyid[2];
+ 
+ 	// Determine the Joystick IDs for each current open joystick
+ 	joyid[0] = SDL_JoystickInstanceID(JoyInfo.dev);
+ 	joyid[1] = SDL_JoystickInstanceID(JoyInfo2.dev);
+ 
+-	evt.axis++;
+ 	event.key = event.x = event.y = INT32_MAX;
+ 
+ 	if (evt.which == joyid[0])
+@@ -848,6 +938,12 @@
+ 		event.type = ev_joystick2;
+ 	}
+ 	else return;
++
++	axis = Impl_TranslateAxis(Impl_GetMapping(evt.which, event.type == ev_joystick2), evt.axis, &evt.value);
++	if (axis < 0)
++		return;
++	evt.axis = (Uint8)(axis + 1);
++
+ 	//axis
+ 	if (evt.axis > JOYAXISSET*2)
+ 		return;
+@@ -896,6 +992,9 @@
+ static void Impl_HandleJoystickButtonEvent(SDL_JoyButtonEvent evt, Uint32 type)
+ {
+ 	event_t event;
++	const char *mapping;
++	char input[16];
++	INT32 button, i;
+ 	SDL_JoystickID joyid[2];
+ 
+ 	// Determine the Joystick IDs for each current open joystick
+@@ -920,9 +1019,30 @@
+ 		event.type = ev_keydown;
+ 	}
+ 	else return;
+-	if (evt.button < JOYBUTTONS)
+-	{
+-		event.key += evt.button;
++
++	mapping = Impl_GetMapping(evt.which, evt.which != joyid[0]);
++
++	// some pads have buttons for triggers, but the game expects axes
++	SDL_snprintf(input, sizeof (input), "b%d,", evt.button);
++	for (i = XBOXLEFTTRIGGER; mapping && i < NUMXBOXAXES; i++)
++	{
++		if (Impl_IsMapped(mapping, xboxaxes[i], input))
++		{
++			const INT32 value = (type == SDL_JOYBUTTONDOWN) ? JOYAXISRANGE : 0;
++
++			event.type = (evt.which == joyid[0]) ? ev_joystick : ev_joystick2;
++			event.key = i / 2;
++			event.x = (i % 2) ? INT32_MAX : value;
++			event.y = (i % 2) ? value : INT32_MAX;
++			D_PostEvent(&event);
++			return;
++		}
++	}
++
++	button = Impl_TranslateButton(mapping, evt.button);
++	if (button >= 0 && button < JOYBUTTONS + 4)
++	{
++		event.key += button;
+ 	}
+ 	else return;
+ 
