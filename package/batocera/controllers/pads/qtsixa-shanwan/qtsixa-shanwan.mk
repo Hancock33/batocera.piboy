@@ -17,8 +17,8 @@ QTSIXA_SHANWAN_LIBS = -ldl -lpthread -lz -L$(STAGING_DIR)/usr/lib -lrt -lusb -lb
 
 define QTSIXA_SHANWAN_BUILD_CMDS
 	# Make SHANWAN
-	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/sixad/shanwan/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
-	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/sixad/shanwan/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
+	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/libexec/sixad/shanwan/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
+	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/libexec/sixad/shanwan/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
 	$(MAKE) CXX="$(TARGET_CXX)" \
 		CXXFLAGS="$(TARGET_CFLAGS) $(QTSIXA_SHANWAN_CFLAGS) -DSHANWAN_FAKE_DS3" \
 		LIBS="$(QTSIXA_SHANWAN_LIBS)" INSTALLDIR="shanwan" BINDIR="shanwan"\

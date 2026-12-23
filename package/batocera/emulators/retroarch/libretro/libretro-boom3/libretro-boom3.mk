@@ -3,8 +3,8 @@
 # libretro-boom3
 #
 ################################################################################
-# Version: Commits on Dec 22, 2026
-LIBRETRO_BOOM3_VERSION = 95849fb4f424199666743bfe21a0a7a7a470996b
+# Version: Commits on Dec 23, 2026
+LIBRETRO_BOOM3_VERSION = 9171f4bc4c66956288cb2d295ac4ea660211364a
 LIBRETRO_BOOM3_SITE = $(call github,libretro,boom3,$(LIBRETRO_BOOM3_VERSION))
 LIBRETRO_BOOM3_LICENSE = GPL-3.0
 LIBRETRO_BOOM3_EMULATOR_INFO = boom3.libretro.core.yml

@@ -21,8 +21,8 @@ define QTSIXA_BUILD_CMDS
 		LIBS="$(QTSIXA_LIBS)" \
 		-C $(@D)/utils all
 	# Make standard
-	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/sixad/official/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
-	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/sixad/official/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
+	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/libexec/sixad/official/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
+	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/libexec/sixad/official/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
 
 	$(MAKE) CXX="$(TARGET_CXX)" \
 		CXXFLAGS="$(TARGET_CFLAGS) $(QTSIXA_CFLAGS)" \

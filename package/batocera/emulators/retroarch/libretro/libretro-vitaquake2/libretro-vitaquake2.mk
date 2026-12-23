@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 23, 2026
-LIBRETRO_VITAQUAKE2_VERSION = 761513fed0d912d440f09a91916f67878571e3f4
+LIBRETRO_VITAQUAKE2_VERSION = 55ad3877c04c34b171443c2fc7a4e8f1676ed49a
 LIBRETRO_VITAQUAKE2_SITE = $(call github,libretro,vitaquake2,$(LIBRETRO_VITAQUAKE2_VERSION))
 LIBRETRO_VITAQUAKE2_LICENSE = GPL-2.0
 LIBRETRO_VITAQUAKE2_EMULATOR_INFO = vitaquake2.libretro.core.yml

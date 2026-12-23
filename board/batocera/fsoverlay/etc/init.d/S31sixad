@@ -10,7 +10,7 @@ case "$1" in
             if [ "$settings_version" = "" ]; then
                 settings_version="official"
             fi
-            /usr/sixad/$settings_version/sixad-bin 0 0 0 &
+            /usr/libexec/sixad/$settings_version/sixad-bin 0 0 0 &
         fi
         ;;
     stop)

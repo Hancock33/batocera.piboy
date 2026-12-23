@@ -164,6 +164,12 @@ rm -rf \
     "${TARGET_DIR}/usr/wine/wine-custom/share/man" \
     "${TARGET_DIR}/usr/wine/wine-proton/share/man"
 
+# remove the libvpl environment script and qmake module files, only used for building
+rm -rf \
+    "${TARGET_DIR}/usr/etc/vpl" \
+    "${TARGET_DIR}/usr/mkspecs"
+rmdir "${TARGET_DIR}/usr/etc" 2>/dev/null || true
+
 # remove the mariadb tools, kodi only needs the client library
 rm -f \
     "${TARGET_DIR}/usr/bin/"{mariadb,mysql}* \

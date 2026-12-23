@@ -46,12 +46,12 @@
 -	install -m 755 bins/sixad-remote $(DESTDIR)/usr/sbin/
 -	install -m 755 bins/sixad-3in1 $(DESTDIR)/usr/sbin/
 -	install -m 755 bins/sixad-raw $(DESTDIR)/usr/sbin/
-+	install -d $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-bin $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-sixaxis $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-remote $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-3in1 $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-raw $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
++	install -d $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-bin $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-sixaxis $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-remote $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-3in1 $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-raw $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
  	@chmod 777 -R $(DESTDIR)/var/lib/sixad/
  	@echo "Installation is Complete!"
  
