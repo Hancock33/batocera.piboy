@@ -53,19 +53,19 @@ amcoe:
   core:     mame078plus
 amiga1200:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amiga500:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amigacd32:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amigacdtv:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amigademo:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amstradcpc:
   emulator: libretro
   core:     cap32

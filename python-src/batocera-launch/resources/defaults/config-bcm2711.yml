@@ -95,6 +95,11 @@ sgb:
 traider:
   emulator: openlara
   core:     openlara
+triforce:
+  emulator: libretro
+  core:     parallel_gx1
+  options:
+    videomode: max-480x240
 wii:
   emulator: libretro
   core:     parallel_gx1
