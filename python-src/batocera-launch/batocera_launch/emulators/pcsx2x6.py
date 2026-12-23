@@ -346,13 +346,7 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('EmuCore', 'EnableDiscordPresence', 'false')
 
     # Cheats
-    # pcsx2x6_ini_config.set('EmuCore', 'EnableCheats', config.get('pcsx2x6_cheats', 'false'))
-
-    # Widescreen Patches
-    # pcsx2x6_ini_config.set('EmuCore', 'EnableWideScreenPatches', config.get('pcsx2x6_EnableWideScreenPatches', 'false'))
-
-    # No-interlacing Patches
-    # pcsx2x6_ini_config.set('EmuCore', 'EnableNoInterlacingPatches', config.get('pcsx2x6_interlacing_patches', 'false'))
+    pcsx2x6_ini_config.set('EmuCore', 'EnableCheats', config.get('pcsx2x6_cheats', 'false'))
 
     ## [Achievements]
     if not pcsx2x6_ini_config.has_section('Achievements'):
@@ -501,7 +495,9 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('EmuCore/GS', 'linear_present_mode', config.get('pcsx2x6_bilinear_filtering', '1'))
 
     # Load Texture Replacements
-    # pcsx2x6_ini_config.set('EmuCore/GS', 'LoadTextureReplacements', config.get('pcsx2x6_texture_replacements', 'false'))
+    pcsx2x6_ini_config.set(
+        'EmuCore/GS', 'LoadTextureReplacements', config.get('pcsx2x6_texture_replacements', 'false')
+    )
 
     # OSD messages
     osd_enabled = config.get('pcsx2x6_osd_messages', 'true')
