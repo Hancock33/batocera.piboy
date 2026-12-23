@@ -28,7 +28,7 @@ from batocera_launch import Command, Emulator, HotkeysContext
 if TYPE_CHECKING:
     from pathlib import Path
 
-# Keyboard, mouse and the settings that differ from the game's own defaults
+# Controls and the settings that differ from the game's own defaults
 _DEFAULT_CONFIG: Final = r"""
 unbindall
 bind TAB "+scores"
@@ -90,6 +90,22 @@ bind MOUSE2 "+moveup"
 bind MOUSE3 "weapalt"
 bind MWHEELDOWN "weapnext"
 bind MWHEELUP "weapprev"
+bind PAD0_A "+moveup"
+bind PAD0_X "+movedown"
+bind PAD0_Y "+useitem"
+bind PAD0_B "+activate"
+bind PAD0_LEFTSHOULDER "weapnext"
+bind PAD0_RIGHTSHOULDER "weapprev"
+bind PAD0_LEFTSTICK_LEFT "+moveleft"
+bind PAD0_LEFTSTICK_RIGHT "+moveright"
+bind PAD0_LEFTSTICK_UP "+forward"
+bind PAD0_LEFTSTICK_DOWN "+back"
+bind PAD0_RIGHTSTICK_LEFT "+left"
+bind PAD0_RIGHTSTICK_RIGHT "+right"
+bind PAD0_RIGHTSTICK_UP "+lookup"
+bind PAD0_RIGHTSTICK_DOWN "+lookdown"
+bind PAD0_LEFTTRIGGER "+speed"
+bind PAD0_RIGHTTRIGGER "+attack"
 seta com_recommendedSet "1"
 seta r_texturebits "32"
 seta r_colorbits "32"
@@ -127,7 +143,8 @@ class IORTCW(Emulator):
 
     @cached_property
     def config_file(self) -> Path:
-        return self.rom.parent / 'main' / 'wolfconfig.cfg'
+        # the game saves its config in its home folder, and prefers it to the one in rtcw/main
+        return self.rom.parent / 'rtcw' / 'main' / 'wolfconfig.cfg'
 
     async def configure(self) -> Command:
         self.config_file.parent.mkdir(parents=True, exist_ok=True)
@@ -146,22 +163,6 @@ class IORTCW(Emulator):
             'seta r_customwidth': str(self.resolution.width),
             'seta in_joystick': '1',
             'seta in_joystickUseAnalog': '1',
-            'bind PAD0_A': '+moveup',
-            'bind PAD0_X': '+movedown',
-            'bind PAD0_Y': '+useitem',
-            'bind PAD0_B': '+activate',
-            'bind PAD0_LEFTSHOULDER': 'weapnext',
-            'bind PAD0_RIGHTSHOULDER': 'weapprev',
-            'bind PAD0_LEFTSTICK_LEFT': '+moveleft',
-            'bind PAD0_LEFTSTICK_RIGHT': '+moveright',
-            'bind PAD0_LEFTSTICK_UP': '+forward',
-            'bind PAD0_LEFTSTICK_DOWN': '+back',
-            'bind PAD0_RIGHTSTICK_LEFT': '+left',
-            'bind PAD0_RIGHTSTICK_RIGHT': '+right',
-            'bind PAD0_RIGHTSTICK_UP': '+lookup',
-            'bind PAD0_RIGHTSTICK_DOWN': '+lookdown',
-            'bind PAD0_LEFTTRIGGER': '+speed',
-            'bind PAD0_RIGHTTRIGGER': '+attack',
             'seta cl_renderer': self.config.get_str('iortcw_api', 'opengl1'),
             'seta r_swapInterval': self.config.get_bool('iortcw_vsync', return_values=('1', '0')),
             'seta com_maxfps': self.config.get_str('iortcw_fps', '60'),
@@ -175,21 +176,26 @@ class IORTCW(Emulator):
 
         self._update_config_file(options_to_set)
 
-        # iortcw looks for roms in home + /iortcw
+        # the game's home folder is XDG_DATA_HOME + /rtcw
         return Command(
             ['/usr/bin/rtcw/iowolfsp'],
             env={'XDG_DATA_HOME': self.rom.parent},
         )
 
     def _update_config_file(self, options_to_set: dict[str, str], /) -> None:
-        config = self.config_file.read_text(encoding='utf-8') if self.config_file.is_file() else _DEFAULT_CONFIG
+        # the game does not write UTF-8, so keep any other bytes as they are
+        if self.config_file.is_file():
+            config = self.config_file.read_text(encoding='utf-8', errors='surrogateescape')
+        else:
+            config = _DEFAULT_CONFIG
+
         lines = config.splitlines(keepends=True)
 
         for key, value in options_to_set.items():
             option_line = f'{key} "{value}"\n'
-            if any(key in line for line in lines):
-                lines = [option_line if key in line else line for line in lines]
+            if any(line.startswith(f'{key} ') for line in lines):
+                lines = [option_line if line.startswith(f'{key} ') else line for line in lines]
             else:
                 lines.append(option_line)
 
-        self.config_file.write_text(''.join(lines), encoding='utf-8')
+        self.config_file.write_text(''.join(lines), encoding='utf-8', errors='surrogateescape')
