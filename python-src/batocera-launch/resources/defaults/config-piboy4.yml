@@ -74,7 +74,6 @@ psx:
   core:     duckstation
   options:
     duckstation_pgxp: "false"
-    duckstation_threadedpresentation: "true"
 saturn:
   emulator: libretro
   core:     yabasanshiro

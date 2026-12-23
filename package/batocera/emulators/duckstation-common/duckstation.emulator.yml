@@ -72,13 +72,6 @@ custom_features:
     choices:
       "Off": "false"
       "On": "true"
-  duckstation_threadedpresentation:
-    submenu: DISPLAY
-    prompt: THREADED PRESENTATION
-    description: Improve performance if VSync is disabled and using Vulkan.
-    choices:
-      "Off": "false"
-      "On": "true"
   duckstation_ratio:
     submenu: DISPLAY
     prompt: ASPECT RATIO
@@ -148,8 +141,8 @@ custom_features:
       Nearest-Neighbor: Nearest
       Bilinear: Bilinear
       Bilinear (No Edge Blending): BilinearBinAlpha
-      JINC2 (Slow): Jinc2
-      JINC2 (Slow, No Edge Blending): Jinc2BinAlpha
+      JINC2 (Slow): JINC2
+      JINC2 (Slow, No Edge Blending): JINC2BinAlpha
       xBR (Very Slow): xBR
       xBR (Very Slow, No Edge Blending): xBRBinAlpha
   duckstation_truecolour:
@@ -201,12 +194,6 @@ custom_features:
       PAL: PAL
       NTSC-U/C: NTSC-U
       NTSC-J: NTSC-J
-  duckstation_cheats:
-    prompt: ENABLE CHEATS
-    description: Enable the cheat list (if available).
-    choices:
-      Disabled (Default): "false"
-      Enabled: "true"
   duckstation_custom_textures:
     group: ADVANCED OPTIONS
     prompt: LOAD CUSTOM TEXTURES

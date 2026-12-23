@@ -265,7 +265,6 @@ class Duckstation(Emulator):
 
         ## [Console]
         settings.set('Console', 'Region', self.config.get('duckstation_region', 'Auto'))
-        settings.set('Console', 'EnableCheats', self.config.get('duckstation_cheats', 'False'))
 
         ## [BIOS]
         settings.set('BIOS', 'SearchDirectory', str(BIOS))
@@ -291,20 +290,30 @@ class Duckstation(Emulator):
         # Multisampling force (MSAA or SSAA) - no GUI option anymore...
         settings.set('GPU', 'PerSampleShading', 'false')
         settings.set('GPU', 'Multisamples', '1')
-        settings.set('GPU', 'ThreadedPresentation', self.config.get('duckstation_threadedpresentation', 'false'))
         settings.set('GPU', 'ResolutionScale', self.config.get('duckstation_resolution_scale', '1'))
         settings.set('GPU', 'WidescreenHack', self.config.get('duckstation_widescreen_hack', 'false'))
-        settings.set('GPU', 'ForceNTSCTimings', self.config.get('duckstation_60hz', 'false'))
-        settings.set('GPU', 'TextureFilter', self.config.get('duckstation_texture_filtering', 'Nearest'))
+        settings.set(
+            'GPU', 'ForceVideoTiming', self.config.get_bool('duckstation_60hz', return_values=('NTSC', 'Disabled'))
+        )
+        # The names are case-sensitive; older menus saved Jinc2
+        texture_filter = self.config.get_str('duckstation_texture_filtering', 'Nearest')
+        settings.set('GPU', 'TextureFilter', texture_filter.replace('Jinc2', 'JINC2'))
         pgxp = self.config.get('duckstation_pgxp', 'true')
         settings.set('GPU', 'PGXPEnable', pgxp)
         settings.set('GPU', 'PGXPCulling', pgxp)
         settings.set('GPU', 'PGXPTextureCorrection', pgxp)
         settings.set('GPU', 'PGXPPreserveProjFP', pgxp)
         settings.set('GPU', 'PGXPDepthBuffer', self.config.get('duckstation_pgxp_depth', 'false'))
-        settings.set('GPU', 'TrueColor', self.config.get('duckstation_truecolour', 'false'))
-        settings.set('GPU', 'ScaledDithering', self.config.get('duckstation_dithering', 'true'))
-        settings.set('GPU', 'DisableInterlacing', self.config.get('duckstation_interlacing', 'false'))
+        if self.config.get_bool('duckstation_truecolour'):
+            dithering_mode = 'TrueColor'
+        else:
+            dithering_mode = self.config.get_bool('duckstation_dithering', True, return_values=('Scaled', 'Unscaled'))
+        settings.set('GPU', 'DitheringMode', dithering_mode)
+        settings.set(
+            'GPU',
+            'DeinterlacingMode',
+            self.config.get_bool('duckstation_interlacing', return_values=('Progressive', 'Adaptive')),
+        )
 
         if antialiasing := self.config.get_str('duckstation_antialiasing'):
             if 'ssaa' in antialiasing:
@@ -365,20 +374,13 @@ class Duckstation(Emulator):
             settings.set('Cheevos', 'Enabled', 'false')
 
         ## [TextureReplacements]
-        # Texture replacements live in saves/textures/<psx game id>, Normal by default
-        enable_vram_write_replacements = 'true'
-        preload_textures = 'true'
+        # Texture replacements live in system/configs/duckstation/textures/<psx game id>, Normal by default
+        custom_textures = self.config.get_str('duckstation_custom_textures', 'normal')
+        enable_replacements = 'false' if custom_textures in ('false', '0') else 'true'
 
-        match self.config.get('duckstation_custom_textures'):
-            case 'false' | '0':
-                enable_vram_write_replacements = 'false'
-            case 'preload':
-                preload_textures = 'true'
-            case _:
-                pass
-
-        settings.set('TextureReplacements', 'EnableVRAMWriteReplacements', enable_vram_write_replacements)
-        settings.set('TextureReplacements', 'PreloadTextures', preload_textures)
+        settings.set('TextureReplacements', 'EnableTextureReplacements', enable_replacements)
+        settings.set('TextureReplacements', 'EnableVRAMWriteReplacements', enable_replacements)
+        settings.set('TextureReplacements', 'PreloadTextures', 'true' if custom_textures == 'preload' else 'false')
 
         ## [InputSources]
         settings.set('InputSources', 'SDL', 'true')
@@ -470,19 +472,23 @@ class Duckstation(Emulator):
                 settings.set(section, 'Left', f'{sdl}/A')
 
     def _write_guns(self, settings: CaseSensitiveConfigParser, /) -> None:
-        if self.config.use_guns and self.guns:
+        if not (self.config.use_guns and self.guns):
             return
 
         for player, _ in enumerate(self.guns[:8], start=1):
             section = f'Pad{player}'
             pointer = f'Pointer-{player - 1}'
-            # Gun mapping is hardcoded into patch.
+            settings.set(section, 'Pointer', pointer)
+            settings.set(section, 'Trigger', f'{pointer}/LeftButton')
             # Justifier ROM mapping: BTN_LEFT = Trigger | BTN_RIGHT = Back | BTN_MIDDLE = Start
             if self.metadata.get('gun_type') == 'justifier':
                 settings.set(section, 'Type', 'Justifier')
+                settings.set(section, 'Back', f'{pointer}/RightButton')
+                settings.set(section, 'Start', f'{pointer}/MiddleButton')
             else:
                 # GunCon ROM mapping: BTN_LEFT = Trigger | BTN_RIGHT = A | BTN_MIDDLE = B
                 settings.set(section, 'Type', 'GunCon')
+                settings.set(section, 'B', f'{pointer}/MiddleButton')
                 # Pedal key for button A
                 pedal_key = self.config.get_str(f'controllers.pedals{player}', _PEDAL_KEYS.get(player))
                 if pedal_key:
@@ -490,9 +496,9 @@ class Duckstation(Emulator):
                 else:
                     settings.set(section, 'A', f'{pointer}/RightButton')
 
-            # Crosshairs - BGR colour code. Player 1 red; player 2 blue.
+            # Crosshairs - RGB colour code. Player 1 red; the others blue.
             settings.set(section, 'CrosshairScale', self.config.get('duckstation_crosshair', '0'))
-            settings.set(section, 'CrosshairColor', '0000FF' if player == 1 else 'FF0000')
+            settings.set(section, 'CrosshairColor', 'FF0000' if player == 1 else '0000FF')
 
     async def configure(self) -> Command:
         rom = _rewrite_m3u_full_path(self.rom) if self.rom.suffix == '.m3u' else self.rom

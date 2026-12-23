@@ -81,7 +81,6 @@ psx:
   core:     duckstation
   options:
     duckstation_pgxp: "false"
-    duckstation_threadedpresentation: "true"
 quake3:
   emulator: vkquake3
   core:     vkquake3
