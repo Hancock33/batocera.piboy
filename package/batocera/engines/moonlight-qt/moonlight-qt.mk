@@ -3,8 +3,8 @@
 # moonlight-qt
 #
 ################################################################################
-# Version: Commits on Dec 21, 2026
-MOONLIGHT_QT_VERSION = 14fddddf941c897bfb0e54e1449406da93e1a85b
+# Version: Commits on Dec 23, 2026
+MOONLIGHT_QT_VERSION = 77ddce6832ef32cec3888421c3c4645c828e0aab
 MOONLIGHT_QT_SITE = https://github.com/moonlight-stream/moonlight-qt
 MOONLIGHT_QT_SITE_METHOD = git
 MOONLIGHT_QT_GIT_SUBMODULES = YES

@@ -3,8 +3,8 @@
 # openabl
 #
 ################################################################################
-# Version: Commits on Dec 08, 2026
-OPENABL_VERSION = v1.3
+# Version: Commits on Dec 22, 2026
+OPENABL_VERSION = v1.4
 OPENABL_SOURCE = openabl-$(OPENABL_VERSION)-source.tar.xz
 OPENABL_SITE = https://github.com/OpenHandheldCollective/OpenABL/releases/download/$(OPENABL_VERSION)
 OPENABL_LICENSE = GPL-3.0+

@@ -3,8 +3,8 @@
 # firmware-radxa-rkwifibt
 #
 ################################################################################
-# Version: Commits on Mar 10, 2022
-FIRMWARE_RADXA_RKWIFIBT_VERSION = 421b7dd8f3c67f66910710838a0be03f3575a3c9
+# Version: Commits on Nov 11, 2022
+FIRMWARE_RADXA_RKWIFIBT_VERSION = e7a4fc70448ca2f66b3df50cabe527916b42bdad
 FIRMWARE_RADXA_RKWIFIBT_SITE = $(call github,JeffyCN,mirrors,$(FIRMWARE_RADXA_RKWIFIBT_VERSION))
 FIRMWARE_RADXA_RKWIFIBT_LICENSE = PROPRIETARY
 
