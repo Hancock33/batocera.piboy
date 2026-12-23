@@ -1,0 +1,15 @@
+diff --git a/TheForceEngine/TFE_Audio/systemMidiDevice.h b/TheForceEngine/TFE_Audio/systemMidiDevice.h
+index 3603d0d..92bea49 100644
+--- a/TheForceEngine/TFE_Audio/systemMidiDevice.h
++++ b/TheForceEngine/TFE_Audio/systemMidiDevice.h
+@@ -3,7 +3,9 @@
+ #include <SDL_mutex.h>
+ #include "midiDevice.h"
+ 
+-class RtMidiOut;
++// RtMidi 6.1.0 moved its classes into the rt::midi namespace.
++namespace rt { namespace midi { class RtMidiOut; } }
++using rt::midi::RtMidiOut;
+ 
+ namespace TFE_Audio
+ {
