@@ -74,7 +74,7 @@ GROUPS = {
         "ppsspp", "python-pygame2", "python-pyxel", "redream", "rpcs3", "ruffle",
         "scummvm", "shadps4", "simcoupe", "snes9x", "solarus-engine",
         "sugarbox", "thextech", "tsugaru", "vice",
-        "vita3k", "vpinball", "x16emu", "xemu", "xemu", "xenia", "xenia-canary"
+        "vita3k", "vpinball", "x16emu", "xemu", "xemu"
     ],
     "PORTS": [
         "abuse", "abuse-data", "bloodmod", "bstone", "cannonball", "catacombgl",
