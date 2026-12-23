@@ -375,9 +375,7 @@ class TrackballSpinner:
         for event in eligible_events:
             # set to True only if there are many devices matching in eligible_events
             key = str(event.vendor) + '_' + str(event.product)
-            use_version = (
-                True  # ok, always use it because some devices have the same product/vendor but not the same version (xarcade)
-            )
+            use_version = True  # ok, always use it because some devices have the same product/vendor but not the same version (xarcade)
             use_interface = key in events_with_duplicate_product_vendor_version_but_different_interface
 
             # trackball
