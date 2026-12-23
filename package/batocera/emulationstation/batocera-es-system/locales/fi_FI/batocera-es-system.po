@@ -266,6 +266,11 @@ msgctxt "game_options"
 msgid "0.6x"
 msgstr ""
 
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "0.75x (300x180, 3D only)"
+msgstr ""
+
 #. TRANSLATION: eden, lichii
 #, fuzzy
 msgctxt "game_options"
@@ -310,13 +315,18 @@ msgctxt "game_options"
 msgid "1 (Default)"
 msgstr "1 (oletus)"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "1 (fastest)"
+msgstr ""
+
 #. TRANSLATION: libretro/blastem
 #, fuzzy
 msgctxt "game_options"
 msgid "1 - 53.7 MHz"
 msgstr "1 – 53,7 MHz"
 
-#. TRANSLATION: libretro/bsnes-jg, libretro/potator
+#. TRANSLATION: libretro/potator
 #, fuzzy
 msgctxt "game_options"
 msgid "1 Frame"
@@ -400,7 +410,7 @@ msgctxt "game_options"
 msgid "1.0 (240p)"
 msgstr ""
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "1.00x (Equal Size)"
@@ -429,7 +439,7 @@ msgctxt "game_options"
 msgid "1.1x (13.75Mhz)"
 msgstr "1,1x (13,75 MHz)"
 
-#. TRANSLATION: libretro/azahar, libretro/uzdoom
+#. TRANSLATION: libretro/azahar, libretro/peel3ds, libretro/uzdoom
 msgctxt "game_options"
 msgid "1.25x"
 msgstr ""
@@ -439,12 +449,17 @@ msgctxt "game_options"
 msgid "1.25x (1200x680)"
 msgstr ""
 
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "1.25x (500x300)"
+msgstr ""
+
 #. TRANSLATION: libretro/flycast
 msgctxt "game_options"
 msgid "1.25x (800x600)"
 msgstr ""
 
-#. TRANSLATION: lichii
+#. TRANSLATION: eden, lichii
 #, fuzzy
 msgctxt "game_options"
 msgid "1.25x (900p/1350p) [EXPERIMENTAL]"
@@ -477,7 +492,7 @@ msgctxt "game_options"
 msgid "1.4x"
 msgstr ""
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "1.50x"
 msgstr ""
@@ -504,6 +519,11 @@ msgctxt "game_options"
 msgid "1.5x (18.75Mhz)"
 msgstr "1,5-kertainen (18,75 MHz)"
 
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "1.5x (600x360)"
+msgstr ""
+
 #. TRANSLATION: flycast, libretro/flycast
 msgctxt "game_options"
 msgid "1.5x (960x720)"
@@ -526,7 +546,7 @@ msgctxt "game_options"
 msgid "1.6x (20.00Mhz)"
 msgstr "1,6-kertainen (20,00 MHz)"
 
-#. TRANSLATION: libretro/azahar, libretro/uzdoom
+#. TRANSLATION: libretro/azahar, libretro/peel3ds, libretro/uzdoom
 msgctxt "game_options"
 msgid "1.75x"
 msgstr ""
@@ -534,6 +554,11 @@ msgstr ""
 #. TRANSLATION: vita3k
 msgctxt "game_options"
 msgid "1.75x (1680x952)"
+msgstr ""
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "1.75x (700x420)"
 msgstr ""
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
@@ -729,7 +754,7 @@ msgctxt "game_options"
 msgid "100 ms"
 msgstr ""
 
-#. TRANSLATION: azahar, doom3, gaelco-loader, libretro/bsnes-jg, libretro/geargrafx, ...
+#. TRANSLATION: azahar, dhewm3, gaelco-loader, libretro/bsnes-jg, libretro/geargrafx, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "100% (Default)"
@@ -1743,9 +1768,14 @@ msgctxt "game_options"
 msgid "1x (640x480) (Default)"
 msgstr "1x (640x480) (oletus)"
 
-#. TRANSLATION: eden, lichii
+#. TRANSLATION: lichii
 msgctxt "game_options"
 msgid "1x (720p/1080p)"
+msgstr ""
+
+#. TRANSLATION: eden
+msgctxt "game_options"
+msgid "1x (720p/1080p) (Default)"
 msgstr ""
 
 #. TRANSLATION: corsixth, dsperate, keisho, libretro/amiberry, libretro/fake08, ...
@@ -1754,13 +1784,13 @@ msgctxt "game_options"
 msgid "1x (Default)"
 msgstr "1x (oletus)"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "1x (Native 400x240)"
 msgstr "1x (alkuperäinen 400x240)"
 
-#. TRANSLATION: mupen64plus
+#. TRANSLATION: gopher64, mupen64plus
 #, fuzzy
 msgctxt "game_options"
 msgid "1x (Native)"
@@ -1843,7 +1873,7 @@ msgctxt "game_options"
 msgid "2 Extra Columns"
 msgstr "2 ylimääräistä saraketta"
 
-#. TRANSLATION: libretro/bsnes-jg, libretro/handy, libretro/potator
+#. TRANSLATION: libretro/handy, libretro/potator
 #, fuzzy
 msgctxt "game_options"
 msgid "2 Frames"
@@ -1922,7 +1952,7 @@ msgctxt "game_options"
 msgid "2.0 (Minimum sharpness)"
 msgstr "2,0 (vähimmäisterävyys)"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "2.00x"
 msgstr ""
@@ -1938,7 +1968,7 @@ msgctxt "game_options"
 msgid "2.0x (25.00Mhz)"
 msgstr "2,0x (25,00 MHz)"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "2.25x"
 msgstr ""
@@ -1964,7 +1994,7 @@ msgctxt "game_options"
 msgid "2.5 MB"
 msgstr ""
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "2.50x"
 msgstr ""
@@ -1990,7 +2020,7 @@ msgctxt "game_options"
 msgid "2.5x Native"
 msgstr "2,5-kertainen alkuperäiseen verrattuna"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "2.75x"
 msgstr ""
@@ -2077,7 +2107,7 @@ msgctxt "game_options"
 msgid "200% (Default)"
 msgstr "200 % (oletus)"
 
-#. TRANSLATION: doom3
+#. TRANSLATION: dhewm3
 #, fuzzy
 msgctxt "game_options"
 msgid "200% (Maximum)"
@@ -2664,7 +2694,7 @@ msgctxt "game_options"
 msgid "3 1/2 Disk (Drive 4)"
 msgstr "3 1/2 tuuman levy (asema 4)"
 
-#. TRANSLATION: libretro/bsnes-jg, libretro/handy, libretro/potator
+#. TRANSLATION: libretro/handy, libretro/potator
 #, fuzzy
 msgctxt "game_options"
 msgid "3 Frames"
@@ -2758,7 +2788,7 @@ msgctxt "game_options"
 msgid "3.0 MHz"
 msgstr "3,0 MHz"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "3.00x"
 msgstr ""
@@ -2768,7 +2798,7 @@ msgctxt "game_options"
 msgid "3.0x"
 msgstr ""
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "3.25x"
 msgstr ""
@@ -2784,7 +2814,7 @@ msgctxt "game_options"
 msgid "3.5 MHz"
 msgstr "3,5 MHz"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "3.50x"
 msgstr ""
@@ -2800,7 +2830,7 @@ msgctxt "game_options"
 msgid "3.5x Native"
 msgstr "3,5-kertainen alkuperäiseen verrattuna"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "3.75x"
 msgstr ""
@@ -3231,19 +3261,19 @@ msgctxt "game_options"
 msgid "3D TEXTURE FILTER"
 msgstr "3D-TEKSTUURISUODATIN"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "3DS SYSTEM LANGUAGE"
 msgstr "3DS-JÄRJESTELMÄN KIELI"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "3DS SYSTEM MODEL"
 msgstr "3DS-JÄRJESTELMÄMALLI"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "3DS SYSTEM REGION"
@@ -3327,7 +3357,7 @@ msgctxt "game_options"
 msgid "4 Extra Columns"
 msgstr "4 ylimääräistä saraketta"
 
-#. TRANSLATION: libretro/bsnes-jg, libretro/handy, libretro/potator
+#. TRANSLATION: libretro/handy, libretro/potator
 #, fuzzy
 msgctxt "game_options"
 msgid "4 Frames"
@@ -3425,13 +3455,13 @@ msgctxt "game_options"
 msgid "4.0 MHz"
 msgstr "4,0 MHz"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "4.00x (Default)"
 msgstr "4,00x (oletus)"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "4.25x"
 msgstr ""
@@ -3447,7 +3477,7 @@ msgctxt "game_options"
 msgid "4.5 MHz"
 msgstr "4,5 MHz"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "4.50x"
 msgstr ""
@@ -3467,7 +3497,7 @@ msgctxt "game_options"
 msgid "4.5x (4320x2448)"
 msgstr ""
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "4.75x"
 msgstr ""
@@ -3891,12 +3921,12 @@ msgctxt "game_options"
 msgid "5.0 MHz (Default)"
 msgstr "5,0 MHz (oletus)"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "5.00x"
 msgstr ""
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "5.25x"
 msgstr ""
@@ -3912,7 +3942,7 @@ msgctxt "game_options"
 msgid "5.5 MHz"
 msgstr "5,5 MHz"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "5.50x"
 msgstr ""
@@ -3922,7 +3952,7 @@ msgctxt "game_options"
 msgid "5.5x (5280x2992)"
 msgstr ""
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "5.75x"
 msgstr ""
@@ -4234,7 +4264,7 @@ msgctxt "game_options"
 msgid "6.0 MHz"
 msgstr "6,0 MHz"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 msgctxt "game_options"
 msgid "6.00x"
 msgstr ""
@@ -4604,7 +4634,7 @@ msgctxt "game_options"
 msgid "72 fps"
 msgstr "72 kuvaa sekunnissa"
 
-#. TRANSLATION: libretro/yabasanshiro, theforceengine, yabasanshiro
+#. TRANSLATION: libretro/yabasanshiro, tarvos, theforceengine
 msgctxt "game_options"
 msgid "720p"
 msgstr ""
@@ -5477,12 +5507,6 @@ msgctxt "game_options"
 msgid "ALSA (Default)"
 msgstr "ALSA (oletus)"
 
-#. TRANSLATION: libretro
-#, fuzzy
-msgctxt "game_options"
-msgid "ALSAThread"
-msgstr "ALSAThread"
-
 #. TRANSLATION: vpinball
 #, fuzzy
 msgctxt "game_options"
@@ -6020,6 +6044,11 @@ msgctxt "game_options"
 msgid "AUTO DETECTED SGB MODEL"
 msgstr "TUNNISTETTU SGB-MALLI"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "AUTO FRAME SKIP"
+msgstr ""
+
 #. TRANSLATION: ppsspp
 msgctxt "game_options"
 msgid "AUTO FRAMESKIP"
@@ -6206,12 +6235,6 @@ msgstr "Accel"
 msgctxt "game_options"
 msgid "Access to modding and other advanced options."
 msgstr "Pääsy modaus- ja muihin edistyneisiin asetuksiin."
-
-#. TRANSLATION: xenia-edge
-#, fuzzy
-msgctxt "game_options"
-msgid "Accuracy"
-msgstr "Tarkkuus"
 
 #. TRANSLATION: eka2l1
 #, fuzzy
@@ -6464,8 +6487,8 @@ msgid ""
 "Additional sharpness intensity when using CAS filter. Higher value = more "
 "sharpening (0.0 to 1.0)."
 msgstr ""
-"CAS-suodattimen käytön yhteydessä käytettävä terävyyden voimakkuus. Suurempi"
-" arvo = voimakkaampi terävöitys (0,0–1,0)."
+"CAS-suodattimen käytön yhteydessä käytettävä terävyyden voimakkuus. Suurempi "
+"arvo = voimakkaampi terävöitys (0,0–1,0)."
 
 #. TRANSLATION: cannonball
 #, fuzzy
@@ -6556,8 +6579,8 @@ msgid ""
 "damage your device."
 msgstr ""
 "Säädä Ryzen Mobile -sarjan prosessorille syötettävän tehon (wattien) "
-"prosenttiosuutta sen oletusarvoisen enimmäisarvon perusteella. Huomio: liian"
-" korkean tehoarvon asettaminen voi vahingoittaa laitettasi."
+"prosenttiosuutta sen oletusarvoisen enimmäisarvon perusteella. Huomio: liian "
+"korkean tehoarvon asettaminen voi vahingoittaa laitettasi."
 
 #. TRANSLATION: xenia-edge
 #, fuzzy
@@ -6780,12 +6803,6 @@ msgctxt "game_options"
 msgid "Allows loading protected games without subchannel information."
 msgstr "Mahdollistaa suojattujen pelien lataamisen ilman alikanavatietoja."
 
-#. TRANSLATION: mame
-#, fuzzy
-msgctxt "game_options"
-msgid "Allows the use of switchres profiles if present."
-msgstr "Mahdollistaa switchres-profiilien käytön, jos niitä on käytettävissä."
-
 #. TRANSLATION: libretro/mednafen_psx, libretro/pcsx_rearmed
 #, fuzzy
 msgctxt "game_options"
@@ -6804,7 +6821,7 @@ msgctxt "game_options"
 msgid "Allows up to 8 controllers in supported games."
 msgstr "Tukee enintään 8 ohjainta tuetuissa peleissä."
 
-#. TRANSLATION: armsx2, pcsx2
+#. TRANSLATION: armsx2, pcsx2, pcsx2x6
 #, fuzzy
 msgctxt "game_options"
 msgid "Allows user replaceable textures."
@@ -6932,11 +6949,10 @@ msgstr ""
 "Lisävärinä, joka voimistuu kaasupolkimen painalluksen myötä. Se ei johdu "
 "pelistä. Sammuta se, jotta tunnet vain pelin voimanpalautteen."
 
-#. TRANSLATION: yabasanshiro
-#, fuzzy
+#. TRANSLATION: tarvos
 msgctxt "game_options"
-msgid "Analog"
-msgstr "Analoginen"
+msgid "Analog (Default)"
+msgstr ""
 
 #. TRANSLATION: cave3rd.demul.keys
 #, fuzzy
@@ -7046,6 +7062,13 @@ msgctxt "game_options"
 msgid "Analog deadzone for paddles. Core default (15)."
 msgstr "Paddle-ohjaimien analoginen kuollut alue. Ytimen oletusarvo (15)."
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid ""
+"Analog is the Saturn 3D Control Pad. Choose Digital for games that do not "
+"respond to it."
+msgstr ""
+
 #. TRANSLATION: libretro/stella
 #, fuzzy
 msgctxt "game_options"
@@ -7082,6 +7105,11 @@ msgstr "Anime4K"
 msgctxt "game_options"
 msgid "Anime4K (OpenGL only)"
 msgstr "Anime4K (vain OpenGL)"
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "Anime4K Ultrafast"
+msgstr ""
 
 #. TRANSLATION: keisho
 #, fuzzy
@@ -7290,7 +7318,7 @@ msgctxt "game_options"
 msgid "Apply one of the game's built-in shaders."
 msgstr "Käytä yhtä pelin sisäänrakennetuista varjostimista."
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid ""
@@ -7299,6 +7327,13 @@ msgid ""
 msgstr ""
 "Käytä tekstuurisuodatusta kuvanlaadun parantamiseksi. Jotkin suodattimet "
 "voivat vaikuttaa merkittävästi suorituskykyyn."
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Apply the CRT Aperture shader. The display area must be at least as large as "
+"the internal rendering resolution."
+msgstr ""
 
 #. TRANSLATION: libretro/geargrafx
 #, fuzzy
@@ -7546,6 +7581,11 @@ msgctxt "game_options"
 msgid "Asia"
 msgstr "Aasia"
 
+#. TRANSLATION: ikemen
+msgctxt "game_options"
+msgid "Aspect ratio used during matches."
+msgstr ""
+
 #. TRANSLATION: libretro/quicknes
 #, fuzzy
 msgctxt "game_options"
@@ -7630,7 +7670,7 @@ msgctxt "game_options"
 msgid "Atomic (Default)"
 msgstr "Atomic (oletus)"
 
-#. TRANSLATION: bstone.keys, openjk.keys
+#. TRANSLATION: bstone.keys, openjk.keys, quake2.vkquake2.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Attack"
@@ -7658,8 +7698,7 @@ msgstr ""
 #, fuzzy
 msgctxt "game_options"
 msgid "Audio buffer level below which frames are skipped (Manual)."
-msgstr ""
-"Äänipuskurin taso, jonka alapuolella kehyksiä ohitetaan (Manuaalinen)."
+msgstr "Äänipuskurin taso, jonka alapuolella kehyksiä ohitetaan (Manuaalinen)."
 
 #. TRANSLATION: libretro/race
 #, fuzzy
@@ -7698,7 +7737,7 @@ msgctxt "game_options"
 msgid "August"
 msgstr "elokuu"
 
-#. TRANSLATION: eden, libretro/azahar, lichii, ryujinx, xenia-edge, ...
+#. TRANSLATION: eden, libretro/azahar, libretro/peel3ds, lichii, ryujinx, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Australia"
@@ -7733,6 +7772,11 @@ msgstr "Auto (PPSSPP:n oletusasetus)"
 msgctxt "game_options"
 msgid "Auto (Threshold)"
 msgstr "Auto (kynnysarvo)"
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "Auto (match the game) (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/sameboy
 #, fuzzy
@@ -7933,7 +7977,7 @@ msgstr ""
 "Automaattinen asetus käyttää ensin näytönohjaimen omaa kooderia ja sen "
 "jälkeen ohjelmistokooderia."
 
-#. TRANSLATION: armsx2, pcsx2
+#. TRANSLATION: armsx2, pcsx2, pcsx2x6
 #, fuzzy
 msgctxt "game_options"
 msgid "Automatically loads and applies cheats on game start."
@@ -7955,8 +7999,8 @@ msgid ""
 "Automatically sets aspect ratio to 16/9 for games that natively support it. "
 "2D elements like HUD/UI may be stretched."
 msgstr ""
-"Asettaa kuvasuhteen automaattisesti arvoon 16/9 peleissä, jotka tukevat sitä"
-" natiivisti. 2D-elementit, kuten HUD ja käyttöliittymä, saattavat venyä."
+"Asettaa kuvasuhteen automaattisesti arvoon 16/9 peleissä, jotka tukevat sitä "
+"natiivisti. 2D-elementit, kuten HUD ja käyttöliittymä, saattavat venyä."
 
 #. TRANSLATION: libretro/gearboy
 #, fuzzy
@@ -8192,7 +8236,7 @@ msgctxt "game_options"
 msgid "BILINEAR FILTERING"
 msgstr "BILINEAARINEN SUODATUS"
 
-#. TRANSLATION: libretro/gpsp
+#. TRANSLATION: libretro/gpsp, tarvos
 #, fuzzy
 msgctxt "game_options"
 msgid "BIOS"
@@ -8392,7 +8436,7 @@ msgctxt "game_options"
 msgid "BRETT HULL HOCKEY"
 msgstr "BRETT HULLIN JÄÄKIEKKO"
 
-#. TRANSLATION: doom3, keisho, openjk, openmohaa
+#. TRANSLATION: dhewm3, keisho, openjk, openmohaa
 #, fuzzy
 msgctxt "game_options"
 msgid "BRIGHTNESS"
@@ -8639,7 +8683,7 @@ msgctxt "game_options"
 msgid "Better performance with hardware rendering."
 msgstr "Parempi suorituskyky laitteistopohjaisella renderoinnilla."
 
-#. TRANSLATION: azahar, cemu, eden, libretro/azahar, libretro/supermodel, ...
+#. TRANSLATION: azahar, cemu, eden, libretro/azahar, libretro/peel3ds, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Bicubic"
@@ -9018,7 +9062,7 @@ msgctxt "game_options"
 msgid "Bottom Right"
 msgstr "Oikeassa alakulmassa"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "Bottom Screen"
@@ -9827,7 +9871,7 @@ msgctxt "game_options"
 msgid "COMPETITION TIMER"
 msgstr "KILPAILUN AJASTIN"
 
-#. TRANSLATION: yabasanshiro
+#. TRANSLATION: tarvos
 #, fuzzy
 msgctxt "game_options"
 msgid "COMPUTE SHADER"
@@ -9892,7 +9936,7 @@ msgctxt "game_options"
 msgid "CONTROL CHOICE"
 msgstr "OHJAUSVALINTA"
 
-#. TRANSLATION: libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus, rpcs3
+#. TRANSLATION: gopher64, libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus, rpcs3, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "CONTROLLER 1"
@@ -9915,7 +9959,7 @@ msgctxt "game_options"
 msgid "CONTROLLER 1 TYPE"
 msgstr "OHJAIMEN 1 TYYPPI"
 
-#. TRANSLATION: libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus, rpcs3
+#. TRANSLATION: gopher64, libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus, rpcs3, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "CONTROLLER 2"
@@ -9938,7 +9982,7 @@ msgctxt "game_options"
 msgid "CONTROLLER 2 TYPE"
 msgstr "OHJAIMEN 2 TYYPPI"
 
-#. TRANSLATION: libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus, rpcs3
+#. TRANSLATION: gopher64, libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus, rpcs3, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "CONTROLLER 3"
@@ -9962,7 +10006,7 @@ msgctxt "game_options"
 msgid "CONTROLLER 3 TYPE"
 msgstr "OHJAIN 3 -TYYPPI"
 
-#. TRANSLATION: libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus, rpcs3
+#. TRANSLATION: gopher64, libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus, rpcs3, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "CONTROLLER 4"
@@ -10016,6 +10060,11 @@ msgctxt "game_options"
 msgid "CONTROLLER COMBINATION"
 msgstr "OHJAIMIEN YHDISTELMÄ"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "CONTROLLER LAYOUT"
+msgstr ""
+
 #. TRANSLATION: linuxloader
 #, fuzzy
 msgctxt "game_options"
@@ -10045,7 +10094,7 @@ msgctxt "game_options"
 msgid "CONTROLLER TO LIGHT GUN"
 msgstr "OHJAIN VALOASEEKSI"
 
-#. TRANSLATION: libretro/mupen64plus-next, libretro/parallel_n64, libretro/vice_x128, libretro/vice_x64, libretro/vice_x64sc, ...
+#. TRANSLATION: gopher64, libretro/mupen64plus-next, libretro/parallel_n64, libretro/vice_x128, libretro/vice_x64, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "CONTROLLER TYPE"
@@ -10067,13 +10116,13 @@ msgctxt "game_options"
 msgid "CONTROLLER VIBRATION"
 msgstr "OHJAIMEN TÄRINÄ"
 
-#. TRANSLATION: duckstation, libretro/genesisplusgx, libretro/genesisplusgx-expanded, libretro/picodrive, xenia-edge, ...
+#. TRANSLATION: duckstation, eden, libretro/genesisplusgx, libretro/genesisplusgx-expanded, libretro/picodrive, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "CONTROLLERS"
 msgstr "OHJAIMET"
 
-#. TRANSLATION: armsx2, dolphin, libretro/amiberry, libretro/anybor, libretro/anygm, ...
+#. TRANSLATION: armsx2, dolphin, gopher64, libretro/amiberry, libretro/anybor, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "CONTROLS"
@@ -10126,12 +10175,6 @@ msgstr "CPU"
 msgctxt "game_options"
 msgid "CPU (Default)"
 msgstr "CPU (oletus)"
-
-#. TRANSLATION: xemu-chihiro
-#, fuzzy
-msgctxt "game_options"
-msgid "CPU BOOST"
-msgstr "CPU BOOST"
 
 #. TRANSLATION: amiberry, libretro/fbneo, libretro/hatari, libretro/puae, libretro/puae2021, ...
 #, fuzzy
@@ -10300,8 +10343,8 @@ msgid ""
 "CPU-GPU latency limit. Lower values improve latency but may reduce "
 "performance."
 msgstr ""
-"CPU:n ja GPU:n viiveen raja-arvo. Pienemmät arvot parantavat viivettä, mutta"
-" saattavat heikentää suorituskykyä."
+"CPU:n ja GPU:n viiveen raja-arvo. Pienemmät arvot parantavat viivettä, mutta "
+"saattavat heikentää suorituskykyä."
 
 #. TRANSLATION: libretro/fmsx
 #, fuzzy
@@ -10495,17 +10538,16 @@ msgctxt "game_options"
 msgid "CRT SCANLINES"
 msgstr "CRT-SKANNAUSVIIVAT"
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "CRT SHADER"
+msgstr ""
+
 #. TRANSLATION: gaelco-loader
 #, fuzzy
 msgctxt "game_options"
 msgid "CRT SHADOW MASK"
 msgstr "CRT-varjomaski"
-
-#. TRANSLATION: mame
-#, fuzzy
-msgctxt "game_options"
-msgid "CRT SWITCHRES"
-msgstr "CRT-kytkimet"
 
 #. TRANSLATION: amiberry
 #, fuzzy
@@ -10776,8 +10818,8 @@ msgid ""
 "Can fix physics and gameplay bugs in some titles. Only relevant for dynamic "
 "or LLVM SPU decoder."
 msgstr ""
-"Voi korjata fysiikka- ja pelattavuusvirheitä joissakin peleissä. Koskee vain"
-" dynaamista tai LLVM SPU -dekooderia."
+"Voi korjata fysiikka- ja pelattavuusvirheitä joissakin peleissä. Koskee vain "
+"dynaamista tai LLVM SPU -dekooderia."
 
 #. TRANSLATION: libretro/fbneo
 #, fuzzy
@@ -11036,7 +11078,7 @@ msgctxt "game_options"
 msgid "Change the console's country from the default of the United States."
 msgstr "Muuta konsolin maaksi jotain muuta kuin oletusarvoinen Yhdysvallat."
 
-#. TRANSLATION: doom3, openjk, openmohaa
+#. TRANSLATION: dhewm3, openjk, openmohaa
 #, fuzzy
 msgctxt "game_options"
 msgid "Change the game's brightness."
@@ -11047,7 +11089,7 @@ msgctxt "game_options"
 msgid "Change the game's language."
 msgstr "Vaihda pelin kieltä."
 
-#. TRANSLATION: doom3
+#. TRANSLATION: dhewm3
 #, fuzzy
 msgctxt "game_options"
 msgid ""
@@ -11092,14 +11134,9 @@ msgstr ""
 "All Timers -asetusta, jotta peli toimii oikealla nopeudella."
 
 #. TRANSLATION: libretro
-#, fuzzy
 msgctxt "game_options"
-msgid ""
-"Changing driver can improve audio performance and reduce distortion. "
-"Alsathread is recommended for low-end systems."
+msgid "Changing driver can improve audio performance and reduce distortion."
 msgstr ""
-"Kaiuttimen vaihtaminen voi parantaa äänenlaatua ja vähentää vääristymiä. "
-"Alsathread-tekniikkaa suositellaan edullisille järjestelmille."
 
 #. TRANSLATION: xenia-edge
 #, fuzzy
@@ -11109,8 +11146,8 @@ msgid ""
 "is not guaranteed to work with all games."
 msgstr ""
 "Tämän asetuksen muuttaminen jäljittelee alkuperäisen Xbox 360 -konsolin "
-"käyttöliittymän tarkkuutta. Ei voida taata, että tämä toimii kaikkien pelien"
-" kanssa."
+"käyttöliittymän tarkkuutta. Ei voida taata, että tämä toimii kaikkien pelien "
+"kanssa."
 
 #. TRANSLATION: libretro/panda3ds
 #, fuzzy
@@ -11130,13 +11167,13 @@ msgctxt "game_options"
 msgid "Chile"
 msgstr "Chile"
 
-#. TRANSLATION: eden, libretro/anygm, libretro/azahar, lichii, ryujinx, ...
+#. TRANSLATION: eden, libretro/anygm, libretro/azahar, libretro/peel3ds, lichii, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "China"
 msgstr "Kiina"
 
-#. TRANSLATION: cemu, doom3, eden, libretro/anygm, lichii, ...
+#. TRANSLATION: cemu, dhewm3, eden, libretro/anygm, lichii, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Chinese"
@@ -11215,7 +11252,7 @@ msgctxt "game_options"
 msgid "Choose hardware for the memory expansion slot"
 msgstr "Valitse laitteisto muistin laajennuspaikkaan"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "Choose how the 3DS screens are arranged in the display."
@@ -11339,18 +11376,6 @@ msgctxt "game_options"
 msgid "Choose the combat difficulty."
 msgstr "Valitse taistelun vaikeustaso."
 
-#. TRANSLATION: yabasanshiro
-#, fuzzy
-msgctxt "game_options"
-msgid "Choose the controller 1 user mode."
-msgstr "Valitse ohjain 1:n käyttäjätila."
-
-#. TRANSLATION: yabasanshiro
-#, fuzzy
-msgctxt "game_options"
-msgid "Choose the controller 2 user mode."
-msgstr "Valitse ohjaimen käyttäjätila 2."
-
 #. TRANSLATION: linuxloader
 #, fuzzy
 msgctxt "game_options"
@@ -11360,6 +11385,17 @@ msgid ""
 msgstr ""
 "Valitse ohjaimen asetukset. EVDEV sopii monenlaisiin ohjaimiin, "
 "valopistooleihin ja ohjauspyöriin. SDL2 on tarkoitettu vain peliohjaimille."
+
+#. TRANSLATION: eden, lichii
+msgctxt "game_options"
+msgid "Choose the controller the game sees."
+msgstr ""
+
+#. TRANSLATION: eden, lichii
+msgctxt "game_options"
+msgid ""
+"Choose the controller the game sees. Handheld needs the console undocked."
+msgstr ""
 
 #. TRANSLATION: openjk
 #, fuzzy
@@ -11384,6 +11420,13 @@ msgstr "Valitse pelin vaikeustaso."
 msgctxt "game_options"
 msgid "Choose the graphics API used for rendering."
 msgstr "Valitse renderointiin käytettävä grafiikka-API."
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid ""
+"Choose the graphics API used for rendering. Vulkan is experimental; without "
+"a Vulkan driver OpenGL is used."
+msgstr ""
 
 #. TRANSLATION: openmohaa
 #, fuzzy
@@ -11480,8 +11523,7 @@ msgstr "Valitse tekstuurisuodattimen tyyppi."
 #, fuzzy
 msgctxt "game_options"
 msgid "Choose to enable or disable cutscenes."
-msgstr ""
-"Voit valita, otatko välianimaatiot käyttöön vai poistatko ne käytöstä."
+msgstr "Voit valita, otatko välianimaatiot käyttöön vai poistatko ne käytöstä."
 
 #. TRANSLATION: openjkdf2
 #, fuzzy
@@ -11581,12 +11623,18 @@ msgstr ""
 "Valitse käytettävä grafiikka-API-kirjasto. Vulkan ei välttämättä toimi "
 "kaikilla laitteistoilla."
 
+#. TRANSLATION: stk
+msgctxt "game_options"
+msgid ""
+"Choose which graphics API to use. Try OpenGL if the game runs badly with "
+"Vulkan."
+msgstr ""
+
 #. TRANSLATION: rpcs3
 #, fuzzy
 msgctxt "game_options"
 msgid "Choose which graphics backend to use. Vulkan is heavily recommended."
-msgstr ""
-"Valitse käytettävä grafiikkaympäristö. Vulkania suositellaan vahvasti."
+msgstr "Valitse käytettävä grafiikkaympäristö. Vulkania suositellaan vahvasti."
 
 #. TRANSLATION: theforceengine
 #, fuzzy
@@ -11600,7 +11648,7 @@ msgctxt "game_options"
 msgid "Choose which pad to control your hero."
 msgstr "Valitse, millä ohjainlaitteella ohjaat sankariasi."
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid ""
@@ -11609,6 +11657,11 @@ msgid ""
 msgstr ""
 "Valitse, mikä näyttö näkyy näkyvästi yhden näytön tai suuren näytön "
 "asetteluissa."
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "Choose which shoulder buttons are the Saturn C and Z buttons."
+msgstr ""
 
 #. TRANSLATION: hatari, libretro/hatarib
 #, fuzzy
@@ -11922,18 +11975,8 @@ msgid ""
 "Compile shaders on next launch of game (one time). Reduces micro-freezes. "
 "Vulkan only."
 msgstr ""
-"Kompiloi varjostimet pelin seuraavalla käynnistyskerralla (kerran). Vähentää"
-" pieniä jumittumisia. Vain Vulkan."
-
-#. TRANSLATION: xemu-chihiro
-#, fuzzy
-msgctxt "game_options"
-msgid ""
-"Compile the game's known shaders during boot to avoid stutter. Needs GPU "
-"boost."
-msgstr ""
-"Käännä pelin tunnetut varjostimet käynnistyksen yhteydessä, jotta vältät "
-"pätkimisen. Vaatii GPU Boost -ominaisuuden."
+"Kompiloi varjostimet pelin seuraavalla käynnistyskerralla (kerran). Vähentää "
+"pieniä jumittumisia. Vain Vulkan."
 
 #. TRANSLATION: openmohaa
 #, fuzzy
@@ -12278,6 +12321,11 @@ msgctxt "keys_files"
 msgid "Crouch"
 msgstr "Crouch"
 
+#. TRANSLATION: quake2.vkquake2.keys
+msgctxt "keys_files"
+msgid "Crouch / swim down"
+msgstr ""
+
 #. TRANSLATION: eden
 #, fuzzy
 msgctxt "game_options"
@@ -12391,8 +12439,7 @@ msgstr "Mukautettu 9"
 #, fuzzy
 msgctxt "game_options"
 msgid "Custom Keyboard Binds (best for Pad2Key)"
-msgstr ""
-"Mukautetut näppäinyhdistelmät (sopivat parhaiten Pad2Key-sovellukseen)"
+msgstr "Mukautetut näppäinyhdistelmät (sopivat parhaiten Pad2Key-sovellukseen)"
 
 #. TRANSLATION: etlegacy
 #, fuzzy
@@ -12770,17 +12817,16 @@ msgctxt "game_options"
 msgid "DISABLE CONTEXT PROMOTION"
 msgstr "POISTA KONTEKSTIN ESILLOITTAMINEN KÄYTÖSTÄ"
 
-#. TRANSLATION: ppsspp
-#, fuzzy
-msgctxt "game_options"
-msgid "DISABLE CULLING"
-msgstr "POISTA SUODATUS KÄYTÖSTÄ"
-
 #. TRANSLATION: libretro/puae, libretro/puae2021
 #, fuzzy
 msgctxt "game_options"
 msgid "DISABLE EMULATOR JOYSTICK"
 msgstr "POISTA EMULAATTORIN JOYSTICK KÄYTÖSTÄ"
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "DISABLE EXPANSION PAK"
+msgstr ""
 
 #. TRANSLATION: libretro/mu
 #, fuzzy
@@ -12830,7 +12876,7 @@ msgctxt "game_options"
 msgid "DISK TYPE"
 msgstr "LEVYTYYPPI"
 
-#. TRANSLATION: arcadeduck, armsx2, dolphin, duckstation, libretro/2048, ...
+#. TRANSLATION: arcadeduck, armsx2, dolphin, duckstation, ikemen, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "DISPLAY"
@@ -13301,7 +13347,7 @@ msgctxt "game_options"
 msgid "Default Performance Settings"
 msgstr "Oletusarvoiset suorituskykyasetukset"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "Default Top-Bottom"
@@ -13318,16 +13364,14 @@ msgstr "Oletusarvot mallikohtaisesti"
 msgctxt "game_options"
 msgid "Default is Off on Raspberry Pi 4/5 and On elsewhere."
 msgstr ""
-"Oletusasetus on ”Off” Raspberry Pi 4/5 -laitteissa ja ”On” muissa "
-"laitteissa."
+"Oletusasetus on ”Off” Raspberry Pi 4/5 -laitteissa ja ”On” muissa laitteissa."
 
 #. TRANSLATION: libretro/zesarpcw
 #, fuzzy
 msgctxt "game_options"
 msgid "Default mapping, or custom key assignments set in RetroArch."
 msgstr ""
-"Oletusmääritykset tai RetroArchissa määritetyt mukautetut "
-"näppäinmääritykset."
+"Oletusmääritykset tai RetroArchissa määritetyt mukautetut näppäinmääritykset."
 
 #. TRANSLATION: rpcs3
 #, fuzzy
@@ -13418,6 +13462,11 @@ msgstr ""
 "Pakettien välityskohde ja -portti. Jätä tämä kenttä tyhjäksi, jos haluat "
 "syöttää tiedot manuaalisesti xemu.toml-määritystiedostoon."
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "Detect"
+msgstr ""
+
 #. TRANSLATION: libretro/melondsds
 #, fuzzy
 msgctxt "game_options"
@@ -13489,7 +13538,7 @@ msgctxt "game_options"
 msgid "Dick Smith Electronics VZ-200/300 snapshots"
 msgstr "Dick Smith Electronics VZ-200/300 -kuvia"
 
-#. TRANSLATION: yabasanshiro
+#. TRANSLATION: tarvos
 #, fuzzy
 msgctxt "game_options"
 msgid "Digital"
@@ -13584,8 +13633,8 @@ msgstr "Poista kyselyt käytöstä"
 msgctxt "game_options"
 msgid "Disable all input processing (view-only mode). Moonlight Embedded only."
 msgstr ""
-"Poista kaikki syötteen käsittely käytöstä (vain katselutila). Vain Moonlight"
-" Embedded."
+"Poista kaikki syötteen käsittely käytöstä (vain katselutila). Vain Moonlight "
+"Embedded."
 
 #. TRANSLATION: f2bgl
 #, fuzzy
@@ -13622,8 +13671,8 @@ msgstr "Poista muistin kirjoitustarkkailujen tuki käytöstä ntdll-kirjastossa.
 msgctxt "game_options"
 msgid "Disable to access the system's settings, like time and language."
 msgstr ""
-"Poista käytöstä, jotta pääset järjestelmän asetuksiin, kuten kellonaikaan ja"
-" kieleen."
+"Poista käytöstä, jotta pääset järjestelmän asetuksiin, kuten kellonaikaan ja "
+"kieleen."
 
 #. TRANSLATION: libretro/pocketsnes
 #, fuzzy
@@ -13779,6 +13828,16 @@ msgstr "Näytä pelin sisäiset saavutusilmoitukset."
 msgctxt "game_options"
 msgid "Display on screen information like savestate, config warning, etc."
 msgstr "Näytä ruudulla tietoja, kuten tallennustila, asetusvaroitukset jne."
+
+#. TRANSLATION: libretro
+msgctxt "game_options"
+msgid "Display the current frame count on screen."
+msgstr ""
+
+#. TRANSLATION: libretro
+msgctxt "game_options"
+msgid "Display the current framerate on screen."
+msgstr ""
 
 #. TRANSLATION: libretro/colortvgame
 #, fuzzy
@@ -13962,8 +14021,14 @@ msgid ""
 "Downloads newer PS3 firmware from Sony while a game runs and installs it on "
 "the next launch. Missing firmware is always downloaded."
 msgstr ""
-"Lataa Sonyn uusimman PS3-laiteohjelmiston pelin ollessa käynnissä ja asentaa"
-" sen seuraavalla käynnistyskerralla. Puuttuva laiteohjelmisto ladataan aina."
+"Lataa Sonyn uusimman PS3-laiteohjelmiston pelin ollessa käynnissä ja asentaa "
+"sen seuraavalla käynnistyskerralla. Puuttuva laiteohjelmisto ladataan aina."
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Downsample the upscaled image to native resolution to smooth jagged edges."
+msgstr ""
 
 #. TRANSLATION: xroar
 #, fuzzy
@@ -14047,8 +14112,7 @@ msgctxt "game_options"
 msgid ""
 "Draw the 3D at a multiple of the game's own resolution for a sharper picture."
 msgstr ""
-"Piirrä 3D-kuva pelin oman resoluution kerrannaisena, jotta kuva on "
-"terävämpi."
+"Piirrä 3D-kuva pelin oman resoluution kerrannaisena, jotta kuva on terävämpi."
 
 #. TRANSLATION: keisho
 #, fuzzy
@@ -14067,8 +14131,8 @@ msgid ""
 "Draw the scenery to the edge of the course instead of the arcade's short "
 "range. Daytona USA only."
 msgstr ""
-"Piirrä maisema radan reunaan pelihallin lyhyen kantaman sijaan. Vain Daytona"
-" USA."
+"Piirrä maisema radan reunaan pelihallin lyhyen kantaman sijaan. Vain Daytona "
+"USA."
 
 #. TRANSLATION: flycast, libretro/flycast, libretro/parallel_dc
 #, fuzzy
@@ -14133,6 +14197,11 @@ msgstr ""
 msgctxt "keys_files"
 msgid "Drop weapon"
 msgstr "Pudota ase"
+
+#. TRANSLATION: eden, lichii
+msgctxt "game_options"
+msgid "Dual Joy-Cons"
+msgstr ""
 
 #. TRANSLATION: libretro/snes9x_next
 #, fuzzy
@@ -14220,8 +14289,7 @@ msgstr "Dynaaminen tulkki"
 #, fuzzy
 msgctxt "game_options"
 msgid "Dynamic picks PAL for MSX2 and NTSC otherwise."
-msgstr ""
-"Dynamic valitsee PAL-muodon MSX2:n tapauksessa ja muutoin NTSC-muodon."
+msgstr "Dynamic valitsee PAL-muodon MSX2:n tapauksessa ja muutoin NTSC-muodon."
 
 #. TRANSLATION: rpcs3
 #, fuzzy
@@ -14318,6 +14386,16 @@ msgctxt "game_options"
 msgid "EMULATE PCG-8100"
 msgstr "EMULOI PCG-8100"
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "EMULATE UNFLOADER"
+msgstr ""
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "EMULATE VOICE RECOGNITION UNIT"
+msgstr ""
+
 #. TRANSLATION: dolphin
 #, fuzzy
 msgctxt "game_options"
@@ -14400,7 +14478,7 @@ msgctxt "game_options"
 msgid "ENABLE BOOT ANIMATION"
 msgstr "OTTAA KÄYNNISTYSANIMAATION KÄYTTÖÖN"
 
-#. TRANSLATION: dolphin, duckstation, melonds
+#. TRANSLATION: dolphin, melonds
 #, fuzzy
 msgctxt "game_options"
 msgid "ENABLE CHEATS"
@@ -14514,7 +14592,7 @@ msgctxt "game_options"
 msgid "ENABLE WIDESCREEN"
 msgstr "LAAJAKUVATILA KÄYTTÖÖN"
 
-#. TRANSLATION: armsx2, pcsx2
+#. TRANSLATION: armsx2, pcsx2, pcsx2x6
 #, fuzzy
 msgctxt "game_options"
 msgid "ENABLE WIDESCREEN PATCHES"
@@ -14790,6 +14868,13 @@ msgctxt "game_options"
 msgid "Emulate a pak in the controller expansion port."
 msgstr "Simuloi pak-moduulia ohjaimen laajennusportissa."
 
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid ""
+"Emulate the 3DS GPU's shader multiplication exactly. Slower, for games whose "
+"graphics look wrong without it."
+msgstr ""
+
 #. TRANSLATION: libretro/mesen-s
 #, fuzzy
 msgctxt "game_options"
@@ -14802,6 +14887,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "Emulate the SuperFX instruction cache."
 msgstr "Simuloi SuperFX-käskyvälimuistia."
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "Emulate the USB link used by UNFLoader-compatible Nintendo 64 homebrew."
+msgstr ""
 
 #. TRANSLATION: dolphin
 #, fuzzy
@@ -14851,7 +14941,7 @@ msgstr ""
 "Simuloi Hummerin voimanpalautuksen ohjainkorttia. OutRun 2, R-Tuned ja Sega "
 "Race TV käyttävät sitä aina."
 
-#. TRANSLATION: libretro/hatari
+#. TRANSLATION: libretro/hatari, tarvos
 #, fuzzy
 msgctxt "game_options"
 msgid "Emulated"
@@ -14903,7 +14993,7 @@ msgctxt "game_options"
 msgid "Emulates the electrical noise of the hardware."
 msgstr "Jäljittelee laitteiston sähköistä kohinaa."
 
-#. TRANSLATION: amiga1200.amiberry.keys, amiga500.amiberry.keys, amigacd32.amiberry.keys
+#. TRANSLATION: amiga1200.amiberry.keys, amiga500.amiberry.keys, amigacd32.amiberry.keys, amigademo.amiberry.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Emulator configuration"
@@ -15008,7 +15098,7 @@ msgstr ""
 "Ota MelonDS:n kahden näytön käyttö käyttöön. Jotkin asiaan liittyvät "
 "näyttöasetukset ohitetaan."
 
-#. TRANSLATION: armsx2, pcsx2
+#. TRANSLATION: armsx2, pcsx2, pcsx2x6
 #, fuzzy
 msgctxt "game_options"
 msgid "Enable No-interlacing Patches."
@@ -15269,8 +15359,8 @@ msgid ""
 "Enable or disable bezels being added when content is a 4:3 aspect with a "
 "widescreen display."
 msgstr ""
-"Ota käyttöön tai poista käytöstä kehysten lisääminen, kun sisällön kuvasuhde"
-" on 4:3 ja näyttö on laajakuvamallinen."
+"Ota käyttöön tai poista käytöstä kehysten lisääminen, kun sisällön kuvasuhde "
+"on 4:3 ja näyttö on laajakuvamallinen."
 
 #. TRANSLATION: libretro/mame, mame
 #, fuzzy
@@ -15381,12 +15471,6 @@ msgctxt "game_options"
 msgid "Enable the Virtual Keyboard."
 msgstr "Ota virtuaalinen näppäimistö käyttöön."
 
-#. TRANSLATION: duckstation
-#, fuzzy
-msgctxt "game_options"
-msgid "Enable the cheat list (if available)."
-msgstr "Ota huijauslista käyttöön (jos sellainen on käytettävissä)."
-
 #. TRANSLATION: vpinball
 #, fuzzy
 msgctxt "game_options"
@@ -15397,8 +15481,12 @@ msgstr "Ota alla olevat mukautetut arvot käyttöön."
 #, fuzzy
 msgctxt "game_options"
 msgid "Enable the debug menu and the walk-through-walls button."
+msgstr "Ota käyttöön virheenkorjausvalikko ja seinien läpi kulkemisen painike."
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "Enable the voice accessory for Hey You, Pikachu! and Densha de Go!"
 msgstr ""
-"Ota käyttöön virheenkorjausvalikko ja seinien läpi kulkemisen painike."
 
 #. TRANSLATION: libretro/melondsds
 #, fuzzy
@@ -15579,8 +15667,8 @@ msgid ""
 "Enables run-ahead. Doubles CPU requirements. High numbers can result in "
 "visible jitter."
 msgstr ""
-"Ottaa ennakkokäsittelyn käyttöön. Kaksinkertaistaa prosessorin kuormituksen."
-" Suuret arvot voivat aiheuttaa näkyvää kuvan värinää."
+"Ottaa ennakkokäsittelyn käyttöön. Kaksinkertaistaa prosessorin kuormituksen. "
+"Suuret arvot voivat aiheuttaa näkyvää kuvan värinää."
 
 #. TRANSLATION: moonlight
 #, fuzzy
@@ -15589,8 +15677,8 @@ msgid ""
 "Enables surround sound if your audio card supports it (Consumes more "
 "bandwidth)."
 msgstr ""
-"Ottaa surround-äänen käyttöön, jos äänikorttisi tukee sitä (kuluttaa enemmän"
-" kaistanleveyttä)."
+"Ottaa surround-äänen käyttöön, jos äänikorttisi tukee sitä (kuluttaa enemmän "
+"kaistanleveyttä)."
 
 #. TRANSLATION: libretro/quicknes
 #, fuzzy
@@ -15631,7 +15719,7 @@ msgstr ""
 "”Handheld” 800p-kädessä pidettäville laitteille, ”Max” nopeille "
 "grafiikkakorteille."
 
-#. TRANSLATION: awgl, cemu, dolphin, doom3, eden, ...
+#. TRANSLATION: awgl, cemu, dhewm3, dolphin, eden, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "English"
@@ -15747,8 +15835,8 @@ msgid ""
 "Enhancement. Increase the rendering resolution when in 16:9 ratio. Makes 3D "
 "objects clearer."
 msgstr ""
-"Parannus. Lisää renderointitarkkuutta 16:9-kuvasuhteessa. Tekee "
-"3D-objekteista selkeämpiä."
+"Parannus. Lisää renderointitarkkuutta 16:9-kuvasuhteessa. Tekee 3D-"
+"objekteista selkeämpiä."
 
 #. TRANSLATION: x16emu
 #, fuzzy
@@ -15890,6 +15978,13 @@ msgstr ""
 "Parannus. Pyörivän taustakerroksen (RBG) renderointi korkeammalla "
 "resoluutiolla. Vaatii enemmän suorituskykyä heikommilta laitteilta."
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid ""
+"Enhancement. Rendering resolution of the rotating background layer (RBG), "
+"used for 3D floors and skies."
+msgstr ""
+
 #. TRANSLATION: libretro/mednafen_psx, libretro/swanstation
 #, fuzzy
 msgctxt "game_options"
@@ -15940,8 +16035,7 @@ msgid ""
 "not accurate but can raise frame rates."
 msgstr ""
 "Parannus. Nopeuttaa spritejen piirtämistä järjestelmän kellotaajuutta "
-"nopeammin. Arvo yli 1x ei ole tarkka, mutta voi nostaa "
-"kuvanpäivitysnopeutta."
+"nopeammin. Arvo yli 1x ei ole tarkka, mutta voi nostaa kuvanpäivitysnopeutta."
 
 #. TRANSLATION: libretro/mesen-s
 #, fuzzy
@@ -15970,7 +16064,7 @@ msgctxt "game_options"
 msgid "Enhancement. Upscales textures on 3D objects."
 msgstr "Parannus. Kasvattaa 3D-kohteiden tekstuureja."
 
-#. TRANSLATION: yabasanshiro
+#. TRANSLATION: tarvos
 #, fuzzy
 msgctxt "game_options"
 msgid "Enhancement. Use the compute shader."
@@ -16089,8 +16183,8 @@ msgstr "Tarkka"
 msgctxt "game_options"
 msgid "Exact timing fixes some games at a performance cost."
 msgstr ""
-"Tarkka ajoitus parantaa joidenkin pelien suorituskykyä, mutta siitä aiheutuu"
-" suorituskykyhäviöitä."
+"Tarkka ajoitus parantaa joidenkin pelien suorituskykyä, mutta siitä aiheutuu "
+"suorituskykyhäviöitä."
 
 #. TRANSLATION: dolphin, libretro/dolphin, libretro/parallel_gx1
 #, fuzzy
@@ -16104,7 +16198,7 @@ msgctxt "keys_files"
 msgid "Exit emulator"
 msgstr "Poistu emulaattorista"
 
-#. TRANSLATION: amiga1200.amiberry.keys, amiga500.amiberry.keys, amigacd32.amiberry.keys
+#. TRANSLATION: amiga1200.amiberry.keys, amiga500.amiberry.keys, amigacd32.amiberry.keys, amigademo.amiberry.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Exit the emulator"
@@ -16189,20 +16283,14 @@ msgstr "Laajakuvakäyttöä varten lisättyjä sarakkeita."
 msgctxt "game_options"
 msgid "Extra memory over the 8MB default fastram. Need a 32bit cpu >= 68020."
 msgstr ""
-"Lisämuistia 8 Mt:n oletusarvoisen fastram-muistin lisäksi. Vaatii "
-"32-bittisen prosessorin, joka on vähintään 68020."
+"Lisämuistia 8 Mt:n oletusarvoisen fastram-muistin lisäksi. Vaatii 32-"
+"bittisen prosessorin, joka on vähintään 68020."
 
 #. TRANSLATION: openraven
 #, fuzzy
 msgctxt "game_options"
 msgid "Extrapolate"
 msgstr "Yleistää"
-
-#. TRANSLATION: eden
-#, fuzzy
-msgctxt "game_options"
-msgid "Extreme"
-msgstr "Äärimmäinen"
 
 #. TRANSLATION: libretro/gearsystem
 #, fuzzy
@@ -16401,6 +16489,11 @@ msgstr "ENSIMMÄINEN SKANNAUSRIVA (NTSC)"
 msgctxt "game_options"
 msgid "FIRST SCANLINE (PAL)"
 msgstr "ENSIMMÄINEN SKANNAUSRIVA (PAL)"
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "FIRST-VISIT FREEZES"
+msgstr ""
 
 #. TRANSLATION: openjkdf2
 #, fuzzy
@@ -16701,6 +16794,11 @@ msgstr "FORCE NTSC"
 msgctxt "game_options"
 msgid "FORCE NTSC TIMINGS ON PAL"
 msgstr "PAKOTA NTSC-AJOITUKSET PAL-JÄRJESTELMÄSSÄ"
+
+#. TRANSLATION: dolphin
+msgctxt "game_options"
+msgid "FORCE STEERING WHEEL"
+msgstr ""
 
 #. TRANSLATION: libretro/genesisplusgx-wide
 #, fuzzy
@@ -17003,8 +17101,8 @@ msgid ""
 "FXAA has a lower performance impact, goof for low resolutions. SMAA offers "
 "best quality."
 msgstr ""
-"FXAA:n vaikutus suorituskykyyn on vähäisempi, joten se sopii hyvin matalille"
-" resoluutioille. SMAA tarjoaa parhaan laadun."
+"FXAA:n vaikutus suorituskykyyn on vähäisempi, joten se sopii hyvin matalille "
+"resoluutioille. SMAA tarjoaa parhaan laadun."
 
 #. TRANSLATION: keisho
 #, fuzzy
@@ -17134,12 +17232,6 @@ msgctxt "game_options"
 msgid "Faster"
 msgstr "Nopeammin"
 
-#. TRANSLATION: xemu-chihiro
-#, fuzzy
-msgctxt "game_options"
-msgid "Faster CPU and audio emulation paths."
-msgstr "Nopeammat prosessori- ja ääniemulointireitit."
-
 #. TRANSLATION: libretro/ecwolf
 #, fuzzy
 msgctxt "game_options"
@@ -17170,8 +17262,8 @@ msgid ""
 msgstr ""
 "Tarjoaa alkuperäisen resoluution renderoinnin, analogisten ohjaimien ja "
 "hiiren tuen, kuvanopeuden rajoituksen poistamisen jopa 60 Hz:iin asti, "
-"parannetun kameran, jossa on kallistuksen poistamisvaihtoehto, mukautettavat"
-" taivas- ja taustatoiminnot sekä monia muita hienosäätöjä ja asetuksia."
+"parannetun kameran, jossa on kallistuksen poistamisvaihtoehto, mukautettavat "
+"taivas- ja taustatoiminnot sekä monia muita hienosäätöjä ja asetuksia."
 
 #. TRANSLATION: libretro/melondsds, melonds
 #, fuzzy
@@ -17227,6 +17319,11 @@ msgstr "Täytä"
 msgctxt "game_options"
 msgid "Fill the screen"
 msgstr "Täytä näyttö"
+
+#. TRANSLATION: ikemen
+msgctxt "game_options"
+msgid "Fill the whole screen instead of keeping the game's aspect ratio."
+msgstr ""
 
 #. TRANSLATION: duckstation
 #, fuzzy
@@ -17382,8 +17479,8 @@ msgid ""
 "Fit the DVC for FMV titles. Needs vmpega.rom (or impega.rom for the CD-i "
 "490)."
 msgstr ""
-"Asenna DVC FMV-pelejä varten. Tarvitaan tiedosto vmpega.rom (tai impega.rom,"
-" jos kyseessä on CD-i 490)."
+"Asenna DVC FMV-pelejä varten. Tarvitaan tiedosto vmpega.rom (tai impega.rom, "
+"jos kyseessä on CD-i 490)."
 
 #. TRANSLATION: libretro/anygm
 #, fuzzy
@@ -17446,6 +17543,11 @@ msgstr ""
 "Korjaa kuvan repeily. FIFO (Vsync) ei jätä ruutuja väliin. FIFO Relaxed "
 "sallii kuvan repeilyn, kun järjestelmä toipuu hidastumisesta. Mailbox-"
 "tilassa viive voi olla pienempi, mutta se saattaa jättää ruutuja väliin."
+
+#. TRANSLATION: ikemen
+msgctxt "game_options"
+msgid "Fix screen tearing. Off lowers input lag."
+msgstr ""
 
 #. TRANSLATION: cannonball
 #, fuzzy
@@ -17689,8 +17791,7 @@ msgstr ""
 msgctxt "game_options"
 msgid "For Gyro-enabled games (bound to right analog stick)"
 msgstr ""
-"Gyro-toiminnolla varustetuissa peleissä (sidottu oikeaan analogiseen "
-"sauvaan)"
+"Gyro-toiminnolla varustetuissa peleissä (sidottu oikeaan analogiseen sauvaan)"
 
 #. TRANSLATION: libretro/race
 #, fuzzy
@@ -17734,12 +17835,6 @@ msgstr "Kuvasuhde 16:9"
 msgctxt "game_options"
 msgid "Force 21:9"
 msgstr "Kuvasuhde 21:9"
-
-#. TRANSLATION: eden
-#, fuzzy
-msgctxt "game_options"
-msgid "Force 32:9"
-msgstr "Voima 32:9"
 
 #. TRANSLATION: armsx2, libretro/pcsx2, pcsx2, pcsx2x6
 #, fuzzy
@@ -17904,8 +17999,7 @@ msgstr ""
 msgctxt "game_options"
 msgid "Forces all image copy/blit operations on the CPU."
 msgstr ""
-"Pakottaa kaikki kuvien kopiointi- ja blit-operaatiot suoritettavaksi "
-"CPU:lla."
+"Pakottaa kaikki kuvien kopiointi- ja blit-operaatiot suoritettavaksi CPU:lla."
 
 #. TRANSLATION: rpcs3
 #, fuzzy
@@ -17996,7 +18090,7 @@ msgctxt "game_options"
 msgid "Freeze Timer"
 msgstr "Jäädytysajastin"
 
-#. TRANSLATION: cemu, dolphin, doom3, dsperate, eden, ...
+#. TRANSLATION: cemu, dhewm3, dolphin, dsperate, eden, ...
 msgctxt "game_options"
 msgid "French"
 msgstr "Ranska"
@@ -18164,7 +18258,7 @@ msgctxt "game_options"
 msgid "Full Frame"
 msgstr "Koko kuva"
 
-#. TRANSLATION: yabasanshiro
+#. TRANSLATION: tarvos
 #, fuzzy
 msgctxt "game_options"
 msgid "Full Screen"
@@ -18815,12 +18909,6 @@ msgctxt "game_options"
 msgid "GPU ACCURACY"
 msgstr "GPU:n tarkkuus"
 
-#. TRANSLATION: xemu-chihiro
-#, fuzzy
-msgctxt "game_options"
-msgid "GPU BOOST"
-msgstr "GPU BOOST"
-
 #. TRANSLATION: dolphin
 #, fuzzy
 msgctxt "game_options"
@@ -18844,14 +18932,11 @@ msgstr ""
 "tarpeen joissakin peleissä, jotta ne renderöityvät oikein."
 
 #. TRANSLATION: eden
-#, fuzzy
 msgctxt "game_options"
 msgid ""
-"GPU emulation accuracy. Most games render fine with Normal. High is required "
-"to ensure particles render correctly."
+"GPU emulation accuracy. Low is faster. High is required to ensure particles "
+"render correctly."
 msgstr ""
-"GPU-emuloinnin tarkkuus. Useimmat pelit toimivat hyvin ”Normal”-asetuksella."
-" ”High”-asetus tarvitaan, jotta hiukkaset renderöidään oikein."
 
 #. TRANSLATION: shadps4
 #, fuzzy
@@ -18872,7 +18957,7 @@ msgctxt "game_options"
 msgid "GRAPHICAL USER INTERFACE"
 msgstr "GRAFIIINEN KÄYTTÖLIITTYMÄ"
 
-#. TRANSLATION: azahar, iortcw, keisho, libretro/odin, libretro/pcsx2, ...
+#. TRANSLATION: azahar, gopher64, iortcw, keisho, libretro/odin, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "GRAPHICS"
@@ -19400,7 +19485,7 @@ msgctxt "game_options"
 msgid "Georgia"
 msgstr "Georgia"
 
-#. TRANSLATION: cemu, dolphin, doom3, dsperate, eden, ...
+#. TRANSLATION: cemu, dhewm3, dolphin, dsperate, eden, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "German"
@@ -20008,7 +20093,7 @@ msgctxt "game_options"
 msgid "Half the Cores"
 msgstr "Puolet ytimistä"
 
-#. TRANSLATION: lichii, openraven
+#. TRANSLATION: eden, lichii, openraven
 #, fuzzy
 msgctxt "game_options"
 msgid "Handheld"
@@ -20094,7 +20179,7 @@ msgctxt "game_options"
 msgid "Help and Information"
 msgstr "Ohjeet ja tiedot"
 
-#. TRANSLATION: omf2097.keys
+#. TRANSLATION: omf2097.keys, quake2.vkquake2.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Help computer"
@@ -20113,8 +20198,8 @@ msgid ""
 "Helps forcing an international Japanese version to English. Unlocking more "
 "European languages etc."
 msgstr ""
-"Auttaa pakottamaan kansainvälisen japaninkielisen version englanniksi. Lisää"
-" käytettävissä olevia eurooppalaisia kieliä jne."
+"Auttaa pakottamaan kansainvälisen japaninkielisen version englanniksi. Lisää "
+"käytettävissä olevia eurooppalaisia kieliä jne."
 
 #. TRANSLATION: rpcs3
 #, fuzzy
@@ -20123,8 +20208,8 @@ msgid ""
 "Helps reduce CPU power consumption by throttling idle threads. Recommended "
 "for handhelds."
 msgstr ""
-"Auttaa vähentämään prosessorin virrankulutusta rajoittamalla käyttämättömien"
-" säikeiden toimintaa. Suositellaan kädessä pidettäville laitteille."
+"Auttaa vähentämään prosessorin virrankulutusta rajoittamalla käyttämättömien "
+"säikeiden toimintaa. Suositellaan kädessä pidettäville laitteille."
 
 #. TRANSLATION: libretro/geargrafx
 #, fuzzy
@@ -20209,7 +20294,7 @@ msgstr ""
 "Piilottaa reunat monissa peleissä. Joissakin peleissä reunat olivat "
 "näkyvissä."
 
-#. TRANSLATION: amiberry, armsx2, eden, eka2l1, libretro/armsx2, ...
+#. TRANSLATION: amiberry, armsx2, eka2l1, libretro/armsx2, libretro/boom3, ...
 msgctxt "game_options"
 msgid "High"
 msgstr "Korkea"
@@ -20226,7 +20311,7 @@ msgctxt "game_options"
 msgid "High (99)"
 msgstr "Korkea (99)"
 
-#. TRANSLATION: libretro/anygm
+#. TRANSLATION: eden, libretro/anygm
 #, fuzzy
 msgctxt "game_options"
 msgid "High (Default)"
@@ -20387,8 +20472,8 @@ msgid ""
 "Host only. Number of machines in the session, this one included. The game "
 "starts when all are in."
 msgstr ""
-"Vain isäntä. Istunnossa olevien koneiden lukumäärä, tämä mukaan lukien. Peli"
-" alkaa, kun kaikki ovat mukana."
+"Vain isäntä. Istunnossa olevien koneiden lukumäärä, tämä mukaan lukien. Peli "
+"alkaa, kun kaikki ovat mukana."
 
 #. TRANSLATION: libretro/jaxe
 #, fuzzy
@@ -20425,13 +20510,18 @@ msgstr ""
 "Kuinka pitkälle ohjaimen liipaisinta vedetään, ennen kuin se painaa "
 "painiketta."
 
+#. TRANSLATION: duckstation
+msgctxt "game_options"
+msgid "How far back you can rewind. Longer times reserve more RAM."
+msgstr ""
+
 #. TRANSLATION: openraven
 #, fuzzy
 msgctxt "game_options"
 msgid "How fast the crosshair moves at full stick tilt with cursor aiming."
 msgstr ""
-"Kuinka nopeasti tähtäin liikkuu, kun ohjaussauva on kallistettu ääriasentoon"
-" ja kohdistetaan kursorilla."
+"Kuinka nopeasti tähtäin liikkuu, kun ohjaussauva on kallistettu ääriasentoon "
+"ja kohdistetaan kursorilla."
 
 #. TRANSLATION: libretro/melondsds
 #, fuzzy
@@ -20457,7 +20547,7 @@ msgctxt "game_options"
 msgid "How heavy the wheel turns while the game drives it."
 msgstr "Kuinka raskasti pyörä pyörii, kun peli sitä ajaa."
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid ""
@@ -20491,6 +20581,13 @@ msgid ""
 msgstr ""
 "Kuinka paljon peli piirretään näyttöä pienempänä, ennen kuin FSR 2 skaalaa "
 "sen suuremmaksi. Automaattinen asetus noudattaa grafiikka-asetusta."
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid ""
+"How often the sound chip syncs with the CPUs each frame. Higher fixes sound "
+"in some games but is slower."
+msgstr ""
 
 #. TRANSLATION: keisho
 #, fuzzy
@@ -20531,7 +20628,7 @@ msgctxt "game_options"
 msgid "How the finished frame is magnified to the window."
 msgstr "Miten valmis kehys suurennetaan ikkunaan."
 
-#. TRANSLATION: arcadeduck
+#. TRANSLATION: arcadeduck, ikemen
 #, fuzzy
 msgctxt "game_options"
 msgid "How the game picture is scaled to the screen."
@@ -20658,8 +20755,8 @@ msgid ""
 "side shows both cabinet screens at 32:9."
 msgstr ""
 "Hybrid-tilassa valikot näkyvät kerran, tehtävät täysnäytöllä ja "
-"välianimaatiot 16:9-kuvasuhteella. Side by side -tilassa molemmat pelikaapin"
-" näytöt näkyvät 32:9-kuvasuhteella."
+"välianimaatiot 16:9-kuvasuhteella. Side by side -tilassa molemmat pelikaapin "
+"näytöt näkyvät 32:9-kuvasuhteella."
 
 #. TRANSLATION: libretro/pcsx_rearmed
 #, fuzzy
@@ -20793,7 +20890,7 @@ msgctxt "game_options"
 msgid "INTEGER SCALE FACTOR"
 msgstr "KOKO LUKUINEN MITTAUSKERROIN"
 
-#. TRANSLATION: armsx2, dsperate, gaelco-loader, melonds, nanoboyadvance, ...
+#. TRANSLATION: armsx2, dsperate, gaelco-loader, gopher64, melonds, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "INTEGER SCALING"
@@ -20835,7 +20932,7 @@ msgctxt "game_options"
 msgid "INTERLACED MODE 2 OUTPUT"
 msgstr "INTERLACED MODE 2 -LÄHTÖ"
 
-#. TRANSLATION: armsx2, pcsx2
+#. TRANSLATION: armsx2, pcsx2, pcsx2x6
 #, fuzzy
 msgctxt "game_options"
 msgid "INTERLACING PATCHES"
@@ -20863,12 +20960,6 @@ msgstr "SISÄINEN RESAMPLERI"
 msgctxt "game_options"
 msgid "INTERNAL RESOLUTION"
 msgstr "SISÄINEN RESOLUUTIO"
-
-#. TRANSLATION: libretro/bsnes-jg
-#, fuzzy
-msgctxt "game_options"
-msgid "INTERNAL RUN-AHEAD"
-msgstr "SISÄINEN ENNAKKOKÄYNT"
 
 #. TRANSLATION: libretro/amiberry
 #, fuzzy
@@ -21003,13 +21094,6 @@ msgctxt "game_options"
 msgid "Improve audio accuracy (experimental)."
 msgstr "Äänen tarkkuuden parantaminen (kokeellinen)."
 
-#. TRANSLATION: duckstation
-#, fuzzy
-msgctxt "game_options"
-msgid "Improve performance if VSync is disabled and using Vulkan."
-msgstr ""
-"Suorituskyky paranee, jos VSync on pois käytöstä ja käytössä on Vulkan."
-
 #. TRANSLATION: cemu
 #, fuzzy
 msgctxt "game_options"
@@ -21017,8 +21101,8 @@ msgid ""
 "Improves accuracy and fixes game-specific glitches at the cost of some "
 "performance."
 msgstr ""
-"Parantaa tarkkuutta ja korjaa pelikohtaisia virheitä, mutta heikentää hieman"
-" suorituskykyä."
+"Parantaa tarkkuutta ja korjaa pelikohtaisia virheitä, mutta heikentää hieman "
+"suorituskykyä."
 
 #. TRANSLATION: cannonball
 #, fuzzy
@@ -21214,8 +21298,7 @@ msgstr "Laita kolikko sisään"
 msgctxt "game_options"
 msgid "Inserts CD during boot animation prevent loading fail."
 msgstr ""
-"CD:n asettaminen laitteeseen käynnistysanimaation aikana estää "
-"latausvirheen."
+"CD:n asettaminen laitteeseen käynnistysanimaation aikana estää latausvirheen."
 
 #. TRANSLATION: libretro/puae, libretro/puae2021
 #, fuzzy
@@ -21372,7 +21455,7 @@ msgctxt "game_options"
 msgid "Interton VC 4000 cartridges"
 msgstr "Interton VC 4000 -kasetit"
 
-#. TRANSLATION: omf2097.keys
+#. TRANSLATION: omf2097.keys, quake2.vkquake2.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Inventory"
@@ -21444,7 +21527,7 @@ msgctxt "game_options"
 msgid "Israel"
 msgstr "Israel"
 
-#. TRANSLATION: cemu, dolphin, doom3, dsperate, eden, ...
+#. TRANSLATION: cemu, dhewm3, dolphin, dsperate, eden, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Italian"
@@ -21659,7 +21742,7 @@ msgctxt "game_options"
 msgid "Japan"
 msgstr "Japani"
 
-#. TRANSLATION: cemu, dolphin, doom3, dsperate, eden, ...
+#. TRANSLATION: cemu, dhewm3, dolphin, dsperate, eden, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Japanese"
@@ -21684,8 +21767,8 @@ msgid ""
 "Join only. The host's home network or internet address, e.g. 192.168.1.20 or "
 "203.0.113.5:27501."
 msgstr ""
-"Vain liittyminen. Isännän kotiverkon tai Internet-osoite, esim. 192.168.1.20"
-" tai 203.0.113.5:27501."
+"Vain liittyminen. Isännän kotiverkon tai Internet-osoite, esim. 192.168.1.20 "
+"tai 203.0.113.5:27501."
 
 #. TRANSLATION: xenia-edge
 #, fuzzy
@@ -21800,6 +21883,11 @@ msgstr "Jumbo Dahjee"
 msgctxt "keys_files"
 msgid "Jump"
 msgstr "Hyppää"
+
+#. TRANSLATION: quake2.vkquake2.keys
+msgctxt "keys_files"
+msgid "Jump / menu select"
+msgstr ""
 
 #. TRANSLATION: libretro/melondsds, melonds
 #, fuzzy
@@ -21946,6 +22034,12 @@ msgstr ""
 "Pidä pikselit terävinä näytön kokoa muutettaessa sen sijaan, että niitä "
 "tasoitettaisiin."
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Keep up to 30 seconds of gameplay history for rewinding in one-second steps."
+msgstr ""
+
 #. TRANSLATION: cannonball
 #, fuzzy
 msgctxt "game_options"
@@ -22037,8 +22131,7 @@ msgstr "Näppäimistön läpivienti"
 #, fuzzy
 msgctxt "game_options"
 msgid "Keyboard shortcuts unavailable if passing through the keyboard."
-msgstr ""
-"Pikanäppäimiä ei voi käyttää, jos syöttö tapahtuu näppäimistön kautta."
+msgstr "Pikanäppäimiä ei voi käyttää, jos syöttö tapahtuu näppäimistön kautta."
 
 #. TRANSLATION: libretro/np2kai
 #, fuzzy
@@ -22115,13 +22208,13 @@ msgctxt "game_options"
 msgid "Konami5 8KB"
 msgstr "Konami5 8 KB"
 
-#. TRANSLATION: eden, libretro/anygm, libretro/azahar, lichii, ryujinx, ...
+#. TRANSLATION: eden, libretro/anygm, libretro/azahar, libretro/peel3ds, lichii, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Korea"
 msgstr "Korea"
 
-#. TRANSLATION: cemu, dolphin, doom3, easyrpg, eden, ...
+#. TRANSLATION: cemu, dhewm3, dolphin, easyrpg, eden, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Korean"
@@ -22295,7 +22388,7 @@ msgctxt "game_options"
 msgid "LAN ADHOC MODE"
 msgstr "LAN-AD-HOC-TILA"
 
-#. TRANSLATION: doom3, dsperate, eden, etlegacy, f2bgl, ...
+#. TRANSLATION: dhewm3, dsperate, eden, etlegacy, f2bgl, ...
 msgctxt "game_options"
 msgid "LANGUAGE"
 msgstr "KIELI"
@@ -22306,7 +22399,7 @@ msgctxt "game_options"
 msgid "LANGUAGE UNLOCK"
 msgstr "KIELEN AVAA"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "LARGE SCREEN PROPORTION"
@@ -22335,6 +22428,11 @@ msgstr "VIIMEINEN SKANNAUSRIVI (PAL)"
 msgctxt "game_options"
 msgid "LATENCY REDUCTION"
 msgstr "VIIVEEN VÄHENTÄMINEN"
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "LB = C, RB = Z (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/jaxe
 #, fuzzy
@@ -22707,7 +22805,7 @@ msgctxt "game_options"
 msgid "LYNX MODEL"
 msgstr "LYNX-MALLI"
 
-#. TRANSLATION: lichii
+#. TRANSLATION: eden, lichii
 #, fuzzy
 msgctxt "game_options"
 msgid "Lanczos"
@@ -22733,8 +22831,8 @@ msgid ""
 "Language reported to the games. It has to be one the installed device "
 "firmware ships."
 msgstr ""
-"Kieli, joka on ilmoitettu peleille. Sen on oltava yksi laitteeseen asennetun"
-" laiteohjelmiston mukana toimitetuista kielistä."
+"Kieli, joka on ilmoitettu peleille. Sen on oltava yksi laitteeseen asennetun "
+"laiteohjelmiston mukana toimitetuista kielistä."
 
 #. TRANSLATION: azahar
 #, fuzzy
@@ -22748,7 +22846,7 @@ msgctxt "game_options"
 msgid "Large Motor Only"
 msgstr "Vain suuri moottori"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "Large Screen, Small Screen"
@@ -22862,6 +22960,11 @@ msgctxt "game_options"
 msgid "Left Eye"
 msgstr "Vasen silmä"
 
+#. TRANSLATION: eden, lichii
+msgctxt "game_options"
+msgid "Left Joy-Con"
+msgstr ""
+
 #. TRANSLATION: libretro/zc250x
 #, fuzzy
 msgctxt "game_options"
@@ -22875,8 +22978,8 @@ msgid ""
 "Left alone the game fills the display. A fixed ratio crops or pillarboxes to "
 "that shape instead."
 msgstr ""
-"Jos asetuksia ei muuteta, peli täyttää näytön. Kiinteä kuvasuhde rajaa kuvan"
-" tai lisää sen sijaan pylväskehystä kyseisen muodon mukaisesti."
+"Jos asetuksia ei muuteta, peli täyttää näytön. Kiinteä kuvasuhde rajaa kuvan "
+"tai lisää sen sijaan pylväskehystä kyseisen muodon mukaisesti."
 
 #. TRANSLATION: vpinball.keys
 #, fuzzy
@@ -22907,8 +23010,8 @@ msgstr "Vasen ohjaussauva"
 msgctxt "game_options"
 msgid "Left stick moves the port 1 mouse, L/R act as mouse buttons."
 msgstr ""
-"Vasen ohjaussauva liikuttaa porttia 1 hiiren tavoin, L/R-painikkeet toimivat"
-" hiiren painikkeina."
+"Vasen ohjaussauva liikuttaa porttia 1 hiiren tavoin, L/R-painikkeet toimivat "
+"hiiren painikkeina."
 
 #. TRANSLATION: azahar, libretro/genesisplusgx-wide
 #, fuzzy
@@ -23095,6 +23198,13 @@ msgctxt "game_options"
 msgid "Lime (Game Boy)"
 msgstr "Lime (Game Boy)"
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Limit emulated memory to the base console's 4 MB. Games that require the "
+"Expansion Pak need 8 MB."
+msgstr ""
+
 #. TRANSLATION: rpcs3
 #, fuzzy
 msgctxt "game_options"
@@ -23243,8 +23353,8 @@ msgid ""
 "PPSSPP."
 msgstr ""
 "Paikallinen LAN-moninpeli ilman internetiä. Isäntä: tällä laitteella toimii "
-"Ad-Hoc-palvelin. Aseta muissa laitteissa ADHOC SERVER -asetukseksi Manual ja"
-" syötä isännän IP-osoite PPSSPP-sovellukseen."
+"Ad-Hoc-palvelin. Aseta muissa laitteissa ADHOC SERVER -asetukseksi Manual ja "
+"syötä isännän IP-osoite PPSSPP-sovellukseen."
 
 #. TRANSLATION: xemu
 #, fuzzy
@@ -23281,7 +23391,7 @@ msgctxt "game_options"
 msgid "Long visible screen edge (cm)"
 msgstr "Näytön näkyvä reuna (cm)"
 
-#. TRANSLATION: mohaa.keys
+#. TRANSLATION: mohaa.keys, quake2.vkquake2.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Look"
@@ -23305,7 +23415,7 @@ msgctxt "keys_files"
 msgid "Look up"
 msgstr "Katso ylös"
 
-#. TRANSLATION: amiberry, eka2l1, libretro/boom3, libretro/emuscv, libretro/fceumm, ...
+#. TRANSLATION: amiberry, eden, eka2l1, libretro/boom3, libretro/emuscv, ...
 msgctxt "game_options"
 msgid "Low"
 msgstr "Alhainen"
@@ -23391,8 +23501,8 @@ msgid ""
 "Lower values reduce audio latency and improve performance, but can cause "
 "audio issues."
 msgstr ""
-"Pienemmät arvot vähentävät äänen viivettä ja parantavat suorituskykyä, mutta"
-" voivat aiheuttaa äänihäiriöitä."
+"Pienemmät arvot vähentävät äänen viivettä ja parantavat suorituskykyä, mutta "
+"voivat aiheuttaa äänihäiriöitä."
 
 #. TRANSLATION: openmohaa
 #, fuzzy
@@ -23687,6 +23797,11 @@ msgctxt "game_options"
 msgid "MASTER VOLUME"
 msgstr "PÄÄÄÄNENVOIMAKKUUS"
 
+#. TRANSLATION: ikemen
+msgctxt "game_options"
+msgid "MATCH ASPECT RATIO"
+msgstr ""
+
 #. TRANSLATION: libretro/dosbox_pure
 #, fuzzy
 msgctxt "game_options"
@@ -23885,7 +24000,7 @@ msgctxt "game_options"
 msgid "MMM01"
 msgstr "MMM01"
 
-#. TRANSLATION: azahar, libretro/azahar
+#. TRANSLATION: azahar, libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "MMPX"
@@ -24226,8 +24341,8 @@ msgstr ""
 msgctxt "game_options"
 msgid "Mac IIx (2Mb RAM, Color, 2 HD Floppies/CD/HDD/Image Reader)"
 msgstr ""
-"Mac IIx (2 Mt RAM-muistia, värinäyttö, 2 HD-levykettä/CD-"
-"asema/kiintolevy/kuvakortinlukija)"
+"Mac IIx (2 Mt RAM-muistia, värinäyttö, 2 HD-levykettä/CD-asema/kiintolevy/"
+"kuvakortinlukija)"
 
 #. TRANSLATION: libretro/mame, mame
 #, fuzzy
@@ -24314,6 +24429,11 @@ msgctxt "game_options"
 msgid "Mailbox (Recommended)"
 msgstr "Sähköpostilaatikko (suositeltava)"
 
+#. TRANSLATION: libretro/mame, mame
+msgctxt "game_options"
+msgid "Main Screen + LCD"
+msgstr ""
+
 #. TRANSLATION: libretro/ep128emu
 #, fuzzy
 msgctxt "game_options"
@@ -24325,8 +24445,7 @@ msgstr "Pääsäikeen odotusaika millisekunteina. Ytimen oletusarvo (0)."
 msgctxt "game_options"
 msgid ""
 "Make game history, setup instructions, and special moves viewable in the menu"
-msgstr ""
-"Tee pelihistoria, asennusohjeet ja erikoisliikkeet näkyviksi valikossa"
+msgstr "Tee pelihistoria, asennusohjeet ja erikoisliikkeet näkyviksi valikossa"
 
 #. TRANSLATION: libretro/puae, libretro/puae2021, libretro/vice_x64, libretro/vice_x64sc, libretro/vice_xscpu64, ...
 #, fuzzy
@@ -24448,8 +24567,7 @@ msgid ""
 "switches to Super-High when needed."
 msgstr ""
 "Määritä käytettävä resoluutio manuaalisesti.&#x0a;Automaattinen asetus on "
-"oletuksena ”Korkea” ja se vaihtuu tarvittaessa asetukseksi ”Erittäin "
-"korkea”."
+"oletuksena ”Korkea” ja se vaihtuu tarvittaessa asetukseksi ”Erittäin korkea”."
 
 #. TRANSLATION: xenia-edge
 #, fuzzy
@@ -24569,6 +24687,11 @@ msgstr ""
 msgctxt "game_options"
 msgid "Match Window"
 msgstr "Otteluikkuna"
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "Match render resolution"
+msgstr ""
 
 #. TRANSLATION: libretro/gpsp
 #, fuzzy
@@ -24693,8 +24816,8 @@ msgid ""
 "Maximum host texture memory usage (in megabytes) above which textures will "
 "be destroyed as soon as possible."
 msgstr ""
-"Isäntäkoneen tekstuurimuistin enimmäiskäyttö (megatavuina), jonka ylittyessä"
-" tekstuurit tuhotaan mahdollisimman pian."
+"Isäntäkoneen tekstuurimuistin enimmäiskäyttö (megatavuina), jonka ylittyessä "
+"tekstuurit tuhotaan mahdollisimman pian."
 
 #. TRANSLATION: libretro/mame, mame
 #, fuzzy
@@ -24906,15 +25029,20 @@ msgid ""
 "Memory mapping improves Vulkan performance. Reduces memory usage and fixes "
 "many graphical issues. However, it may be unstable on some GPUs."
 msgstr ""
-"Muistikartoitus parantaa Vulkanin suorituskykyä. Se vähentää muistin käyttöä"
-" ja korjaa monia graafisia ongelmia. Se voi kuitenkin olla epävakaa "
-"joillakin grafiikkaprosessoreilla."
+"Muistikartoitus parantaa Vulkanin suorituskykyä. Se vähentää muistin käyttöä "
+"ja korjaa monia graafisia ongelmia. Se voi kuitenkin olla epävakaa joillakin "
+"grafiikkaprosessoreilla."
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded
 #, fuzzy
 msgctxt "game_options"
 msgid "Menacer Light Gun"
 msgstr "Menacer-valopistooli"
+
+#. TRANSLATION: quake2.vkquake2.keys
+msgctxt "keys_files"
+msgid "Menu"
+msgstr ""
 
 #. TRANSLATION: mugen.keys, rott.keys
 #, fuzzy
@@ -24934,6 +25062,11 @@ msgctxt "keys_files"
 msgid "Menu down"
 msgstr "Valikko alas"
 
+#. TRANSLATION: quake2.vkquake2.keys
+msgctxt "keys_files"
+msgid "Menu down / back"
+msgstr ""
+
 #. TRANSLATION: bstone.keys
 #, fuzzy
 msgctxt "keys_files"
@@ -24946,17 +25079,32 @@ msgctxt "keys_files"
 msgid "Menu left"
 msgstr "Vasen valikko"
 
+#. TRANSLATION: quake2.vkquake2.keys
+msgctxt "keys_files"
+msgid "Menu left / turn"
+msgstr ""
+
 #. TRANSLATION: bstone.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Menu right"
 msgstr "Valikko oikealla"
 
+#. TRANSLATION: quake2.vkquake2.keys
+msgctxt "keys_files"
+msgid "Menu right / turn"
+msgstr ""
+
 #. TRANSLATION: bstone.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Menu up"
 msgstr "Takaisin valikkoon"
+
+#. TRANSLATION: quake2.vkquake2.keys
+msgctxt "keys_files"
+msgid "Menu up / forward"
+msgstr ""
 
 #. TRANSLATION: libretro/snes9x
 #, fuzzy
@@ -25075,8 +25223,8 @@ msgid ""
 "switches. 0 is how the boards leave the factory, 7 is the most force a "
 "cabinet can have."
 msgstr ""
-"Vain mallit 1 ja 2. Käyttäjän voima-asetus ohjauskortin DIP-kytkimillä. 0 on"
-" korttien tehdasasetus, 7 on suurin voima, joka kaappiin voidaan asettaa."
+"Vain mallit 1 ja 2. Käyttäjän voima-asetus ohjauskortin DIP-kytkimillä. 0 on "
+"korttien tehdasasetus, 7 on suurin voima, joka kaappiin voidaan asettaa."
 
 #. TRANSLATION: libretro/blastem
 #, fuzzy
@@ -25138,8 +25286,8 @@ msgctxt "game_options"
 msgid ""
 "Model used when auto detection picks a Super Game Boy. Applies on restart."
 msgstr ""
-"Malli, jota käytetään, kun automaattinen tunnistus valitsee Super Game Boyn."
-" Otetaan käyttöön uudelleenkäynnistyksen yhteydessä."
+"Malli, jota käytetään, kun automaattinen tunnistus valitsee Super Game Boyn. "
+"Otetaan käyttöön uudelleenkäynnistyksen yhteydessä."
 
 #. TRANSLATION: rpcs3
 #, fuzzy
@@ -25404,7 +25552,7 @@ msgctxt "keys_files"
 msgid "Move Stylet Pointer"
 msgstr "Siirrä kynän osoitinta"
 
-#. TRANSLATION: mohaa.keys
+#. TRANSLATION: mohaa.keys, quake2.vkquake2.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Move back"
@@ -25600,7 +25748,7 @@ msgctxt "game_options"
 msgid "N-Gage QD (RH-29)"
 msgstr "N-Gage QD (RH-29)"
 
-#. TRANSLATION: libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus
+#. TRANSLATION: gopher64, libretro/mupen64plus-next, libretro/parallel_n64, mupen64plus
 msgctxt "game_options"
 msgid "N64"
 msgstr ""
@@ -25886,6 +26034,11 @@ msgctxt "game_options"
 msgid "NTSC 59.94Hz (Default)"
 msgstr "NTSC 59,94 Hz (oletus)"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "NTSC 60 Hz"
+msgstr ""
+
 #. TRANSLATION: libretro/amiberry, libretro/o2em
 #, fuzzy
 msgctxt "game_options"
@@ -26023,7 +26176,7 @@ msgstr ""
 "Nat-yhteys internetiin xemu-koneelta. UDP System Link -yhteydelle. "
 "Oletusasetus (Auto) estää verkkoyhteyden."
 
-#. TRANSLATION: gaelco-loader, wine, xemu, xemu-chihiro, yabasanshiro, ...
+#. TRANSLATION: gaelco-loader, tarvos, wine, xemu, xemu-chihiro, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Native"
@@ -26089,7 +26242,7 @@ msgctxt "game_options"
 msgid "NeGcon (Rumble)"
 msgstr "NeGcon (Rumble)"
 
-#. TRANSLATION: armsx2, f2bgl, gaelco-loader, keisho, libretro/armsx2, ...
+#. TRANSLATION: armsx2, f2bgl, gaelco-loader, ikemen, keisho, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Nearest"
@@ -26144,8 +26297,8 @@ msgid ""
 "Necessary for some guns to replace fog textures as a workaround in Time "
 "Crisis - Crisis Zone."
 msgstr ""
-"Joissakin aseissa on tarpeen korvata sumutekstuurit väliaikaisena ratkaisuna"
-" pelissä Time Crisis – Crisis Zone."
+"Joissakin aseissa on tarpeen korvata sumutekstuurit väliaikaisena ratkaisuna "
+"pelissä Time Crisis – Crisis Zone."
 
 #. TRANSLATION: easyrpg
 #, fuzzy
@@ -26261,7 +26414,7 @@ msgctxt "game_options"
 msgid "Never Hide"
 msgstr "Älä koskaan piiloudu"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "New 3DS"
@@ -26315,7 +26468,7 @@ msgctxt "keys_files"
 msgid "Next item"
 msgstr "Seuraava kohta"
 
-#. TRANSLATION: bstone.keys, mohaa.keys, omf2097.keys
+#. TRANSLATION: bstone.keys, mohaa.keys, omf2097.keys, quake2.vkquake2.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Next weapon"
@@ -26483,7 +26636,7 @@ msgctxt "game_options"
 msgid "None (Joypad Analog)"
 msgstr "Ei mitään (ohjainpelin analoginen ohjain)"
 
-#. TRANSLATION: awgl, cannonball, dosbox, duckstation, eden, ...
+#. TRANSLATION: awgl, cannonball, dosbox, duckstation, libretro/cap32, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Normal"
@@ -26565,8 +26718,7 @@ msgstr "Ei suositella."
 #, fuzzy
 msgctxt "game_options"
 msgid "Not recommended. Applies on restart."
-msgstr ""
-"Ei suositella. Muutos astuu voimaan uudelleenkäynnistyksen yhteydessä."
+msgstr "Ei suositella. Muutos astuu voimaan uudelleenkäynnistyksen yhteydessä."
 
 #. TRANSLATION: libretro/xrick
 #, fuzzy
@@ -26853,6 +27005,11 @@ msgctxt "game_options"
 msgid "OVERCLOCK MULTIPLIER"
 msgstr "YLIKELLOTUSKERROIN"
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "OVERCLOCK N64 CPU"
+msgstr ""
+
 #. TRANSLATION: libretro/mesen, libretro/mesen-s
 msgctxt "game_options"
 msgid "OVERCLOCK TYPE"
@@ -26972,8 +27129,8 @@ msgid ""
 "Off casts shadows from objects the PS2 could not afford to. Jak II and Jak 3 "
 "only."
 msgstr ""
-"Off heijastaa esineiden varjoja, mihin PS2:lla ei ollut resursseja. Vain Jak"
-" II ja Jak 3."
+"Off heijastaa esineiden varjoja, mihin PS2:lla ei ollut resursseja. Vain Jak "
+"II ja Jak 3."
 
 #. TRANSLATION: libretro/zesarpcw
 #, fuzzy
@@ -27280,7 +27437,7 @@ msgctxt "game_options"
 msgid "OpenGL (Compute shader)"
 msgstr "OpenGL (laskentashader)"
 
-#. TRANSLATION: arcadeduck, azahar, libretro/vitaquake2, scummvm, xemu-chihiro, ...
+#. TRANSLATION: arcadeduck, azahar, libretro/vitaquake2, scummvm, tarvos, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "OpenGL (Default)"
@@ -27370,8 +27527,7 @@ msgstr "Optimoitu (automaattinen)"
 #, fuzzy
 msgctxt "game_options"
 msgid "Optional add-on many games use for music."
-msgstr ""
-"Valinnainen lisäosa, jota monet pelit käyttävät musiikin toistamiseen."
+msgstr "Valinnainen lisäosa, jota monet pelit käyttävät musiikin toistamiseen."
 
 #. TRANSLATION: libretro/freej2me, libretro/melondsds
 #, fuzzy
@@ -27415,7 +27571,7 @@ msgctxt "game_options"
 msgid "Original (Default)"
 msgstr "Alkuperäinen (oletus)"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "Original 3DS"
@@ -27674,6 +27830,11 @@ msgctxt "game_options"
 msgid "PAL 288x576px 50Hz (auto)"
 msgstr "PAL 288 x 576 pikseliä, 50 Hz (automaattinen)"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "PAL 50 Hz"
+msgstr ""
+
 #. TRANSLATION: libretro/amiberry, libretro/clownmdemu, libretro/o2em
 #, fuzzy
 msgctxt "game_options"
@@ -27709,6 +27870,14 @@ msgstr "PAL TV"
 msgctxt "game_options"
 msgid "PAL aspect ratio correction. Core default (PAR)."
 msgstr "PAL-kuvasuhteen korjaus. Ytimen oletusasetus (PAR)."
+
+#. TRANSLATION: tarvos
+#, c-format
+msgctxt "game_options"
+msgid ""
+"PAL runs European games at their original 50 Hz speed. NTSC runs them about "
+"20% faster. Auto uses the region on the disc."
+msgstr ""
 
 #. TRANSLATION: xroar
 #, fuzzy
@@ -28128,7 +28297,7 @@ msgctxt "game_options"
 msgid "PLAYER 1 CONTROLLER"
 msgstr "PELAAJA 1:N OHJAIN"
 
-#. TRANSLATION: ymir
+#. TRANSLATION: eden, lichii, ymir
 #, fuzzy
 msgctxt "game_options"
 msgid "PLAYER 1 CONTROLLER TYPE"
@@ -28146,7 +28315,7 @@ msgctxt "game_options"
 msgid "PLAYER 2"
 msgstr "PELAAJA 2"
 
-#. TRANSLATION: ymir
+#. TRANSLATION: eden, lichii, ymir
 #, fuzzy
 msgctxt "game_options"
 msgid "PLAYER 2 CONTROLLER TYPE"
@@ -28158,11 +28327,21 @@ msgctxt "game_options"
 msgid "PLAYER 2 CROSSHAIR COLOR"
 msgstr "PELAAJA 2:N TÄHTÄINVÄRI"
 
+#. TRANSLATION: eden, lichii
+msgctxt "game_options"
+msgid "PLAYER 3 CONTROLLER TYPE"
+msgstr ""
+
 #. TRANSLATION: flycast, libretro/flycast, libretro/parallel_dc
 #, fuzzy
 msgctxt "game_options"
 msgid "PLAYER 3 CROSSHAIR COLOR"
 msgstr "PELAAJA 3:N TÄHTÄINVÄRI"
+
+#. TRANSLATION: eden, lichii
+msgctxt "game_options"
+msgid "PLAYER 4 CONTROLLER TYPE"
+msgstr ""
 
 #. TRANSLATION: flycast, libretro/flycast, libretro/parallel_dc
 #, fuzzy
@@ -28308,6 +28487,11 @@ msgctxt "game_options"
 msgid "PRECISE INTERPOLATION"
 msgstr "TARKKA INTERPOLAATIO"
 
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "PRECISE MULTIPLICATION"
+msgstr ""
+
 #. TRANSLATION: libretro/bsnes-jg
 #, fuzzy
 msgctxt "game_options"
@@ -28356,7 +28540,7 @@ msgctxt "game_options"
 msgid "PRIMEVAL HUNT MODE"
 msgstr "PRIMEVAL-METSÄSTYSTILA"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "PROMINENT SCREEN"
@@ -28457,24 +28641,14 @@ msgctxt "game_options"
 msgid "PVM-20M2U/D93"
 msgstr "PVM-20M2U/D93"
 
-#. TRANSLATION: xemu-chihiro
-#, fuzzy
-msgctxt "game_options"
-msgid ""
-"Pace the GPU like the real cabinet instead of running it uncapped. Needs GPU "
-"boost."
-msgstr ""
-"Säädä GPU:n suorituskykyä kuten oikeassa pelikaapissa sen sijaan, että "
-"antaisit sen toimia rajoituksetta. Tarvitaan GPU Boost -toimintoa."
-
 #. TRANSLATION: opengoal
 #, fuzzy
 msgctxt "game_options"
 msgid ""
 "Pad the frame to the chosen aspect instead of stretching it to the window."
 msgstr ""
-"Täytä kehys valitun kuvasuhteen mukaiseksi sen sijaan, että venyttäisit sitä"
-" ikkunan kokoiseksi."
+"Täytä kehys valitun kuvasuhteen mukaiseksi sen sijaan, että venyttäisit sitä "
+"ikkunan kokoiseksi."
 
 #. TRANSLATION: libretro/genesisplusgx, libretro/genesisplusgx-expanded
 #, fuzzy
@@ -28691,46 +28865,39 @@ msgid "Pentium, 100MHz (77000 cps)"
 msgstr ""
 
 #. TRANSLATION: duckstation
-#, fuzzy
 msgctxt "game_options"
-msgid "Per 0.05s, 5s total (550MB|100MB)"
-msgstr "0,05 sekuntia kerrallaan, yhteensä 5 sekuntia (550 Mt | 100 Mt)"
+msgid "Per 0.05s, 5s total (800MB)"
+msgstr ""
 
 #. TRANSLATION: duckstation
-#, fuzzy
 msgctxt "game_options"
-msgid "Per 0.1s, 10s total (1100MB|200MB)"
-msgstr "0,1 sekunnin välein, yhteensä 10 sekuntia (1100 MB | 200 MB)"
+msgid "Per 0.1s, 10s total (800MB)"
+msgstr ""
 
 #. TRANSLATION: duckstation
-#, fuzzy
 msgctxt "game_options"
-msgid "Per 1s, 120s total (1320MB|240MB)"
-msgstr "1 sekunnin välein, yhteensä 120 sekuntia (1320 Mt | 240 Mt)"
+msgid "Per 1s, 120s total (960MB)"
+msgstr ""
 
 #. TRANSLATION: duckstation
-#, fuzzy
 msgctxt "game_options"
-msgid "Per 1s, 15s total (165MB|30MB)"
-msgstr "1 sekunnin välein, yhteensä 15 sekuntia (165 Mt | 30 Mt)"
+msgid "Per 1s, 15s total (120MB)"
+msgstr ""
 
 #. TRANSLATION: duckstation
-#, fuzzy
 msgctxt "game_options"
-msgid "Per 1s, 30s total (330MB|60MB)"
-msgstr "1 sekunnin välein, yhteensä 30 sekuntia (330 Mt | 60 Mt)"
+msgid "Per 1s, 30s total (240MB)"
+msgstr ""
 
 #. TRANSLATION: duckstation
-#, fuzzy
 msgctxt "game_options"
-msgid "Per 1s, 60s total (660MB|120MB)"
-msgstr "1 sekunnin välein, yhteensä 60 sekuntia (660 Mt | 120 Mt)"
+msgid "Per 1s, 60s total (480MB)"
+msgstr ""
 
 #. TRANSLATION: duckstation
-#, fuzzy
 msgctxt "game_options"
-msgid "Per 1s, 90s total (990MB|180MB)"
-msgstr "1s:n ja 90s:n yhteismäärä (990 Mt | 180 Mt)"
+msgid "Per 1s, 90s total (720MB)"
+msgstr ""
 
 #. TRANSLATION: libretro/opencdi, libretro/zcdi
 #, fuzzy
@@ -28767,8 +28934,8 @@ msgstr "Kolmiota kohti (oletus)"
 msgctxt "game_options"
 msgid "Per disc save file, or one NVRAM per BIOS shared by every disc."
 msgstr ""
-"Yksi tallennustiedosto levyä kohti tai yksi NVRAM-muisti BIOS:ia kohti, jota"
-" kaikki levyt jakavat."
+"Yksi tallennustiedosto levyä kohti tai yksi NVRAM-muisti BIOS:ia kohti, jota "
+"kaikki levyt jakavat."
 
 #. TRANSLATION: libretro/opencdi
 #, fuzzy
@@ -28860,12 +29027,6 @@ msgstr "Suorituskyky (50 %)"
 #. TRANSLATION: xenia-edge
 #, fuzzy
 msgctxt "game_options"
-msgid "Performance (Default)"
-msgstr "Suorituskyky (oletus)"
-
-#. TRANSLATION: xenia-edge
-#, fuzzy
-msgctxt "game_options"
 msgid "Peru"
 msgstr "Peru"
 
@@ -28926,9 +29087,9 @@ msgid ""
 "Picture of the console around the game, taken from the Android EKA2L1 screen "
 "profile of that name in roms/ngage/EKA2L1/android/profiles."
 msgstr ""
-"Kuva pelin ympärillä olevasta konsolista, otettu kyseisellä nimellä olevasta"
-" Android EKA2L1 -näyttöprofiilista, joka sijaitsee kansiossa "
-"roms/ngage/EKA2L1/android/profiles."
+"Kuva pelin ympärillä olevasta konsolista, otettu kyseisellä nimellä olevasta "
+"Android EKA2L1 -näyttöprofiilista, joka sijaitsee kansiossa roms/ngage/"
+"EKA2L1/android/profiles."
 
 #. TRANSLATION: libretro/freej2me
 #, fuzzy
@@ -28941,6 +29102,11 @@ msgstr "Vaaleanpunainen"
 msgctxt "game_options"
 msgid "Pink - Blossom Pink"
 msgstr "Vaaleanpunainen – Kukkavaaleanpunainen"
+
+#. TRANSLATION: libretro
+msgctxt "game_options"
+msgid "PipeWire (Default)"
+msgstr ""
 
 #. TRANSLATION: openjk.keys, openjkdf2.keys
 #, fuzzy
@@ -28999,8 +29165,7 @@ msgstr "Toista (oletus)"
 msgctxt "game_options"
 msgid "Play a coin drop sound effect when an insert coin button is pressed"
 msgstr ""
-"Toista kolikon pudotuksen äänitehoste, kun kolikon syöttöpainiketta "
-"painetaan"
+"Toista kolikon pudotuksen äänitehoste, kun kolikon syöttöpainiketta painetaan"
 
 #. TRANSLATION: libretro/colortvgame
 #, fuzzy
@@ -29060,8 +29225,8 @@ msgstr ""
 msgctxt "game_options"
 msgid "Play tracks on the song selection screen. Applies on restart."
 msgstr ""
-"Toista kappaleita kappalevalintanäytöllä. Muutos astuu voimaan, kun sovellus"
-" käynnistetään uudelleen."
+"Toista kappaleita kappalevalintanäytöllä. Muutos astuu voimaan, kun sovellus "
+"käynnistetään uudelleen."
 
 #. TRANSLATION: duckstation, libretro/mednafen_psx, libretro/pcsx_rearmed, libretro/swanstation
 #, fuzzy
@@ -29100,8 +29265,8 @@ msgid ""
 "Player 1 mouse. Pointer aims where the mouse points, relative moves the aim "
 "like a camera. Off with light guns."
 msgstr ""
-"Pelaaja 1: hiiri. Osoitin osoittaa sinne, minne hiiri osoittaa; suhteellinen"
-" liike siirtää tähtäintä kuin kameraa. Valopistooleilla se ei toimi."
+"Pelaaja 1: hiiri. Osoitin osoittaa sinne, minne hiiri osoittaa; suhteellinen "
+"liike siirtää tähtäintä kuin kameraa. Valopistooleilla se ei toimi."
 
 #. TRANSLATION: libretro/quicknes
 #, fuzzy
@@ -29243,7 +29408,7 @@ msgctxt "game_options"
 msgid "Poland (pl)"
 msgstr "Puola (pl)"
 
-#. TRANSLATION: doom3, etlegacy, libretro/anygm, shadps4, vita3k, ...
+#. TRANSLATION: dhewm3, etlegacy, libretro/anygm, shadps4, vita3k, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Polish"
@@ -29286,8 +29451,8 @@ msgid ""
 "Port offset for adhoc connections. Increase if running multiple instances on "
 "the same network."
 msgstr ""
-"Portin siirtymä ad hoc -yhteyksille. Suurenna arvoa, jos samassa verkossa on"
-" käynnissä useita instansseja."
+"Portin siirtymä ad hoc -yhteyksille. Suurenna arvoa, jos samassa verkossa on "
+"käynnissä useita instansseja."
 
 #. TRANSLATION: libretro/kronos, libretro/pcsx_rearmed, libretro/yabasanshiro
 #, fuzzy
@@ -29537,7 +29702,7 @@ msgctxt "keys_files"
 msgid "Previous item"
 msgstr "Edellinen kohde"
 
-#. TRANSLATION: bstone.keys, mohaa.keys, openjkdf2.keys
+#. TRANSLATION: bstone.keys, mohaa.keys, openjkdf2.keys, quake2.vkquake2.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Previous weapon"
@@ -29548,6 +29713,11 @@ msgstr "Edellinen ase"
 msgctxt "keys_files"
 msgid "Primary attack"
 msgstr "Ensisijainen hyökkäys"
+
+#. TRANSLATION: eden, lichii
+msgctxt "game_options"
+msgid "Pro Controller (Default)"
+msgstr ""
 
 #. TRANSLATION: libretro/pokemini
 #, fuzzy
@@ -29640,10 +29810,9 @@ msgid "Pull plunger"
 msgstr "Vedä mäntää"
 
 #. TRANSLATION: libretro
-#, fuzzy
 msgctxt "game_options"
-msgid "Pulse (Default)"
-msgstr "Pulssi (oletus)"
+msgid "Pulse"
+msgstr ""
 
 #. TRANSLATION: etlegacy
 #, fuzzy
@@ -29865,6 +30034,11 @@ msgctxt "game_options"
 msgid "RASTER"
 msgstr "RASTER"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "RB = C, LB = Z (RetroArch style)"
+msgstr ""
+
 #. TRANSLATION: shadps4
 #, fuzzy
 msgctxt "game_options"
@@ -29906,12 +30080,6 @@ msgstr "LUKUTILAN TILA"
 msgctxt "game_options"
 msgid "REAL DYNAMIC LIGHTING"
 msgstr "AITO DYNAAMINEN VALAISTUS"
-
-#. TRANSLATION: xemu-chihiro
-#, fuzzy
-msgctxt "game_options"
-msgid "REAL HARDWARE SPEED"
-msgstr "TODELLINEN LAITTEISTON NOPEUS"
 
 #. TRANSLATION: libretro/np2kai
 #, fuzzy
@@ -29973,6 +30141,11 @@ msgctxt "game_options"
 msgid "REGION"
 msgstr "ALUE"
 
+#. TRANSLATION: libretro/stella
+msgctxt "game_options"
+msgid "RELOAD CONSOLE BUTTON"
+msgstr ""
+
 #. TRANSLATION: openjkdf2
 #, fuzzy
 msgctxt "game_options"
@@ -30021,7 +30194,7 @@ msgctxt "game_options"
 msgid "RENDER MODE"
 msgstr "RENDEROINTITILA"
 
-#. TRANSLATION: cgenius, flycast, gaelco-loader, yabasanshiro
+#. TRANSLATION: cgenius, flycast, gaelco-loader, tarvos
 #, fuzzy
 msgctxt "game_options"
 msgid "RENDER RESOLUTION"
@@ -30038,12 +30211,6 @@ msgstr "RENDEROINTITARKKUUS (SKAALAUS)"
 msgctxt "game_options"
 msgid "RENDER SCALE"
 msgstr "RENDEROINTIMITTASUHDE"
-
-#. TRANSLATION: xenia-edge
-#, fuzzy
-msgctxt "game_options"
-msgid "RENDER TARGET PATH"
-msgstr "RENDER-KOHTEEN POLKU"
 
 #. TRANSLATION: xenia-edge
 #, fuzzy
@@ -30140,7 +30307,7 @@ msgctxt "game_options"
 msgid "RETROACHIEVEMENTS HARDCORE MODE"
 msgstr "RETRO-SAAVUTUKSET HARDCORE-TILASSA"
 
-#. TRANSLATION: duckstation, shared
+#. TRANSLATION: duckstation, gopher64, shared
 msgctxt "game_options"
 msgid "REWIND"
 msgstr "TAKAISINKELAUS"
@@ -30336,6 +30503,11 @@ msgctxt "game_options"
 msgid "ROTATE SCREEN"
 msgstr "KÄÄNNÄ NÄYTTÖÄ"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "ROTATED BACKGROUND RESOLUTION"
+msgstr ""
+
 #. TRANSLATION: libretro/yabasanshiro
 #, fuzzy
 msgctxt "game_options"
@@ -30467,6 +30639,13 @@ msgctxt "game_options"
 msgid "Raise it if the sound crackles."
 msgstr "Nosta sitä, jos ääni rätisee."
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Raise the emulated CPU clock from 93.75 MHz to 125 MHz. Games that depend on "
+"CPU timing may run faster."
+msgstr ""
+
 #. TRANSLATION: openraven
 #, fuzzy
 msgctxt "game_options"
@@ -30516,6 +30695,16 @@ msgstr ""
 msgctxt "game_options"
 msgid "Reads depth buffer values into CPU memory."
 msgstr "Lukee syvyyspuskurin arvot CPU:n muistiin."
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "Real (Japan)"
+msgstr ""
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "Real (US/Europe)"
+msgstr ""
 
 #. TRANSLATION: libretro/race
 #, fuzzy
@@ -30621,12 +30810,6 @@ msgstr "Vähentää värien välisiä raitoja ja parantaa värien koettua syvyyt
 msgctxt "game_options"
 msgid "Reduces flicker, may cause glitches."
 msgstr "Vähentää välkkyä, mutta saattaa aiheuttaa häiriöitä."
-
-#. TRANSLATION: libretro/bsnes-jg
-#, fuzzy
-msgctxt "game_options"
-msgid "Reduces input latency. Very high system requirements."
-msgstr "Vähentää syöttöviivettä. Erittäin korkeat järjestelmävaatimukset."
 
 #. TRANSLATION: duckstation
 #, fuzzy
@@ -30774,8 +30957,7 @@ msgstr "Poista spritejen määrärajoitus riviä kohden. Voi aiheuttaa häiriöi
 msgctxt "game_options"
 msgid "Remove the sprites per scanline hardware limit."
 msgstr ""
-"Poista skannausviivaa kohti sovellettava laitteistokohtainen sprite-"
-"rajoitus."
+"Poista skannausviivaa kohti sovellettava laitteistokohtainen sprite-rajoitus."
 
 #. TRANSLATION: libretro/fmsx
 #, fuzzy
@@ -30817,8 +30999,15 @@ msgid ""
 "Render at a multiple of the N64 resolution. Only applies to the Angrylion "
 "and Parallel plugins. Angrylion stops at 4x."
 msgstr ""
-"Renderöi N64-resoluution moninkertaisena. Koskee vain Angrylion- ja "
-"Parallel-laajennuksia. Angrylion ei tue yli 4-kertaista resoluutiota."
+"Renderöi N64-resoluution moninkertaisena. Koskee vain Angrylion- ja Parallel-"
+"laajennuksia. Angrylion ei tue yli 4-kertaista resoluutiota."
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Render at a multiple of the native Nintendo 64 resolution. Higher values "
+"require more GPU power."
+msgstr ""
 
 #. TRANSLATION: libretro/virtualjaguar
 #, fuzzy
@@ -30836,16 +31025,12 @@ msgstr ""
 "Renderöi näytön resoluutiolla tai N64:n alkuperäisen resoluution "
 "kerrannaisella."
 
-#. TRANSLATION: xenia-edge
-#, fuzzy
+#. TRANSLATION: libretro/peel3ds
 msgctxt "game_options"
 msgid ""
-"Render target emulation method. Accuracy handles more pixel formats "
-"correctly but costs more performance, especially with overdraw-heavy games."
+"Render the 3DS screens at a different resolution. Higher values improve "
+"visual quality but significantly impact performance, 0.75x helps slow games."
 msgstr ""
-"Render-kohteen emulointimenetelmä. Accuracy-menetelmä käsittelee useampia "
-"pikselimuotoja oikein, mutta se heikentää suorituskykyä, etenkin peleissä, "
-"joissa käytetään paljon ylipiirtoa."
 
 #. TRANSLATION: libretro/azahar
 #, fuzzy
@@ -31147,6 +31332,11 @@ msgctxt "game_options"
 msgid "Right Eye"
 msgstr "Oikea silmä"
 
+#. TRANSLATION: eden, lichii
+msgctxt "game_options"
+msgid "Right Joy-Con"
+msgstr ""
+
 #. TRANSLATION: libretro/zc250x
 #, fuzzy
 msgctxt "game_options"
@@ -31326,8 +31516,7 @@ msgstr ""
 #, fuzzy
 msgctxt "game_options"
 msgid "Route the joypad to keyboard keys or the mouse."
-msgstr ""
-"Määritä ohjainpainikkeet vastaamaan näppäimistön näppäimiä tai hiirtä."
+msgstr "Määritä ohjainpainikkeet vastaamaan näppäimistön näppäimiä tai hiirtä."
 
 #. TRANSLATION: libretro/mupen64plus-next, libretro/parallel_n64
 #, fuzzy
@@ -31457,8 +31646,8 @@ msgid ""
 "Runners simplify compatibility of running Windows games. You must have a "
 "runner in it's own directory under /userdata/system/wine/custom."
 msgstr ""
-"Runnerit helpottavat Windows-pelien yhteensopivuutta. Runnerin on sijaittava"
-" omassa kansiossaan polussa /userdata/system/wine/custom."
+"Runnerit helpottavat Windows-pelien yhteensopivuutta. Runnerin on sijaittava "
+"omassa kansiossaan polussa /userdata/system/wine/custom."
 
 #. TRANSLATION: armsx2, pcsx2, pcsx2x6
 #, fuzzy
@@ -31485,7 +31674,7 @@ msgctxt "game_options"
 msgid "Russia"
 msgstr "Venäjä"
 
-#. TRANSLATION: cemu, doom3, eden, eka2l1, etlegacy, ...
+#. TRANSLATION: cemu, dhewm3, eden, eka2l1, etlegacy, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Russian"
@@ -31611,6 +31800,11 @@ msgctxt "game_options"
 msgid "SCALING"
 msgstr "SKAALAUS"
 
+#. TRANSLATION: ikemen
+msgctxt "game_options"
+msgid "SCALING FILTER"
+msgstr ""
+
 #. TRANSLATION: amiberry, keisho
 #, fuzzy
 msgctxt "game_options"
@@ -31707,7 +31901,7 @@ msgctxt "game_options"
 msgid "SCREEN INCLINATION"
 msgstr "NÄYTÖN KALTEVUUS"
 
-#. TRANSLATION: azahar, dsperate, libretro/azahar, libretro/desmume, libretro/melonds, ...
+#. TRANSLATION: azahar, dsperate, libretro/azahar, libretro/desmume, libretro/mame, ...
 msgctxt "game_options"
 msgid "SCREEN LAYOUT"
 msgstr "NÄYTTÖJEN ASETTELU"
@@ -31777,6 +31971,11 @@ msgstr "NÄYTÖN KOKO"
 msgctxt "game_options"
 msgid "SCREEN SWAP"
 msgstr "NÄYTÖN VAIHTO"
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "SCREEN UPSCALING"
+msgstr ""
 
 #. TRANSLATION: vpinball
 #, fuzzy
@@ -31932,6 +32131,21 @@ msgctxt "game_options"
 msgid "SGSR"
 msgstr "SGSR"
 
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "SGSR 1"
+msgstr ""
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "SGSR 1 with edge direction"
+msgstr ""
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "SGSR SHARPNESS"
+msgstr ""
+
 #. TRANSLATION: amiberry
 #, fuzzy
 msgctxt "game_options"
@@ -31997,6 +32211,11 @@ msgctxt "game_options"
 msgid "SHARE MAME ARTWORK"
 msgstr "JAA MAME-TAIDETEOKSIA"
 
+#. TRANSLATION: libretro/kronos
+msgctxt "game_options"
+msgid "SHARE SAVES WITH BEETLE"
+msgstr ""
+
 #. TRANSLATION: libretro/colortvgame
 #, fuzzy
 msgctxt "game_options"
@@ -32020,7 +32239,7 @@ msgctxt "game_options"
 msgid "SHOW BIOS BOOTLOGO"
 msgstr "NÄYTÄ BIOS-KÄYNNISTYSANIMAATIO"
 
-#. TRANSLATION: sm64port
+#. TRANSLATION: sm64
 #, fuzzy
 msgctxt "game_options"
 msgid "SHOW CHEATS MENU"
@@ -32038,11 +32257,16 @@ msgctxt "game_options"
 msgid "SHOW EQUIPPED WEAPON"
 msgstr "NÄYTÄ VARUSTETTU ASE"
 
-#. TRANSLATION: openraven
+#. TRANSLATION: libretro, openraven
 #, fuzzy
 msgctxt "game_options"
 msgid "SHOW FPS"
 msgstr "NÄYTÄ FPS"
+
+#. TRANSLATION: libretro
+msgctxt "game_options"
+msgid "SHOW FRAME COUNT"
+msgstr ""
 
 #. TRANSLATION: libretro/quicknes
 #, fuzzy
@@ -32241,7 +32465,7 @@ msgctxt "game_options"
 msgid "SKIP INTRO VIDEO"
 msgstr "OHITA ESITTELYVIDEO"
 
-#. TRANSLATION: eduke32, raze, sm64port, uzdoom
+#. TRANSLATION: eduke32, raze, sm64, uzdoom
 #, fuzzy
 msgctxt "game_options"
 msgid "SKIP INTRO VIDEOS"
@@ -32300,12 +32524,6 @@ msgstr "ÄLYKÄS 2D-TEKSTUURISUODATUS"
 msgctxt "game_options"
 msgid "SMASHING DRIVE CABINET"
 msgstr "MAHTAVA AJOKOPPI"
-
-#. TRANSLATION: xemu-chihiro
-#, fuzzy
-msgctxt "game_options"
-msgid "SMOOTH FIRST PLAY"
-msgstr "SUJUVA ENSIMMÄINEN KÄYTTÖKERTA"
 
 #. TRANSLATION: hypseus-singe, shared
 #, fuzzy
@@ -32457,6 +32675,11 @@ msgctxt "game_options"
 msgid "SOUND SAMPLERATE"
 msgstr "ÄÄNEN NÄYTTEISTYSTAJU"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "SOUND SYNC PER FRAME"
+msgstr ""
+
 #. TRANSLATION: libretro/supermodel, vpinball
 #, fuzzy
 msgctxt "game_options"
@@ -32581,6 +32804,11 @@ msgstr "SPU-silmukan tunnistus"
 msgctxt "game_options"
 msgid "SPU XFLOAT ACCURACY"
 msgstr "SPU XFLOAT -TARKKUUS"
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "SSAA DOWNSCALING"
+msgstr ""
 
 #. TRANSLATION: openjkdf2
 #, fuzzy
@@ -32772,6 +33000,11 @@ msgstr "VENYTÄ NÄYTTÖALUEELLE"
 msgctxt "game_options"
 msgid "STRETCH TO FILL"
 msgstr "VENYTÄ TÄYTTÄMÄKSI"
+
+#. TRANSLATION: ikemen
+msgctxt "game_options"
+msgid "STRETCH TO SCREEN"
+msgstr ""
 
 #. TRANSLATION: bstone
 #, fuzzy
@@ -33100,6 +33333,13 @@ msgstr ""
 "Skaalaa peli työpöydän resoluutioon ja lisää mustat reunat kuvasuhteen "
 "säilyttämiseksi. Off toimii pelin alkuperäisessä koossa."
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Scale the image in whole-number steps to reduce scaling artefacts. This can "
+"leave borders."
+msgstr ""
+
 #. TRANSLATION: corsixth
 #, fuzzy
 msgctxt "game_options"
@@ -33152,7 +33392,7 @@ msgctxt "game_options"
 msgid "ScaleFX"
 msgstr "ScaleFX"
 
-#. TRANSLATION: azahar, eden, libretro/azahar, lichii
+#. TRANSLATION: azahar, eden, libretro/azahar, libretro/peel3ds, lichii, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "ScaleForce"
@@ -33175,6 +33415,11 @@ msgstr "Skannausviivan interpolointisuodatin (SAI)"
 msgctxt "game_options"
 msgid "Scorpion 256K"
 msgstr "Scorpion 256K"
+
+#. TRANSLATION: ikemen
+msgctxt "game_options"
+msgid "Screen"
+msgstr ""
 
 #. TRANSLATION: libretro/gearboy, libretro/gearlynx, libretro/gearsystem
 #, fuzzy
@@ -33262,8 +33507,7 @@ msgstr "Salainen planeetta"
 #, fuzzy
 msgctxt "game_options"
 msgid "See your FPS and version of Vulkan API/driver."
-msgstr ""
-"Tarkista FPS-arvosi sekä Vulkan-sovellusliittymän ja -ohjaimen versio."
+msgstr "Tarkista FPS-arvosi sekä Vulkan-sovellusliittymän ja -ohjaimen versio."
 
 #. TRANSLATION: odin
 #, fuzzy
@@ -33327,6 +33571,13 @@ msgid ""
 msgstr ""
 "Valitse prosessorin aikataulutustila. RPCS3 Alternative Scheduler voi "
 "parantaa kehystaajuuden hallintaa ARM:n big.LITTLE-arkkitehtuureissa."
+
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Select N64 to use the N64 layout for a controller that is not detected "
+"automatically."
+msgstr ""
 
 #. TRANSLATION: libretro/mame, mame
 #, fuzzy
@@ -33409,8 +33660,8 @@ msgid ""
 "Select language will be used if 'Use Firmware Settings' is disabled or if "
 "firmware file was not found."
 msgstr ""
-"Valittua kieltä käytetään, jos ”Käytä laiteohjelmistoasetuksia” -toiminto on"
-" pois käytöstä tai jos laiteohjelmistotiedostoa ei löytynyt."
+"Valittua kieltä käytetään, jos ”Käytä laiteohjelmistoasetuksia” -toiminto on "
+"pois käytöstä tai jos laiteohjelmistotiedostoa ei löytynyt."
 
 #. TRANSLATION: libretro/mame, mame
 #, fuzzy
@@ -33425,8 +33676,8 @@ msgid ""
 "Select model of Mac (Recommendations are Mac Plus for B&W, Mac LC 3 for "
 "Color)"
 msgstr ""
-"Valitse Mac-malli (suosituksina ovat Mac Plus mustavalkokäyttöön ja Mac LC 3"
-" värikäyttöön)"
+"Valitse Mac-malli (suosituksina ovat Mac Plus mustavalkokäyttöön ja Mac LC 3 "
+"värikäyttöön)"
 
 #. TRANSLATION: libretro/mame, mame
 #, fuzzy
@@ -33500,8 +33751,8 @@ msgid ""
 "Select the amount of RAM. MC-10 has 4K by default, expandable to 20K with a "
 "16K expansion module."
 msgstr ""
-"Valitse RAM-muistin määrä. MC-10:ssä on oletusarvoisesti 4K, ja sitä voidaan"
-" laajentaa 20K:ksi 16K:n laajennusmoduulilla."
+"Valitse RAM-muistin määrä. MC-10:ssä on oletusarvoisesti 4K, ja sitä voidaan "
+"laajentaa 20K:ksi 16K:n laajennusmoduulilla."
 
 #. TRANSLATION: libretro/stella
 #, fuzzy
@@ -33607,7 +33858,7 @@ msgctxt "game_options"
 msgid "Select the video signal type."
 msgstr "Valitse videosignaalin tyyppi."
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid ""
@@ -33639,8 +33890,7 @@ msgstr "Valitse, mitä joystickiä haluat emuloida."
 #, fuzzy
 msgctxt "game_options"
 msgid "Select which scaler is used to scale up the resolution."
-msgstr ""
-"Valitse, mitä skaalausmenetelmää käytetään resoluution suurentamiseen."
+msgstr "Valitse, mitä skaalausmenetelmää käytetään resoluution suurentamiseen."
 
 #. TRANSLATION: libretro/mrboom
 #, fuzzy
@@ -33655,8 +33905,8 @@ msgid ""
 "Send the cabinet's lamps and drive board over the network to tools like MAME "
 "Hooker."
 msgstr ""
-"Lähetä kaapin lamput ja ohjauskortti verkon kautta MAME Hookerin kaltaisille"
-" työkaluille."
+"Lähetä kaapin lamput ja ohjauskortti verkon kautta MAME Hookerin kaltaisille "
+"työkaluille."
 
 #. TRANSLATION: libretro/dice
 #, fuzzy
@@ -33694,7 +33944,7 @@ msgctxt "game_options"
 msgid "Sensor"
 msgstr "Anturi"
 
-#. TRANSLATION: azahar
+#. TRANSLATION: azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "Separate Windows"
@@ -33706,8 +33956,7 @@ msgctxt "game_options"
 msgid ""
 "Separate display presentation from emulation threads (best with Vulkan)."
 msgstr ""
-"Näytön esitys erillään emulointisäikeistä (toimii parhaiten Vulkanin "
-"kanssa)."
+"Näytön esitys erillään emulointisäikeistä (toimii parhaiten Vulkanin kanssa)."
 
 #. TRANSLATION: libretro/melondsds, melonds
 #, fuzzy
@@ -33770,7 +34019,7 @@ msgctxt "game_options"
 msgid "Set system-wide controls via MAME menu"
 msgstr "Järjestelmänlaajuisten asetusten määrittäminen MAME-valikosta"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid ""
@@ -33872,7 +34121,7 @@ msgstr ""
 "Määritä Vulkanin renderoinnin tarkkuustaso. Korkea tarkkuus voi parantaa "
 "grafiikkaa, mutta heikentää suorituskykyä."
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid ""
@@ -34083,6 +34332,12 @@ msgctxt "game_options"
 msgid "Sharpening applied after FSR 2."
 msgstr "Teroitus suoritettiin FSR 2:n jälkeen."
 
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid ""
+"Sharpening strength of the SGSR upscaling. Lower values reduce edge emphasis."
+msgstr ""
+
 #. TRANSLATION: xenia-edge
 #, fuzzy
 msgctxt "game_options"
@@ -34134,7 +34389,7 @@ msgctxt "game_options"
 msgid "Show"
 msgstr "Näytä"
 
-#. TRANSLATION: eduke32, raze, sm64port, stalker, uzdoom, ...
+#. TRANSLATION: eduke32, raze, sm64, stalker, uzdoom, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Show (Default)"
@@ -34152,7 +34407,7 @@ msgctxt "game_options"
 msgid "Show All"
 msgstr "Näytä kaikki"
 
-#. TRANSLATION: sm64port
+#. TRANSLATION: sm64
 #, fuzzy
 msgctxt "game_options"
 msgid "Show Cheat Menu (Pause + R Shoulder button)"
@@ -34245,6 +34500,11 @@ msgstr ""
 "Näytä BIOSin käynnistysjärjestys, jos sellainen on. Asetus astuu voimaan "
 "uudelleenkäynnistyksen yhteydessä."
 
+#. TRANSLATION: libretro/mame, mame
+msgctxt "game_options"
+msgid "Show the CD-i player's front-panel LCD next to the game."
+msgstr ""
+
 #. TRANSLATION: libretro/mgba
 #, fuzzy
 msgctxt "game_options"
@@ -34303,23 +34563,21 @@ msgctxt "game_options"
 msgid ""
 "Shows the in-game timer and disables anything that would invalidate a run."
 msgstr ""
-"Näyttää pelin sisäisen ajastimen ja poistaa käytöstä kaikki toiminnot, jotka"
-" voisivat mitätöidä suorituksen."
+"Näyttää pelin sisäisen ajastimen ja poistaa käytöstä kaikki toiminnot, jotka "
+"voisivat mitätöidä suorituksen."
 
 #. TRANSLATION: shared
 #, fuzzy
 msgctxt "game_options"
 msgid "Shrink/expand tattoo to fit within the bezel's border."
 msgstr ""
-"Pienennä tai suurenna tatuointia niin, että se mahtuu kehyksen reunan "
-"sisään."
+"Pienennä tai suurenna tatuointia niin, että se mahtuu kehyksen reunan sisään."
 
 #. TRANSLATION: libretro/fuse
 #, fuzzy
 msgctxt "game_options"
 msgid "Shrinks or hides the borders. Some games used the borders."
-msgstr ""
-"Pienentää tai piilottaa reunat. Joissakin peleissä käytettiin reunoja."
+msgstr "Pienentää tai piilottaa reunat. Joissakin peleissä käytettiin reunoja."
 
 #. TRANSLATION: hypseus-singe
 #, fuzzy
@@ -34375,7 +34633,7 @@ msgctxt "game_options"
 msgid "Shunt 9"
 msgstr "Haaroitus 9"
 
-#. TRANSLATION: libretro/azahar, openraven
+#. TRANSLATION: libretro/azahar, libretro/peel3ds, openraven
 #, fuzzy
 msgctxt "game_options"
 msgid "Side by Side"
@@ -34558,7 +34816,7 @@ msgctxt "game_options"
 msgid "Single Screen"
 msgstr "Yksi näyttö"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "Single Screen Only"
@@ -34686,6 +34944,23 @@ msgctxt "keys_files"
 msgid "Skip cutscene"
 msgstr "Ohita välianimaatio"
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "Skip drawing frames when the emulator falls behind, to keep full speed."
+msgstr ""
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "Skip draws"
+msgstr ""
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid ""
+"Skip every other top screen frame while the device falls behind, so the game "
+"keeps its speed."
+msgstr ""
+
 #. TRANSLATION: libretro/pocketsnes, libretro/race
 #, fuzzy
 msgctxt "game_options"
@@ -34770,20 +35045,19 @@ msgstr ""
 "Ohittaa pystysuuntaiset tyhjät keskeytykset, kun viivettä havaitaan, mikä "
 "mahdollistaa sujuvan äänentoiston, kun emulointinopeus ei ole 100 %."
 
-#. TRANSLATION: sm64port
+#. TRANSLATION: sm64
 #, fuzzy
 msgctxt "game_options"
 msgid "Skips the Peach and Castle intro when starting a new game."
-msgstr ""
-"Ohittaa Peachin ja linnan aloituskohtauksen, kun aloitetaan uusi peli."
+msgstr "Ohittaa Peachin ja linnan aloituskohtauksen, kun aloitetaan uusi peli."
 
 #. TRANSLATION: openraven
 #, fuzzy
 msgctxt "game_options"
 msgid "Skips the cabinet's file test and gun calibration at start."
 msgstr ""
-"Ohittaa käynnistyksen yhteydessä tapahtuvan laitteen tiedostotestin ja aseen"
-" kalibroinnin."
+"Ohittaa käynnistyksen yhteydessä tapahtuvan laitteen tiedostotestin ja aseen "
+"kalibroinnin."
 
 #. TRANSLATION: libretro/mrboom
 #, fuzzy
@@ -34891,8 +35165,8 @@ msgctxt "game_options"
 msgid ""
 "Smaller audio chunks. May crackle in coprocessor games. Applies on restart."
 msgstr ""
-"Pienemmät äänipalat. Saattaa aiheuttaa rätinää apuprosessoripeleissä. Muutos"
-" astuu voimaan uudelleenkäynnistyksen yhteydessä."
+"Pienemmät äänipalat. Saattaa aiheuttaa rätinää apuprosessoripeleissä. Muutos "
+"astuu voimaan uudelleenkäynnistyksen yhteydessä."
 
 #. TRANSLATION: libretro/ecwolf
 #, fuzzy
@@ -35089,8 +35363,8 @@ msgid ""
 "Software mode is faster and more accurate, while OpenGL mode supports "
 "scaling 3D graphics."
 msgstr ""
-"Ohjelmistotila on nopeampi ja tarkempi, kun taas OpenGL-tila tukee "
-"3D-grafiikan skaalausta."
+"Ohjelmistotila on nopeampi ja tarkempi, kun taas OpenGL-tila tukee 3D-"
+"grafiikan skaalausta."
 
 #. TRANSLATION: libretro/vitaquake2
 #, fuzzy
@@ -35133,8 +35407,8 @@ msgstr "Jotkut pelit ja kotitekoiset ohjelmat vaativat enemmän RAM-muistia"
 msgctxt "game_options"
 msgid "Some games have issues when the animation is shown, others require it."
 msgstr ""
-"Joissakin peleissä animaation näyttämisessä ilmenee ongelmia, toisissa se on"
-" välttämätöntä."
+"Joissakin peleissä animaation näyttämisessä ilmenee ongelmia, toisissa se on "
+"välttämätöntä."
 
 #. TRANSLATION: libretro/np2kai
 #, fuzzy
@@ -35242,7 +35516,7 @@ msgctxt "game_options"
 msgid "Spain"
 msgstr "Espanja"
 
-#. TRANSLATION: cemu, dolphin, doom3, dsperate, eden, ...
+#. TRANSLATION: cemu, dhewm3, dolphin, dsperate, eden, ...
 msgctxt "game_options"
 msgid "Spanish"
 msgstr "Espanja"
@@ -35457,6 +35731,11 @@ msgctxt "game_options"
 msgid "Squeezed"
 msgstr "Puristettu"
 
+#. TRANSLATION: ikemen
+msgctxt "game_options"
+msgid "Stage"
+msgstr ""
+
 #. TRANSLATION: libretro/amiberry, libretro/emuscv, libretro/geargrafx, libretro/gearlynx, libretro/supermodel, ...
 #, fuzzy
 msgctxt "game_options"
@@ -35469,7 +35748,7 @@ msgctxt "game_options"
 msgid "Standard (4:3)"
 msgstr "Vakio (4:3)"
 
-#. TRANSLATION: libretro/fmsx, libretro/mojozork, libretro/stella, odin
+#. TRANSLATION: libretro/fmsx, libretro/mame, libretro/mojozork, libretro/stella, mame, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Standard (Default)"
@@ -35711,13 +35990,13 @@ msgstr ""
 "Tallenna mennyttä tilaa takaisinkelataksesi reaaliajassa, mikäli ydin sitä "
 "tukee."
 
-#. TRANSLATION: bstone.keys, catacomb.keys, omf2097.keys, openjkdf2.keys, rott.keys, ...
+#. TRANSLATION: bstone.keys, catacomb.keys, omf2097.keys, openjkdf2.keys, quake2.vkquake2.keys, ...
 #, fuzzy
 msgctxt "keys_files"
 msgid "Strafe left"
 msgstr "Vasemmalle kiertoliike"
 
-#. TRANSLATION: bstone.keys, catacomb.keys, omf2097.keys, openjkdf2.keys, rott.keys, ...
+#. TRANSLATION: bstone.keys, catacomb.keys, omf2097.keys, openjkdf2.keys, quake2.vkquake2.keys, ...
 #, fuzzy
 msgctxt "keys_files"
 msgid "Strafe right"
@@ -35765,8 +36044,8 @@ msgstr "CRT-suodattimen skannausviivojen voimakkuus."
 msgctxt "game_options"
 msgid "Strength of the rumble, in percent of the pad's motors. Auto is 50%."
 msgstr ""
-"Tärinän voimakkuus prosentteina alustan moottoreista. Automaattiasetus on 50"
-" %."
+"Tärinän voimakkuus prosentteina alustan moottoreista. Automaattiasetus on 50 "
+"%."
 
 #. TRANSLATION: demul, gaelco-loader, hypseus-singe, keisho, redream, ...
 #, fuzzy
@@ -35786,6 +36065,11 @@ msgctxt "game_options"
 msgid "Stretch image output to fill the window/screen."
 msgstr "Laajenna kuvan ulottuvuus ikkunan tai näytön kokoa vastaavaksi."
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "Stretch the image to 16:9 for games with an anamorphic widescreen mode."
+msgstr ""
+
 #. TRANSLATION: bstone
 #, fuzzy
 msgctxt "game_options"
@@ -35793,8 +36077,8 @@ msgid ""
 "Stretch the menu & game to the full width of the display. Enable widescreen "
 "also for better in game rendering."
 msgstr ""
-"Laajenna valikko ja peli näytön koko leveydelle. Ota laajakuvamoodi käyttöön"
-" myös pelin grafiikan parantamiseksi."
+"Laajenna valikko ja peli näytön koko leveydelle. Ota laajakuvamoodi käyttöön "
+"myös pelin grafiikan parantamiseksi."
 
 #. TRANSLATION: cemu
 #, fuzzy
@@ -35867,8 +36151,7 @@ msgstr "Studio (oletus)"
 msgctxt "game_options"
 msgid "Subtitle the spoken hints that play outside cutscenes."
 msgstr ""
-"Lisää tekstitys leikkauskohtausten ulkopuolella toistettaviin "
-"äänivihjeisiin."
+"Lisää tekstitys leikkauskohtausten ulkopuolella toistettaviin äänivihjeisiin."
 
 #. TRANSLATION: libretro/gearboy
 #, fuzzy
@@ -36138,6 +36421,12 @@ msgstr ""
 "Synkronoi näytön kanssa, jotta kuvan repeily loppuu. Adaptive-tekniikka "
 "aiheuttaa repeilyä vain silloin, kun ruutu viivästyy."
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid ""
+"Synchronise frame presentation with the display refresh to reduce tearing."
+msgstr ""
+
 #. TRANSLATION: rpcs3
 #, fuzzy
 msgctxt "game_options"
@@ -36236,12 +36525,6 @@ msgstr "Järjestelmäkortti 3 (oletus)"
 msgctxt "game_options"
 msgid "System Clock"
 msgstr "Järjestelmäkello"
-
-#. TRANSLATION: duckstation
-#, fuzzy
-msgctxt "game_options"
-msgid "System requirements at native; (RAM|VRAM)."
-msgstr "Järjestelmävaatimukset alkuperäisessä muodossa; (RAM|VRAM)."
 
 #. TRANSLATION: libretro/clownmdemu
 #, fuzzy
@@ -36360,7 +36643,7 @@ msgctxt "game_options"
 msgid "TEXTURE DETAIL"
 msgstr "TEKSTUURIN YKSITYISKOHDAT"
 
-#. TRANSLATION: azahar, f2bgl, libretro/azahar, libretro/vitaquake3, openjk, ...
+#. TRANSLATION: azahar, f2bgl, libretro/azahar, libretro/peel3ds, libretro/vitaquake3, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "TEXTURE FILTER"
@@ -36402,7 +36685,7 @@ msgctxt "game_options"
 msgid "TEXTURE QUALITY"
 msgstr "TEKSTUURIN LAATU"
 
-#. TRANSLATION: armsx2, pcsx2
+#. TRANSLATION: armsx2, pcsx2, pcsx2x6
 #, fuzzy
 msgctxt "game_options"
 msgid "TEXTURE REPLACEMENTS"
@@ -36503,12 +36786,6 @@ msgstr "Kierteitetty 3D"
 msgctxt "game_options"
 msgid "THREADED BOARD"
 msgstr "KESKUSTELUFOORUMI"
-
-#. TRANSLATION: duckstation
-#, fuzzy
-msgctxt "game_options"
-msgid "THREADED PRESENTATION"
-msgstr "KESKUSTELUKETJU"
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -36636,8 +36913,8 @@ msgid ""
 "TOOL mode gives 128MB EE RAM and 8MB IOP RAM, only for software that needs "
 "it."
 msgstr ""
-"TOOL-tilassa on käytettävissä 128 Mt EE-RAM-muistia ja 8 Mt IOP-RAM-muistia,"
-" mutta vain niille ohjelmille, jotka sitä tarvitsevat."
+"TOOL-tilassa on käytettävissä 128 Mt EE-RAM-muistia ja 8 Mt IOP-RAM-muistia, "
+"mutta vain niille ohjelmille, jotka sitä tarvitsevat."
 
 #. TRANSLATION: shared
 #, fuzzy
@@ -36875,8 +37152,8 @@ msgstr "TV (Falcon)"
 msgctxt "game_options"
 msgid "TV CRT effect with heaver scanlines and curvature"
 msgstr ""
-"CRT-television vaikutelma, jossa skannausviivat ovat paksumpia ja kuvassa on"
-" kaarevuutta"
+"CRT-television vaikutelma, jossa skannausviivat ovat paksumpia ja kuvassa on "
+"kaarevuutta"
 
 #. TRANSLATION: libretro/stella
 #, fuzzy
@@ -36920,7 +37197,7 @@ msgctxt "game_options"
 msgid "TWB64 - Pack 2"
 msgstr "TWB64 – Pakkaus 2"
 
-#. TRANSLATION: eden, libretro/anygm, libretro/azahar, lichii, ryujinx, ...
+#. TRANSLATION: eden, libretro/anygm, libretro/azahar, libretro/peel3ds, lichii, ...
 #, fuzzy
 msgctxt "game_options"
 msgid "Taiwan"
@@ -37069,25 +37346,13 @@ msgstr "Thaimaa"
 msgctxt "game_options"
 msgid "The CD-i 490 is experimental and needs cdi490a.zip."
 msgstr ""
-"CD-i 490 on kokeiluvaiheessa oleva laite, ja se vaatii tiedoston "
-"cdi490a.zip."
+"CD-i 490 on kokeiluvaiheessa oleva laite, ja se vaatii tiedoston cdi490a.zip."
 
 #. TRANSLATION: libretro/zesarpcw
 #, fuzzy
 msgctxt "game_options"
 msgid "The PCW's internal speaker."
 msgstr "PCW:n sisäinen kaiutin."
-
-#. TRANSLATION: ppsspp
-#, fuzzy
-msgctxt "game_options"
-msgid ""
-"The PSP will cull triangles that are outside a 4096x4096 clipping box, and "
-"also triangles crossing the Z=1 plane if clipping is enabled."
-msgstr ""
-"PSP poistaa kolmiot, jotka sijaitsevat 4096x4096-kokoisen leikkauslaatikon "
-"ulkopuolella, sekä kolmiot, jotka leikkaavat Z=1-tason, jos leikkaus on "
-"käytössä."
 
 #. TRANSLATION: keisho
 #, fuzzy
@@ -37161,8 +37426,7 @@ msgstr "Emuloitu näytönohjain."
 msgctxt "game_options"
 msgid "The final output image, unrelated to the Wii's emulated NAND setting."
 msgstr ""
-"Lopullinen tuloskuva, jolla ei ole yhteyttä Wii:n emuloituun NAND-"
-"asetukseen."
+"Lopullinen tuloskuva, jolla ei ole yhteyttä Wii:n emuloituun NAND-asetukseen."
 
 #. TRANSLATION: opengoal
 #, fuzzy
@@ -37251,8 +37515,7 @@ msgstr ""
 #, fuzzy
 msgctxt "game_options"
 msgid "The system to hear, or both mixed at half volume."
-msgstr ""
-"Joko yksi kanava tai molemmat sekoitettuna puoleen äänenvoimakkuuteen."
+msgstr "Joko yksi kanava tai molemmat sekoitettuna puoleen äänenvoimakkuuteen."
 
 #. TRANSLATION: libretro/melondsds
 #, fuzzy
@@ -37267,8 +37530,8 @@ msgid ""
 "There is generally no point in going beyond 4x texture scaling unless you "
 "are running at very high resolutions."
 msgstr ""
-"Yleensä ei ole mitään järkeä käyttää yli 4-kertaista tekstuurien skaalausta,"
-" ellei käytä erittäin korkeita resoluutioita."
+"Yleensä ei ole mitään järkeä käyttää yli 4-kertaista tekstuurien skaalausta, "
+"ellei käytä erittäin korkeita resoluutioita."
 
 #. TRANSLATION: openmsx
 #, fuzzy
@@ -37468,7 +37731,7 @@ msgctxt "game_options"
 msgid "Top Right"
 msgstr "Oikeassa yläkulmassa"
 
-#. TRANSLATION: libretro/azahar
+#. TRANSLATION: libretro/azahar, libretro/peel3ds
 #, fuzzy
 msgctxt "game_options"
 msgid "Top Screen"
@@ -38275,8 +38538,8 @@ msgid ""
 "Underclocking CPU target speed can achieve full-speed gameplay on low-power "
 "or ARM systems."
 msgstr ""
-"Prosessorin tavoitenopeuden alentaminen mahdollistaa täysnopeisen pelaamisen"
-" vähävirtaisissa tai ARM-pohjaisissa järjestelmissä."
+"Prosessorin tavoitenopeuden alentaminen mahdollistaa täysnopeisen pelaamisen "
+"vähävirtaisissa tai ARM-pohjaisissa järjestelmissä."
 
 #. TRANSLATION: eden
 #, fuzzy
@@ -38433,14 +38696,21 @@ msgid ""
 "Upright is played standing, with no seat motor, so the controller doesn't "
 "rumble."
 msgstr ""
-"Upright-peliä pelataan seisaaltaan, eikä siinä ole istuimen moottoria, joten"
-" ohjain ei värise."
+"Upright-peliä pelataan seisaaltaan, eikä siinä ole istuimen moottoria, joten "
+"ohjain ei värise."
 
 #. TRANSLATION: mupen64plus
 #, fuzzy
 msgctxt "game_options"
 msgid "Upscale textures on 3D objects."
 msgstr "Paranna 3D-objektien tekstuureja."
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid ""
+"Upscale the finished picture with SGSR, a sharper alternative to a higher "
+"internal resolution."
+msgstr ""
 
 #. TRANSLATION: linuxloader
 #, fuzzy
@@ -38549,6 +38819,14 @@ msgstr ""
 "Käytä mukautettua MAME-asetustiedostoa; älä korvaa asetustiedostoa "
 "käynnistyksen yhteydessä."
 
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid ""
+"Use a real Saturn BIOS from the bios folder instead of the built-in emulated "
+"one. Needs mpr-17933.bin (US/Europe) or sega_101.bin (Japan); falls back to "
+"emulated if the file is missing."
+msgstr ""
+
 #. TRANSLATION: libretro/dice
 #, fuzzy
 msgctxt "game_options"
@@ -38606,7 +38884,7 @@ msgid "Use controller settings manually defined in custom.ini."
 msgstr ""
 "Käytä custom.ini-tiedostossa manuaalisesti määritettyjä ohjainasetuksia."
 
-#. TRANSLATION: omf2097.keys
+#. TRANSLATION: omf2097.keys, quake2.vkquake2.keys
 #, fuzzy
 msgctxt "keys_files"
 msgid "Use item"
@@ -38674,8 +38952,21 @@ msgstr "Käytä Game Boyn BIOS:ia, jos sellainen on käytettävissä."
 msgctxt "game_options"
 msgid "Use the Nintendo DS BIOS/firmware if present."
 msgstr ""
-"Käytä Nintendo DS:n BIOS:ia/laiteohjelmistoa, jos sellainen on "
-"käytettävissä."
+"Käytä Nintendo DS:n BIOS:ia/laiteohjelmistoa, jos sellainen on käytettävissä."
+
+#. TRANSLATION: libretro/stella
+msgctxt "game_options"
+msgid ""
+"Use the X button to reload the console, or to go to the next game on multi-"
+"game ROMs."
+msgstr ""
+
+#. TRANSLATION: dolphin
+msgctxt "game_options"
+msgid ""
+"Use the emulated steering wheel in games not detected as supporting it. "
+"Wheels must be enabled."
+msgstr ""
 
 #. TRANSLATION: libretro/mu
 #, fuzzy
@@ -38711,12 +39002,16 @@ msgstr ""
 "Käytä samoja grafiikkapolkuja kuin itsenäisessä MAME-ohjelmassa – tätä ei "
 "suositella, jos käytät koristeita tai varjostimia."
 
+#. TRANSLATION: libretro/kronos
+msgctxt "game_options"
+msgid "Use the same save files as the Beetle Saturn core."
+msgstr ""
+
 #. TRANSLATION: gametank-emulator
 #, fuzzy
 msgctxt "game_options"
 msgid "Use the software renderer when the hardware one misbehaves."
-msgstr ""
-"Käytä ohjelmistorenderöijää, kun laitteistorenderöijä ei toimi oikein."
+msgstr "Käytä ohjelmistorenderöijää, kun laitteistorenderöijä ei toimi oikein."
 
 #. TRANSLATION: libretro/dice
 #, fuzzy
@@ -38727,14 +39022,6 @@ msgid ""
 msgstr ""
 "Käytä järjestelmän hiiren osoitinta ohjainpelinä 1. Et voi valita tiettyä "
 "hiirtä, jos sinulla on useita hiiriä."
-
-#. TRANSLATION: xemu-chihiro
-#, fuzzy
-msgctxt "game_options"
-msgid "Use the tuned GPU emulation. Off falls back to the stock one."
-msgstr ""
-"Käytä optimoitua GPU-emulointia. Jos asetus on pois päältä, järjestelmä "
-"käyttää oletusemulointia."
 
 #. TRANSLATION: libretro/melondsds
 #, fuzzy
@@ -39033,6 +39320,11 @@ msgstr "VIDEOSUODATIN"
 msgctxt "game_options"
 msgid "VIDEO FILTERS"
 msgstr "VIDEOSUODATTIMET"
+
+#. TRANSLATION: tarvos
+msgctxt "game_options"
+msgid "VIDEO FORMAT"
+msgstr ""
 
 #. TRANSLATION: libretro/atari800, libretro/puae, libretro/puae2021
 #, fuzzy
@@ -39345,8 +39637,8 @@ msgid ""
 "Vibrate the controller as the original board does for effects. Needs a "
 "controller that supports vibration."
 msgstr ""
-"Värisyttele ohjainta samalla tavalla kuin alkuperäinen pelilauta tehosteiden"
-" aikaansaamiseksi. Tarvitaan ohjain, joka tukee värinää."
+"Värisyttele ohjainta samalla tavalla kuin alkuperäinen pelilauta tehosteiden "
+"aikaansaamiseksi. Tarvitaan ohjain, joka tukee värinää."
 
 #. TRANSLATION: libretro/odin
 #, fuzzy
@@ -39355,8 +39647,8 @@ msgid ""
 "Vibrate the controller as the original cabinet does. Needs a controller that "
 "supports vibration."
 msgstr ""
-"Ohjain värisee samalla tavalla kuin alkuperäinen pelikone. Tarvitaan ohjain,"
-" joka tukee värinää."
+"Ohjain värisee samalla tavalla kuin alkuperäinen pelikone. Tarvitaan ohjain, "
+"joka tukee värinää."
 
 #. TRANSLATION: libretro/colortvgame
 #, fuzzy
@@ -39414,8 +39706,7 @@ msgctxt "game_options"
 msgid ""
 "Video bit rate. Lower it if friends' picture stutters on a slow connection."
 msgstr ""
-"Videon bittinopeus. Laske sitä, jos ystävien kuva pätkii hitaalla "
-"yhteydellä."
+"Videon bittinopeus. Laske sitä, jos ystävien kuva pätkii hitaalla yhteydellä."
 
 #. TRANSLATION: libretro/o2em
 #, fuzzy
@@ -39458,12 +39749,6 @@ msgstr "Violet"
 msgctxt "game_options"
 msgid "Virtual"
 msgstr "Virtuaalinen"
-
-#. TRANSLATION: amiga1200.fsuae.keys, amiga500.fsuae.keys, amigacd32.fsuae.keys, amigacdtv.fsuae.keys
-#, fuzzy
-msgctxt "keys_files"
-msgid "Virtual Keyboard"
-msgstr "Virtuaalinen näppäimistö"
 
 #. TRANSLATION: hurrican
 #, fuzzy
@@ -39739,6 +40024,11 @@ msgctxt "game_options"
 msgid "WIDESCREEN MODE"
 msgstr "LAAJAKUVATILA"
 
+#. TRANSLATION: gopher64
+msgctxt "game_options"
+msgid "WIDESCREEN STRETCH"
+msgstr ""
+
 #. TRANSLATION: dolphin
 #, fuzzy
 msgctxt "game_options"
@@ -39824,6 +40114,18 @@ msgstr "WS3 (oletus)"
 #. TRANSLATION: libretro/hatari
 msgctxt "game_options"
 msgid "WS4"
+msgstr ""
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid "Wait (Default)"
+msgstr ""
+
+#. TRANSLATION: libretro/peel3ds
+msgctxt "game_options"
+msgid ""
+"Wait for each new shader, or skip big draws while it builds so freezes are "
+"shorter but objects may appear late."
 msgstr ""
 
 #. TRANSLATION: xbased
@@ -40205,8 +40507,8 @@ msgid ""
 "With HDR on, the brightness of menus, HUD and mid-tones in nits. 203 is the "
 "HDR standard; raise it in a bright room."
 msgstr ""
-"Kun HDR on käytössä, valikoiden, HUD:n ja keskisävyjen kirkkaus niteinä. 203"
-" on HDR-vakioarvo; nosta arvoa valoisassa huoneessa."
+"Kun HDR on käytössä, valikoiden, HUD:n ja keskisävyjen kirkkaus niteinä. 203 "
+"on HDR-vakioarvo; nosta arvoa valoisassa huoneessa."
 
 #. TRANSLATION: openraven
 #, fuzzy
@@ -40740,8 +41042,8 @@ msgid ""
 "h265 (HEVC) is CPU heavy and increases latency, but is more bandwidth "
 "efficient."
 msgstr ""
-"H.265 (HEVC) kuormittaa prosessoria voimakkaasti ja lisää viivettä, mutta on"
-" kaistanleveyden käytön kannalta tehokkaampi."
+"H.265 (HEVC) kuormittaa prosessoria voimakkaasti ja lisää viivettä, mutta on "
+"kaistanleveyden käytön kannalta tehokkaampi."
 
 #. TRANSLATION: shared
 msgctxt "game_options"
@@ -41129,7 +41431,7 @@ msgctxt "game_options"
 msgid "xBR (Very Slow, No Edge Blending)"
 msgstr "xBR (erittäin hidas, ei reunojen yhdistämistä)"
 
-#. TRANSLATION: azahar, libretro/azahar, nanoboyadvance
+#. TRANSLATION: azahar, libretro/azahar, libretro/peel3ds, nanoboyadvance
 #, fuzzy
 msgctxt "game_options"
 msgid "xBRZ"
@@ -41148,8 +41450,8 @@ msgid ""
 "xBRZ - a sharpening upscale algorithm, Bicubic - a smooth look, Hybrid - "
 "uses bicubic for smooth areas."
 msgstr ""
-"xBRZ – terävöittävä skaalausalgoritmi, Bicubic – tasainen ulkonäkö, Hybrid –"
-" käyttää bicubic-menetelmää tasaisilla alueilla."
+"xBRZ – terävöittävä skaalausalgoritmi, Bicubic – tasainen ulkonäkö, Hybrid – "
+"käyttää bicubic-menetelmää tasaisilla alueilla."
 
 #. TRANSLATION: libretro/vice_xplus4
 #, fuzzy
@@ -41173,11 +41475,85 @@ msgstr "keltainen/sininen"
 #~ msgid "ACHIEVEMENTS"
 #~ msgstr "SAAVUTUKSET"
 
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "ALSAThread"
+#~ msgstr "ALSAThread"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Accuracy"
+#~ msgstr "Tarkkuus"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Allows the use of switchres profiles if present."
+#~ msgstr ""
+#~ "Mahdollistaa switchres-profiilien käytön, jos niitä on käytettävissä."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Analog"
+#~ msgstr "Analoginen"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "CPU BOOST"
+#~ msgstr "CPU BOOST"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "CRT SWITCHRES"
+#~ msgstr "CRT-kytkimet"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid ""
+#~ "Changing driver can improve audio performance and reduce distortion. "
+#~ "Alsathread is recommended for low-end systems."
+#~ msgstr ""
+#~ "Kaiuttimen vaihtaminen voi parantaa äänenlaatua ja vähentää vääristymiä. "
+#~ "Alsathread-tekniikkaa suositellaan edullisille järjestelmille."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Choose the controller 1 user mode."
+#~ msgstr "Valitse ohjain 1:n käyttäjätila."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Choose the controller 2 user mode."
+#~ msgstr "Valitse ohjaimen käyttäjätila 2."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid ""
+#~ "Compile the game's known shaders during boot to avoid stutter. Needs GPU "
+#~ "boost."
+#~ msgstr ""
+#~ "Käännä pelin tunnetut varjostimet käynnistyksen yhteydessä, jotta vältät "
+#~ "pätkimisen. Vaatii GPU Boost -ominaisuuden."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "DISABLE CULLING"
+#~ msgstr "POISTA SUODATUS KÄYTÖSTÄ"
+
 #~ msgctxt "game_options"
 #~ msgid "Enable for more fluidity, disable if screen tearing."
 #~ msgstr ""
 #~ "Ota käyttöön sulavuuden parantamiseksi, poista käytöstä jos näyttö "
 #~ "säreilee."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Enable the cheat list (if available)."
+#~ msgstr "Ota huijauslista käyttöön (jos sellainen on käytettävissä)."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Extreme"
+#~ msgstr "Äärimmäinen"
 
 #~ msgctxt "game_options"
 #~ msgid "FRAMESKIP TYPE"
@@ -41191,13 +41567,133 @@ msgstr "keltainen/sininen"
 #~ msgid "FastForward"
 #~ msgstr "Pikakelaus"
 
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Faster CPU and audio emulation paths."
+#~ msgstr "Nopeammat prosessori- ja ääniemulointireitit."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Force 32:9"
+#~ msgstr "Voima 32:9"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "GPU BOOST"
+#~ msgstr "GPU BOOST"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid ""
+#~ "GPU emulation accuracy. Most games render fine with Normal. High is "
+#~ "required to ensure particles render correctly."
+#~ msgstr ""
+#~ "GPU-emuloinnin tarkkuus. Useimmat pelit toimivat hyvin ”Normal”-"
+#~ "asetuksella. ”High”-asetus tarvitaan, jotta hiukkaset renderöidään oikein."
+
 #~ msgctxt "game_options"
 #~ msgid "Game info/art"
 #~ msgstr "Pelin tiedot/taide"
 
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "INTERNAL RUN-AHEAD"
+#~ msgstr "SISÄINEN ENNAKKOKÄYNT"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Improve performance if VSync is disabled and using Vulkan."
+#~ msgstr ""
+#~ "Suorituskyky paranee, jos VSync on pois käytöstä ja käytössä on Vulkan."
+
 #~ msgctxt "game_options"
 #~ msgid "Improves performance in 3D games. Can cause glitches."
 #~ msgstr "Parantaa suorituskykyä 3D-peleissä. Saattaa aiheuttaa virheitä."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid ""
+#~ "Pace the GPU like the real cabinet instead of running it uncapped. Needs "
+#~ "GPU boost."
+#~ msgstr ""
+#~ "Säädä GPU:n suorituskykyä kuten oikeassa pelikaapissa sen sijaan, että "
+#~ "antaisit sen toimia rajoituksetta. Tarvitaan GPU Boost -toimintoa."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Per 0.05s, 5s total (550MB|100MB)"
+#~ msgstr "0,05 sekuntia kerrallaan, yhteensä 5 sekuntia (550 Mt | 100 Mt)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Per 0.1s, 10s total (1100MB|200MB)"
+#~ msgstr "0,1 sekunnin välein, yhteensä 10 sekuntia (1100 MB | 200 MB)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Per 1s, 120s total (1320MB|240MB)"
+#~ msgstr "1 sekunnin välein, yhteensä 120 sekuntia (1320 Mt | 240 Mt)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Per 1s, 15s total (165MB|30MB)"
+#~ msgstr "1 sekunnin välein, yhteensä 15 sekuntia (165 Mt | 30 Mt)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Per 1s, 30s total (330MB|60MB)"
+#~ msgstr "1 sekunnin välein, yhteensä 30 sekuntia (330 Mt | 60 Mt)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Per 1s, 60s total (660MB|120MB)"
+#~ msgstr "1 sekunnin välein, yhteensä 60 sekuntia (660 Mt | 120 Mt)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Per 1s, 90s total (990MB|180MB)"
+#~ msgstr "1s:n ja 90s:n yhteismäärä (990 Mt | 180 Mt)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Performance (Default)"
+#~ msgstr "Suorituskyky (oletus)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Pulse (Default)"
+#~ msgstr "Pulssi (oletus)"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "REAL HARDWARE SPEED"
+#~ msgstr "TODELLINEN LAITTEISTON NOPEUS"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "RENDER TARGET PATH"
+#~ msgstr "RENDER-KOHTEEN POLKU"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Reduces input latency. Very high system requirements."
+#~ msgstr "Vähentää syöttöviivettä. Erittäin korkeat järjestelmävaatimukset."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid ""
+#~ "Render target emulation method. Accuracy handles more pixel formats "
+#~ "correctly but costs more performance, especially with overdraw-heavy "
+#~ "games."
+#~ msgstr ""
+#~ "Render-kohteen emulointimenetelmä. Accuracy-menetelmä käsittelee useampia "
+#~ "pikselimuotoja oikein, mutta se heikentää suorituskykyä, etenkin "
+#~ "peleissä, joissa käytetään paljon ylipiirtoa."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "SMOOTH FIRST PLAY"
+#~ msgstr "SUJUVA ENSIMMÄINEN KÄYTTÖKERTA"
 
 #~ msgctxt "game_options"
 #~ msgid "SPECIFIC GAME FIXES"
@@ -41210,6 +41706,38 @@ msgstr "keltainen/sininen"
 #~ msgstr ""
 #~ "Ohita kuvia suorituskyvyn parantamiseksi, liikkeen nykimisen "
 #~ "kustannuksella. Saattaa aiheuttaa visuaalisia häiriöitä."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "System requirements at native; (RAM|VRAM)."
+#~ msgstr "Järjestelmävaatimukset alkuperäisessä muodossa; (RAM|VRAM)."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "THREADED PRESENTATION"
+#~ msgstr "KESKUSTELUKETJU"
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid ""
+#~ "The PSP will cull triangles that are outside a 4096x4096 clipping box, "
+#~ "and also triangles crossing the Z=1 plane if clipping is enabled."
+#~ msgstr ""
+#~ "PSP poistaa kolmiot, jotka sijaitsevat 4096x4096-kokoisen "
+#~ "leikkauslaatikon ulkopuolella, sekä kolmiot, jotka leikkaavat Z=1-tason, "
+#~ "jos leikkaus on käytössä."
+
+#, fuzzy
+#~ msgctxt "game_options"
+#~ msgid "Use the tuned GPU emulation. Off falls back to the stock one."
+#~ msgstr ""
+#~ "Käytä optimoitua GPU-emulointia. Jos asetus on pois päältä, järjestelmä "
+#~ "käyttää oletusemulointia."
+
+#, fuzzy
+#~ msgctxt "keys_files"
+#~ msgid "Virtual Keyboard"
+#~ msgstr "Virtuaalinen näppäimistö"
 
 #~ msgctxt "game_options"
 #~ msgid ""
