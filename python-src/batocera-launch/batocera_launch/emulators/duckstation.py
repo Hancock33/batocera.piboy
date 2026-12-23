@@ -529,7 +529,6 @@ class Duckstation(Emulator):
         ]
 
         env: dict[str, str | Path] = {
-            'LD_LIBRARY_PATH': '/usr/lib/stenzek-shaderc:/lib:/usr/lib',
             'XDG_CONFIG_HOME': CONFIGS,
             'SDL_JOYSTICK_HIDAPI': '0',
             **dict(Gun.get_envs_for_lightguns_sorting(self.guns)),

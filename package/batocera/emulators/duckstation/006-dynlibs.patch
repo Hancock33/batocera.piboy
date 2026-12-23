@@ -1,8 +1,27 @@
 diff --git a/src/util/dyn_libs.cpp b/src/util/dyn_libs.cpp
-index 01cbe79..e1b8037 100644
 --- a/src/util/dyn_libs.cpp
 +++ b/src/util/dyn_libs.cpp
-@@ -295,7 +295,7 @@ bool DynShaderc::Open(Error* const error)
+@@ -52,8 +52,8 @@
+ static constexpr int LIBPNG_MAJOR_VERSION = 16;
+ static constexpr int LIBZIP_MAJOR_VERSION = 5;
+ static constexpr int LIBSDL_MAJOR_VERSION = 0;
+-static constexpr int SOUNDTOUCH_MAJOR_VERSION = 2;
+-static constexpr int SQLITE_MAJOR_VERSION = 3;
++static constexpr int SOUNDTOUCH_MAJOR_VERSION = -1;
++static constexpr int SQLITE_MAJOR_VERSION = 0;
+ static constexpr int SPIRV_CROSS_MAJOR_VERSION = SPVC_C_API_VERSION_MAJOR;
+ #endif
+ 
+@@ -280,7 +280,7 @@
+   if (s_locals.soundtouch_library.IsOpen()) [[likely]]
+     return true;
+ 
+-  return LoadDynLib("soundtouch", SOUNDTOUCH_MAJOR_VERSION, s_locals.soundtouch_library, s_locals.soundtouch_init_flag,
++  return LoadDynLib("SoundTouchDLL", SOUNDTOUCH_MAJOR_VERSION, s_locals.soundtouch_library, s_locals.soundtouch_init_flag,
+                     s_soundtouch_symbols, error);
+ }
+ 
+@@ -295,7 +295,7 @@
    if (s_locals.shaderc_library.IsOpen()) [[likely]]
      return true;
  

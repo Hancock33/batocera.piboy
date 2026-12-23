@@ -27,9 +27,7 @@ endef
 STENZEK_SHADERC_PRE_CONFIGURE_HOOKS += STENZEK_SHADERC_THIRDPARTY
 
 define STENZEK_SHADERC_INSTALL_TARGET_CMDS
-	rm -rf $(TARGET_DIR)/usr/lib/stenzek-shaderc
-	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/libshaderc/libshaderc_ds.* $(TARGET_DIR)/usr/lib/stenzek-shaderc/libshaderc_ds.so
-	ln -sf /usr/lib/libsqlite3.so $(TARGET_DIR)/usr/lib/stenzek-shaderc/libsqlite3.so.3
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/libshaderc/libshaderc_ds.* $(TARGET_DIR)/usr/lib/libshaderc_ds.so
 endef
 
 $(eval $(cmake-package))
