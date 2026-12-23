@@ -63,6 +63,13 @@ ifeq ($(BR2_PACKAGE_HAS_LIBOPENVG),y)
 RETROARCH_DEPENDENCIES += libopenvg
 endif
 
+ifeq ($(BR2_PACKAGE_PIPEWIRE),y)
+RETROARCH_CONF_OPTS += --enable-pipewire
+RETROARCH_DEPENDENCIES += pipewire
+else
+RETROARCH_CONF_OPTS += --disable-pipewire
+endif
+
 ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
 RETROARCH_CONF_OPTS += --enable-pulse
 RETROARCH_DEPENDENCIES += pulseaudio

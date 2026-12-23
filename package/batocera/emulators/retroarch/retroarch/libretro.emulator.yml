@@ -33,11 +33,11 @@ custom_features:
   audio_driver:
     group: ADVANCED OPTIONS
     prompt: AUDIO DRIVER
-    description: Changing driver can improve audio performance and reduce distortion. Alsathread is recommended for low-end systems.
+    description: Changing driver can improve audio performance and reduce distortion.
     choices:
       ALSA: alsa
-      ALSAThread: alsathread
       TinyALSA: tinyalsa
+      PipeWire: pipewire
       SDL2: sdl2
       Pulse (Default): pulse
   audio_latency:
@@ -56,6 +56,20 @@ custom_features:
     group: ADVANCED OPTIONS
     prompt: ALLOW ROTATION
     description: Allow cores to set rotation.
+    choices:
+      "On": "true"
+      "Off": "false"
+  fps_show:
+    group: ADVANCED OPTIONS
+    prompt: SHOW FPS
+    description: Display the current framerate on screen.
+    choices:
+      "On": "true"
+      "Off": "false"
+  framecount_show:
+    group: ADVANCED OPTIONS
+    prompt: SHOW FRAME COUNT
+    description: Display the current frame count on screen.
     choices:
       "On": "true"
       "Off": "false"

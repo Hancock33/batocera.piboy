@@ -735,7 +735,11 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             else:
                 _logger.debug('Discrete GPU is not available on the system. Using default.')
 
-        custom_config.set('audio_driver', self.config.get('audio_driver', 'pulse'))
+        audio_driver = self.config.get('audio_driver', 'pipewire')
+        # RetroArch merged alsathread into alsa, keep previously saved settings working
+        if audio_driver == 'alsathread':
+            audio_driver = 'alsa'
+        custom_config.set('audio_driver', audio_driver)
         # 64 = best balance with audio perf
         custom_config.set('audio_latency', self.config.get('audio_latency', 64))
         custom_config.set('audio_volume', self.config.get('audio_volume', 0))
@@ -1001,8 +1005,11 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             else:
                 custom_config.set('netplay_use_mitm_server', False)
 
-        # Display FPS
-        custom_config.set('fps_show', self.config.show_fps)
+        # Display FPS (follows the ES framerate setting unless set for the global, system or game)
+        custom_config.set_bool_from_config('fps_show', default=self.config.show_fps)
+
+        # Display the frame count
+        custom_config.set_bool_from_config('framecount_show')
 
         # rumble (to reduce force feedback on devices like RG552)
         custom_config.set_from_config('input_rumble_gain', 'rumble_gain')
