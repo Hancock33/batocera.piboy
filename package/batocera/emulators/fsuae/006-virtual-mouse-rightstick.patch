@@ -1,100 +1,129 @@
-diff --git a/libfsemu/src/ml/input.c b/libfsemu/src/ml/input.c
-index 91cdb94a1..5e46f2bd5 100644
---- a/libfsemu/src/ml/input.c
-+++ b/libfsemu/src/ml/input.c
-@@ -203,7 +203,7 @@ void fs_ml_input_init()
- {
-     FS_ML_INIT_ONCE;
- 
--    SDL_Init(SDL_INIT_JOYSTICK);
-+    SDL_Init(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
- 
-     fs_log("[INPUT] fs_ml_input_init\n");
- 
-@@ -336,6 +336,15 @@ void fs_ml_input_init()
-         }
- 
-         g_fs_ml_sdl_joystick_index_map[instance_id] = k;
-+
-+        if (SDL_IsGameController(i)) {
-+            SDL_GameController *gc = SDL_GameControllerOpen(i);
-+            if (gc) {
-+                fs_log("[INPUT] Device #%d opened as GameController: %s\n",
-+                       i, SDL_GameControllerName(gc));
-+            }
-+        }
-+
-         k += 1;
-     }
- 
-diff --git a/libfsemu/src/ml/sdl.c b/libfsemu/src/ml/sdl.c
-index f6f5030ab..57fa212ac 100644
---- a/libfsemu/src/ml/sdl.c
-+++ b/libfsemu/src/ml/sdl.c
-@@ -886,6 +886,32 @@ static void on_resize(int width, int height)
-     g_fs_ml_video_height = height;
+diff --git a/od-fs/fs/emu/mainloop.cpp b/od-fs/fs/emu/mainloop.cpp
+index 7d88417..df47fd0 100644
+--- a/od-fs/fs/emu/mainloop.cpp
++++ b/od-fs/fs/emu/mainloop.cpp
+@@ -737,6 +737,108 @@ void fsemu_mainloop_set_paused(bool paused)
+     fsapp_frame_wake();
  }
  
-+static int g_virtual_mouse_rx = 0;
-+static int g_virtual_mouse_ry = 0;
-+#define VIRTUAL_MOUSE_DEADZONE 8000
-+#define VIRTUAL_MOUSE_SPEED 10.0f
 +
-+static void process_virtual_mouse(void)
++// ----------------------------------------------------------------------------
++// Virtual mouse: the right stick of a gamepad moves the Amiga mouse, and pressing it is the left
++// mouse button. It does not need the input grab.
++
++#define FSEMU_VIRTUAL_MOUSE_DEADZONE 8000
++// Host mouse counts per second with the stick fully deflected.
++#define FSEMU_VIRTUAL_MOUSE_SPEED 1200.0
++
++static struct {
++    SDL_JoystickID which;
++    int x;
++    int y;
++    bool pressed;
++    double rest_x;
++    double rest_y;
++    Uint64 last_ns;
++} fsemu_virtual_mouse;
++
++static void fsemu_mainloop_virtual_mouse_button(bool pressed)
 +{
-+    int xrel = 0, yrel = 0;
-+    if (abs(g_virtual_mouse_rx) > VIRTUAL_MOUSE_DEADZONE) {
-+        xrel = (int)((float)g_virtual_mouse_rx / 32767.0f * VIRTUAL_MOUSE_SPEED);
++    if (fsemu_virtual_mouse.pressed == pressed) {
++        return;
 +    }
-+    if (abs(g_virtual_mouse_ry) > VIRTUAL_MOUSE_DEADZONE) {
-+        yrel = (int)((float)g_virtual_mouse_ry / 32767.0f * VIRTUAL_MOUSE_SPEED);
-+    }
-+    if (xrel != 0 || yrel != 0) {
-+        fs_ml_event *me = fs_ml_alloc_event();
-+        me->type = FS_ML_MOUSEMOTION;
-+        me->motion.device = g_fs_ml_first_mouse_index;
-+        me->motion.xrel = xrel;
-+        me->motion.yrel = yrel;
-+        me->motion.x = FS_ML_NO_ABSOLUTE_MOUSE_POS;
-+        me->motion.y = FS_ML_NO_ABSOLUTE_MOUSE_POS;
-+        fs_ml_post_event(me);
++    fsemu_virtual_mouse.pressed = pressed;
++    fsemu_mouse_event_t mouse_event;
++    memset(&mouse_event, 0, sizeof(fsemu_mouse_event_t));
++    mouse_event.pressed = pressed ? SDL_BUTTON_LEFT : 0;
++    mouse_event.released = pressed ? 0 : SDL_BUTTON_LEFT;
++    mouse_event.button = SDL_BUTTON_LEFT;
++    mouse_event.state = pressed;
++    fsemu_mouse_handle_mouse(&mouse_event);
++}
++
++static void fsemu_mainloop_handle_virtual_mouse_event(SDL_Event *event)
++{
++    switch (event->type) {
++    case SDL_EVENT_GAMEPAD_AXIS_MOTION:
++        if (event->gaxis.axis == SDL_GAMEPAD_AXIS_RIGHTX) {
++            fsemu_virtual_mouse.which = event->gaxis.which;
++            fsemu_virtual_mouse.x = event->gaxis.value;
++        } else if (event->gaxis.axis == SDL_GAMEPAD_AXIS_RIGHTY) {
++            fsemu_virtual_mouse.which = event->gaxis.which;
++            fsemu_virtual_mouse.y = event->gaxis.value;
++        }
++        break;
++
++    case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
++    case SDL_EVENT_GAMEPAD_BUTTON_UP:
++        if (event->gbutton.button == SDL_GAMEPAD_BUTTON_RIGHT_STICK) {
++            fsemu_virtual_mouse.which = event->gbutton.which;
++            fsemu_mainloop_virtual_mouse_button(event->gbutton.down);
++        }
++        break;
++
++    case SDL_EVENT_GAMEPAD_REMOVED:
++        if (event->gdevice.which == fsemu_virtual_mouse.which) {
++            fsemu_virtual_mouse.x = 0;
++            fsemu_virtual_mouse.y = 0;
++            fsemu_mainloop_virtual_mouse_button(false);
++        }
++        break;
 +    }
 +}
 +
- int fs_ml_event_loop(void)
- {
-     // printf("fs_ml_event_loop\n");
-@@ -1034,6 +1060,25 @@ int fs_ml_event_loop(void)
-             new_event->key.keysym.mod = event.key.keysym.mod;
-             new_event->key.state = event.key.state;
-         }
-+        else if (event.type == SDL_CONTROLLERAXISMOTION) {
-+            if (event.caxis.axis == SDL_CONTROLLER_AXIS_RIGHTX) {
-+                g_virtual_mouse_rx = event.caxis.value;
-+            } else if (event.caxis.axis == SDL_CONTROLLER_AXIS_RIGHTY) {
-+                g_virtual_mouse_ry = event.caxis.value;
-+            }
-+        }
-+        else if (event.type == SDL_CONTROLLERBUTTONDOWN ||
-+                 event.type == SDL_CONTROLLERBUTTONUP) {
-+            if (event.cbutton.button == SDL_CONTROLLER_BUTTON_RIGHTSTICK) {
-+                int pressed = (event.type == SDL_CONTROLLERBUTTONDOWN);
-+                new_event = fs_ml_alloc_event();
-+                new_event->type = pressed ? FS_ML_MOUSEBUTTONDOWN
-+                                          : FS_ML_MOUSEBUTTONUP;
-+                new_event->button.device = g_fs_ml_first_mouse_index;
-+                new_event->button.button = FS_ML_BUTTON_LEFT;
-+                new_event->button.state = pressed;
-+            }
-+        }
-         else if (event.type == SDL_JOYBUTTONDOWN) {
-             if (g_fs_log_input) {
-                 fs_log("SDL_JOYBUTTONDOWN which %d button %d state %d\n",
-@@ -1171,6 +1216,7 @@ int fs_ml_event_loop(void)
-             fs_ml_post_event(new_event);
-         }
++// The whole counts to move for a stick axis in this frame; the fraction is kept in rest.
++static int fsemu_mainloop_virtual_mouse_movement(int value, double seconds, double *rest)
++{
++    if (value > -FSEMU_VIRTUAL_MOUSE_DEADZONE && value < FSEMU_VIRTUAL_MOUSE_DEADZONE) {
++        *rest = 0.0;
++        return 0;
++    }
++    *rest += value / 32767.0 * FSEMU_VIRTUAL_MOUSE_SPEED * seconds;
++    int movement = (int)*rest;
++    *rest -= movement;
++    return movement;
++}
++
++static void fsemu_mainloop_update_virtual_mouse(void)
++{
++    Uint64 now_ns = SDL_GetTicksNS();
++    double seconds = (double)(now_ns - fsemu_virtual_mouse.last_ns) / SDL_NS_PER_SECOND;
++    fsemu_virtual_mouse.last_ns = now_ns;
++    if (seconds > 0.1) {
++        // The first frame, or the first one after a pause in drawing.
++        seconds = 0.1;
++    }
++    int x = fsemu_mainloop_virtual_mouse_movement(fsemu_virtual_mouse.x, seconds,
++                                                  &fsemu_virtual_mouse.rest_x);
++    int y = fsemu_mainloop_virtual_mouse_movement(fsemu_virtual_mouse.y, seconds,
++                                                  &fsemu_virtual_mouse.rest_y);
++    if (x == 0 && y == 0) {
++        return;
++    }
++    fsemu_mouse_event_t mouse_event;
++    memset(&mouse_event, 0, sizeof(fsemu_mouse_event_t));
++    mouse_event.moved = true;
++    mouse_event.rel_x = x;
++    mouse_event.rel_y = y;
++    fsemu_mouse_handle_mouse(&mouse_event);
++}
++
+ // ----------------------------------------------------------------------------
+ // The hooks registered with fsapp's main loop, called on the main thread.
+ 
+@@ -759,6 +861,7 @@ static void fsemu_mainloop_frame_hook(void)
+     if (fsemu_input_reconfigure_needed) {
+         fsemu_input_reconfigure();
      }
-+    process_virtual_mouse();
-     return result;
++    fsemu_mainloop_update_virtual_mouse();
+     fsemu_mainloop_update_pacer();
+     // Click-to-grab is enabled only while a session runs: from its first emulated frame to its
+     // end, paused or not.
+@@ -807,6 +910,7 @@ static void fsemu_mainloop_event_hook(SDL_Event *event)
+ {
+     fsemu_mainloop_handle_event(event);
+     fsemu_mainloop_handle_mouse_event(event);
++    fsemu_mainloop_handle_virtual_mouse_event(event);
  }
  
+ void fsemu_mainloop_set_filled_while_empty(bool filled)

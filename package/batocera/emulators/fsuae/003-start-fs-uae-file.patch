@@ -1,0 +1,62 @@
+diff --git a/od-fs/Python/app/app_init.py b/od-fs/Python/app/app_init.py
+index 353a3a6..d12afcb 100644
+--- a/od-fs/Python/app/app_init.py
++++ b/od-fs/Python/app/app_init.py
+@@ -53,6 +53,7 @@ from app.launch import (
+     StartError,
+     show_start_error,
+     show_stuck_stop,
++    start_fs_uae_file,
+     start_rp9_package,
+     start_uae_file,
+     start_whdload_archive,
+@@ -193,6 +194,8 @@ def app_init() -> None:
+             start_rp9_package(file, start_errors.append)
+         elif file.endswith(".uae"):
+             start_uae_file(file, start_errors.append)
++        elif file.endswith(".fs-uae"):
++            start_fs_uae_file(file, start_errors.append)
+         elif multiview_can_open(file):
+             multiview_path = file
+ 
+diff --git a/od-fs/Python/app/launch.py b/od-fs/Python/app/launch.py
+index 0d5a15b..f3aac20 100644
+--- a/od-fs/Python/app/launch.py
++++ b/od-fs/Python/app/launch.py
+@@ -41,7 +41,7 @@ from fsuae.whdload.runpreparation import (
+     prepare_whdload_drive,
+ )
+ from uae.config.configuration import ConfigChange, Configuration, KeySet
+-from uae.config.files import Format, load_uae_file
++from uae.config.files import Format, load_configuration, load_uae_file
+ from uae.config.liveoperations import AUTO_DEVICE, PORTS
+ from uae.config.livestate import FIRST_REPORT_KEYS, LiveState
+ from uae.config.mediamap import MediaMap
+@@ -526,6 +526,27 @@ def _prepare_uae_file(path: str, launch: launches.Launch) -> _Prepared:
+     return _prepare(config, path, options, None, file, False, launch)
+ 
+ 
++def start_fs_uae_file(path: str, on_error: ErrorHandler | None = None) -> None:
++    """Starts an .fs-uae file (given on the command line) as a configuration, through the launch
++    lifecycle (as start_uae_file), with the expanded options of its base model. A `StartError`
++    (logged) goes to on_error, else to an error notification."""
++    path = os.path.abspath(path)
++    _request_start(lambda launch: _prepare_fs_uae_file(path, launch), on_error)
++
++
++def _prepare_fs_uae_file(path: str, launch: launches.Launch) -> _Prepared:
++    try:
++        loaded, format = load_configuration(path)
++    except OSError as e:
++        logger.error("Cannot start %s: %s", path, e)
++        raise StartError(
++            "Cannot read configuration", f"{path} cannot be read ({e.strerror or e})."
++        ) from e
++    config = loaded.configuration
++    file = ConfigurationFile(path, format, config.revision, warnings=loaded.warnings)
++    return _prepare(config, path, None, None, file, False, launch)
++
++
+ def start_whdload_archive(path: str, on_error: ErrorHandler | None = None) -> None:
+     """Starts a WHDLoad archive (given on the command line) in a new configuration for it, as the
+     configuration window's menu opens one, through the launch lifecycle (as start_configuration;

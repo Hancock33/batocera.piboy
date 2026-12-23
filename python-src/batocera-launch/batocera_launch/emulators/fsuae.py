@@ -26,6 +26,7 @@ import zipfile
 from pathlib import Path
 from typing import Final
 
+from batocera_common.configparser import CaseSensitiveRawConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import BIOS, CONFIGS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
@@ -38,50 +39,12 @@ FSUAE_SAVES: Final = SAVES / 'amiga'
 
 _TEMP_DIR: Final = Path('/tmp/fsuae')
 
-_BUTTON_MAPPING: Final = {
-    'a': 'east_button',
-    'b': 'south_button',
-    'x': 'north_button',
-    'y': 'west_button',
-    'start': 'start_button',
-    'select': 'select_button',
-    'up': 'dpad_up',
-    'down': 'dpad_down',
-    'left': 'dpad_left',
-    'right': 'dpad_right',
-    'l2': 'left_trigger',
-    'r2': 'right_trigger',
-    'pageup': 'left_shoulder',
-    'pagedown': 'right_shoulder',
-    'joystick1up': 'lstick_up',
-    'joystick1left': 'lstick_left',
-    'joystick1down': 'lstick_down',
-    'joystick1right': 'lstick_right',
-    'joystick2up': 'rstick_up',
-    'joystick2left': 'rstick_left',
-    'joystick2down': 'rstick_down',
-    'joystick2right': 'rstick_right',
-    'hotkey': 'menu_button',
-}
-_HAT_MAPPING: Final = {'1': 'up', '4': 'down', '2': 'right', '8': 'left'}
-_REVERSE_AXIS_MAPPING: Final = {
-    'joystick1up': 'joystick1down',
-    'joystick1left': 'joystick1right',
-    'joystick2up': 'joystick2down',
-    'joystick2left': 'joystick2right',
-}
-
-
-def _build_long_config_name(name: str, buttons: int, axes: int, hats: int, /) -> str:
-    # e.g.: "Xbox Wireless Controller", 11, 6, 1 -> "xbox_wireless_controller_11_6_1_0_linux"
-    name = name.split('#')[0].lower().strip()
-    for c in name:
-        if not c.isalnum() and c != '_':
-            name = name.replace(c, '_')
-    while '__' in name:
-        name = name.replace('__', '_')
-    name = name.strip('_')
-    return f'{name}_{buttons}_{axes}_{hats}_0_linux'
+_CD_MODELS: Final = ('CD32', 'CDTV')
+_DISK_EXTENSIONS: Final = ('.ipf', '.adf', '.dms', '.adz')
+# files FS-UAE starts by itself, without a configuration from us
+_STANDALONE_EXTENSIONS: Final = ('.lha', '.uae')
+# the size of the core's disk swap list
+_MAX_SWAP_DISKS: Final = 20
 
 
 def _floppies_from_rom(rom: Path, /) -> list[Path]:
@@ -115,6 +78,21 @@ def _file_prefix(rom: Path, /) -> str:
     return rom.stem[:-1]
 
 
+def _write_settings() -> None:
+    # Settings.ini also holds what the user changed in the FS-UAE UI, so only add our BIOS folder
+    settings_file = FSUAE_CONFIG_DIR / 'Settings.ini'
+    settings = CaseSensitiveRawConfigParser()
+    settings.read(settings_file, encoding='utf-8')
+    if not settings.has_section('settings'):
+        settings.add_section('settings')
+
+    folders = [folder for folder in settings.get('settings', 'rom_folders', fallback='').split(';') if folder]
+    if str(FSUAE_BIOS_DIR) not in folders:
+        settings.set('settings', 'rom_folders', ';'.join([*folders, str(FSUAE_BIOS_DIR)]))
+        with settings_file.open('w', encoding='utf-8') as f:
+            settings.write(f)
+
+
 @cached_dataclass
 class Fsuae(Emulator):
     needs_sdl_game_controller_config = True
@@ -123,90 +101,62 @@ class Fsuae(Emulator):
     def hotkeygen_context(self) -> HotkeysContext:
         return {
             'name': 'fsuae',
-            'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4'], 'menu': 'KEY_F12'},
+            'keys': {'exit': ['KEY_LEFTALT', 'KEY_Q'], 'menu': 'KEY_F12', 'pause': ['KEY_LEFTALT', 'KEY_P']},
         }
 
-    @property
-    def handles_bezels(self) -> bool:
-        return True
+    @cached_property
+    def _game_saves_dir(self) -> Path:
+        return FSUAE_SAVES / self.core / _file_prefix(self.rom)
 
-    def _generate_controller_config(self) -> None:
-        conf_dir = FSUAE_CONFIG_DIR / 'Controllers'
-        conf_dir.mkdir(parents=True, exist_ok=True)
+    def _get_media(self) -> list[Path]:
+        if self.rom.suffix.lower() == '.zip':
+            with zipfile.ZipFile(self.rom) as zf:
+                disk_names = [name for name in zf.namelist() if name.lower().endswith(_DISK_EXTENSIONS)]
+                _logger.debug('Amount of disks in zip %s', len(disk_names))
+                if len(disk_names) > 1:
+                    # multidisk ZIP: extract it
+                    shutil.rmtree(_TEMP_DIR, ignore_errors=True)
+                    return [Path(zf.extract(name, _TEMP_DIR)) for name in disk_names]
 
-        for pad in self.controllers:
-            mapping_lines: list[str] = []
+        return _floppies_from_rom(self.rom)
 
-            for inp in pad.inputs.values():
-                if inp.name not in _BUTTON_MAPPING:
-                    continue
+    def _writable_disk(self, disk: Path, /) -> Path:
+        # FS-UAE writes to the disk images themselves: give it copies, to keep the roms as they are
+        if disk.suffix.lower() != '.adf':
+            return disk
 
-                if inp.type == 'button':
-                    mapping_lines.append(f'button_{inp.id} = {_BUTTON_MAPPING[inp.name]}\n')
-                elif inp.type == 'hat':
-                    if inp.value in _HAT_MAPPING:
-                        mapping_lines.append(f'hat_{inp.id}_{_HAT_MAPPING[inp.value]} = {_BUTTON_MAPPING[inp.name]}\n')
-                elif inp.type == 'axis':
-                    axis_valstr, revaxis_valstr = ('pos', 'neg') if inp.value == '1' else ('neg', 'pos')
-                    mapping_lines.append(f'axis_{inp.id}_{axis_valstr} = {_BUTTON_MAPPING[inp.name]}\n')
-                    reverse_name = _REVERSE_AXIS_MAPPING.get(inp.name)
-                    if reverse_name is not None and reverse_name in _BUTTON_MAPPING:
-                        mapping_lines.append(f'axis_{inp.id}_{revaxis_valstr} = {_BUTTON_MAPPING[reverse_name]}\n')
+        copy = self._game_saves_dir / disk.name
+        if not copy.exists():
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            partial = copy.with_name(f'{copy.name}.tmp')
+            shutil.copyfile(disk, partial)
+            partial.replace(copy)
+        return copy
 
-            # Write config for both GUID lookup (joystick config) and long-name lookup (menu config)
-            long_name = _build_long_config_name(pad.real_name, pad.button_count, pad.axis_count, pad.hat_count)
-            for config_name in (pad.guid.lower(), long_name):
-                config_file = conf_dir / f'{config_name}.conf'
-                with config_file.open('w') as f:
-                    f.write('[fs-uae-controller]\n')
-                    f.write(f'name = {pad.real_name}\n')
-                    f.write('platform = linux\n')
-                    f.write('\n')
-                    f.write('[default]\n')
-                    f.write('include = universal_gamepad\n')
-                    f.writelines(mapping_lines)
+    def _write_config(self) -> Path:
+        options: list[tuple[str, str | Path]] = []
+
+        if self.core in _CD_MODELS:
+            nvram_dir = FSUAE_SAVES / self.core
+            nvram_dir.mkdir(parents=True, exist_ok=True)
+            options.append(('flash_file', nvram_dir / f'{self.core.lower()}.nvr'))
+            # the comma ends the path: options can follow it
+            options.append(('cdimage0', f'{self._get_media()[0]},'))
+        else:
+            disks = [self._writable_disk(disk) for disk in self._get_media()]
+            options.extend((f'floppy{n}', disk) for n, disk in enumerate(disks[:2]))
+            options.extend((f'diskimage{n}', disk) for n, disk in enumerate(disks[:_MAX_SWAP_DISKS]))
+
+        config_file = FSUAE_CONFIG_DIR / 'batocera.fs-uae'
+        with config_file.open('w', encoding='utf-8') as f:
+            f.write(f'[fs-uae]\nversion = 5\namiga_model = {self.core}\n\n[uae]\n')
+            f.writelines(f'{key} = {value}\n' for key, value in options)
+        return config_file
 
     async def configure(self) -> Command:
-        self._generate_controller_config()
+        FSUAE_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        _write_settings()
 
-        args: list[str | Path] = [
-            '/usr/bin/fs-uae',
-            '--fullscreen',
-            f'--amiga-model={self.core}',
-            f'--base_dir={FSUAE_CONFIG_DIR!s}',
-            f'--kickstarts_dir={FSUAE_BIOS_DIR!s}',
-            f'--save_states_dir={FSUAE_SAVES / self.core / _file_prefix(self.rom)}',
-            '--zoom=auto',
-            f'--bezel={0 if self.config.get_str("bezel") == "none" else 1}',
-            '--theme=fsemu-classic',
-        ]
+        file = self.rom if self.rom.suffix.lower() in _STANDALONE_EXTENSIONS else self._write_config()
 
-        device_type = 'cdrom' if self.core in ('CD32', 'CDTV') else 'floppy'
-
-        disk_names: list[str] = []
-        zf: zipfile.ZipFile | None = None
-        if self.rom.suffix.lower() == '.zip':
-            zf = zipfile.ZipFile(self.rom, 'r')
-            disk_names.extend(name for name in zf.namelist() if name.lower().endswith(('ipf', 'adf', 'dms', 'adz')))
-            _logger.debug('Amount of disks in zip %s', len(disk_names))
-
-        if len(disk_names) > 1 and zf is not None:
-            # multidisk ZIP: extract it
-            _logger.debug('extracting...')
-            shutil.rmtree(_TEMP_DIR, ignore_errors=True)
-            zf.extractall(_TEMP_DIR)
-
-            for n, disk in enumerate(disk_names):
-                args.append(f'--{device_type}_image_{n}={_TEMP_DIR / disk}')
-                if (n <= 1 and device_type == 'floppy') or (n == 0 and device_type == 'cdrom'):
-                    args.append(f'--{device_type}_drive_{n}={_TEMP_DIR / disk}')
-        else:
-            for n, img in enumerate(_floppies_from_rom(self.rom)):
-                args.append(f'--{device_type}_image_{n}={img}')
-                if (n <= 1 and device_type == 'floppy') or (n == 0 and device_type == 'cdrom'):
-                    args.append(f'--{device_type}_drive_{n}={img}')
-
-        for n, pad in enumerate(self.controllers[:4]):
-            args.append(f'--joystick_port_{n}={pad.real_name}')
-
-        return Command(args)
+        return Command(['/usr/bin/fs-uae', '--fullscreen', f'--base-dir={FSUAE_CONFIG_DIR}', file])

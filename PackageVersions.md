@@ -88,7 +88,7 @@ Emulators|[duckstation](http://github.com/stenzek/duckstation)|a3ebf773ccc3f1157
 Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|8bc56280e7287cc887479d5a2821858e279c67d8|Dec 22, 2026
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|fa8d3996cf10867a296bfb200ec960c9a6c825fe|Dec 22, 2026
 Emulators|[flycast](https://github.com/flyinghead/flycast.git)|6c97987589022eb883dcdc02c02ed69f1c44d247|Dec 21, 2026
-Emulators|[fsuae](http://github.com/FrodeSolheim/fs-uae)|v3.2.35|Sept 07, 2025
+Emulators|[fsuae](http://github.com/FrodeSolheim/fs-uae)|v5.0.8|Dec 09, 2026
 Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|d6d8bc4ae9fb6bcea0d1af45102a2243b509d9b3|Dec 02, 2026
 Emulators|[glsl-shaders](http://github.com/libretro/glsl-shaders)|69d34290a8bb300764b7fcf4171c820874c6e09a|Dec 13, 2026
 Emulators|[gopher64](https://github.com/gopher64/gopher64)|v1.2.6|Dec 18, 2026

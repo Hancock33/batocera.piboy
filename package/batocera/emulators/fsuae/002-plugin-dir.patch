@@ -1,18 +1,13 @@
-diff --git a/src/fs-uae/paths.c b/src/fs-uae/paths.c
-index 6edcf6d74..57c4e28b9 100644
---- a/src/fs-uae/paths.c
-+++ b/src/fs-uae/paths.c
-@@ -451,12 +451,7 @@ const char *fs_uae_themes_dir()
- 
- const char *fs_uae_plugins_dir(void)
- {
--    static const char *path;
--    if (!path) {
--        path = get_default_dir("Plugins", "plugins_dir", NULL,
--                "plugins-dir");
--    }
--    return path;
-+    return "/usr/share/fs-uae/Plugins";
+diff --git a/od-fs/fs/uae/path.cpp b/od-fs/fs/uae/path.cpp
+index fc619f8..16b9bf0 100644
+--- a/od-fs/fs/uae/path.cpp
++++ b/od-fs/fs/uae/path.cpp
+@@ -119,7 +119,7 @@ static void init_system_install_layout(const char *base_path)
+     module.python_dir = FS_JoinPath(share_dir, "python");
+     module.python_home = NULL;
+     module.resources_dir = FS_JoinPath(share_dir, "resources");
+-    module.plugins_dir = NULL;
++    module.plugins_dir = FS_JoinPath(share_dir, "Plugins");
+     g_free(share_dir);
  }
  
- const char *fs_uae_system_dir(void)
