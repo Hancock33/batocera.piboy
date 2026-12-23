@@ -1262,6 +1262,18 @@ def _version_only(s):
     return s.split(" - ")[0].strip().lstrip("vV")
 
 
+def is_downgrade(cur, net):
+    """True when both versions are plain dotted numbers and net is the lower one.
+    Tag feeds are ordered by date, so an old or stray tag can be listed first.
+    Hashes, suffixed tags and differing prefixes are not comparable."""
+    cur_v, net_v = _version_only(cur), _version_only(net)
+    if not all(re.fullmatch(r"\d+(\.\d+)+", v) for v in (cur_v, net_v)):
+        return False
+    cur_n, net_n = ([int(x) for x in v.split(".")] for v in (cur_v, net_v))
+    width = max(len(cur_n), len(net_n))
+    return net_n + [0] * (width - len(net_n)) < cur_n + [0] * (width - len(cur_n))
+
+
 def run_check(packages):
     results = []
 
@@ -1298,6 +1310,9 @@ def run_check(packages):
             print(f"| {pkg:<40} | {net:<60} | {YELLOW}{cur:<60}{RESET} |")
         elif net_v and net_v == cur_v:
             print(f"| {pkg:<40} | {'':<60} | {GREEN}{cur:<60}{RESET} |")
+        elif is_downgrade(cur, net):
+            msg = f"(ignored, older: {net})"
+            print(f"| {pkg:<40} | {YELLOW}{msg:<60}{RESET} | {GREEN}{cur:<60}{RESET} |")
         elif not net:
             print(f"| {pkg:<40} | {net:<60} | {PINK}{cur:<60}{RESET} |")
         else:
@@ -1357,7 +1372,9 @@ def run_update(packages):
             if net_str.startswith("v") and not cur_str.startswith("v"):
                 net_str = net_str[1:]
 
-            if net_str != cur_str:
+            if is_downgrade(cur_str, net_str):
+                print(f"  Ignoring older version: {net_str}")
+            elif net_str != cur_str:
                 print(f"  New version found: {net_str}")
                 if base_update(pkg, net_str):
                     print("  Updated successfully.")

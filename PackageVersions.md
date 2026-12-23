@@ -414,7 +414,7 @@ Libraries|[nghttp3](https://github.com/ngtcp2/nghttp3.git)|v1.20.0|Dec 20, 2026
 Libraries|[ngtcp2](https://github.com/ngtcp2/ngtcp2.git)|v1.27.0|Dec 20, 2026
 Libraries|[nv2a-vsh-cpu](http://github.com/xemu-project/nv2a_vsh_cpu)|1115255708c10c4841b65dcd2223262e7a316598|Mar 03, 2025
 Libraries|[pipewire-ffmpeg-plugins](https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/)|$(PIPEWIRE_VERSION)|Oct 29, 2026
-Libraries|[pm_auto](http://github.com/sunfounder/pm_auto)|v2.0.5|Jun 23, 2026
+Libraries|[pm_auto](http://github.com/sunfounder/pm_auto)|2.0.9|Nov 19, 2026
 Libraries|[rapidyaml](https://github.com/biojppm/rapidyaml/releases)|v0.16.0|Jul 22, 2026
 Libraries|[semver](http://github.com/Neargye/semver)|v1.0.1|Aug 09, 2026
 Libraries|[sf_rpi_status](http://github.com/sunfounder/sf_rpi_status)|1.1.8|Feb 06, 2026

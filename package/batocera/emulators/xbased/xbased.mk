@@ -8,14 +8,14 @@ XBASED_VERSION = v1.4.6
 XBASED_SITE = $(call github,crazyriddler,xbased,$(XBASED_VERSION))
 XBASED_LICENSE = GPL-3.0+
 XBASED_LICENSE_FILES = COPYING LICENSE
-XBASED_EMULATOR_INFO = xbased.emulator.yml
-XBASED_SUBDIR = native
-XBASED_SUPPORTS_IN_SOURCE_BUILD = NO
-XBASED_CMAKE_BACKEND = ninja
-
 XBASED_DEPENDENCIES = glslang libchdr nv2a-vsh-cpu sdl3 slirp spirv-reflect vulkan-headers
 XBASED_DEPENDENCIES += vulkan-loader vulkan-sdk xxhash zlib zydis
 XBASED_DEPENDENCIES += host-clang host-lld
+XBASED_EMULATOR_INFO = xbased.emulator.yml
+
+XBASED_SUBDIR = native
+XBASED_SUPPORTS_IN_SOURCE_BUILD = NO
+XBASED_CMAKE_BACKEND = ninja
 
 XBASED_CONF_OPTS += -DCMAKE_BUILD_TYPE=Release
 XBASED_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(HOST_DIR)/bin/clang++
