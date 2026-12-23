@@ -4,5 +4,10 @@ file_extensions:
   - sis
   - eka2l1
 systems:
-  - ngage
+  - name: ngage
+    file_extensions:
+      add:
+        - zip
+        - 7z
+        - rar
   - symbian
