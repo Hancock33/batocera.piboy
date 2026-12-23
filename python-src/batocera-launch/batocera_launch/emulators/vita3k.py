@@ -164,7 +164,8 @@ class Vita3k(Emulator):
                 if discrete_gpu := vulkan_info.active_discrete_gpu:
                     _logger.debug('A discrete GPU is available on the system. We will use that for performance')
                     _logger.debug('Using Discrete GPU Index: %s for Vita3K', discrete_gpu.index)
-                    config['gpu-idx'] = str(discrete_gpu.index)
+                    # Vita3K counts from 1, 0 lets it choose
+                    config['gpu-idx'] = discrete_gpu.index + 1
                 else:
                     _logger.debug('Discrete GPU is not available on the system. Using default.')
                     config['gpu-idx'] = 0
