@@ -52,7 +52,7 @@ class Etekwar(Emulator):
             'keyzoomin = 1A\n'
             'keyzoomout = 1B\n'
             'keychat = 32\n'
-            'keyconsole = C7\n',
+            'keyconsole = 45\n',
             encoding='ascii',
         )
 
