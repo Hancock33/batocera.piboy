@@ -18,7 +18,7 @@ endef
 CABEXTRACT_PRE_CONFIGURE_HOOKS += CABEXTRACT_AUTOCONFIG
 HOST_CABEXTRACT_PRE_CONFIGURE_HOOKS += CABEXTRACT_AUTOCONFIG
 
-CABEXTRACT_CONF_OPTS = --with-external-libmspack
+CABEXTRACT_CONF_OPTS += --with-external-libmspack
 
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))

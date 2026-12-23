@@ -402,7 +402,7 @@ index 28d779460..db819f342 100644
 +	// share the placeholder serial SCEEXE000, so the game is identified by its
 +	// title. Extend this list as needed.
 +	// Lowercase the title and strip everything but letters/digits, so e.g.
-+	// "DarkEscape", "Dark Escape" and "DARK ESCAPE 4D" all normalize the same.
++	// "DarkEscape", "Dark Escape" and "DARK ESCAPE 4D" all normalise the same.
 +	std::string usio_normalized_title()
 +	{
 +		std::string out;
@@ -661,10 +661,10 @@ index 28d779460..db819f342 100644
 +			const u8 ax8 = static_cast<u8>(std::clamp(gun.handler.get_axis_x(g) * 255.0f, 0.0f, 255.0f));
 +			const u8 ay8 = static_cast<u8>(std::clamp(gun.handler.get_axis_y(g) * 255.0f, 0.0f, 255.0f));
 +			// Per TeknoParrot: JVS analog is 16-bit BIG-ENDIAN, read by the game
-+			// as SIGNED (screen center = 0). High byte (at 0xA0) is the signed
++			// as SIGNED (screen centre = 0). High byte (at 0xA0) is the signed
 +			// position: offset-binary 0..0xFF mapped to signed -128..+127 via
 +			// ^0x80; low byte carries fine detail. (Writing it little-endian or
-+			// unsigned makes the value flip sign at screen-center -> corners.)
++			// unsigned makes the value flip sign at screen-centre -> corners.)
 +			const u8 hx = static_cast<u8>(ax8 ^ 0x80);
 +			const u8 hy = static_cast<u8>(ay8 ^ 0x80);
 +			input_buf[0xA0 + g * 4 + 0] = hx;  // X high byte (signed position)
@@ -938,7 +938,7 @@ index 28d779460..db819f342 100644
 +
 +#ifdef HAVE_LIBEVDEV
 +			// Read absolute aiming position from connected evdev lightguns.
-+			// Device 0 -> P1, device 1 -> P2. Axes are normalized to 0..255
++			// Device 0 -> P1, device 1 -> P2. Axes are normalised to 0..255
 +			// here and scaled up to the 16-bit range the game expects below.
 +			if (m_is_gun_game)
 +			{

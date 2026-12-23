@@ -12,7 +12,7 @@ LABWC_DEPENDENCIES = cairo libglib2 libinput libpng libsfdo libxkbcommon libxml2
 LABWC_DEPENDENCIES += wayland wayland-protocols wlroots
 LABWC_DEPENDENCIES += host-pkgconf
 
-LABWC_CONF_OPTS = -Dman-pages=disabled
+LABWC_CONF_OPTS += -Dman-pages=disabled
 LABWC_CONF_OPTS += -Dstatic_analyzer=disabled
 LABWC_CONF_OPTS += -Dtest=disabled
 

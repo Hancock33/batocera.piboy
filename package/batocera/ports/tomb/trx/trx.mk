@@ -14,7 +14,7 @@ TRX_EMULATOR_INFO = trx.emulator.yml
 TRX_SUPPORTS_IN_SOURCE_BUILD = NO
 TRX_SUBDIR = src
 
-TRX_CONF_OPTS = -Dstaticdeps=false
+TRX_CONF_OPTS += -Dstaticdeps=false
 
 define TRX_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/trx

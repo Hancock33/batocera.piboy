@@ -37,7 +37,7 @@ index cf55fa7..830cf35 100644
 +			totalSize.y += psize.y + padding.y;
 +		}
 +
-+		// Center horizontally, align to bottom
++		// Centre horizontally, align to bottom
 +		ImVec2 pos((ImGui::GetIO().DisplaySize.x - totalSize.x) / 2.f, ImGui::GetIO().DisplaySize.y - totalSize.y);
 +
  		for (auto it = leaderboards.rbegin(); it != leaderboards.rend(); ++it)

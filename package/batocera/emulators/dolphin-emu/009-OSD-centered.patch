@@ -7,7 +7,7 @@ index 8ab5463d3d..55be7082eb 100644
  
    // The size must be reset, otherwise the length of old messages could influence new ones.
 -  ImGui::SetNextWindowPos(position);
-+  ImGui::SetNextWindowPos(position, ImGuiCond_Always, ImVec2(0.5f, 0.0f)); // Center horizontally
++  ImGui::SetNextWindowPos(position, ImGuiCond_Always, ImVec2(0.5f, 0.0f)); // Centre horizontally
    ImGui::SetNextWindowSize(ImVec2(0.0f, 0.0f));
  
    // Gradually fade old messages away (except in their first frame)

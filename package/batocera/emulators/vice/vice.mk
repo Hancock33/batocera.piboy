@@ -15,8 +15,8 @@ VICE_EMULATOR_INFO = vice.emulator.yml
 
 VICE_SUBDIR = vice
 
-VICE_CONF_OPTS = --disable-option-checking
 VICE_CONF_OPTS += --disable-html-docs
+VICE_CONF_OPTS += --disable-option-checking
 VICE_CONF_OPTS += --enable-midi
 VICE_CONF_OPTS += --enable-sdl2ui
 VICE_CONF_OPTS += --enable-x64

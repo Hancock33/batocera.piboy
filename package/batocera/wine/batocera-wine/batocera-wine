@@ -228,7 +228,7 @@ wine_options() {
         setxkbmap "${KEYBOARD}"
     fi
 
-    # ESYNC and FSYNC are deprecated in favor of NTSYNC with modern Wine and kernel.
+    # ESYNC and FSYNC are deprecated in favour of NTSYNC with modern Wine and kernel.
     # NTSYNC is often enabled by default when supported.
     # The option is provided to explicitly disable it if needed.
     if [ "$NTSYNC" = "0" ]; then

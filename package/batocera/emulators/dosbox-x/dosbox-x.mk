@@ -12,9 +12,9 @@ DOSBOX_X_EMULATOR_INFO = dosbox-x.emulator.yml
 
 DOSBOX_X_AUTORECONF = YES
 
-DOSBOX_X_CONF_OPTS = --enable-core-inline
 DOSBOX_X_CONF_OPTS += --disable-avcodec
 DOSBOX_X_CONF_OPTS += --disable-sdl
+DOSBOX_X_CONF_OPTS += --enable-core-inline
 DOSBOX_X_CONF_OPTS += --enable-dynrec
 DOSBOX_X_CONF_OPTS += --enable-sdl2
 DOSBOX_X_CONF_OPTS += --enable-unaligned_memory

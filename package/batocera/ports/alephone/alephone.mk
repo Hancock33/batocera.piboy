@@ -12,7 +12,7 @@ ALEPHONE_EMULATOR_INFO = alephone.emulator.yml
 
 ALEPHONE_AUTORECONF = YES
 ALEPHONE_AUTORECONF_OPTS = --include=$(HOST_DIR)/share/autoconf-archive
-ALEPHONE_CONF_OPTS = --with-boost="$(STAGING_DIR)/usr"
+ALEPHONE_CONF_OPTS += --with-boost="$(STAGING_DIR)/usr"
 
 $(eval $(autotools-package))
 $(eval $(emulator-info-package))

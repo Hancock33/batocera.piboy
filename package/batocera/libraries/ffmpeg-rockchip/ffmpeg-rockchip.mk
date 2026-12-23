@@ -24,7 +24,6 @@ FFMPEG_ROCKCHIP_INSTALL_STAGING = YES
 
 FFMPEG_ROCKCHIP_CPE_ID_VENDOR = ffmpeg
 
-FFMPEG_ROCKCHIP_CONF_OPTS = --prefix=/usr
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-avisynth
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-cuda
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-cuvid
@@ -57,10 +56,13 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --enable-network
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-optimizations
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-runtime-cpudetect
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-swscale-alpha
+FFMPEG_ROCKCHIP_CONF_OPTS += --prefix=/usr
 
 # batocera - ensure rockchip hwaccel is enabled
 ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA)$(BR2_PACKAGE_ROCKCHIP_MPP),yy)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-rkmpp --enable-rkrga --enable-version3
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-rkmpp
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-rkrga
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-version3
 FFMPEG_ROCKCHIP_DEPENDENCIES += rockchip-mpp rockchip-rga
 endif
 
@@ -233,7 +235,8 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libcdio
 endif
 
 ifeq ($(BR2_PACKAGE_GNUTLS),y)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-gnutls --disable-openssl
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-openssl
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-gnutls
 FFMPEG_ROCKCHIP_DEPENDENCIES += gnutls
 else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-gnutls
@@ -285,7 +288,9 @@ else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-vdpau
 endif
 
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mmal --disable-omx --disable-omx-rpi
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mmal
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-omx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-omx-rpi
 
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libopencv
 
@@ -318,13 +323,16 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libbluray
 endif
 
 ifeq ($(BR2_PACKAGE_LIBVPL),y)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libvpl --disable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libvpl
 FFMPEG_ROCKCHIP_DEPENDENCIES += libvpl
 else ifeq ($(BR2_PACKAGE_INTEL_MEDIASDK),y)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvpl --enable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvpl
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libmfx
 FFMPEG_ROCKCHIP_DEPENDENCIES += intel-mediasdk
 else
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvpl --disable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvpl
 endif
 
 ifeq ($(BR2_PACKAGE_RTMPDUMP),y)
@@ -371,7 +379,10 @@ endif
 
 # batocera - add cuda & nvenc
 ifeq ($(BR2_PACKAGE_NVIDIA_OPEN_DRIVER_CUDA),y)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-cuda --enable-cuvid --enable-nvdec --enable-nvenc
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-cuda
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-cuvid
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-nvdec
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-nvenc
 FFMPEG_ROCKCHIP_DEPENDENCIES += nv-codec-headers
 endif
 
@@ -485,7 +496,8 @@ endif
 ifeq ($(BR2_ARM_CPU_ARMV6)$(BR2_ARM_CPU_ARMV7A),y)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-armv6
 else
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-armv6 --disable-armv6t2
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-armv6
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-armv6t2
 endif
 ifeq ($(BR2_ARM_CPU_HAS_VFPV2),y)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-vfp
@@ -502,7 +514,8 @@ endif
 
 # batocera
 ifeq ($(BR2_PACKAGE_VULKAN_HEADERS)$(BR2_PACKAGE_VULKAN_LOADER)$(BR2_PACKAGE_SHADERC),yyy)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-vulkan --enable-libshaderc
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libshaderc
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-vulkan
 FFMPEG_ROCKCHIP_DEPENDENCIES += shaderc vulkan-headers vulkan-loader
 else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-vulkan

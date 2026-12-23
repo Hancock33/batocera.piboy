@@ -19,7 +19,7 @@ index d9d40795e..ca2a288b8 100644
  			std::max((vertical_padding * 2.0f) + ImCeil(title_size.y) + vertical_spacing + ImCeil(text_size.y), min_height);
 -
 +		
-+		// Center the notification horizontally
++		// Centre the notification horizontally
 +		position.x = (screen_width - box_width) / 2.0f;
 +		
  		u8 opacity;

@@ -191,7 +191,7 @@ rm -rf \
 # remove build logs and static libraries
 find "${TARGET_DIR}/usr" -type f \( -name ".applied_patches_list" -o -name ".stamp_*" -o -name "*.a" \) -delete
 
-# remove changelogs, readmes, licenses and file lists
+# remove changelogs, readmes, licences and file lists
 find "${TARGET_DIR}" -type f \( -name "CHANGELOG*" -o -name "changelog.txt" -o -name "README*" \
     -o -name "LICENSE*" -o -name "license*" -o -name ".files-list*.before" \) -delete
 

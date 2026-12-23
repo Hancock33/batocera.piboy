@@ -1382,7 +1382,7 @@ class rgbled(object):
         if found_paths:
             self.bpath = found_paths[0] # Take the first match
         else:
-            # Fallback to the older multicolor path for other devices
+            # Fallback to the older multicolour path for other devices
             fallback_path = '/sys/class/leds/multicolor:chassis/'
             if os.path.exists(fallback_path):
                 self.bpath = fallback_path

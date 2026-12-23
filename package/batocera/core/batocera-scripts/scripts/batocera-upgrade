@@ -570,7 +570,7 @@ case "${G_BOARD}" in
 	;;
 esac
 
-# customizable upgrade url website
+# customisable upgrade url website
 test -n "${G_SETTINGSUPDATEURL}" && G_UPDATEURL="${G_SETTINGSUPDATEURL}"
 
 # force a default value in case the value is removed or miswritten

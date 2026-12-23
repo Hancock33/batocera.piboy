@@ -15,7 +15,6 @@ RETROARCH_INSTALL_STAGING = YES
 $(eval $(call register,libretro.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,gfxbackend.libretro.emulator.yml))
 
-RETROARCH_CONF_OPTS = --prefix=/usr
 RETROARCH_CONF_OPTS += --disable-cdrom
 RETROARCH_CONF_OPTS += --disable-discord
 RETROARCH_CONF_OPTS += --disable-gamemode
@@ -29,6 +28,7 @@ RETROARCH_CONF_OPTS += --enable-rgui
 RETROARCH_CONF_OPTS += --enable-threads
 RETROARCH_CONF_OPTS += --enable-translate
 RETROARCH_CONF_OPTS += --enable-xmb
+RETROARCH_CONF_OPTS += --prefix=/usr
 
 ifeq ($(BR2_ENABLE_DEBUG),y)
 RETROARCH_CONF_OPTS += --enable-debug
@@ -71,10 +71,12 @@ RETROARCH_CONF_OPTS += --disable-pulse
 endif
 
 ifeq ($(BR2_PACKAGE_SDL2),y)
-RETROARCH_CONF_OPTS += --enable-sdl2 --disable-sdl3
+RETROARCH_CONF_OPTS += --disable-sdl3
+RETROARCH_CONF_OPTS += --enable-sdl2
 RETROARCH_DEPENDENCIES += sdl2
 else
-RETROARCH_CONF_OPTS += --disable-sdl2 --disable-sdl
+RETROARCH_CONF_OPTS += --disable-sdl
+RETROARCH_CONF_OPTS += --disable-sdl2
 endif
 
 ifeq ($(BR2_PACKAGE_UDEV),y)
@@ -102,14 +104,20 @@ RETROARCH_CONF_OPTS += --disable-zlib
 endif
 
 ifeq ($(BR2_x86_64),y)
-RETROARCH_CONF_OPTS += --enable-opengl --disable-opengles --disable-opengles3
+RETROARCH_CONF_OPTS += --disable-opengles
+RETROARCH_CONF_OPTS += --disable-opengles3
+RETROARCH_CONF_OPTS += --enable-opengl
 RETROARCH_DEPENDENCIES += libgl
 else ifeq ($(BR2_PACKAGE_BATOCERA_GLES3),y)
 # don't enable --enable-opengles3_2, breaks lr-swanstation
-RETROARCH_CONF_OPTS += --disable-opengl --enable-opengles --enable-opengles3 --enable-opengles3_1
+RETROARCH_CONF_OPTS += --disable-opengl
+RETROARCH_CONF_OPTS += --enable-opengles
+RETROARCH_CONF_OPTS += --enable-opengles3
+RETROARCH_CONF_OPTS += --enable-opengles3_1
 RETROARCH_DEPENDENCIES += libgles
 else ifeq ($(BR2_PACKAGE_BATOCERA_GLES2),y)
-RETROARCH_CONF_OPTS += --disable-opengl --enable-opengles
+RETROARCH_CONF_OPTS += --disable-opengl
+RETROARCH_CONF_OPTS += --enable-opengles
 RETROARCH_DEPENDENCIES += libgles
 endif
 

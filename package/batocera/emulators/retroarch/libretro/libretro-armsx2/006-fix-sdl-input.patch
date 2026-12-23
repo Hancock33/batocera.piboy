@@ -9,7 +9,7 @@ index 2e67124..39fb343 100644
 -		InputManager::OnInputDeviceDisconnected(
 -			{InputBindingKey{.source_type = InputSourceType::SDL, .source_index = static_cast<u32>(it->player_id)}},
 -			fmt::format("SDL-{}", it->player_id));
-+		// Properly initialize InputBindingKey
++		// Properly initialise InputBindingKey
 +		InputBindingKey key = {InputSourceType::SDL, static_cast<u32>(it->player_id)};
 +	
 +			InputManager::OnInputDeviceDisconnected(key, fmt::format("SDL-{}", it->player_id));

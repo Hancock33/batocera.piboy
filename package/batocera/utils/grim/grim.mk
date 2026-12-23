@@ -14,7 +14,8 @@ ifeq ($(BR2_PACKAGE_WAYLAND),y)
 GRIM_DEPENDENCIES += wayland wayland-protocols
 endif
 
-GRIM_CONF_OPTS = -Dman-pages=disabled -Dwerror=false
+GRIM_CONF_OPTS += -Dman-pages=disabled
+GRIM_CONF_OPTS += -Dwerror=false
 
 ifeq ($(BR2_riscv),y)
 GRIM_CONF_OPTS += -Djpeg=disabled

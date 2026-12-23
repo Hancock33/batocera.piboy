@@ -55,10 +55,12 @@ SCUMMVM_CONF_OPTS += --disable-updates
 # Tremor (integer Vorbis decoder) on targets without a fast FPU
 ifeq ($(BR2_arm)$(BR2_mipsel),y)
 SCUMMVM_DEPENDENCIES += tremor
-SCUMMVM_CONF_OPTS += --enable-tremor --disable-vorbis
+SCUMMVM_CONF_OPTS += --disable-vorbis
+SCUMMVM_CONF_OPTS += --enable-tremor
 else
 SCUMMVM_DEPENDENCIES += libvorbis
-SCUMMVM_CONF_OPTS += --enable-vorbis --disable-tremor
+SCUMMVM_CONF_OPTS += --disable-tremor
+SCUMMVM_CONF_OPTS += --enable-vorbis
 endif
 
 # Optional libraries: pin them so the result doesn't depend on build order
@@ -79,7 +81,8 @@ ifeq ($(BR2_PACKAGE_LIBCURL),y)
 SCUMMVM_DEPENDENCIES += libcurl
 SCUMMVM_CONF_OPTS += --enable-libcurl
 else
-SCUMMVM_CONF_OPTS += --disable-libcurl --disable-cloud
+SCUMMVM_CONF_OPTS += --disable-cloud
+SCUMMVM_CONF_OPTS += --disable-libcurl
 endif
 
 ifeq ($(BR2_PACKAGE_LIBOPENMPT),y)

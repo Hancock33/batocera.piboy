@@ -14,10 +14,20 @@ APPSTREAM_DEPENDENCIES += $(TARGET_NLS_DEPENDENCIES)
 
 APPSTREAM_INSTALL_STAGING = YES
 
-APPSTREAM_CONF_OPTS = -Dstemming=false -Dsystemd=false -Dvapi=false -Dqt=false
-APPSTREAM_CONF_OPTS += -Dcompose=false -Dblake3-support=false -Dbash-completion=false
-APPSTREAM_CONF_OPTS += -Ddocs=false -Dapidocs=false -Dinstall-docs=false -Dman=false
-APPSTREAM_CONF_OPTS += -Dgir=false -Dtools=false -Ddisplay-detection=none
+APPSTREAM_CONF_OPTS += -Dapidocs=false
+APPSTREAM_CONF_OPTS += -Dbash-completion=false
+APPSTREAM_CONF_OPTS += -Dblake3-support=false
+APPSTREAM_CONF_OPTS += -Dcompose=false
+APPSTREAM_CONF_OPTS += -Ddisplay-detection=none
+APPSTREAM_CONF_OPTS += -Ddocs=false
+APPSTREAM_CONF_OPTS += -Dgir=false
+APPSTREAM_CONF_OPTS += -Dinstall-docs=false
+APPSTREAM_CONF_OPTS += -Dman=false
+APPSTREAM_CONF_OPTS += -Dqt=false
+APPSTREAM_CONF_OPTS += -Dstemming=false
+APPSTREAM_CONF_OPTS += -Dsystemd=false
+APPSTREAM_CONF_OPTS += -Dtools=false
+APPSTREAM_CONF_OPTS += -Dvapi=false
 
 ifeq ($(BR2_PACKAGE_ZSTD),y)
 APPSTREAM_CONF_OPTS += -Dzstd-support=true

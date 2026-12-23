@@ -27,10 +27,11 @@ WINE_PROTON_PRE_CONFIGURE_HOOKS += WINE_PROTON_AUTOGEN
 HOST_WINE_PROTON_PRE_CONFIGURE_HOOKS += WINE_PROTON_AUTOGEN
 
 # Wine needs its own directory structure and tools for cross compiling
-WINE_PROTON_CONF_OPTS = --with-wine-tools=$(BUILD_DIR)/host-wine-proton-$(WINE_PROTON_VERSION)
-WINE_PROTON_CONF_OPTS += --disable-tests
 WINE_PROTON_CONF_OPTS += --exec-prefix=/usr/wine/wine-proton
 WINE_PROTON_CONF_OPTS += --prefix=/usr/wine/wine-proton
+WINE_PROTON_CONF_OPTS += --with-wine-tools=$(BUILD_DIR)/host-wine-proton-$(WINE_PROTON_VERSION)
+
+WINE_PROTON_CONF_OPTS += --disable-tests
 WINE_PROTON_CONF_OPTS += --without-capi
 WINE_PROTON_CONF_OPTS += --without-coreaudio
 WINE_PROTON_CONF_OPTS += --without-gettext
@@ -258,10 +259,12 @@ WINE_PROTON_CONF_OPTS += --without-xcursor
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXEXT),y)
-WINE_PROTON_CONF_OPTS += --with-xshape --with-xshm
+WINE_PROTON_CONF_OPTS += --with-xshape
+WINE_PROTON_CONF_OPTS += --with-xshm
 WINE_PROTON_DEPENDENCIES += xlib_libXext
 else
-WINE_PROTON_CONF_OPTS += --without-xshape --without-xshm
+WINE_PROTON_CONF_OPTS += --without-xshape
+WINE_PROTON_CONF_OPTS += --without-xshm
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXFIXES),y)
@@ -272,10 +275,12 @@ WINE_PROTON_CONF_OPTS += --without-xfixes
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXI),y)
-WINE_PROTON_CONF_OPTS += --with-xinput --with-xinput2
+WINE_PROTON_CONF_OPTS += --with-xinput
+WINE_PROTON_CONF_OPTS += --with-xinput2
 WINE_PROTON_DEPENDENCIES += xlib_libXi
 else
-WINE_PROTON_CONF_OPTS += --without-xinput --without-xinput2
+WINE_PROTON_CONF_OPTS += --without-xinput
+WINE_PROTON_CONF_OPTS += --without-xinput2
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXINERAMA),y)
@@ -309,9 +314,11 @@ endif
 # host-gettext is essential for .po file support in host-wine wrc
 ifeq ($(BR2_SYSTEM_ENABLE_NLS),y)
 HOST_WINE_PROTON_DEPENDENCIES += host-gettext
-HOST_WINE_PROTON_CONF_OPTS += --with-gettext --with-gettextpo
+HOST_WINE_PROTON_CONF_OPTS += --with-gettext
+HOST_WINE_PROTON_CONF_OPTS += --with-gettextpo
 else
-HOST_WINE_PROTON_CONF_OPTS += --without-gettext --without-gettextpo
+HOST_WINE_PROTON_CONF_OPTS += --without-gettext
+HOST_WINE_PROTON_CONF_OPTS += --without-gettextpo
 endif
 
 # Wine needs to enable 64-bit build tools on 64-bit host

@@ -30,7 +30,8 @@ endif
 else
 ifeq ($(BR2_PACKAGE_HAS_LIBGLES),y)
 XASH3D_FWGS_DEPENDENCIES += libgles
-XASH3D_FWGS_CONF_OPTS += --disable-gl --enable-gl4es
+XASH3D_FWGS_CONF_OPTS += --disable-gl
+XASH3D_FWGS_CONF_OPTS += --enable-gl4es
 # gl4es is an optional submodule upstream, so fetch the commit it pins
 XASH3D_FWGS_GL4ES_VERSION = a025615bc79ac43ec911dced8fe5b8eb45a0b72d
 XASH3D_FWGS_EXTRA_DOWNLOADS = https://github.com/ptitSeb/gl4es/archive/$(XASH3D_FWGS_GL4ES_VERSION).tar.gz

@@ -385,7 +385,7 @@ index 42837ec..a759578 100644
  
 -// [Nash 4 Feb 2024] seems like on Linux, the third axis is actually the Left Trigger, resulting in the player uncontrollably looking upwards.
 -const EJoyAxis SDLInputJoystick::DefaultAxes[5] = {JOYAXIS_Side, JOYAXIS_Forward, JOYAXIS_None, JOYAXIS_Yaw, JOYAXIS_Pitch};
-+// Standardized mapping for SDL_GameController (applies to all supported platforms)
++// Standardised mapping for SDL_GameController (applies to all supported platforms)
 +const EJoyAxis SDLInputJoystick::DefaultAxes[6] = {
 +	JOYAXIS_Side,      // Axis 0: Left Stick X
 +	JOYAXIS_Forward,   // Axis 1: Left Stick Y
@@ -402,7 +402,7 @@ index 42837ec..a759578 100644
  {
  #ifndef NO_SDL_JOYSTICK
 -	if(SDL_InitSubSystem(SDL_INIT_JOYSTICK) >= 0)
-+	// Initialize both subsystems simultaneously to satisfy older/restricted platform dependencies
++	// Initialise both subsystems simultaneously to satisfy older/restricted platform dependencies
 +	if(SDL_InitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) >= 0)
 +	{
  		JoystickManager = new SDLInputJoystickManager();

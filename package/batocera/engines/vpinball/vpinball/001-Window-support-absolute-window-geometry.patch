@@ -31,7 +31,7 @@ selected display.
              wnd_y = selectedDisplay.top + yn;
        }
 +
-+      // Use the configured geometry as is: no constraining to, or centering on, the display
++      // Use the configured geometry as is: no constraining to, or centring on, the display
 +      if (absolutePosition)
 +      {
 +         m_width = settings.GetWindow_Width(m_windowId);

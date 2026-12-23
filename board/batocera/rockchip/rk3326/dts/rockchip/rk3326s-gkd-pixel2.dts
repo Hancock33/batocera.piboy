@@ -346,7 +346,7 @@
 	 * Board-local copy of the vendor cpu0_opp_table (all nine real
 	 * frequency steps, vs mainline's shared 3-step table in px30.dtsi
 	 * which several other RK3326 boards use by default - extending it
-	 * directly would've changed their behavior too). All steps use the
+	 * directly would've changed their behaviour too). All steps use the
 	 * plain (unsuffixed) opp-microvolt value, which equals vendor's own
 	 * -L0 row (the safest, highest-margin bin): mainline has no driver
 	 * for the per-chip rockchip,bin-scaling-sel/opp-microvolt-Lx AVS

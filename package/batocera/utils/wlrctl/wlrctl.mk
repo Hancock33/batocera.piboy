@@ -10,6 +10,6 @@ WLRCTL_SITE = https://git.sr.ht/~brocellous/wlrctl/archive
 WLRCTL_LICENSE = MIT
 WLRCTL_DEPENDENCIES = libxkbcommon wayland
 
-WLRCTL_CONF_OPTS = -Dzsh-completions=false
+WLRCTL_CONF_OPTS += -Dzsh-completions=false
 
 $(eval $(meson-package))
