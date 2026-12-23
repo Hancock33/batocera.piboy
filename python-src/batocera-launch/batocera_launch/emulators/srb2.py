@@ -3,10 +3,19 @@ from __future__ import annotations
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import ROMS
+from batocera_common.paths import CONFIGS, ROMS, SCREENSHOTS
 from batocera_launch import Command, Emulator, HotkeysContext
 
 _DATA: Final = ROMS / 'ports' / 'srb2'
+_CONFIG: Final = CONFIGS / '.srb2' / 'config.cfg'
+
+# The game fills in everything else with its own defaults
+_DEFAULT_CONFIG: Final = f"""\
+execversion "50"
+tutorialprompt "Off"
+screenshot_option "CUSTOM"
+screenshot_folder "{SCREENSHOTS}"
+"""
 
 
 @cached_dataclass
@@ -21,6 +30,10 @@ class Srb2(Emulator):
         }
 
     async def configure(self) -> Command:
+        if not _CONFIG.exists():
+            _CONFIG.parent.mkdir(parents=True, exist_ok=True)
+            _CONFIG.write_text(_DEFAULT_CONFIG, encoding='utf-8')
+
         return Command(
             ['srb2', self.rom],
             env={'SRB2WADDIR': _DATA},

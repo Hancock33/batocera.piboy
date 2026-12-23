@@ -17,7 +17,6 @@ SRB2_CONF_OPTS += -DSRB2_SDL2_EXE_NAME=srb2
 
 define SRB2_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/srb2 $(TARGET_DIR)/usr/bin/srb2
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/batocera/datainit/system/.srb2 $(SRB2_PKGDIR)/config.cfg
 	# evmap config
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(SRB2_PKGDIR)/srb2.keys
 endef
