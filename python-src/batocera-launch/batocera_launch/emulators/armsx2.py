@@ -494,12 +494,6 @@ class Armsx2(Emulator):
         pcsx2_ini_config.set('EmuCore/GS', 'TVShader', self.config.get('armsx2_shaderset', '0'))
 
         pcsx2_ini_config.set(
-            'EmuCore',
-            'AutoIncrementSlot',
-            self.config.get_bool('incrementalsavestates', True, return_values=('true', 'false')),
-        )
-
-        pcsx2_ini_config.set(
             'EmuCore', 'SaveStateOnShutdown', self.config.get_bool('autosave', return_values=('true', 'false'))
         )
 
@@ -775,8 +769,6 @@ class Armsx2(Emulator):
                 pcsx2_ini_config.set(pad_num, 'InvertR', '0')
                 pcsx2_ini_config.set(pad_num, 'Deadzone', '0')
                 pcsx2_ini_config.set(pad_num, 'AxisScale', '1.33')
-                pcsx2_ini_config.set(pad_num, 'TriggerDeadzone', '0')
-                pcsx2_ini_config.set(pad_num, 'TriggerScale', '1')
                 pcsx2_ini_config.set(pad_num, 'LargeMotorScale', '1')
                 pcsx2_ini_config.set(pad_num, 'SmallMotorScale', '1')
                 pcsx2_ini_config.set(pad_num, 'ButtonDeadzone', '0')

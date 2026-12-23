@@ -785,8 +785,6 @@ class Pcsx2(Emulator):
                 pcsx2_ini_config.set(pad_num, 'InvertR', '0')
                 pcsx2_ini_config.set(pad_num, 'Deadzone', '0')
                 pcsx2_ini_config.set(pad_num, 'AxisScale', '1.33')
-                pcsx2_ini_config.set(pad_num, 'TriggerDeadzone', '0')
-                pcsx2_ini_config.set(pad_num, 'TriggerScale', '1')
                 pcsx2_ini_config.set(pad_num, 'LargeMotorScale', '1')
                 pcsx2_ini_config.set(pad_num, 'SmallMotorScale', '1')
                 pcsx2_ini_config.set(pad_num, 'ButtonDeadzone', '0')

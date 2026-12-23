@@ -560,7 +560,7 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('Hotkeys', 'ToggleFullscreen', 'Keyboard/Alt & Keyboard/Return')
     pcsx2x6_ini_config.set('Hotkeys', 'CycleAspectRatio', 'Keyboard/F6')
     pcsx2x6_ini_config.set('Hotkeys', 'CycleInterlaceMode', 'Keyboard/F5')
-    pcsx2x6_ini_config.set('Hotkeys', 'CycleMipmapMode', 'Keyboard/Insert')
+    pcsx2x6_ini_config.set('Hotkeys', 'ToggleMipmapMode', 'Keyboard/Insert')
     pcsx2x6_ini_config.set('Hotkeys', 'GSDumpMultiFrame', 'Keyboard/Control & Keyboard/Shift & Keyboard/F8')
     pcsx2x6_ini_config.set('Hotkeys', 'Screenshot', 'Keyboard/F8')
     pcsx2x6_ini_config.set('Hotkeys', 'GSDumpSingleFrame', 'Keyboard/Shift & Keyboard/F8')
