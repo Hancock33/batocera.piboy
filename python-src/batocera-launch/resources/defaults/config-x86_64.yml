@@ -123,9 +123,6 @@ gbc2players:
 gp32:
   emulator: libretro
   core:     gp32emu
-gsplus:
-  emulator: gsplus
-  core:     gsplus
 ikemen:
   emulator: ikemen
   core:     ikemen
@@ -158,9 +155,6 @@ mastersystem:
   core:     genesisplusgx
   options:
     cpucores: min
-media:
-  emulator: libretro
-  core:     ffmpeg
 megadrive:
   emulator: libretro
   core:     genesisplusgx
@@ -217,9 +211,6 @@ ngpc:
   core:     mednafen_ngp
   options:
     cpucores: min
-o2em:
-  emulator: libretro
-  core:     o2em
 odyssey2:
   emulator: libretro
   core:     o2em
@@ -268,9 +259,6 @@ quake2:
 rawthrills:
   emulator: openraven
   core:     openraven
-sameduck:
-  emulator: libretro
-  core:     sameduck
 satellaview:
   emulator: libretro
   core:     snes9x
@@ -342,9 +330,6 @@ virtualboy:
   core:     vb
   options:
     cpucores: mid
-voxatron:
-  emulator: lexaloffle
-  core:     vox_official
 wasm4:
   emulator: libretro
   core:     wasm4
@@ -360,9 +345,6 @@ wswanc:
   core:     mednafen_wswan
   options:
     cpucores: min
-zc250x:
-  emulator: libretro
-  core:     zc250x
 zx81:
   emulator: libretro
   core:     '81'
