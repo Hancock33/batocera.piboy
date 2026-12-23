@@ -275,16 +275,16 @@ custom_features:
       Recompiler (Fastest)(Default): Recompiler
   duckstation_rewind:
     prompt: REWIND
-    description: System requirements at native; (RAM|VRAM).
+    description: How far back you can rewind. Longer times reserve more RAM.
     choices:
       "Off": "false"
-      Per 0.05s, 5s total (550MB|100MB): "5"
-      Per 0.1s, 10s total (1100MB|200MB): "10"
-      Per 1s, 15s total (165MB|30MB): "15"
-      Per 1s, 30s total (330MB|60MB): "30"
-      Per 1s, 60s total (660MB|120MB): "60"
-      Per 1s, 90s total (990MB|180MB): "90"
-      Per 1s, 120s total (1320MB|240MB): "120"
+      Per 0.05s, 5s total (800MB): "5"
+      Per 0.1s, 10s total (800MB): "10"
+      Per 1s, 15s total (120MB): "15"
+      Per 1s, 30s total (240MB): "30"
+      Per 1s, 60s total (480MB): "60"
+      Per 1s, 90s total (720MB): "90"
+      Per 1s, 120s total (960MB): "120"
   duckstation_antialiasing:
     submenu: RENDERING
     prompt: ANTI-ALIASING (MSAA/SSAA)

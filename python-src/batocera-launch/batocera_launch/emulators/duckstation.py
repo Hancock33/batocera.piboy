@@ -78,6 +78,21 @@ _PEDAL_KEYS: Final = {1: 'c', 2: 'v', 3: 'b', 4: 'n'}
 
 _STATE_SLOTS: Final = range(1, 11)
 
+# DuckStation sizes the rewind buffer in MB. A state takes up to about 7.6MB (System::GetRewindSlotSize),
+# whatever the rendering resolution, so this always leaves room for the whole duration.
+_REWIND_STATE_MB: Final = 8
+
+# Menu value: (total seconds, seconds between states)
+_REWIND: Final[Mapping[str, tuple[int, float]]] = {
+    '5': (5, 0.05),
+    '10': (10, 0.1),
+    '15': (15, 1),
+    '30': (30, 1),
+    '60': (60, 1),
+    '90': (90, 1),
+    '120': (120, 1),
+}
+
 # SDL2 pad bindings are identical for every controller
 _PAD_BINDINGS: Final = {
     'Up': 'DPadUp',
@@ -238,19 +253,14 @@ class Duckstation(Emulator):
         settings.set('Main', 'SyncToHostRefreshRate', self.config.get('duckstation_hrr', 'false'))
 
         # Rewind
-        settings.set('Main', 'RewindEnable', 'true')
-        settings.set('Main', 'RewindFrequency', '1')  # Frame skipped each seconds
-        match self.config.get('duckstation_rewind'):
-            case '120' | '90' | '60' | '30' | '15' as rewind:
-                settings.set('Main', 'RewindSaveSlots', rewind)  # Total duration available in sec
-            case '10':
-                settings.set('Main', 'RewindSaveSlots', '100')
-                settings.set('Main', 'RewindFrequency', '0.100000')
-            case '5':
-                settings.set('Main', 'RewindSaveSlots', '50')
-                settings.set('Main', 'RewindFrequency', '0.050000')
-            case _:
-                settings.set('Main', 'RewindEnable', 'false')
+        settings.remove_option('Main', 'RewindSaveSlots')
+        if rewind := _REWIND.get(self.config.get_str('duckstation_rewind', 'false')):
+            duration, frequency = rewind
+            settings.set('Main', 'RewindEnable', 'true')
+            settings.set('Main', 'RewindFrequency', f'{frequency:.6f}')  # Seconds between states
+            settings.set('Main', 'RewindBufferSizeMB', str(round(duration / frequency) * _REWIND_STATE_MB))
+        else:
+            settings.set('Main', 'RewindEnable', 'false')
 
         settings.set('Main', 'EnableDiscordPresence', 'false')
         settings.set('Main', 'Language', _language())
