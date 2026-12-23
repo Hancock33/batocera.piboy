@@ -33,3 +33,19 @@ systems:
       - chd
       - toc
       - m3u
+  - name: tg16
+    file_extensions:
+      - pce
+      - bin
+      - zip
+      - 7z
+  - name: tg-cd
+    file_extensions:
+      - pce
+      - cue
+      - ccd
+      - iso
+      - img
+      - chd
+      - toc
+      - m3u
