@@ -2,11 +2,9 @@ default:
   emulator:
   core:
   options:
-    batterymode:            highperformance
     bezel:                  none
     forceNoBezel:           false
     hud_support:            true
-    powermode:              highperformance
     ratio:                  auto
     rewind:                 false
     shaderset:              sharp-bilinear-simple
