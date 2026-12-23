@@ -24,6 +24,7 @@ import logging
 import re
 import shutil
 import time
+import zipfile
 from pathlib import Path
 from typing import Final
 
@@ -50,6 +51,19 @@ _PCSX2X6_BIN_DIR: Final = Path('/usr/bin/pcsx2x6')
 _PCSX2X6_RESOURCES_DIR: Final = _PCSX2X6_BIN_DIR / 'resources'
 _PCSX2X6_BIOS: Final = BIOS / 'namco2x6'
 _PCSX2X6_MEMCARDS: Final = SAVES / 'namco2x6' / 'pcsx2x6'
+_PCSX2X6_PATCHES: Final = CACHE / 'namco2x6' / 'patches'
+
+# Games with several versions under one game ID, and the patch file suffix of each version
+_PATCH_VERSION_SUFFIXES: Final = {
+    'RRV1A': 'RRV1_A',
+    'RRV1B': 'RRV1_B',
+    'RRV2B': 'RRV2_B',
+    'RRV3A': 'RRV3_A',
+    'WMN1A': 'Japan',
+    'WMN1B': 'Japan',
+    'WMN2A': 'Export',
+    'WMN2B': 'Export',
+}
 
 _EVDEV_POINTER_PROPERTIES: Final = (
     'ID_INPUT_MOUSE',
@@ -158,6 +172,49 @@ class Pcsx2x6(Emulator):
 
         return self.rom.parent / self.rom_data_subdir / self.rom_ini.get('data', 'sram', fallback='sram.bin')
 
+    @cached_property
+    def rom_version(self) -> str | None:
+        if self.rom_ini is None:
+            return None
+
+        # the dongle holds the game program, so prefer it over the display name
+        for option in (('data', 'dongle'), ('game', 'name')):
+            if match := re.search(
+                r'\b([A-Z]{3}\d)\W*Ver\W*([A-Z])\b', self.rom_ini.get(*option, fallback=''), re.IGNORECASE
+            ):
+                return ''.join(match.groups()).upper()
+
+        return None
+
+    def extract_patch(self, patches_zip: Path) -> None:
+        # pcsx2x6 only looks in patches.zip for <gameid>.pnach, but most files there have a longer name.
+        # It accepts those from its patches folder, so put the one for this game there.
+        shutil.rmtree(_PCSX2X6_PATCHES, ignore_errors=True)
+        _PCSX2X6_PATCHES.mkdir(parents=True, exist_ok=True)
+
+        if not self.rom_gameid:
+            return
+
+        try:
+            with zipfile.ZipFile(patches_zip) as archive:
+                names = [
+                    name
+                    for name in archive.namelist()
+                    if name.startswith(f'{self.rom_gameid}_') and name.endswith('.pnach')
+                ]
+
+                if len(names) > 1:
+                    # the versions use different addresses, so never guess
+                    suffix = _PATCH_VERSION_SUFFIXES.get(self.rom_version or '')
+                    names = [name for name in names if suffix and name.endswith(f'_{suffix}.pnach')]
+                    if not names:
+                        _logger.warning('No patches for %s version %s', self.rom_gameid, self.rom_version)
+
+                for name in names:
+                    (_PCSX2X6_PATCHES / Path(name).name).write_bytes(archive.read(name))
+        except (OSError, zipfile.BadZipFile) as e:
+            _logger.warning('Could not read %s: %s', patches_zip, e)
+
     def precalibrate_guns(self) -> None:
         if self.system != 'namco2x6':
             return
@@ -205,6 +262,8 @@ class Pcsx2x6(Emulator):
         pcsx2_patches.parent.mkdir(parents=True, exist_ok=True)
         if not pcsx2_patches.exists():
             shutil.copy(DATAINIT_DIR / 'bios' / 'namco2x6' / 'patches.zip', pcsx2_patches)
+
+        self.extract_patch(pcsx2_patches)
 
         # state_slot option
         if state_filename := self.config.get('state_filename'):
@@ -328,6 +387,7 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('Folders', 'MemoryCards', '../../../saves/namco2x6/pcsx2x6')
     pcsx2x6_ini_config.set('Folders', 'Logs', '../../logs')
     pcsx2x6_ini_config.set('Folders', 'Cheats', '../../../cheats/namco2x6')
+    pcsx2x6_ini_config.set('Folders', 'Patches', '../../cache/namco2x6/patches')
     pcsx2x6_ini_config.set('Folders', 'CheatsWS', '../../../cheats/namco2x6/cheats_ws')
     pcsx2x6_ini_config.set('Folders', 'CheatsNI', '../../../cheats/namco2x6/cheats_ni')
     pcsx2x6_ini_config.set('Folders', 'Cache', '../../cache/namco2x6')
@@ -347,6 +407,14 @@ async def _configure_ini(
 
     # Cheats
     pcsx2x6_ini_config.set('EmuCore', 'EnableCheats', config.get('pcsx2x6_cheats', 'false'))
+
+    # Widescreen Patches
+    pcsx2x6_ini_config.set(
+        'EmuCore', 'EnableWideScreenPatches', config.get('pcsx2x6_EnableWideScreenPatches', 'false')
+    )
+
+    # No-interlacing Patches
+    pcsx2x6_ini_config.set('EmuCore', 'EnableNoInterlacingPatches', config.get('pcsx2x6_interlacing_patches', 'false'))
 
     ## [Achievements]
     if not pcsx2x6_ini_config.has_section('Achievements'):

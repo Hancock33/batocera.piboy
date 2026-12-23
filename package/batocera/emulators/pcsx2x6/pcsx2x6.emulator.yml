@@ -117,6 +117,13 @@ cores:
           None: 0
           Bilinear (Smooth): 1
           Bilinear (Sharp): 2
+      pcsx2x6_EnableWideScreenPatches:
+        submenu: DISPLAY
+        prompt: ENABLE WIDESCREEN PATCHES
+        description: Enhancement. Only works with a 16/9 ratio and bezels disabled.
+        choices:
+          Disabled: "false"
+          Enabled: "true"
       pcsx2x6_blur:
         submenu: DISPLAY
         prompt: ANTI-BLUR
@@ -128,6 +135,13 @@ cores:
         submenu: DISPLAY
         prompt: VSYNC
         description: Fix screen tearing. CPU heavy.
+        choices:
+          Disabled: "false"
+          Enabled: "true"
+      pcsx2x6_interlacing_patches:
+        submenu: DISPLAY
+        prompt: INTERLACING PATCHES
+        description: Enable No-interlacing Patches.
         choices:
           Disabled: "false"
           Enabled: "true"
