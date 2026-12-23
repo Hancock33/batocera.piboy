@@ -336,9 +336,6 @@ fm7:
 fmtowns:
   emulator: tsugaru
   core:     tsugaru
-fpinball:
-  emulator: fpinball
-  core:     fpinball
 freedroid:
   emulator: freedroid
   core:     freedroid
@@ -412,17 +409,11 @@ gsplus:
 gx4000:
   emulator: libretro
   core:     cap32
-gzdoom:
-  emulator: gzdoom
-  core:     gzdoom
 halflife:
   emulator: xash3d_fwgs
   core:     xash3d_fwgs
   options:
     hud_support: false
-halflife2:
-  emulator: halflife2
-  core:     halflife2
 hcl:
   emulator: hcl
   core:     hcl
@@ -551,9 +542,6 @@ moonlight:
   options:
     bezel: none
     hud_support: false
-mplayer:
-  emulator: mplayer
-  core:     mplayer
 mrboom:
   emulator: libretro
   core:     mrboom
@@ -687,12 +675,6 @@ openclaw:
 openjazz:
   emulator: openjazz
   core:     openjazz
-openjkja:
-  emulator: openjkja
-  core:     openjkja
-openjkjo:
-  emulator: openjkjo
-  core:     openjkjo
 openlara:
   emulator: openlara
   core:     openlara
@@ -1058,9 +1040,6 @@ tutor:
 twentyfourtyeight:
   emulator: libretro
   core:     '2048'
-tyrian:
-  emulator: tyrian
-  core:     tyrian
 tyrquake:
   emulator: libretro
   core:     tyrquake
@@ -1078,12 +1057,6 @@ uzebox:
   core:     uzem
   options:
     cpucores: min
-vanillara:
-  emulator: vanillara
-  core:     vanillara
-vanillatd:
-  emulator: vanillatd
-  core:     vanillatd
 vaporspec:
   emulator: libretro
   core:     vaporspec

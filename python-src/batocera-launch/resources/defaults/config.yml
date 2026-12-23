@@ -420,9 +420,6 @@ halflife:
   core:     xash3d_fwgs
   options:
     hud_support: false
-halflife2:
-  emulator: halflife2
-  core:     halflife2
 hcl:
   emulator: hcl
   core:     hcl
@@ -587,9 +584,6 @@ moonlight:
   options:
     bezel: none
     hud_support: false
-mplayer:
-  emulator: mplayer
-  core:     mplayer
 mrboom:
   emulator: libretro
   core:     mrboom
@@ -1134,9 +1128,6 @@ tvgames:
 twentyfourtyeight:
   emulator: libretro
   core:     '2048'
-tyrian:
-  emulator: tyrian
-  core:     tyrian
 unico:
   emulator: libretro
   core:     mame078plus
@@ -1152,12 +1143,6 @@ uzdoom:
 uzebox:
   emulator: libretro
   core:     uzem
-vanillara:
-  emulator: vanillara
-  core:     vanillara
-vanillatd:
-  emulator: vanillatd
-  core:     vanillatd
 vaporspec:
   emulator: libretro
   core:     vaporspec
