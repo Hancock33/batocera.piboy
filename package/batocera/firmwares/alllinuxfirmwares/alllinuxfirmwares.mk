@@ -86,8 +86,12 @@ ALLLINUXFIRMWARES_REMOVE_DIRS += \
 	$(@D)/amdgpu/sdma_4_4_[245].bin $(@D)/amdgpu/vcn_4_0_3.bin \
 	$(@D)/amdgpu/vcn_5_0_1.bin
 
-# nouveau only falls back to 535 when 570 is missing
-ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/nvidia/*/gsp/*-535.113.01.bin
+# access point wifi chips
+ALLLINUXFIRMWARES_REMOVE_DIRS += \
+	$(@D)/ath12k/QCN* $(@D)/mediatek/mt7996
+
+# nouveau GSP firmware (GTX 16, RTX 20 and later), the nvidia driver ships its own
+ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/nvidia/*/gsp
 endif
 
 # Strictly ARM/RISC-V SoC components, keeping all Wi-Fi/BT

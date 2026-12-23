@@ -164,6 +164,17 @@ rm -rf \
     "${TARGET_DIR}/usr/wine/wine-custom/share/man" \
     "${TARGET_DIR}/usr/wine/wine-proton/share/man"
 
+# remove the mariadb tools, kodi only needs the client library
+rm -f \
+    "${TARGET_DIR}/usr/bin/"{mariadb,mysql}* \
+    "${TARGET_DIR}/usr/bin/"{msql2mysql,my_print_defaults,replace}
+
+# remove the vulkan validation layer and registry, only used for debugging and building
+rm -rf \
+    "${TARGET_DIR}/usr/lib/libVkLayer_khronos_validation.so" \
+    "${TARGET_DIR}/usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json" \
+    "${TARGET_DIR}/usr/share/vulkan/registry"
+
 # remove build logs and static libraries
 find "${TARGET_DIR}/usr" -type f \( -name ".applied_patches_list" -o -name ".stamp_*" -o -name "*.a" \) -delete
 
