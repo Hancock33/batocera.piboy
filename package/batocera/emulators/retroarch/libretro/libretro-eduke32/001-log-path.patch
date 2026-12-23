@@ -1,0 +1,12 @@
+diff --git a/platform/Libretro/core.cpp b/platform/Libretro/core.cpp
+--- a/platform/Libretro/core.cpp
++++ b/platform/Libretro/core.cpp
+@@ -583,7 +583,7 @@
+     engineSetupAllocator();
+     engineSetupLogging(fake_argc, const_cast<char **>(fake_argv));
+     loguru::add_callback("libretro", frontend_engine_log, nullptr, LOG_GAME_MAX);
+-    engineSetLogFile(APPBASENAME ".log", LOG_GAME_MAX);
++    engineSetLogFile("/userdata/system/logs/" APPBASENAME ".log", LOG_GAME_MAX);
+ 
+     osdcallbacks_t callbacks = {};
+     callbacks.drawchar       = dukeConsolePrintChar;

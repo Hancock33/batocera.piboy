@@ -67,3 +67,15 @@ index 24d8fb29a..761bccee9 100644
  
          dirs = klistpath(pdir, "*", BUILDVFS_FIND_DIR);
          for (; dirs != NULL; dirs=dirs->next)
+diff --git a/source/sw/src/game.cpp b/source/sw/src/game.cpp
+--- a/source/sw/src/game.cpp
++++ b/source/sw/src/game.cpp
+@@ -3321,7 +3321,7 @@
+     }
+     else
+ #endif
+-    OSD_SetLogFile(APPBASENAME ".log");
++    OSD_SetLogFile("/userdata/system/logs/" APPBASENAME ".log");
+ 
+     wm_setapptitle(APPNAME);
+ 

@@ -1,0 +1,36 @@
+diff --git a/source/blood/src/blood.cpp b/source/blood/src/blood.cpp
+--- a/source/blood/src/blood.cpp
++++ b/source/blood/src/blood.cpp
+@@ -1642,7 +1642,7 @@
+     }
+     else
+ #endif
+-    OSD_SetLogFile(APPBASENAME ".log");
++    OSD_SetLogFile("/userdata/system/logs/" APPBASENAME ".log");
+ 
+     OSD_SetFunctions(NULL,
+                      NULL,
+diff --git a/source/exhumed/src/exhumed.cpp b/source/exhumed/src/exhumed.cpp
+--- a/source/exhumed/src/exhumed.cpp
++++ b/source/exhumed/src/exhumed.cpp
+@@ -1850,7 +1850,7 @@
+     }
+     else
+ #endif
+-    OSD_SetLogFile(APPBASENAME ".log");
++    OSD_SetLogFile("/userdata/system/logs/" APPBASENAME ".log");
+ 
+     OSD_SetFunctions(NULL,
+                      NULL,
+diff --git a/source/rr/src/game.cpp b/source/rr/src/game.cpp
+--- a/source/rr/src/game.cpp
++++ b/source/rr/src/game.cpp
+@@ -8188,7 +8188,7 @@
+     }
+     else
+ #endif
+-    OSD_SetLogFile(APPBASENAME ".log");
++    OSD_SetLogFile("/userdata/system/logs/" APPBASENAME ".log");
+ 
+     OSD_SetFunctions(GAME_drawosdchar,
+                      GAME_drawosdstr,
