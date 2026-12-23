@@ -19,6 +19,8 @@ directory if a build left it there, else downloaded. The NVIDIA installers are
 too large for that, they are skipped unless they are in the download directory
 (--dl-dir), and need zstd or xz on PATH.
 
+Progress is shown on stderr when that is a terminal, so stdout can be redirected.
+
 Needs git and GNU patch on PATH. Review fuzzed results before committing:
 a fuzzed hunk can land differently from what the patch intended.
 """
@@ -31,6 +33,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import urllib.error
@@ -60,6 +63,46 @@ OVERLAYS = {
         'suspend-stub/': ('https://github.com/Jacob-Matthew-Cook/h700-suspend-stub.git', 'UBOOT_ANBERNIC_H700_STUB_VERSION', ''),
     },
 }
+
+
+class Progress:
+    """A status line on stderr, only when that is a terminal; results go to stdout above it."""
+
+    def __init__(self, total: int) -> None:
+        self.total, self.done, self.width = total, 0, 0
+        self.name = ''
+        self.enabled = sys.stderr.isatty()
+
+    def __enter__(self) -> Progress:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.clear()
+
+    def clear(self) -> None:
+        if self.width:
+            print('\r' + ' ' * self.width + '\r', end='', file=sys.stderr, flush=True)
+            self.width = 0
+
+    def next(self, name: str) -> None:
+        """Move on to the next package directory."""
+        self.done += 1
+        self.name = name
+        self.show('')
+
+    def show(self, step: str) -> None:
+        if not self.enabled:
+            return
+        self.clear()
+        percent = 100 * (self.done - 1) // self.total
+        line = f'[{self.done}/{self.total}] {percent:3}% {self.name}' + (f': {step}' if step else '')
+        line = line[: shutil.get_terminal_size().columns - 1]
+        print(line, end='', file=sys.stderr, flush=True)
+        self.width = len(line)
+
+    def log(self, message: str) -> None:
+        self.clear()
+        print(message, flush=True)
 
 
 def run(cmd: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -338,15 +381,17 @@ def main() -> None:
     excluded = [f'/{e}/' for e in args.exclude.split(',') if e]
     dirs = sorted({p.parent for p in base.rglob('*.patch') if not any(e in p.as_posix() for e in excluded)})
 
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as work:
-        for d in dirs:
-            pkg_dir = d if any(d.glob('*.mk')) else d.parent
-            if args.packages and pkg_dir.name not in args.packages:
-                continue
+    todo = [(d, d if any(d.glob('*.mk')) else d.parent) for d in dirs]
+    if args.packages:
+        todo = [(d, pkg_dir) for d, pkg_dir in todo if pkg_dir.name in args.packages]
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as work, Progress(len(todo)) as progress:
+        for d, pkg_dir in todo:
             rel = d.relative_to(args.root).as_posix()
+            progress.next(d.relative_to(args.root / 'package' / 'batocera').as_posix())
             source = upstream(pkg_dir, args.dl_dir or args.root / 'dl')
             if isinstance(source, str):
-                print(f'SKIP      {rel}: {source}')
+                progress.log(f'SKIP      {rel}: {source}')
                 continue
             tree = Path(work) / rel.replace('/', '_')
             tree.mkdir(parents=True)
@@ -355,19 +400,21 @@ def main() -> None:
                 if not p.is_symlink():
                     patches.append(p)
                 elif not p.exists():
-                    print(f'BROKEN    {p.relative_to(args.root).as_posix()}: dangling link to {os.readlink(p)}')
+                    progress.log(f'BROKEN    {p.relative_to(args.root).as_posix()}: dangling link to {os.readlink(p)}')
             if not patches:
                 continue
+            progress.show('fetching sources')
             try:
                 prepare(tree, source, patches, pkg_dir)
             except (OSError, RuntimeError, ValueError, tarfile.TarError) as e:
-                print(f'ERROR     {rel}: cannot fetch sources: {str(e).strip()[:300]}')
+                progress.log(f'ERROR     {rel}: cannot fetch sources: {str(e).strip()[:300]}')
                 continue
-            for p in patches:
+            for i, p in enumerate(patches, 1):
+                progress.show(f'patch {i}/{len(patches)} {p.name}')
                 res = refresh(p, tree)
                 if res:
-                    print(f'{res.split(":")[0]:9} {p.relative_to(args.root).as_posix()}', end='')
-                    print(f' -- {res}' if res.startswith('FAILED') else '')
+                    detail = f' -- {res}' if res.startswith('FAILED') else ''
+                    progress.log(f'{res.split(":")[0]:9} {p.relative_to(args.root).as_posix()}{detail}')
                     if res.startswith('FAILED'):
                         break
             shutil.rmtree(tree, ignore_errors=True)
