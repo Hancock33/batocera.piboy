@@ -12,8 +12,6 @@ RAPTORCOTS_EMULATOR_INFO = raptor.emulator.yml
 
 RAPTORCOTS_SUPPORTS_IN_SOURCE_BUILD = NO
 
-#RAPTORCOTS_CONF_OPTS += -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--unresolved-symbols=ignore-all"
-
 define RAPTORCOTS_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/raptor $(TARGET_DIR)/usr/bin/raptor
 	$(INSTALL) -D -m 0644 "$(@D)/SETUP(ADLIB).INI" $(TARGET_DIR)/usr/share/raptor/SETUP.INI

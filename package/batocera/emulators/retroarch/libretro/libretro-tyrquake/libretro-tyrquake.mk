@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 23, 2026
-LIBRETRO_TYRQUAKE_VERSION = 25399da226d28b1a5ba53e2f5dc586740f74fe8a
+LIBRETRO_TYRQUAKE_VERSION = cb8e54fc05570d707b7fb9d1cf7bc249e3051cbe
 LIBRETRO_TYRQUAKE_SITE = $(call github,libretro,tyrquake,$(LIBRETRO_TYRQUAKE_VERSION))
 LIBRETRO_TYRQUAKE_LICENSE = GPL-2.0
 LIBRETRO_TYRQUAKE_EMULATOR_INFO = tyrquake.libretro.core.yml

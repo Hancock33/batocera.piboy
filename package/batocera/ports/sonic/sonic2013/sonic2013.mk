@@ -3,8 +3,8 @@
 # sonic2013
 #
 ################################################################################
-# Version: Commits on Oct 28, 2026
-SONIC2013_VERSION = af95198f93951cc217b43923196e5750667ec1c7
+# Version: Commits on Dec 23, 2026
+SONIC2013_VERSION = 31eb802fc9ae9d23700e240a7ab6963be2f0c737
 SONIC2013_SITE = https://github.com/RSDKModding/RSDKv4-Decompilation.git
 SONIC2013_SITE_METHOD = git
 SONIC2013_GIT_SUBMODULES = YES

@@ -3,8 +3,8 @@
 # soniccd
 #
 ################################################################################
-# Version: Commits on Oct 26, 2026
-SONICCD_VERSION = 2a7fd8b70f1b33553e0d6c67491d07e8290b80c1
+# Version: Commits on Dec 23, 2026
+SONICCD_VERSION = c547a9862b9bea1f39acddd71627125a6f01ecbd
 SONICCD_SITE = https://github.com/RSDKModding/RSDKv3-Decompilation.git
 SONICCD_SITE_METHOD = git
 SONICCD_GIT_SUBMODULES = YES
