@@ -115,6 +115,13 @@ custom_features:
     choices:
       Disabled (Default): disabled
       Enabled: enabled
+  stella_reload:
+    group: CONTROLS
+    prompt: RELOAD CONSOLE BUTTON
+    description: Use the X button to reload the console, or to go to the next game on multi-game ROMs.
+    choices:
+      Disabled (Default): "off"
+      Enabled: "on"
   stella_lightgun_crosshair:
     group: LIGHT GUN
     prompt: LIGHT GUN CROSSHAIRS

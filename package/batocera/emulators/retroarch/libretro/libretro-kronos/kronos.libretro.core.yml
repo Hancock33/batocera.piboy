@@ -47,6 +47,12 @@ custom_features:
       Spanish: Spanish
       Italian: Italian
       Japanese: Japanese
+  kronos_use_beetle_saves:
+    prompt: SHARE SAVES WITH BEETLE
+    description: Use the same save files as the Beetle Saturn core.
+    choices:
+      Disabled: disabled
+      Enabled (Default): enabled
 file_extensions:
   - cue
   - ccd

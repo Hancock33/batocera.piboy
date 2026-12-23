@@ -148,6 +148,43 @@ custom_features:
       China: 4
       Korea: 5
       Taiwan: 6
+  p1_pad:
+    submenu: CONTROLLERS
+    prompt: PLAYER 1 CONTROLLER TYPE
+    description: Choose the controller the game sees. Handheld needs the console undocked.
+    choices:
+      Pro Controller (Default): 0
+      Dual Joy-Cons: 1
+      Left Joy-Con: 2
+      Right Joy-Con: 3
+      Handheld: 4
+  p2_pad:
+    submenu: CONTROLLERS
+    prompt: PLAYER 2 CONTROLLER TYPE
+    description: Choose the controller the game sees.
+    choices:
+      Pro Controller (Default): 0
+      Dual Joy-Cons: 1
+      Left Joy-Con: 2
+      Right Joy-Con: 3
+  p3_pad:
+    submenu: CONTROLLERS
+    prompt: PLAYER 3 CONTROLLER TYPE
+    description: Choose the controller the game sees.
+    choices:
+      Pro Controller (Default): 0
+      Dual Joy-Cons: 1
+      Left Joy-Con: 2
+      Right Joy-Con: 3
+  p4_pad:
+    submenu: CONTROLLERS
+    prompt: PLAYER 4 CONTROLLER TYPE
+    description: Choose the controller the game sees.
+    choices:
+      Pro Controller (Default): 0
+      Dual Joy-Cons: 1
+      Left Joy-Con: 2
+      Right Joy-Con: 3
 file_extensions:
   - nsp
   - xci
