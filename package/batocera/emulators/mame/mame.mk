@@ -7,8 +7,9 @@
 MAME_VERSION = mame0289
 MAME_SITE = https://github.com/Hancock33/batocera-mame-builds/releases/download/$(MAME_VERSION)
 MAME_LICENSE = MAME
-MAME_DEPENDENCIES += expat flac fontconfig glm jpeg libpng lua mame-history
-MAME_DEPENDENCIES += pulseaudio rapidjson sdl2 sdl2_ttf sqlite zlib
+MAME_DEPENDENCIES += alsa-lib expat flac fontconfig glm jpeg libpng libportmidi
+MAME_DEPENDENCIES += lua mame-history portaudio pugixml pulseaudio rapidjson
+MAME_DEPENDENCIES += sdl2 sdl2_ttf sqlite zlib zstd
 
 $(eval $(call register,mame.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,bgfxbackend.mame.emulator.yml))

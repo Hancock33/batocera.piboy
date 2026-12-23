@@ -10,13 +10,13 @@ apfm1000:
 archimedes:
   emulator: mame
   core:     mame
-astrocde:
+astrocade:
   emulator: mame
   core:     mame
 atom:
   emulator: mame
   core:     mame
-bbc:
+bbcmicro:
   emulator: mame
   core:     mame
 camplynx:
