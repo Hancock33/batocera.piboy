@@ -117,18 +117,15 @@ file_extensions:
   - uae
   - ipf
   - dms
-  - dmz
   - adz
   - lha
   - hdf
   - hdz
   - fdi
   - rp9
-  - exe
   - m3u
   - zip
   - raw
-  - scp
 systems:
   - name: amiga500
     custom_features:
@@ -290,7 +287,6 @@ systems:
           Keyboard: 259
   - name: amigacd32
     file_extensions: &amigacd32
-      - bin
       - cue
       - iso
       - chd
