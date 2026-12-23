@@ -20,4 +20,4 @@
 
 from __future__ import annotations
 
-from batocera_launch_flycast.emulator import Flycast as Flycast
+from .emulator import Flycast as Flycast
