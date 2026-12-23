@@ -21,12 +21,6 @@ config BR2_PACKAGE_NTFS_PLUS_ENCRYPTED
 	help
 	  Enable support for NTFS encrypted volumes.
 
-config BR2_PACKAGE_NTFS_PLUS_NTFSPROGS
-	bool "ntfsprogs"
-
-	help
-	  Install NTFS utilities.
-
 endif
 
 comment "ntfs-plus needs a toolchain w/ wchar, threads, dynamic library"

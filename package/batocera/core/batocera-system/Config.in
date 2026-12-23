@@ -299,7 +299,6 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_NTFS_3G                              # ntfs
     select BR2_PACKAGE_NTFS_3G_NTFSPROGS                    # ntfs
     select BR2_PACKAGE_NTFS_PLUS                            # ntfs
-    select BR2_PACKAGE_NTFS_PLUS_NTFSPROGS                  # ntfs
     select BR2_PACKAGE_NUMACTL                              # simple NUMA policy support
     select BR2_PACKAGE_OPENRESOLV                           # DNS resolver
     select BR2_PACKAGE_OPENVPN                              if !BR2_PACKAGE_BATOCERA_LITE # OpenVPN support

@@ -52,27 +52,12 @@ def _game_directory(rom: Path) -> str:
     return next((folder for word, folder in _NAME_FALLBACKS if word in name), 'baseq2')
 
 
-# Mission packs that have their own core.
-_MISSION_CORES: Final = {'xatrix', 'rogue', 'zaero'}
-
-
 @cached_dataclass
 class Vitaquake2(Core):
     @cached_property
-    def _mission(self) -> tuple[str, Path]:
-        # vitaquake2 - each mission pack has its own core. Other folders play on the base core.
-        directory = _game_directory(self.config.rom)
-        core = f'vitaquake2-{directory}' if directory in _MISSION_CORES else self.emulator.core
-
-        return core, ROMS / 'ports' / 'quake2' / directory / 'pak0.pak'
-
-    @cached_property
-    def library_prefix(self) -> str:
-        return self._mission[0]
-
-    @cached_property
     def rom_argument(self) -> str | Path | None:
-        return self._mission[1]
+        # The core picks the game (baseq2, rogue, xatrix or zaero) from the folder name.
+        return ROMS / 'ports' / 'quake2' / _game_directory(self.config.rom) / 'pak0.pak'
 
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # Display
