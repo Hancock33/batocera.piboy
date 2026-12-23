@@ -29,12 +29,26 @@ class Srb2(Emulator):
             'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4']},
         }
 
+    def _gamepad_args(self) -> list[str]:
+        # The game reads the gamepads itself, but expects the first one and the button order of an Xbox pad
+        args: list[str] = []
+
+        for controller in self.controllers[:2]:
+            suffix = '' if controller.player_number == 1 else '2'
+            args += [f'+use_gamepad{suffix}', str(controller.index + 1)]
+
+            start = controller.inputs.get('start')
+            if controller.player_number == 1 and start is not None and start.type == 'button':
+                args += ['+setcontrol', 'systemmenu', f'joy{int(start.id) + 1}']
+
+        return args
+
     async def configure(self) -> Command:
         if not _CONFIG.exists():
             _CONFIG.parent.mkdir(parents=True, exist_ok=True)
             _CONFIG.write_text(_DEFAULT_CONFIG, encoding='utf-8')
 
         return Command(
-            ['srb2', self.rom],
+            ['srb2', self.rom, *self._gamepad_args()],
             env={'SRB2WADDIR': _DATA},
         )
