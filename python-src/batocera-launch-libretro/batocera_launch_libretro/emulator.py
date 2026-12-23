@@ -1362,6 +1362,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                         for adapted_file in adapted:
                             adapted_file.unlink(missing_ok=True)
 
+            # RetroArch ignores viewport values that are not whole numbers, leaving the game invisible
             if bezel_stretch:
                 border_x = 0
                 viewport_ratio = float(info_width) / float(info_height)
@@ -1373,17 +1374,19 @@ class Libretro(SpecialDecorationsMixin, Emulator):
 
                 _logger.debug('Bezel_stretch: need to cut off %s pixels', border_x)
 
-                custom_config.set('custom_viewport_x', (info_left - border_x / 2) * wratio)
-                custom_config.set('custom_viewport_y', info_top * hratio)
-                custom_config.set('custom_viewport_width', (info_width - info_left - info_right + border_x) * wratio)
-                custom_config.set('custom_viewport_height', (info_height - info_top - info_bottom) * hratio)
+                custom_config.set('custom_viewport_x', round((info_left - border_x / 2) * wratio))
+                custom_config.set('custom_viewport_y', round(info_top * hratio))
+                custom_config.set(
+                    'custom_viewport_width', round((info_width - info_left - info_right + border_x) * wratio)
+                )
+                custom_config.set('custom_viewport_height', round((info_height - info_top - info_bottom) * hratio))
                 custom_config.set('video_message_pos_x', message_x * wratio)
                 custom_config.set('video_message_pos_y', message_y * hratio)
             else:
                 xoffset = self.resolution.width - info_width
                 yoffset = self.resolution.height - info_height
-                custom_config.set('custom_viewport_x', info_left + xoffset / 2)
-                custom_config.set('custom_viewport_y', info_top + yoffset / 2)
+                custom_config.set('custom_viewport_x', round(info_left + xoffset / 2))
+                custom_config.set('custom_viewport_y', round(info_top + yoffset / 2))
                 custom_config.set('custom_viewport_width', info_width - info_left - info_right)
                 custom_config.set('custom_viewport_height', info_height - info_top - info_bottom)
                 custom_config.set('video_message_pos_x', message_x + xoffset / 2)
