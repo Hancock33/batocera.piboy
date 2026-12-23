@@ -21,7 +21,7 @@ define QTSIXA_SHANWAN_BUILD_CMDS
 	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/libexec/sixad/shanwan/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
 	$(MAKE) CXX="$(TARGET_CXX)" \
 		CXXFLAGS="$(TARGET_CFLAGS) $(QTSIXA_SHANWAN_CFLAGS) -DSHANWAN_FAKE_DS3" \
-		LIBS="$(QTSIXA_SHANWAN_LIBS)" INSTALLDIR="shanwan" BINDIR="shanwan"\
+		INSTALLDIR="shanwan" BINDIR="shanwan"\
 		-C $(@D)/sixad all
 endef
 

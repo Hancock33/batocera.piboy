@@ -18,7 +18,6 @@ QTSIXA_LIBS = -ldl -lpthread -lz -L$(STAGING_DIR)/usr/lib -lrt -lusb -lbluetooth
 define QTSIXA_BUILD_CMDS
 	$(MAKE) CC="$(TARGET_CC)" \
 		CFLAGS="$(TARGET_CFLAGS) $(QTSIXA_CFLAGS)" \
-		LIBS="$(QTSIXA_LIBS)" \
 		-C $(@D)/utils all
 	# Make standard
 	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/libexec/sixad/official/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
@@ -26,7 +25,7 @@ define QTSIXA_BUILD_CMDS
 
 	$(MAKE) CXX="$(TARGET_CXX)" \
 		CXXFLAGS="$(TARGET_CFLAGS) $(QTSIXA_CFLAGS)" \
-		LIBS="$(QTSIXA_LIBS)" INSTALLDIR="official" BINDIR="official"\
+		INSTALLDIR="official" BINDIR="official"\
 		-C $(@D)/sixad all
 endef
 
