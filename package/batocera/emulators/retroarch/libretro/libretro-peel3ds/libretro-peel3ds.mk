@@ -3,8 +3,8 @@
 # libretro-peel3ds
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-LIBRETRO_PEEL3DS_VERSION = c6b535df8e9e157a91fa0f82ff7ab5872749cd73
+# Version: Commits on Dec 23, 2026
+LIBRETRO_PEEL3DS_VERSION = 097eb754f0f2dad6801ae82d0f4f89fa800b7eb9
 LIBRETRO_PEEL3DS_SITE = https://github.com/rfandango/azahar-rf
 LIBRETRO_PEEL3DS_SITE_METHOD = git
 LIBRETRO_PEEL3DS_GIT_SUBMODULES = YES

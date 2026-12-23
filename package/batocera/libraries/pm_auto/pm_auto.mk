@@ -3,8 +3,8 @@
 # pm_auto
 #
 ################################################################################
-# Version: Commits on Nov 19, 2026
-PM_AUTO_VERSION = 2.0.9
+# Version: Commits on Jun 23, 2026
+PM_AUTO_VERSION = v2.0.5
 PM_AUTO_SITE = $(call github,sunfounder,pm_auto,$(PM_AUTO_VERSION))
 PM_AUTO_LICENSE = GPL-2.0
 PM_AUTO_LICENSE_FILES = LICENSE

@@ -3,8 +3,8 @@
 # theforceengine
 #
 ################################################################################
-# Version: Commits on Nov 03, 2026
-THEFORCEENGINE_VERSION = v.1.30.000
+# Version: Commits on Dec 23, 2026
+THEFORCEENGINE_VERSION = v.1.30.100
 THEFORCEENGINE_SITE = $(call github,TheForceEngine,TheForceEngine,$(THEFORCEENGINE_VERSION))
 THEFORCEENGINE_LICENSE = GPL-2.0
 THEFORCEENGINE_LICENSE_FILES = LICENSE
