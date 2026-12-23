@@ -72,15 +72,16 @@ Upstream boards with no config at the top level here: a3gen2, bcm2711, bcm2712, 
 | `engines/vpinball` | libfreeimage |
 | `gpu/mali` | libmali |
 | `kodi` | kodi-audiodecoder-openmpt, kodi-pvr-freebox, kodi-resource-language-de_de, kodi-resource-language-el_gr, kodi-resource-language-es_es, kodi-resource-language-eu_es, kodi-resource-language-fr_fr, kodi-resource-language-it_it, kodi-resource-language-pt_br, kodi-resource-language-sv_se, kodi-resource-language-tr_tr, kodi-resource-language-zh_cn |
-| `libraries` | libgme, mono-bin |
+| `libraries` | libgme, mono-bin, pigpio-rpi |
 | `looks` | nanum-font |
-| `ports` | alephone, avp, awgl, bermuda, blues, f2bgl, freedroid, hode, nblood, nukem2, omf2097, openclaw, opentyrian2000, prototype, raptorcots, serioussam, sm64port, spacecadetpinball, stalker, stk, stuntcar, supertux2, tekwar, xbox-xcloud-client |
+| `ports` | alephone, avp, awgl, bermuda, blues, f2bgl, freedroid, hode, nblood, nukem2, omf2097, openclaw, opentyrian2000, prototype, raptorcots, serioussam, sm64port, spacecadetpinball, stalker, stk, stuntcar, supertux2, tekwar |
 | `ports/doom` | doom3, doomretro |
 | `ports/sonic` | sonicnexus, srb2, srb2kart |
 | `ports/tomb` | openlara |
 | `python` | python-smbus3 |
 | `sources` | libretro-mame-src, mame-src, mono-src |
-| `utils` | 7zip, fastfetch, ntfs-plus, pigpio-rpi, tvtextviewer |
+| `streaming` | xbox-xcloud-client |
+| `utils` | 7zip, fastfetch, ntfs-plus, tvtextviewer |
 | `utils-host` | rgbds |
 | `wine` | wine-custom |
 

@@ -3,4 +3,6 @@ config BR2_PACKAGE_SDL2_GAMECONTROLLERDB
 	select BR2_PACKAGE_SDL2
 
 	help
-	  Kernel module to support hardware from piboy (experimental pi)
+	  Community database of game controller mappings for SDL2.
+
+	  https://github.com/mdqinc/SDL_GameControllerDB

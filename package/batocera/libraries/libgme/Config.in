@@ -2,5 +2,7 @@ config BR2_PACKAGE_LIBGME
 	bool "libgme"
 
 	help
-	  The approximate regex matching library
-	  and agrep command line tool.
+	  Library to play video game music files, such as NSF, SPC,
+	  VGM and GBS.
+
+	  https://github.com/libgme/game-music-emu
