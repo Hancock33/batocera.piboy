@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 @pytest.mark.parametrize(
     ('option', 'expected'),
-    [(None, 'pulse'), ('alsa', 'alsa'), ('alsathread', 'alsa'), ('pipewire', 'pipewire')],
+    [(None, 'pipewire'), ('alsa', 'alsa'), ('alsathread', 'alsa'), ('pipewire', 'pipewire')],
 )
 async def test_audio_driver(tmp_path: Path, mocker: MockerFixture, option: str | None, expected: str) -> None:
     custom_path = tmp_path / 'retroarchcustom.cfg'

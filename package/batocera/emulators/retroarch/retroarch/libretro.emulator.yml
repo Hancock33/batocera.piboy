@@ -37,9 +37,9 @@ custom_features:
     choices:
       ALSA: alsa
       TinyALSA: tinyalsa
-      PipeWire: pipewire
+      PipeWire (Default): pipewire
       SDL2: sdl2
-      Pulse (Default): pulse
+      Pulse: pulse
   audio_latency:
     group: ADVANCED OPTIONS
     prompt: AUDIO LATENCY
