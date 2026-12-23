@@ -13,21 +13,12 @@ amiga500:
 amigacd32:
   emulator: amiberry
   core:     CD32
-c128:
-  emulator: vice
-  core:     x128
-c20:
-  emulator: vice
-  core:     xvic
 c64:
   emulator: vice
   core:     x64
 cdi:
   emulator: libretro
   core:     mame
-cplus4:
-  emulator: vice
-  core:     xplus4
 flash:
   emulator: lightspark
   core:     lightspark
@@ -64,12 +55,6 @@ namco12:
 nds:
   emulator: dsperate
   core:     dsperate
-pet:
-  emulator: vice
-  core:     xpet
-snes:
-  emulator: libretro
-  core:     snes9x
 taitofx1:
   emulator: libretro
   core:     mame

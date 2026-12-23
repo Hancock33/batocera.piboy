@@ -12,24 +12,9 @@ amiga500:
 amigacd32:
   emulator: amiberry
   core:     CD32
-atomiswave:
-  emulator: flycast
-  core:     flycast
-c128:
-  emulator: vice
-  core:     x128
-c20:
-  emulator: vice
-  core:     xvic
 c64:
   emulator: vice
   core:     x64
-cplus4:
-  emulator: vice
-  core:     xplus4
-dreamcast:
-  emulator: flycast
-  core:     flycast
 fmtowns:
   emulator: libretro
   core:     mame
@@ -39,18 +24,6 @@ mastersystem:
 megadrive:
   emulator: libretro
   core:     picodrive
-naomi:
-  emulator: flycast
-  core:     flycast
-naomi2:
-  emulator: flycast
-  core:     flycast
 nds:
   emulator: dsperate
   core:     dsperate
-pet:
-  emulator: vice
-  core:     xpet
-snes:
-  emulator: libretro
-  core:     snes9x

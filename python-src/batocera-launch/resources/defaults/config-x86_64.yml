@@ -12,40 +12,6 @@ default:
   core:     opera
   options:
     cpucores: mid
-3ds:
-  emulator: azahar
-  core:     azahar
-abuse:
-  emulator: abuse
-  core:     abuse
-acclaim:
-  emulator: libretro
-  core:     mame078plus
-actionmax:
-  emulator: hypseus-singe
-  core:     hypseus-singe
-  options:
-    hud_support: false
-adam:
-  emulator: libretro
-  core:     mame
-advision:
-  emulator: libretro
-  core:     mame
-alephone:
-  emulator: alephone
-  core:     alephone
-alg:
-  emulator: hypseus-singe
-  core:     hypseus-singe
-  options:
-    hud_support: false
-alphadenshi:
-  emulator: libretro
-  core:     mame078plus
-amcoe:
-  emulator: libretro
-  core:     mame078plus
 amiga1200:
   emulator: libretro
   core:     puae
@@ -72,32 +38,6 @@ amstradcpc:
   core:     cap32
   options:
     cpucores: min
-apfm1000:
-  emulator: libretro
-  core:     mame
-apple2:
-  emulator: gsplus
-  core:     gsplus
-apple2gs:
-  emulator: gsplus
-  core:     gsplus
-arcadia:
-  emulator: libretro
-  core:     mame
-  options:
-    sharemameart: 0
-archimedes:
-  emulator: libretro
-  core:     mame
-arduous:
-  emulator: libretro
-  core:     arduous
-astrocade:
-  emulator: libretro
-  core:     mame
-atari:
-  emulator: libretro
-  core:     mame078plus
 atari2600:
   emulator: libretro
   core:     stella
@@ -118,254 +58,43 @@ atari800:
   core:     atari800
   options:
     cpucores: min
-atarist:
-  emulator: libretro
-  core:     hatari
-atlus:
-  emulator: libretro
-  core:     mame078plus
-atom:
-  emulator: libretro
-  core:     mame
-atomiswave:
-  emulator: flycast
-  core:     flycast
-avp:
-  emulator: avp
-  core:     avp
-awgl:
-  emulator: awgl
-  core:     awgl
-banpresto:
-  emulator: libretro
-  core:     mame078plus
 bbc:
-  emulator: libretro
-  core:     mame
-bbcmicro:
-  emulator: libretro
-  core:     mame
-bbja:
-  emulator: bbja
-  core:     bbja
-bermuda:
-  emulator: bermuda
-  core:     bermuda
-bigfish:
-  emulator: wine
-  core:     wine-custom
-  options:
-    hud_support: false
-bk:
-  emulator: libretro
-  core:     bk
-blues:
-  emulator: blues
-  core:     blues
-bstone:
-  emulator: bstone
-  core:     bstone
-c128:
-  emulator: vice
-  core:     x128
-c20:
-  emulator: vice
-  core:     xvic
-c64:
-  emulator: libretro
-  core:     vice_x64
-camplynx:
   emulator: libretro
   core:     mame
 cannonball:
   emulator: cannonball
   core:     cannonball
-cave:
-  emulator: libretro
-  core:     mame078plus
-cave3rd:
-  emulator: libretro
-  core:     mame
-cavestory:
-  emulator: libretro
-  core:     nxengine
-cdi:
-  emulator: libretro
-  core:     zcdi
-cdogs:
-  emulator: cdogs
-  core:     cdogs
-centurye:
-  emulator: libretro
-  core:     mame078plus
-cgenius:
-  emulator: cgenius
-  core:     cgenius
-chailove:
-  emulator: libretro
-  core:     chailove
 channelf:
   emulator: libretro
   core:     freechaf
   options:
     cpucores: min
-chihiro:
-  emulator: xemu-chihiro
-  core:     xemu-chihiro
-cinematronics:
-  emulator: libretro
-  core:     mame078plus
-coco:
-  emulator: libretro
-  core:     mame
 colecovision:
   emulator: libretro
   core:     bluemsx
   options:
     cpucores: min
-comad:
-  emulator: libretro
-  core:     mame078plus
-cplus4:
-  emulator: vice
-  core:     xplus4
-cps1:
-  emulator: libretro
-  core:     mame078plus
-cps2:
-  emulator: libretro
-  core:     mame078plus
-cps3:
-  emulator: libretro
-  core:     mame078plus
-craft:
-  emulator: libretro
-  core:     craft
-crvision:
-  emulator: libretro
-  core:     mame
 
 # D-L
 
-daphne:
-  emulator: hypseus-singe
-  core:     hypseus-singe
-  options:
-    hud_support: false
-dataeast:
-  emulator: libretro
-  core:     mame078plus
-devilutionx:
-  emulator: devilutionx
-  core:     devilutionx
-dinothawr:
-  emulator: libretro
-  core:     dinothawr
-doom3:
-  emulator: dhewm3
-  core:     dhewm3
-dos:
-  emulator: libretro
-  core:     dosbox_pure
-dreamcast:
-  emulator: flycast
-  core:     flycast
-dxx-rebirth:
-  emulator: dxx-rebirth
-  core:     dxx-rebirth
-dynax:
-  emulator: libretro
-  core:     mame078plus
-easyrpg:
-  emulator: easyrpg
-  core:     easyrpg
-ecwolf:
-  emulator: ecwolf
-  core:     ecwolf
-eduke32:
-  emulator: eduke32
-  core:     eduke32
-eighting:
-  emulator: libretro
-  core:     mame078plus
-electron:
-  emulator: libretro
-  core:     mame
 ep128emu:
   emulator: libretro
   core:     ep128emu
-etekwar:
-  emulator: etekwar
-  core:     etekwar
-etlegacy:
-  emulator: etlegacy
-  core:     etlegacy
-exidy:
-  emulator: libretro
-  core:     mame078plus
-f2bgl:
-  emulator: f2bgl
-  core:     f2bgl
-fallout1-ce:
-  emulator: fallout1-ce
-  core:     fallout1-ce
-fallout2-ce:
-  emulator: fallout2-ce
-  core:     fallout2-ce
-fbneo:
-  emulator: libretro
-  core:     fbneo
 fds:
   emulator: libretro
   core:     fceumm
   options:
     cpucores: min
-flash:
-  emulator: ruffle
-  core:     ruffle
-  options:
-    hud_support: false
-flatpak:
-  emulator: flatpak
-  core:     flatpak
-  options:
-    hud_support: false
-fm7:
-  emulator: libretro
-  core:     mame
-fmtowns:
-  emulator: tsugaru
-  core:     tsugaru
-freedroid:
-  emulator: freedroid
-  core:     freedroid
-gaelco:
-  emulator: libretro
-  core:     odin
-gamate:
-  emulator: libretro
-  core:     mame
-gameandwatch:
-  emulator: libretro
-  core:     gw
-  options:
-    forceNoBezel: true
 gamecom:
   emulator: libretro
   core:     mame
   options:
     cpucores: mid
-gamecube:
-  emulator: dolphin
-  core:     dolphin
 gamegear:
   emulator: libretro
   core:     genesisplusgx
   options:
     cpucores: min
-gamepock:
-  emulator: libretro
-  core:     mame
 gb:
   emulator: libretro
   core:     gambatte
@@ -391,109 +120,31 @@ gbc2players:
   core:     tgbdual
   options:
     cpucores: min
-gmaster:
-  emulator: libretro
-  core:     mame
-gong:
-  emulator: libretro
-  core:     gong
-gottlieb:
-  emulator: libretro
-  core:     mame078plus
 gp32:
   emulator: libretro
   core:     gp32emu
 gsplus:
   emulator: gsplus
   core:     gsplus
-gx4000:
-  emulator: libretro
-  core:     cap32
-halflife:
-  emulator: xash3d_fwgs
-  core:     xash3d_fwgs
-  options:
-    hud_support: false
-hcl:
-  emulator: hcl
-  core:     hcl
-hikaru:
-  emulator: libretro
-  core:     odin
-hode:
-  emulator: hode
-  core:     hode
-hurrican:
-  emulator: hurrican
-  core:     hurrican
-  options:
-    bezel: none
-igs:
-  emulator: libretro
-  core:     mame078plus
 ikemen:
   emulator: ikemen
   core:     ikemen
   options:
     videomode: max-720x480
-incredibletech:
-  emulator: libretro
-  core:     mame078plus
 intellivision:
   emulator: libretro
   core:     freeintv
   options:
     cpucores: min
-ionfury:
-  emulator: ionfury
-  core:     ionfury
-irem:
-  emulator: libretro
-  core:     mame078plus
-j2me:
-  emulator: libretro
-  core:     freej2me
-jaguar:
-  emulator: bigpemu
-  core:     bigpemu
-jaguarcd:
-  emulator: bigpemu
-  core:     bigpemu
-jaleco:
-  emulator: libretro
-  core:     mame078plus
-jaxe:
-  emulator: libretro
-  core:     jaxe
-jumpnbump:
-  emulator: libretro
-  core:     jumpnbump
-kaneko:
-  emulator: libretro
-  core:     mame078plus
 kodi:
   emulator: kodi
   options:
     videomode: default
-konami:
-  emulator: libretro
-  core:     mame078plus
-laser310:
-  emulator: libretro
-  core:     mame
-lcdgames:
-  emulator: libretro
-  core:     mame
-  options:
-    forceNoBezel: true
 lowresnx:
   emulator: libretro
   core:     lowresnx
   options:
     cpucores: min
-lutro:
-  emulator: libretro
-  core:     lutro
 lynx:
   emulator: libretro
   core:     mednafen_lynx
@@ -502,12 +153,6 @@ lynx:
 
 # M-O
 
-macintosh:
-  emulator: libretro
-  core:     minivmac
-mame:
-  emulator: libretro
-  core:     mame
 mastersystem:
   emulator: libretro
   core:     genesisplusgx
@@ -521,30 +166,9 @@ megadrive:
   core:     genesisplusgx
   options:
     cpucores: mid
-megadrive-msu:
-  emulator: libretro
-  core:     genesisplusgx
-midway:
-  emulator: libretro
-  core:     mame078plus
-mitchell:
-  emulator: libretro
-  core:     mame078plus
 model2:
   emulator: libretro
   core:     mame
-model3:
-  emulator: keisho
-  core:     keisho
-moonlight:
-  emulator: moonlight
-  core:     moonlight
-  options:
-    bezel: none
-    hud_support: false
-mrboom:
-  emulator: libretro
-  core:     mrboom
 msx1:
   emulator: libretro
   core:     bluemsx
@@ -555,21 +179,6 @@ msx2:
   core:     bluemsx
   options:
     cpucores: min
-msx2+:
-  emulator: libretro
-  core:     bluemsx
-msxturbor:
-  emulator: libretro
-  core:     bluemsx
-mu:
-  emulator: libretro
-  core:     mu
-mugen:
-  emulator: mugen
-  core:     wine-custom
-multivision:
-  emulator: libretro
-  core:     gearsystem
 n64:
   emulator: mupen64plus
   core:     glide64mk2
@@ -580,27 +189,6 @@ n64dd:
   core:     glide64mk2
   options:
     videomode: max-1920x1080
-namco:
-  emulator: libretro
-  core:     mame078plus
-namco2x6:
-  emulator: pcsx2x6
-  core:     pcsx2x6
-naomi:
-  emulator: flycast
-  core:     flycast
-naomi2:
-  emulator: flycast
-  core:     flycast
-naomi2gd:
-  emulator: flycast
-  core:     flycast
-naomigd:
-  emulator: flycast
-  core:     flycast
-nblood:
-  emulator: nblood
-  core:     nblood
 nds:
   emulator: libretro
   core:     desmume
@@ -614,20 +202,11 @@ neogeocd:
   core:     neocd
   options:
     cpucores: mid
-neogeomvs:
-  emulator: libretro
-  core:     geolith
 nes:
   emulator: libretro
   core:     fceumm
   options:
     cpucores: min
-ngage:
-  emulator: libretro
-  core:     eka2l1
-symbian:
-  emulator: libretro
-  core:     eka2l1
 ngp:
   emulator: libretro
   core:     mednafen_ngp
@@ -638,64 +217,23 @@ ngpc:
   core:     mednafen_ngp
   options:
     cpucores: min
-nichibutsu:
-  emulator: libretro
-  core:     mame078plus
-nintendo:
-  emulator: libretro
-  core:     mame078plus
-nmk:
-  emulator: libretro
-  core:     mame078plus
-nukem2:
-  emulator: nukem2
-  core:     nukem2
 o2em:
   emulator: libretro
   core:     o2em
-odcommander:
-  emulator: odcommander
-  core:     odcommander
-  options:
-    hud_support: false
 odyssey2:
   emulator: libretro
   core:     o2em
   options:
     cpucores: min
-omf2097:
-  emulator: omf2097
-  core:     omf2097
-openbor:
-  emulator: libretro
-  core:     anybor
-openclaw:
-  emulator: openclaw
-  core:     openclaw
-openjazz:
-  emulator: openjazz
-  core:     openjazz
 openlara:
   emulator: openlara
   core:     openlara
-opentyrian:
-  emulator: opentyrian
-  core:     opentyrian
 oricatmos:
   emulator: clk
   core:     clk
 
 # P-S
 
-p2000t:
-  emulator: libretro
-  core:     p2000t
-pc88:
-  emulator: libretro
-  core:     quasi88
-pc98:
-  emulator: libretro
-  core:     np2kai
 pcengine:
   emulator: libretro
   core:     pce_fast
@@ -706,26 +244,11 @@ pcenginecd:
   core:     pce_fast
   options:
     cpucores: mid
-pcexhumed:
-  emulator: pcexhumed
-  core:     pcexhumed
 pcfx:
   emulator: libretro
   core:     pcfx
   options:
     cpucores: mid
-pdp1:
-  emulator: libretro
-  core:     mame
-pet:
-  emulator: vice
-  core:     xpet
-pgm:
-  emulator: libretro
-  core:     mame078plus
-pico:
-  emulator: libretro
-  core:     genesisplusgx
 pico8:
   emulator: libretro
   core:     fake08
@@ -736,115 +259,28 @@ pokemini:
   core:     pokemini
   options:
     cpucores: min
-popcap:
-  emulator: wine
-  core:     wine-custom
-  options:
-    hud_support: false
-ports:
-  emulator: sh
-  core:     sh
-  options:
-    bezel: none
-prboom:
-  emulator: libretro
-  core:     prboom
-pre2:
-  emulator: pre2
-  core:     pre2
-prototype:
-  emulator: prototype
-  core:     prototype
-ps2:
-  emulator: pcsx2
-  core:     pcsx2
-ps3:
-  emulator: rpcs3
-  core:     rpcs3
-psikyo:
-  emulator: libretro
-  core:     mame078plus
-psp:
-  emulator: libretro
-  core:     ppsspp
-pspmini:
-  emulator: libretro
-  core:     ppsspp
-psvita:
-  emulator: vita3k
-  core:     vita3k
 psx:
   emulator: duckstation
   core:     duckstation
-pv1000:
-  emulator: libretro
-  core:     mame
-pygame:
-  emulator: pygame
-  core:     pygame
-pyxel:
-  emulator: pyxel
-  core:     pyxel
 quake2:
   emulator: yquake2
   core:     yquake2
-quake3:
-  emulator: vkquake3
-  core:     vkquake3
-raptor:
-  emulator: raptor
-  core:     raptor
 rawthrills:
   emulator: openraven
   core:     openraven
-raze:
-  emulator: raze
-  core:     raze
-rednukem:
-  emulator: rednukem
-  core:     rednukem
-reminiscence:
-  emulator: libretro
-  core:     reminiscence
-rott:
-  emulator: taradino
-  core:     taradino
-rtcw:
-  emulator: iortcw
-  core:     iortcw
-samcoupe:
-  emulator: samcoupe
-  core:     samcoupe
 sameduck:
   emulator: libretro
   core:     sameduck
-sammy:
-  emulator: libretro
-  core:     mame078plus
 satellaview:
   emulator: libretro
   core:     snes9x
   options:
     cpucores: mid
-saturn:
-  emulator: libretro
-  core:     yabasanshiro
 scummvm:
   emulator: scummvm
   core:     scummvm
   options:
     cpucores: mid
-scv:
-  emulator: libretro
-  core:     emuscv
-sdlpop:
-  emulator: sdlpop
-  core:     sdlpop
-  options:
-    hud_support: false
-sega:
-  emulator: libretro
-  core:     mame078plus
 sega32x:
   emulator: libretro
   core:     picodrive
@@ -855,282 +291,65 @@ segacd:
   core:     genesisplusgx
   options:
     cpucores: mid
-segastv:
-  emulator: libretro
-  core:     kronos
-seibu:
-  emulator: libretro
-  core:     mame078plus
-semicom:
-  emulator: libretro
-  core:     mame078plus
-serioussam:
-  emulator: serioussam
-  core:     serioussam
-seta:
-  emulator: libretro
-  core:     mame078plus
-settings:
-  emulator: sh
-  core:     sh
-  options:
-    bezel: none
 sg1000:
   emulator: libretro
   core:     genesisplusgx
   options:
     cpucores: min
-sgb:
-  emulator: libretro
-  core:     mgba
-singe:
-  emulator: hypseus-singe
-  core:     hypseus-singe
-  options:
-    hud_support: false
-sm64:
-  emulator: sm64
-  core:     sm64
 snes:
   emulator: libretro
   core:     snes9x
   options:
     cpucores: mid
-snes-msu1:
-  emulator: libretro
-  core:     snes9x
-snk:
-  emulator: libretro
-  core:     mame078plus
-socrates:
-  emulator: libretro
-  core:     mame
-solarus:
-  emulator: solarus
-  core:     solarus
-sonic3-air:
-  emulator: sonic3-air
-  core:     sonic3-air
-sonicmania:
-  emulator: sonicmania
-  core:     sonicmania
-sonicnexus:
-  emulator: sonicnexus
-  core:     sonicnexus
-sonicretro:
-  emulator: soniccd
-  core:     soniccd
-sorr:
-  emulator: libretro
-  core:     bennugd
-spacecadetpinball:
-  emulator: spacecadetpinball
-  core:     spacecadetpinball
-spectravideo:
-  emulator: libretro
-  core:     bluemsx
-srb2:
-  emulator: srb2
-  core:     srb2
-srb2kart:
-  emulator: srb2kart
-  core:     srb2kart
-stalker:
-  emulator: stalker
-  core:     stalker
-steam:
-  emulator: steam
-  core:     steam
-stk:
-  emulator: stk
-  core:     stk
-stuntcar:
-  emulator: stuntcar
-  core:     stuntcar
 sufami:
   emulator: libretro
   core:     snes9x
   options:
     cpucores: mid
-superbroswar:
-  emulator: libretro
-  core:     superbroswar
-superflappybirds:
-  emulator: libretro
-  core:     superflappybirds
 supergrafx:
   emulator: libretro
   core:     mednafen_supergrafx
   options:
     cpucores: mid
-supertux2:
-  emulator: supertux2
-  core:     supertux2
 supervision:
   emulator: libretro
   core:     potator
   options:
     cpucores: min
-supracan:
-  emulator: libretro
-  core:     mame
-switch:
-  emulator: ryujinx
-  core:     ryujinx
-  options:
-    forceNoBezel: true
-    hud_support: false
-systemsp:
-  emulator: flycast
-  core:     flycast
 
 # T-Z
 
-taito:
-  emulator: libretro
-  core:     mame078plus
-technos:
-  emulator: libretro
-  core:     mame078plus
-tecmo:
-  emulator: libretro
-  core:     mame078plus
-tg-cd:
-  emulator: libretro
-  core:     pce_fast
-tg16:
-  emulator: libretro
-  core:     pce_fast
-theforceengine:
-  emulator: theforceengine
-  core:     theforceengine
-themehospital:
-  emulator: corsixth
-  core:     corsixth
-thextech:
-  emulator: thextech
-  core:     thextech
-  options:
-    bezel: none
-thomson:
-  emulator: libretro
-  core:     theodore
-ti99:
-  emulator: libretro
-  core:     mame
 tic80:
   emulator: libretro
   core:     tic80
   options:
     cpucores: min
-toaplan:
-  emulator: libretro
-  core:     mame078plus
-triforce:
-  emulator: dolphin
-  core:     dolphin
-tutor:
-  emulator: libretro
-  core:     mame
-twentyfourtyeight:
-  emulator: libretro
-  core:     '2048'
 tyrquake:
   emulator: libretro
   core:     tyrquake
-unico:
-  emulator: libretro
-  core:     mame078plus
-universal:
-  emulator: libretro
-  core:     mame078plus
-uqm:
-  emulator: uqm
-  core:     uqm
 uzebox:
   emulator: libretro
   core:     uzem
   options:
     cpucores: min
-vaporspec:
-  emulator: libretro
-  core:     vaporspec
-vc4000:
-  emulator: libretro
-  core:     mame
-vcmi:
-  emulator: vcmi
-  core:     vcmi
 vectrex:
   emulator: libretro
   core:     vecx
   options:
     cpucores: min
-vemulator:
-  emulator: libretro
-  core:     vemulator
-vgmplay:
-  emulator: libretro
-  core:     mame
-videopacplus:
-  emulator: libretro
-  core:     o2em
-videosystem:
-  emulator: libretro
-  core:     mame078plus
-vircon32:
-  emulator: libretro
-  core:     vircon32
 virtualboy:
   emulator: libretro
   core:     vb
   options:
     cpucores: mid
-vis:
-  emulator: libretro
-  core:     mame
-visco:
-  emulator: libretro
-  core:     mame078plus
-voidsw:
-  emulator: voidsw
-  core:     voidsw
 voxatron:
   emulator: lexaloffle
   core:     vox_official
-vpinball:
-  emulator: vpinball
-  core:     vpinball
-vsmile:
-  emulator: libretro
-  core:     mame
 wasm4:
   emulator: libretro
   core:     wasm4
   options:
     cpucores: min
-wii:
-  emulator: dolphin
-  core:     dolphin
-wiiu:
-  emulator: cemu
-  core:     cemu
-wiiware:
-  emulator: dolphin
-  core:     dolphin
-windows:
-  emulator: wine
-  core:     wine-custom
-  options:
-    hud_support: false
-windows_installers:
-  emulator: wine
-  core:     wine-custom
-  options:
-    hud_support: false
-witchaven:
-  emulator: witchaven
-  core:     witchaven
 wswan:
   emulator: libretro
   core:     mednafen_wswan
@@ -1141,38 +360,9 @@ wswanc:
   core:     mednafen_wswan
   options:
     cpucores: min
-x1:
-  emulator: libretro
-  core:     x1
-x68000:
-  emulator: libretro
-  core:     px68k
-xbox:
-  emulator: xemu
-  core:     xemu
-xbox360:
-  emulator: xenia-edge
-  core:     xenia-edge
-  options:
-    hud_support: false
-xboxcloud:
-  emulator: xboxcloud
-  core:     xboxcloud
-xegs:
-  emulator: libretro
-  core:     mame
-xrick:
-  emulator: libretro
-  core:     xrick
-zc210:
-  emulator: libretro
-  core:     zc210
 zc250x:
   emulator: libretro
   core:     zc250x
-zmachine:
-  emulator: libretro
-  core:     mojozork
 zx81:
   emulator: libretro
   core:     '81'

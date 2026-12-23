@@ -22,18 +22,9 @@ amigademo:
 atomiswave:
   emulator: libretro
   core:     flycast
-c128:
-  emulator: vice
-  core:     x128
-c20:
-  emulator: vice
-  core:     xvic
 c64:
   emulator: vice
   core:     x64
-cplus4:
-  emulator: vice
-  core:     xplus4
 dreamcast:
   emulator: libretro
   core:     flycast
@@ -79,12 +70,6 @@ namco12:
 naomi:
   emulator: libretro
   core:     flycast
-pet:
-  emulator: vice
-  core:     xpet
-snes:
-  emulator: libretro
-  core:     snes9x
 taitofx1:
   emulator: libretro
   core:     mame

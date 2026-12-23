@@ -7,9 +7,6 @@ fmtowns:
 gamecube:
   emulator: libretro
   core:     dolphin
-model3:
-  emulator: keisho
-  core:     keisho
 nds:
   emulator: dsperate
   core:     dsperate

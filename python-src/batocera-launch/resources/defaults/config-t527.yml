@@ -4,9 +4,6 @@ flash:
 fmtowns:
   emulator: libretro
   core:     mame
-model3:
-  emulator: keisho
-  core:     keisho
 nds:
   emulator: dsperate
   core:     dsperate
