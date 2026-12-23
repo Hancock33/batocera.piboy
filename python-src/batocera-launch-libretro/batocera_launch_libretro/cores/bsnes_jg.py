@@ -49,6 +49,5 @@ class BsnesJg(RACore):
         core_options.set_from_config('bsnes_jg_rsqual', default='fast')
         core_options.set_from_config('bsnes_jg_low_latency_audio', default='off')
         # Advanced Options
-        core_options.set_from_config('bsnes_jg_runahead', default='0')
         core_options.set_from_config('bsnes_jg_coproc_delaysync', default='off')
         core_options.set_from_config('bsnes_jg_coproc_preferhle', default='off')
