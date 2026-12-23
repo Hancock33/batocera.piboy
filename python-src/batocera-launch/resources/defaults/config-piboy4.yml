@@ -60,6 +60,9 @@ nds:
 pet:
   emulator: libretro
   core:     vice_xpet
+piboy:
+  emulator: sh
+  core:     sh
 ps2:
   emulator: libretro
   core:     armsx2
@@ -80,6 +83,11 @@ sgb:
 traider:
   emulator: openlara
   core:     openlara
+triforce:
+  emulator: libretro
+  core:     parallel_gx1
+  options:
+    videomode: max-480x240
 wii:
   emulator: libretro
   core:     parallel_gx1

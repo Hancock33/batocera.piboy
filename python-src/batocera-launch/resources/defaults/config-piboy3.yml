@@ -27,6 +27,9 @@ fmtowns:
 nds:
   emulator: dsperate
   core:     dsperate
+piboy:
+  emulator: sh
+  core:     sh
 psx:
   options:
     gpu_software: true

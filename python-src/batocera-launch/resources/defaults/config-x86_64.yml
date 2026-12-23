@@ -723,9 +723,6 @@ pet:
 pgm:
   emulator: libretro
   core:     mame078plus
-piboy:
-  emulator: libretro
-  core:     mame
 pico:
   emulator: libretro
   core:     genesisplusgx
