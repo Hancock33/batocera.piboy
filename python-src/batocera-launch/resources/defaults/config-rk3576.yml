@@ -1,3 +1,6 @@
+3ds:
+  emulator: libretro
+  core:     peel3ds
 flash:
   emulator: lightspark
   core:     lightspark
