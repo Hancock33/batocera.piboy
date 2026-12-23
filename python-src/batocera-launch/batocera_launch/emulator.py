@@ -161,6 +161,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                     self.config.rom,
                     writable_dir=self.writable_overlayfs_dir,
                     needs_overlayfs=self.needs_overlayfs,
+                    use_save_image=self.uses_save_image,
                 )
             )
 
@@ -316,6 +317,11 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         return bool(os.environ.get('WAYLAND_DISPLAY'))
 
     def needs_overlayfs(self, rom: Path, /) -> bool:
+        return False
+
+    @property
+    def uses_save_image(self) -> bool:
+        """Keep overlay saves in an ext4 image when the saves filesystem can't back an overlay."""
         return False
 
     @cached_property

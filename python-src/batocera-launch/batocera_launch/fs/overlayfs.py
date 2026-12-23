@@ -23,9 +23,11 @@ from __future__ import annotations
 import logging
 import os
 import shutil
-from contextlib import asynccontextmanager
-from typing import TYPE_CHECKING
+from contextlib import AsyncExitStack, asynccontextmanager
+from subprocess import CalledProcessError
+from typing import TYPE_CHECKING, Final
 
+from batocera_common.asyncio import run
 from batocera_common.fs import MountFailedError, manage_mount, unmount
 from batocera_common.paths import ROM_OVERLAY_DIR
 
@@ -38,6 +40,10 @@ if TYPE_CHECKING:
 
 
 _logger = logging.getLogger(__name__)
+
+# The image is sparse, so this is its limit and not the space it takes up
+_SAVE_IMAGE_NAME: Final = 'overlay.ext4'
+_SAVE_IMAGE_SIZE: Final = 100 * 1024**2
 
 
 async def _unmount_and_remove(mount_point: Path, /) -> None:
@@ -65,8 +71,60 @@ def _escape_value(value: StrPath, /, *, include_colons: bool = False) -> str:
     return result
 
 
+async def _create_save_image(image: Path, /) -> None:
+    partial = image.with_name(f'{image.name}.part')
+
+    try:
+        with partial.open('wb') as f:
+            f.truncate(_SAVE_IMAGE_SIZE)
+
+        await run('mkfs.ext4', '-q', '-F', '-m', '0', '-J', 'size=4', partial, text=True, check=True)
+        partial.replace(image)
+    finally:
+        partial.unlink(missing_ok=True)
+
+
 @asynccontextmanager
-async def mount_overlayfs(read_only_dir: Path, writable_dir: Path, /, *, required: bool = True) -> AsyncGenerator[Path]:
+async def _mount_save_image(image: Path, mount_point: Path, /) -> AsyncGenerator[Path]:
+    """Mount an ext4 image to hold the saves of a filesystem that overlayfs can't write to (NTFS, etc.)."""
+
+    if image.exists():
+        # Repair after a power cut; a damaged image that can't be repaired then fails to mount
+        await run('e2fsck', '-p', image, text=True, check=False)
+    else:
+        _logger.info("creating save image '%s'", image)
+        await _create_save_image(image)
+
+    mount_point.mkdir(parents=True, exist_ok=True)
+
+    try:
+        async with manage_mount(
+            image, mount_point, type='ext4', options='loop,noatime', raise_on_unmount_failure=False
+        ):
+            yield mount_point
+    finally:
+        # rmdir, never rmtree: the saves must survive a failed unmount
+        if not mount_point.is_mount() and mount_point.is_dir():
+            mount_point.rmdir()
+
+
+def _manage_overlay(lower_dir: Path, upper_dir: Path, work_dir: Path, mount_point: Path, /):
+    components = ','.join(
+        (
+            f'lowerdir={_escape_value(lower_dir, include_colons=True)}',
+            f'upperdir={_escape_value(upper_dir)}',
+            f'workdir={_escape_value(work_dir)}',
+        )
+    )
+    _logger.debug("mounting '%s' with components '%s'", mount_point, components)
+
+    return manage_mount('overlay', mount_point, type='overlay', options=components, raise_on_unmount_failure=False)
+
+
+@asynccontextmanager
+async def mount_overlayfs(
+    read_only_dir: Path, writable_dir: Path, /, *, required: bool = True, use_save_image: bool = False
+) -> AsyncGenerator[Path]:
     """
     The Linux kernel's overlay file system (overlayfs) creates a virtual file
     system mount point based on a "stack" of two or more underlying directory
@@ -106,6 +164,9 @@ async def mount_overlayfs(read_only_dir: Path, writable_dir: Path, /, *, require
 
     This also means the user is free to manage their saved changes: they can
     delete them to reset the state of the game or they can back them up, etc.
+
+    Some filesystems (NTFS, CIFS, etc.) can't hold the upper directory. With
+    "use_save_image" the saves then go into an ext4 image in "writable_dir".
     """
 
     # If we were passed a single file, then overlay its parent directory
@@ -128,34 +189,61 @@ async def mount_overlayfs(read_only_dir: Path, writable_dir: Path, /, *, require
     await _unmount_and_remove(mount_point)
     mount_point.mkdir(parents=True, exist_ok=True)
 
-    components = ','.join(
-        (
-            f'lowerdir={_escape_value(read_only_dir, include_colons=True)}',
-            f'upperdir={_escape_value(writable_upper_dir)}',
-            f'workdir={_escape_value(writable_work_dir)}',
-        )
-    )
+    save_image = writable_dir / _SAVE_IMAGE_NAME
+    image_mount_point = ROM_OVERLAY_DIR / f'{read_only_dir.name}.image'
+
+    # Left over from a launch that didn't clean up
+    if image_mount_point.is_mount():
+        await unmount(image_mount_point)
 
     try:
-        async with manage_mount(
-            'overlay', mount_point, type='overlay', options=components, raise_on_unmount_failure=False
-        ) as mount_point:
-            _logger.debug("mounted '%s' with components '%s'", mount_point, components)
+        async with AsyncExitStack() as mounts:
+            overlay_dir = mount_point
 
-            yield (mount_point / maybe_rom_file) if maybe_rom_file else mount_point
+            try:
+                # An existing image holds the saves, so it has to be used from then on
+                if use_save_image and save_image.exists():
+                    raise MountFailedError(mount_point)
 
-    except MountFailedError as e:
-        if e.mount_point != mount_point:
-            raise
+                await mounts.enter_async_context(
+                    _manage_overlay(read_only_dir, writable_upper_dir, writable_work_dir, mount_point)
+                )
+            except MountFailedError:
+                try:
+                    if not use_save_image:
+                        raise
 
-        if required:
-            _logger.exception("failed mounting '%s' with components '%s'", mount_point, components)
-            raise BatoceraException(f"Unable to setup writable overlay for '{read_only_dir}'") from e
+                    is_new_image = not save_image.exists()
+                    image_dir = await mounts.enter_async_context(_mount_save_image(save_image, image_mount_point))
 
-        # Upper filesystem likely can't back an overlayfs upper layer (no RENAME_WHITEOUT/xattr
-        # support, e.g. CIFS/NFS saves). Run off the read-only lower layer instead of failing the launch.
-        _logger.warning("failed mounting '%s' with components '%s'; continuing read-only", mount_point, components)
-        yield (read_only_dir / maybe_rom_file) if maybe_rom_file else read_only_dir
+                    image_upper_dir = image_dir / 'upper'
+                    image_work_dir = image_dir / 'work'
+
+                    if is_new_image:
+                        # Bring over anything saved while the upper directory was usable
+                        try:
+                            shutil.copytree(writable_upper_dir, image_upper_dir, symlinks=True, dirs_exist_ok=True)
+                        except OSError:
+                            # A partial copy would hide the other saves on the next launch
+                            save_image.unlink()
+                            raise
+
+                    image_upper_dir.mkdir(exist_ok=True)
+                    image_work_dir.mkdir(exist_ok=True)
+
+                    await mounts.enter_async_context(
+                        _manage_overlay(read_only_dir, image_upper_dir, image_work_dir, mount_point)
+                    )
+                except (OSError, CalledProcessError) as e:
+                    if required:
+                        _logger.exception("failed mounting '%s'", mount_point)
+                        raise BatoceraException(f"Unable to setup writable overlay for '{read_only_dir}'") from e
+
+                    # Run off the read-only lower layer instead of failing the launch.
+                    _logger.warning("failed mounting '%s': %s; continuing read-only", mount_point, e)
+                    overlay_dir = read_only_dir
+
+            yield (overlay_dir / maybe_rom_file) if maybe_rom_file else overlay_dir
 
     finally:
         _logger.debug("cleaning up '%s'", mount_point)
@@ -163,7 +251,9 @@ async def mount_overlayfs(read_only_dir: Path, writable_dir: Path, /, *, require
         if not mount_point.is_mount():
             shutil.rmtree(mount_point, ignore_errors=True)
 
-        if writable_upper_dir.is_dir():
+        if save_image.exists():
+            has_writes = True
+        elif writable_upper_dir.is_dir():
             with os.scandir(writable_upper_dir) as entries:
                 has_writes = bool(next(entries, None))
         else:

@@ -144,6 +144,10 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
     def needs_overlayfs(self, rom: Path, /) -> bool:
         return True
 
+    @property
+    def uses_save_image(self) -> bool:
+        return True
+
     async def configure(self) -> Command:
         game_file = self.rom
         if self.rom.is_dir():
@@ -158,11 +162,11 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
         rom_dir = _resolve_real_rom_path(rom_dir)
         _logger.debug('Effective ROM path is: %s', rom_dir)
 
-        ### conf file
-        self._setup_config(rom_dir, rom_name)
-
         ### libraries
-        self._setup_libraries(rom_dir, rom_name)
+        libcg_path = self._setup_libraries(rom_dir, rom_name)
+
+        ### conf file
+        self._setup_config(rom_dir, rom_name, libcg_path)
 
         # Check for known executable files and make them executable if needed
         # Details in the mainShared.c file
@@ -173,8 +177,11 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
                 # Add executable permission (equivalent to chmod +x)
                 current_permissions = file_path.stat().st_mode
                 executable_permissions = current_permissions | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH
-                file_path.chmod(executable_permissions)
-                _logger.debug('Made %s executable', exe_file)
+                try:
+                    file_path.chmod(executable_permissions)
+                    _logger.debug('Made %s executable', exe_file)
+                except OSError as e:
+                    _logger.warning('Could not make %s executable: %s', file_path, e)
 
         environment: dict[str, str | Path] = {
             # Libraries
@@ -254,7 +261,7 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
         except Exception:
             _logger.exception('An error occurred')
 
-    def _build_conf_file(self, conf: Configuration, rom_dir: Path, rom_name: str) -> None:
+    def _build_conf_file(self, conf: Configuration, rom_name: str, libcg_path: Path | None) -> None:
         conf.set('WIDTH', self.resolution.width)
         conf.set('HEIGHT', self.resolution.height)
         conf.set(
@@ -301,8 +308,8 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
         conf.set('ENABLE_CROSSHAIRS', 'true' if self.config.get_bool('linuxloader_crosshairs') else 'false')
 
         # Cg Shader Compiler Library Path
-        if any(keyword in rom_name.lower() for keyword in ('harley', 'hdkotr', 'spicy', 'rambo', 'hotdex', 'dead ex')):
-            conf.set('LIBCG_PATH', f'"{rom_dir}/libCg.so"')
+        if libcg_path is not None:
+            conf.set('LIBCG_PATH', f'"{libcg_path}"')
 
         ## -= Additional game specific options =-
 
@@ -388,29 +395,45 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
 
         self._setup_controllers(conf, rom_name)
 
-    def _setup_libraries(self, rom_dir: Path, rom_name: str) -> None:
+    def _copy_library(self, source: Path, destination: Path, /) -> bool:
+        # The ROM folder is read-only when a squashfs could not get a writable overlay
+        try:
+            shutil.copy2(source, destination)
+        except OSError as e:
+            _logger.warning('Could not copy %s to %s: %s', source, destination, e)
+            return False
+        _logger.debug('Copied: %s from %s', destination, source)
+        return True
+
+    def _setup_libraries(self, rom_dir: Path, rom_name: str) -> Path | None:
+        """Copy the libraries a game needs into its folder, and return the Cg library to load."""
+
         # Set up some library quirks for GPU support (NVIDIA?)
         source = Path('/lib32/libkswapapi.so')
         if source.exists():
             destination = Path(rom_dir) / 'libGLcore.so.1'
             if not destination.exists():
-                shutil.copy2(source, destination)
-                _logger.debug('Copied: %s from %s', destination, source)
+                self._copy_library(source, destination)
 
         # -= Game specific library versions =-
+        libcg_path: Path | None = None
         if any(keyword in rom_name.lower() for keyword in ('harley', 'hdkotr', 'spicy', 'rambo', 'hotdex', 'dead ex')):
             dest_cg = Path(rom_dir) / 'libCg.so'
             dest_cg_gl = Path(rom_dir) / 'libCgGL.so'
             src_cg = Path('/usr/bin32/linuxloader/extralibs/libCg.so.harley')
             src_cg_gl = Path('/usr/bin32/linuxloader/extralibs/libCgGL.so.harley')
-            if src_cg.exists() and (not dest_cg.exists() or not filecmp.cmp(src_cg, dest_cg, shallow=False)):
-                shutil.copy2(src_cg, dest_cg)
-                _logger.debug('Copied: %s', dest_cg)
+            libcg_path = dest_cg
+            if (
+                src_cg.exists()
+                and (not dest_cg.exists() or not filecmp.cmp(src_cg, dest_cg, shallow=False))
+                and not self._copy_library(src_cg, dest_cg)
+            ):
+                # LIBCG_PATH takes any full path, so load the system copy instead
+                libcg_path = src_cg
             if src_cg_gl.exists() and (
                 not dest_cg_gl.exists() or not filecmp.cmp(src_cg_gl, dest_cg_gl, shallow=False)
             ):
-                shutil.copy2(src_cg_gl, dest_cg_gl)
-                _logger.debug('Copied: %s', dest_cg_gl)
+                self._copy_library(src_cg_gl, dest_cg_gl)
 
         # Remove legacy/conflicting files from the ROM directory
         legacy_files = ['libsegaapi.so', 'lindbergh', 'lindbergh.conf', 'lindbergh.so', 'lindbergh.ini']
@@ -423,7 +446,9 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
                 except Exception as e:
                     _logger.debug('Could not remove legacy file %s: %s', legacy_path, e)
 
-    def _setup_config(self, rom_dir: Path, rom_name: str) -> None:
+        return libcg_path
+
+    def _setup_config(self, rom_dir: Path, rom_name: str, libcg_path: Path | None) -> None:
         linuxloader_config_file = self.config_dir / 'linuxloader.ini'
         linuxloader_controls_file = self.config_dir / 'controls.ini'
         self.config_dir.mkdir(parents=True, exist_ok=True)
@@ -473,5 +498,5 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
 
         # load and modify it if needed and save it
         conf = Configuration(linuxloader_config_file)
-        self._build_conf_file(conf, rom_dir, rom_name)
+        self._build_conf_file(conf, rom_name, libcg_path)
         conf.save()

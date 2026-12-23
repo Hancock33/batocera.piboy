@@ -200,6 +200,7 @@ class Rom(Path):
         *,
         writable_dir: Path | None = None,
         needs_overlayfs: Callable[[Path], bool] | None = None,
+        use_save_image: bool = False,
     ) -> AsyncGenerator[Self]:
         if source.suffix == '.squashfs':
             from .fs.squashfs import mount_squashfs
@@ -212,7 +213,9 @@ class Rom(Path):
                 else:
                     from .fs.overlayfs import mount_overlayfs
 
-                    async with mount_overlayfs(squashfs_mounted, writable_dir, required=False) as overlay_mounted:
+                    async with mount_overlayfs(
+                        squashfs_mounted, writable_dir, required=False, use_save_image=use_save_image
+                    ) as overlay_mounted:
                         yield cls(source, overlay_mounted)
         else:
             yield cls(source, None)
