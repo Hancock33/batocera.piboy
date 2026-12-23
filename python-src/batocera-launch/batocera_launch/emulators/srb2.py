@@ -30,12 +30,18 @@ class Srb2(Emulator):
         }
 
     def _gamepad_args(self) -> list[str]:
-        # by default the game uses the first two gamepads, whoever they belong to
+        slots = range(1, 3)
+        pads = {c.player_number: c.index + 1 for c in self.controllers if c.player_number in slots}
+        spare = (pad for pad in slots if pad not in pads.values())
         args: list[str] = []
 
-        for controller in self.controllers[:2]:
-            suffix = '' if controller.player_number == 1 else '2'
-            args += [f'+use_gamepad{suffix}', str(controller.index + 1)]
+        # The game refuses a gamepad that another player holds, so release them all first
+        for slot in slots:
+            args += [f'+use_gamepad{slot if slot > 1 else ""}', '0']
+
+        # A player left at 0 could not use a gamepad plugged in later, so give them an unused number
+        for slot in slots:
+            args += [f'+use_gamepad{slot if slot > 1 else ""}', str(pads[slot] if slot in pads else next(spare))]
 
         return args
 
