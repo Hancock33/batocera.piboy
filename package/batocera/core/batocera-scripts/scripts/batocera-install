@@ -240,7 +240,7 @@ do_install() {
     then
 	return 1
     fi
-    echo "synchronizing..."
+    echo "synchronising..."
     sync
     echo "done"
     return 0

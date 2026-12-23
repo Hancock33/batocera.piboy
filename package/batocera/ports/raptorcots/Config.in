@@ -7,7 +7,7 @@ config BR2_PACKAGE_RAPTORCOTS
 	select BR2_PACKAGE_SDL2_TTF
 
 	help
-	  Reversed-engineered source port from
+	  Reverse-engineered source port of
 	  Raptor Call Of The Shadows
 
 	  https://github.com/skynettx/raptor

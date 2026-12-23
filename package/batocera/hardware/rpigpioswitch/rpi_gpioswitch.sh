@@ -12,7 +12,7 @@
 #     - added help section, type 'rpi_gpioswitch help'
 #     - some other small improvements
 #v1.2 - add RETROFLAG power devices (means NESPi+, MegaPi, SuperPi)
-#v1.3 - add RETROFLAG_GPI power device, the GameBoy look-a-like-device for Pi0/W
+#v1.3 - add RETROFLAG_GPI power device, the GameBoy lookalike device for Pi0/W
 #v1.4 - add RETROFLAG_ADV advanced reset script for NESPi+, MegaPi and SuperPi
 #v1.5 - add KINTARO for Kintaro/Roshambo cases
 #v1.6 - add ARGONONE for Rpi4 Argon One case fan control - @lbrpdx

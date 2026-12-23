@@ -1,4 +1,4 @@
-This port requires a copy of Aiens vs Predator (2000).
+This port requires a copy of Aliens vs Predator (2000).
 
 All of the AvP game data, files and directories, need to be lowercase.
 

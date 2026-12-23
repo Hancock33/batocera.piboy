@@ -135,7 +135,7 @@ setPrefixArch(){
             if [[ $val == win32 && $3 == tricks ]]; then
                 test -d "${1}/drive_c/windows/syswow64" && { rm -r -- "$_"; echo "${FUNCNAME[0]}: removed $_"; }
             elif [[ $val != win32 && ${ENABLE_WIN32} -eq 1 ]]; then
-                echo "${FUNCNAME[0]}: Did found '$val' in registry - Prefix can't be set to 32bit!"
+                echo "${FUNCNAME[0]}: Found '$val' in registry - Prefix can't be set to 32bit!"
             elif [[ $val == win32 ]]; then
                 if [[ ${SUPPORTS_WIN32} -eq 0 ]]; then
                     echo "${FUNCNAME[0]}: ERROR: Prefix is a real win32 prefix but runner '${WINE_VERSION}' no longer supports WINEARCH=win32. Delete and recreate this prefix, or switch back to a runner that supports it." >&2
@@ -701,7 +701,7 @@ sandboxing_prefix() {
         USERNAME=root
     fi
 
-    echo "Remove Symblink"
+    echo "Remove Symlink"
     # replace some links by folders.
     # don't create all folders in case links don't exist to not create both Music and My Music at the same time (old wine uses My Music, new wine uses Musics)
     local DIR=""
@@ -1159,7 +1159,7 @@ requestFileSystem() {
     local i ii
     echo "------ ${FUNCNAME[0]} called from ${FUNCNAME[1]} ------"
     for i in "$@"; do
-        [ ! -e "$i" ] && echo "${FUNCNAME[1]}: $i does not exists" && continue
+        [ ! -e "$i" ] && echo "${FUNCNAME[1]}: $i does not exist" && continue
         ii=$(df -PTh "$i" | awk 'END{print $2}')
         [ -d "$i" ] && printf "%s: Directory %s uses filesystem %s" "${FUNCNAME[1]}" "$i" "$ii"
         [ -f "$i" ] && printf "%s: File      %s uses filesystem %s" "${FUNCNAME[1]}" "$i" "$ii"

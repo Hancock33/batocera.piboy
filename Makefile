@@ -179,7 +179,7 @@ help:
 	@echo '  remove-dl-dups                - remove duplicate downloads from the download directory'
 	@echo '  <target>-tail                 - tail the build-time log for <target>'
 	@echo
-	@echo 'Localization:'
+	@echo 'Localisation:'
 	@echo '  <target>-update-po-files      - update translation files for <target>'
 	@echo
 	@echo 'Systems report:'

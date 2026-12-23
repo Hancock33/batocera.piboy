@@ -3,7 +3,7 @@ config BR2_PACKAGE_LIBRETRO_DOUBLECHERRYGB
 	depends on BR2_INSTALL_LIBSTDCPP
 
 	help
-	  A libretro gameboy core with up to 16 players support
+	  A libretro Game Boy core with support for up to 16 players
 
 	  https://timoelrichs.is-a.dev/
 

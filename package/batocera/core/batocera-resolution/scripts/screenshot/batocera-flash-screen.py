@@ -158,7 +158,7 @@ def flash(duration_seconds: float = 0.1, color: str = "#ffffff", text: str | Non
     if not ensure_display():
         raise RuntimeError("ERROR: No GUI display detected. Set DISPLAY (X11) or WAYLAND_DISPLAY (Wayland).")
     if not gtk_init_check():
-        raise RuntimeError("ERROR: Gtk couldn't be initialized.")
+        raise RuntimeError("ERROR: Gtk couldn't be initialised.")
 
     try: font_pt = int(font_pt)
     except Exception: font_pt = 36
@@ -214,7 +214,7 @@ def parse_args():
             sys.stdout.write( """batocera-flash-screen duration color text font_size
  - duration in seconds (default: 0.1)
  - color can be "blue" or "#ffaacc" (default: white)
- - text is the string to display, if not provided the full screen flashes in color
+ - text is the string to display, if not provided the full screen flashes in colour
  - font_size for text in pts (default: 36)
 """)
             sys.exit(0)

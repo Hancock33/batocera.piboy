@@ -3,7 +3,7 @@ config BR2_PACKAGE_LIBRETRO_GENESISPLUSGX
 	depends on BR2_INSTALL_LIBSTDCPP
 
 	help
-	  A libretro SEGA 8 / 16 bits emulator core for ARM.
+	  A libretro SEGA 8 / 16-bit emulator core for ARM.
 
 	  http://www.libretro.com
 

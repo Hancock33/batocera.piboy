@@ -240,7 +240,7 @@ def _update_hotkeys(
         for index, key in enumerate(config['actions_player1']):
             if _is_simple_key(key) and key['trigger'][1] == new_key:
                 if debug:
-                    print(f'key {new_key} already set. reaffecting it.', file=sys.stderr)
+                    print(f'key {new_key} already set. Reassigning it.', file=sys.stderr)
                 found = True
                 if new_keys[new_key] == 'none':
                     del config['actions_player1'][index]
@@ -262,7 +262,7 @@ def _update_hotkeys(
                     if _is_simple_key(key) and key['trigger'][1] == new_key:
                         # find the default key and append it
                         found = True
-                        print(f'key {new_key} initialised with default value, before reaffecting.', file=sys.stderr)
+                        print(f'key {new_key} initialised with default value, before reassigning.', file=sys.stderr)
                         if new_keys[new_key] != 'default':
                             key['target'] = [new_keys[new_key]]
                         config['actions_player1'].append(key)

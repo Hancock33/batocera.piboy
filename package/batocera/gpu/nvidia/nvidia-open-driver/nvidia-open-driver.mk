@@ -16,7 +16,7 @@ NVIDIA_OPEN_DRIVER_EXTRACT_DEPENDENCIES += host-zstd
 
 ifeq ($(BR2_PACKAGE_NVIDIA_OPEN_DRIVER_XORG),y)
 
-# Since nvidia-driver are binary blobs, the dependencies below are not
+# Since nvidia-driver files are binary blobs, the dependencies below are not
 # strictly speaking build dependencies of nvidia-driver. However, they
 # are build dependencies of packages that depend on nvidia-driver, so
 # they should be built prior to those packages, and the only simple

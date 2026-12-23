@@ -159,15 +159,15 @@ case $ret in
     2) # Action not defined
         [[ $TERMINAL -eq 0 ]] && { yad --title "Error" --text "Action: '$1' is unknown"; exit 2; }
         echo "Usage: $(basename "$0") <SWITCH> [ARCHIVEFILE] <DESTINATION-DIR>"; echo
-        echo "    x: extraction of archiv with prompt if DESTINATION is missing"
+        echo "    x: extraction of archive with prompt if DESTINATION is missing"
         echo " clix: extraction of current archive without prompt (CLI)"
         echo "  pyx: extraction of single files: $(basename "$0") pyx <ARCHIVEFILE> <DESTINATION-DIR> <file1> ... <file{n}>"
         echo "    l: list files in archive content"
         echo "    s: list sizes in archive content"
         echo "   la: list files and size (unsorted)"
-        echo "   ls: list files sorted from smallest to tallest"
-        echo "   lt: list files sorted from tallest to smallest"; echo
-        echo "default usage: '$(basename "$0") archiv.zip' extracts archiv.zip to PWD"
+        echo "   ls: list files sorted from smallest to largest"
+        echo "   lt: list files sorted from largest to smallest"; echo
+        echo "default usage: '$(basename "$0") archive.zip' extracts archive.zip to PWD"
         echo "                Parameters in <> are optional"; echo
         echo "Supported archives for extraction: zip 7z rar tar gz iso tar.gz/tgz tar.xz exe"
         echo "Supported archives for list/open : zip 7z rar tar gz iso tar.gz/tgz tar.xz"; echo

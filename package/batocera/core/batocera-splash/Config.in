@@ -27,7 +27,7 @@ config BR2_PACKAGE_BATOCERA_SPLASH_IMAGE
 	bool "image"
 
 	help
-	  Displays a static logo image with overlayed build version
+	  Displays a static logo image with overlaid build version
 	  info.
 
 config BR2_PACKAGE_BATOCERA_SPLASH_MPV

@@ -158,7 +158,7 @@ f_minTomaxResolution() {
             fi
         else
             # No global setting or it's 'auto'. Re-initialise with --auto.
-            echo "No specific resolution requested, re-initializing screen with --auto" >> "$log"
+            echo "No specific resolution requested, re-initialising screen with --auto" >> "$log"
             xrandr --output "${PSCREEN}" --auto
         fi
     fi

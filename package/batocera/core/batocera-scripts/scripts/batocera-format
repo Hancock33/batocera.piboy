@@ -158,7 +158,7 @@ do_format() {
 		return 1
 	esac
 
-	echo "synchronizing..."
+	echo "synchronising..."
 	sync
 	return 0
 }
@@ -169,7 +169,7 @@ do_format_internal() {
 
 	if test "${PARTTYPE}" != "btrfs" -a "${PARTTYPE}" != "ext4" -a "${PARTTYPE}" != "exfat"
 	then
-	echo "brtfs, ext4 or exfat expected" >&2
+	echo "btrfs, ext4 or exfat expected" >&2
 	return 1
 	fi
 

@@ -388,7 +388,7 @@ Champion Boxing is also noteworthy for being the first game coded by Yu Suzuki i
 		<name>Changes</name>
 		<desc>This maze game is quite similar to "Pac-Man". The player controls a caterpillar that crawls along the branches of a maze-like tree eating nuts and strawberries while avoiding deadly bugs and a hungry bird. The caterpillar changes into a butterfly after everything has been eaten.
 
-The caterpillar must eat all the strawberries and nuts on each level to become a butterfly. Eating a strawberry temporarily makes the caterpillar invincible allowing it to kill the deadly bugs and score 400 bonus points ber bug. If the caterpillar remains still for too long, an invincible owl (replaced by an invincible bat in later levels) will appear. If your catepillar moves, the owl or bat will disappear.  If your catepillar remains still, the invincible owl or bat will chase the caterpillar, albiet not very effrctively.
+The caterpillar must eat all the strawberries and nuts on each level to become a butterfly. Eating a strawberry temporarily makes the caterpillar invincible allowing it to kill the deadly bugs and score 400 bonus points ber bug. If the caterpillar remains still for too long, an invincible owl (replaced by an invincible bat in later levels) will appear. If your caterpillar moves, the owl or bat will disappear.  If your caterpillar remains still, the invincible owl or bat will chase the caterpillar, albeit not very effectively.
 
 When the caterpillar crosses over a pivot branch, all the branches will rotate at once, and any bugs that are on those branches will fall off and score 400, 800, 1600 and 3200 points, depending on the amount of bugs killed. Keep an eye out for the flowers that will appear below the house - they will reward you between 400 and 3200 points, depending on the level.</desc>
 		<rating>0.5</rating>
@@ -613,7 +613,7 @@ The penguin can push the egg left or right and can jump on it to make sure it do
 	<game id="40841" source="ScreenScraper.fr">
 		<path>./dbzvrvs.zip</path>
 		<name>Dragon Ball Z V.r.v.s. (Japan)</name>
-		<desc>Although the game is in 2D, it uses camera angles positioned behind the characters to create a 3D-like experience. The game is controlled with a joysick and 3 buttons; a deluxe edition of the game features motion sensors that allow the player to move his or her body to control the character in the game. The object of the game is to defeat six opponents. The playable characters are Goku, Gohan, Piccolo, Vegeta, and Future Trunks. The final boss is an original character named Ozotto.</desc>
+		<desc>Although the game is in 2D, it uses camera angles positioned behind the characters to create a 3D-like experience. The game is controlled with a joystick and 3 buttons; a deluxe edition of the game features motion sensors that allow the player to move his or her body to control the character in the game. The object of the game is to defeat six opponents. The playable characters are Goku, Gohan, Piccolo, Vegeta, and Future Trunks. The final boss is an original character named Ozotto.</desc>
 		<rating>0.7</rating>
 		<releasedate>19940101T000000</releasedate>
 		<publisher>SEGA</publisher>
@@ -838,7 +838,7 @@ Like Zaxxon it is a isometric shoot-'em-up, but unlike Zaxxon the player does no
 	<game id="41424" source="ScreenScraper.fr">
 		<path>./gforce2.zip</path>
 		<name>Galaxy Force 2</name>
-		<desc>Galaxy Force II is a superb sprite-scaling shoot-em-up from Sega, in which a single player must battle their way through a number of superbly rendered, space-themed levels. Action switches between open space battles and planet-based levels; with tight, enemy packed tunnel sections (enemy bases) seperating each level.</desc>
+		<desc>Galaxy Force II is a superb sprite-scaling shoot-em-up from Sega, in which a single player must battle their way through a number of superbly rendered, space-themed levels. Action switches between open space battles and planet-based levels; with tight, enemy packed tunnel sections (enemy bases) separating each level.</desc>
 		<rating>0.7</rating>
 		<releasedate>19880101T000000</releasedate>
 		<developer>SEGA</developer>
@@ -1075,10 +1075,10 @@ The game's three different playable characters are an Amazonian warrior named Ty
 	<game id="41795" source="ScreenScraper.fr">
 		<path>./imsorry.zip</path>
 		<name>I'm Sorry (315-5110, US)</name>
-		<desc>Rabid-Media rates this game: 4/5This one's just plain rediculous! you are some fat guy in a suit. there is a small screen filled with other suited guys, a rolling barrel, and bars of gold. your job is to get those bars of gold and bring them to the building with the word, "IN" on it. Kinda like flicky, you can bring some over to it, then get the rest seperately, but you will get less points this way.
+		<desc>Rabid-Media rates this game: 4/5This one's just plain ridiculous! you are some fat guy in a suit. there is a small screen filled with other suited guys, a rolling barrel, and bars of gold. your job is to get those bars of gold and bring them to the building with the word, "IN" on it. Kinda like flicky, you can bring some over to it, then get the rest separately, but you will get less points this way.
 the graphics are nice and vivid (for an 80's sega arcade game.) and the animations are just plain silly, and sometimes disturbing (when you get caught by a suited man, he then is in a black bikini beating you with a whip!)
 you can combat these perverst by punching them, sometimes repeatedly. you must jump over the barrel to avoid it most of the time.
-as far as arcade games go, it's definately a fun, challenging product of Japanese insanity! try it!</desc>
+as far as arcade games go, it's definitely a fun, challenging product of Japanese insanity! try it!</desc>
 		<rating>0.7</rating>
 		<releasedate>19850101T000000</releasedate>
 		<publisher>SEGA</publisher>
@@ -1455,7 +1455,7 @@ The object of the game is to destroy an army of robots that have taken over an E
 		<name>Racing Hero (FD1094 317-0144)</name>
 		<desc>Race a motorcycle against other bikes, cars, trucks and the obligatory tight time limit. Racing Hero is the spiritual successor both to Sega's wonderful "Hang-On" series, and to their most famous racing game, "Out Run".
 
-Some of Racing Hero's stages mirrored the racing-through-traffic gameplay of the Ferrari-based racer, for example perhaps the biggest similarity to Out Run is that at the end of each stage, the player can choose which route he or she wishes to take next. This differs somewhat from "Out Run"'s highly impressive forked-road method. In Racing Hero, the player is presented with a seperate stage-select screen and simply highlights the flag of whichever country they wish to tackle next.</desc>
+Some of Racing Hero's stages mirrored the racing-through-traffic gameplay of the Ferrari-based racer, for example perhaps the biggest similarity to Out Run is that at the end of each stage, the player can choose which route he or she wishes to take next. This differs somewhat from "Out Run"'s highly impressive forked-road method. In Racing Hero, the player is presented with a separate stage-select screen and simply highlights the flag of whichever country they wish to tackle next.</desc>
 		<rating>0.9</rating>
 		<releasedate>19890101T000000</releasedate>
 		<developer>SEGA</developer>
@@ -1593,7 +1593,7 @@ The game features ten different tracks, each with its own graphical theme. After
 	<game id="42857" source="ScreenScraper.fr">
 		<path>./ryukyu.zip</path>
 		<name>Ryukyu (Japan, FD1094 317-5023)</name>
-		<desc>RyuKyu is a highly playable yet challenging puzzle game which uses elements of Poker. In this game, players attempt to make a five-card hand either vertically, horizontially or diagonally to score points and must meet the round's score criteria to progress. The hands are ranked from One Pair to 5-of-a-Kind.</desc>
+		<desc>RyuKyu is a highly playable yet challenging puzzle game which uses elements of Poker. In this game, players attempt to make a five-card hand either vertically, horizontally or diagonally to score points and must meet the round's score criteria to progress. The hands are ranked from One Pair to 5-of-a-Kind.</desc>
 		<rating>0.5</rating>
 		<releasedate>19900101T000000</releasedate>
 		<developer>Success</developer>
@@ -1944,7 +1944,7 @@ Stage 4: The 4th and final stage begins with a repeat of the first stage's city 
 	<game id="43715" source="ScreenScraper.fr">
 		<path>./transfrm.zip</path>
 		<name>Transformer</name>
-		<desc>After the devastating underground Dalaus invasion only one TransBot pilot is left standing. You. Armed with your TransBots tranforming weaponry and your own wits, be prepared for the fight of your life as you try to thwart the Dalaus oppression.</desc>
+		<desc>After the devastating underground Dalaus invasion only one TransBot pilot is left standing. You. Armed with your TransBots transforming weaponry and your own wits, be prepared for the fight of your life as you try to thwart the Dalaus oppression.</desc>
 		<rating>0.5</rating>
 		<releasedate>19860101T000000</releasedate>
 		<developer>SEGA</developer>

@@ -164,7 +164,7 @@ void clean_display_name(const char* raw_name, char* clean_name, size_t max_len) 
         memmove(p, p + 6, strlen(p + 6) + 1);
     }
 
-    // Collapse multiple whitespaces and strip leading/trailing spaces
+    // Collapse multiple whitespace characters and strip leading/trailing spaces
     char* src = temp;
     char* dst = clean_name;
     char* limit = clean_name + max_len - 1;
@@ -621,10 +621,10 @@ void print_help(void) {
     printf("    Touch the screens to map input positions (indicated by a yellow block).\n");
     printf("    Press 'C' on a keyboard to enter Calibration Mode manually.\n\n");
     printf("  In Calibration Mode:\n");
-    printf("    Precisely tap the center of each flashing target sequentially.\n");
+    printf("    Precisely tap the centre of each flashing target sequentially.\n");
     printf("    The screen will highlight active targets in flashing borders.\n\n");
     printf("  In Verification Mode:\n");
-    printf("    Test the calibration alignment live on screen (yellow box vs gray crosshair).\n");
+    printf("    Test the calibration alignment live on screen (yellow box vs grey crosshair).\n");
     printf("    Tap 'RETRY' (Red) or press 'R' to clear calculations and restart.\n");
     printf("    Tap 'SAVE & NEXT / EXIT' (Green) or press 'ENTER' to accept and output rules.\n\n");
     printf("  Global Keys:\n");
@@ -633,7 +633,7 @@ void print_help(void) {
 
 int main(int argc, char* argv[]) {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) < 0) {
-        printf("[SDL2_TOUCH_TEST] ERROR: Failed to initialize SDL: %s\n", SDL_GetError());
+        printf("[SDL2_TOUCH_TEST] ERROR: Failed to initialise SDL: %s\n", SDL_GetError());
         return 1;
     }
 
@@ -682,7 +682,7 @@ int main(int argc, char* argv[]) {
     }
 
     if (TTF_Init() < 0) {
-        printf("[SDL2_TOUCH_TEST] WARNING: Failed to initialize SDL_ttf: %s. Continuing without font rendering.\n", TTF_GetError());
+        printf("[SDL2_TOUCH_TEST] WARNING: Failed to initialise SDL_ttf: %s. Continuing without font rendering.\n", TTF_GetError());
     }
 
     printf("\n=========================================================\n");
@@ -1123,7 +1123,7 @@ int main(int argc, char* argv[]) {
                         draw_wrapped_text(renderer, font, "MULTI-TOUCH DIAGNOSTIC MODE. Tap with multiple fingers to test hardware limit. Tap EXIT or press ESC to exit.",
                                           displays[d].x + displays[d].w / 2, displays[d].y + 30, displays[d].w - 40, text_color);
                     } else {
-                        draw_wrapped_text(renderer, font, "CALIBRATION COMPLETE. Swiping test active (Yellow pointer maps calibrated, Gray crosses map raw). Tap EXIT or press ESC to exit.",
+                        draw_wrapped_text(renderer, font, "CALIBRATION COMPLETE. Swiping test active (Yellow pointer maps calibrated, Grey crosses map raw). Tap EXIT or press ESC to exit.",
                                           displays[d].x + displays[d].w / 2, displays[d].y + 30, displays[d].w - 40, text_color);
                     }
                 } else {
@@ -1218,7 +1218,7 @@ int main(int argc, char* argv[]) {
             draw_thick_border(renderer, current_bounds, 6, border_col);
 
             // Dynamically scale text width inside target display boundary (placed in centre zone to avoid overlap)
-            draw_wrapped_text(renderer, font, "TOUCHSCREEN CALIBRATION: Tap precisely on the center of the flashing target",
+            draw_wrapped_text(renderer, font, "TOUCHSCREEN CALIBRATION: Tap precisely on the centre of the flashing target",
                               current_bounds.x + current_bounds.w / 2, current_bounds.y + current_bounds.h / 3, current_bounds.w - 40, text_color);
 
             int tx = (int)(target_points[calibration_step].x * total_w);

@@ -628,7 +628,7 @@ systems = {
     ] },
 
     # https://github.com/captainys/TOWNSEMU
-    "fmtowns": { "name": "Fujistu FM-Towns", "biosFiles": [
+    "fmtowns": { "name": "Fujitsu FM-Towns", "biosFiles": [
         { "md5": "8fa4e553f28cfc0c30a0a1e589799942", "file": "bios/fmtowns/FMT_DIC.ROM" },
         { "md5": "0585b19930d4a7f4c71bcc8a33746588", "file": "bios/fmtowns/FMT_DOS.ROM" },
         { "md5": "ac0c7021e9bf48ca84b51ab651169a88", "file": "bios/fmtowns/FMT_F20.ROM" },
@@ -753,7 +753,7 @@ systems = {
         { "md5": "e45033d9b0fa6b0de071292bba7c9d13", "file": "bios/firmware.bin", "emulator": "libretro", "core": "skyemu" }
     ] },
 
-    "gbc": { "name": "Game Boy Colour", "biosFiles": [
+    "gbc": { "name": "Game Boy Color", "biosFiles": [
         { "md5": "32fbbd84168d3482956eb3c5051637f5", "file": "bios/gb_bios.bin", "emulator": "libretro" },
         { "md5": "dbfce9db9deaa2567f6a84fde55f9680", "file": "bios/gbc_bios.bin", "emulator": "libretro" },
         { "md5": "3d81b45fa0c2aa8b852dfb1ece7c0971", "file": "bios/dsp1.data.rom", "emulator": "libretro", "core": "mesen-s" },

@@ -37,7 +37,7 @@ class Fake08(Core):
     def rom_argument(self) -> str | Path | None:
         rom = self.rom
 
-        # Pico-8 multi-carts (might work only with official Lexaloffe engine right now)
+        # Pico-8 multi-carts (might work only with official Lexaloffle engine right now)
         if rom.suffix.lower() == '.m3u':
             with rom.open() as fpin:
                 lines = fpin.readlines()

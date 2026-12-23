@@ -17,7 +17,7 @@ config BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER
 
 if BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER
 
-comment "nvidia580-legacy-driver X.org drivers needs a modular Xorg server"
+comment "nvidia580-legacy-driver X.org driver needs a modular Xorg server"
 	depends on !BR2_PACKAGE_XSERVER_XORG_SERVER_MODULAR
 
 config BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER_XORG

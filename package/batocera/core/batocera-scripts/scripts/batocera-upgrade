@@ -25,7 +25,7 @@ do_clean() {
     rm -f "/userdata/system/upgrade/boot.tar.xz.sha256"
     rm -f "/userdata/system/upgrade/boot.tar.xz.md5"
     if test $# -eq 1; then
-        [ "$1" = "0" ] && echo "Finally syncing of disk ...>>>100"
+        [ "$1" = "0" ] && echo "Finally syncing the disk ...>>>100"
         [ "$1" = "1" ] && echo "removed downloaded files, sync disk now"
     fi
 }

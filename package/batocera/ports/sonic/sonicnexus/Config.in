@@ -7,7 +7,7 @@ config BR2_PACKAGE_SONICNEXUS
 	select BR2_PACKAGE_SDL2_NET
 
 	help
-	  A decomplication of the 2008 Retro-Sonic Engine Demo
+	  A decompilation of the 2008 Retro-Sonic Engine Demo
 	  of Sonic Nexus
 
 	  https://github.com/Rubberduckycooly/Sonic-Nexus-Decompilation

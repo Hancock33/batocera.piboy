@@ -6,6 +6,6 @@ config BR2_PACKAGE_KDDOCKWIDGETS
 	select BR2_PACKAGE_SPDLOG
 
 	help
-	  KDABs Dock Widget Framework for Qt
+	  KDAB's Dock Widget Framework for Qt
 
 	  https://www.kdab.com/software-technologies/developer-tools/kddockwidgets/

@@ -3,6 +3,6 @@ config BR2_PACKAGE_LIBFYAML
 	depends on BR2_TOOLCHAIN_HAS_THREADS
 
 	help
-	  Fully feature complete YAML parser and emitter
+	  Feature-complete YAML parser and emitter
 
 	  https://pantoniou.github.io/libfyaml/

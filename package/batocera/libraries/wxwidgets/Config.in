@@ -8,4 +8,4 @@ config BR2_PACKAGE_WXWIDGETS
 	select BR2_PACKAGE_ZLIB
 
 	help
-	  A crossplatform gui library
+	  A cross-platform GUI library

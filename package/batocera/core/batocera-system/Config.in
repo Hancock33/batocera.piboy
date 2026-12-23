@@ -937,7 +937,7 @@ config BR2_PACKAGE_BATOCERA_EXTRAS
     bool "batocera.linux tools packages selection"
 
     help
-        Tools to extends the batocera system (but not required)
+        Tools to extend the batocera system (but not required)
 
 config BR2_PACKAGE_BATOCERA_TOOLS
     bool "batocera.linux system tools packages selection"
@@ -1148,7 +1148,7 @@ config BR2_PACKAGE_BATOCERA_ARCADE_SYSTEMS
 config BR2_PACKAGE_BATOCERA_HANDHELD_SYSTEMS
     bool "batocera.linux handheld emulation packages"
 
-    # Gameboy / Gameboy Colour
+    # Game Boy / Game Boy Color
     select BR2_PACKAGE_LIBRETRO_DOUBLECHERRYGB              # ALL
     select BR2_PACKAGE_LIBRETRO_GAMBATTE                    # ALL
     select BR2_PACKAGE_LIBRETRO_GEARBOY                     # ALL
@@ -1398,7 +1398,7 @@ config BR2_PACKAGE_BATOCERA_PORTS_SYSTEMS
     # Star Wars - Jedi Academy
     select BR2_PACKAGE_OPENJK                               if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
 
-    # Medal of Honour: Allied Assault
+    # Medal of Honor: Allied Assault
     select BR2_PACKAGE_OPENMOHAA                            if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
 
     # OpenGOAL (Jak and Daxter trilogy)
@@ -1481,7 +1481,7 @@ config BR2_PACKAGE_BATOCERA_COMPUTER_SYSTEMS
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM7675      || BR2_PACKAGE_BATOCERA_TARGET_SM7750  || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8650      || BR2_PACKAGE_BATOCERA_TARGET_SM8750
 
-    # Colour Computer (Tandy TRS-80)
+    # Color Computer (Tandy TRS-80)
     select BR2_PACKAGE_XROAR                                if  BR2_PACKAGE_HAS_LIBGL                      # Xroar requires OpenGL
 
     # BK-0010/0011/Terak 8510a
@@ -2311,7 +2311,7 @@ config BR2_PACKAGE_BATOCERA_XWAYLAND
     select BR2_PACKAGE_XTERM                                if !BR2_PACKAGE_BATOCERA_LIB32             # terminal
 
 config BR2_PACKAGE_BATOCERA_XORG
-    bool "batocera.linux xorgs packages selection"
+    bool "batocera.linux xorg packages selection"
 
     select BR2_PACKAGE_XORG7
     select BR2_PACKAGE_XSERVER_XORG_SERVER                  if !BR2_PACKAGE_BATOCERA_LIB32

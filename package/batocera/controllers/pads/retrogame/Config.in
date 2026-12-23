@@ -2,5 +2,5 @@ config BR2_PACKAGE_RETROGAME
 	bool "retrogame"
 
 	help
-	  retrogame is optimised for Pi2 and manage a 2 player
+	  retrogame is optimised for Pi2 and manages a 2 player
 	  panel with an ESC key

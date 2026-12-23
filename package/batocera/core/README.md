@@ -4,10 +4,10 @@ Batocera's essential packages. These include the makefiles to compile the packag
 
 ## Directory navigation
 
- - `batocera-audio` All of the audio handling. This is where Pipewire is configured.
+ - `batocera-audio` All of the audio handling. This is where PipeWire is configured.
  - `batocera-controller-overlays` The "system controller" tattoos.
  - `batocera-desktopapps` The "Applications" found when pressing F1 in the system list. These allow the user to manually configure standalone emulators or use certain utility applications.
- - `batocera-drm` For devices that use `drm` instead of `xrandr` to resize the screen, this package required.
+ - `batocera-drm` For devices that use `drm` instead of `xrandr` to resize the screen, this package is required.
  - `batocera-image` For the image/screenshot viewer.
  - `batocera-notice` Download the PDF from https://github.com/batocera-linux/batocera-notice to use as the user manual.
  - `batocera-scripts` A lot of scripts that are just scripts, not packages, located in `/usr/bin` in the final image.

@@ -428,7 +428,7 @@ class MAMEControllers(MAMEBase):
 
         # save the config file
         # mameXml = open(configFile, "w")
-        # TODO: python 3 - workawround to encode files in utf-8
+        # TODO: python 3 - workaround to encode files in utf-8
         if overwrite_mame:
             default_control_config.save()
 

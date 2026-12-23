@@ -8,7 +8,7 @@ config BR2_PACKAGE_HURRICAN
 	select BR2_PACKAGE_SDL2_MIXER
 
 	help
-	  A fork of Hurrican, freeware jump and shoot game created
+	  A fork of Hurrican, a freeware jump and shoot game created
 	  by Poke53280, with SDL2 enabled by default, support for
 	  libopenmpt and CRT simulation.
 

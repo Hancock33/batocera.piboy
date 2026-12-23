@@ -4,7 +4,7 @@ config BR2_PACKAGE_SIMCOUPE
 	select BR2_PACKAGE_SDL2
 
 	help
-	  SimCoupe emulates the SAM Coupe - a Britsh Z80-based
+	  SimCoupe emulates the SAM Coupe - a British Z80-based
 	  home computer released in 1989.
 
 	  https://github.com/simonowen/simcoupe

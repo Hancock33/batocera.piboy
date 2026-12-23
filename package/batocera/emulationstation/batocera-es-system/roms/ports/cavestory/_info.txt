@@ -5,7 +5,7 @@ ROM files extensions accepted: ".exe"
 Download the game from the following URL and uncompress it in this folder.
 http://www.cavestory.org/downloads/cavestoryen.zip
 
-It is recommended to use the english version.
+It is recommended to use the English version.
 Other versions may freeze the system.
 -------------------------------------------------------------------------------
 Extensions des fichiers ROMs permises: ".exe"

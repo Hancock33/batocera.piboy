@@ -116,7 +116,7 @@ rs_sync() {
     then
 	EXITCODE=0
     fi
-    echo "synchronizing disk"
+    echo "synchronising disk"
     sync # ok, do a sync before ending
 
     if test -z "$EXISTINGMP"

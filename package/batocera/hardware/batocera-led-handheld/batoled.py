@@ -1362,10 +1362,10 @@ class r36ultraled():
         self.set_mode(0)
 
     def set_brightness (self, b: int) -> None:
-        print("Brightness is not adjusteable")
+        print("Brightness is not adjustable")
 
     def set_brightness_conf (self) -> None:
-        print("Brightness is not adjusteable")
+        print("Brightness is not adjustable")
 
     def get_brightness (self) -> tuple[str, str]:
         return ("-1", "-1")

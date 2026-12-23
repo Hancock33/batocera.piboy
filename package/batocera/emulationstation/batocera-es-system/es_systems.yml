@@ -744,7 +744,7 @@ namco2x6:
   comment_en:           |
                         The PCSX2X6 emulator provides `work in progress` support for Namco 246 & 256 arcade systems.
 
-                        This rom directory should include an .acgame file based on the gameid and a supporting files required to play.
+                        This rom directory should include an .acgame file based on the gameid and the supporting files required to play.
                         The .acgame is the rom name EmulationStation uses to help launch the game using PCSX2x6.
 
                         Name the .acgame file as suggested below:
@@ -1220,7 +1220,7 @@ wswan:
   platform:             wonderswan
 
 wswanc:
-  name:                 WonderSwan Colour
+  name:                 WonderSwan Color
   manufacturer:         Bandai
   release:              2000
   hardware:             portable
@@ -1323,7 +1323,7 @@ colecovision:
                         It is possible to load any BIOS but the original one with md5 2c66f5911e5b42b8ebe113403548eee7 is recommended.
 
                         - BlueMSX:
-                        You must download the BlueMSX standalone version, available to this URL:
+                        You must download the BlueMSX standalone version, available at this URL:
                         http://bluemsx.msxblue.com/rel_download/blueMSXv282full.zip
 
                         Extract the "Databases" and "Machines" folders and add them to the bios folder.
@@ -1799,7 +1799,7 @@ lutro:
                         https://github.com/libretro/lutro-iyfct
                         https://github.com/libretro/lutro-pong
 
-                        lutro demo games on libretro website:
+                        lutro demo games on the libretro website:
                         http://buildbot.libretro.com/assets/cores/Lutro/
 
 pico8:
@@ -1916,7 +1916,7 @@ scummvm:
   comment_en:           |
                         Put scummvm games in this folder.
 
-                        For each game, you must create a file named from the short name of the game and with the extension ".scummvm"
+                        For each game, you must create a file named after the short name of the game and with the extension ".scummvm"
 
                         Short game names can be found at http://scummvm.org/compatibility/
                         For example, for "Broken Sword" create the file "Broken Sword/sword1.scummvm"
@@ -2144,7 +2144,7 @@ msx2:
                         Then extract the "Databases" and "Machines" folders and add them to the bios folder.
 
                         - FMSX :
-                        You must have these following files, available with fmsx distribution, in the bios folder:
+                        You must have the following files, available with the fmsx distribution, in the bios folder:
                         CARTS.SHA
                         CYRILLIC.FNT
                         DISK.ROM
@@ -2235,7 +2235,7 @@ msx2+:
                         Then extract the "Databases" and "Machines" folders and add them to the bios folder.
 
                         - FMSX :
-                        You must have these following files, available with fmsx distribution, in the bios folder:
+                        You must have the following files, available with the fmsx distribution, in the bios folder:
                         CARTS.SHA
                         CYRILLIC.FNT
                         DISK.ROM
@@ -2615,7 +2615,7 @@ gba:
                         Para mais informações: https://wiki.batocera.org/systems:gba
 
 gbc:
-  name:                 Game Boy Colour
+  name:                 Game Boy Color
   manufacturer:         Nintendo
   release:              1998
   hardware:             portable
@@ -2627,7 +2627,7 @@ gbc:
                         Para mais informações: https://wiki.batocera.org/systems:gbc
 
 gbc2players:
-  name:                 Game Boy Colour (2 players)
+  name:                 Game Boy Color (2 players)
   manufacturer:         Nintendo
   release:              1998
   hardware:             portable
@@ -3289,7 +3289,7 @@ flatpak:
   group:                ports
   comment_en:           |
                         Play games (and programs) from https://flathub.org.
-                        Programs must be installed from command line.
+                        Programs must be installed from the command line.
                         Example:
                         Install Flathub Repo : flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
                         Install app from url : flatpak install https://dl.flathub.org/repo/appstream/org.tuxfamily.XMoto.flatpakref
@@ -3463,7 +3463,7 @@ jumpnbump:
   path:                 /userdata/roms/ports/jumpnbump
 
 mohaa:
-  name:                 Medal of Honour - Allied Assault
+  name:                 Medal of Honor - Allied Assault
   manufacturer:         Ports
   release:              2002
   hardware:             port
@@ -3471,18 +3471,18 @@ mohaa:
   group:                ports
   path:                 /userdata/roms/ports/mohaa
   comment_en:           |
-                        Copy the contents of your Medal of Honour: Allied Assault game here.
-                        We recommend getting the Medal of Honour: Allied Assault War Chest version from GOG.
+                        Copy the contents of your Medal of Honor: Allied Assault game here.
+                        We recommend getting the Medal of Honor: Allied Assault War Chest version from GOG.
                         This version has the Spearhead and Breakthrough expansion packs.
 
                         If copied correctly you should have a `main` directory which is for the standard Allied Assault.
                         If you have the expansion packs then you should have the extra `mainta` & `maintt` directories.
 
                         Then create a blank launch file with a .mohaa extension in this directory to be able to start the game from ES.
-                        i.e. Medal of Honour - Allied Assault.mohaa or Medal of Honour - Allied Assault - Breakthrough.mohaa etc.
+                        i.e. Medal of Honor - Allied Assault.mohaa or Medal of Honor - Allied Assault - Breakthrough.mohaa etc.
 
                         Depending on the name used, we will choose the version of MOHAA to load.
-                        Therefore ensure you name it correctly. i.e. `Medal of Honour - Allied Assault - Spearhead.mohaa`
+                        Therefore ensure you name it correctly. i.e. `Medal of Honor - Allied Assault - Spearhead.mohaa`
 
                         These MOHAA games are best played with a mouse and keyboard.
                         We have however mapped a gamepad style controller to the default keyboard / mouse for controller use.
@@ -3959,7 +3959,7 @@ theforceengine:
 
                         Update the games list and Batocera can now launch the mod directly.
 
-                        A good source of missions to try are available here: https://df-21.net/downloads/levels/
+                        A good source of missions to try is available here: https://df-21.net/downloads/levels/
 
                         Dark Forces HD Textures:
                         To use HD textures you need to have a copy of the Remaster version of the games also.
@@ -4066,7 +4066,7 @@ vpinball:
                         All Paths
                         ---------
 
-                        Your .vpx & and any associated .directb2s, .vbs, or .ini files should be in the: /userdata/roms/vpinball folder.
+                        Your .vpx and any associated .directb2s, .vbs, or .ini files should be in the: /userdata/roms/vpinball folder.
                         Any associated .UltraDMD folders should also be in the vpinball roms folders.
                         Note: .directb2s files should match the .vpx file name.
 
@@ -4083,7 +4083,7 @@ vpinball:
                         -----
                         /userdata/system/configs/vpinball/music:            VPinball music directory, put your music here.
                         or in the same folder as your vpx file in its own 'music' folder.
-                        The music folder, should be lowercase - i.e. /userdata/roms/vpinball/Kiss/music
+                        The music folder should be lowercase - i.e. /userdata/roms/vpinball/Kiss/music
   comment_fr:           |
                         Visual Pinball X - Standalone
                         -----------------------------
@@ -4256,7 +4256,7 @@ eduke32:
 
                         The game folder is the folder of the last -g file, else of the -gamegrp file.
                         CON and DEF files are found there. Add -game_dir <folder> to choose another one.
-                        A RTS file with the same name as the -gamegrp file is loaded automatically.
+                        An RTS file with the same name as the -gamegrp file is loaded automatically.
 
                         The libretro eduke32 core only loads the -gamegrp file and skips add-ons.
 
@@ -4424,7 +4424,7 @@ quake:
                         The GOG-provided files may need to be converted before they are ready for use.
                         In general, you'll just need to move a "music" folder to the correct location within your installation (e.g. `/userdata/roms/ports/quake1/id1/music`).
                         Mission Pack 1 soundtrack files go inside "hipnotic/music", and Mission Pack 2 soundtrack files go inside "rogue/music".
-                        Because the music files are separate to the .pak files you can use your own soundtrack provided they follow the correct naming conventions.
+                        Because the music files are separate from the .pak files you can use your own soundtrack provided they follow the correct naming conventions.
                         The files are named in the pattern "tracknn". i.e. track02.ogg or track02.mp3 etc
                         vkQuake supports OGG, MP3, FLAC, and WAV audio formats.
 
@@ -4905,7 +4905,7 @@ lindbergh:
                         Virtua Fighter 5 Final Showdown   | vf5                  | vf5fs.game
                         Virtua Tennis 3                   | vt3 or vt3_Lindbergh | vtennis3.game
 
-                        i.e . Create gsevo.game in the /userdata/roms/lindbergh/Ghost Squad Evolution/vsg_l directory
+                        i.e. create gsevo.game in the /userdata/roms/lindbergh/Ghost Squad Evolution/vsg_l directory
                         EmulationStation will then see the game & launch it accordingly.
 
                         The Game ID naming helps identify gun & steering wheel games as well as scrapers.
@@ -5501,7 +5501,7 @@ ngp:
   hardware:             portable
 
 ngpc:
-  name:                 Neo-Geo Pocket Colour
+  name:                 Neo-Geo Pocket Color
   manufacturer:         SNK
   release:              1999
   hardware:             portable
@@ -5532,7 +5532,7 @@ ps3:
   comment_en:           |
                         You must first load the firmware by running rpcs3-config from menu>f1>Applications then File>Install firmware.
                         PS3 game directories must be renamed to end with .ps3.
-                        PSN digital games are installed in rpcs3-config, create a text file ending with .psn that contains the game's ID.
+                        PSN digital games are installed in rpcs3-config. Create a text file ending with .psn that contains the game's ID.
                         The first time you load a game it takes a while (a progress bar is shown). Later launches are faster.
 
                         For more info: https://wiki.batocera.org/systems:ps3
@@ -5558,7 +5558,7 @@ ps4:
   comment_en:           |
                         PS4 emulation is very experimental & requires a high-end x86_64 PC.
                         Ideally your CPU supports the AVX2 instruction set and your GPU must support Vulkan 1.3 or later.
-                        You can see this if your system supports both using System Information via EmulationStation.
+                        You can see if your system supports both using System Information via EmulationStation.
 
                         For compatibility check: https://shadps4.net/compatibility/
 
@@ -5680,7 +5680,7 @@ bennugd:
   comment_en:           |
                         Add your Bennu Game Development compatible games here.
 
-                        We recommend to keep games in separate folders.
+                        We recommend keeping games in separate folders.
                         Each game must contain a .dcb or .dat launch file for the engine.
 
                         For more info: https://wiki.batocera.org/systems:bennugd
@@ -5703,12 +5703,12 @@ vis:
   hardware:             computer
 
 coco:
-  name:                 Colour Computer
+  name:                 Color Computer
   manufacturer:         Tandy Radio Shack
   release:              1980
   hardware:             computer
   comment_en: |
-                        MAME requires BIOS file coco.zip and coco3.zip
+                        MAME requires BIOS files coco.zip and coco3.zip
 
                         Default Autoload Behaviours
                         1. "usage" info field when using MAME software lists (if declared)
@@ -5822,7 +5822,7 @@ trs80:
   comment_en: |
           MAME requires BIOS file trs80.zip (Model I), trs80m3.zip (Model III), or trs80m4.zip (Model 4)
 
-          Default Autoload Behaviors
+          Default Autoload Behaviours
           1. Cassette (.cas) files autoload using SYSTEM then filename
           2. Disk (.dsk/.dmk) files autoload from boot disk
           3. Command (.cmd) files autoload directly as executables

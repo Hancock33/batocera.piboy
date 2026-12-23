@@ -19,4 +19,4 @@ config BR2_PACKAGE_FSUAE
 	select BR2_PACKAGE_ZSTD
 
 	help
-	  A crossplatform amiga emulator
+	  A cross-platform Amiga emulator

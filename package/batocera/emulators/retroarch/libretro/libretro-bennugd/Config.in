@@ -9,7 +9,7 @@ config BR2_PACKAGE_LIBRETRO_BENNUGD
 	select BR2_PACKAGE_ZLIB
 
 	help
-	  libretro core for for BennuGD
+	  libretro core for BennuGD
 
 	  https://github.com/diekleinekuh/BennuGD_libretro
 

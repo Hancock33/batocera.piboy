@@ -60,7 +60,7 @@ function usage() {
 		record "Showing usage for '$TITLE'"
 		record "$(basename $0) - downloads and installs $TITLE" "2"
 		record " " "2"
-		record "It accepts three modes: 'list', 'install' and 'remove' <system>'" "2"
+		record "It accepts three modes: 'list', 'install' and 'remove' <system>" "2"
 		record "- 'list' to list systems installed locally, which are available within TheBezelProject:" "2"
 		record "   [A]vailable to install, [I]nstalled or [?]unknown." "2"
 		record "- 'install <system> [--show-unmatched]' to install the bezels for this <system>." "2"
@@ -216,7 +216,7 @@ function list() {
 				record "$ia $system_name - $url" "2"
 				record "$ia $system_name - $url - $path - $file"
 		done < "$TMP_SYSTEMS_LIST"
-		record "There are $systems_count systems ($systems_available availables)"
+		record "There are $systems_count systems ($systems_available available)"
 		rm "$TMP_SYSTEMS_LIST"
 }
 
@@ -324,7 +324,7 @@ function install() {
 				record "Creating $DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_to_install"
 				mkdir -p "$DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_to_install"
 		else
-				record "Directory $DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_to_install already exist"
+				record "Directory $DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_to_install already exists"
 		fi
 
 		# if it doesn't already exist, create the systems bezels directory
@@ -435,7 +435,7 @@ function install() {
 
 				# are there too many warnings?
 				if [ "$NB_WARNING" -gt "$MAX_NB_WARNING" ]; then
-						record "Error : too many warning ("$MAX_NB_WARNING") while downloading files, exiting..." "1"
+						record "Error : too many warnings ("$MAX_NB_WARNING") while downloading files, exiting..." "1"
 						break
 				fi
 

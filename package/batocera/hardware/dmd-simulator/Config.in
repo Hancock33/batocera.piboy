@@ -20,7 +20,7 @@ config BR2_PACKAGE_DMD_SIMULATOR
 	select BR2_PACKAGE_PYTHON_WEBSOCKETS
 
 	help
-	  dmd-simulator is a daemon that simulate a real dmd
+	  dmd-simulator is a daemon that simulates a real dmd
 	  on a web server
 
 config BR2_PACKAGE_DMD_SIMULATOR_DMD_PLAY_BIN

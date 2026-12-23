@@ -43,7 +43,7 @@ function emu_kill() {
         # timeout reports 0 if process is finished before t/o
         pgrep -f -n wineserver >/dev/null && return 25 || ret=20
         timeout ${waitTimer} tail -q --pid=${RC_PID} -f /dev/null 2>/dev/null && return $ret
-        # 2. try, crawl PIDs recursiv and SIGKILL
+        # 2. try, crawl PIDs recursively and SIGKILL
         getcpid $RC_PID
         for ((z=${#pidarray[*]}-1; z>-1; z--)); do
             kill -9 ${pidarray[z]}; sleep 1

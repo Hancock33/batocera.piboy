@@ -8,7 +8,7 @@ always be kept untouched and distributed along any modified version of this file
 This script processes .vpx files in /userdata/roms/vpinball, matches them with
 the VPS database, downloads media files, and updates gamelist.xml.
 
-Thanks to superhac for maintening a database of VPX metadata.
+Thanks to superhac for maintaining a database of VPX metadata.
 """
 import os
 import re

@@ -84,7 +84,7 @@
 	amux-en-gpios = <&gpio3 RK_PB5 GPIO_ACTIVE_LOW>;
 
 	/*
-	  Analog Stick data tuning value(precent)
+	  Analog Stick data tuning value(percent)
 	  p = positive direction, n = negative direction
 	  report value = (real_adc_data * tuning_value) / 100
 	*/

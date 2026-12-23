@@ -6,7 +6,8 @@ config BR2_PACKAGE_HCL
 
 	help
 	  Hydra Castle Labyrinth is a platform game with some old
-	  school action. Its also reminiscent of games of the 16bit era.
+	  school action. It's also reminiscent of games of the 16-bit
+	  era.
 
 	  http://ptitseb.github.io/hydracastlelabyrinth
 

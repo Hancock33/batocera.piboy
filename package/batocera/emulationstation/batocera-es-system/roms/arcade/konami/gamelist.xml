@@ -384,7 +384,7 @@ FLASH - Allows you to stun the other vehicle from any distance.</desc>
 	<game id="41287" source="ScreenScraper.fr">
 		<path>./fround.zip</path>
 		<name>Final Round, The (version M)</name>
-		<desc>Boxing Game. You play the role of Jabbin Jim who fights his way through different opponnents each tougher than the last. Some of the opponents are recognisable from the Rocky movies. Your boxer has three attributes: strength, speed, and staminia, and these all contribute to his overall power rating. The attributes can be improved by taking part in mini games between the rounds.</desc>
+		<desc>Boxing Game. You play the role of Jabbin Jim who fights his way through different opponents each tougher than the last. Some of the opponents are recognisable from the Rocky movies. Your boxer has three attributes: strength, speed, and stamina, and these all contribute to his overall power rating. The attributes can be improved by taking part in mini games between the rounds.</desc>
 		<rating>0.6</rating>
 		<releasedate>19880101T000000</releasedate>
 		<developer>Konami</developer>
@@ -1218,9 +1218,9 @@ Multiple special powers can be obtained, but the LASER cannot be used in conjunc
 	<game id="42929" source="ScreenScraper.fr">
 		<path>./scramble.zip</path>
 		<name>Scramble</name>
-		<desc>Scramble is a sideways scrolling shoot-em-up in which a single player takes control of a spaceship and must try to fight through six different enemy-packed levels - destroying as many fuel tanks and ground intallations as possible - before reaching the enemy base and destroying it.
+		<desc>Scramble is a sideways scrolling shoot-em-up in which a single player takes control of a spaceship and must try to fight through six different enemy-packed levels - destroying as many fuel tanks and ground installations as possible - before reaching the enemy base and destroying it.
 
-Contact with any scenery, ground installations, enemy ships or projectyles results in an instant loss of life. The Scramble ship is armed with both a blaster and bombs. The blaster is forward-firing only while the bombs drop downwards to target ground-based enemy installations and to collect fuel from fuel dumps.
+Contact with any scenery, ground installations, enemy ships or projectiles results in an instant loss of life. The Scramble ship is armed with both a blaster and bombs. The blaster is forward-firing only while the bombs drop downwards to target ground-based enemy installations and to collect fuel from fuel dumps.
 
 The fuel dumps are of particular importance, as the player ship's fuel gauge constantly depletes as the player progresses through the game and the only way to re-fuel is by bombing the fuel tanks that are located on the ground throughout the levels. Fuel usage increases as the game progresses, until fuel usage actually outstrips the amount of fuel dumps available and the game becomes impossible.
 
@@ -1416,7 +1416,7 @@ A fellow 'Goonie' is trapped behind one of the doors on each level, and can be r
 	<game id="43423" source="ScreenScraper.fr">
 		<path>./superbon.zip</path>
 		<name>Agent Super Bond (Super Cobra conversion)</name>
-		<desc>Agent Super Bond is a shooter game like the 007 series games. You have to shoot at objects and people that try to attack you, and find specific objects to complete the level. This game also has very similar spirtes to the Galaxian hardware shoot-em-up know as Lost Tomb.</desc>
+		<desc>Agent Super Bond is a shooter game like the 007 series games. You have to shoot at objects and people that try to attack you, and find specific objects to complete the level. This game also has very similar sprites to the Galaxian hardware shoot-em-up know as Lost Tomb.</desc>
 		<image>/userdata/roms/mame/images/superbon.png</image>
 		<rating>0.5</rating>
 		<releasedate>19850101T000000</releasedate>
@@ -1431,15 +1431,15 @@ A fellow 'Goonie' is trapped behind one of the doors on each level, and can be r
 	<game id="39962" source="ScreenScraper.fr">
 		<path>./ajax.zip</path>
 		<name>Ajax</name>
-		<desc>The player has been issued an emergency order. He must save the earth from being conquered by enemy forces. He climbs into his helicopter and prepares for intense aerial combat. Shooting oncoming enemy aircrafts and bombing the enemies below, he tries to make his way through the different stages to reach the enemy base. When he finishes the first stage, he is transported to his next mission by ab aircraft carrier. He hops into his jet fighters, tanks, ships, helicopters, and aircraft carriers. The player must also be aware of unseen enemies and surprise attacks.
+		<desc>The player has been issued an emergency order. He must save the earth from being conquered by enemy forces. He climbs into his helicopter and prepares for intense aerial combat. Shooting oncoming enemy aircraft and bombing the enemies below, he tries to make his way through the different stages to reach the enemy base. When he finishes the first stage, he is transported to his next mission by ab aircraft carrier. He hops into his jet fighters, tanks, ships, helicopters, and aircraft carriers. The player must also be aware of unseen enemies and surprise attacks.
 
 Different kinds of power ups can be obtained throughout the game. These include:
 '3' 3-Way: Bullets fire forward, right, and left.
 'L' Laser: Player can shoot double lasers.
 'T' Triple: Missiles are fired that spread out three ways in front.
 'V' Vulcan: Rapid bullets are fired in the directions controlled.
-'B' Bomb: Air to ground missles which can be upgraded twice.
-'O' Orbital: A small drone using the same weaponry as the helicopter which can be otained by clearing a special formation of little red fighters.
+'B' Bomb: Air to ground missiles which can be upgraded twice.
+'O' Orbital: A small drone using the same weaponry as the helicopter which can be obtained by clearing a special formation of little red fighters.
 
 There is an additional super weapon that destroys all the enemies on the screen at once. However, use of this weapon is limited.
 
@@ -1542,9 +1542,9 @@ Anteater has a short day-night cycle represented by a moving Sun at the top of t
 		<name>Asterix (ver EAD)</name>
 		<desc>Asterix is a horizontally-scrolling beat-em-up for one or two players and is based on the French comic-book series, 'Asterix &amp; Obelix'. Players fight as either Asterix the Gaul or his best friend, Obelix, as they take on the might of the oppressive Roman Empire.
 
-Asterix and Obelix each have standard jump/attack controls, as well as a dash attack activated by tapping the joystick forward twice then pressing the attack button. Each character also posesses a powerful spinning arm attack, this is activated by holding the attack button for a short while until the character's face turns red, after which players must release the button. If the button is held down for too long, the character gets out of breath and takes a few seconds to recover.
+Asterix and Obelix each have standard jump/attack controls, as well as a dash attack activated by tapping the joystick forward twice then pressing the attack button. Each character also possesses a powerful spinning arm attack, this is activated by holding the attack button for a short while until the character's face turns red, after which players must release the button. If the button is held down for too long, the character gets out of breath and takes a few seconds to recover.
 
-The heroes' main foes are Roman legionaries and fat - ocassionally horseback riding - centurions. After an enemy has been beaten enough to fall to the ground, he can be picked up and attacked again, the nature of the attack is dependant on which character picks them up; Asterix will spin the stunned enemy above his head, whereas Obelix smashes him repeatedly into the ground. These stunned enemies also act as tempoarary weapons, as they will cause damage to any other enemies they come into contact with.</desc>
+The heroes' main foes are Roman legionaries and fat - occasionally horseback riding - centurions. After an enemy has been beaten enough to fall to the ground, he can be picked up and attacked again, the nature of the attack is dependant on which character picks them up; Asterix will spin the stunned enemy above his head, whereas Obelix smashes him repeatedly into the ground. These stunned enemies also act as temporary weapons, as they will cause damage to any other enemies they come into contact with.</desc>
 		<image>/userdata/roms/mame/images/asterix.png</image>
 		<rating>0.7</rating>
 		<releasedate>19920101T000000</releasedate>
@@ -2495,7 +2495,7 @@ Dazzler</desc>
 	<game id="44183" source="ScreenScraper.fr">
 		<path>./yiear.zip</path>
 		<name>Yie Ar Kung-Fu (program code I)</name>
-		<desc>Yie Ar Kung-fu is a single-player one-on-one fighting game in which the player takes on the role of 'Oolong' who must fight and defeat eleven martial arts masters. His ulimate goal is to win the title of "Grand Master" and honour the memory of his father, who was killed while fighting the current grand master.
+		<desc>Yie Ar Kung-fu is a single-player one-on-one fighting game in which the player takes on the role of 'Oolong' who must fight and defeat eleven martial arts masters. His ultimate goal is to win the title of "Grand Master" and honour the memory of his father, who was killed while fighting the current grand master.
 
 The player faces a variety of opponents, each with a unique appearance and fighting style. Some opponents are also armed, with weapons including nunchaku, throwing stars and a club. The player can perform up to 16 different moves using a combination of buttons and joystick movements while standing, crouching or jumping. Moves are thrown at high, middle, and low levels.
 

@@ -10,6 +10,6 @@ config BR2_PACKAGE_MELONDS
 	select BR2_PACKAGE_SLIRP
 
 	help
-	  A Ninteno DS emulator
+	  A Nintendo DS emulator
 
 	  http://melonds.kuribo64.net/

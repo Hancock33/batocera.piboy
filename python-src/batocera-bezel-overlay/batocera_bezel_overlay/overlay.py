@@ -93,7 +93,7 @@ class Overlay(Gtk.Window):
         # Apply Gdk.Window level click-through when ready
         Gtk.Window.do_realize(self)
 
-        _log.debug('Window realized. Configuring native input pass-through...')
+        _log.debug('Window realised. Configuring native input pass-through...')
         if gdk_window := self.get_window():
             try:
                 gdk_window.set_pass_through(True)

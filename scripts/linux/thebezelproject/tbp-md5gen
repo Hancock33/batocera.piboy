@@ -101,7 +101,7 @@ function list() {
 				[ "$ia" != "[A]" ] && continue
 				record "$systems_available $system_name - $url" "1"
 		done < "$SYSTEMS_LIST"
-		record "There are $systems_count systems ($systems_available availables)"
+		record "There are $systems_count systems ($systems_available available)"
 }
 
 ###############################
