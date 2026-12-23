@@ -39,6 +39,10 @@ _STRING_LENGTH: Final = 32  # Max character length for `characterName`
 _CONTROLS: Final = 19  # Number of control settings
 _ROM_DIR: Final = ROMS / 'ports' / 'openjazz'
 
+# Fur, bandana, gun and wristband, as indexes into the game's table of 14 colours. The game does not check them.
+_COLOR_COUNT: Final = 14
+_DEFAULT_COLORS: Final = (4, 3, 2, 8)
+
 _BUTTON_SLOTS: Final = {
     'a': 4,  # Jump
     'b': 6,  # Fire
@@ -46,6 +50,7 @@ _BUTTON_SLOTS: Final = {
     'y': 7,  # Change
     'select': 9,  # Escape
     'start': 8,  # Enter
+    'pageup': 16,  # Pause
 }
 
 _char = struct.Struct('B')
@@ -175,9 +180,9 @@ class _OpenJazzConfig:
         ]
     )
     character_name: str = 'Jazz'
-    character_colors: list[int] = field(default_factory=lambda: [255, 255, 255, 255])
-    music_volume: int = 255
-    sound_volume: int = 255
+    character_colors: list[int] = field(default_factory=lambda: list(_DEFAULT_COLORS))
+    music_volume: int = 100
+    sound_volume: int = 100
     many_birds: bool = False
     leave_unneeded: bool = False
     slow_motion: bool = False
@@ -257,7 +262,10 @@ class _OpenJazzConfig:
 
                 name_bytes = [_read_char(f) for _ in range(_STRING_LENGTH)]
                 character_name = ''.join(chr(byte) for byte in name_bytes)
-                character_colors = [_read_char(f), _read_char(f), _read_char(f), _read_char(f)]
+                # Older versions of this launcher saved colours the game does not have
+                character_colors = [
+                    color if (color := _read_char(f)) < _COLOR_COUNT else default for default in _DEFAULT_COLORS
+                ]
 
                 music_volume = _read_char(f)
                 sound_volume = _read_char(f)
