@@ -21,8 +21,6 @@ STK_CONF_OPTS += -DUSE_WIIUSE=OFF
 
 define STK_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(@D)/buildroot-build/bin/supertuxkart -D $(TARGET_DIR)/usr/bin/supertuxkart
-	# config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/game_assets/supertuxkart $(STK_PKGDIR)/players.xml
 endef
 
 $(eval $(cmake-package))

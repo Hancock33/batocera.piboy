@@ -12,6 +12,13 @@ shared_features:
   - bezel.tattoo_corner
   - bezel.tattoo_file
   - bezel.resize_tattoo
+custom_features:
+  stk_renderer:
+    prompt: GRAPHICS API
+    description: Choose which graphics API to use. Try OpenGL if the game runs badly with Vulkan.
+    choices:
+      Vulkan (Default): vulkan
+      OpenGL: opengl
 file_extensions:
   - game
 systems:
