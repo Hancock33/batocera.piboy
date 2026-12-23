@@ -49,6 +49,7 @@ define LIBRETRO_VICE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/vice_x128_libretro.so   $(TARGET_DIR)/usr/lib/libretro/vice_x128_libretro.so
 	$(INSTALL) -D $(@D)/vice_xpet_libretro.so   $(TARGET_DIR)/usr/lib/libretro/vice_xpet_libretro.so
 	$(INSTALL) -D $(@D)/vice_xplus4_libretro.so $(TARGET_DIR)/usr/lib/libretro/vice_xplus4_libretro.so
+	$(INSTALL) -D $(@D)/vice_xscpu64_libretro.so $(TARGET_DIR)/usr/lib/libretro/vice_xscpu64_libretro.so
 	$(INSTALL) -D $(@D)/vice_xvic_libretro.so   $(TARGET_DIR)/usr/lib/libretro/vice_xvic_libretro.so
 endef
 
