@@ -1,7 +1,7 @@
 diff --git a/libretro/main.c b/libretro/main.c
 --- a/libretro/main.c
 +++ b/libretro/main.c
-@@ -2649,7 +2649,7 @@ void retro_init(void)
+@@ -2683,7 +2683,7 @@ void retro_init(void)
  
  		memset(&results, 0, sizeof(results));
  

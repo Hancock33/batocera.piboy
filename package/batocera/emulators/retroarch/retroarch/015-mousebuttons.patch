@@ -1,8 +1,8 @@
 diff --git a/configuration.c b/configuration.c
-index caf73dd..ee6ca09 100644
+index 60b2c37..5f39486 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -10439,12 +10439,33 @@ static void save_keybind_mbutton(config_file_t *conf,
+@@ -10474,12 +10474,33 @@ static void save_keybind_mbutton(config_file_t *conf,
        case RETRO_DEVICE_ID_MOUSE_MIDDLE:
           config_set_uint64(conf, key, 3);
           break;
@@ -38,7 +38,7 @@ index caf73dd..ee6ca09 100644
        case RETRO_DEVICE_ID_MOUSE_WHEELUP:
           config_set_string(conf, key, "wu");
           break;
-@@ -13598,11 +13619,32 @@ static void input_config_set_mouse_button(struct retro_keybind *bind,
+@@ -13633,11 +13654,32 @@ static void input_config_set_mouse_button(struct retro_keybind *bind,
              RETRO_KEYBIND_SET_MBUTTON(bind, RETRO_DEVICE_ID_MOUSE_MIDDLE);
              break;
           case 4:
@@ -175,7 +175,7 @@ index 6708062..a820252 100644
                              | (1u << RETRO_DEVICE_ID_LIGHTGUN_AUX_A) \
                              | (1u << RETRO_DEVICE_ID_LIGHTGUN_AUX_B) \
 diff --git a/libretro-common/include/libretro.h b/libretro-common/include/libretro.h
-index 104bfcb..eb96ce1 100644
+index ab1c5dd..d1c7542 100644
 --- a/libretro-common/include/libretro.h
 +++ b/libretro-common/include/libretro.h
 @@ -435,8 +435,15 @@ extern "C" {
@@ -197,7 +197,7 @@ index 104bfcb..eb96ce1 100644
  /* Id values for LIGHTGUN. */
  #define RETRO_DEVICE_ID_LIGHTGUN_SCREEN_X        13 /*Absolute Position*/
 diff --git a/menu/menu_driver.c b/menu/menu_driver.c
-index aac3a06..11df0da 100644
+index e8f6f8b..846b964 100644
 --- a/menu/menu_driver.c
 +++ b/menu/menu_driver.c
 @@ -1851,8 +1851,15 @@ static bool menu_bind_find_key_or_mouse(
@@ -217,10 +217,10 @@ index aac3a06..11df0da 100644
           case RETRO_DEVICE_ID_MOUSE_WHEELDOWN:
           case RETRO_DEVICE_ID_MOUSE_HORIZ_WHEELUP:
 diff --git a/runahead.c b/runahead.c
-index e4acd61..02366e8 100644
+index 6480758..e60bdc0 100644
 --- a/runahead.c
 +++ b/runahead.c
-@@ -2682,7 +2682,7 @@ static INLINE bool preempt_ptr_input_dirty(preempt_t *preempt,
+@@ -2719,7 +2719,7 @@ static INLINE bool preempt_ptr_input_dirty(preempt_t *preempt,
     switch (device)
     {
        case RETRO_DEVICE_MOUSE:

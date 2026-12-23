@@ -17,10 +17,10 @@ index a6c4898..985100c 100644
     /* Play the unlock sound */
     if (settings->bools.cheevos_unlock_sound_enable)
 diff --git a/configuration.c b/configuration.c
-index ee6ca09..ab497f6 100644
+index 5f39486..498aff0 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -2231,6 +2231,7 @@ static struct config_array_setting *populate_settings_array_into(
+@@ -2266,6 +2266,7 @@ static struct config_array_setting *populate_settings_array_into(
  
  #ifdef HAVE_CHEEVOS
     SETTING_ARRAY("cheevos_custom_host",                   settings->arrays.cheevos_custom_host, false, NULL, true);

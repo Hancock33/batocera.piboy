@@ -1,8 +1,8 @@
 diff --git a/runloop.c b/runloop.c
-index aff11ee..0c06912 100644
+index 622c255..19926ad 100644
 --- a/runloop.c
 +++ b/runloop.c
-@@ -12290,7 +12290,10 @@ bool runloop_get_entry_state_path(char *s, size_t len, int slot)
+@@ -12344,7 +12344,10 @@ bool runloop_get_entry_state_path(char *s, size_t len, int slot)
     if (!name_savestate || !*name_savestate)
        return false;
     _len = strlcpy(s, name_savestate, len);

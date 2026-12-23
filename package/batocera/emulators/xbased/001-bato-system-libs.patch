@@ -15,7 +15,7 @@ Subject: [PATCH] cmake: build against the system's libraries
  7 files changed, 148 insertions(+), 87 deletions(-)
 
 diff --git a/hw/xbox/hle/pb/pbdraw.c b/hw/xbox/hle/pb/pbdraw.c
-index c2d2942..4082b5e 100644
+index a82e5be..b3cda24 100644
 --- a/hw/xbox/hle/pb/pbdraw.c
 +++ b/hw/xbox/hle/pb/pbdraw.c
 @@ -28,7 +28,7 @@
@@ -28,7 +28,7 @@ index c2d2942..4082b5e 100644
  #define XXH_INLINE_ALL
  #include "xxhash.h"                     /* span_hash */
 diff --git a/hw/xbox/hle/shader/uber.c b/hw/xbox/hle/shader/uber.c
-index 061c053..573a2fc 100644
+index 29cc661..e8525dd 100644
 --- a/hw/xbox/hle/shader/uber.c
 +++ b/hw/xbox/hle/shader/uber.c
 @@ -17,7 +17,7 @@
@@ -54,7 +54,7 @@ index 716ecf8..87817b5 100644
  typedef struct Buf {
      char *p;
 diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
-index fee4c9a..8828ab3 100644
+index 39687a5..5ff0990 100644
 --- a/native/CMakeLists.txt
 +++ b/native/CMakeLists.txt
 @@ -16,6 +16,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -162,7 +162,7 @@ index fee4c9a..8828ab3 100644
  endif()
  
  # NC_INTERP_SOURCES: the interpreter as another back end's fallback (interp.h);
-@@ -247,7 +257,7 @@ add_library(xbased_native STATIC
+@@ -248,7 +258,7 @@ add_library(xbased_native STATIC
  )
  target_include_directories(xbased_native PUBLIC "${NC_REPO}")
  # xxhash (single header): the savestates' blob store (state/cache.c)
@@ -171,7 +171,7 @@ index fee4c9a..8828ab3 100644
  # hw/xbox/hle/core/xbe.c here as in the host tests (hle_pure.h: the C library alone)
  target_compile_definitions(xbased_native PRIVATE HLE_HOST_TEST)
  # Zydis: the translator's, and the guest code the mods fit (app/mod_fit.c) on every host
-@@ -258,7 +268,12 @@ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold
+@@ -259,7 +269,12 @@ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold
  # libchdr (NC_DEPS/libchdr, BSD-3, unmodified): CHD disc images
  # (core/chd_image.c), with its own LZMA, Zstandard and FLAC decoders and the
  # system's zlib. Without it, CHD files aren't read.
@@ -185,7 +185,7 @@ index fee4c9a..8828ab3 100644
    set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
    set(WITH_SYSTEM_ZLIB ON CACHE BOOL "" FORCE)
    set(CHDR_WANT_TESTS OFF CACHE BOOL "" FORCE)
-@@ -335,7 +350,9 @@ target_sources(xbased_native PRIVATE arcade/gdrom.c arcade/des.c arcade/pic.c ar
+@@ -336,7 +351,9 @@ target_sources(xbased_native PRIVATE arcade/gdrom.c arcade/des.c arcade/pic.c ar
                                       arcade/arcstate.c)
  
  target_link_libraries(xbased_hle PUBLIC xbased_native)
@@ -196,7 +196,7 @@ index fee4c9a..8828ab3 100644
  
  # The xbased executable (native/app/win_main.c, cmake/app_win.cmake).
  include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/app_win.cmake")
-@@ -417,7 +434,10 @@ if(WIN32)
+@@ -418,7 +435,10 @@ if(WIN32)
      nc_win_compat(xbased)
    endif()
  elseif(NC_LINUX)
