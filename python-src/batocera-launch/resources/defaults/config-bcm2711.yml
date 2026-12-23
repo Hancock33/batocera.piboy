@@ -62,7 +62,6 @@ model3:
   core:     keisho
   options:
     videomode: max-720x576
-    decorations: none
     hud_support: none
 nds:
   emulator: dsperate
@@ -86,13 +85,11 @@ quake3:
   core:     vkquake3
   options:
     videomode: max-1280x720
-    decorations: none
     hud_support: none
 scummvm:
   emulator: scummvm
   core:     scummvm
   options:
-    decorations: none
     hud_support: none
 sgb:
   emulator: libretro

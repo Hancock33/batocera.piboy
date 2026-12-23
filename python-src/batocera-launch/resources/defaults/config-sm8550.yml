@@ -102,7 +102,6 @@ saturn:
   emulator: ymir
   core:     ymir
   options:
-    decorations: none
     hud_support: none
 socrates:
   emulator: mame

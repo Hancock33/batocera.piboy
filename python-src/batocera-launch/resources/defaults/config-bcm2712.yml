@@ -31,19 +31,16 @@ quake3:
   core:     vkquake3
   options:
     videomode: max-1920x1080
-    decorations: none
     hud_support: none
 saturn:
   emulator: ymir
   core:     ymir
   options:
-    decorations: none
     hud_support: none
 scummvm:
   emulator: scummvm
   core:     scummvm
   options:
-    decorations: none
     hud_support: none
 wii:
   emulator: dolphin
