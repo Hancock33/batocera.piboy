@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Action
 Name=Create m3u from Directory
-# Folders point so base dir, exclude dirs with !... for example:
+# Folders point to base dir, exclude dirs with !... for example:
 # /userdata/roms --> includes all systems
 # !*/windows     --> excludes windows
 # /userdata/roms/windows will crash pcmanfm

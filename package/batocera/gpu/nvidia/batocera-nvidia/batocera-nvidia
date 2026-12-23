@@ -54,10 +54,10 @@ guess_mode() {
 
 # just display the mode
 # none:         no nvidia card detected
-# unsupported : nvidia card detected and unsupported
+# unsupported: nvidia card detected and unsupported
 # open:         nvidia card detected and compatible using nvidia drivers
 # legacyxxx:    nvidia card detected and compatible using nvidia legacy drivers
-# nouveau:      nvidia card detected and compatible using open sources drivers
+# nouveau:      nvidia card detected and compatible using open source drivers
 if [ "${1}" = "--detected-mode" ]; then
     guess_mode
     exit 0

@@ -100,7 +100,7 @@ class ViceX64(Core):
         core_options.set('vice_autoloadwarp', 'enabled')
         # Disable Datasette Hotkeys
         core_options.set('vice_datasette_hotkeys', 'disabled')
-        # Not Read 'vicerc'
+        # Don't read 'vicerc'
         core_options.set('vice_read_vicerc', 'disabled')
         # Select Joystick Type
         core_options.set('vice_Controller', 'joystick')

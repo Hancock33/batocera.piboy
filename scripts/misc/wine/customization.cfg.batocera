@@ -77,7 +77,7 @@ _use_fastsync="false"
 
 # NTsync5 - https://gitlab.winehq.org/wine/wine/-/merge_requests/7226
 # Set to true to build new version of ntsync called Inproc-sync. Supported for Wine 10.11+
-# Set to legacy to build Pre-preparated version of ntsync5. Support up to Wine 10.11
+# Set to legacy to build pre-prepared version of ntsync5. Supports up to Wine 10.11
 # !! To build, requires full ntsync kernel UAPI header which is available in kernel 6.14+ (if applicable, replace broken ntsync.h from mainline >= 6.10) !!
 # !! For ntsync to be used by wine, requires kernel 6.14+ or ntsync kernel module (from special linux-tkg build, or separately built against kernel >= 6.8 from NTsync5 patchset) !!
 # !! (Arch: see the three packages https://aur.archlinux.org/pkgbase/ntsync for both module and header) !!
@@ -112,11 +112,11 @@ _mwo_fix="false"
 # Resident Evil 4 hack - https://bugs.winehq.org/show_bug.cgi?id=46336
 _re4_fix="false"
 
-# Fix for Assetto Corsa performance drop when HUD elements are displayed - https://bugs.winehq.org/show_bug.cgi?id=46955 - Create all kind of issues since b7b1ad0 (5.9 devel), so be careful with that.
+# Fix for Assetto Corsa performance drop when HUD elements are displayed - https://bugs.winehq.org/show_bug.cgi?id=46955 - Creates all kinds of issues since b7b1ad0 (5.9 devel), so be careful with that.
 _assettocorsa_hudperf_fix="false"
 
 # Fixes for Mortal Kombat 11 - Requires staging, _proton_fs_hack="true", native mfplat (win7) or staging mfplat support and a different GPU driver than RADV
-# On Wine 5.2 (up to b1c748c8) and lower, it needs to be toogled on with the WINE_LOW_USER_SPACE_LIMIT=1 envvar
+# On Wine 5.2 (up to b1c748c8) and lower, it needs to be toggled on with the WINE_LOW_USER_SPACE_LIMIT=1 envvar
 _mk11_fix="true"
 
 # Workaround for Final Fantasy XIV Launcher 404 error - Thanks @varris1 ! - Fixed by d535df42f665a097ec721b10fb49d7b18f899be9 (4.10)
@@ -149,17 +149,17 @@ _FS_bypass_compositor="true"
 _proton_fs_hack="true"
 
 # Various vulkan patches from Proton 10 for wine - Requires 10.0+
-#WARNING: For now not sure if shared gpu resoures is working. Need some testing with games which requires this - https://github.com/Frogging-Family/wine-tkg-git/issues/1328#issuecomment-2921990068
+#WARNING: For now not sure if shared gpu resources is working. Need some testing with games which require this - https://github.com/Frogging-Family/wine-tkg-git/issues/1328#issuecomment-2921990068
 # This is a brittle patchset and will break often, beware
 _proton_winevulkan="false"
 
-# Various MF/winegstreamer patches from Proton 10 for wine - Requires 10.0+ and _proton_winevulkan="true" - Fixing various problem with playback video
+# Various MF/winegstreamer patches from Proton 10 for wine - Requires 10.0+ and _proton_winevulkan="true" - Fixes various problems with video playback
 _proton_mf_patches="true"
 
 # Proton compatible rawinput patchset - Only effective when _proton_fs_hack is set to "true" - Requires a tree containing 6d7828e8df68178ca662bc618f7598254afcfbe1 (4.20+)
 _proton_rawinput="true"
 
-# Enforce mscvrt Dlls to native then builtin - from Proton
+# Enforce msvcrt Dlls to native then builtin - from Proton
 _msvcrt_nativebuiltin="false"
 
 # Use Proton's updated win10 versioning and better productid - Necessary to enable d3d12 (for use with vkd3d) in some games
@@ -167,7 +167,7 @@ _msvcrt_nativebuiltin="false"
 _win10_default="true"
 
 # Other misc proton patches and hacks - Notably contains fixes for some native vk games (such as Doom Eternal) as well as Rockstar launcher
-# Also enables some winevulkan performance optimizations - https://github.com/Joshua-Ashton/proton-wine/tree/winevulkan-opt (fs hack) - https://github.com/Joshua-Ashton/wine/commits/winevulkan-opt-mainline (no fs hack)
+# Also enables some winevulkan performance optimisations - https://github.com/Joshua-Ashton/proton-wine/tree/winevulkan-opt (fs hack) - https://github.com/Joshua-Ashton/wine/commits/winevulkan-opt-mainline (no fs hack)
 _protonify="false"
 
 

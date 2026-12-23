@@ -38,7 +38,7 @@ trylock() {
 trylock
 checkRunningPIDAndExit1
 
-CHILDREN=$(evsieve-helper children "${PARENTHASH}" input usb | grep -vE "Fusion Piggie [1-4]$") # remove the joystick from the event cause it duplicates events
+CHILDREN=$(evsieve-helper children "${PARENTHASH}" input usb | grep -vE "Fusion Piggie [1-4]$") # remove the joystick from the event because it duplicates events
 NDEVS=$(echo "${CHILDREN}" | wc -l)
 
 ############

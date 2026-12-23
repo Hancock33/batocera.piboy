@@ -8,11 +8,11 @@
 # batocera-es-thebezelproject 'list', 'install or remove <system>'
 #
 # 20190801 Initial release
-# 20191120 Rewrite all script for incremental runtime
+# 20191120 Rewrote whole script for incremental runtime
 # 20200410 Fix : Support for daphne did not work
 # 20200708 Fix : Default bezel was never copied
 # 20200709 Add : Progress count (started from Terminal/SSH vs ES)
-# 20210130 Add : Take bezels by systems from TheBezelProjet Github (Batocera 30+)
+# 20210130 Add : Take bezels by systems from TheBezelProject GitHub (Batocera 30+)
 # 20211010 Fix : Recursive search in roms directory
 # 20220524 Fix : Properly URL encode bezel file names
 # 20220524 Add : Support symlinks to roms directories and roms themselves
@@ -50,7 +50,7 @@ NB_WARNING=0
 # tbp_<system_name>.txt is a plain text file with the format
 # 'md5 rom_name' for each rom_name.png (spaces or tabs)
 # An external script generates this file for each Batocera system
-# available in the BezelProject (with monthly update, i hope)
+# available in the BezelProject (with monthly update, I hope)
 # Example of tbp_snes.txt file:
 # 29aa1cf6a91c472fd0e2db50ebf38 2020 Super Baseball (USA).png
 
@@ -198,7 +198,7 @@ function list() {
 		# read systems list from configuration file
 		while IFS=$'  \t' read system_name url path file; do
 				[ -z "$system_name" ] && continue
-				# Is this line a comment ?
+				# Is this line a comment?
 				[ "$system_name" = "#" ] && continue
 				# check if roms/<system> directory exists
 				dir=$(readlink -f "$ROMS_DIR/$system_name")
@@ -280,10 +280,10 @@ function install() {
 		# read systems list from configuration file
 		while IFS=$'  \t' read system_name url path file; do
 				[ -z "$system_name" ] && continue
-				# Is this line a comment ?
+				# Is this line a comment?
 				[ "$system_name" = "#" ] && continue
 				let systems_count+=1
-				# have we found the system we want to install ?
+				# have we found the system we want to install?
 				[ "$system_name" != "$system_to_install" ] && continue
 				# check if url is valid and return [A] else [?]
 				ia=$(check_url "$url")
@@ -344,7 +344,7 @@ function install() {
 				download_list "$INDEX_LIST$system_to_install.txt" "$TMP_INDEX_LIST" || return 1
 		fi
 
-		# does the path contains arcade bezels ?
+		# does the path contain arcade bezels?
 		if [ "$path" = "ArcadeBezels" ]; then
 				git_path="/raw/master/retroarch/overlay/ArcadeBezels/"
 		else
@@ -396,7 +396,7 @@ function install() {
 						index_no_brkts="${index_no_brkts%% (*}"
 
 						# *********************
-						# is there a match ?
+						# is there a match?
 						if [ "$rom_no_brkts" = "$index_no_brkts" ]; then
 								matching_rom=1
 
@@ -433,7 +433,7 @@ function install() {
 						[[ -n "$show_unmatched" ]] && unmatched+=("$rom_name")
 				fi
 
-				# is there too many warning ?
+				# are there too many warnings?
 				if [ "$NB_WARNING" -gt "$MAX_NB_WARNING" ]; then
 						record "Error : too many warning ("$MAX_NB_WARNING") while downloading files, exiting..." "1"
 						break
@@ -481,7 +481,7 @@ function install() {
 				done
 		fi
 
-		# If requested (and any roms couldn't be matched), the output the list for easy lookup (only show on stdout if started from Terminal/SSH)
+		# If requested (and any roms couldn't be matched), then output the list for easy lookup (only show on stdout if started from Terminal/SSH)
 		unmatched_count=${#unmatched[@]}
 		if [[ $unmatched_count != 0 ]]; then
 			local sorted=()
@@ -522,7 +522,7 @@ function install_all() {
 function remove() {
 		local system_name="$1"
 
-		#  do you want to remove all bezels from TheBezelProject ?
+		#  do you want to remove all bezels from TheBezelProject?
 		record "* Remove"
 		if [ "$system_name" = "all" ]; then
 				if [ -d "$DECORATION_DIR/$BEZELPROJECT_DIR" ]; then

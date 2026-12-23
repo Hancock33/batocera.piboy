@@ -50,7 +50,7 @@ class Opera(RACore):
         core_options.set_from_config('opera_active_devices', 'active_devices', default='1')
 
         # Shared nvram
-        # If ROM includes the word Disc, assume it's a multi disc game, and enable shared nvram if the option isn't set.
+        # If ROM includes the word Disc, assume it's a multi-disc game, and enable shared nvram if the option isn't set.
         storage = self.config.get('opera_nvram_storage')
 
         if not storage:

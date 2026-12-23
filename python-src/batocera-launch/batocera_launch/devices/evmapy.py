@@ -118,7 +118,7 @@ def _keys_mouse_action_to_evmapy_action(
 
 @dataclass(slots=True)
 class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
-    # evmapy is a process that map pads to keyboards (for pygame for example)
+    # evmapy is a process that maps pads to keyboards (for pygame for example)
     __started: bool = field(init=False, default=False)
     __start_task: asyncio.Task[object] | None = field(init=False, default=None)
     system_name: str = field(init=False)
@@ -339,7 +339,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
 
             for player_actions in values:
                 for action in values[player_actions]:
-                    # merge multiple trigger keys list in a single ordered key
+                    # merge a list of multiple trigger keys into a single ordered key
                     if isinstance(action['trigger'], list):
                         action['trigger'].sort()
                         trigger = '-'.join(action['trigger'])
@@ -453,7 +453,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
 
         for input in controller.inputs.values():
             if input.type == 'button':
-                # don't add the same button twice (ie select as hotkey)
+                # don't add the same button twice (i.e. select as hotkey)
                 if input.code is not None:
                     if input.code not in known_button_codes:
                         known_button_names.add(input.name)
@@ -483,7 +483,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
                     )
             elif input.type == 'axis':  # noqa: SIM102
                 if input.code not in known_axis_codes and input.code is not None:
-                    # avoid duplicated value for axis (bad pad configuration that make evmappy to stop)
+                    # avoid duplicated value for axis (bad pad configuration that makes evmapy stop)
                     known_axis_codes.add(input.code)
 
                     axis_id: str | None = None
@@ -537,7 +537,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
                 and 'target' not in keys_action
                 and 'trigger' in keys_action
             ):
-                # handle mouse events : only joystick1 or joystick2 defined for 2 events
+                # handle mouse events: only joystick1 or joystick2 defined for 2 events
                 if keys_action['trigger'] == 'joystick1':
                     evmapy_actions.append(
                         _keys_mouse_action_to_evmapy_action(keys_action, trigger='joystick1x', target='X')
@@ -619,7 +619,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
         absbasey_positive: bool,
         /,
     ) -> dict[str, str | list[str]]:
-        # maybe this function is more complex if a pad has several hat. never see them.
+        # maybe this function is more complex if a pad has several hats. never seen them.
         mapping = {
             'joystick1right': 'ABS0X:max',
             'joystick1left': 'ABS0X:min',
@@ -659,7 +659,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
 
         return mapping
 
-    # remap evmapy trigger (aka up become HAT0Y:max)
+    # remap evmapy trigger (aka up becomes HAT0Y:max)
     def __trigger_mapper(
         self,
         trigger: str | list[str],

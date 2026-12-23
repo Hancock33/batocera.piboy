@@ -48,7 +48,7 @@ DB_USER: Final = CONFIGS / 'trackballspinners.yaml'
 DEVICES_EXCEPTIONS_LIST = ['batocera hotkeys']
 
 
-# representation of an udev event (with extra information like mouseid)
+# representation of a udev event (with extra information like mouseid)
 @dataclass(slots=True, kw_only=True)
 class TrackballSpinnerEvent:
     axis: list[str]
@@ -59,11 +59,11 @@ class TrackballSpinnerEvent:
     interface: int
     path: str
     device_path: str
-    mouseid: int | None  # None should not happen ; in case ID_INPUT_MOUSE is not set
+    mouseid: int | None  # None should not happen; in case ID_INPUT_MOUSE is not set
 
-    # an event identifier for a trackball or spinner event is composed of different element identified here
+    # an event identifier for a trackball or spinner event is composed of different elements identified here
     # version can be unused to match several devices
-    # interface can be used cause some devices creates several similar events, but with different interfaces
+    # interface can be used because some devices create several similar events, but with different interfaces
     def get_identifier(
         self, type: str, use_version: bool, use_interface: bool, axis: str | list[str]
     ) -> tuple[Any, ...]:
@@ -100,7 +100,7 @@ class TrackballSpinnerEvent:
         ev_rel_valid = {
             evdev.ecodes.REL_X: 'REL_X',
             evdev.ecodes.REL_Y: 'REL_Y',
-            # i suggest to enable only if we discover a hardware using them
+            # I suggest enabling only if we discover hardware using them
             #    evdev.ecodes.REL_Z:  "REL_Z",
             #    evdev.ecodes.REL_RX: "REL_RX",
             #    evdev.ecodes.REL_RY: "REL_RY",
@@ -212,7 +212,7 @@ class TrackballSpinnerDB:
             _logger.info('unable to read user file: %s: %s', DB_USER, e)
             db_user_data = []
 
-        # index systems keys
+        # index system keys
         merged_dict: dict[tuple[Any], TrackballSpinnerDB] = {}
 
         for item in db_system_data:
@@ -231,7 +231,7 @@ class TrackballSpinnerDB:
 
         # adding user db
         for item in db_user_data:
-            # prefer the user key than the db key
+            # prefer the user key over the db key
             db_elt = TrackballSpinnerDB(
                 name=str(item['name']),
                 type=item['type'],
@@ -280,7 +280,7 @@ class TrackballSpinnerDB:
         return any(TrackballSpinnerDB.eventMatchesDB(event, db[ke], type, axis) for ke in db)
 
 
-# representation of a trackball or spinner physical instance to present to emulators configs (a mix of db information + udev informations)
+# representation of a trackball or spinner physical instance to present to emulator configs (a mix of db information + udev information)
 @dataclass(slots=True, kw_only=True)
 class TrackballSpinner:
     name: str
@@ -289,7 +289,7 @@ class TrackballSpinner:
     axis: str | list[str]
     source: str
     device_path: str
-    mouseid: int | None  # None should not happen ; in case ID_INPUT_MOUSE is not set
+    mouseid: int | None  # None should not happen; in case ID_INPUT_MOUSE is not set
     use_interface: bool  # if True, record the interface when registering
     key: str
     event: TrackballSpinnerEvent  # trace of the event to register it
@@ -305,7 +305,7 @@ class TrackballSpinner:
         else:
             trackballspinners = TrackballSpinner.filterEventsByDB(eligible_events, db)
 
-        # sort by path (usb position), then axis to get always the same order after reboots (axis is needed cause you can have several spinners on the same input
+        # sort by path (usb position), then axis to always get the same order after reboots (axis is needed because you can have several spinners on the same input
         trackballspinners = sorted(trackballspinners, key=TrackballSpinner.sort_events)
 
         if not trackballspinners:
@@ -356,7 +356,7 @@ class TrackballSpinner:
     ) -> list[TrackballSpinner]:
         values: list[TrackballSpinner] = []
 
-        # search if version and interface are important or not (some devices, when plugged, present 2 times the same hardware, but on 2 different interfaces (like xarcade))
+        # search if version and interface are important or not (some devices, when plugged, present the same hardware twice, but on 2 different interfaces (like xarcade))
         events_with_duplicate_product_vendor_version_but_different_interface: dict[str, int] = {}
         for event1 in eligible_events:
             for event2 in eligible_events:
@@ -366,7 +366,7 @@ class TrackballSpinner:
                     and event1.version == event2.version
                     and event1.interface != event2.interface
                 ):
-                    # while it is a double loop, event2 will be added too
+                    # as it is a double loop, event2 will be added too
                     key = str(event1.vendor) + '_' + str(event1.product)
                     if key not in events_with_duplicate_product_vendor_version_but_different_interface:
                         events_with_duplicate_product_vendor_version_but_different_interface[key] = 0
@@ -376,7 +376,7 @@ class TrackballSpinner:
             # set to True only if there are many devices matching in eligible_events
             key = str(event.vendor) + '_' + str(event.product)
             use_version = (
-                True  # ok, use always cause some devices where product/vendor but not the same version (xarcade)
+                True  # ok, always use it because some devices have the same product/vendor but not the same version (xarcade)
             )
             use_interface = key in events_with_duplicate_product_vendor_version_but_different_interface
 
@@ -563,7 +563,7 @@ def main_unregister_device(device_key: str) -> None:
         if element.key == device_key:
             element_to_remove = element
 
-    # remove the element among the user database
+    # remove the element from the user database
     if element_to_remove is not None:
         userdb: dict[tuple[Any, ...], TrackballSpinnerDB] = TrackballSpinnerDB.getDb(True)
         userdb_new: list[dict[str, Any]] = []

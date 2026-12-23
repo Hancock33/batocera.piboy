@@ -363,7 +363,7 @@ class Daemon:
         assert device.device_node is not None
 
         # If udev reports the same path again, remove the old loop and then
-        # stop it. Stopping the loop will try will close the device. Removing
+        # stop it. Stopping the loop will close the device. Removing
         # the old loop from the dict ensures that a new loop can be added when
         # __add_udev_device is called below.
         if (loop := self.device_loops.pop(device.device_node, None)) is not None:
@@ -735,7 +735,7 @@ class Daemon:
 
         self.running = True
 
-        # permanent : write a pid so that new configuration can apply
+        # permanent: write a pid so that new configuration can apply
         if self.permanent:
             PID_FILE.write_text(str(os.getpid()))
 

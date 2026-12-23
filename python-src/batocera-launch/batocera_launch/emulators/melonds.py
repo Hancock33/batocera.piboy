@@ -75,7 +75,7 @@ class MelonDS(Emulator):
         }
 
     async def configure_windows(self) -> None:
-        # windows position is handled by coordinates by the application (xorg) or the window manager (wayland)
+        # window position is handled by coordinates by the application (xorg) or the window manager (wayland)
         screens = await self.screens
 
         await configure_windows('melonds', find_screen(screens, 'primary'), find_screen(screens, 'secondary'))

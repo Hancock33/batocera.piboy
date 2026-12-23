@@ -22,7 +22,7 @@ log="/userdata/system/logs/steam.log"
 steam_file="/userdata/roms/steam/Steam.steam"
 steam_png="/userdata/roms/flatpak/images/Valve Corporation.png"
 
-# Array to catch blacklisted apps in lowercase, regex according https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#index-_005b_005b
+# Array to catch blacklisted apps in lowercase, regex according to https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#index-_005b_005b
 blacklisted_apps=("runtime" "proton" "redistributables" "dedicated" "workshop"
                   "sdk$" "big.?picture" "desktop.?mode" "^steam[[:alnum:] -._]{0,8}$" "^source[[:alnum:] -._]{0,8}")
 

@@ -15,7 +15,7 @@ DMDFORMAT=$(batocera-settings-get dmd.format)
 test "${DMDFORMAT}" = "hd" && DMDOPT="--hd"
 
 # custom
-# same name : we accept same name + .png/.gif
+# same name: we accept same name + .png/.gif
 ROMBASE=$(basename "${GPATH}" | sed -e s+"\.[^\.]*$"++)
 FOUNDCUS=
 for EXT in gif png
@@ -27,7 +27,7 @@ do
     fi
 done
 
-# minimised name : we accept : minimised name + .png/.gif and minimised name + _ + numbers + .gif/.png
+# minimised name: we accept: minimised name + .png/.gif and minimised name + _ + numbers + .gif/.png
 ROMMIN=$(echo "${ROMBASE}" | sed -e s+"([^)]*)"+""+g -e s+"[^A-Za-z0-9]"+""+g | tr A-Z a-z) # lowercase and remove any but a-z and 0-9, remove things in parenthesis
 
 if test "${ROMBASE}" = "${ROMMIN}"

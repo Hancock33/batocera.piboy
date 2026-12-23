@@ -9,7 +9,7 @@ FIRMWARE_RADXA_RKWIFIBT_SITE = $(call github,JeffyCN,mirrors,$(FIRMWARE_RADXA_RK
 FIRMWARE_RADXA_RKWIFIBT_LICENSE = PROPRIETARY
 
 # - rtl8821cs firmware is installed -- these were provided as part of the Indiedroid Nova BSP
-# - rtk_hciattach is patched to be compatible from the above firmware and then built and installed.
+# - rtk_hciattach is patched to be compatible with the above firmware and then built and installed.
 # - bt_load_rtk_firmware is a script that:
 #   1. powercycles the bluetooth adapter
 #   2. runs the userspace rtk_hciattach utility

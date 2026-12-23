@@ -14,7 +14,7 @@ endef
 DB9_GPIO_RPI_POST_EXTRACT_HOOKS += DB9_GPIO_RPI_FIX_EXTRACT
 
 ifneq ($(BR2_cortex_a7)$(BR2_cortex_a53),)
-# Needed because can't pass cflags to cc
+# Needed because we can't pass cflags to cc
 define DB9_GPIO_RPI_RPI2_HOOK
 	$(SED) "s/#define BCM2708_PERI_BASE 0x20000000/#define BCM2708_PERI_BASE 0x3F000000/g" $(@D)/db9_gpio_rpi.c
 endef

@@ -56,7 +56,7 @@ if has_ff:
     uinput_args["max_effects"] = input.ff_effects_count
 target = evdev.UInput(name="virtual wheel", events=events, **uinput_args)
 print(target.device.path)
-sys.stdout.close() # to not block processes that tries to read the stdout
+sys.stdout.close() # to not block processes that try to read the stdout
 
 # virtual effect id -> physical effect id
 effects = {}

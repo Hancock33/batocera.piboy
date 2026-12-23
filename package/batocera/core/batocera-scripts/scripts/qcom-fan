@@ -7,7 +7,7 @@ In order to configure your own temperature/fan mapping
 edit a file /userdata/system/configs/fan.conf with:
 
 # temperatures are in Celsius
-# fan_speed are from 0-100 percent of max speed
+# fan_speed is from 0-100 percent of max speed
 # syntax is: temp_threshold=fan_speed
 # default is:
 # 20=0

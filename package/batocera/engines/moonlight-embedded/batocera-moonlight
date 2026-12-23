@@ -51,7 +51,7 @@ scrape () {
   # Make sure the $IMGPATH exists
   [ ! -d $IMGPATH ] && mkdir -p $IMGPATH
 
-  # This is what we were waiting for : generate the gamelist.xml
+  # This is what we were waiting for: generate the gamelist.xml
   echo '<?xml version="1.0"?>' > $GAMELIST
   echo '<gameList>' >> $GAMELIST
 

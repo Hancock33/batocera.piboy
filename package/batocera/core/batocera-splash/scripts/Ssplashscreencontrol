@@ -61,7 +61,7 @@ SPLASH_OUTPUT=$(/usr/bin/batocera-settings-get-master splash.screen.output)
 
 case $1 in
     start)
-        # Is service is active?
+        # Is service active?
         if [ -f "/var/run/user-splash-image.pid" ]; then
             picture=1
         elif [ -f "/var/run/user-splash.pid" ]; then

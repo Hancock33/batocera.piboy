@@ -80,7 +80,7 @@ _RETROARCH_INFO_DIR: Final = _RETROARCH_SHARE_DIR / 'info'
 # RetroArch reads commands such as LOAD_STATE_SLOT from it while it runs, see batocera-savestate
 RETROARCH_COMMANDS: Final = Path('/var/run/retroarch-commands')
 
-# Warning the values in the array must be exactly at the same index than
+# Warning the values in the array must be exactly at the same index as
 # https://github.com/libretro/RetroArch/blob/master/gfx/video_driver.c#L188
 _RATIOS: Final = [
     '4/3',
@@ -300,7 +300,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         config_file = self.config.get_str('configfile')
 
         if config_file is None:
-            # Use the batocera config file if no user defined file
+            # Use the batocera config file if no user-defined file
             config_file = str(self.custom_config_path)
 
             custom_config = self.get_custom_config()
@@ -313,7 +313,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             self.set_guns_config(custom_config, core_options)
             self.set_trackballspinners_config(custom_config, core_options)
 
-            # write core_options a bit late while guns configs can modify it
+            # write core_options a bit late as guns configs can modify it
             core_options.write()
 
             try:
@@ -323,14 +323,14 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                 self.write_bezel_config(custom_config, shader_bezel, None)
                 _logger.error('Error with bezel %s: %s', self.bezel, e, exc_info=e, stack_info=True)
 
-            # allow the user to configure directly retroarch.cfg via batocera.conf
+            # allow the user to directly configure retroarch.cfg via batocera.conf
             # with lines like `snes.retroarch.menu_driver=rgui`
             for key, value in self.config.items(starts_with='retroarch.'):
                 custom_config.set(key, value)
 
             custom_config.write()
 
-            # duplicate config to mapping files while ra now split in 2 parts
+            # duplicate config to mapping files as ra is now split into 2 parts
             remap_config_dir = self.config_dir / 'config' / 'remaps' / 'common'
             remap_config_dir.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(self.custom_config_path, remap_config_dir / 'common.rmp')
@@ -392,8 +392,8 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         if (state_slot := self.config.get_str('state_slot')) and not self.config.get(
             'state_filename', '.auto'
         ).endswith('.auto'):
-            # if the file ends by .auto, this is the auto loading, else it is the states
-            # retroarch need the file be named with .entry at the end to load the state
+            # if the file ends with .auto, this is the auto loading, else it is the states
+            # retroarch needs the file to be named with .entry at the end to load the state
             # a link would work, but on fat32, we need to copy
             args.extend(['-e', state_slot])
 
@@ -414,7 +414,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         else:
             set_manually = False
             gl_info = await get_gl_info()
-            # glvendor check first, to avoid a 2nd testing on intel boards
+            # glvendor check first, to avoid a 2nd test on intel boards
             # slang-only shaders (mega bezel) need glcore; intel on wayland skips glxinfo so has no version
             slang_only = game_shader is not None and _slang_only_shader(game_shader)
             if (gl_info.version >= 3.1 and (gl_info.vendor in {'nvidia', 'amd'} or slang_only)) or (
@@ -497,13 +497,13 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             # Take a screenshot of the savestate
             custom_config.set('savestate_thumbnail_enable', True)
 
-            # Allow any RetroPad to control the menu (Only the player 1)
+            # Allow any RetroPad to control the menu (only player 1)
             custom_config.set('all_users_control_menu', False)
 
             # Show badges in Retroarch cheevos list
             custom_config.set('cheevos_badges_enable', True)
 
-            # Disable builtin image viewer (done in ES, and prevents from loading pico-8 .png carts)
+            # Disable builtin image viewer (done in ES, and prevents loading pico-8 .png carts)
             custom_config.set('builtin_imageviewer_enable', False)
 
             # Set fps counter interval (in frames)
@@ -659,7 +659,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                     )
 
         if not self.lr_core.map_lightguns:
-            # dont touch to it when there are connected lightguns
+            # don't touch it when there are connected lightguns
             custom_config.set(
                 f'input_player{controller.player_number}_mouse_index', self.lr_core.get_mouse_index(controller)
             )
@@ -698,7 +698,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
 
         self.lr_core.set_core_options(core_options)
 
-        # Custom : Allow the user to configure directly retroarchcore.cfg via batocera.conf via lines like : snes.retroarchcore.opt=val
+        # Custom: Allow the user to directly configure retroarchcore.cfg via batocera.conf via lines like: snes.retroarchcore.opt=val
         for user_config, value in self.config.items(starts_with='retroarchcore.'):
             core_options.set(user_config, value)
 
@@ -707,7 +707,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
     async def set_config(self, custom_config: LibretroConfig, gfx_backend: str, shader_bezel: bool, /) -> None:
         # Basic configuration
 
-        # not aligned behaviour on other emus
+        # behaviour not aligned with other emus
         custom_config.set('quit_press_twice', False)
 
         # this option messes everything up on Batocera if ever clicked
@@ -716,7 +716,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         # hide popup when starting a game
         custom_config.set('menu_show_load_content_animation', False)
 
-        # Set the correct value to match ES confirm /cancel inputs
+        # Set the correct value to match ES confirm/cancel inputs
         custom_config.set('menu_swap_ok_cancel_buttons', not self.es_settings.get_bool('InvertButtons'))
 
         custom_config.set('video_viewport_bias_x', '0.500000')
@@ -768,7 +768,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         custom_config.set('video_fullscreen_x', self.resolution.width)
         custom_config.set('video_fullscreen_y', self.resolution.height)
 
-        # don't use anymore this value while it doesn't allow the shaders to work
+        # don't use this value any more as it doesn't allow the shaders to work
         custom_config.set('video_black_frame_insertion', False)
         # required at least on x86 x86_64 otherwise, the game is paused at launch
         custom_config.set('pause_nonactive', False)
@@ -778,7 +778,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
 
         custom_config.set('cache_directory', cache_dir)
 
-        # require for core informations
+        # required for core information
         custom_config.set('libretro_directory', '/usr/lib/libretro')
         custom_config.set('libretro_info_path', '/usr/share/libretro/info')
 
@@ -797,7 +797,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         custom_config.set('input_driver', 'udev')  # driver for mouse/keyboard. udev required for guns.
         custom_config.set('input_max_users', 16)  # Allow up to 16 players
 
-        # Default devices choices: reset every player, otherwise ports 3+ keep the
+        # Default device choices: reset every player, otherwise ports 3+ keep the
         # device type left by the previously launched core (e.g. a SNES multitap),
         # which cores such as yabasanshiro then ignore entirely.
         for player_number in range(1, 17):
@@ -965,7 +965,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
 
         # Netplay management
         if (netplay_mode := self.config.get('netplay.mode')) in {'host', 'client', 'spectator'}:
-            # Security : hardcore mode disables save states, which would kill netplay
+            # Security: hardcore mode disables save states, which would kill netplay
             custom_config.set('cheevos_hardcore_mode_enable', False)
             custom_config.set_from_config('netplay_ip_port', 'netplay.port')
             custom_config.set_from_config('netplay_input_latency_frames_min', 'netplay.frames')
@@ -1014,7 +1014,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         # rumble (to reduce force feedback on devices like RG552)
         custom_config.set_from_config('input_rumble_gain', 'rumble_gain')
 
-        # force the assets directory while it was wrong in some beta versions
+        # force the assets directory as it was wrong in some beta versions
         custom_config.set('assets_directory', '/usr/share/libretro/assets')
 
         # Adaptation for small resolution (GPICase)
@@ -1042,7 +1042,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
 
     def set_guns_config(self, custom_config: LibretroConfig, core_options: LibretroConfig, /) -> None:
         if self.config.use_guns:
-            # clear premapping for each player gun to make new one. Useful for libretro-mame and flycast-dreamcast
+            # clear premapping for each player gun to make a new one. Useful for libretro-mame and flycast-dreamcast
             for gun_index in range(1, len(self.guns) + 1):
                 for type in ['btn', 'mbtn']:
                     for gun_key in [
@@ -1069,7 +1069,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                 gun_custom_config: CoreGunMappingDict = {**gun_mapping}
                 gun_core_options: dict[str, str] = {}
 
-                # overwrite configuration by gungames.xml
+                # overwrite configuration with gungames.xml
                 if 'gameDependant' in gun_custom_config:
                     for game_dependant in gun_custom_config['gameDependant']:
                         if (
@@ -1168,8 +1168,8 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         # if all steps are passed, enable them
         custom_config.set('input_overlay_hide_in_menu', False)
 
-        # bezel are disabled
-        # default values in case something wrong append
+        # bezels are disabled
+        # default values in case something goes wrong
         custom_config.set('input_overlay_enable', False)
         custom_config.set('video_message_pos_x', 0.05)
         custom_config.set('video_message_pos_y', 0.05)
@@ -1192,7 +1192,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             inner, outer = gun_border_dimensions
             border = (width * (inner + outer)) // 100
 
-            # could be better to compute the ratio while on ra it is forced to 4/3...
+            # could be better to compute the ratio as on ra it is forced to 4/3...
             top = border
             left = border
             bottom = border
@@ -1250,7 +1250,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
         if viewport_used:
             if self.resolution.width != info_width or self.resolution.height != info_height:
                 if game_ratio < 1.6 and gun_border_dimensions is None:
-                    # let's use bezels only for 16:10, 5:3, 16:9 and wider aspect ratios ; don't skip if gun borders are needed
+                    # let's use bezels only for 16:10, 5:3, 16:9 and wider aspect ratios; don't skip if gun borders are needed
                     return
 
                 bezel_need_adaptation = True
@@ -1262,9 +1262,9 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                 custom_config.set('aspect_ratio_index', aspect_ratio_index)
                 custom_config.set('video_aspect_ratio_auto', False)
         else:
-            # when there is no information about width and height in the .info, assume that the tv is HD 16/9 and infos are core provided
+            # when there is no information about width and height in the .info, assume that the tv is HD 16/9 and info is core-provided
             if game_ratio < 1.6 and gun_border_dimensions is None:
-                # let's use bezels only for 16:10, 5:3, 16:9 and wider aspect ratios ; don't skip if gun borders are needed
+                # let's use bezels only for 16:10, 5:3, 16:9 and wider aspect ratios; don't skip if gun borders are needed
                 return
 
             # No info on the bezel, let's get the bezel image width and height and apply the
@@ -1279,7 +1279,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                 info_right = int(info_width * 241 / 1920)
                 bezel_need_adaptation = True
             except Exception:
-                pass  # outch, no ratio will be applied.
+                pass  # ouch, no ratio will be applied.
             if (
                 info_width is not None
                 and info_height is not None
@@ -1405,7 +1405,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                     _logger.debug('Failed to create the adapted image: %s', e)
                     return
 
-            overlay_png_file = output_png_file  # replace by the new file (recreated or cached in /tmp)
+            overlay_png_file = output_png_file  # replace with the new file (recreated or cached in /tmp)
         else:
             if (
                 viewport_used

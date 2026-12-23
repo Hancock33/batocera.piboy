@@ -642,7 +642,7 @@ def generate_controllers_config(
         # Default SDL handler
         else:
             _logger.debug('*** Using default SDL3 configuration ***')
-            # workaround controllers with commas in their name - like Nintendo
+            # work around controllers with commas in their name - like Nintendo
             ctrlname = pad.real_name.replace(',', '.')
             count = sdl_counts[ctrlname] = sdl_counts.get(ctrlname, 0) + 1
 

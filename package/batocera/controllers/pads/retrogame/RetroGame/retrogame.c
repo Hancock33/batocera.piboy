@@ -125,7 +125,7 @@ struct {
 
 	// MAME must be configured with 'z' & 'x' as buttons 1 & 2 -
 	// this was required for the accompanying 'menu' utility to
-	// work (catching crtl/alt w/ncurses gets totally NASTY).
+	// work (catching ctrl/alt w/ncurses gets totally NASTY).
 	// Credit/start are likewise moved to 'r' & 'q,' reason being
 	// to play nicer with certain emulators not liking numbers.
 	// GPIO options are 'maxed out' with PiTFT + above table.
@@ -189,7 +189,7 @@ int pinConfig(int pin, char *attr, char *value) {
 
 // Un-export any Sysfs pins used; don't leave filesystem cruft.  Also
 // restores any GND pins to inputs.  Write errors are ignored as pins
-// may be in a partially-initialized state.
+// may be in a partially-initialised state.
 void cleanup() {
 	char buf[50];
 	int  fd, i;
@@ -338,7 +338,7 @@ int main(int argc, char *argv[]) {
 	if((fd = open("/dev/mem", O_RDWR | O_SYNC)) < 0)
 		err("Can't open /dev/mem");
 	gpio = mmap(            // Memory-mapped I/O
-	  NULL,                 // Any adddress will do
+	  NULL,                 // Any address will do
 	  BLOCK_SIZE,           // Mapped block length
 	  PROT_READ|PROT_WRITE, // Enable read+write
 	  MAP_SHARED,           // Shared with other processes
@@ -440,7 +440,7 @@ int main(int argc, char *argv[]) {
 		err("Can't open /dev/input/event0");
 #endif
 
-	// Initialize input event structures
+	// Initialise input event structures
 	memset(&keyEv, 0, sizeof(keyEv));
 	keyEv.type  = EV_KEY;
 	memset(&synEv, 0, sizeof(synEv));

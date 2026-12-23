@@ -23,7 +23,7 @@
 # %B  space-separated list of basenames
 # %c  count of selected items
 # %d  (first) base directory
-# %D  space-separated list of base directory of each selected items
+# %D  space-separated list of base directory of each selected item
 # %f  (first) file name
 # %F  space-separated list of selected files
 # %h  hostname of the (first) URI
@@ -67,7 +67,7 @@ Delete_Unused_Prefixes() {
   done < <(find "$1" -maxdepth 1 -printf '%P\n')
 
   # List of WinePrefixes with ./<runner>/<wineprefix>.wine from roms and from system will be compared
-  # max- and mindepth 2 and print path, avoid  list our dir default-prefix, use: ! -path \*wsquashfs\* to avoid wsquashfs
+  # max- and mindepth 2 and print path, avoid listing our default-prefix dir, use: ! -path \*wsquashfs\* to avoid wsquashfs
   cd /userdata/system/wine-bottles/windows || exit 1
   readarray -t WR_SYS < <(find . -mindepth 2 -maxdepth 2 ! -name default-settings ! -name default-prefix -printf '%p\n')
 
@@ -131,11 +131,11 @@ Squash_Game() {
 
 #### MAIN ####
 
-#@DEVs please always check provided arguments for ex. count them
+#@DEVs please always check provided arguments e.g. count them
 # avoid further usage of %w or %x
 
 # set fonts and type, by yad --font dialog
-# yad --text-info --fontname="FAMILY STYLE SIZE" is better as using --text <span>-tag
+# yad --text-info --fontname="FAMILY STYLE SIZE" is better than using --text <span>-tag
 CONF_FILE=/userdata/system/.config/pcmanfm/toolbox.conf
 CONF_KEY=$(basename $0).font
 CONF_VALS=3
@@ -155,12 +155,12 @@ WR_BATO_DEFAULT=$(batocera-settings-get windows.wine-runner || echo wine-custom)
 
 case ${1} in
   --del-unused-prefix)
-    #use %d for basedir und %b for basename
+    #use %d for basedir and %b for basename
     [[ ${#@} -eq 3 ]] && bd="${2/$3}" && [[ -d "$bd" ]] || exit 1
     Delete_Unused_Prefixes "$bd"
   ;;
   --autorun-from-file)
-    #use %d for basedir und %b for basename (gamename); assume games have to be in roms/windows dir
+    #use %d for basedir and %b for basename (gamename); assume games have to be in roms/windows dir
     [[ ${#@} -eq 3 ]] || exit 1
     Autorun_From_File "$2" "$3"
   ;;

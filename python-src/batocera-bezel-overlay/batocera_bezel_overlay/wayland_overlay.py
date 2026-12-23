@@ -72,7 +72,7 @@ def _primary_monitor() -> Gdk.Monitor | None:
 
 
 class WaylandOverlay(Overlay):
-    """Specialized Overlay for Wayland environments using GtkLayerShell."""
+    """Specialised Overlay for Wayland environments using GtkLayerShell."""
 
     __gtype_name__ = 'WaylandOverlay'
 

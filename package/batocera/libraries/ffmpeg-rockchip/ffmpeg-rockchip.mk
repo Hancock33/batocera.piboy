@@ -386,7 +386,7 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --enable-nvenc
 FFMPEG_ROCKCHIP_DEPENDENCIES += nv-codec-headers
 endif
 
-# ffmpeg freetype support require fenv.h which is only
+# ffmpeg freetype support requires fenv.h which is only
 # available/working on glibc.
 # The microblaze variant doesn't provide the needed exceptions
 ifeq ($(BR2_PACKAGE_FREETYPE)$(BR2_TOOLCHAIN_USES_GLIBC)x$(BR2_microblaze),yyx)

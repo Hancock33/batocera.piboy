@@ -170,7 +170,7 @@ class MAMEControllers(MAMEBase):
                         f'P{nplayer}_{target_axis}', sequence=f'MOUSECODE_{mouseid}_{axis}'
                     )
 
-            # if not enough spinner, configure trackballs as spinners
+            # if not enough spinners, configure trackballs as spinners
             if (
                 self.config.use_spinners
                 and nplayer > len(self.spinners)

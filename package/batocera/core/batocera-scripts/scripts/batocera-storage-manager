@@ -159,7 +159,7 @@ send_notification() {
     fi
 }
 
-# Get a drives UUID for exclusion to format requests
+# Get a drive's UUID for exclusion to format requests
 get_unique_id() {
     local dev_path="/dev/$1"; local id="" props=""
     # Only wait for udev to know the device at all; devices without a serial (eMMC boot LUNs) must not retry.

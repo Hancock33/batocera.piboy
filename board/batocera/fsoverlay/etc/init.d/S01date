@@ -5,7 +5,7 @@ then
   exit 0
 fi
 
-# force a date over 1980 because of fat32 (to make rsync to work)
+# force a date over 1980 because of fat32 (to make rsync work)
 CURDATE=$(date +%Y)
 if test "${CURDATE}" -lt 1980
    then

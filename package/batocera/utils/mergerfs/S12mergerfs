@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Define your mergergs pools in /boot/batocera-boot.conf with the syntax:
+# Define your mergerfs pools in /boot/batocera-boot.conf with the syntax:
 #
 # mergerfs=/userdata/roms@/media/BATO_HDD/roms:/media/SDCARD/path/to/roms
 #

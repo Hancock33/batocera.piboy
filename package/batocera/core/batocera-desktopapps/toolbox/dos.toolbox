@@ -89,7 +89,7 @@ case ${1} in
     Autorun_From_Dir "$2"
   ;;
   --autorun-from-file)
-    #use %d for basedir und %b for basename (gamename)
+    #use %d for basedir and %b for basename (gamename)
     [[ ${#@} -eq 3 ]] || exit 1
     Autorun_From_File "$2" "$3"
   ;;

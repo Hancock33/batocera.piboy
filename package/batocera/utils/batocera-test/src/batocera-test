@@ -128,7 +128,7 @@ class BatoceraTest():
             print("taking a screenshot")
             if (screenshot):
                 BatoceraTest.screenshot(resultDir, system)
-                isSuccess = True # yep, we manage to take a screenshot of the game
+                isSuccess = True # yep, we managed to take a screenshot of the game
                 time.sleep(2) # delay to take a screenshot
 
         # stop the game

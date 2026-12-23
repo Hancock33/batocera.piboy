@@ -120,7 +120,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
             ]
         )
 
-        # -verbose also enables debug pop up messages during gameplay
+        # -verbose also enables debug pop-up messages during gameplay
         if self.es_settings.get_str('LogLevel') == 'debug':
             args.extend(['-verbose', '-oslog'])
 
@@ -193,7 +193,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
                     'bgfx',
                     '-bgfx_backend',
                     'auto' if bgfxbackend == 'automatic' else bgfxbackend,
-                    # BGFX shaders effects
+                    # BGFX shader effects
                     '-bgfx_screen_chains',
                     self.config.get('bgfxshaders', 'default'),
                 ]
@@ -241,7 +241,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         if self.config.get_bool('dataplugin'):
             plugins_to_load.append('data')
 
-        if self.config.get_bool('offscreenreload'):  # new offscreenreload for light guns games
+        if self.config.get_bool('offscreenreload'):  # new offscreenreload for light gun games
             plugins_to_load.append('offscreenreload')
 
         if plugins_to_load:
@@ -313,7 +313,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         if not mess_system or not mess_system.name:
             args.append(self.rom.name)
         else:
-            # Alternate system for machines that have different configs (ie computers with different hardware)
+            # Alternate system for machines that have different configs (i.e. computers with different hardware)
             if alt_model := self.config.get('altmodel'):
                 mess_model = alt_model
 
@@ -390,7 +390,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         # Apple II
         if self.system == 'apple2':
             rom_extension = self.rom.suffix.lower()
-            # only add SD/IDE control if provided a hard drive image
+            # only add SD/IDE control if a hard drive image is provided
             if rom_extension in {'.hdv', '.2mg', '.chd', '.iso', '.bin', '.cue'}:
                 args.extend(['-sl7', 'cffa202'])
             if (game_io := self.config.get('gameio', 'none')) != 'none':
@@ -438,7 +438,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
                     bootDisk = f'/userdata/bios/{boot_disk}.chd'
                 args.extend([bootType, bootDisk])
 
-            # Alternate ROM type for systems with multiple media (ie cassette & floppy)
+            # Alternate ROM type for systems with multiple media (i.e. cassette & floppy)
             # Mac will auto change floppy 1 to 2 if a boot disk is enabled
             # Only one drive on FMTMarty
             if self.system != 'macintosh':

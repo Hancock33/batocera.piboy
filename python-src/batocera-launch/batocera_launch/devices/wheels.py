@@ -58,7 +58,7 @@ _NAOMI_MAPPING: Final = {
     'down': 'down',
 }
 
-# partial mapping between real pads buttons and batocera pads
+# partial mapping between real pad buttons and batocera pads
 _SYSTEM_MAPPING: Final = {
     'dreamcast': {
         'lt': 'l2',
@@ -150,7 +150,7 @@ async def configure_wheels(
         return
 
     # search wheels in case use_wheels is enabled for this game
-    # force use_wheels in case es tells it has a wheel
+    # force use_wheels in case es says it has a wheel
     devices = await asyncio.to_thread(get_device_info)
 
     _logger.info('wheels reconfiguration')
@@ -212,7 +212,7 @@ async def configure_wheels(
             wanted_deadzone = 0
             wanted_midzone = 0
 
-            # initialise values with games metadata
+            # initialise values with game metadata
             if 'rotation' in wheel_metadata:
                 wanted_ra = int(wheel_metadata['rotation'])
             if 'deadzone' in wheel_metadata:
@@ -243,7 +243,7 @@ async def configure_wheels(
                 _logger.info('wheel range set to %s through %s', wanted_ra, range_path)
                 ra = wanted_ra
 
-            # no need new device in some cases
+            # no need for a new device in some cases
             if wanted_ra < ra or wanted_deadzone > 0:
                 reconfigure_result = await _reconfigure_angle_rotation(
                     controller, ra, wanted_ra, wanted_deadzone, wanted_midzone
@@ -277,7 +277,7 @@ async def configure_wheels(
             if matches is not None:
                 joysticks[int(matches.group(1))] = pad_device_path
 
-        # find new sdl numeration
+        # find new sdl numbering
         joysticks_by_dev: dict[str, int] = {
             x: current_id for current_id, (_, x) in enumerate(sorted(joysticks.items()))
         }

@@ -6,7 +6,7 @@
 # See the binfmt.d here:
 # https://www.freedesktop.org/software/systemd/man/latest/binfmt.d.html
 #
-# The below code is heavily inspired by the OpenRC implementation here:
+# The code below is heavily inspired by the OpenRC implementation here:
 # https://github.com/OpenRC/openrc/blob/master/sh/binfmt.sh.in
 
 mount_binfmt_misc() {

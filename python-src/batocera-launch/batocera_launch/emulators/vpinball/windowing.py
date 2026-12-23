@@ -47,7 +47,7 @@ def configure_ini(
     # Reasonable constants / default values
     r_screen = 16 / 9
 
-    # which windows to display, and where ?
+    # which windows to display, and where?
     backglass_config = get_backglass_configuration(config, screens)
 
     playfield_screen, backglass_screen = get_playfield_and_backglass_screens(config, screens)
@@ -79,12 +79,12 @@ def get_backglass_configuration(config: SystemConfig, screens: list[ScreenInfo])
 
 
 def get_playfield_and_backglass_screens(config: SystemConfig, screens: list[ScreenInfo]) -> tuple[int, int]:
-    # determine playField and backglass screens numbers
+    # determine playField and backglass screen numbers
     reverse_playfield_and_backglass = False
     if 'vpinball_inverseplayfieldandbackglass' in config:
         reverse_playfield_and_backglass = config.get_bool('vpinball_inverseplayfieldandbackglass')
     else:
-        # auto : if the screen 2 is vertical while the first screen is not, inverse
+        # auto: if screen 2 is vertical while the first screen is not, swap them
         if (
             len(screens) >= 2
             and screens[0].resolution.width > screens[0].resolution.height
@@ -160,7 +160,7 @@ def configure_backglass(
         settings.set('Backglass', 'BackglassHeight', convert_to_pixel(resolution.height, height))
 
 
-# necessary trick because people can plug their 1080p laptop on a 4k TV
+# necessary trick because people can plug their 1080p laptop into a 4k TV
 # (and because VPinballX.ini uses absolute pixel coordinates)
 def convert_to_pixel(total_size: int, percentage: float) -> str:
     return str(int(total_size * float(percentage) * 1e-2))

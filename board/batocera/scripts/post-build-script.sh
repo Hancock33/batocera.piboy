@@ -74,13 +74,13 @@ find "${TARGET_DIR}/usr/share/locale" -empty -type d -delete
 # we don't want default xorg files
 rm -f "${TARGET_DIR}/etc/X11/xorg.conf"
 
-# we want an empty boot directory (grub installation copy some files in the target boot directory)
+# we want an empty boot directory (grub installation copies some files in the target boot directory)
 rm -rf "${TARGET_DIR}/boot/grub"
 
 # reorder the boot scripts for the network boot
-move_initd S02acpid       S05acpid       # acpid requires /var/run, so, requires S03populate
+move_initd S02acpid       S05acpid       # acpid requires /var/run, so it requires S03populate
 move_initd S10udevd       S05udevd       # move to make number spaces
-move_initd S30dbus-daemon S01dbus-daemon # move really before for network (connman prerequisite) and pipewire
+move_initd S30dbus-daemon S01dbus-daemon # move much earlier for the network (connman prerequisite) and pipewire
 move_initd S40network     S07network     # move to make ifaces up sooner, mainly mountable/unmountable before/after share
 
 # connman must start before share; drop the duplicate if S08connman is already there
@@ -99,12 +99,12 @@ then
 fi
 
 # remove kodi default joystick configuration files
-# while as a minimum, the file joystick.Sony.PLAYSTATION(R)3.Controller.xml makes references to PS4 controllers with axes which doesn't exist (making kodi crashing)
-# i prefer to put it here than in packages/kodi while there are already a lot a lot of things
+# because, at a minimum, the file joystick.Sony.PLAYSTATION(R)3.Controller.xml makes references to PS4 controllers with axes which don't exist (making kodi crash)
+# I prefer to put it here rather than in packages/kodi as there are already a lot of things
 rm -f "${TARGET_DIR}/usr/share/kodi/system/keymaps/joystick."*.xml
 
-# tmpfs or sysfs is mounted over theses directories
-# clear these directories is required for the upgrade (otherwise, tar xf fails)
+# tmpfs or sysfs is mounted over these directories
+# clearing these directories is required for the upgrade (otherwise, tar xf fails)
 rm -rf "${TARGET_DIR}/"{var,run,sys,tmp}
 mkdir "${TARGET_DIR}/"{var,run,sys,tmp}
 
@@ -113,7 +113,7 @@ touch "${TARGET_DIR}/run/batocera.shadow"
 ln -sfn "../run/batocera.shadow" "${TARGET_DIR}/etc/shadow"
 
 # fix pixbuf : Unable to load image-loading module: /lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-png.so
-# this fix is to be removed once fixed. i've not found the exact source in buildroot. it prevents to display icons in filemanager and some others
+# this fix is to be removed once fixed. I've not found the exact source in buildroot. It prevents icons being displayed in filemanager and some others
 if test "${BATOCERA_TARGET}" = "X86" || test "${BATOCERA_TARGET}" = "X86_64"
 then
     ln -sfn "/usr/lib/gdk-pixbuf-2.0" "${TARGET_DIR}/lib/gdk-pixbuf-2.0"
@@ -121,7 +121,7 @@ fi
 
 # timezone
 # file generated from the output directory and compared to https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-# because i don't know how to list correctly them
+# because I don't know how to list them correctly
 (cd "${TARGET_DIR}/usr/share/zoneinfo" && find . -type f | grep -vE '/right/|/posix/|\.tab|Factory' | sed 's|^\./||' | sort) > "${TARGET_DIR}/usr/share/batocera/tz"
 
 # alsa lib
@@ -195,10 +195,10 @@ find "${TARGET_DIR}/usr" -type f \( -name ".applied_patches_list" -o -name ".sta
 find "${TARGET_DIR}" -type f \( -name "CHANGELOG*" -o -name "changelog.txt" -o -name "README*" \
     -o -name "LICENSE*" -o -name "license*" -o -name ".files-list*.before" \) -delete
 
-## split target dir in 2 cause of the 4GB image size limit
+## split target dir into 2 because of the 4GB image size limit
 # in initrd, the 2 targets will be mounted as one
 
-# generate the image 2
+# generate image 2
 echo "Generating ${BINARIES_DIR}/rufomaculata..."
 set -o pipefail
 # BATOCERA_RUFOMACULATA_DIRS comes from external.mk; unquoted to split into one argument per directory

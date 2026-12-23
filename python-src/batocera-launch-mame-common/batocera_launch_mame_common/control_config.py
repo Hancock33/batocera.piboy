@@ -424,7 +424,7 @@ class ControlConfig:
         *,
         port_type: str | None = None,
     ) -> None:
-        # Special button input (ie mouse button to gamepad)
+        # Special button input (i.e. mouse button to gamepad)
 
         # Use the custom port type if provided, otherwise default to START1/COIN1 style
         if port_type is None:
@@ -469,7 +469,7 @@ class ControlConfig:
         pedal_key: str | None,
         /,
     ) -> None:
-        # Special button input (ie mouse button to gamepad)
+        # Special button input (i.e. mouse button to gamepad)
         self._add_port_element(
             mapping,
             tag=tag,
@@ -533,7 +533,7 @@ class ControlConfig:
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(
-            # remove ugly empty lines while minicom adds them...
+            # remove ugly empty lines as minidom adds them...
             os.linesep.join([s for s in self.document.toprettyxml().splitlines() if s.strip()]),
             encoding='utf-8',
         )

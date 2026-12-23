@@ -223,7 +223,7 @@ class Flycast(Emulator):
         else:
             config.set('achievements', 'Enabled', 'no')
 
-        # custom : allow the user to configure directly emu.cfg via batocera.conf via lines like : dreamcast.flycast.section.option=value
+        # custom: allow the user to directly configure emu.cfg via batocera.conf via lines like: dreamcast.flycast.section.option=value
         for section_option, user_config_value in self.config.items(starts_with='flycast.'):
             custom_section, _, custom_option = section_option.partition('.')
             if not config.has_section(custom_section):
@@ -248,10 +248,10 @@ class Flycast(Emulator):
                 if not self.vmua2_path.is_file():
                     copyfile(vmu_blank, self.vmua2_path)
 
-        # Here is the trick to make flycast find files :
+        # Here is the trick to make flycast find files:
         # emu.cfg is in $XDG_CONFIG_DIRS or $XDG_CONFIG_HOME.
         # VMU will be in $XDG_DATA_HOME / $FLYCAST_DATADIR because it needs rw access -> /userdata/saves/dreamcast
-        # $FLYCAST_BIOS_PATH is where Flaycast should find the bios files
+        # $FLYCAST_BIOS_PATH is where Flycast should find the bios files
         # controller cfg files are set with an absolute path, so no worry
         return Command(
             ['/usr/bin/flycast', self.rom],

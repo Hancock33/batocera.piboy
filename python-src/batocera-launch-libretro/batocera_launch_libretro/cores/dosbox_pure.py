@@ -65,7 +65,7 @@ class DosboxPure(Core):
             custom_config.set('input_player2_analog_dpad_mode', '3' if controller2 == '3' else '0')
 
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
-        # allow to read a custom dosbox.conf present in the game directory
+        # allow reading a custom dosbox.conf present in the game directory
         core_options.set('dosbox_pure_conf', 'inside')
 
         # CPU Type

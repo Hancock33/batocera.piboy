@@ -284,7 +284,7 @@ def get_keys_dict(keys: KeysMapping) -> KeysDict:
 
     for action, key_code_names in keys.items():
         if isinstance(key_code_names, str):
-            # string are key if starting by KEY_ else commands (maybe not the best choice, but simple)
+            # strings are keys if starting with KEY_ else commands (maybe not the best choice, but simple)
             if key_code_names.startswith('KEY_'):
                 if key_code_names in ecodes.ecodes:
                     res[action] = ecodes.ecodes[key_code_names]

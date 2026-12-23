@@ -67,7 +67,7 @@ class MAMEBezels(MAMEBase):
         # let's generate the zip file
         tmp_zip_dir.mkdir(parents=True)
 
-        # bezels infos
+        # bezel info
         if bezel_set is None:
             if gun_border_dimensions is not None:
                 bezel_files = None
@@ -122,7 +122,7 @@ class MAMEBezels(MAMEBase):
                 image_width, image_height = get_image_size(bezel_files.png)
                 rotate = await get_machine_rotation(self.rom.stem, tmp_zip_dir)
 
-                # assumes that all bezels are setup for 4:3H or 3:4V aspects
+                # assumes that all bezels are set up for 4:3H or 3:4V aspects
                 if rotate == 270 or rotate == 90:
                     bz_width = int(image_height * (3 / 4))
                 else:
@@ -184,7 +184,7 @@ class MAMEBezels(MAMEBase):
                 alphatat = tattoo.split()[-1]
                 corner = self.config.get_str('bezel.tattoo_corner', 'NW')
                 if corner.upper() == 'NE':
-                    back.paste(tattoo, (image_width - tatwidth, 20), alphatat)  # 20 pixels vertical margins (on 1080p)
+                    back.paste(tattoo, (image_width - tatwidth, 20), alphatat)  # 20-pixel vertical margins (on 1080p)
                 elif corner.upper() == 'SE':
                     back.paste(tattoo, (image_width - tatwidth, image_height - tatheight - 20), alphatat)
                 elif corner.upper() == 'SW':

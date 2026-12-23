@@ -543,7 +543,7 @@ class cubexxled(object):
 
     def turn_off(self):
         self.current_color = "000000"
-        # Turn off by writing custom colour mode (1) with 0 brightness/colors
+        # Turn off by writing custom colour mode (1) with 0 brightness/colours
         self._write_hardware(1, 0, 0, 0, 0)
         # Power down the MCU
         try:
@@ -832,7 +832,7 @@ class dual_multiled(object):
     def chroma_effect(self):
         b_conf = batoconf_brightness()
 
-        # Cycle all segments in unison through the spectrum (Chroma / Color Cycle) [3]
+        # Cycle all segments in unison through the spectrum (Chroma / Colour Cycle) [3]
         for i in range(0, CHROMA_STEP):
             if check_interrupt("chroma"):
                 break

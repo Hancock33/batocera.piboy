@@ -3,7 +3,7 @@
 ## Symbol Matrix
 ## According: https://wiki.batocera.org/launch_a_script
 ## b    = user set some boot scripts
-## u{n} = a userservices is active, n shows number of activated services
+## u{n} = a userservice is active, n shows number of activated services
 ## g    = ES user scripts found in $HOME/configs/emulationstations/scripts
 ## c2   = custom_service and custom.sh found
 ## cu1  = indicating custom_service is active

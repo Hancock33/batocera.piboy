@@ -10,7 +10,7 @@ SINDEN_GUNS_SITE = https://www.sindenlightgun.com/software
 SINDEN_GUNS_LICENSE = PROPRIETARY
 SINDEN_GUNS_DEPENDENCIES = mono-bin sinden-guns-libs
 
-# always take the x86 binary, while this is the only one working, bundles required for others
+# always take the x86 binary, as this is the only one working, bundles required for others
 SINDEN_GUNS_ARCHIVE_DIR_PLAYER1 = SindenLightgunSoftwareReleaseV$(SINDEN_GUNS_VERSION)/SindenLightgunLinuxSoftwareV$(SINDEN_GUNS_VERSION)/X86/64bit/Lightgun/Player1
 
 define SINDEN_GUNS_EXTRACT_CMDS

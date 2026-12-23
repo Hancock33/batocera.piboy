@@ -760,7 +760,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
                 'SPU Decoder': self.config.get('rpcs3_spudecoder', 'Recompiler (LLVM)'),
                 # Set the SPU XFloat Accuracy based on config
                 'SPU XFloat Accuracy': self.config.get('rpcs3_spuxfloataccuracy', 'Approximate'),
-                # Force to True for now to account for updates where exiting config file present. (True results in less stutter when a SPU module is in cache)
+                # Force to True for now to account for updates where an existing config file is present. (True results in less stutter when an SPU module is in cache)
                 'SPU Cache': True,
                 # Preferred SPU Threads
                 'Preferred SPU Threads': self.config.get_int('rpcs3_sputhreads', 0),
@@ -792,7 +792,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
                 # Stretch to display area
                 'Stretch To Display Area': self.config.get_bool('rpcs3_stretchdisplay'),
                 # Frame Limit
-                # Frame limit checks for specific values("Auto", "Off", "30", "50", "60", "120", "Display", "PS3 Native", "Infinite")
+                # Frame limit checks for specific values ("Auto", "Off", "30", "50", "60", "120", "Display", "PS3 Native", "Infinite")
                 # Second Frame Limit can be any float/integer. 0 = disabled.
                 'Frame limit': frame_limit,
                 'Second Frame Limit': second_frame_limit,

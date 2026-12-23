@@ -62,7 +62,7 @@ fi
 
 ACTION=$1
 PKG=$2
-do_clean #Delete db.lck file if it's NOT in usage
+do_clean #Delete db.lck file if it's NOT in use
 
 #Started from Terminal/SSH or from Emulationstation?
 [ -t 1 ] && TERMINAL=1 || TERMINAL=0
@@ -101,7 +101,7 @@ case "${ACTION}" in
 			# Install package directly (without Sync)
 			pacman --noconfirm -S "${PKG}" --overwrite 'userdata/*' 2>&1 >/dev/null &
 			PID=$!; RET=$?
-			# Loop with a indicator for working state
+			# Loop with an indicator for working state
 			do_bepatient
 
 		else

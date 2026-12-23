@@ -326,7 +326,7 @@ async def parallel(*managers: AbstractAsyncContextManager[Any]) -> AsyncGenerato
                     # of the context managers.
                     stack.push_async_exit(manager)
 
-        # If any of the context managers fails to enters, the following line
+        # If any of the context managers fails to enter, the following line
         # never executes
         yield tuple(results)
 

@@ -206,7 +206,7 @@ class Moonlight(Emulator):
 
         staging_dir.mkdir(parents=True, exist_ok=True)
 
-        # If user made config file exists, copy to staging directory for use
+        # If a user-made config file exists, copy to staging directory for use
         if config_file.exists():
             shutil.copy(config_file, staging_config)
             return

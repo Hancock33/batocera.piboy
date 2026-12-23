@@ -90,7 +90,7 @@ class Gun:
         guns: GunList = []
         context = pyudev.Context()
 
-        # guns are mouses, just filter on them
+        # guns are mice, just filter on them
         mouses = {
             int(match.group(1)): mouse
             for mouse in context.list_devices(subsystem='input')
@@ -131,7 +131,7 @@ class Gun:
             gun = Gun(
                 node=cast('str', mouse.device_node),
                 # retroarch uses mouse indexes into configuration files using ID_INPUT_MOUSE
-                # (TOUCHPAD are listed after mouses)
+                # (TOUCHPAD are listed after mice)
                 mouse_index=mouse_index,
                 needs_cross=mouse.properties.get('ID_INPUT_GUN_NEED_CROSS') == '1',
                 needs_borders=mouse.properties.get('ID_INPUT_GUN_NEED_BORDERS') == '1',
@@ -149,7 +149,7 @@ class Gun:
         for gun_index, gun in enumerate(sorted(guns, key=lambda gun: gun.syspath)):
             guns_sorted.append(gun)
             _logger.info('found gun %s at %s with id_mouse=%s (%s)', gun_index, gun.node, gun.mouse_index, gun.name)
-        # sort guns by options if exists
+        # sort guns by options if they exist
         if guns_sorted and system_config is not None:
             # Desired order from system_config (lightgun1 -> lightgun8)
             priority = {
@@ -164,7 +164,7 @@ class Gun:
 
 
 def guns_need_crosses(guns: Guns, /) -> bool:
-    # no gun, enable the cross for joysticks, mouses...
+    # no gun, enable the cross for joysticks, mice...
     if not guns:
         return True
 

@@ -426,7 +426,7 @@ class HypseusSinge(Emulator):
         if self.config.use_guns and self.guns and self.config.get_bool('singe_crosshair', True):
             args.append('-nocrosshair')
 
-        # Enable SDL_TEXTUREACCESS_STREAMING, can aid SBC's with SDL2 => 2.0.16
+        # Enable SDL_TEXTUREACCESS_STREAMING, can aid SBCs with SDL2 => 2.0.16
         if self.config.get_bool('hypseus_texturestream'):
             args.append('-texturestream')
 

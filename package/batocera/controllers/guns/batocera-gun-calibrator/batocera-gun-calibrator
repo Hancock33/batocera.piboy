@@ -64,7 +64,7 @@ for x in range(ecodes.KEY_MAX):
             ecodes.BTN_STYLUS2,
             ecodes.BTN_TOOL_DOUBLETAP,
             ecodes.BTN_TOOL_TRIPLETAP,
-            ecodes.BTN_TOOL_QUADTAP]: # avoid some buttons causing issues to libinput
+            ecodes.BTN_TOOL_QUADTAP]: # avoid some buttons causing issues with libinput
         evkeys.append(x)
 
 target = evdev.UInput(name=input.name+" calibrated", events={
@@ -118,8 +118,8 @@ def saveCalibration(devpath, key, pCenter, pInputWindow):
 def readCalibration(devpath, key, pCenter, pInputWindow):
     try:
         path = None
-        # prefer the on configured for the given input
-        # otherwise prefer the system one (common in case you've several same devices)
+        # prefer the one configured for the given input
+        # otherwise prefer the system one (common in case you have several identical devices)
         pathLast   = '/var/run/gun-calibrator.conf.{}'.format(os.path.basename(devpath))
         pathSystem = '/userdata/system/configs/gun-calibrator/{}.conf'.format(key)
         if os.path.exists(pathLast):
@@ -143,10 +143,10 @@ def readCalibration(devpath, key, pCenter, pInputWindow):
 pCenter, pInputWindow = readCalibration(devpath, inputkey, pCenter, pInputWindow)
 
 def calibrationFailed(val):
-    if (val[0] == 1 and val[1] == 1023) or (val[0] == 0 and val[1] == 0): # generally, what we get meaning nothing : no point detected
+    if (val[0] == 1 and val[1] == 1023) or (val[0] == 0 and val[1] == 0): # generally, what we get means nothing: no point detected
         print("Calibration failed")
         return True
-    # should we care about other points if too distant from the first one ?
+    # should we care about other points if too distant from the first one?
     print("calibration with x={}, y={}".format(val[0], val[1]))
     return False
 

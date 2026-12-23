@@ -69,7 +69,7 @@ def _escape_value(value: StrPath, /, *, include_colons: bool = False) -> str:
 async def mount_overlayfs(read_only_dir: Path, writable_dir: Path, /, *, required: bool = True) -> AsyncGenerator[Path]:
     """
     The Linux kernel's overlay file system (overlayfs) creates a virtual file
-    system mount point based on a "stack" of two or more of underlying directory
+    system mount point based on a "stack" of two or more underlying directory
     trees where the lower directories get occluded (or overridden by)
     directories higher up the stack.
 

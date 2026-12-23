@@ -25,7 +25,7 @@ V_CPUNB=$(grep -E $'^processor\t:' /proc/cpuinfo | wc -l)
 V_CPUMAXNB=$(ls /sys/devices/system/cpu | grep -E '^cpu[0-9]*$' | wc -l)
 V_CPUMODEL1=$(grep -E $'^model name\t:' /proc/cpuinfo | head -1 | sed -e s+'^model name\t: '++)
 V_SYSTEM=$(uname -rs)
-# min freq : minimum freq among the max cpus ; consider only online cpus
+# min freq: minimum freq among the max cpus; consider only online cpus
 V_CPUMINFREQ=$(for CPU in /sys/devices/system/cpu/cpu*; do getCpu "${CPU}"; done | sort -n  | head -1)
 V_CPUMAXFREQ=$(for CPU in /sys/devices/system/cpu/cpu*; do getCpu "${CPU}"; done | sort -rn | head -1)
 let V_CPUMINFREQ=${V_CPUMINFREQ}/1000
@@ -96,7 +96,7 @@ fi
 
 if test -z "${V_BOARD_MODEL}"
 then
-    # give an other chance with dmi
+    # give another chance with dmi
     V_BOARD_MODEL=$(cat /sys/devices/virtual/dmi/id/board_name 2>/dev/null | tr -d '\0' | sed -e s+"[^A-Za-z0-9]"+"_"+g)
 fi
 # 3rd time lucky
@@ -213,7 +213,7 @@ then
     echo "Battery: ${BATT}%"
 fi
 
-#Piboy Votlage shows estimated open circuit battery votlage
+#Piboy Voltage shows estimated open circuit battery voltage
 BATTV=$(cat /sys/kernel/xpi_gamecon/battery 2>/dev/null)
 let BATTV=BATTV
 if test -n "${BATTV}"
@@ -231,7 +231,7 @@ fi
 # PAD Battery
 for PADBAT in /sys/class/power_supply/*/device/uevent
 do
-    if test -e "${PADBAT}" # when nothing is found, the expression is return
+    if test -e "${PADBAT}" # when nothing is found, the expression is returned
     then
 	# HID devices only
 	PADNAME=$(sed -nE 's/^HID_NAME=(.+)/\1/p' "${PADBAT}")

@@ -56,7 +56,7 @@ def _floppies_from_rom(rom: Path, /) -> list[Path]:
     fileprefix = rom.stem[:-1]  # path without the number
     floppies: list[Path] = []
 
-    # special case for 0 while numbering can start at 1
+    # special case for 0 as numbering can start at 1
     zero_file = rom.with_name(f'{fileprefix}0{rom.suffix}')
     if zero_file.is_file():
         floppies.append(zero_file)

@@ -258,7 +258,7 @@ class Pcsx2x6(Emulator):
                     'The emulator will likely crash with SIGILL (illegal instruction).'
                 )
 
-        # ensure we have the patches.zip file to avoid message.
+        # ensure we have the patches.zip file to avoid a message.
         pcsx2_patches.parent.mkdir(parents=True, exist_ok=True)
         if not pcsx2_patches.exists():
             shutil.copy(DATAINIT_DIR / 'bios' / 'namco2x6' / 'patches.zip', pcsx2_patches)
@@ -368,7 +368,7 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('UI', 'HideMainWindowWhenRunning', 'true')
     pcsx2x6_ini_config.set('UI', 'DoubleClickTogglesFullscreen', 'false')
 
-    # clear to not have the window anywhere when switching from multi to single screen and vice and versa
+    # clear to avoid having the window anywhere when switching from multi to single screen and vice versa
     for opt in ('MainWindowGeometry', 'MainWindowState', 'DisplayWindowGeometry'):
         if pcsx2x6_ini_config.has_section('UI') and pcsx2x6_ini_config.has_option('UI', opt):
             pcsx2x6_ini_config.remove_option('UI', opt)

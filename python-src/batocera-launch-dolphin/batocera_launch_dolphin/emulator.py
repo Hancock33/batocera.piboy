@@ -262,7 +262,7 @@ class Dolphin(Emulator):
             gfx.set('Settings', 'HiresTextures', 'True')
             gfx.set('Settings', 'CacheHiresTextures', 'True')
 
-        # Widescreen Hack (prefer Cheats than Hack)
+        # Widescreen Hack (prefer Cheats over Hack)
         gfx.set(
             'Settings',
             'wideScreenHack',

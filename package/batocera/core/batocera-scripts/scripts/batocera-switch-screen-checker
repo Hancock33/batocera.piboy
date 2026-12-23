@@ -6,16 +6,16 @@ LOG="/userdata/system/logs/display.log"
 DEBOUNCE_LOCK="/var/run/batocera-switch-screen.debounce.lock"
 DEBOUNCE_PENDING="/var/run/batocera-switch-screen.debounce.pending"
 
-# for xorg while this script is called from udev
+# for xorg as this script is called from udev
 export XAUTHORITY=/var/lib/.Xauthority
 export DISPLAY=$(getLocalXDisplay)
 #
 
-# list of current detected screens. Always sort to be able to diff.
+# list of currently detected screens. Always sort to be able to diff.
 # the status file is for the switch only, to handle the internal changes (diff)
-# the query file is to query es (or any) to switch on an other configuration
+# the query file is to query es (or any) to switch to another configuration
 # query file auto  : for automatic detection, es will prefer its configuration
-# query file force : force a query, whatever es configuration is
+# query file force: force a query, whatever es configuration is
 STATUS_FILE="/var/run/batocera-switch-screen-checker-status"
 QUERY_FILE_AUTO="/var/run/batocera-switch-screen-checker-query-auto"
 QUERY_FILE_FORCE="/var/run/batocera-switch-screen-checker-query-force"
@@ -145,7 +145,7 @@ case "$1" in
         # This script's only job is to trigger an ES restart.
         # The main standalone script will handle all display logic.
 
-        # Check for the existence of the status file (so that nothing happen before es start)
+        # Check for the existence of the status file (so that nothing happens before es starts)
         if [ ! -f "${STATUS_FILE}" ]; then
             exit 0
         fi
@@ -200,7 +200,7 @@ case "$1" in
 	    rm -f "${QUERY_FILE_AUTO}" # remove any old query file
 	    rm -f "${QUERY_FILE_FORCE}" # remove any old query file
 
-	    # if one screen is just plug, request this one (only)
+	    # if one screen is just plugged in, request this one (only)
 	    if test "${NDELTAANY}" -eq 1
 	    then
 		echo "${DELTANEW}" > "${QUERY_FILE_AUTO}"

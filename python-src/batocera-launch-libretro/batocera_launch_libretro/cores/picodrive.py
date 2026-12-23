@@ -62,5 +62,5 @@ class Picodrive(MegadriveControllerRemapMixin, RACore):
         core_options.set_from_config('picodrive_input2', 'picodrive_controller2', default='6 button pad')
 
         # Sega MegaCD
-        # Emulate the Backup RAM Cartridge for games save (ex: Shining Force CD)
+        # Emulate the Backup RAM Cartridge for game saves (e.g. Shining Force CD)
         core_options.set('picodrive_ramcart', 'enabled' if self.system == 'megacd' else 'disabled')

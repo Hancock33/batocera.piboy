@@ -82,14 +82,14 @@ then
     exit 0 # success even if it's readonly
 fi
 
-# check if the fs is rw because in some case, even if asked rw, fs will be mount in ro because of ntfs errors
+# check if the fs is rw because in some cases, even if asked rw, the fs will be mounted ro because of ntfs errors
 if touch "${TESTFILE}"
 then
     rm "${TESTFILE}"
     exit 0 # that ok ;-)
 fi
 
-# try to fix. It doesn't work in 100% of the case : in the worst case, you've to plug on a windows environment and run an fsck
+# try to fix. It doesn't work in 100% of cases: in the worst case, you have to plug it into a windows environment and run an fsck
 if ! umount "${MOUNTPOINT}"
 then
     exit 1
@@ -98,13 +98,13 @@ fi
 # fix
 case "${FSTYPE}" in
     "vfat")
-	fsck.vfat -a "${MOUNTDEVICE}" > "/dev/tty0" # write it on the terminal while it can take time
+	fsck.vfat -a "${MOUNTDEVICE}" > "/dev/tty0" # write it on the terminal as it can take time
 	;;
     "ntfs")
 	ntfsfix -d "${MOUNTDEVICE}"
 	;;
     "exfat")
-	fsck.exfat "${MOUNTDEVICE}" > "/dev/tty0" # write it on the terminal while it can take time
+	fsck.exfat "${MOUNTDEVICE}" > "/dev/tty0" # write it on the terminal as it can take time
 	;;
 esac
 

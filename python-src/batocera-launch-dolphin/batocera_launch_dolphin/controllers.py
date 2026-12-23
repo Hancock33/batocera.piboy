@@ -320,7 +320,7 @@ def generate_controller_config_gamecube(
 def generate_controller_config_triforce(
     emulator: Emulator, players_controllers: Controllers, wheels: DeviceInfoMapping, rom: Path, /
 ) -> None:
-    # Based on GameCube mapping but with arcade specific overrides
+    # Based on GameCube mapping but with arcade-specific overrides
     triforce_mapping: dict[str, str | None] = {
         'a': 'Buttons/B',
         'b': 'Buttons/A',

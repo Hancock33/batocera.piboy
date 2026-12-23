@@ -51,7 +51,7 @@ endif
 # toolchains, the GNU_TARGET_NAME tuple that we construct from our
 # internal variables may differ from the actual gcc prefix for the
 # external toolchains. So, we have to override whatever the gcc
-# wrapper believes what the real gcc is named, and force the tuple of
+# wrapper believes the real gcc is named, and force the tuple of
 # the external toolchain, not the one we compute in GNU_TARGET_NAME.
 ifeq ($(BR2_TOOLCHAIN_EXTERNAL),y)
 WINE_CUSTOM_CONF_OPTS += TARGETFLAGS="-b $(TOOLCHAIN_EXTERNAL_PREFIX)"
@@ -310,7 +310,7 @@ ifeq ($(HOSTARCH),x86_64)
 HOST_WINE_CUSTOM_CONF_OPTS += --enable-win64
 endif
 
-# Wine only needs the host tools to be built, so cut-down the
+# Wine only needs the host tools to be built, so cut down the
 # build time by building just what we need.
 define HOST_WINE_CUSTOM_BUILD_CMDS
 	$(HOST_MAKE_ENV) $(MAKE) -C $(@D) __tooldeps__
@@ -319,7 +319,7 @@ endef
 # Wine only needs its host variant to be built, not that it is
 # installed, as it uses the tools from the build directory. But
 # we have no way in Buildroot to state that a host package should
-# not be installed. So, just provide an noop install command.
+# not be installed. So, just provide a noop install command.
 define HOST_WINE_CUSTOM_INSTALL_CMDS
 	:
 endef

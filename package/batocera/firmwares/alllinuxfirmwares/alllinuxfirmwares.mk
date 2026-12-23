@@ -173,8 +173,8 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		done | sort -k1,1 -k2,2nr | awk 'n[$$1]++ >= 2 { print $$3 }' | xargs -r rm -f; \
 	fi
 
-	# -n is mandatory while some other packages provides firmwares too
-	# this is not ideal, but i don't know how to tell to buildroot to install this package first
+	# -n is mandatory as some other packages provide firmwares too
+	# this is not ideal, but I don't know how to tell buildroot to install this package first
 	# (and not worry about all packages installing firmwares)
 	rsync -au --checksum $(@D)/ $(TARGET_DIR)/lib/firmware/
 
@@ -231,12 +231,12 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		rm -f $(TARGET_DIR)/lib/firmware/rtw89/rtw8922d*; \
 	fi
 
-	# Some firmware are distributed as a symlink, for drivers to load them using a
+	# Some firmware is distributed as a symlink, for drivers to load them using a
 	# defined name other than the real one. Since 9cfefbd7fbda ("Remove duplicate
-	# symlinks") those symlink aren't distributed in linux-firmware but are created
+	# symlinks") those symlinks aren't distributed in linux-firmware but are created
 	# automatically by its copy-firmware.sh script during the installation, which
 	# parses the WHENCE file where symlinks are described. We follow the same logic
-	# here, adding symlink only for firmwares installed in the target directory.
+	# here, adding symlinks only for firmware installed in the target directory.
 	cd $(TARGET_DIR)/lib/firmware && \
 		sed -r -e '/^Link: (.+) -> (.+)$$/!d; s//\1 \2/' $(@D)/WHENCE | \
 		while read -r f d; do \

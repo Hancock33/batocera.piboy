@@ -62,7 +62,7 @@ def on_connect(tag):
     if gdebug:
         print(f"tag : type:{tag.type} uid:{tag.identifier.hex()} present:{tag.is_present}")
 
-    if NFC_WRITE_TAG_PATH.exists() and (time.time() - NFC_WRITE_TAG_PATH.stat().st_mtime) < NFC_WRITE_TIME: # ignore the tag if is has more than Xs
+    if NFC_WRITE_TAG_PATH.exists() and (time.time() - NFC_WRITE_TAG_PATH.stat().st_mtime) < NFC_WRITE_TIME: # ignore the tag if it has more than Xs
         gwrite = True
         if not tag.ndef.is_writeable:
             print("write only tag.")
@@ -152,6 +152,6 @@ while True:
     except Exception as e:
         print("reader failed with (" + str(e) + ")")
     finally:
-        NFC_AVAILABLE.unlink(missing_ok=True) # reading is no more available
+        NFC_AVAILABLE.unlink(missing_ok=True) # reading is no longer available
     time.sleep(3) # avoid looping in case of strange behaviour
 ### end ###

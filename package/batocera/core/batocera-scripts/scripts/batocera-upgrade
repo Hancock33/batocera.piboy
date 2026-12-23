@@ -39,7 +39,7 @@ getSize_remote() {
     test $? -eq 0 || return 1
     SIZE=$(echo "$headers" | grep -i "Content-Length: " | tail -1 | sed -e s+'^Content-Length: \([0-9]*\).*$'+'\1'+I) # take the last one in case of redirection
     SIZE=$((SIZE / 1024 / 1024))
-    # Add 5% overhead estimate to account compression vs extracted data
+    # Add 5% overhead estimate to account for compression vs extracted data
     SIZE=$((SIZE * 105 / 100))
     echo "need to download and extract ~${SIZE}mb" >&2
     echo "${SIZE}"
@@ -250,7 +250,7 @@ do_upgradecheck_0() {
         echo "Unable to access the url" >&2
         return 2
     fi
-    # hum, i don't know how to check correctly while the ws return success in case of real 404
+    # hum, I don't know how to check correctly as the ws returns success in case of real 404
     if test "$(echo "${available}" | wc -c)" -ge 50; then
         echo "Unable to retrieve the version" >&2
         return 2
@@ -300,8 +300,8 @@ do_update() {
     fi
 
     # backup boot files
-    # all these files doesn't exist on non rpi platform, so, we have to test them
-    # don't put the boot.ini file while it's not really to be customised
+    # none of these files exist on non-rpi platforms, so we have to test them
+    # don't put the boot.ini file as it's not really meant to be customised
     upgmsg "Backing up config files ..." 0.5
     local BOOTFILES="config.txt batocera-boot.conf"
     for BOOTFILE in ${BOOTFILES}
@@ -602,7 +602,7 @@ test -n "${G_SETTINGSUPDATEURL}" && G_UPDATEURL="${G_SETTINGSUPDATEURL}"
 # force a default value in case the value is removed or miswritten
 test "${G_UPDATETYPE}" != "stable" -a "${G_UPDATETYPE}" != "unstable" -a "${G_UPDATETYPE}" != "butterfly" && G_UPDATETYPE="stable"
 
-# custom the url directory
+# customise the url directory
 G_DWD_HTTP_DIR="${G_UPDATEURL}/${G_TARGET_BOARD}/${G_UPDATETYPE}/last"
 
 # --- Prepare file and link downloads ---

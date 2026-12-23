@@ -281,7 +281,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_ES_BACKGROUND_MUSICS                 # emulationstation music
     select BR2_PACKAGE_ES_THEME_CARBON                      # emulationstation theme
     select BR2_PACKAGE_EUDEV_RULES_GEN                      # fork of systemd-udev with the goal of obtaining better compatibility with existing software such as OpenRC and Upstart
-    select BR2_PACKAGE_EVSIEVE                              # linux tool to manipulate events (like joining them) ; armv8 in 32 bits seems not supported
+    select BR2_PACKAGE_EVSIEVE                              # linux tool to manipulate events (like joining them); armv8 in 32 bits seems not supported
     select BR2_PACKAGE_EXFAT                                # exfat
     select BR2_PACKAGE_EXFAT_UTILS                          # exfat
     select BR2_PACKAGE_FAKE_HWCLOCK                         # Save/restore system clock on machines without working RTC hardware
@@ -377,7 +377,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_AVAHI_DAEMON                         # ping batocera.local
     select BR2_PACKAGE_AVAHI_LIBDNSSD_COMPATIBILITY         # bonjour
     select BR2_PACKAGE_NSS_MDNS                             # bonjour
-    select BR2_PACKAGE_WSDD                                 # service discovery on local network (windows network neighborhood)
+    select BR2_PACKAGE_WSDD                                 # service discovery on local network (windows network neighbourhood)
     select BR2_PACKAGE_NTP
     select BR2_PACKAGE_RSYNC
     select BR2_PACKAGE_SAMBA4                               # samba
@@ -603,7 +603,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_BATOCERA_TORRENT                     if !BR2_PACKAGE_BATOCERA_LITE
 
     # required gcc flags
-    # required for different emulators, i suggest to enable it always to not have different behaviour depending on boards
+    # required for different emulators, I suggest always enabling it to avoid having different behaviour depending on boards
     select BR2_GCC_ENABLE_OPENMP
 
     # odin wifi baseband dependencies
@@ -1973,7 +1973,7 @@ config BR2_PACKAGE_BATOCERA_KODI
     # Kodi game controllers
     select BR2_PACKAGE_KODI_PERIPHERAL_JOYSTICK             # joysticks for kodi
 
-    # ffmpeg enabler that i'am not sure it has an impact on kodi
+    # ffmpeg enabler that I'm not sure has an impact on kodi
     select BR2_PACKAGE_FFMPEG_GPL                           # video recording
     select BR2_PACKAGE_FFMPEG_FFPROBE                       # determine the audio & video characteristics of a container file
     select BR2_PACKAGE_LIBCDIO_PARANOIA                     # cd-audio

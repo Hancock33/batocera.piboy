@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# pads requires rw access to the pad
+# pads require rw access to the pad
 # add udev rules on your computer, or run this script with sudo
 # udevadm info -q all -n /dev/bus/usb/001/002
 # echo 'SUBSYSTEM=="usb", ENV{ID_MODEL}=="Usb_Gamepad", MODE="0666"' >> /etc/udev/rules.d/99-joysticks-rw.rules

@@ -10,7 +10,7 @@ fi
 DOUPDATE=0
 CURVERSION=$(cat /usr/share/batocera/batocera.version)
 SHAREVERSION=$(cat /userdata/system/data.version 2>/dev/null)
-test "${CURVERSION}" != "${SHAREVERSION}" && DOUPDATE=1 # skip some part, just when new release
+test "${CURVERSION}" != "${SHAREVERSION}" && DOUPDATE=1 # skip some parts, only run on a new release
 
 IN=/usr/share/batocera/datainit
 OUT=/userdata
@@ -33,13 +33,13 @@ do
     fi
 done
 
-# directories to force directories exists
+# directories that must exist
 # files are linked
 #
 # ONLY NEW DIRECTORIES ARE UPDATED WHEN batocera.linux IS UPDATED
 #
-# the user can't delete any directory, otherwise, it will recreate it, with link inside
-# the user can delete links and add its own files
+# the user can't delete any directory, otherwise, it will recreate it, with links inside
+# the user can delete links and add their own files
 # to reset the directory or update it, the user has to remove the directory (we are unable to differentiate new files from batocera.linux update from a file removed by the user)
 for DIR in roms roms/mame/mame2003
 do
@@ -83,7 +83,7 @@ fi
 #
 # NO UPDATE IS POSSIBLE ON THESE DIRECTORIES WHEN batocera.linux IS UPDATED
 #
-# there are almost empty, it's just for the structure
+# they are almost empty, it's just for the structure
 # the user can delete the directory, it will recreate the structure
 # the user can delete files, files will not be recreated
 for FILE in music bios extractions kodi library saves screenshots recordings splash \
@@ -142,10 +142,10 @@ test -e "${OUT}/decorations/readme.txt" || cp -r "${IN}/decorations/readme.txt" 
 # themes
 mkdir -p "${OUT}/themes"
 
-# ssh : create directory, but not keys because lack of entropy, dropbear will automatically generate key on client connection
+# ssh: create directory, but not keys because of the lack of entropy; dropbear will automatically generate key on client connection
 mkdir -p /userdata/system/ssh
 
-# ssh : create directory for SSH user data (including identity keys, authorized_keys, known_hosts)
+# ssh: create directory for SSH user data (including identity keys, authorized_keys, known_hosts)
 mkdir -p -m 0700 /userdata/system/.ssh
 chmod 0700 /userdata/system/.ssh
 
@@ -159,7 +159,7 @@ if test "${DOUPDATE}" = 1 && test -x /usr/bin/keisho; then
     batocera-keisho-migrate --conf
 fi
 
-# save to avoid to redo that all the times
+# save to avoid redoing that every time
 cp /usr/share/batocera/batocera.version /userdata/system/data.version
 
 # call user script with start condition

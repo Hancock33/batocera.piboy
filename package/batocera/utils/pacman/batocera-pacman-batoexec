@@ -22,7 +22,7 @@ ROMPATH="/userdata/roms"
 # Parse the command file BATOEXEC
 # First line is "command = argument"
 # as described on https://wiki.batocera.org/pacman_package_manager
-# Rest of the file is depending on "command"
+# Rest of the file depends on "command"
 def parse_batoexec():
     if not os.path.isfile(BATOEXEC):
         return ('noop', '' , '')
@@ -37,7 +37,7 @@ def parse_batoexec():
     return (key.strip(), val.strip(), datastr)
 
 ######
-# Create the XML structure for ES and calls the webservice
+# Create the XML structure for ES and call the webservice
 #
 def call_es(system, elem, mode):
     if elem.tag == "gameList" or elem.tag == "gamelist":
@@ -97,7 +97,7 @@ def call_es(system, elem, mode):
     return (0)
 
 #######
-# Add / Remove one or multiple <game> XML subtreethrough ES webservice
+# Add / Remove one or multiple <game> XML subtree through ES webservice
 # this is the recommended method
 def gamelist_xml_es(system, data, mode):
     if (mode not in [ 'install',  'uninstall' ]):

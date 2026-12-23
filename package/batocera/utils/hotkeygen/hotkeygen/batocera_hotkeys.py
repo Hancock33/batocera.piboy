@@ -208,14 +208,14 @@ async def _do_detect(
 
 
 def _get_config_fancy_name(file: str, /) -> str:
-    # remove the vip/pid, extension and replace _ by spaces
+    # remove the vid/pid, extension and replace _ by spaces
     x = re.sub(r'-[^-]*-[^-]*\.mapping', '', file.replace('_', ' '))
     # replace multiple spaces by single ones
     x = re.sub('[ ]+', ' ', x)
     return x.strip()
 
 
-# to avoid listing all systems hotkeys (like almost nobody want to see the steamdeck hotkeys)
+# to avoid listing all systems hotkeys (as almost nobody wants to see the steamdeck hotkeys)
 # filter list to existing devices
 async def _do_list(client: HotkeygenClient, /) -> None:
     if not sys.stdout.isatty():

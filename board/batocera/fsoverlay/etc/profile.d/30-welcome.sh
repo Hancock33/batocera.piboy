@@ -1,4 +1,4 @@
-# Add BATOCERA logo and some alias, sourcing of $HOME/.bashrc can be added to $HOME/.profile
+# Add BATOCERA logo and some aliases; sourcing of $HOME/.bashrc can be added to $HOME/.profile
 echo '
       ____    __   ____  _____  ___  ____  ____    __
      (  _ \  /__\ (_  _)(  _  )/ __)( ___)(  _ \  /__\

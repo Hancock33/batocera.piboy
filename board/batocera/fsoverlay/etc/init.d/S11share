@@ -3,7 +3,7 @@
 if [ "$1" = "stop" ]
 then
     # umount all network configs
-    # don't just remount the one of the config in case the config changed
+    # don't just remount the one in the config in case the config changed
     umount -l -a -t nfs,nfs2,nfs4
     umount -l -a -t cifs
     exit 0
@@ -21,9 +21,9 @@ printf "Starting share: "
 # can contain :
 # INTERNAL     => /dev/mmcblk0p2
 # RAM          => tmpfs
-# ANYEXTERNAL  => any device found not starting by /dev/mmcblk0p (use it when you've several usb keys, but plug only one at a time)
+# ANYEXTERNAL  => any device found not starting with /dev/mmcblk0p (use it when you have several usb keys, but plug only one at a time)
 # NETWORK      => use the NAS specified by sharenetwork_[smb-or-nfs][0-9] options
-# DEV [FSUUID] => a device having the FSUID uuid
+# DEV [FSUUID] => a device having the FSUUID uuid
 # DEVICES      => use local storage devices specified by sharedevice_part[1-9]
 ###
 
@@ -140,7 +140,7 @@ mountDevicesOrNetwork() {
     # sharedevice_part1=SHARE@abcdefg-1234-5678-hijk-lmnopq0000
     # sharedevice_part2=ROMS@68dc61b8-5008-4659-bde9-5938a547680a:/Documents/roms
 
-    # execute all commands in /boot/batocera-boot.conf which are like : sharenetwork_cmd1=my command
+    # execute all commands in /boot/batocera-boot.conf which are like: sharenetwork_cmd1=my command
     if ! grep -E '^[ ]*share(network|device)_[a-z]*[0-9][ ]*=' "${SHARECONFFILE}" |
          sed -e s+'^[ ]*share\(network\|device\)_\([a-z]*\)[0-9][ ]*='+'\2 '+ |
         while read -r CTYPE CMD
@@ -354,7 +354,7 @@ fi
 case "${MODE}" in
     "DEV")
         LDEVICE=$(blkid | grep " UUID=\"${UUID}\"" | head -1)
-        while [ -z "${LDEVICE}" -a "${NTRY}" -lt "${MAXTRY}" ] # wait the device that can take some seconds after udev started
+        while [ -z "${LDEVICE}" -a "${NTRY}" -lt "${MAXTRY}" ] # wait for the device, which can take some seconds after udev has started
         do
             NTRY=$((NTRY+1))
             sleep 1
@@ -366,7 +366,7 @@ case "${MODE}" in
     ;;
     "ANYEXTERNAL")
         LDEVICE=$(anyExternalDevice)
-        while [ -z "${LDEVICE}" ] && [ "${NTRY}" -lt "${MAXTRY}" ] # wait the device that can take some seconds after udev started
+        while [ -z "${LDEVICE}" ] && [ "${NTRY}" -lt "${MAXTRY}" ] # wait for the device, which can take some seconds after udev has started
         do
             NTRY=$((NTRY+1))
             sleep 1
@@ -381,8 +381,8 @@ case "${MODE}" in
     ;;
     "NETWORK"|"DEVICES")
         # first, INTERNAL mount, then, network mount over the NETWORK mounts
-        # to allow to mount over /userdata, but only over /userdata/roms if wanted
-        # mounting network mounts over usb key have not really sense
+        # to allow mounting over /userdata, but only over /userdata/roms if wanted
+        # mounting network mounts over a usb key does not really make sense
         if ! batocera-mount "${INTERNALDEVICETYPE}" 1 "${INTERNALDEVICE}" /userdata
         then
             # fallback
@@ -397,7 +397,7 @@ case "${MODE}" in
         if ! batocera-mount "${INTERNALDEVICETYPE}" 1 "${INTERNALDEVICE}" /userdata
         then
             # fallback
-            # the internal partition is no more required in fact
+            # the internal partition is in fact no longer required
            mountRAMDisk
         fi
     ;;

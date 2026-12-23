@@ -55,7 +55,7 @@ EOF
 
 mkdir -p /userdata/roms/flatpak/data || exit 1
 
-# this directory is required to start flatpak (i don't know why)
+# this directory is required to start flatpak (I don't know why)
 mkdir -p /userdata/saves/flatpak/data/.cache/.flatpak-helper/monitor || exit 1
 
 # remove the existing application
@@ -97,7 +97,7 @@ flatpak list --app --columns=app,name | (
     done
     test ${N} -gt 0 && (
 	es_add_game_end
-	# fix rights (the package installation create some files)
+	# fix rights (the package installation creates some files)
 	echo "updating permissions on files..." >&2
 	target_dir="/userdata/saves/flatpak/data"
 	# Get the current owner and group of the target directory

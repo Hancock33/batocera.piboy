@@ -389,7 +389,7 @@ class LinuxLoader(ControllersMixin, ParallelStartupTaskMixin, Emulator):
         self._setup_controllers(conf, rom_name)
 
     def _setup_libraries(self, rom_dir: Path, rom_name: str) -> None:
-        # Setup some library quirks for GPU support (NVIDIA?)
+        # Set up some library quirks for GPU support (NVIDIA?)
         source = Path('/lib32/libkswapapi.so')
         if source.exists():
             destination = Path(rom_dir) / 'libGLcore.so.1'

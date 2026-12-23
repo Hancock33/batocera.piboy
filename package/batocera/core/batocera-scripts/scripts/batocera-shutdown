@@ -786,7 +786,7 @@ is_docked() {
 # Watches power supply and drm subsystems for charger/display hotplug events.
 # On full undock (power and external display lost), starts a 10-minute countdown
 # then does a do_fake_suspend. This avoids battery drain with the user doesn't
-# wake up the device up after being undocked. (power button ot lid switch)
+# wake the device up after being undocked. (power button or lid switch)
 ################################################################################
 
 UNDOCK_MONITOR_PID="/var/run/batocera-undock-monitor.pid"
@@ -1033,7 +1033,7 @@ do_es_menu() {
 }
 
 if [ "${SETACTION}" = "1" ]; then
-    ### when the button is pressed, if there is no configuration, shutdown immediately, else wait the release event
+    ### when the button is pressed, if there is no configuration, shutdown immediately, else wait for the release event
     if [ "${SUSPEND_MODE}" = "" ] && [ "${SHUTDOWNDELAY}" = "0" ]; then
 		do_shutdown
     else
@@ -1041,7 +1041,7 @@ if [ "${SETACTION}" = "1" ]; then
 		SLEEPTIME=$(expr "${SHUTDOWNDELAY}" + 1)
 		sleep ${SLEEPTIME}
 		if [ -e "/var/run/shutdown-delay.flag" ]; then
-			# the one who manage to remove the file can do the action
+			# the one who manages to remove the file can do the action
 			if rm "/var/run/shutdown-delay.flag" 2>/dev/null; then
 				touch "/var/run/shutdown-delay.last"
 				do_es_menu
@@ -1049,14 +1049,14 @@ if [ "${SETACTION}" = "1" ]; then
 		fi
     fi
 else
-    # the one who manage to remove the file can do the action
+    # the one who manages to remove the file can do the action
     FLAG_TIME=$(stat -c %Y "/var/run/shutdown-delay.flag" 2>/dev/null)
     if rm "/var/run/shutdown-delay.flag" 2>/dev/null; then
 		FLAG_DELAY=$(($(date +%s) - ${FLAG_TIME:-$(date +%s)}))
 		# if there is a delay, check it first
 		if [ "${SHUTDOWNDELAY}" != "" ]; then
 			if [ "${FLAG_DELAY}" -lt "${SHUTDOWNDELAY}" ]; then
-				# no action if the delay didn't elapsed
+				# no action if the delay hasn't elapsed
 				exit 0
 			fi
 		fi

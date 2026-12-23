@@ -135,7 +135,7 @@ class Redream(Emulator):
                 full_profile = ctrl_profile + _NINTENDO_PROFILE
             # add key to exit for evmapy to the end
             full_profile += 'exit:f10'
-            # check if we have already writtent the profile, if so, we don't save it
+            # check if we have already written the profile, if so, we don't save it
             if controller.guid not in written_guids:
                 written_guids.add(controller.guid)
                 lines.append(full_profile)
@@ -144,7 +144,7 @@ class Redream(Emulator):
         if not renderer.startswith(('gl_', 'vk_')):
             renderer = f'gl_{renderer}'
 
-        # change settings as per users options
+        # change settings as per the user's options
         # [video]
         lines.extend(
             [

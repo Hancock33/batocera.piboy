@@ -241,7 +241,7 @@ def add_tattoo_image(input_path: StrPath, output_path: StrPath, config: SystemCo
 
     corner = config.get('bezel.tattoo_corner', 'NW')
     if corner.upper() == 'NE':
-        tattoo_canvas.paste(tattoo_image, (width - tattoo_width, margin))  # 20 pixels vertical margins (on 1080p)
+        tattoo_canvas.paste(tattoo_image, (width - tattoo_width, margin))  # 20-pixel vertical margins (on 1080p)
     elif corner.upper() == 'SE':
         tattoo_canvas.paste(tattoo_image, (width - tattoo_width, height - tattoo_height - margin))
     elif corner.upper() == 'SW':

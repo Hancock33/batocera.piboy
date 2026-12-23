@@ -105,7 +105,7 @@ class _OpenJazzConfig:
             27,  # Escape
             49,  # Blaster
             50,  # Toaster
-            51,  # Missle
+            51,  # Missile
             52,  # Bouncer
             53,  # TNT
         ]
@@ -124,7 +124,7 @@ class _OpenJazzConfig:
             7,  # Escape
             -1,  # Blaster
             -1,  # Toaster
-            -1,  # Missle
+            -1,  # Missile
             -1,  # Bouncer
             -1,  # TNT
             -1,  # Stats
@@ -147,7 +147,7 @@ class _OpenJazzConfig:
             (-1, 0),  # Escape
             (-1, 0),  # Blaster
             (-1, 0),  # Toaster
-            (-1, 0),  # Missle
+            (-1, 0),  # Missile
             (-1, 0),  # Bouncer
             (-1, 0),  # TNT
             (-1, 0),  # Stats
@@ -170,7 +170,7 @@ class _OpenJazzConfig:
             (-1, 0),  # Escape
             (-1, 0),  # Blaster
             (-1, 0),  # Toaster
-            (-1, 0),  # Missle
+            (-1, 0),  # Missile
             (-1, 0),  # Bouncer
             (-1, 0),  # TNT
             (-1, 0),  # Stats

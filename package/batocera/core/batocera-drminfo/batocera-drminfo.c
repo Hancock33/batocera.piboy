@@ -57,7 +57,7 @@ static int modeset_find_crtc(int fd, drmModeRes *res, drmModeConnector *conn,
 	int32_t crtc;
 	struct modeset_dev *iter;
 
-	/* first try the currently conected encoder+crtc */
+	/* first try the currently connected encoder+crtc */
 	if (conn->encoder_id)
 		enc = drmModeGetEncoder(fd, conn->encoder_id);
 	else
@@ -85,7 +85,7 @@ static int modeset_find_crtc(int fd, drmModeRes *res, drmModeConnector *conn,
 
 	/* If the connector is not currently bound to an encoder or if the
 	 * encoder+crtc is already used by another connector (actually unlikely
-	 * but lets be safe), iterate all other available encoders to find a
+	 * but let's be safe), iterate all other available encoders to find a
 	 * matching CRTC. */
 	for (i = 0; i < conn->count_encoders; ++i) {
 		enc = drmModeGetEncoder(fd, conn->encoders[i]);

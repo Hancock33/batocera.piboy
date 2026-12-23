@@ -231,7 +231,7 @@ static void elementData(void *data, const char *content, int length) {
 	}
 }
 
-// Compare function for qsort() -- for alphabetizing MAME game list
+// Compare function for qsort() -- for alphabetising MAME game list
 static int mameCompare(const void *a, const void *b) {
 	return strcasecmp(((mameID *)a)->title, ((mameID *)b)->title);
 }
@@ -278,7 +278,7 @@ static int mameItemize(Game *gList, int i) {
 	// Make a second pass through games list...
 	if((mameArray)) {
 
-		// For any games that are unlabeled (either due to above
+		// For any games that are unlabelled (either due to above
 		// open or malloc failing, or a game simply not being
 		// located in the XML file), fall back on filename alone.
 		for(gCount=0, g=gList; g; g=g->next, gCount++) {
@@ -286,7 +286,7 @@ static int mameItemize(Game *gList, int i) {
 				mameArray[gCount].title = strdup(g->name);
 			}
 		}
-		// Alphabetize MAME game list...
+		// Alphabetise MAME game list...
 		qsort(mameArray, gCount, sizeof(mameID), mameCompare);
 		// And populate menu...
 		for(gCount=0, g=gList; g; g=g->next, gCount++) {
@@ -300,7 +300,7 @@ static int mameItemize(Game *gList, int i) {
 		}
 		// mameArray is freed, but the title elements are not.
 		// This is on purpose, not a memory leak.  The titles
-		// have been assigned to the ncruses menu items and need
+		// have been assigned to the ncurses menu items and need
 		// to stay alloc'd; they'll be freed automatically when
 		// the corresponding items are destroyed.
 		free(mameArray);

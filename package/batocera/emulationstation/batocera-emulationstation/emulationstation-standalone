@@ -9,7 +9,7 @@ if [ "$1" = "--stop-rebooting" ]; then
 fi
 
 # Flag to reboot at each stop
-# ES is stopped : in case of crash, in case of some options are changed (language, video mode)
+# ES is stopped: in case of a crash, or if some options are changed (language, video mode)
 touch "${REBOOT_FLAG}" || exit 1
 # Environment
 export HOME=/userdata/system
@@ -64,7 +64,7 @@ _reset_rotation() {
     fi
 }
 
-# Use --init to get the current screens ; init only once
+# Use --init to get the current screens; init only once
 batocera-switch-screen-checker --init
 BOOT_OUTPUTS=$(batocera-resolution listOutputs)
 
@@ -98,7 +98,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
     echo "Standalone: --- Determining Video Outputs ---" >> "$log"
 
     # Check for docked mode
-    # if there is a mixed of handheld and external screens, just take one of the external screens as docked output (could be extended to several later if that's a use case)
+    # if there is a mix of handheld and external screens, just take one of the external screens as docked output (could be extended to several later if that's a use case)
     DOCKED_OUTPUT1=""
     # search for handheld and external screens
     AVSCREENS_HANDHELD_LAST=
@@ -137,7 +137,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
 	fi
     fi
 
-    # when the user query for a specific configuration, force it !
+    # when the user queries a specific configuration, force it!
     query_file_force="/var/run/batocera-switch-screen-checker-query-force"
     if [ -f "$query_file_force" ]; then
 	echo "Standalone: query file force found..." >> "$log"
@@ -167,7 +167,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
 
     echo "Standalone: Validating detected outputs..." >> "$log"
     # VALIDATE OUTPUTS
-    #   The output must exists in listOutputs
+    #   The output must exist in listOutputs
     #   Output n-1 must be defined
     #   Output must be different from n-x outputs
 
@@ -246,7 +246,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
         settings_output2=""
         settings_output3=""
     else
-        batocera-resolution setOutput "${settings_output}" "${settings_output2}" "${settings_output3}" # empty or invalid values defaults to the first valid
+        batocera-resolution setOutput "${settings_output}" "${settings_output2}" "${settings_output3}" # empty or invalid values default to the first valid
     fi
     echo "Updated video outputs: ${settings_output}, ${settings_output2}, ${settings_output3}" >> $log
     ###################
@@ -259,7 +259,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
         echo "Standalone: Docked mode - applying minTomaxResolution for ${DOCKED_OUTPUT1}." >> "$log"
         batocera-resolution --screen "${DOCKED_OUTPUT1}" minTomaxResolution
     else
-        ## The resolution for the first screen is on the boot file so that it is easier to change it
+        ## The resolution for the first screen is in the boot file so that it is easier to change it
         ## It is not needed for other screens
         bootresolution="$(batocera-settings-get-master -f "$BOOTCONF" es.resolution)"
         if [ -z "${bootresolution}" ]; then
@@ -316,7 +316,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
             echo "Standalone: Applying system rotation '${display_rotate}' for '${effective_output}'." >> "$log"
             batocera-resolution --screen "${effective_output}" setRotation "${display_rotate}"
         else
-            # When no rotation is available by the system, apply it
+            # When no rotation is available from the system, apply it
             echo "Standalone: System rotation not supported. Using EmulationStation rotation." >> "$log"
             EXTRA_OPTS="--screenrotate ${display_rotate}"
         fi
@@ -370,9 +370,9 @@ while [ -e "${REBOOT_FLAG}" ]; do
     fi
     if which xrandr; then # if xrandr available
 	if [ -z "${DOCKED_OUTPUT1}" ]; then
-	    # Now that all screens are enabled, rotated, resized... we reenable cause it may change the position in case of multi screens
+	    # Now that all screens are enabled, rotated, resized... we re-enable because it may change the position in case of multi screens
 	    if [ -n "${settings_output2}" -o -n "${settings_output3}" ]; then
-		batocera-resolution setOutput "${settings_output}" "${settings_output2}" "${settings_output3}" # empty or invalid values defaults to the first valid
+		batocera-resolution setOutput "${settings_output}" "${settings_output2}" "${settings_output3}" # empty or invalid values default to the first valid
 	    fi
 	fi
     fi
@@ -437,7 +437,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
         ###################
     fi
 
-    # same for labwc : to be moved in batocera-resolution
+    # same for labwc: to be moved in batocera-resolution
     if [ "$(batocera-resolution getDisplayComp)" = "labwc" ]; then
 	# apply rules to es, backglass, bcc, ... and map the touchscreens to their outputs
 	LABWC_PID=$(pgrep -o -x labwc) batocera-labwc-config --reconfigure --primary="${settings_output}" --secondary="${settings_output2}" --touchscreen-outputs "${settings_output}" "${settings_output2}" "${settings_output3}" >>"$log"
@@ -452,7 +452,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
 
     CUSTOMESOPTIONS="$(/usr/bin/batocera-settings-get es.customsargs)"
 
-    # Launch automatically a game only the first time
+    # Automatically launch a game only the first time
     if [ ${GAMELAUNCH} = 1 ]; then
         GAMELAUNCHOPT=
     else
@@ -497,7 +497,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
     ###################
 
     echo "Standalone: --- Launching EmulationStation ---" >> "$log"
-    cd /userdata # ES need a PWD
+    cd /userdata # ES needs a PWD
 
     # set initial background for openbox
     feh --no-fehbg --bg-scale '/usr/share/emulationstation/resources/loading.jpg'

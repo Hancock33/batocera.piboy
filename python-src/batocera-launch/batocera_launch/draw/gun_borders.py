@@ -106,7 +106,7 @@ def create_gun_border_image(
     offset_x = (w - new_w) // 2
 
     # outer border
-    outer_border_size = w * outer_percent // 100  # use only h to have homogen border size
+    outer_border_size = w * outer_percent // 100  # use only h to have homogeneous border size
     if outer_border_size < 1:  # minimal size
         outer_border_size = 0
     outer_shapes = [
@@ -117,7 +117,7 @@ def create_gun_border_image(
     ]
 
     # inner border
-    inner_border_size = w * inner_percent // 100  # use only h to have homogen border size
+    inner_border_size = w * inner_percent // 100  # use only h to have homogeneous border size
     if inner_border_size < 1:  # minimal size
         inner_border_size = 1
     inner_shapes = [

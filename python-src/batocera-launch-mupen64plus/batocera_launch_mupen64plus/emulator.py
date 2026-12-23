@@ -69,7 +69,7 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
     def config_dir(self) -> Path:
         return CONFIGS / 'mupen64'
 
-    # This deliberately is static so existing user's save states aren't silently relocated
+    # This deliberately is static so existing users' save states aren't silently relocated
     @cached_property
     def saves_dir(self) -> Path:
         return SAVES / 'n64'
@@ -138,12 +138,12 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
             ini_config.add_section('Core')
         ini_config.set(
             'Core', 'Version', '1.01'
-        )  # Version is important for the .ini creation otherwise, mupen remove the section
+        )  # Version is important for the .ini creation otherwise, mupen removes the section
         ini_config.set('Core', 'ScreenshotPath', str(SCREENSHOTS))
         ini_config.set('Core', 'SaveStatePath', str(self.saves_dir))
         ini_config.set('Core', 'SaveSRAMPath', str(self.saves_dir))
         ini_config.set('Core', 'SharedDataPath', str(self.config_dir))
-        ini_config.set('Core', 'SaveFilenameFormat', '1000')  # forces savesstates with rom name
+        ini_config.set('Core', 'SaveFilenameFormat', '1000')  # forces savestates with rom name
         # TODO : Miss Mupen64Plus\hires_texture
 
         # 4MB RAM Expansion Pack
@@ -157,7 +157,7 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
         if not ini_config.has_section('Audio-SDL'):
             ini_config.add_section('Audio-SDL')
 
-        # Default to disable while it causes issues
+        # Default to disabled as it causes issues
         ini_config.set('Audio-SDL', 'AUDIO_SYNC', str(self.config.get_bool('mupen64plus_AudioSync')))
 
         # Audio buffer settings
@@ -267,7 +267,7 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
         # Enable/Disable Anisotropic Filtering for Mipmapping (0=no filtering, 2-16=quality).
         ini_config.set('Video-Rice', 'AnisotropicFiltering', anisotropic)
         # Wrapper Anisotropic Filtering
-        # This is uneffective if Mipmapping is false.
+        # This is ineffective if Mipmapping is false.
         ini_config.set('Video-Glide64mk2', 'wrpAnisotropic', 'False' if anisotropic == '0' else 'True')
         ini_config.set('Video-GLideN64', 'anisotropy', anisotropic)
 
@@ -336,7 +336,7 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
                 'Video-Glide64mk2', 'show_fps', '8'
             )  # 1=FPS counter, 2=VI/s counter, 4=% speed, 8=FPS transparent
 
-        # Custom : allow the user to configure directly mupen64plus.cfg via batocera.conf via lines like : n64.mupen64plus.section.option=value
+        # Custom: allow the user to directly configure mupen64plus.cfg via batocera.conf via lines like: n64.mupen64plus.section.option=value
         for section_option, user_config_value in self.config.items(starts_with='mupen64plus.'):
             custom_section, _, custom_option = section_option.partition('.')
             if not ini_config.has_section(custom_section):

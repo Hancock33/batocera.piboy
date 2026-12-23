@@ -12,7 +12,7 @@
 #
 # YOU MUST KEEP THIS HEADER AS IT IS
 #
-# This script creates a virtual spinner for a controller that has spinning capacities.
+# This script creates a virtual spinner for a controller that has spinning capabilities.
 # Currently supported: Atari Classic Controller (rudder -> spinner)
 #
 import sys
@@ -40,7 +40,7 @@ try:
                   (ecodes.ABS_Y, evdev.AbsInfo(value=0, min=-10, max=10, fuzz=0, flat=0, resolution=0))])
     target = evdev.UInput(name="virtual spinner", events={ ecodes.EV_ABS: evabs, ecodes.EV_KEY: evkeys})
     print(target.device.path)
-    sys.stdout.close() # to not block processes that tries to read the stdout
+    sys.stdout.close() # to not block processes that try to read the stdout
 
     # duplicate events
     poll = select.poll()

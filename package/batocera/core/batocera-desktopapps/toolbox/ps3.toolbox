@@ -606,7 +606,7 @@ def safe_filename(name):
 _TRIAL_SUFFIX = re.compile(r'\s*[--:(\[]?\s*(?:trial|demo)\s*[)\]]?\s*$', re.IGNORECASE)
 
 def strip_trial(name):
-    """Drop a trailing Trial/Demo marker (the game is unlocked by a license)."""
+    """Drop a trailing Trial/Demo marker (the game is unlocked by a licence)."""
     return _TRIAL_SUFFIX.sub("", name).strip()
 
 

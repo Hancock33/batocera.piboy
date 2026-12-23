@@ -1,6 +1,6 @@
 #!/bin/bash
 # Batocera poor man's makepkg
-# lightweight pacman package creations
+# lightweight pacman package creation
 # @lbrpdx on Batocera forum and Discord
 #
 # 20200528 - Initial revision
@@ -24,7 +24,7 @@ FORCE=0
 # group = bezel
 ### And these will be added automatically
 # packager = https://batocera.org (unless previously filled with your name or email)
-# url = http://batocera.org (unless previously filled with the the ROM URL)
+# url = http://batocera.org (unless previously filled with the ROM URL)
 # size = 165123000 # size of the package
 # builddate = 1590539371 # epoch of creation
 

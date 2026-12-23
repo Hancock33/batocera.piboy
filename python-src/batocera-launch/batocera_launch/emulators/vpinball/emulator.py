@@ -82,7 +82,7 @@ class VPinball(Emulator):
     async def configure_windows(self) -> None:
         screens = await self.screens
 
-        # windows position is handled by coordinates by the application (xorg) or the window manager (wayland)
+        # window position is handled by coordinates by the application (xorg) or the window manager (wayland)
         playfield_screen, backglass_screen = get_playfield_and_backglass_screens(self.config, screens)
         await configure_windows(
             'vpinball',

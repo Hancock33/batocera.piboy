@@ -38,7 +38,7 @@ class ZX81(Core):
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # Tape Fast Load
         core_options.set('81_fast_load', 'enabled')
-        # Enables sound emulatio
+        # Enables sound emulation
         core_options.set('81_sound', 'Zon X-81')
         # Colorisation (Chroma 81)
         if chroma := self.config.get('81_chroma_81'):

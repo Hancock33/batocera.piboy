@@ -481,7 +481,7 @@ class Cemu(Emulator):
         with config_file.open('w', encoding='utf-8') as xml:
             dom_string = '\n'.join(
                 s for s in config.toprettyxml().splitlines() if s.strip()
-            )  # remove ugly empty lines while minidom adds them...
+            )  # remove ugly empty lines as minidom adds them...
             xml.write(dom_string)
 
     def _write_controller_config(self) -> None:
@@ -493,7 +493,7 @@ class Cemu(Emulator):
 
         ## CONTROLLER: Create the config xml files
 
-        # cemu assign pads by uuid then by index with the same uuid
+        # cemu assigns pads by uuid then by index with the same uuid
         # so, if 2 pads have the same uuid, the index is not 0 but 1 for the 2nd one
         # sort pads by index
         pads_by_index = sorted(self.controllers, key=lambda pad: pad.index)
@@ -575,7 +575,7 @@ class Cemu(Emulator):
         # Create the settings file
         await self._write_settings_xml()
 
-        # Set-up the controllers
+        # Set up the controllers
         self._write_controller_config()
 
         if configure_emulator(rom):

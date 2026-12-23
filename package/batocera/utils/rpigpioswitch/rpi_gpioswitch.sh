@@ -17,9 +17,9 @@
 #v1.5 - add KINTARO for Kintaro/Roshambo cases
 #v1.6 - add ARGONONE for Rpi4 Argon One case fan control - @lbrpdx
 #v1.7 - add NESPI4 support - @lala
-#v1.8 - removed Witty-Pi (WiringPi package is not anymore!)
+#v1.8 - removed Witty-Pi (WiringPi package is no more!)
 #v1.9 - add POWERHAT for Rpi4 OneNineDesign case variants - @dmanlfc
-#v2.0 - add DESKPIPRO for Dekpi Pro case (RPi4) - @dmanlfc
+#v2.0 - add DESKPIPRO for DeskPi Pro case (RPi4) - @dmanlfc
 #v2.1 - added config switch to avoid double reboots - @dmanlfc
 #v2.2 - add PISTATION_LCD support - @dmanlfc
 #v2.3 - add ELEMENT14_PI_DESKTOP support - @dmanlfc
@@ -33,7 +33,7 @@
 #v3.1 - remove the RETROFLAG option in favour of RETROFLAG_ADV & add dtbo for retroflag cases - @dmanlfc
 #v3.2 - add Retroflag 64Pi case for Raspberry Pi 5 support.
 #v3.3 - fix mounting bugs & pironman updates
-#v3.4 - readded some old shell switches like ONOFFSHIM and MAUSBERRY
+#v3.4 - re-added some old shell switches like ONOFFSHIM and MAUSBERRY
 
 ### Array for Powerdevices, add/remove entries here
 
@@ -630,7 +630,7 @@ function element14_start()
 
 function element14_stop()
 {
-    # emulationstartion stop in the python script above, nothing to do here
+    # emulationstation stop in the python script above, nothing to do here
     true
 }
 

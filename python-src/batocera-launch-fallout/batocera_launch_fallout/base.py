@@ -141,7 +141,7 @@ class FalloutBase(Emulator):
         if not ini.has_section('MAIN'):
             ini.add_section('MAIN')
 
-        # Note: This will increase the minimum resolution to from 640x480 to 1280x960.
+        # Note: This will increase the minimum resolution from 640x480 to 1280x960.
         ini.set('MAIN', 'SCALE_2X', '1' if self.resolution.width >= 1280 and self.resolution.height >= 960 else '0')
         ini.set('MAIN', 'SCR_WIDTH', f'{self.resolution.width}')
         ini.set('MAIN', 'SCR_HEIGHT', f'{self.resolution.height}')

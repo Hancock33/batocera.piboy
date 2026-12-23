@@ -95,7 +95,7 @@ ifneq ($(BATOCERA_EMULATIONSTATION_KEYS_FILE),)
 $(foreach key,$(BATOCERA_EMULATIONSTATION_KEYS),$(eval $(call BATOCERA_EMULATIONSTATION_ADD_KEY,$(key))))
 endif
 
-### translations: merge batocera-es-system strings into the ES catalogs
+### translations: merge batocera-es-system strings into the ES catalogues
 define BATOCERA_EMULATIONSTATION_EXTERNAL_POS
 	cp $(STAGING_DIR)/usr/share/batocera-es-system/es_external_translations.h \
 		$(STAGING_DIR)/usr/share/batocera-es-system/es_keys_translations.h \

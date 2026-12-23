@@ -43,8 +43,8 @@ class LibretroInfo:
 
     @classmethod
     def load(cls, core: str, /) -> Self | None:
-        # for each core, a file /usr/lib/<core>.info must exit, otherwise, info such as rewinding/netplay will not work
-        # to do a global check : cd /usr/lib/libretro && for i in *.so; do INF=$(echo $i | sed -e s+/usr/lib/libretro+/usr/share/libretro/info+ -e s+\.so+.info+); test -e "$INF" || echo $i; done
+        # for each core, a file /usr/lib/<core>.info must exist, otherwise, info such as rewinding/netplay will not work
+        # to do a global check: cd /usr/lib/libretro && for i in *.so; do INF=$(echo $i | sed -e s+/usr/lib/libretro+/usr/share/libretro/info+ -e s+\.so+.info+); test -e "$INF" || echo $i; done
         if not (info_file := cls.file(core)).exists():
             return None
 

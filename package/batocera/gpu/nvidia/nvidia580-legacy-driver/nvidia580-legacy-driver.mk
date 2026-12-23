@@ -16,7 +16,7 @@ NVIDIA580_LEGACY_DRIVER_EXTRACT_DEPENDENCIES = host-zstd
 
 ifeq ($(BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER_XORG),y)
 
-# Since nvidia-driver are binary blobs, the below dependencies are not
+# Since nvidia-driver are binary blobs, the dependencies below are not
 # strictly speaking build dependencies of nvidia-driver. However, they
 # are build dependencies of packages that depend on nvidia-driver, so
 # they should be built prior to those packages, and the only simple
@@ -29,7 +29,7 @@ NVIDIA580_LEGACY_DRIVER_DEPENDENCIES += libglvnd mesa3d xlib_libX11 xlib_libXext
 # batocera modified to support the vendor-neutral "dispatching" API/ABI
 #   https://github.com/aritger/linux-opengl-abi-proposal/blob/master/linux-opengl-abi-proposal.txt
 #batocera generic GL libraries are provided by libglvnd
-#batocera only vendor version are installed
+#batocera only vendor versions are installed
 NVIDIA580_LEGACY_DRIVER_LIBS_GL = \
 	libGLX_nvidia.so.$(NVIDIA580_LEGACY_DRIVER_VERSION)
 
@@ -114,7 +114,7 @@ NVIDIA580_LEGACY_DRIVER_X_MODS = \
 endif # X drivers
 
 # cuda required for vkd3d
-# don't install large unessesary cuda libs however
+# don't install large unnecessary cuda libs however
 ifeq ($(BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER_CUDA),y)
 NVIDIA580_LEGACY_DRIVER_LIBS += \
 	libcuda.so.$(NVIDIA580_LEGACY_DRIVER_VERSION) \

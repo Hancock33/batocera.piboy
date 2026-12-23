@@ -94,7 +94,7 @@ do_format() {
 	fi
 
 	# erasing the current position headers of the coming partition
-	# because if there was already a partition at the same place (ie reformatting)
+	# because if there was already a partition at the same place (i.e. reformatting)
 	# 1. automount will mount it
 	# 2. mkfs will complain that there is already some data and start to ask questions
 	echo "erasing disk headers for ${FORMATDISK}..."

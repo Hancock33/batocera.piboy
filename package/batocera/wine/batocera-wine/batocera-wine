@@ -4,7 +4,7 @@ ACTION=${2,,}                                                                   
 GAMENAME="$3"                                                                        # fullpath to game: e.g. /userdata/roms/windows/Age of Empires.wine
 TRICK=${4,,}                                                                         # WINE-tricks, see https://github.com/Winetricks/winetricks
 ROMGAMENAME=$(basename "${GAMENAME}")                                                # gamedir or gameexecutable: e.g. "Age of Empires.wine" or "AoE_inst.exe"
-ROMBASEDIR=$(dirname "${GAMENAME}")                                                  # gamedir or rootdir: eg "/userdata/roms/windows" if AoE is a wine.dir
+ROMBASEDIR=$(dirname "${GAMENAME}")                                                  # gamedir or rootdir: e.g. "/userdata/roms/windows" if AoE is a wine.dir
 GAMEEXT="${GAMENAME##*.}"                                                            # gameextension: pc, wine, exe, msi
 INST_ROMGAMENAME=                                                                    # installed game with stripped extension and unique filename based on time+date
 # log scripts (aka winserver) running time with bash builtin command
@@ -32,7 +32,7 @@ WINETRICKS=
 WINE_SAVEDIR=
 WINE_SAVEFILES=
 SYSTEM_SAVEDIR=
-# createAutorunCmd() tries to creates automatically autorun.cmd if you use windows_installs with msi/exe
+# createAutorunCmd() tries to automatically create autorun.cmd if you use windows_installs with msi/exe
 # a basic exe-filter is here in the script, user can set advanced one, see i and ii in function
 AUTORUN_FILEMASK="$4"
 AUTORUN_FOUNDEXE=
@@ -56,10 +56,10 @@ stopWineServer() {
         return 0
     fi
 
-    #kill all process with wineprefix as envvar if wineserver is still not stopped
+    #kill all processes with wineprefix as envvar if wineserver is still not stopped
     declare -a PIDS
 
-    # find all process with wineprefix environment
+    # find all processes with wineprefix environment
     for PID in $(ps -e -o pid=); do
         if grep -z "WINEPREFIX=${WINEPOINT}" "/proc/$PID/environ" 2>/dev/null; then
             PIDS+=("$PID")
@@ -276,7 +276,7 @@ wine_options() {
     export WINE_ENABLE_HIDRAW=0
     [[ "${ENABLE_HIDRAW}" = 1 ]] && WINE_ENABLE_HIDRAW=1
 
-    #ge-proton11 force hidraw by default and don't report any sony gamepad through sdl
+    #ge-proton11 forces hidraw by default and doesn't report any sony gamepad through sdl
     if grep -aq "hidraw handles native reports" "${WINE_LIB64_DIR}/x86_64-unix/winebus.so" 2>/dev/null; then
         [[ -z "${ENABLE_HIDRAW}" ]] && WINE_ENABLE_HIDRAW=1
         [[ "${WINE_ENABLE_HIDRAW}" = 1 ]] && export PROTON_SONY_HIDRAW_XINPUT=1
@@ -520,7 +520,7 @@ fonts_install() {
     return 0
 }
 
-# different runners version have different directory layout
+# different runner versions have different directory layout
 find_runner_dll_dir() {
     local COMPONENT="$1"
     local ARCH="$2"
@@ -551,7 +551,7 @@ find_runner_dll_dir() {
 
 
 #wine-custom && wine-proton have wined3d dll statically linked.
-#ge-proton need to manually add libvkd3d && icu.
+#ge-proton needs to manually add libvkd3d && icu.
 #https://github.com/bottlesdevs/Bottles/issues/3485
 geproton_libs_install() {
     WINEPREFIX=$1
@@ -587,7 +587,7 @@ dxvk_install() {
     WINEPREFIX=$1
     local SRC; local DDRAW_DIR
 
-    # find if custom runner have his own dxvk version
+    # find if custom runner has its own dxvk version
     CUSTOM_RUNNER_DXVK=$(find_runner_dll_dir dxvk x86_64-windows) || CUSTOM_RUNNER_DXVK=""
 
     # install dxvk only on system where it is available (aka, not x86)
@@ -703,7 +703,7 @@ sandboxing_prefix() {
 
     echo "Remove Symblink"
     # replace some links by folders.
-    # don't create all folders in case links doesn't exist to not create both Music and My Music at the same time (old wine uses My Music, new wine uses Musics)
+    # don't create all folders in case links don't exist to not create both Music and My Music at the same time (old wine uses My Music, new wine uses Musics)
     local DIR=""
 
     for DIR in "Downloads" "Documents" "My Documents" "Music" "My Music" "Pictures" "My Pictures" "Videos" "My Videos" "Templates"
@@ -1058,11 +1058,11 @@ createAutorunCmd() {
     local i; local ii
 
     #Improved version of creating a CMD-file - the FILTER array can handle RegEx like * and ? - grep strips every line with a #-literal
-    #Using RexEx extensions from user created files, ~/../roms/windows_installers is preferred over ~/../saves/windows_installers
+    #Using RegEx extensions from user created files, ~/../roms/windows_installers is preferred over ~/../saves/windows_installers
     i="/userdata/roms/windows_installers/autorun-regex.txt"
     ii="/userdata/saves/windows_installers/autorun-regex.txt"
     [[ -e "$i" ]] || { [[ -e "$ii" ]] && i="$ii"; } && { dos2unix -k -q "$i"; readarray -t AUTORUN_FILTER < <(grep -v -E "^[[:space:]*]|[#]|^[[:space:]]*$" "$i"); }
-    # Pre-setted filter to exclude some standard files from created WINEPREFIX
+    # Preset filter to exclude some standard files from created WINEPREFIX
     AUTORUN_FILTER+=("^.*/Windows Media Player/.*$" "^.*/Windows NT/.*$" "^.*/Internet Explorer/.*$" "^.*/drive_c/windows/.*$"
                      "^.*/[Uu]nins[[:alnum:]]{0,6}\.exe$" "^.*/[Ii]nstall(..)?\.exe$" "^.*/[Ss]etup\.exe$" "^.*/[Uu]nwise(..)?\.exe$")
 
@@ -1138,7 +1138,7 @@ install_iso() {
 }
 
 wine2squashfs() {
-    #GAMENAME is an .wine directory here, compress DIR -> FILE.wsquasfs
+    #GAMENAME is a .wine directory here, compress DIR -> FILE.wsquashfs
     GAMEDIR="$1"
     SQUASHFSFILE="$2"
     mksquashfs "${GAMEDIR}" "${SQUASHFSFILE}" -comp zstd || return 1
@@ -1335,7 +1335,7 @@ case "${ACTION}" in
 
     "install")
         # Sync windows_installers and windows, so setting from installer section will be used for the installed program
-        # This method is very safe and it syncs all settings between the 2 systems, $INST_ROMGAMENAME is used for an unique filename
+        # This method is very safe and it syncs all settings between the 2 systems, $INST_ROMGAMENAME is used for a unique filename
         INST_ROMGAMENAME="$(date +%y%m%d-%H%M%S)_${ROMGAMENAME%.*}.wine"
 
         while read i; do
@@ -1412,7 +1412,7 @@ case "${ACTION}" in
         #show only list of exes if autorun-list/count is set otherwise...
         [[ "${ACTION}" == "autorun-list" ]]  && { printf '%s\n' "${AUTORUN_FOUNDEXE[@]}"; exit 0; }
         [[ "${ACTION}" == "autorun-count" ]] && { echo ${#AUTORUN_FOUNDEXE[@]}; exit 0; }
-        #...show list with entries numbers to select
+        #...show list with entry numbers to select
         if [[ ${#AUTORUN_FOUNDEXE[@]} -gt 1 ]]; then
             echo "Found ${#AUTORUN_FOUNDEXE[@]} files in ${GAMENAME}"
             echo "0) Enter 0 or CTRL+C to abort creation of autorun.cmd"

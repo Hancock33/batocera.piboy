@@ -401,7 +401,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
 
     @cached_property
     def bezel_files(self) -> BezelFiles | None:
-        # by order choose :
+        # choose in this order:
         # rom name in the system subfolder of the user directory (gb/mario.png)
         # rom name in the system subfolder of the system directory (gb/mario.png)
         # rom name in the user directory (mario.png)
@@ -594,7 +594,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 )
                 return None
 
-            # the ingame image and the bezel free space must feet
+            # the ingame image and the bezel free space must fit
             ## the bezel top and bottom cover must be minimum
             # in case there is a border, force it
             if bezel_info.top is not None and bezel_info.top / bezel_height > max_cover:
@@ -674,7 +674,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 )
                 return None
 
-        # if screen and bezel sizes doesn't match, resize
+        # if screen and bezel sizes don't match, resize
         if bezel_width != self.output_resolution.width or bezel_height != self.output_resolution.height:
             _logger.debug('bezel needs to be resized')
             output_png_file = Path('/tmp/bezel.png')

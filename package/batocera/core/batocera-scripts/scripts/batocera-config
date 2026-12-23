@@ -69,7 +69,7 @@ if [ "$command" = "setRootPassword" ]; then
         exit 0
     fi
 
-    # if no password if provided, generate one
+    # if no password is provided, generate one
     if test -z "${PASSWD}"; then
         PASSWD=$(tr -cd _A-Z-a-z-0-9 < /dev/urandom | fold -w8 | head -n1)
     fi
@@ -97,7 +97,7 @@ fi
 
 if [ "$command" = "overscan" ]; then
     if [ "$mode" = "set" ];then
-        # set will set overscan values abd  also enable this mode
+        # set will set overscan values and also enable this mode
         if [ -z "$extra1" ] || [ -z "$extra2" ] || [ -z "$extra3" ] || [ -z "$extra4" ]; then
             echo "$0 $command $mode needs 4 arguments:"
             echo "$0 $command $mode overscan_left overscan_right overscan_top overscan_bottom"

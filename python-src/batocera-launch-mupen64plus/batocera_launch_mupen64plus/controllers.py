@@ -55,7 +55,7 @@ def _get_controller_line(
     value = ''
     input_type = input_.type
     if input_type == 'button':
-        if mupen_setting_name in ('X Axis', 'Y Axis'):  # special case for these 2 axis...
+        if mupen_setting_name in ('X Axis', 'Y Axis'):  # special case for these 2 axes...
             # hum, a button is mapped on an axis, find the reverse button
             if input_.name == 'up':
                 if 'down' in all_inputs:
@@ -75,7 +75,7 @@ def _get_controller_line(
             # normal button
             value = f'button({input_.id})'
     elif input_type == 'hat':
-        if mupen_setting_name in ('X Axis', 'Y Axis'):  # special case for these 2 axis...
+        if mupen_setting_name in ('X Axis', 'Y Axis'):  # special case for these 2 axes...
             if input_.value == '1' or input_.value == '8':  # only for the lower value to avoid duplicate
                 value = (
                     f'hat({input_.id} {_MUPEN_HAT_TO_AXIS[input_.value]} {_MUPEN_HAT_TO_REVERSE_AXIS[input_.value]})'
@@ -85,9 +85,9 @@ def _get_controller_line(
     elif input_type == 'axis':
         # Generic case for joystick1up and joystick1left
         if mupen_setting_name in _MUPEN_DOUBLE_AXIS.values():
-            # X axis : value = -1 for left, +1 for right
-            # Y axis : value = -1 for up, +1 for down
-            # we configure only left and down to not configure 2 times each axis
+            # X axis: value = -1 for left, +1 for right
+            # Y axis: value = -1 for up, +1 for down
+            # we configure only left and down to avoid configuring each axis twice
             if input_.name in ('left', 'up', 'joystick1left', 'joystick1up', 'joystick2left', 'joystick2up'):
                 if input_.value == '-1':
                     value = f'axis({input_.id}-,{input_.id}+)'
@@ -216,7 +216,7 @@ class Mupen64PlusControllersMixin(Emulator):
         if 'l2' not in controller.inputs:
             mupen_mapping['pageup'] = mupen_mapping['l2']
 
-        # if joystick1up is not available, use up/left while these keys are more used
+        # if joystick1up is not available, use up/left as these keys are more used
         if 'joystick1up' not in controller.inputs:
             mupen_mapping['up'] = mupen_mapping['joystick1up']
             mupen_mapping['down'] = mupen_mapping['joystick1down']

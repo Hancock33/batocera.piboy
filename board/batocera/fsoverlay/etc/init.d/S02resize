@@ -85,8 +85,8 @@ get_partition_size_mb() {
     echo $((size_kb / 1024 / 1024))
 }
 
-# Executing parameters and watch background pid
-# Changes text messages parsed to dialog --mixedgauge
+# Execute parameters and watch the background pid
+# Change text messages passed to dialog --mixedgauge
 function textoutput()
 {
     local cmd_str="$3"
@@ -108,7 +108,7 @@ function textoutput()
     wait $pid
     ret=$?
     echo "cmd code:$ret" >> "$LOG"
-    arr[$1]=$ret #msg: Depends from return value
+    arr[$1]=$ret #msg: Depends on return value
     if [ $ret -ne 0 ]; then
         display_error
     fi

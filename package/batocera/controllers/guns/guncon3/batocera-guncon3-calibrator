@@ -87,7 +87,7 @@ class Emulated_gun:
                 ecodes.BTN_TOOL_DOUBLETAP,
                 ecodes.BTN_TOOL_TRIPLETAP,
                 ecodes.BTN_TOOL_QUADTAP]:
-                evkeys.append(x)  # avoid some buttons causing issues to libinput
+                evkeys.append(x)  # avoid some buttons causing issues with libinput
 
         self.target = evdev.UInput(name=name+" calibrated", events={
             ecodes.EV_ABS: [
@@ -159,7 +159,7 @@ class Gun:
             self.check_calibration_hold()
             return
         try:
-            # Leer todos los eventos presentes en la cola
+            # Read all the events present in the queue
             for event in self.device.read():
                 if event.type == ecodes.EV_ABS:
                     #print("Event ABS")
@@ -192,7 +192,7 @@ class Gun:
                     if event.code == ecodes.BTN_1:
                         self.btn_1 = event.value
         except BlockingIOError:
-            pass  # Ignorar la excepción y continuar
+            pass  # Ignore the exception and continue
         except OSError as e:
             raise DeviceGone(str(e))
         self.check_calibration_hold()
@@ -229,7 +229,7 @@ class Gun:
     def set_calibrate(self, value):
         self.calibrate = value
 
-    # Propiedad para acceder a self.calibrate
+    # Property to access self.calibrate
     def iscalibrate(self):
         return self.calibrate
 
@@ -260,7 +260,7 @@ def main():
     try:
         while True:
             if gun.iscalibrate():
-                # button calibration pressed
+                # calibration button pressed
                 # set to centre the pointer
                 if egun.calibrated == 1:
                     # reset values
@@ -279,7 +279,7 @@ def main():
                 gun.read_input(0.05)
                 g_state = gun.get_state()
                 if g_state["btn_trigger"] == 1:
-                    #enter to calibration loop
+                    #enter the calibration loop
                     print("btn trigger = 1")
                     if cal.calibration_step > 1:
                         print(

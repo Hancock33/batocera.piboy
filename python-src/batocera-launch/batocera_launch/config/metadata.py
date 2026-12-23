@@ -32,9 +32,9 @@ if TYPE_CHECKING:
 
 _logger = logging.getLogger(__name__)
 
-# hardcoded list of system for arcade
+# hardcoded list of systems for arcade
 # this list can be found in es_system.yml
-# at this stage we don't know if arcade will be kept as one system only in metadata, so i hardcode this list for now
+# at this stage we don't know if arcade will be kept as one system only in metadata, so I hardcode this list for now
 _ARCADE_SYSTEMS: Final = {
     'lindbergh',
     'naomi',

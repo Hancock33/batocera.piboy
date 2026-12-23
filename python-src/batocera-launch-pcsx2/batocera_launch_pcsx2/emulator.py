@@ -188,7 +188,7 @@ class Pcsx2(Emulator):
 
     @cached_property
     def _use_emulator_wheels(self) -> bool:
-        # the virtual type is the virtual wheel that use a physical wheel to manipulate the pad
+        # the virtual type is the virtual wheel that uses a physical wheel to manipulate the pad
         return self._playing_with_wheel and self._wheel_type != 'Virtual'
 
     async def configure(self) -> Command:
@@ -225,11 +225,11 @@ class Pcsx2(Emulator):
         }
 
         # wheels won't work correctly when SDL_GAMECONTROLLERCONFIG is set. excluding wheels
-        # from SDL_GAMECONTROLLERCONFIG doesn't fix too.
+        # from SDL_GAMECONTROLLERCONFIG doesn't fix it either.
         if not self._use_emulator_wheels:
             envcmd['SDL_GAMECONTROLLERCONFIG'] = self.get_sdl_game_controller_config()
 
-        # ensure we have the patches.zip file to avoid message.
+        # ensure we have the patches.zip file to avoid a message.
         pcsx2_patches.parent.mkdir(parents=True, exist_ok=True)
         if not pcsx2_patches.exists():
             shutil.copy(DATAINIT_DIR / 'bios' / 'ps2' / 'patches.zip', pcsx2_patches)
@@ -298,7 +298,7 @@ class Pcsx2(Emulator):
         pcsx2_ini_config.set('UI', 'HideMainWindowWhenRunning', 'true')
         pcsx2_ini_config.set('UI', 'DoubleClickTogglesFullscreen', 'false')
 
-        # clear to not have the window anywhere when switching from multi to single screen and vice and versa
+        # clear to avoid having the window anywhere when switching from multi to single screen and vice versa
         for opt in ('MainWindowGeometry', 'MainWindowState', 'DisplayWindowGeometry'):
             if pcsx2_ini_config.has_option('UI', opt):
                 pcsx2_ini_config.remove_option('UI', opt)
@@ -596,7 +596,7 @@ class Pcsx2(Emulator):
                     if nc == 1 and not gun1onport2 and 'start' in pad.inputs:
                         pcsx2_ini_config.set('USB1', 'guncon2_Start', f'SDL-{pad.index}/Start')
 
-                ### find a keyboard key to simulate the action of the player (always like button 2) ; search in batocera.conf, else default config
+                ### find a keyboard key to simulate the action of the player (always like button 2); search in batocera.conf, else default config
                 pedalkey = self.config.get('controllers.pedals1', pedals_keys[1])
                 pcsx2_ini_config.set('USB1', 'guncon2_C', f'Keyboard/{pedalkey.upper()}')
                 ###
@@ -607,7 +607,7 @@ class Pcsx2(Emulator):
                 for nc, pad in enumerate(controllers, start=1):
                     if (nc == 2 or gun1onport2) and 'start' in pad.inputs:
                         pcsx2_ini_config.set('USB2', 'guncon2_Start', f'SDL-{pad.index}/Start')
-                ### find a keyboard key to simulate the action of the player (always like button 2) ; search in batocera.conf, else default config
+                ### find a keyboard key to simulate the action of the player (always like button 2); search in batocera.conf, else default config
                 pedalkey = self.config.get('controllers.pedals2', pedals_keys[2])
                 pcsx2_ini_config.set('USB2', 'guncon2_C', f'Keyboard/{pedalkey.upper()}')
                 ###
