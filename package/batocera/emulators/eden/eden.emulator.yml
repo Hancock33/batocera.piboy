@@ -19,17 +19,18 @@ custom_features:
     prompt: RENDERING RESOLUTION
     description: Enhancement. Increase the rendering resolution. Makes 3D objects clearer.
     choices:
-      0.5x (360p/540p) [EXPERIMENTAL]: 0
-      0.75x (540p/810p) [EXPERIMENTAL]: 1
-      1x (720p/1080p): 2
-      1.5x (1080p/1620p) [EXPERIMENTAL]: 3
-      2x (1440p/2160p): 4
-      3x (2160p/3240p): 5
-      4x (2880p/4320p): 6
-      5x (3600p/5400p): 7
-      6x (4320p/6480p): 8
-      7x (5040p/7560p): 9
-      8x (5760p/8640p): 10
+      0.5x (360p/540p) [EXPERIMENTAL]: 1
+      0.75x (540p/810p) [EXPERIMENTAL]: 2
+      1x (720p/1080p) (Default): 3
+      1.25x (900p/1350p) [EXPERIMENTAL]: 4
+      1.5x (1080p/1620p) [EXPERIMENTAL]: 5
+      2x (1440p/2160p): 6
+      3x (2160p/3240p): 7
+      4x (2880p/4320p): 8
+      5x (3600p/5400p): 9
+      6x (4320p/6480p): 10
+      7x (5040p/7560p): 11
+      8x (5760p/8640p): 12
   eden_ratio:
     submenu: VIDEO
     prompt: ASPECT RATIO
@@ -39,8 +40,7 @@ custom_features:
       Force 4:3: 1
       Force 21:9: 2
       Force 16:10: 3
-      Force 32:9: 4
-      Stretch to window: 5
+      Stretch to window: 4
   eden_backend:
     submenu: RENDERING
     prompt: GRAPHICS API
@@ -91,16 +91,16 @@ custom_features:
       Bilinear: 1
       Bicubic: 2
       Gaussian: 3
-      ScaleForce: 4
-      AMD FidelityFX Super Resolution: 5
+      Lanczos: 4
+      ScaleForce: 5
+      AMD FidelityFX Super Resolution: 6
   eden_accuracy:
     submenu: RENDERING
     prompt: ACCURACY LEVEL
-    description: GPU emulation accuracy. Most games render fine with Normal. High is required to ensure particles render correctly.
+    description: GPU emulation accuracy. Low is faster. High is required to ensure particles render correctly.
     choices:
-      Normal: 0
-      High: 1
-      Extreme: 2
+      Low: 0
+      High (Default): 1
   eden_sound_mode:
     prompt: CHOOSE SOUND OUTPUT MODE
     choices:

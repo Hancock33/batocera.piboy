@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, Final
 from batocera_common.configparser import CaseSensitiveRawConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CACHE, CONFIGS, SAVES
-from batocera_common.vulkan import get_vulkan_info
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
@@ -151,7 +150,7 @@ class Eden(Emulator):
         for directory in (_ROMS, _ROMS / 'dlc', _ROMS / 'update'):
             directory.mkdir(parents=True, exist_ok=True)
 
-        await self._write_config(self.config_dir / 'qt-config.ini')
+        self._write_config(self.config_dir / 'qt-config.ini')
 
         return Command(
             [_EDEN_BIN, '-f', '-g', self.rom],
@@ -164,7 +163,7 @@ class Eden(Emulator):
             },
         )
 
-    async def _write_config(self, config_file: Path, /) -> None:
+    def _write_config(self, config_file: Path, /) -> None:
         cfg = CaseSensitiveRawConfigParser()
         if config_file.exists():
             cfg.read(config_file)
@@ -214,30 +213,35 @@ class Eden(Emulator):
         _set(cfg, 'Cpu', 'cpu_accuracy', self.config.get_str('eden_cpuaccuracy', '0'))
 
         # Renderer
-        await self._configure_backend(cfg)
+        # vulkan_device is left alone: Eden sorts the devices itself, discrete GPUs first,
+        # so its index 0 is not vulkaninfo's GPU0.
         for key, option, default in (
-            ('aspect_ratio', 'eden_ratio', '0'),
+            ('backend', 'eden_backend', '0'),
             ('shader_backend', 'eden_shaderbackend', '0'),
             ('nvdec_emulation', 'eden_nvdec_emu', '2'),
             ('use_vsync', 'eden_vsync', '1'),
             ('max_anisotropy', 'eden_anisotropy', '0'),
-            ('resolution_setup', 'eden_scale', '2'),
+            ('resolution_setup', 'eden_scale', '3'),
             ('scaling_filter', 'eden_scale_filter', '1'),
             ('anti_aliasing', 'eden_aliasing_method', '0'),
         ):
             _set(cfg, 'Renderer', key, self.config.get_str(option, default))
         _set(cfg, 'Renderer', 'use_asynchronous_shaders', _bool(self.config.get_bool('eden_async_shaders', True)))
         _set(cfg, 'Renderer', 'use_asynchronous_gpu_emulation', _bool(self.config.get_bool('eden_async_gpu', True)))
-        _set(cfg, 'Renderer', 'gpu_accuracy', self.config.get_str('eden_accuracy', '0'), default='true')
+        # Values saved from older menus: 32:9 is gone (Stretch moved from 5 to 4) and so is Extreme accuracy
+        ratio = self.config.get_str('eden_ratio', '0')
+        _set(cfg, 'Renderer', 'aspect_ratio', '4' if ratio == '5' else ratio)
+        accuracy = self.config.get_str('eden_accuracy', '1')
+        _set(cfg, 'Renderer', 'gpu_accuracy', '1' if accuracy == '2' else accuracy)
 
         # System
         _set(cfg, 'System', 'language_index', self.config.get_str('eden_language') or str(_language_from_environment()))
         _set(cfg, 'System', 'region_index', self.config.get_str('eden_region') or str(_region_from_environment()))
+        _set(cfg, 'System', 'use_docked_mode', '1' if self.config.get_bool('eden_dock_mode', True) else '0')
+        _set(cfg, 'System', 'sound_index', self.config.get_str('eden_sound_mode', '1'))
+        _set(cfg, 'System', 'time_zone_index', self.config.get_str('eden_timezone', '0'))
 
         # Controls
-        _set(cfg, 'Controls', 'use_docked_mode', _bool(self.config.get_bool('eden_dock_mode', True)))
-        _set(cfg, 'Controls', 'sound_index', self.config.get_str('eden_sound_mode', '1'))
-        _set(cfg, 'Controls', 'time_zone_index', self.config.get_str('eden_timezone', '0'))
         _set(cfg, 'Controls', 'vibration_enabled', 'true')
         for n in range(len(self.controllers)):
             _set(cfg, 'Controls', f'player_{n}_type', self.config.get_str(f'p{n + 1}_pad', '0'))
@@ -249,16 +253,3 @@ class Eden(Emulator):
 
         with config_file.open('w') as f:
             cfg.write(f)
-
-    async def _configure_backend(self, cfg: CaseSensitiveRawConfigParser, /) -> None:
-        backend = self.config.get_str('eden_backend', '0') or '0'
-        _set(cfg, 'Renderer', 'backend', backend)
-
-        if backend != '1' or not (vulkan_info := await get_vulkan_info()):
-            return
-
-        # NOTE: adjust to the real attributes exposed by get_vulkan_info()
-        device = '0'
-        if getattr(vulkan_info, 'has_discrete_gpu', False):
-            device = str(getattr(vulkan_info, 'discrete_gpu_index', None) or 0)
-        _set(cfg, 'Renderer', 'vulkan_device', device, default='true')
