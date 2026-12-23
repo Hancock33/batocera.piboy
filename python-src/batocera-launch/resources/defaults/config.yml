@@ -689,10 +689,10 @@ nes:
   emulator: libretro
   core:     fceumm
 ngage:
-  emulator: eka2l1
+  emulator: libretro
   core:     eka2l1
 symbian:
-  emulator: eka2l1
+  emulator: libretro
   core:     eka2l1
 ngp:
   emulator: libretro
