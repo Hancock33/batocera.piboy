@@ -338,14 +338,14 @@ Engines|[sockpp](http://github.com/fpagliughi/sockpp)|v1.0.0|Dec 17, 2023
 Engines|[solarus-engine](http://gitlab.com/solarus-games/solarus)|v2.1.4|Sept 08, 2026
 Engines|[thextech](https://github.com/TheXTech/TheXTech)|v1.7.4.3|Dec 13, 2026
 Engines|[tic80](https://github.com/nesbox/TIC-80.git)|3f80fb39cdb07e1d4d71ec631edae0b6dc94dd21|Dec 13, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|3e50f810c778728ae6e233239008a435f532d5e6|Dec 22, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|24fe1d6c70d6855158ecd649730a15129ea54a64|Dec 22, 2026
 Firmwares|[alllinuxfirmwares](https://www.kernel.org/pub/linux/kernel/firmware)|20261124|Nov 24, 2026
 Firmwares|[broadcom-bt-firmware](https://github.com/winterheart/broadcom-bt-firmware.git)|v12.0.1.1105_p5|Jul 29, 2026
 Firmwares|[extralinuxfirmwares](http://github.com/batocera-linux/extralinuxfirmwares)|e9c1d95f2d707ddd7bb0ef9e4711914de3cb60c2|May 10, 2024
 Firmwares|[firmware-armbian](https://github.com/armbian/firmware)|23b70268dc07e13a7ed4a38c5bf4794443358dfd|Dec 22, 2026
 Firmwares|[firmware-esp8089](http://github.com/jwrdegoede/esp8089)|38cb0c10d70754392932a52d9335a29eed9c3b94|May 24, 2016
 Firmwares|[firmware-orangepi](http://github.com/orangepi-xunlong/firmware)|dc163b0ed2e0272d9ee31977a0e0a04884f0ae61|Sept 28, 2026
-Firmwares|[firmware-radxa-rkwifibt](http://github.com/JeffyCN/mirrors)|421b7dd8f3c67f66910710838a0be03f3575a3c9|Mar 10, 2022
+Firmwares|[firmware-radxa-rkwifibt](http://github.com/JeffyCN/mirrors)|e7a4fc70448ca2f66b3df50cabe527916b42bdad|Nov 11, 2022
 Firmwares|[firmware-radxa](http://github.com/radxa-pkg/radxa-firmware)|0.2.44|Nov 13, 2026
 Firmwares|[meson-firmware](http://github.com/LibreELEC/meson-firmware)|662b843714ac18e92b19887fadc8d8b3d94fc814|Oct 07, 2026
 Firmwares|[msm-firmware-loader](https://gitlab.nura.eco/nura/msm-firmware-loader/-/archive/)|1.9.0|Oct 08, 2026
@@ -569,7 +569,7 @@ Utils|[fake-hwclock](https://git.einval.com/git/fake-hwclock.git)|v0.15|Jul 12, 
 Utils|[fastfetch](http://github.com/fastfetch-cli/fastfetch)|2.73.1|Dec 19, 2026
 Utils|[fdupes](http://github.com/adrianlopezroche/fdupes)|v2.5.2|Dec 11, 2026
 Utils|[flatpak](https://github.com/flatpak/flatpak/releases)|1.19.4|Nov 24, 2026
-Utils|[gamescope](https://github.com/ValveSoftware/gamescope)|3.17.3|Dec 18, 2026
+Utils|[gamescope](https://github.com/ValveSoftware/gamescope)|3.17.4|Dec 22, 2026
 Utils|[grim](https://git.sr.ht/~emersion/grim/refs/download/v)|1.4.1|Jun 14, 2023
 Utils|[innoextract](http://github.com/dscharrer/innoextract)|6e9e34ed0876014fdb46e684103ef8c3605e382e|Feb 06, 2025
 Utils|[jstest2](https://github.com/Grumbel/sdl-jstest)|fb44667c08aeca839a63bef6464aeade2c2d4e27|Oct 30, 2026
@@ -614,5 +614,5 @@ Wine|[vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton/releases)|
 Wine|[wine-custom](http://github.com/Hancock33/wine-tkg-batocera)|12.0rc3|Dec 19, 2026
 Wine|[wine-mono](https://github.com/wine-mono/wine-mono/releases)|wine-mono-11.3.0|Aug 13, 2026
 Wine|[wine-proton](http://github.com/CachyOS/wine-cachyos)|cachyos-11.0-20261217-proton-dev|Dec 17, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261222|Dec 22, 2026
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261223|Dec 23, 2026
 Wine|[winetricks](http://github.com/Winetricks/winetricks)|cee3f9a8dccb085f0a432dfa27fc5a20064f2700|Sept 23, 2026

@@ -125,6 +125,7 @@ Built with ![love](.github/love.png)
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
 Engines|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|77ddce6832ef32cec3888421c3c4645c828e0aab|Dec 23, 2026
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261223|Dec 23, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|66da8df6ca7ec229d16d3b7926900861b24b1cdc|Dec 23, 2026
 Emulators|[libretro-parallel-gx1](https://github.com/libretro/parallel-gx1.git)|5e57bd50b8e924ff66964655ad6088cd0883fec7|Dec 23, 2026
 Emulators|[libretro-parallel-n64](http://github.com/libretro/parallel-n64)|43c846de1e3375015db4c33e6fc901903184ff23|Dec 23, 2026
@@ -156,8 +157,8 @@ Libraries|[tomlplusplus](http://github.com/marzer/tomlplusplus)|v3.5.2|Dec 22, 2
 Ports|[fallout2-ce](http://github.com/fallout2-ce/fallout2-ce)|d112e7fb1e184a306ac6996af36849ff045c9dc4|Dec 22, 2026
 Ports|[sdlpop](http://github.com/NagyD/SDLPoP)|aa2a17b55aaa89d52fa8ad8bf632fc2cc41ed818|Dec 22, 2026
 Ports|[taradino](http://github.com/fabiangreffrath/taradino)|170e7b99a5a2cb1175fe03e27580eba57a84ffc8|Dec 22, 2026
+Utils|[gamescope](https://github.com/ValveSoftware/gamescope)|3.17.4|Dec 22, 2026
 Utils|[mangohud](http://github.com/flightlessmango/MangoHud)|v0.8.5-rc2|Dec 22, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261222|Dec 22, 2026
 Controllers|[xone](http://github.com/dlundqvist/xone)|e3785d761005f8287d560bc6725234c12825022f|Dec 22, 2026
 Controllers|[hid-tmff2](http://github.com/Kimplul/hid-tmff2)|431d0b63e2b7bbd51251f07a5a65adb67b980564|Dec 22, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|59bd7921acc47d855cf96112b83c7245600498e2|Dec 22, 2026
@@ -165,7 +166,7 @@ Engines|[easyrpg-player](http://github.com/EasyRPG/Player)|63a773fa5ac5de9138e4d
 Engines|[liblcf](http://github.com/EasyRPG/liblcf)|2df84eb9dc9ce239dc0627763f7e4c92e9a2aabb|Dec 22, 2026
 Engines|[libaltsound](http://github.com/vpinball/libaltsound)|63cd11367f48261369c02f43389eec136e4d9e40|Dec 22, 2026
 Engines|[libpinmame](http://github.com/vpinball/pinmame)|20211d61a55bc487cedd7249fc62ac3ad5b21d4d|Dec 22, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|3e50f810c778728ae6e233239008a435f532d5e6|Dec 22, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|24fe1d6c70d6855158ecd649730a15129ea54a64|Dec 22, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|c2a369ce39bbf2774f9be2accd9a5e87aa87eb65|Dec 22, 2026
 Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|9b8a7b5103c286d067daae3205a7f2e590759cf0|Dec 22, 2026
 Ports|[xash3d-fwgs](https://github.com/FWGS/xash3d-fwgs.git)|833df889073b25503f912d85bd030256873f96da|Dec 22, 2026
@@ -234,7 +235,6 @@ Emulators|[amiberry](http://github.com/BlitterStudio/amiberry)|v8.6.0|Dec 18, 20
 Emulators|[gopher64](https://github.com/gopher64/gopher64)|v1.2.6|Dec 18, 2026
 Emulators|[opencdi](http://github.com/sigsantilio/opencdi)|v0.4.6|Dec 18, 2026
 Emulators|[pcsx2-patches](http://github.com/PCSX2/pcsx2_patches)|1b2f9080d45ea626df84b818bcedf23c6edd635b|Dec 18, 2026
-Utils|[gamescope](https://github.com/ValveSoftware/gamescope)|3.17.3|Dec 18, 2026
 Controllers|[xpad-noone](http://github.com/forkymcforkface/xpad-noone)|f5b82c75932dd99d5041e25b6de2a58d3cd2a076|Dec 18, 2026
 Emulators|[libretro-amiberry](https://github.com/BlitterStudio/amiberry.git)|v8.6.0|Dec 18, 2026
 Emulators|[libretro-dosbox-pure](https://codeberg.org/schelling/dosbox-pure.git)|9f829672c0260b2cf0171a2fd2a297ae85a7dc51|Dec 18, 2026
@@ -700,6 +700,7 @@ Utils|[wlrctl](https://git.sr.ht/~brocellous/wlrctl/archive)|v0.2.2|May 16, 2023
 Boot|[batocera-shim-signed-efi-x64](https://launchpad.net/ubuntu/+archive/primary/+files)|1.58+15.8-0ubuntu1|Apr 04, 2023
 Controllers|[guncon3](http://github.com/pcnimdock/guncon3_dkms)|0dfe0feaa2afc37a8a70f6cd0f6c803ee4d89f40|Mar 22, 2023
 Emulators|[libretro-zc250x](https://github.com/netux79/zc250x-libretro.git)|cfe8da6aa8714f2a77dba81026a5a5560bc70ad6|Jan 25, 2023
+Firmwares|[firmware-radxa-rkwifibt](http://github.com/JeffyCN/mirrors)|e7a4fc70448ca2f66b3df50cabe527916b42bdad|Nov 11, 2022
 Gpu|[mali-G610](http://github.com/JeffyCN/mirrors)|e7a4fc70448ca2f66b3df50cabe527916b42bdad|Nov 11, 2022
 Libraries|[libcapsimage](http://github.com/simonowen/capsimage)|502015b6e117e7c52fd143025856f9b5b242b6d6|Sept 01, 2022
 Gpu|[mali-mp400-gbm](http://github.com/caesar-github/libmali)|8f46cc7b9777975f40323b0971f3483fa2aefcd3|Aug 16, 2022
@@ -708,7 +709,6 @@ Ports|[openclaw](http://github.com/pjasicek/OpenClaw)|5ee5740ca98377c76b13b50c84
 Utils|[make-dynpart-mappings](https://gitlab.com/flamingradian/make-dynpart-mappings/-/archive/)|10.2.4|Jun 10, 2022
 Hardware|[roshambo-case](http://github.com/mrfixit2001/Rock64-R64.GPIO)|986a7db7a6ffcbd3a78e65f1669cfe7dd81e9fa7|Apr 30, 2022
 Emulators|[libretro-zc210](https://github.com/netux79/zc210-libretro.git)|b6426da40b074245fda097fd345fa7c9cdbf152a|Apr 26, 2022
-Firmwares|[firmware-radxa-rkwifibt](http://github.com/JeffyCN/mirrors)|421b7dd8f3c67f66910710838a0be03f3575a3c9|Mar 10, 2022
 Python|[python-nfcpy](http://github.com/nfcpy/nfcpy)|v1.0.4|Mar 10, 2022
 Firmwares|[wave511-firmware](https://github.com/starfive-tech/buildroot/raw/)|7dd07bb55ed4f4f1507b4f2d0b1e95d39d94c0f2|Feb 17, 2022
 Utils|[l3afpad](http://github.com/stevenhoneyman/l3afpad)|16f22222116b78b7f6a6fd83289937cdaabed624|Feb 14, 2022
