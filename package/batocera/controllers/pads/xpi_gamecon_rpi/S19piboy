@@ -16,7 +16,13 @@ start_daemon() {
 
 case "$1" in
 	start)
-		echo always > /sys/kernel/mm/transparent_hugepage/enabled
+		# 1-2 GB boards: only on request, "always" costs too much memory there
+		mem_kb=$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)
+		if [ "${mem_kb}" -lt 2621440 ]; then
+			echo madvise > /sys/kernel/mm/transparent_hugepage/enabled
+		else
+			echo always > /sys/kernel/mm/transparent_hugepage/enabled
+		fi
 		echo advise > /sys/kernel/mm/transparent_hugepage/shmem_enabled
 		echo 0 > /proc/sys/vm/compaction_proactiveness
 		echo 0 > /sys/kernel/mm/transparent_hugepage/khugepaged/defrag
