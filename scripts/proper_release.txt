@@ -1,5 +1,4 @@
-﻿amiberry-lite.mk
-amiberry.mk
+﻿amiberry.mk
 armsx2.mk
 ayaneo-platform.mk
 azahar.mk

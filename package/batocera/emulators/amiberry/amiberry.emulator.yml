@@ -148,13 +148,11 @@ file_extensions:
   - uae
   - ipf
   - dms
-  - dmz
   - adz
   - lha
   - hdf
   - exe
   - zip
-  - raw
   - scp
 systems:
   - name: amiga500
@@ -165,16 +163,20 @@ systems:
     as_core:
       - A1200
       - A4000
+  - name: amigademo
+    as_core:
+      - A500
+      - A500+
+      - A1200
+      - A4000
   - name: amigacd32
     as_core: CD32
     file_extensions: &amigacd32
       - bin
+      - chd
       - cue
       - iso
-      - chd
+      - m3u
   - name: amigacdtv
     as_core: CDTV
-    file_extensions:
-      values: *amigacd32
-      add:
-        - m3u
+    file_extensions: *amigacd32

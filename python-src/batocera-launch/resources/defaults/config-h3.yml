@@ -5,17 +5,20 @@ default:
     retroarch.menu_driver: xmb
 
 amiga1200:
-  emulator: libretro
-  core:     uae4arm
+  emulator: amiberry
+  core:     A1200
 amiga500:
-  emulator: libretro
-  core:     uae4arm
+  emulator: amiberry
+  core:     A500
 amigacd32:
-  emulator: libretro
-  core:     uae4arm
+  emulator: amiberry
+  core:     CD32
 amigacdtv:
   emulator: libretro
   core:     uae4arm
+amigademo:
+  emulator: amiberry
+  core:     A500
 atomiswave:
   emulator: libretro
   core:     flycast

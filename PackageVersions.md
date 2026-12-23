@@ -67,7 +67,6 @@ Core|[batocera-notice](http://github.com/batocera-linux/batocera-notice)|d8877e6
 Core|[batocera-settings](http://github.com/batocera-linux/mini_settings)|0.0.6|Oct 21, 2026
 Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|524720a75f386ce6628a096e55312ec5d0c4826a|Dec 22, 2026
 Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|90a74fc1f9730afdf80efa1f2eafe70e7f850e29|Dec 20, 2026
-Emulators|[amiberry-lite](http://github.com/BlitterStudio/amiberry-lite)|v5.9.7|Nov 28, 2026
 Emulators|[amiberry](http://github.com/BlitterStudio/amiberry)|v8.6.0|Dec 18, 2026
 Emulators|[applewin](https://github.com/audetto/AppleWin.git)|b218caa6e7fb941d51a92280d26487cf91e9c5cd|Dec 17, 2026
 Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|4adeb1f435a40474991caf0e175ff4d25f2cc437|Dec 19, 2026

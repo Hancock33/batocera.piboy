@@ -50,6 +50,9 @@ _WHDBOOT_DOWNLOAD_TIMEOUT: Final = 60  # seconds
 # deliberately not per-system (self.saves_dir / self.bios_dir)
 _LOG_FILE: Final = LOGS / 'amiberry.log'
 
+# floppy images amiberry opens by itself, alone or at the root of a .zip
+_DISK_EXTENSIONS: Final = {'adf', 'adz', 'dms', 'ipf', 'scp'}
+
 # default cpu model for each system
 _MODEL_CPU: Final = {
     'A500': '68000',
@@ -134,22 +137,23 @@ def _get_rom_type(filepath: Path, /) -> str:
         return 'HDF'
     if extension == 'uae':
         return 'UAE'
-    if extension in ('iso', 'cue', 'chd'):
+    if extension in ('iso', 'cue', 'chd', 'bin'):
         return 'CD'
-    if extension in ('adf', 'ipf'):
+    # amiberry wraps a bare amiga program in a bootable floppy
+    if extension in _DISK_EXTENSIONS or extension == 'exe':
         return 'DISK'
     if extension == 'zip':
         # can be either whdl or adf
         with zipfile.ZipFile(filepath) as zip_file:
             for zip_filename in zip_file.namelist():
                 if zip_filename.find('/') == -1:  # at the root
-                    inner_extension = Path(zip_filename).suffix[1:]
+                    inner_extension = Path(zip_filename).suffix[1:].lower()
                     if inner_extension == 'info':
                         return 'WHDL'
                     if inner_extension == 'lha':
                         _logger.warning("Amiberry doesn't support .lha inside a .zip")
                         return 'UNKNOWN'
-                    if inner_extension in ('adf', 'ipf'):
+                    if inner_extension in _DISK_EXTENSIONS:
                         return 'DISK'
         # no info or adf file found
         return 'UNKNOWN'
