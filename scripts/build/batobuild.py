@@ -14,6 +14,8 @@
     batobuild remove-wine              remove Wine packages (x86)
     batobuild kernel                   delete kernel packages
 
+While building, each package line shows its position, e.g. ">>> [12/340] zlib".
+
 Add -n/--dry-run to any command to see what would happen without doing it.
 
 Paths can be overridden with BATO_REPO, BATO_BUILD_DIR and BATO_DL_DIR.
@@ -21,12 +23,14 @@ Paths can be overridden with BATO_REPO, BATO_BUILD_DIR and BATO_DL_DIR.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shlex
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -258,6 +262,85 @@ def disk_usage(path: Path) -> int:
 
 
 # --------------------------------------------------------------------------
+# Package progress
+# --------------------------------------------------------------------------
+class PackageCounter:
+    """Adds [n/total] to buildroot's ">>> package version Step" lines.
+
+    total is the number of packages this build has to do, not all of them.
+    n goes up when a package is first mentioned, so in a parallel build the
+    lines of several packages, each with its own number, are mixed.
+    """
+
+    MESSAGE = re.compile(r">>> (?=(\S+))")
+
+    def __init__(self, known: set[str], pending: set[str]):
+        self.known = known
+        self.pending = set(pending)
+        self.numbers: dict[str, int] = {}
+
+    def annotate(self, line: str) -> str:
+        m = self.MESSAGE.search(line)
+        if not m or m[1] not in self.known:  # e.g. "Finalizing target directory"
+            return line
+        self.pending.add(m[1])  # may be redone although it was marked installed
+        n = self.numbers.setdefault(m[1], len(self.numbers) + 1)
+        return f"{line[:m.end()]}[{n}/{len(self.pending)}] {line[m.end():]}"
+
+
+def needs_build(t: Target, pkg: dict) -> bool:
+    """Whether buildroot will print a step for this package (a show-info entry)."""
+    stamps = t.path / pkg["stamp_dir"]
+    if (stamps / ".stamp_installed").exists():
+        return False
+    # Built already and nothing to install: only a stamp is touched, silently.
+    # Host packages have no install_* keys, they always install.
+    installs = "install_target" not in pkg or any(
+        pkg.get(f"install_{where}") for where in ("target", "staging", "images"))
+    return installs or not (stamps / ".stamp_built").exists()
+
+
+def count_packages(t: Target) -> PackageCounter | None:
+    """Ask buildroot for the package list; None (no counter) if that fails."""
+    step(f"Counting packages for {t.label()}")
+    try:
+        proc = subprocess.run(["make", "--no-print-directory", "-s", "show-info"],
+                              cwd=t.path, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, encoding="utf-8", errors="replace")
+        blob = next(line for line in proc.stdout.splitlines() if line.startswith("{"))
+        # root filesystems are listed too, but have no stamp_dir
+        packages = {name: p for name, p in json.loads(blob).items() if "stamp_dir" in p}
+    except (OSError, StopIteration, ValueError) as exc:
+        warn(f"no package counter: `make show-info` failed ({type(exc).__name__})")
+        return None
+    pending = {name for name, p in packages.items() if needs_build(t, p)}
+    done = sorted(set(packages) - pending)
+    info(f"{len(packages)} packages: {len(pending)} to build, {len(done)} already done"
+         + (f" ({', '.join(done)})" if 0 < len(done) <= 5 else ""))
+    return PackageCounter(set(packages), pending)
+
+
+def run_counted(cmd: list[str], cwd: Path, env: dict | None, counter: PackageCounter) -> int:
+    """Run a build, numbering the package lines it prints."""
+    proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE)
+
+    def relay() -> None:
+        for raw in proc.stdout:
+            print(counter.annotate(raw.decode("utf-8", "replace")), end="", flush=True)
+
+    reader = threading.Thread(target=relay, daemon=True)
+    reader.start()
+    try:
+        rc = proc.wait()
+    except BaseException:
+        proc.kill()
+        raise
+    # A daemon left behind by a package can hold the pipe open: don't wait for it.
+    reader.join(timeout=5)
+    return rc
+
+
+# --------------------------------------------------------------------------
 # Session: everything that touches the disk or runs a command
 # --------------------------------------------------------------------------
 class Session:
@@ -305,7 +388,7 @@ class Session:
 
     # -- commands ----------------------------------------------------------
     def run(self, cmd: list[str], *, cwd: Path, env: dict | None = None,
-            quiet: bool = False) -> int:
+            quiet: bool = False, counter: PackageCounter | None = None) -> int:
         if self.dry_run:
             info("$ " + shlex.join(cmd))
             return 0
@@ -317,6 +400,8 @@ class Session:
                     tail = "\n".join(proc.stdout.strip().splitlines()[-15:])
                     print(dim(tail))
                 return proc.returncode
+            if counter:
+                return run_counted(cmd, cwd, env, counter)
             return subprocess.run(cmd, cwd=cwd, env=env).returncode
         except FileNotFoundError as exc:
             print(red(f"  cannot run {cmd[0]}: {exc}"))
@@ -424,8 +509,9 @@ def cmd_build(s: Session, a: argparse.Namespace) -> int:
             s.run(["sudo", "sh", "-c", "rm -rf /tmp/*"], cwd=HOME)
         started = time.monotonic()
         env = {**os.environ, "CONFIG_SHELL": "/bin/bash"}
+        counter = None if s.dry_run else count_packages(t)
         with background(t.bg):
-            rc = s.run(brmake_command(), cwd=t.path, env=env)
+            rc = s.run(brmake_command(), cwd=t.path, env=env, counter=counter)
         results.append((t, rc, time.monotonic() - started))
         if rc and not a.keep_going:
             warn(f"{t.name} failed (exit {rc}) - stopping (--no-keep-going).")
