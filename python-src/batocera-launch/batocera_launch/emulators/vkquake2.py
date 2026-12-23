@@ -117,7 +117,7 @@ class VKQuake2(Emulator):
 
         shutil.copytree(_SOURCE_DIR, _ROM_DIR, dirs_exist_ok=True, copy_function=shutil.copy2)
 
-        args: list[str | Path] = ['/userdata/roms/ports/quake2/quake2', '-datadir', '/userdata/roms/ports/quake2']
+        args: list[str | Path] = ['/userdata/roms/ports/quake2/quake2']
 
         # Force fullscreen at the current video mode (vk_mode -1 = custom size)
         args.extend(
