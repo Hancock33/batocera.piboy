@@ -29,18 +29,18 @@ index 4a08854..ceae0e7 100644
 +    if (nJoystick_ == 0)
 +    {
 +      a = GetOption(joya1);
-+      b = GetOption(joya1);
-+      x = GetOption(joya1);
-+      y = GetOption(joya1);
++      b = GetOption(joyb1);
++      x = GetOption(joyx1);
++      y = GetOption(joyy1);
 +      hotKey = GetOption(joyhkey1);
 +      start = GetOption(joystart1);
 +    }
 +    else
 +    {
 +      a = GetOption(joya2);
-+      b = GetOption(joya2);
-+      x = GetOption(joya2);
-+      y = GetOption(joya2);
++      b = GetOption(joyb2);
++      x = GetOption(joyx2);
++      y = GetOption(joyy2);
 +      hotKey = GetOption(joyhkey2);
 +      start = GetOption(joystart2);
 +    }
