@@ -1,0 +1,37 @@
+diff --git a/src/main/frontend/config.cpp b/src/main/frontend/config.cpp
+index ee21251..c451257 100644
+--- a/src/main/frontend/config.cpp
++++ b/src/main/frontend/config.cpp
+@@ -172,10 +172,10 @@ void Config::load()
+     controls.steer_speed   = pt_config.get("controls.steerspeed", 3);
+     controls.pedal_speed   = pt_config.get("controls.pedalspeed", 4);
+     controls.rumble        = pt_config.get("controls.rumble", 1.0f);
+-    controls.keyconfig[0]  = pt_config.get("controls.keyconfig.up",      273);
+-    controls.keyconfig[1]  = pt_config.get("controls.keyconfig.down",    274);
+-    controls.keyconfig[2]  = pt_config.get("controls.keyconfig.left",    276);
+-    controls.keyconfig[3]  = pt_config.get("controls.keyconfig.right",   275);
++    controls.keyconfig[0]  = pt_config.get("controls.keyconfig.up",      1073741906);
++    controls.keyconfig[1]  = pt_config.get("controls.keyconfig.down",    1073741905);
++    controls.keyconfig[2]  = pt_config.get("controls.keyconfig.left",    1073741904);
++    controls.keyconfig[3]  = pt_config.get("controls.keyconfig.right",   1073741903);
+     controls.keyconfig[4]  = pt_config.get("controls.keyconfig.acc",     122);
+     controls.keyconfig[5]  = pt_config.get("controls.keyconfig.brake",   120);
+     controls.keyconfig[6]  = pt_config.get("controls.keyconfig.gear1",   32);
+@@ -183,7 +183,7 @@ void Config::load()
+     controls.keyconfig[8]  = pt_config.get("controls.keyconfig.start",   49);
+     controls.keyconfig[9]  = pt_config.get("controls.keyconfig.coin",    53);
+     controls.keyconfig[10] = pt_config.get("controls.keyconfig.menu",    286);
+-    controls.keyconfig[11] = pt_config.get("controls.keyconfig.view",    304);
++    controls.keyconfig[11] = pt_config.get("controls.keyconfig.view",    121);
+     controls.padconfig[0]  = pt_config.get("controls.padconfig.acc",     -1);
+     controls.padconfig[1]  = pt_config.get("controls.padconfig.brake",   -1);
+     controls.padconfig[2]  = pt_config.get("controls.padconfig.gear1",   -1);
+@@ -199,7 +199,7 @@ void Config::load()
+     controls.padconfig[12] = pt_config.get("controls.padconfig.limit_l", -1);
+     controls.padconfig[13] = pt_config.get("controls.padconfig.limit_c", -1);
+     controls.padconfig[14] = pt_config.get("controls.padconfig.limit_r", -1);
+-    controls.analog        = pt_config.get("controls.analog.<xmlattr>.enabled", 1);
++    controls.analog        = pt_config.get("controls.analog.<xmlattr>.enabled", 0);
+     controls.pad_id        = pt_config.get("controls.pad_id", 0);
+     controls.axis[0]       = pt_config.get("controls.analog.axis.wheel", -1);
+     controls.axis[1]       = pt_config.get("controls.analog.axis.accel", -1);
