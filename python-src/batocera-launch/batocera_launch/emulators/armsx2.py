@@ -719,7 +719,6 @@ class Armsx2(Emulator):
 
         # Now add Controllers
         for nplayer, pad in enumerate(controllers, start=1):
-
             # only configure the number of controllers set
             if nplayer <= multi_tap:
                 pad_index = nplayer

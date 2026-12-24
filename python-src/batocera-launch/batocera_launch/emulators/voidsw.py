@@ -35,7 +35,6 @@ class Voidsw(Emulator):
 
         args: list[str | Path] = ['voidsw', f'-j{self.rom.parent}']
         file_args = iter(resolve_launch_args(self.rom, _PATH_OPTIONS))
-        for arg in file_args:
-            args.append(f'{arg}{next(file_args, "")}' if str(arg).lower() in _PATH_OPTIONS else arg)
+        args.extend(f'{arg}{next(file_args, "")}' if str(arg).lower() in _PATH_OPTIONS else arg for arg in file_args)
 
         return Command(args, env={'SDL_JOYSTICK_HIDAPI': '0'})

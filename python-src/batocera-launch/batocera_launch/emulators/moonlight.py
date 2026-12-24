@@ -92,9 +92,7 @@ class Moonlight(Emulator):
             # Hosts found by autodiscovery have no manual address. Moonlight also accepts the UUID,
             # and only paired hosts have a certificate.
             for index in range(1, hosts.getint('size', 0) + 1):
-                if 'BEGIN CERTIFICATE' in hosts.get(f'{index}\\srvcert', '') and (
-                    uuid := hosts.get(f'{index}\\uuid')
-                ):
+                if 'BEGIN CERTIFICATE' in hosts.get(f'{index}\\srvcert', '') and (uuid := hosts.get(f'{index}\\uuid')):
                     return uuid
         except Exception:
             return None
