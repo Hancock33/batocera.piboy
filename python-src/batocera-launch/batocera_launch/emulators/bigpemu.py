@@ -289,7 +289,7 @@ class BigPEmu(Emulator):
         video_section['DisplayFrequency'] = round(float(await get_refresh_rate()))
 
         # User selections
-        video_section['VSync'] = self.config.get('bigpemu_vsync', 1)
+        video_section['VSync'] = self.config.get_int('bigpemu_vsync', 1)
         video_section['ScreenAspect'] = self.config.get_int('bigpemu_ratio', 2)
         video_section['LockAspect'] = 1
 
@@ -423,10 +423,10 @@ class BigPEmu(Emulator):
         script_settings_section: dict[str, object] = {}
         config['BigPEmuConfig']['ScriptSettings'] = script_settings_section
 
-        script_settings_section['DOOM-Music'] = self.config.get('bigpemu_doom', 0)
+        script_settings_section['DOOM-Music'] = self.config.get_int('bigpemu_doom', 0)
 
         # Screen filter
-        video_section['ScreenFilter'] = self.config.get('bigpemu_screenfilter', 0)
+        video_section['ScreenFilter'] = self.config.get_int('bigpemu_screenfilter', 0)
 
         # Close off input
         input_section['InputVer'] = 2
