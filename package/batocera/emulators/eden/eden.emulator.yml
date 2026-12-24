@@ -77,7 +77,7 @@ custom_features:
   eden_aliasing_method:
     submenu: RENDERING
     prompt: ANTI-ALIASING METHOD
-    description: FXAA has a lower performance impact, goof for low resolutions. SMAA offers best quality.
+    description: FXAA has a lower performance impact, good for low resolutions. SMAA offers best quality.
     choices:
       None: 0
       FXAA: 1

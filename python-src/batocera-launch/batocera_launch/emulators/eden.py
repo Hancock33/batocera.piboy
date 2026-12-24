@@ -112,9 +112,9 @@ def _write_pad_config(cfg: CaseSensitiveRawConfigParser, controllers: Controller
         _set(cfg, 'Controls', f'player_{n}_connected', 'true')
         _set(cfg, 'Controls', f'player_{n}_vibration_enabled', 'true')
 
-    # Preserved from the original generator: marks the remaining slots as connected.
-    for y in range(len(controllers), 9):
-        _set(cfg, 'Controls', f'player_{y - 1}_connected', 'true')
+    # Slots left over from a launch with more pads; player 1 always stays connected
+    for n in range(max(len(controllers), 1), 8):
+        _set(cfg, 'Controls', f'player_{n}_connected', 'false')
 
 
 def _language_from_environment() -> int:
@@ -171,9 +171,7 @@ class Eden(Emulator):
         # UI
         for key, value in {
             'fullscreen': 'true',
-            'confirmClose': 'false',
             'firstStart': 'false',
-            'displayTitleBars': 'false',
             'enable_discord_presence': 'false',
             'hideInactiveMouse': 'true',
             'Screenshots\\enable_screenshot_save_as': 'true',
@@ -201,7 +199,7 @@ class Eden(Emulator):
             'Home+Minus',
             default='',
         )
-        _set(cfg, 'UI', 'Shortcuts\\Main%20Window\\Exit%20eden\\Controller_KeySeq', 'Home+Plus', default='')
+        _set(cfg, 'UI', 'Shortcuts\\Main%20Window\\Exit%20Eden\\Controller_KeySeq', 'Home+Plus', default='')
 
         # Data storage
         for name in ('dump', 'load', 'nand', 'sdmc', 'tas'):
@@ -217,7 +215,6 @@ class Eden(Emulator):
         # so its index 0 is not vulkaninfo's GPU0.
         for key, option, default in (
             ('backend', 'eden_backend', '0'),
-            ('shader_backend', 'eden_shaderbackend', '0'),
             ('nvdec_emulation', 'eden_nvdec_emu', '2'),
             ('use_vsync', 'eden_vsync', '1'),
             ('max_anisotropy', 'eden_anisotropy', '0'),
@@ -246,10 +243,6 @@ class Eden(Emulator):
         for n in range(len(self.controllers)):
             _set(cfg, 'Controls', f'player_{n}_type', self.config.get_str(f'p{n + 1}_pad', '0'))
         _write_pad_config(cfg, self.controllers)
-
-        # Telemetry / services
-        _set(cfg, 'WebService', 'enable_telemetry', 'false')
-        _set(cfg, 'Services', 'bcat_backend', 'none', default='none')
 
         with config_file.open('w') as f:
             cfg.write(f)
