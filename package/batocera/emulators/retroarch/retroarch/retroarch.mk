@@ -57,10 +57,15 @@ endif
 
 ifeq ($(BR2_PACKAGE_LIBDRM),y)
 RETROARCH_CONF_OPTS += --enable-kms
+RETROARCH_DEPENDENCIES += libdrm
 endif
 
 ifeq ($(BR2_PACKAGE_HAS_LIBOPENVG),y)
 RETROARCH_DEPENDENCIES += libopenvg
+endif
+
+ifeq ($(BR2_PACKAGE_LIBXKBCOMMON),y)
+RETROARCH_DEPENDENCIES += libxkbcommon
 endif
 
 ifeq ($(BR2_PACKAGE_PIPEWIRE),y)
@@ -92,6 +97,7 @@ endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
 RETROARCH_CONF_OPTS += --enable-wayland
+RETROARCH_DEPENDENCIES += wayland wayland-protocols
 else
 RETROARCH_CONF_OPTS += --disable-wayland
 endif
