@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+import filecmp
 import shutil
 from pathlib import Path
 from typing import Final
@@ -83,8 +84,10 @@ class ETLegacy(Emulator):
             'ui_cl_lang': language,
         }
 
-        if not _LEGACY_DEST.exists() or _LEGACY_SOURCE.stat().st_mtime > _LEGACY_DEST.stat().st_mtime:
-            shutil.copy(_LEGACY_SOURCE, _LEGACY_DEST)
+        # The name rarely changes between builds and the copy can have a later date than
+        # the file in a newer image, so compare the files instead of their dates
+        if not _LEGACY_DEST.exists() or not filecmp.cmp(_LEGACY_SOURCE, _LEGACY_DEST):
+            shutil.copy2(_LEGACY_SOURCE, _LEGACY_DEST)
 
         # +set is applied after the profile config is executed, so it wins over profiles/<name>/etconfig.cfg
         args: list[str | Path] = ['etl']
