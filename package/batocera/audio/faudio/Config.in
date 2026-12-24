@@ -14,5 +14,5 @@ config BR2_PACKAGE_FAUDIO
 
 	  Project Website: http://fna-xna.github.io/
 
-comment "dxvk needs a toolchain w/ dynamic library"
+comment "faudio needs a toolchain w/ dynamic library"
 	depends on BR2_STATIC_LIBS
