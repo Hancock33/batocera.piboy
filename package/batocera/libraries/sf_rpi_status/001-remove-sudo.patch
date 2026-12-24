@@ -1,5 +1,5 @@
 diff --git a/sf_rpi_status/status.py b/sf_rpi_status/status.py
-index 073a569..e2cfe7d 100644
+index 073a569..a4d4ba3 100644
 --- a/sf_rpi_status/status.py
 +++ b/sf_rpi_status/status.py
 @@ -462,7 +462,7 @@ def shutdown():
@@ -7,7 +7,7 @@ index 073a569..e2cfe7d 100644
      else:
          from os import system
 -        system('sudo systemctl poweroff -i')
-+        system('systemctl poweroff -i')
++        system('shutdown -h now')
  
  def reboot():
      from . import ha_api
@@ -16,7 +16,7 @@ index 073a569..e2cfe7d 100644
      else:
          from os import system
 -        system('sudo systemctl reboot -i')
-+        system('systemctl reboot -i')
++        system('shutdown -r now')
  
  def restart_service():
      from . import systemd_detector as systemd_detector
