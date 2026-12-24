@@ -40,7 +40,6 @@ endef
 define PYTHON_PYXEL_SAMPLE_AND_KEYS
 	cp -rf $(@D)/python/pyxel $(TARGET_DIR)/usr/lib/python*/site-packages/
 	rm -rf $(TARGET_DIR)/usr/lib/python*/site-packages/pyxel/examples
-	cd $(TARGET_DIR)/usr/lib/python*/site-packages/pyxel && ln -sf ../pyxel_extension .
 	$(INSTALL) -D -m 0644 $(PYTHON_PYXEL_PKGDIR)/pyxel.keys $(TARGET_DIR)/usr/share/evmapy/pyxel.keys
 endef
 
