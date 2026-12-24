@@ -80,10 +80,22 @@ class Moonlight(Emulator):
             return None
 
         try:
-            config = ConfigParser()
+            config = ConfigParser(interpolation=None)
             config.read(_MOONLIGHT_QT_HOST_CONFIG)
-            if config.has_section('hosts') and '1\\manualaddress' in config['hosts']:
-                return config['hosts']['1\\manualaddress']
+            if not config.has_section('hosts'):
+                return None
+
+            hosts = config['hosts']
+            if address := hosts.get('1\\manualaddress'):
+                return address
+
+            # Hosts found by autodiscovery have no manual address. Moonlight also accepts the UUID,
+            # and only paired hosts have a certificate.
+            for index in range(1, hosts.getint('size', 0) + 1):
+                if 'BEGIN CERTIFICATE' in hosts.get(f'{index}\\srvcert', '') and (
+                    uuid := hosts.get(f'{index}\\uuid')
+                ):
+                    return uuid
         except Exception:
             return None
 
@@ -280,7 +292,5 @@ class Moonlight(Emulator):
         # Enable 5.1/7.1 surround sound
         if surround := self.config.get_str('moonlight_surround'):
             moonlight_config['surround'] = surround
-        else:
-            moonlight_config['#surround'] = '5.1'
 
         moonlight_config.write()

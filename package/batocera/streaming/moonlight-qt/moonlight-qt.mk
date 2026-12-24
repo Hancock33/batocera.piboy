@@ -9,8 +9,9 @@ MOONLIGHT_QT_SITE = https://github.com/moonlight-stream/moonlight-qt
 MOONLIGHT_QT_SITE_METHOD = git
 MOONLIGHT_QT_GIT_SUBMODULES = YES
 MOONLIGHT_QT_LICENSE = GPL-3.0
-MOONLIGHT_QT_DEPENDENCIES = ffmpeg moonlight-common openssl opus qt6base
-MOONLIGHT_QT_DEPENDENCIES += qt6declarative qt6svg sdl2 sdl2_ttf
+MOONLIGHT_QT_DEPENDENCIES = expat ffmpeg moonlight-common openssl opus qt6base qt6declarative qt6svg
+MOONLIGHT_QT_DEPENDENCIES += sdl2 sdl2_ttf
+MOONLIGHT_QT_DEPENDENCIES += host-pkgconf
 
 MOONLIGHT_QT_CONF_OPTS += PREFIX=/usr
 MOONLIGHT_QT_CONF_OPTS += QMAKE_CC=$(TARGET_CC)
@@ -52,12 +53,11 @@ else
 MOONLIGHT_QT_CONF_OPTS += CONFIG+=disable-wayland
 endif
 
-ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-ifneq ($(BR2_PACKAGE_BATOCERA_RPI_ANY),y)
+# The Vulkan renderer is not used on the Raspberry Pi. Disable it explicitly, or
+# qmake enables it whenever another package has already installed libplacebo.
+ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN):$(BR2_PACKAGE_BATOCERA_RPI_ANY),y:)
 MOONLIGHT_QT_DEPENDENCIES += libplacebo vulkan-headers vulkan-loader
-endif
 else
-# Explicitly disable libplacebo if Vulkan is not enabled
 MOONLIGHT_QT_CONF_OPTS += CONFIG+=disable-libplacebo
 endif
 
