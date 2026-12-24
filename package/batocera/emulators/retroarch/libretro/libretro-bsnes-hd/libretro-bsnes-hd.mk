@@ -10,7 +10,7 @@ LIBRETRO_BSNES_HD_LICENSE = GPL-3.0
 LIBRETRO_BSNES_HD_EMULATOR_INFO = bsnes_hd.libretro.core.yml
 
 define LIBRETRO_BSNES_HD_BUILD_CMDS
-	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/bsnes/GNUmakefile
+	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/nall/GNUmakefile
 	$(SED) "s|options += -lX11 -lXext|#options += -lX11 -lXext|g" $(@D)/bsnes/GNUmakefile
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) -C $(@D)/bsnes -f GNUmakefile target="libretro" platform=linux compiler="$(TARGET_CXX)" local=false
 endef
