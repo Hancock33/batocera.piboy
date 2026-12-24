@@ -27,7 +27,7 @@ import os
 import shutil
 import subprocess
 from pathlib import Path
-from typing import Final, cast
+from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import Command, Emulator, Gun, HotkeysContext
@@ -230,12 +230,12 @@ class HypseusSinge(Emulator):
             _logger.debug('No .m2v files found in the text file.')
 
         # now get the resolution from the m2v file
-        video_path = self.rom / m2v_filename if m2v_filename is not None else self.rom
+        video_path = self.rom / m2v_filename if m2v_filename is not None else None
 
         # check the path exists
-        if not video_path.exists():
+        if m2v_filename is not None and video_path is not None and not video_path.exists():
             _logger.debug('Could not find m2v file in path - %s', video_path)
-            video_path = _find_file(self.rom, cast('str', m2v_filename))
+            video_path = _find_file(self.rom, m2v_filename)
 
         _logger.debug('Full m2v path is: %s', video_path)
 
