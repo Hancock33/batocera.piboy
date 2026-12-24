@@ -12,15 +12,19 @@ start() {
     fi
 
     modprobe cuse
-    start-stop-daemon --start --quiet --background \
-        --pidfile "$PIDFILE" --make-pidfile \
-        --exec "$DAEMON"
+    # osspd forks into the background itself once its devices exist, so the
+    # PID start-stop-daemon would record is that of the parent, which exits
+    if ! start-stop-daemon --start --quiet --exec "$DAEMON"; then
+        echo "$NAME failed to start."
+        return 1
+    fi
+    pgrep -x "$NAME" > "$PIDFILE"
     echo "$NAME started."
 }
 
 stop() {
     echo "Stopping $NAME..."
-    start-stop-daemon --stop --quiet --pidfile "$PIDFILE"
+    start-stop-daemon --stop --quiet --retry TERM/5/KILL/2 --pidfile "$PIDFILE"
     rm -f "$PIDFILE"
     echo "$NAME stopped."
 }
