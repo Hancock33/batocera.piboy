@@ -65,7 +65,8 @@ class Vkquake3(Emulator):
             'name': 'vkquake3',
             'keys': {
                 'exit': ['KEY_LEFTALT', 'KEY_F4'],
-                'menu': ['KEY_LEFTSHIFT', 'KEY_ESC'],
+                # Shift + Esc would open the console
+                'menu': 'KEY_ESC',
             },
         }
 
@@ -117,7 +118,7 @@ class Vkquake3(Emulator):
                 # controllers
                 elif line.startswith('seta in_joystickUseAnalog'):
                     line = 'seta in_joystickUseAnalog "1"\n'
-                elif line.startswith('seta in_joystick'):
+                elif line.startswith('seta in_joystick '):
                     line = 'seta in_joystick "1"\n'
                 # network downloads
                 elif line.startswith('seta cl_allowDownload'):
