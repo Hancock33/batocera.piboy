@@ -5,7 +5,8 @@ This port requires a copy of one of the following 1994/1995 Jazz Jackrabbit game
   - Jazz Jackrabbit Christmas Edition (free download)
   - Jazz Jackrabbit Holiday Hare (free download)
 
-Extract the contents to this folder, you should have the following files ...
+Extract each game to its own folder: Full, Shareware, Holiday or Christmas. Keep the openjazz.game file there.
+Each folder should then have the following files ...
 
 BLOCKS.00*
 BONUS.00*

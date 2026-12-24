@@ -44,6 +44,10 @@ _COLOR_COUNT: Final = 14
 _DEFAULT_COLORS: Final = (4, 3, 2, 8)
 
 _BUTTON_SLOTS: Final = {
+    'up': 0,
+    'down': 1,
+    'left': 2,
+    'right': 3,
     'a': 4,  # Jump
     'b': 6,  # Fire
     'x': 5,  # Swim
@@ -342,7 +346,16 @@ class OpenJazz(Emulator):
 
     @cached_property
     def in_game_ratio(self) -> float:
-        return 16 / 9
+        width, height = self._video_size
+        return width / height
+
+    @cached_property
+    def _video_size(self) -> tuple[int, int]:
+        width, _, height = self.config.get_str('jazz_resolution', '').partition('x')
+        # The game drops to 320x200 when asked for more than the screen has
+        if width and int(width) <= self.resolution.width and int(height) <= self.resolution.height:
+            return int(width), int(height)
+        return self.resolution.width, self.resolution.height
 
     async def configure(self) -> Command:
         cfg = _OpenJazzConfig.load(self.config_dir / 'openjazz.cfg')
@@ -351,16 +364,16 @@ class OpenJazz(Emulator):
         if controller := Controller.find_player_number(self.controllers, 1):
             for input in controller.inputs.values():
                 # Hats and axes are already configured correctly by default.
-                if input.type == 'button' and (slot := _BUTTON_SLOTS.get(input.name)) is not None:
+                if (slot := _BUTTON_SLOTS.get(input.name)) is None:
+                    continue
+                if input.type == 'button':
                     cfg.buttons[slot] = int(input.id)
+                elif input.name in ('up', 'down', 'left', 'right'):
+                    # Forget the button of a previous pad that has no hat
+                    cfg.buttons[slot] = -1
             _logger.info('Configured Controls - Buttons: %s', cfg.buttons)
 
-        width_str, height_str = self.config.get_str(
-            'jazz_resolution',
-            f'{self.resolution.width}x{self.resolution.height}',
-        ).split('x')
-        cfg.video_width = int(width_str)
-        cfg.video_height = int(height_str)
+        cfg.video_width, cfg.video_height = self._video_size
 
         # Scaler: 0=None, 1=Bilinear, 2=Scale2x (hqx is unimplemented on SDL2)
         cfg.scale_method = min(int(self.config.get_str('jazz_scaler', '0')), 2)

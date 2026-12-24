@@ -3617,8 +3617,8 @@ openjazz:
   path:                 /userdata/roms/ports/openjazz
   comment_en:           |
                         OpenJazz requires the original Jazz Jackrabbit game files.
-                        Copy all game files into this directory.
-                        Then create an empty `Jazz Jackrabbit.game` file for EmulationStation to be able to launch the game.
+                        Copy the files of each edition into its own folder: Full, Shareware, Holiday or Christmas.
+                        Each folder already contains the `openjazz.game` file that launches it.
                         For more info: https://wiki.batocera.org/systems:openjazz
   comment_fr:           |
                         Trouvez la documentation ici : https://wiki.batocera.org/systems:openjazz
