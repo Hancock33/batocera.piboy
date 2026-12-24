@@ -7,7 +7,8 @@
 OPENCLAW_VERSION = 5ee5740ca98377c76b13b50c84f610b0066a4717
 OPENCLAW_SITE = $(call github,pjasicek,OpenClaw,$(OPENCLAW_VERSION))
 OPENCLAW_LICENSE = GPL-3.0
-OPENCLAW_DEPENDENCIES = sdl2 sdl2_gfx sdl2_image sdl2_mixer sdl2_ttf
+OPENCLAW_DEPENDENCIES = libpng sdl2 sdl2_gfx sdl2_image sdl2_mixer sdl2_ttf
+OPENCLAW_DEPENDENCIES += host-zip
 OPENCLAW_EMULATOR_INFO = openclaw.emulator.yml
 
 OPENCLAW_SUPPORTS_IN_SOURCE_BUILD = NO
