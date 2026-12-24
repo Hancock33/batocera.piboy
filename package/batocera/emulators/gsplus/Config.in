@@ -8,3 +8,5 @@ config BR2_PACKAGE_GSPLUS
 
 	help
 	  An Apple ][ GS emulator
+
+	  https://github.com/applemu/gsplus

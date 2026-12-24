@@ -7,3 +7,5 @@ config BR2_PACKAGE_CUBEB
 
 	help
 	  Cross platform audio library
+
+	  https://github.com/mozilla/cubeb

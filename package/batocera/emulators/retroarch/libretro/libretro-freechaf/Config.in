@@ -3,3 +3,5 @@ config BR2_PACKAGE_LIBRETRO_FREECHAF
 
 	help
 	  A libretro Fairchild ChannelF emulator.
+
+	  https://github.com/libretro/FreeChaF

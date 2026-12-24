@@ -18,3 +18,5 @@ config BR2_PACKAGE_AMIBERRY
 
 	help
 	  An optimised Amiga emulator for Linux
+
+	  https://github.com/BlitterStudio/amiberry

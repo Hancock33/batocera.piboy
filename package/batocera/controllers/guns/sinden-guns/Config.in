@@ -8,3 +8,5 @@ config BR2_PACKAGE_SINDEN_GUNS
 
 	help
 	  sinden guns support
+
+	  https://www.sindenlightgun.com

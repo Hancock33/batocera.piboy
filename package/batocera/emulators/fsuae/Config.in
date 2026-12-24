@@ -20,3 +20,5 @@ config BR2_PACKAGE_FSUAE
 
 	help
 	  A cross-platform Amiga emulator
+
+	  https://github.com/FrodeSolheim/fs-uae

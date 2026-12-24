@@ -3,3 +3,5 @@ config BR2_PACKAGE_LIBRETRO_XMIL
 
 	help
 	  A libretro Sharp X1 emulator
+
+	  https://github.com/libretro/xmil-libretro

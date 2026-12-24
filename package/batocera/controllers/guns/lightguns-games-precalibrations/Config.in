@@ -3,3 +3,5 @@ config BR2_PACKAGE_LIGHTGUNS_GAMES_PRECALIBRATIONS
 
 	help
 	  lightguns precalibration files
+
+	  https://github.com/batocera-linux/lightguns-games-precalibrations

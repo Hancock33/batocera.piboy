@@ -7,3 +7,5 @@ config BR2_PACKAGE_WII_U_GC_ADAPTER
 
 	help
 	  wii-u-gc receiver daemon
+
+	  https://github.com/ToadKing/wii-u-gc-adapter

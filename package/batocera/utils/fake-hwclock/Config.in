@@ -4,3 +4,5 @@ config BR2_PACKAGE_FAKE_HWCLOCK
 	help
 	  Save/restore system clock on machines without
 	  working RTC hardware.
+
+	  https://git.einval.com/git/fake-hwclock.git

@@ -5,3 +5,5 @@ config BR2_PACKAGE_TVTEXTVIEWER
 
 	help
 	  Full-screen text viewer tool with gamepad controls.
+
+	  https://github.com/lethal-guitar/TvTextViewer

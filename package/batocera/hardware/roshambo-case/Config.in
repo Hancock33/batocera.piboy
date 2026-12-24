@@ -5,3 +5,5 @@ config BR2_PACKAGE_ROSHAMBO_CASE
 	help
 	  Scripts to enable the LED, Fan, and Buttons
 	  on the Kintaro SNES and Roshambo Super Famicom Cases.
+
+	  https://github.com/mrfixit2001/Rock64-R64.GPIO

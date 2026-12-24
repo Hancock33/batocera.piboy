@@ -5,5 +5,5 @@ config BR2_PACKAGE_LIBALTSOUND
 	  A cross platform compilation of altsound that is baked
 	  directly into VPinMAME.
 
-	  https://github.com/vpinball/libaltsound
 	  www.vpforums.org
+	  https://github.com/vpinball/libaltsound

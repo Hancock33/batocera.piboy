@@ -9,3 +9,5 @@ config BR2_PACKAGE_UNCLUTTER
 	help
 	  This is a rewrite of the popular tool unclutter,
 	  but using the x11-xfixes extension.
+
+	  https://github.com/batocera-linux/unclutter-xfixes

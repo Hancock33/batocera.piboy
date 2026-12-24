@@ -3,3 +3,5 @@ config BR2_PACKAGE_NANUM_FONT
 
 	help
 	  korean font
+
+	  https://github.com/bulzipke/nanum-font

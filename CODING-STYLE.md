@@ -34,14 +34,12 @@ file type.
 # Version: Commits on Dec 24, 2026
 DUCKSTATION_VERSION = 5d7bb47b5920a14b691147ac1da0b1fd421970ff
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
-DUCKSTATION_LICENSE = CC-BY-NC-ND-4.0, PolyForm-Strict-1.0.0
-DUCKSTATION_LICENSE_FILES = LICENSE
+DUCKSTATION_LICENSE = GPL-2.0
 DUCKSTATION_DEPENDENCIES += boost cpuinfo duckstation-common duckstation-patches ecm ffmpeg fmt
 DUCKSTATION_DEPENDENCIES += fontconfig freetype harfbuzz jpeg libbacktrace libcurl libdrm libevdev
 DUCKSTATION_DEPENDENCIES += libpng libsoundtouch libxcb libxkbcommon libzip noto-cjk-fonts plutosvg
 DUCKSTATION_DEPENDENCIES += plutovg qt6base qt6svg qt6tools sdl3 spirv-cross sqlite stenzek-shaderc
 DUCKSTATION_DEPENDENCIES += udev wayland webp xlib_libX11 zlib zstd
-DUCKSTATION_DEPENDENCIES += host-clang host-spirv-cross
 DUCKSTATION_EMULATOR_INFO = duckstation.duckstation.core.yml
 
 DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -104,21 +102,13 @@ Leave a blank line before the next group (build options, conditionals,
 ```make
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
 DUCKSTATION_DEPENDENCIES += qt6wayland
-endif
-
-ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-DUCKSTATION_CONF_OPTS += -DENABLE_VULKAN=ON
+DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=ON
 else
-DUCKSTATION_CONF_OPTS += -DENABLE_VULKAN=OFF
+DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=OFF
 endif
 ```
 
-- Test a single Kconfig symbol with `ifeq ($(BR2_...),y)`, or
-  `ifneq ($(BR2_...),y)` when only the "not set" case matters.
-- To require several symbols, join them and compare with one `y` for each:
-  `ifeq ($(BR2_A)$(BR2_B),yy)`.
-- To require at least one of several symbols, check that the joined value is
-  not empty: `ifneq ($(BR2_A)$(BR2_B),)`.
+- Test Kconfig symbols with `ifeq ($(BR2_...),y)`.
 - Lines inside `ifeq`/`else`/`endif` are not indented.
 - A short comment above a conditional explains *why*, not what.
 
@@ -165,7 +155,6 @@ upstream.
 ```kconfig
 config BR2_PACKAGE_DUCKSTATION
 	bool "duckstation"
-	depends on BR2_PACKAGE_HAS_UDEV
 	select BR2_PACKAGE_BATOCERA_QT6
 	select BR2_PACKAGE_BATOCERA_SDL3
 	select BR2_PACKAGE_BOOST
@@ -194,8 +183,6 @@ config BR2_PACKAGE_DUCKSTATION
   `BR2_PACKAGE_BATOCERA_SDL3` comes before `BR2_PACKAGE_BOOST`. Conditional
   selects sort in place by the selected symbol, not by their condition, so
   `QT6WAYLAND ... if ...` sits between `PLUTOVG` and `SPIRV_CROSS`.
-- A blank line or comment between `select` lines starts a new block, and each
-  block is sorted on its own, e.g. in `batocera-nvidia` and `batocera-wine`.
 - Sort `depends on` lines alphabetically the same way.
 - Put a condition on the same line as its `select`, with `if` padded with
   spaces into a column.
@@ -203,15 +190,10 @@ config BR2_PACKAGE_DUCKSTATION
   with a `batox86` build on the build host.
 - `package/batocera/core/batocera-system/Config.in` is exempt from these
   rules; leave its layout as it is.
-- Source every package from the top-level `Config.in`, including those used
-  only by the unsupported boards in `configs/unsupported/`. The exceptions are
-  `mame-src`, `libretro-mame-src` and `mono-src` in `package/batocera/sources/`,
-  which are kept but not sourced.
+- Packages used only by the unsupported boards in `configs/unsupported/` are
+  not sourced from the top-level `Config.in` (see `FORK.md`).
 
 ## Related
 
 - Emulator/core yml feature labels and choices must be ASCII only, or
-  `xgettext` fails. The exception is a string listed in
-  `package/batocera/emulationstation/batocera-es-system/locales/blacklisted-words.txt`,
-  which is never passed to `xgettext`, e.g. the language names in
-  `_shared.emulator.yml`.
+  `xgettext` fails.

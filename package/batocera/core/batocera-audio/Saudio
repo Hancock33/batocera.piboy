@@ -50,7 +50,7 @@ start_pipewire() {
         if [ ! -S "$XDG_RUNTIME_DIR/pipewire-0" ]; then
             REASON="Waiting for pipewire-0 socket..."
         elif ! pactl info >/dev/null 2>&1; then
-            REASON="Pulse bridge initializing..."
+            REASON="Pulse bridge initialising..."
         elif ! cards=$(pactl list cards short 2>/dev/null) || ! echo "$cards" | grep -q "alsa_card"; then
             REASON="Hardware discovery in progress (Cards found: $(echo $cards | awk '{print $2}' | xargs || echo 'none'))"
         else

@@ -3,3 +3,5 @@ config BR2_PACKAGE_ECM
 
 	help
 	  Extra modules and scripts for CMake.
+
+	  https://github.com/KDE/extra-cmake-modules

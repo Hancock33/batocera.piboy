@@ -3,3 +3,5 @@ config BR2_PACKAGE_BATOCERA_NOTICE
 
 	help
 	  Batocera pdf notice
+
+	  https://github.com/batocera-linux/batocera-notice

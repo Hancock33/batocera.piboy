@@ -3,3 +3,5 @@ config BR2_PACKAGE_GUNCON3
 
 	help
 	  guncon3 support
+
+	  https://github.com/pcnimdock/guncon3_dkms

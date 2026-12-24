@@ -4,3 +4,5 @@ config BR2_PACKAGE_BATOCERA_CONTROLLER_OVERLAYS
 	help
 	  Controller overlays that can be "tattooed" onto a
 	  libretro bezel
+
+	  https://github.com/hancock33/batocera-controller-overlays

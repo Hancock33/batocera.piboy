@@ -4,3 +4,5 @@ config BR2_PACKAGE_GUNCON
 
 	help
 	  guncon support
+
+	  https://github.com/Redemp/guncon2

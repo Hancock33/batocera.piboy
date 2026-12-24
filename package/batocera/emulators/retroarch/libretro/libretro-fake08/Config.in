@@ -5,5 +5,7 @@ config BR2_PACKAGE_LIBRETRO_FAKE08
 	help
 	  A Pico-8 player/emulator for console homebrew
 
+	  https://github.com/jtothebell/fake-08
+
 comment "LIBRETRO_FAKE08 needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

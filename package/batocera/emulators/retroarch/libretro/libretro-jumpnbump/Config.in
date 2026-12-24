@@ -5,5 +5,7 @@ config BR2_PACKAGE_LIBRETRO_JUMPNBUMP
 	help
 	  Jump n' Bump libretro core
 
+	  https://github.com/libretro/jumpnbump-libretro
+
 comment "LIBRETRO_JUMPNBUMP needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

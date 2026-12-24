@@ -3,3 +3,5 @@ config BR2_PACKAGE_DB9_GPIO_RPI
 
 	help
 	  Kernel module to support db9 joysticks on gpios
+
+	  https://github.com/marqs85/db9_gpio_rpi

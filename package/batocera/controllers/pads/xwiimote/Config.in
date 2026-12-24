@@ -5,3 +5,5 @@ config BR2_PACKAGE_XWIIMOTE
 
 	help
 	  a tool to analyse the wiimote events
+
+	  https://github.com/xwiimote/xwiimote

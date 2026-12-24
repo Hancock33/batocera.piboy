@@ -3,3 +3,5 @@ config BR2_PACKAGE_WINBTRFS
 
 	help
 	  driver to mount btrfs on windows
+
+	  https://github.com/maharmstone/btrfs

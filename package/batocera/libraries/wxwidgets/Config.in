@@ -9,3 +9,5 @@ config BR2_PACKAGE_WXWIDGETS
 
 	help
 	  A cross-platform GUI library
+
+	  https://github.com/wxWidgets/wxWidgets

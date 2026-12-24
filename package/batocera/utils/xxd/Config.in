@@ -3,3 +3,5 @@ config BR2_PACKAGE_XXD
 
 	help
 	  hex-dump-type utility xxd
+
+	  https://github.com/ckormanyos/xxd

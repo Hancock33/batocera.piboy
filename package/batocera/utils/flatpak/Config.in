@@ -38,3 +38,5 @@ config BR2_PACKAGE_FLATPAK
 
 	help
 	  Flatpak runtime
+
+	  https://github.com/flatpak/flatpak

@@ -7,3 +7,5 @@ config BR2_PACKAGE_HATARI
 
 	help
 	  An Atari ST/STe/TT/Falcon emulator
+
+	  https://github.com/hatari/hatari

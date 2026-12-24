@@ -16,3 +16,5 @@ config BR2_PACKAGE_RK915
 
 	  The SDIO controller must be configured in the device tree
 	  with mmc-pwrseq-simple for power sequencing.
+
+	  https://github.com/ImanolBarba/rk915

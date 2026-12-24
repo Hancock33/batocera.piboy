@@ -8,5 +8,5 @@ config BR2_PACKAGE_LIBVNI
 	  keeping the same licence GPLv2. LibDmd is part of
 	  DMD Extensions.
 
-	  https://github.com/PPUC/libvni
 	  www.vpforums.org
+	  https://github.com/PPUC/libvni

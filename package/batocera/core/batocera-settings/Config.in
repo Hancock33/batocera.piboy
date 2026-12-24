@@ -3,3 +3,5 @@ config BR2_PACKAGE_BATOCERA_SETTINGS
 
 	help
 	  batocera-settings-get/set binaries
+
+	  https://github.com/batocera-linux/mini_settings

@@ -6,5 +6,7 @@ config BR2_PACKAGE_DMD_PLAY_RUST
 	  dmd-simulator player command that can send image to
 	  the simulator or to the libdmd server
 
+	  https://github.com/batocera-linux/dmd-play-rust
+
 config BR2_PACKAGE_DMD_PLAY_RUST_DMD_PLAY_BIN
 	bool "dmd-play-rust-dmd-play-bin"

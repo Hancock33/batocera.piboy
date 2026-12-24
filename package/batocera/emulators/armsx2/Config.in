@@ -35,3 +35,5 @@ config BR2_PACKAGE_ARMSX2
 	help
 	  ARMSX2 - PlayStation 2 Emulator for ARM64 platforms.
 	  This is an ARM64-focused fork of PCSX2 with native ARM64 JIT.
+
+	  https://github.com/ARMSX2/ARMSX2

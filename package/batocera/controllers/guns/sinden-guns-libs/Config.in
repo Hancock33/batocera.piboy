@@ -5,3 +5,5 @@ config BR2_PACKAGE_SINDEN_GUNS_LIBS
 
 	help
 	  sinden guns support libs
+
+	  https://github.com/batocera-linux/batocera-sinden-bundles

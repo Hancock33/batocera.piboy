@@ -11,6 +11,8 @@ config BR2_PACKAGE_DMD_SIMULATOR_PLAYER
 	  dmd-simulator player command that can send image to the
 	  simulator or to the libdmd server
 
+	  https://github.com/batocera-linux/dmd-simulator
+
 config BR2_PACKAGE_DMD_SIMULATOR
 	bool "dmd-simulator"
 	select BR2_PACKAGE_PYTHON_AIOHTTP
