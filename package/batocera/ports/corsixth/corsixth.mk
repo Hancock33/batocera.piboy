@@ -6,9 +6,10 @@
 # Version: Commits on Nov 15, 2026
 CORSIXTH_VERSION = v0.70.3
 CORSIXTH_SITE = $(call github,CorsixTH,CorsixTH,$(CORSIXTH_VERSION))
-CORSIXTH_LICENSE = GPL-2.0
-CORSIXTH_DEPENDENCIES = ffmpeg libcurl lpeg lua lua-lpeg-patterns luafilesystem
-CORSIXTH_DEPENDENCIES += luasec luasocket rtmidi sdl2 sdl2_image sdl2_mixer
+CORSIXTH_LICENSE = MIT
+CORSIXTH_LICENSE_FILES = LICENSE.txt
+CORSIXTH_DEPENDENCIES = ffmpeg freetype libpng lpeg lua luafilesystem rtmidi sdl2
+CORSIXTH_DEPENDENCIES += sdl2_mixer zlib
 CORSIXTH_EMULATOR_INFO = corsixth.emulator.yml
 
 CORSIXTH_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -17,9 +18,6 @@ CORSIXTH_CONF_OPTS += -DWITH_LUAJIT=OFF
 CORSIXTH_CONF_OPTS += -DWITH_UPDATE_CHECK=OFF
 
 define CORSIXTH_INSTALL_EVMAPY
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/corsix-th
-	ln -sf /usr/lib/lua/lfs.so $(TARGET_DIR)/usr/share/corsix-th
-	ln -sf /usr/lib/lua/lpeg.so $(TARGET_DIR)/usr/share/corsix-th
 	# evmap config
 	$(INSTALL) -D -m 0644 $(CORSIXTH_PKGDIR)/corsixth.keys $(TARGET_DIR)/usr/share/evmapy/corsixth.keys
 	$(INSTALL) -D -m 0644 $(CORSIXTH_PKGDIR)/corsixth.keys $(TARGET_DIR)/usr/share/evmapy/themehospital.keys
