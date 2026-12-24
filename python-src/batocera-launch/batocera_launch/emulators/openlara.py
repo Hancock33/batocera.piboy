@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import Command, Emulator, HotkeysContext
 
-_OPENLARA_SRC: Final = Path('/usr/bin/OpenLara')
+_OPENLARA_BIN: Final = Path('/usr/bin/OpenLara')
 
 
 @cached_dataclass
@@ -21,19 +20,15 @@ class Openlara(Emulator):
             'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4']},
         }
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        # the picture fills the screen
+        return self.resolution.width / self.resolution.height
+
     @property
     def execution_path(self) -> Path | None:
+        # the game files are read from the working directory
         return self.rom.parent
 
     async def configure(self) -> Command:
-        rom_dir = self.rom.parent
-        destination_file = rom_dir / 'OpenLara'
-
-        rom_dir.mkdir(parents=True, exist_ok=True)
-        destination_file.unlink(missing_ok=True)
-        shutil.copy(_OPENLARA_SRC, destination_file)
-
-        return Command(
-            ['OpenLara'],
-            env={'SDL_AUTO_UPDATE_JOYSTICKS': '0'},
-        )
+        return Command([_OPENLARA_BIN])

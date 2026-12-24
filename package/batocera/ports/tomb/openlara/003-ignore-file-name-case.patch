@@ -1,0 +1,117 @@
+diff --git a/src/platform/sdl2/main.cpp b/src/platform/sdl2/main.cpp
+index 066164f..3139544 100644
+--- a/src/platform/sdl2/main.cpp
++++ b/src/platform/sdl2/main.cpp
+@@ -3,6 +3,8 @@
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #include <pwd.h>
++#include <dirent.h>
++#include <strings.h>
+ 
+ #include <SDL2/SDL.h>
+ 
+@@ -19,6 +21,59 @@ int osGetTimeMS() {
+     return int((t.tv_sec - startTime) * 1000 + t.tv_usec / 1000);
+ }
+ 
++// Opens a game file for reading. The engine asks for names such as "DATA/GYM.PHD",
++// so every part of the path that is not there is looked up again ignoring case.
++FILE* osOpenFile(const char* fileName) {
++    FILE *f = fopen(fileName, "rb");
++    if (f || strlen(fileName) > 1023) {
++        return f;
++    }
++
++    char path[1024];
++    strcpy(path, fileName);
++
++    char *part = path;
++    while (*part) {
++        if (*part == '/') {
++            part++;
++            continue;
++        }
++
++        char *end = part + strcspn(part, "/");
++        char last = *end;
++        *end = '\0';
++
++        if (access(path, F_OK) != 0) {
++            char first = *part;
++            *part = '\0';
++            DIR *dir = opendir(path[0] ? path : ".");
++            *part = first;
++            if (!dir) {
++                return NULL;
++            }
++
++            bool found = false;
++            while (dirent *entry = readdir(dir)) {
++                if (!strcasecmp(entry->d_name, part)) {
++                    strcpy(part, entry->d_name);
++                    found = true;
++                    break;
++                }
++            }
++            closedir(dir);
++
++            if (!found) {
++                return NULL;
++            }
++        }
++
++        *end = last;
++        part = end;
++    }
++
++    return fopen(path, "rb");
++}
++
+ // sound
+ #define SND_FRAME_SIZE  4
+ #define SND_FRAMES      1024
+diff --git a/src/utils.h b/src/utils.h
+index 52e74a0..78b60b2 100644
+--- a/src/utils.h
++++ b/src/utils.h
+@@ -1689,6 +1689,12 @@ extern void osWriteSlot  (Stream *stream);
+ extern const char* osFixFileName(const char* fileName);
+ #endif
+ 
++#ifdef __SDL2__
++extern FILE* osOpenFile(const char* fileName);
++#else
++#define osOpenFile(fileName) fopen(fileName, "rb")
++#endif
++
+ #ifdef _OS_WEB
+ extern void osDownload   (Stream *stream);
+ #endif
+@@ -1881,7 +1887,7 @@ private:
+ 
+         fixBackslash(path);
+ 
+-        f = fopen(path, "rb");
++        f = osOpenFile(path);
+ 
+         if (!f) {
+             #ifdef _OS_WEB
+@@ -1940,7 +1946,7 @@ public:
+                 strcat(path, packs[i]->stream->name);
+                 fixBackslash(path);
+ 
+-                f = fopen(path, "rb");
++                f = osOpenFile(path);
+                 if (!f) {
+                     LOG("error loading file from pack \"%s -> %s\"\n", packs[i]->stream->name, name);
+                     ASSERT(false);
+@@ -2134,7 +2140,7 @@ public:
+        name = osFixFileName(name);
+        return (name != NULL);
+     #else
+-        FILE *f = fopen(name, "rb");
++        FILE *f = osOpenFile(name);
+         if (!f) return false;
+         fclose(f);
+         return true;
