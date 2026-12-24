@@ -15,8 +15,8 @@ SUPERTUX2_SUPPORTS_IN_SOURCE_BUILD = NO
 # licences (sexp-cpp, squirrel, tinygettext) which are linked statically.
 SUPERTUX2_LICENSE = GPL-3.0+ (code), CC-BY-SA-2.0, CC-BY-SA-3.0, CC-BY-SA-4.0, GPL-2.0+ (images music sounds)
 SUPERTUX2_LICENSE_FILES = LICENSE.txt data/AUTHORS
-SUPERTUX2_DEPENDENCIES = boost freetype libcurl libogg libpng libvorbis
-SUPERTUX2_DEPENDENCIES += openal physfs sdl3 sdl3_image zlib
+SUPERTUX2_DEPENDENCIES = fmt freetype glm libcurl libogg libpng libvorbis openal
+SUPERTUX2_DEPENDENCIES += physfs sdl3 sdl3_image sdl3_ttf zlib
 SUPERTUX2_DEPENDENCIES += host-pkgconf
 SUPERTUX2_EMULATOR_INFO = supertux2.emulator.yml
 
@@ -26,12 +26,22 @@ SUPERTUX2_CONF_OPTS += -DINSTALL_SUBDIR_BIN="bin"
 SUPERTUX2_CONF_OPTS += -DINSTALL_SUBDIR_SHARE="share/supertux2"
 SUPERTUX2_CONF_OPTS += -DSUPERTUX_PCH=OFF
 
+# OpenGL needs GLEW, without it only the SDL renderer is built
+ifeq ($(BR2_PACKAGE_LIBGLEW),y)
+SUPERTUX2_DEPENDENCIES += libglew
+SUPERTUX2_CONF_OPTS += -DENABLE_OPENGL=ON
+else
+SUPERTUX2_CONF_OPTS += -DENABLE_OPENGL=OFF
+endif
+
 define SUPERTUX2_INSTALL_TARGET_CMDS
 	# install media
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
 	touch $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2/SuperTux2.game
 	cp -a $(SUPERTUX2_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
-	ln -sf /userdata/roms/ports/supertux2 $(TARGET_DIR)/usr/share/supertux2
+	# install game data, first removing the link to the roms folder that older builds made
+	rm -rf $(TARGET_DIR)/usr/share/supertux2
+	cp -a $(@D)/data $(TARGET_DIR)/usr/share/supertux2
 	# copy binaries
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/supertux2 $(TARGET_DIR)/usr/bin/supertux2
 endef
