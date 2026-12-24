@@ -1,0 +1,42 @@
+From 85f0ac8c9fc28fecb69952febdc48c10c60203af Mon Sep 17 00:00:00 2001
+From: Dom Cobley <popcornmix@gmail.com>
+Date: Sun, 29 Nov 2026 09:27:22 +0000
+Subject: [PATCH] broadcom/compiler: allow early Z with read-only SSBOs and
+ images
+
+We were disabling the early fragment tests promotion for any shader
+with an SSBO or image, even if it only reads from them. Only memory
+writes are a side effect that early Z could skip, so check for
+writes_memory instead.
+
+A shader reading depth/stencil from the tile buffer must not see the
+Z/stencil update for its own fragment, so keep disabling the promotion
+when we emit a TLB depth/stencil read.
+
+This enables early Z for most draws in Godot's Mobile renderer, which
+binds read-only SSBOs in all its scene shaders.
+
+Generated-by: LLM
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46892>
+(cherry picked from commit 8e10789333ca4a873489a4deec3532e30b318df3)
+
+Upstream: https://gitlab.freedesktop.org/mesa/mesa/-/commit/8e10789333ca4a873489a4deec3532e30b318df3
+[backport to 26.3: drop reads_tlb_zs, 26.3 has no TLB depth/stencil reads]
+---
+ src/broadcom/compiler/nir_to_vir.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/broadcom/compiler/nir_to_vir.c b/src/broadcom/compiler/nir_to_vir.c
+index 314c7865..7834d41e 100644
+--- a/src/broadcom/compiler/nir_to_vir.c
++++ b/src/broadcom/compiler/nir_to_vir.c
+@@ -2175,7 +2175,7 @@ emit_frag_end(struct v3d_compile *c)
+          * if the user didn't.
+          */
+         if (c->output_position_index == -1 &&
+-            !(c->s->info.num_images || c->s->info.num_ssbos) &&
++            !c->s->info.writes_memory &&
+             !c->fs_key->sample_alpha_to_coverage &&
+             c->output_sample_mask_index == -1 &&
+             has_any_tlb_color_write) {

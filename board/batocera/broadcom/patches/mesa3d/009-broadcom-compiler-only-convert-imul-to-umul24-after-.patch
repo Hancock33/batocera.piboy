@@ -1,0 +1,59 @@
+From 89f7ee71cf1e60cefd1e0a8b4ce716983886b2a1 Mon Sep 17 00:00:00 2001
+From: Dom Cobley <popcornmix@gmail.com>
+Date: Mon, 30 Nov 2026 12:17:00 +0000
+Subject: [PATCH] broadcom/compiler: only convert imul to umul24 after the last
+ NIR optimisation
+
+nir_opt_uub turns imul into umul24 when both sources fit in 24 bits.
+We ran it with opt_imul at the end of every v3d_optimize_nir, so later
+runs of nir_opt_load_store_vectorize saw umul24 in address calculations.
+The vectorizer only recognises imul when parsing offsets, so it couldn't
+work out the stride or alignment of those loads and left them unmerged.
+
+Run nir_opt_uub without opt_imul in v3d_optimize_nir, and with it once
+after the last v3d_optimize_nir in v3d_attempt_compile.
+
+On V3D this lets Godot's light loops load whole vec4s from their SSBOs
+instead of one float at a time.
+
+Generated-by: LLM
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46893>
+(cherry picked from commit 8730de6555de059360256d824f28e15d6ca1713b)
+
+Upstream: https://gitlab.freedesktop.org/mesa/mesa/-/commit/8730de6555de059360256d824f28e15d6ca1713b
+---
+ src/broadcom/compiler/nir_to_vir.c | 2 +-
+ src/broadcom/compiler/vir.c        | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/broadcom/compiler/nir_to_vir.c b/src/broadcom/compiler/nir_to_vir.c
+index 84e0dd96..d27f8ee6 100644
+--- a/src/broadcom/compiler/nir_to_vir.c
++++ b/src/broadcom/compiler/nir_to_vir.c
+@@ -2490,7 +2490,7 @@ v3d_optimize_nir(struct v3d_compile *c, struct nir_shader *s)
+         NIR_PASS(progress, s, v3d_nir_lower_algebraic, c);
+         NIR_PASS(progress, s, nir_opt_cse);
+ 
+-        nir_opt_uub_options uub_options = {.opt_imul = true};
++        nir_opt_uub_options uub_options = {.opt_imul = false};
+         NIR_PASS(progress, s, nir_opt_uub, &uub_options);
+ 
+         nir_move_options sink_opts =
+diff --git a/src/broadcom/compiler/vir.c b/src/broadcom/compiler/vir.c
+index 58067883..b3b21e7d 100644
+--- a/src/broadcom/compiler/vir.c
++++ b/src/broadcom/compiler/vir.c
+@@ -2075,6 +2075,12 @@ v3d_attempt_compile(struct v3d_compile *c)
+ 
+         v3d_optimize_nir(c, c->s);
+ 
++        /* Done after the last v3d_optimize_nir so that
++         * nir_opt_load_store_vectorize sees imul rather than umul24.
++         */
++        nir_opt_uub_options uub_options = {.opt_imul = true};
++        NIR_PASS(_, c->s, nir_opt_uub, &uub_options);
++
+         const unsigned lower_flrp =
+                 (c->s->options->lower_flrp16 ? 16 : 0) |
+                 (c->s->options->lower_flrp32 ? 32 : 0) |
