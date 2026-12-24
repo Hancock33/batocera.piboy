@@ -5,7 +5,7 @@
 - Amlogic A311D2 moves from the vendor kernel to mainline Linux, with a source-built U-Boot
 - Orange Pi 5 Max and 5 Ultra move to the RK3588 mainline kernel, with Wi-Fi through the bcmdhd driver
 - Orange Pi 5 Pro, Banana Pi M7 / ArmSoM Sige7, NanoPi M6, Firefly ROC-RK3588S-PC / Station M3 and Mekotronics R58X move to the RK3588 mainline kernel, the RK3588 vendor kernel image is removed
-- Orange Pi 4A (T527) moves from the vendor 5.15 kernel to mainline Linux 7.3.5 with mainline U-Boot
+- Orange Pi 4A (T527) moves from the vendor 5.15 kernel to mainline Linux 7.4 with mainline U-Boot
 - Anbernic H700 handhelds now have just two images, one per memory type (LPDDR4 and LPDDR3)
   You will have to manually set the device type if not upgrading from a previous version
 - Ikemen GO moves to v1.0.0, games made for older versions need its external, data and font folders
@@ -185,6 +185,7 @@
 - Mangmi Air X and Air Y idle audio blocks power down, and CPU frequency changes no longer wait on repeated bus votes
 - Multi-GPU PCs on Wayland render EmulationStation and games on the dedicated GPU like on X11
 - Power modes default to Balanced on the charger and Conservative on battery, and switch when the charger is plugged in or out
+- Rockchip RK3566, RK3568 and RK3576 device u-boot on the SD card or eMMC is now updated by system upgrades
 - SDLPoP exits faster under gamescope
 - SM8550 and SM8650 AYN and AYANEO handhelds no longer poll the CPU temperatures for unused fan trip points
 - Steam exit hotkey closes the game through batocera-steam-exit
@@ -320,9 +321,11 @@
 - Xenia Edge to 20261219.0
 - Ymir to v0.4.3
 ### System
-- Allwinner H700 device kernel updated to 7.3.5
+- Allwinner H616 device kernel updated to 7.4
+- Allwinner H700 device kernel updated to 7.4
 - ALSA library to 1.2.16.1 and utilities to 1.2.16
-- Amlogic A311D2 kernel updated to 7.3.7
+- Amlogic A311D2 kernel updated to 7.4
+- Amlogic S9gen4 device kernel updated to 7.4
 - Armbian firmware to Dec 12, 2026 build
 - Buildroot to 2026.11
 - Cabextract to v1.12
@@ -353,15 +356,17 @@
 - Qualcomm SM8550 device kernel updated to 7.4
 - Qualcomm SM8650 device kernel updated to 7.3.7
 - Qualcomm SM8750 device kernel updated to 7.4
-- Rockchip RK3562 device kernel updated to 7.3.5
-- Rockchip RK3568 device kernel updated to 7.3.7
-- Rockchip RK3588 mainline kernel updated to 7.3.5
+- Rockchip RK3326 device kernel updated to 7.4
+- Rockchip RK3562 device kernel updated to 7.4
+- Rockchip RK3568 device kernel updated to 7.4
+- Rockchip RK3576 device kernel updated to 7.4
+- Rockchip RK3588 device kernel updated to 7.4
 - Rust to 1.100.1
 - SDL3 to 3.4.20
 - Sound Open Firmware to 2026.09.2
 - Steam Deck DSP to 1.04-1
 - Touchegg to 2.0.18
-- U-Boot updated to 2026.10 on Allwinner H3, H5, H6, H616 and T527 and Rockchip RK3288 and RK3399 devices
+- U-Boot updated to 2026.10 on Allwinner H3, H5, H6, H616, H700 and T527 and Rockchip RK3288 and RK3399 devices
 - VKD3D Proton to 3.2
 - Vulkan stack to 1.4.370
 - WINE Proton to proton-11.0-3
