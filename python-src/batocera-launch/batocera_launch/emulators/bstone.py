@@ -23,7 +23,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import CONFIGS
+from batocera_common.paths import CONFIGS, SCREENSHOTS
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
@@ -58,49 +58,10 @@ class BStone(Emulator):
 
         return 4 / 3
 
-    def _update_or_create_config(self) -> None:
-        config_lines: list[str] = []
-
-        config_lines.append(f'vid_width "{self.resolution.width}"\n')
-        config_lines.append(f'vid_height "{self.resolution.height}"\n')
-
-        # Configuration options
-        config_lines.append(f'vid_is_widescreen "{1 if self.config.get_bool("bstone_widescreen") else 0}"\n')
-        config_lines.append(f'vid_is_vsync "{1 if self.config.get_bool("bstone_vsync", True) else 0}"\n')
-        config_lines.append(f'vid_is_ui_stretched "{1 if self.config.get_bool("bstone_ui_stretched") else 0}"\n')
-
-        self.config_dir.mkdir(parents=True, exist_ok=True)
-
-        # Handle existing file or create a new file
-        config_file = self.config_dir / 'bstone_config.txt'
-        if config_file.exists():
-            existing_lines: list[str] = []
-            with config_file.open('r') as f:
-                existing_lines = f.readlines()
-
-            with config_file.open('w') as f:
-                for line in config_lines:
-                    # Check for a match in the existing lines
-                    match = False
-                    for i, existing_line in enumerate(existing_lines):
-                        if line.split('"')[0] in existing_line:
-                            existing_lines[i] = line
-                            match = True
-                            break
-
-                    # If there was no match, add to the config
-                    if not match:
-                        existing_lines.append(line)
-
-                f.writelines(existing_lines)
-
-        else:
-            # Create new file with all config lines
-            with config_file.open('w') as f:
-                f.writelines(config_lines)
-
     async def configure(self) -> Command:
-        self._update_or_create_config()
+        # the game does not create these: its log goes to the first, screenshots to the second
+        self.config_dir.mkdir(parents=True, exist_ok=True)
+        (SCREENSHOTS / 'bstone').mkdir(parents=True, exist_ok=True)
 
         rom_dir = self.rom.parent
 
@@ -122,11 +83,19 @@ class BStone(Emulator):
                 self.config_dir,
                 '--data_dir',
                 rom_dir,
-                *version_flags,
+                # the game refuses several of them, without any it asks which one to play
+                *(version_flags if len(version_flags) == 1 else ()),
                 '--vid_width',
                 str(self.resolution.width),
                 '--vid_height',
                 str(self.resolution.height),
+                # options win over the game's own configuration file
+                '--vid_is_widescreen',
+                self.config.get_bool('bstone_widescreen', return_values=('1', '0')),
+                '--vid_is_vsync',
+                self.config.get_bool('bstone_vsync', True, return_values=('1', '0')),
+                '--vid_is_ui_stretched',
+                self.config.get_bool('bstone_ui_stretched', return_values=('1', '0')),
             ],
             env={'SDL_JOYSTICK_HIDAPI': '0'},
         )
