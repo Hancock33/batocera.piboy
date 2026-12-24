@@ -20,17 +20,15 @@
 
 from __future__ import annotations
 
-import logging
-from pathlib import Path
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import Command, Emulator, HotkeysContext
 
-_logger = logging.getLogger(__name__)
+if TYPE_CHECKING:
+    from pathlib import Path
 
 _HURRICAN_BIN: Final = 'hurrican'
-_ROM_DIR: Final = Path('/userdata/roms/ports/hurrican')
 
 _CUSTOM_LEVELS: Final[dict[str, str]] = {
     'ChJees': 'ChJees',
@@ -56,12 +54,10 @@ class Hurrican(Emulator):
 
     @property
     def execution_path(self) -> Path | None:
-        return _ROM_DIR
+        # the game exits if it cannot create its log file, Game_Log.txt, in the working directory
+        return self.saves_dir
 
     async def configure(self) -> Command:
-        if not (_ROM_DIR / 'data' / 'levels').is_dir():
-            _logger.error('ERROR: Game assets not installed. You can get them from the Batocera Content Downloader.')
-
         args: list[str | Path] = [_HURRICAN_BIN]
 
         if self.config.get_bool('hurrican_crt'):
