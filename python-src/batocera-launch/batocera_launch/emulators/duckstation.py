@@ -35,17 +35,25 @@ if TYPE_CHECKING:
 
 _LANGUAGES: Final = {
     'en_US': 'en',
+    'da_DK': 'da',
     'de_DE': 'de',
     'fr_FR': 'fr',
-    'es_ES': 'es',
+    'es_ES': 'es-ES',
+    'es_MX': 'es',
     'he_IL': 'he',
     'it_IT': 'it',
     'ja_JP': 'ja',
+    'ko_KR': 'ko',
+    'nb_NO': 'no',
     'nl_NL': 'nl',
     'pl_PL': 'pl',
     'pt_BR': 'pt-BR',
     'pt_PT': 'pt-PT',
     'ru_RU': 'ru',
+    'sv_SE': 'sv',
+    'tr_TR': 'tr',
+    'uk_UA': 'uk',
+    'vi_VN': 'vi',
     'zh_CN': 'zh-CN',
 }
 
