@@ -233,12 +233,9 @@ class Pcsx2x6(Emulator):
         for filename in ('PCSX2_ui.ini', 'PCSX2_vm.ini', 'GS.ini'):
             (inis_dir / filename).unlink(missing_ok=True)
 
-        # Config files
-        _configure_reg(self.config_dir)
         await _configure_ini(
             self.config_dir, self.config, self.rom, self.controllers, self.guns, self.wheels, self.bezel
         )
-        _configure_audio(self.config_dir)
 
         if (dongle_source := self.rom_data_dongle_source) is not None and dongle_source.exists():
             # pcsx2x6 only looks for the dongle in its memory card folder
@@ -278,17 +275,6 @@ class Pcsx2x6(Emulator):
         )
 
 
-def _configure_reg(config_directory: Path) -> None:
-    config_directory.mkdir(parents=True, exist_ok=True)
-    with (config_directory / 'PCSX2-reg.ini').open('w') as f:
-        f.write('DocumentsFolderMode=User\n')
-        f.write(f'CustomDocumentsFolder={_PCSX2X6_BIN_DIR}\n')
-        f.write('UseDefaultSettingsFolder=enabled\n')
-        f.write(f'SettingsFolder={config_directory / "inis"}\n')
-        f.write(f'Install_Dir={_PCSX2X6_BIN_DIR}\n')
-        f.write('RunWizard=0\n')
-
-
 def _evdev_pointer_slots() -> dict[str, int]:
     import pyudev
 
@@ -307,27 +293,6 @@ def _add_binding(config: CaseSensitiveConfigParser, section: str, key: str, bind
     # configparser can't write a key twice, hence the newline
     current = config.get(section, key, fallback='')
     config.set(section, key, f'{current}\n{key} = {binding}' if current else binding)
-
-
-def _configure_audio(config_directory: Path) -> None:
-    config_file_name = config_directory / 'inis' / 'spu2-x.ini'
-    config_file_name.parent.mkdir(parents=True, exist_ok=True)
-
-    # Keep the custom files
-    if config_file_name.exists():
-        return
-
-    with config_file_name.open('w') as f:
-        f.write('[MIXING]\n')
-        f.write('Interpolation=1\n')
-        f.write('Disable_Effects=0\n')
-        f.write('[OUTPUT]\n')
-        f.write('Output_Module=SDLAudio\n')
-        f.write('[PORTAUDIO]\n')
-        f.write('HostApi=ALSA\n')
-        f.write('Device=default\n')
-        f.write('[SDL]\n')
-        f.write('HostApi=alsa\n')
 
 
 async def _configure_ini(
@@ -388,8 +353,6 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('Folders', 'Logs', '../../logs')
     pcsx2x6_ini_config.set('Folders', 'Cheats', '../../../cheats/namco2x6')
     pcsx2x6_ini_config.set('Folders', 'Patches', '../../cache/namco2x6/patches')
-    pcsx2x6_ini_config.set('Folders', 'CheatsWS', '../../../cheats/namco2x6/cheats_ws')
-    pcsx2x6_ini_config.set('Folders', 'CheatsNI', '../../../cheats/namco2x6/cheats_ni')
     pcsx2x6_ini_config.set('Folders', 'Cache', '../../cache/namco2x6')
     pcsx2x6_ini_config.set('Folders', 'Textures', 'textures')
     pcsx2x6_ini_config.set('Folders', 'InputProfiles', 'inputprofiles')
