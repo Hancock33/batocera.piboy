@@ -177,9 +177,17 @@ async def test_multitap(pcsx2: Pcsx2, pads: int, port1: str, port2: str, section
     ]
 
 
-@pytest.mark.parametrize(('guid', 'enhanced'), [(_DUALSHOCK_4, 'true'), ('guid', 'false')])
-async def test_enhanced_mode_for_sony_pads(pcsx2: Pcsx2, guid: str, enhanced: str) -> None:
-    pcsx2.controllers = [_controller(0, guid=guid)]
+@pytest.mark.parametrize(
+    ('guids', 'enhanced'),
+    [
+        ([_DUALSHOCK_4], 'true'),
+        (['guid'], 'false'),
+        ([_DUALSHOCK_4, 'guid'], 'true'),
+        (['guid', _DUALSHOCK_4], 'true'),
+    ],
+)
+async def test_enhanced_mode_for_sony_pads(pcsx2: Pcsx2, guids: list[str], enhanced: str) -> None:
+    pcsx2.controllers = [_controller(index, guid=guid) for index, guid in enumerate(guids)]
 
     _, ini = await _configure(pcsx2)
 
