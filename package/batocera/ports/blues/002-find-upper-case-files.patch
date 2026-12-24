@@ -1,0 +1,25 @@
+diff --git a/ja/unpack.c b/ja/unpack.c
+index 67c51be..d2a98e2 100644
+--- a/ja/unpack.c
++++ b/ja/unpack.c
+@@ -1,6 +1,7 @@
+ 
+ /* uncompress data packed with DIET by T.Matsumoto */
+ 
++#include <sys/param.h>
+ #include "unpack.h"
+ #include "util.h"
+ 
+@@ -140,7 +141,11 @@ static int unpack_eat(struct unpack_eat_t *u, uint8_t *output_buffer, int output
+ 
+ int unpack(const char *filename, uint8_t *dst, int size) {
+ 	int uncompressed_size = 0;
+-	FILE *fp = fopen(filename, "rb");
++	// the DOS files have upper case names, so look for both as the other two games do
++	const char *name = strrchr(filename, '/') + 1;
++	char path[MAXPATHLEN];
++	snprintf(path, sizeof(path), "%.*s", (int)(name - 1 - filename), filename);
++	FILE *fp = fopen_nocase(path, name);
+ 	if (fp) {
+ 		memset(&g_unpack, 0, sizeof(struct unpack_eat_t));
+ 		g_unpack.fp = fp;

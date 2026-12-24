@@ -1,8 +1,8 @@
 config BR2_PACKAGE_BLUES
 	bool "blues"
 	depends on BR2_INSTALL_LIBSTDCPP
+	select BR2_PACKAGE_LIBMODPLUG
 	select BR2_PACKAGE_SDL2
-	select BR2_PACKAGE_SDL2_MIXER
 
 	help
 	  This is a rewrite of
