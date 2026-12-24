@@ -36,9 +36,9 @@ class F2bgl(Emulator):
             f'--savepath={_SAVES}',
         ]
 
-        if self.config.get_bool('f2b_fog'):
+        if not self.config.get_bool('f2b_fog', True):
             args.append('--no-fog')
-        if self.config.get_bool('f2b_gouraud'):
+        if not self.config.get_bool('f2b_gouraud', True):
             args.append('--no-gouraud')
         if filtering := self.config.get('f2b_filter'):
             args.append(f'--texturefilter={filtering}')
@@ -47,7 +47,7 @@ class F2bgl(Emulator):
         if self.config.get_bool('f2b_sub'):
             args.append('--subtitles')
         if language := self.config.get('f2b_lang'):
-            args.append(f'--language={language} --voice={language}')
+            args.extend([f'--language={language}', f'--voice={language}'])
         if level := self.config.get('f2b_level'):
             args.append(f'--level={level}')
 
