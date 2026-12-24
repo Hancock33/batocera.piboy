@@ -38,7 +38,7 @@ class Omf2097(Emulator):
         return Command(
             [_OMF_DST / 'openomf'],
             env={
-                'OPENOMF_RESOURCE_DIR': _OMF_DST,
+                'OPENOMF_RESOURCE_PATH': _OMF_DST,
                 'SDL_AUTO_UPDATE_JOYSTICKS': '0',
             },
         )
