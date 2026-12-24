@@ -121,6 +121,11 @@ class SonicRetro(Emulator):
         data_file = self.rom / 'Data.rsdk'
         return data_file.is_file() and _get_path_md5(data_file) in _MOUSE_ROMS
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        # ScreenWidth is 424 for a height of 240
+        return 16 / 9
+
     async def configure(self) -> Command:
         emu = 'sonic2013' if self.rom.name.lower().endswith('son') else 'soniccd'
         ini_file = self.rom / 'settings.ini'
