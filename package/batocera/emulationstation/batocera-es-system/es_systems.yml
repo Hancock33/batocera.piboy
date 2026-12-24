@@ -3268,7 +3268,7 @@ fallout2-ce:
 
                         You must own the game to play. Purchase your copy on GOG or Steam.
                         Copy the contents of your Fallout 2 folder from your Windows installation to your roms folder:
-                        /userdata/roms/fallout2
+                        /userdata/roms/ports/fallout2
 
                         Create a blank file called `Fallout 2.game` this allows for scraping & helps launch the game via EmulationStation.
 

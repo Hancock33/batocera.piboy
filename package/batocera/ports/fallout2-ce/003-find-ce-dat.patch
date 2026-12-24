@@ -1,0 +1,15 @@
+diff --git a/src/game.cc b/src/game.cc
+index a1663fb..5d5da13 100644
+--- a/src/game.cc
++++ b/src/game.cc
+@@ -1375,6 +1375,10 @@ static void TryLoadBaseCEMod()
+     }
+ #endif
+ 
++    if (tryLoadBaseCEModAtPath("/usr/share/fallout2-ce/ce.dat", &found, &openFailed)) {
++        return;
++    }
++
+     if (openFailed) {
+         debugPrint("Error opening base mod file/folder!\n");
+     } else {
