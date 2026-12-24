@@ -1,6 +1,6 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 new file mode 100644
-index 0000000..83a2eb8
+index 0000000..14d9b88
 --- /dev/null
 +++ b/CMakeLists.txt
 @@ -0,0 +1,23 @@
@@ -13,7 +13,7 @@ index 0000000..83a2eb8
 +    bitmap.h        file.h      intern.h           mixer_platform.h  resource_3do.h    resource_mac.h    resource_win31.h    screenshot.h    sfxplayer.h    unpack.cpp          video.cpp
 +)
 +
-+target_compile_options(rawgl PRIVATE -g -O -MMD -Wall -Wpedantic -DBYPASS_PROTECTION -DUSE_GL)
++target_compile_options(rawgl PRIVATE -Wall -Wpedantic -DBYPASS_PROTECTION -DUSE_GL -DUSE_MT32EMU)
 +set_property(TARGET rawgl PROPERTY CXX_STANDARD 11)
 +
 +include(FindPkgConfig)
@@ -28,7 +28,7 @@ index 0000000..83a2eb8
 +target_include_directories(rawgl PUBLIC PkgConfig::SDL2)
 +target_link_libraries(rawgl PkgConfig::SDL2 PkgConfig::SDL2MIXER PkgConfig::MT32EMU ${GL} ${ZLIB})
 diff --git a/Makefile b/Makefile
-index ed4bc58..a9bd0bb 100644
+index 192092d..a2faf27 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -4,8 +4,8 @@ SRCS = aifcplayer.cpp bitmap.cpp file.cpp engine.cpp graphics_soft.cpp \

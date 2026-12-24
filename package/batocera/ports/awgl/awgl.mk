@@ -7,7 +7,7 @@
 AWGL_VERSION = 087860aee3ec7b85a86004378e2edc6fd5092741
 AWGL_SITE = $(call github,M-HT,rawgl,$(AWGL_VERSION))
 AWGL_LICENSE = GPL-2.0
-AWGL_DEPENDENCIES = munt sdl2 sdl2_mixer
+AWGL_DEPENDENCIES = libglvnd munt sdl2 sdl2_mixer zlib
 AWGL_EMULATOR_INFO = awgl.emulator.yml
 
 define AWGL_INSTALL_TARGET_CMDS

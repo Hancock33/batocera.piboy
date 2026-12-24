@@ -19,6 +19,8 @@ _RENDERERS: Final = ('original', 'software', 'gl')
 _AUDIO_MODES: Final = ('original', 'remastered')
 _LANGUAGES: Final = ('us', 'fr', 'de', 'es', 'it')
 _DIFFICULTIES: Final = ('easy', 'normal', 'hard')
+# The engine looks for these in its working directory.
+_MT32_ROMS: Final = ('CM32L_CONTROL.ROM', 'CM32L_PCM.ROM')
 _FULLSCREEN_FLAGS: Final[dict[str, str]] = {'stretched': '--fullscreen', 'wide': '--fullscreen-ar'}
 
 
@@ -43,13 +45,19 @@ class Awgl(Emulator):
     def execution_path(self) -> Path | None:
         return _ROM_DIR
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        # the default fullscreen mode stretches the picture over the whole screen
+        return 16 / 10 if self.config.get_str('awgl_fullscreen') == 'wide' else 16 / 9
+
     async def configure(self) -> Command:
         args: list[str | Path] = ['awgl']
 
         for version in _VERSIONS:
             if version in self.rom.stem:
                 args.append(f'--datapath={_ROM_DIR / version}')
-                if version == 'DOS':
+                # without the roms, the sound effects handed to the MT-32 emulation are silent
+                if version == 'DOS' and all((_ROM_DIR / name).is_file() for name in _MT32_ROMS):
                     args.append('--mt32')
 
         args.extend(
