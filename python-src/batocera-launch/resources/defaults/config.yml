@@ -198,6 +198,9 @@ cdogs:
 centurye:
   emulator: libretro
   core:     mame078plus
+cgenie:
+  emulator: libretro
+  core:     mame
 cgenius:
   emulator: cgenius
   core:     cgenius
@@ -555,6 +558,9 @@ megadrive:
 megadrive-msu:
   emulator: libretro
   core:     genesisplusgx
+megaduck:
+  emulator: libretro
+  core:     sameduck
 midway:
   emulator: libretro
   core:     mame078plus
@@ -1035,6 +1041,9 @@ switch:
   options:
     forceNoBezel: true
     hud_support: false
+switch2:
+  emulator: lichii
+  core:     lichii
 systemsp:
   emulator: flycast
   core:     flycast
@@ -1112,6 +1121,9 @@ trs80:
 tutor:
   emulator: libretro
   core:     mame
+tvc:
+  emulator: libretro
+  core:     ep128emu
 tvgames:
   emulator: libretro
   core:     mame

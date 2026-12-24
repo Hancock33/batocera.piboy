@@ -3,4 +3,4 @@ config BR2_PACKAGE_BATOCERA_ES_SYSTEM
 	select BR2_PACKAGE_BATOCERA_LAUNCH
 
 	help
-	  Generates the es_system.cfg file and the roms folder
+	  Generates the es_systems.cfg file and the roms folder
