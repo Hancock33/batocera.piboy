@@ -27,6 +27,11 @@ gamecube:
   core:     parallel_gx1
   options:
     videomode: max-480x240
+model2:
+  emulator: keisho
+  core:     keisho
+  options:
+    keisho_draw_distance: false
 model3:
   emulator: keisho
   core:     keisho
