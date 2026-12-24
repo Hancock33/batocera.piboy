@@ -12,7 +12,7 @@ OPENLARA_EMULATOR_INFO = openlara.emulator.yml
 
 define OPENLARA_BUILD_CMDS
 	$(TARGET_CXX) -D_SDL2_OPENGL -std=c++11 `$(PKG_CONFIG_HOST_BINARY) sdl2 --cflags` $(TARGET_OPTIMIZATION) -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections \
-	-Wl,--gc-sections -DNDEBUG -D__SDL2__ $(@D)/src/platform/sdl2/main.cpp $(@D)/src/libs/stb_vorbis/stb_vorbis.c $(@D)/src/libs/minimp3/minimp3.cpp \
+	$(TARGET_LDFLAGS) -Wl,--gc-sections -DNDEBUG -D__SDL2__ $(@D)/src/platform/sdl2/main.cpp $(@D)/src/libs/stb_vorbis/stb_vorbis.c $(@D)/src/libs/minimp3/minimp3.cpp \
 	$(@D)/src/libs/tinf/tinflate.c -I$(@D)/src/ -o $(@D)/OpenLara `$(PKG_CONFIG_HOST_BINARY) sdl2 --libs` -lGL -lm -lrt -lpthread -lasound -ludev
 endef
 
