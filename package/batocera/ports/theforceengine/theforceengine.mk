@@ -8,7 +8,7 @@ THEFORCEENGINE_VERSION = v.1.30.100
 THEFORCEENGINE_SITE = $(call github,TheForceEngine,TheForceEngine,$(THEFORCEENGINE_VERSION))
 THEFORCEENGINE_LICENSE = GPL-2.0
 THEFORCEENGINE_LICENSE_FILES = LICENSE
-THEFORCEENGINE_DEPENDENCIES = libglew sdl2 sdl2_image
+THEFORCEENGINE_DEPENDENCIES = sdl2 sdl2_image
 THEFORCEENGINE_EMULATOR_INFO = theforceengine.emulator.yml
 
 # be sure to update batocera-launch if the patch version changes
@@ -28,18 +28,23 @@ THEFORCEENGINE_CONF_OPTS += -DENABLE_SYSMIDI=OFF
 endif
 
 THEFORCEENGINE_CONF_INIT = $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/theforceengine/
+THEFORCEENGINE_DATA = $(TARGET_DIR)/usr/share/TheForceEngine/
 
 define THEFORCEENGINE_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(THEFORCEENGINE_CONF_INIT)
+	$(INSTALL) -d $(THEFORCEENGINE_DATA)
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/theforceengine $(TARGET_DIR)/usr/bin/theforceengine
+	# users can add their own mods and soundfonts, and the game only looks in the first folder it finds
 	rsync -arv --exclude 'CMakeLists.txt' $(@D)/TheForceEngine/Mods $(THEFORCEENGINE_CONF_INIT)
-	rsync -arv $(@D)/TheForceEngine/Captions      $(THEFORCEENGINE_CONF_INIT)
-	rsync -arv $(@D)/TheForceEngine/Documentation $(THEFORCEENGINE_CONF_INIT)
-	rsync -arv $(@D)/TheForceEngine/Fonts         $(THEFORCEENGINE_CONF_INIT)
-	rsync -arv $(@D)/TheForceEngine/Shaders       $(THEFORCEENGINE_CONF_INIT)
-	rsync -arv $(@D)/TheForceEngine/SoundFonts    $(THEFORCEENGINE_CONF_INIT)
-	rsync -arv $(@D)/TheForceEngine/UI_Images     $(THEFORCEENGINE_CONF_INIT)
-	rsync -arv $(@D)/TheForceEngine/UI_Text       $(THEFORCEENGINE_CONF_INIT)
+	rsync -arv $(@D)/TheForceEngine/SoundFonts $(THEFORCEENGINE_CONF_INIT)
+	# read-only data, kept out of the user folder so that it always matches the game
+	rsync -arv $(@D)/TheForceEngine/Captions         $(THEFORCEENGINE_DATA)
+	rsync -arv $(@D)/TheForceEngine/Documentation    $(THEFORCEENGINE_DATA)
+	rsync -arv $(@D)/TheForceEngine/ExternalData     $(THEFORCEENGINE_DATA)
+	rsync -arv $(@D)/TheForceEngine/Fonts            $(THEFORCEENGINE_DATA)
+	rsync -arv $(@D)/TheForceEngine/Shaders          $(THEFORCEENGINE_DATA)
+	rsync -arv $(@D)/TheForceEngine/UI_Images        $(THEFORCEENGINE_DATA)
+	rsync -arv $(@D)/TheForceEngine/UI_Text          $(THEFORCEENGINE_DATA)
 endef
 
 define THEFORCEENGINE_PATCH_ZIP

@@ -1,6 +1,7 @@
 config BR2_PACKAGE_THEFORCEENGINE
 	bool "theforceengine"
-	select BR2_PACKAGE_LIBGLEW
+	select BR2_PACKAGE_JPEG
+	select BR2_PACKAGE_LIBPNG
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_SDL2_IMAGE
 

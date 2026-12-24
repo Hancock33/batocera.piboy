@@ -159,7 +159,7 @@ class TheForceEngine(Emulator):
 
         if not force_config.has_section('Game'):
             force_config.add_section('Game')
-        force_config.set('Game', 'game', 'Dark Forces')
+        force_config.set('Game', 'game', '"Dark Forces"')
 
         if not force_config.has_section('Dark_Forces'):
             force_config.add_section('Dark_Forces')
