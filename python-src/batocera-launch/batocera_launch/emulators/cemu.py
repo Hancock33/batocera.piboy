@@ -122,27 +122,27 @@ _BUTTON_MAPPINGS_SDL: Final = {
         '25': '40',
     },
     _CLASSIC: {
-        '1': '13',
-        '2': '12',
-        '3': '15',
-        '4': '14',
-        '5': '8',
-        '6': '9',
+        '1': '1',
+        '2': '0',
+        '3': '3',
+        '4': '2',
+        '5': '9',
+        '6': '10',
         '7': '42',
         '8': '43',
-        '9': '4',
-        '10': '5',
+        '9': '6',
+        '10': '4',
         # 11 is excluded
-        '12': '0',
-        '13': '1',
-        '14': '2',
-        '15': '3',
-        '16': '39',
-        '17': '45',
+        '12': '11',
+        '13': '12',
+        '14': '13',
+        '15': '14',
+        '16': '45',
+        '17': '39',
         '18': '44',
         '19': '38',
-        '20': '41',
-        '21': '47',
+        '20': '47',
+        '21': '41',
         '22': '46',
         '23': '40',
     },
@@ -211,7 +211,15 @@ def _lang_from_environment() -> str:
 
 
 def _cemu_lang(lang: str, /) -> int:
-    return _AVAILABLE_LANGUAGES.get(lang, _AVAILABLE_LANGUAGES['en_US'])
+    if lang in _AVAILABLE_LANGUAGES:
+        return _AVAILABLE_LANGUAGES[lang]
+
+    # Regional variants use the console language they are closest to, e.g. pt_BR -> pt_PT
+    prefix = f'{lang.partition("_")[0]}_'
+    return next(
+        (value for name, value in _AVAILABLE_LANGUAGES.items() if name.startswith(prefix)),
+        _AVAILABLE_LANGUAGES['en_US'],
+    )
 
 
 def _is_wiimote(pad: Controller, /) -> bool:
@@ -429,7 +437,8 @@ class Cemu(Emulator):
             _set_xml_value(config, overlay_root, 'RAMUsage', 'true')
             _set_xml_value(config, overlay_root, 'VRAMUsage', 'true')
         else:
-            _set_xml_value(config, overlay_root, 'Position', '3')
+            # 0 = Disabled, otherwise Cemu still gathers the statistics
+            _set_xml_value(config, overlay_root, 'Position', '0')
             _set_xml_value(config, overlay_root, 'TextColor', '4294967295')
             _set_xml_value(config, overlay_root, 'TextScale', '100')
             _set_xml_value(config, overlay_root, 'FPS', 'false')
@@ -469,7 +478,8 @@ class Cemu(Emulator):
         _set_xml_value(config, audio_root, 'TVVolume', '100')
         # Set the audio device - we choose the 1st device as this is more likely the answer
         proc = subprocess.run(['/usr/bin/cemu/get-audio-device'], stdout=subprocess.PIPE, check=False)
-        cemu_audio_device = proc.stdout.decode('utf-8')
+        # Cemu plays no sound at all with an empty device name
+        cemu_audio_device = proc.stdout.decode('utf-8') or 'default'
         _logger.debug('*** audio device = %s ***', cemu_audio_device)
         if self.config.get_bool('cemu_audio_config', True):
             _set_xml_value(config, audio_root, 'TVDevice', cemu_audio_device)

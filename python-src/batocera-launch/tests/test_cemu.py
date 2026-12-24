@@ -58,3 +58,11 @@ async def test_damaged_settings_are_logged(
     written = minidom.parse(str(settings))
     assert len(written.getElementsByTagName('check_update')) == 1
     assert len(written.getElementsByTagName('my_setting')) == (0 if warned else 1)
+
+
+@pytest.mark.parametrize(
+    ('lang', 'expected'),
+    [('fr_FR', 2), ('fr_CA', 2), ('pt_BR', 9), ('zh_CN', 6), ('zh_TW', 11), ('en_GB', 1), ('sv_SE', 1), ('C', 1)],
+)
+def test_regional_languages(lang: str, expected: int) -> None:
+    assert cemu._cemu_lang(lang) == expected

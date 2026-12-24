@@ -13,7 +13,6 @@ CEMU_LICENSE_FILES = LICENSE.txt
 CEMU_DEPENDENCIES = bluez5_utils boost cemu-common cubeb fmt glm glslang
 CEMU_DEPENDENCIES += libcurl libgtk3 libpng libusb libzip openssl pugixml
 CEMU_DEPENDENCIES += rapidjson sdl3 wxwidgets xlib_libX11 zlib zstd
-CEMU_DEPENDENCIES += host-glslang host-nasm
 
 CEMU_SUPPORTS_IN_SOURCE_BUILD = NO
 
