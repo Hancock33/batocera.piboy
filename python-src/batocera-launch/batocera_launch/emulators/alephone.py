@@ -22,6 +22,10 @@ class Alephone(Emulator):
             'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4']},
         }
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        return 16 / 9
+
     async def configure(self) -> Command:
         if 'marathon2' in self.rom.stem:
             scenario = _DATA / 'marathon2'
