@@ -77,9 +77,11 @@ class SdlPop(Emulator):
         if not system_ini.exists():
             system_ini.symlink_to(user_ini)
 
-        if not _SCREENSHOTS_DIR.exists():
-            _SCREENSHOTS_DIR.mkdir(parents=True)
-            (_SYSTEM_DIR / 'screenshots').symlink_to(_SCREENSHOTS_DIR, target_is_directory=True)
+        # the link is lost at every reboot, unlike the folder it points to
+        _SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+        system_screenshots = _SYSTEM_DIR / 'screenshots'
+        if not system_screenshots.exists():
+            system_screenshots.symlink_to(_SCREENSHOTS_DIR, target_is_directory=True)
 
         args: list[str | Path] = ['SDLPoP']
         if pad := Controller.find_player_number(self.controllers, 1):
