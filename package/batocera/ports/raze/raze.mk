@@ -14,12 +14,10 @@ RAZE_EMULATOR_INFO = raze.emulator.yml
 RAZE_SUPPORTS_IN_SOURCE_BUILD = NO
 
 # We need the tools from the host package to build the target package
-HOST_RAZE_DEPENDENCIES = bzip2 zlib
-HOST_RAZE_DEPENDENCIES += host-webp
+HOST_RAZE_DEPENDENCIES = host-bzip2
 HOST_RAZE_CONF_OPTS += -DSKIP_INSTALL_ALL=ON
 
-# The TOOLS_ONLY=ON option is not implemented in Raze yet.
-# This does in fact build the entire engine, not just the build tools.
+# TOOLS_ONLY comes from our patches and still configures ZVulkan.
 # We disable Vulkan to avoid having to depend on `host-xlib_libX11`.
 HOST_RAZE_CONF_OPTS += -DHAVE_VULKAN=OFF
 HOST_RAZE_CONF_OPTS += -DTOOLS_ONLY=ON

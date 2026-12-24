@@ -1,7 +1,7 @@
-diff --git a/source/common/platform/posix/sdl/i_joystick.cpp b/source/common/platform/posix/sdl/i_joystick.cpp.new
+diff --git a/source/common/platform/posix/sdl/i_joystick.cpp b/source/common/platform/posix/sdl/i_joystick.cpp
 index 42837ec..a759578 100644
 --- a/source/common/platform/posix/sdl/i_joystick.cpp
-+++ b/source/common/platform/posix/sdl/i_joystick.cpp.new
++++ b/source/common/platform/posix/sdl/i_joystick.cpp
 @@ -3,6 +3,7 @@
  **
  **---------------------------------------------------------------------------
@@ -419,10 +419,10 @@ index 42837ec..a759578 100644
  	}
  }
  
-diff --git a/source/common/platform/posix/sdl/i_input.cpp b/source/common/platform/posix/sdl/i_input.cpp.new
+diff --git a/source/common/platform/posix/sdl/i_input.cpp b/source/common/platform/posix/sdl/i_input.cpp
 index 02cf31e..46f2d81 100644
 --- a/source/common/platform/posix/sdl/i_input.cpp
-+++ b/source/common/platform/posix/sdl/i_input.cpp.new
++++ b/source/common/platform/posix/sdl/i_input.cpp
 @@ -3,6 +3,7 @@
  **
  **---------------------------------------------------------------------------

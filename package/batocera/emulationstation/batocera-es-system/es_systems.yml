@@ -3706,20 +3706,21 @@ raze:
                         Each game must be organised in the raze directory properly and have a .raze file created for it.
                         The Build Engine uses a file override system similar to Doom and WAD files. Each game requires different files and
                         some are optional for things like movies and music. Batocera uses text files with the .raze extension that contain a
-                        list of paths to files--one path per line. This tells Raze how to load a game. For example, there is a single line
+                        list of KEY=value lines, one per line. This tells Raze how to load a game. FILE is the main game file, FILE+ adds
+                        another file. A path that starts with / is relative to the raze directory. For example, there is a single line
                         inside DukeNukem3D.raze:
-                        DUKE3D.GRP
+                        FILE=/duke3d.grp
                         This line provides the relative path to the .grp file Raze needs to load the game. For another example, there
                         are two lines inside BloodCrypticPassage.raze:
-                        blood/BLOOD.RFF
-                        cryptic.zip
+                        FILE=/blood/blood.rff
+                        FILE+=/blood/cryptic.zip
                         The first line is the Blood launcher file. The second line is the relative path to the zip file containing the
                         Cryptic Passage expansion. In this way, Raze loads the Blood game first and then loads the expansion on top of it.
                         So base games are listed first and then expansions. The base game is normally a .grp file unless denoted as a
                         special launcher file (see below). You can also load mods like HRP for Duke Nukem 3D, Death Wish for Blood, etc.
                         You will want to structure the raze directory something like the following depending on which games you are
                         installing. You just do not want files conflicting with each other. After that, create the .raze file for each game,
-                        placing one relative path on each line.
+                        placing one KEY=value pair on each line. File names are case-sensitive.
                         See the wiki for more information.
                         /userdata/roms/raze
                         |__ *.raze

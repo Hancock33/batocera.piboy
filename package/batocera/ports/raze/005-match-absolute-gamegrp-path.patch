@@ -1,0 +1,13 @@
+diff --git a/source/core/gamecontrol.cpp b/source/core/gamecontrol.cpp
+--- a/source/core/gamecontrol.cpp
++++ b/source/core/gamecontrol.cpp
+@@ -769,7 +769,8 @@
+ 	if (groupno == -1 && userConfig.gamegrp.Len())
+ 	{
+ 		FString gamegrplower = userConfig.gamegrp.MakeLower();
+-		if (gamegrplower[1] != ':' || gamegrplower[2] != '/') gamegrplower.Insert(0, "/");
++		// an absolute path already starts with a slash, a second one would never match
++		if (gamegrplower[0] != '/' && (gamegrplower[1] != ':' || gamegrplower[2] != '/')) gamegrplower.Insert(0, "/");
+ 
+ 		int g = 0;
+ 		for (auto& grp : groups)
