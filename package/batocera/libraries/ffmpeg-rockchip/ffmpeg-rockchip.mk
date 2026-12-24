@@ -139,44 +139,54 @@ else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-swscale
 endif
 
+# configure reads these in order, so --disable-<type>s has to come before the
+# --enable-<type>= list, otherwise it switches the whole list off again
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_ENCODERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_ENCODERS)),--enable-encoder=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-encoders
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_ENCODERS)),--enable-encoder=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DECODERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DECODERS)),--enable-decoder=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-decoders
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DECODERS)),--enable-decoder=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_MUXERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_MUXERS)),--enable-muxer=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-muxers
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_MUXERS)),--enable-muxer=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DEMUXERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DEMUXERS)),--enable-demuxer=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-demuxers
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DEMUXERS)),--enable-demuxer=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PARSERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PARSERS)),--enable-parser=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-parsers
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PARSERS)),--enable-parser=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_BSFS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_BSFS)),--enable-bsf=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-bsfs
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_BSFS)),--enable-bsf=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PROTOCOLS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PROTOCOLS)),--enable-protocol=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-protocols
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PROTOCOLS)),--enable-protocol=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_FILTERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_FILTERS)),--enable-filter=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-filters
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_FILTERS)),--enable-filter=$(x))
 endif
 
 ifeq ($(BR2_PACKAGE_FFMPEG_ROCKCHIP_INDEVS),y)
