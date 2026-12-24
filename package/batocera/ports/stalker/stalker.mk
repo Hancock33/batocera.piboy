@@ -10,7 +10,7 @@ STALKER_SITE = https://github.com/OpenXRay/xray-16.git
 STALKER_SITE_METHOD = git
 STALKER_GIT_SUBMODULES = YES
 STALKER_LICENSE = GPL-2.0
-STALKER_DEPENDENCIES = sdl2 sdl2_mixer
+STALKER_DEPENDENCIES = jpeg libogg libtheora libvorbis lzo openal sdl2
 STALKER_EMULATOR_INFO = stalker.emulator.yml
 
 STALKER_SUPPORTS_IN_SOURCE_BUILD = NO
