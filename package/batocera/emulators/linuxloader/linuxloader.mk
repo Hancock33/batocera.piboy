@@ -23,7 +23,7 @@ endif
 
 ifeq ($(BR2_i386),y)
 LINUXLOADER_DEPENDENCIES += alsa-lib alsa-plugins alsa-utils faudio libbsd libfreeglut libglew ncurses
-LINUXLOADER_DEPENDENCIES += openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf xlib_libX11
+LINUXLOADER_DEPENDENCIES += openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf udev xlib_libX11
 LINUXLOADER_DEPENDENCIES += xlib_libXScrnSaver xlib_libXcursor xlib_libXext xlib_libXi xlib_libXmu
 
 define LINUXLOADER_FIX_CMAKELISTS
