@@ -7,7 +7,7 @@ index 76a3b0a..bf4b8ed 100644
  {
  	// defaults
 -	fullscreen_display = -1;
-+	fullscreen_display = 1;
++	fullscreen_display = 0;
  	set_scaler_by_name("Scale2x");
  	memcpy(keySettings, defaultKeySettings, sizeof(keySettings));
  	
