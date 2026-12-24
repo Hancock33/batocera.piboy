@@ -10,14 +10,18 @@ ARMSX2_SITE_METHOD = git
 ARMSX2_GIT_SUBMODULES = YES
 ARMSX2_LICENSE = GPL-3.0
 ARMSX2_LICENSE_FILES = COPYING.GPLv3
-ARMSX2_DEPENDENCIES += alsa-lib ecm fmt freetype kddockwidgets libaio libbacktrace
-ARMSX2_DEPENDENCIES += libcurl libgtk3 libpcap libpng libsamplerate libsoundtouch pcsx2-patches plutosvg
-ARMSX2_DEPENDENCIES += portaudio qt6base qt6svg qt6tools rapidyaml sdl3
-ARMSX2_DEPENDENCIES += shaderc webp wxwidgets xorgproto yaml-cpp zlib
+ARMSX2_DEPENDENCIES += alsa-lib dbus fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
+ARMSX2_DEPENDENCIES += libpcap libpng lz4 pcsx2-patches plutosvg plutovg qt6base qt6svg
+ARMSX2_DEPENDENCIES += qt6tools sdl3 udev webp zlib zstd
 ARMSX2_DEPENDENCIES += host-clang
 ARMSX2_EMULATOR_INFO = armsx2.emulator.yml
 
 ARMSX2_SUPPORTS_IN_SOURCE_BUILD = NO
+
+# The bundled cubeb enables its PulseAudio backend when the headers exist
+ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
+ARMSX2_DEPENDENCIES += pulseaudio
+endif
 
 # Use clang for performance
 ARMSX2_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
@@ -28,7 +32,6 @@ ARMSX2_CONF_OPTS += -DCMAKE_C_FLAGS="$(TARGET_CFLAGS) -march=armv8-a -moutline-a
 ARMSX2_CONF_OPTS += -DCMAKE_EXE_LINKER_FLAGS="-Wl,-O1,--as-needed -fuse-ld=mold -lm -lstdc++"
 ARMSX2_CONF_OPTS += -DDISABLE_ADVANCE_SIMD=ON
 ARMSX2_CONF_OPTS += -DENABLE_TESTS=OFF
-ARMSX2_CONF_OPTS += -DUSE_SYSTEM_LIBS=AUTO
 
 # below may not be needed for newer versions
 define ARMSX2_FIX_WHOLE_ARCHIVE
@@ -37,24 +40,28 @@ endef
 ARMSX2_PRE_CONFIGURE_HOOKS += ARMSX2_FIX_WHOLE_ARCHIVE
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
+ARMSX2_DEPENDENCIES += xlib_libX11 xlib_libXrandr
 ARMSX2_CONF_OPTS += -DX11_API=ON
 else
 ARMSX2_CONF_OPTS += -DX11_API=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
+ARMSX2_DEPENDENCIES += ecm wayland
 ARMSX2_CONF_OPTS += -DWAYLAND_API=ON
 else
 ARMSX2_CONF_OPTS += -DWAYLAND_API=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+ARMSX2_DEPENDENCIES += libgl
 ARMSX2_CONF_OPTS += -DUSE_OPENGL=ON
 else
 ARMSX2_CONF_OPTS += -DUSE_OPENGL=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
+ARMSX2_DEPENDENCIES += shaderc
 ARMSX2_CONF_OPTS += -DUSE_VULKAN=ON
 else
 ARMSX2_CONF_OPTS += -DUSE_VULKAN=OFF
