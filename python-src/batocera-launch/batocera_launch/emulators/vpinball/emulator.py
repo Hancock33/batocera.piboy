@@ -48,7 +48,6 @@ _PLUGINS_TO_ENABLE = (
     'Plugin.Serum',
     'Plugin.WMP',
     'Plugin.VNI',
-    'Plugin.vpx',
     'Plugin.DOF',
     'Plugin.Inspector',
 )
