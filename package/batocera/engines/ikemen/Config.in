@@ -13,5 +13,8 @@ config BR2_PACKAGE_IKEMEN
 	help
 	  A MUGEN emulator written in GoLang
 
-comment "ikemen needs a toolchain w/ threads"
+	  https://github.com/ikemen-engine/Ikemen-GO
+
+comment "ikemen needs X.org"
 	depends on BR2_PACKAGE_HOST_GO_TARGET_ARCH_SUPPORTS
+	depends on !BR2_PACKAGE_XORG7

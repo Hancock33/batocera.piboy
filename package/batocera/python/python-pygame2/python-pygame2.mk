@@ -3,8 +3,8 @@
 # python-pygame2
 #
 ################################################################################
-# Version: Commits on Aug 09, 2026
-PYTHON_PYGAME2_VERSION = 2.5.8
+# Version: Commits on Dec 24, 2026
+PYTHON_PYGAME2_VERSION = 2.5.9
 PYTHON_PYGAME2_SITE = $(call github,pygame-community,pygame-ce,$(PYTHON_PYGAME2_VERSION))
 PYTHON_PYGAME2_LICENSE = LGPL-2.1+
 PYTHON_PYGAME2_LICENSE_FILES = LGPL

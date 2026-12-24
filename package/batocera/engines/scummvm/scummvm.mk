@@ -45,6 +45,7 @@ SCUMMVM_CONF_OPTS += --disable-eventrecorder
 SCUMMVM_CONF_OPTS += --disable-gtk
 SCUMMVM_CONF_OPTS += --disable-libunity
 SCUMMVM_CONF_OPTS += --disable-readline
+SCUMMVM_CONF_OPTS += --disable-sdlnet
 SCUMMVM_CONF_OPTS += --disable-seq-midi
 SCUMMVM_CONF_OPTS += --disable-sndio
 SCUMMVM_CONF_OPTS += --disable-taskbar
@@ -85,6 +86,13 @@ SCUMMVM_CONF_OPTS += --disable-cloud
 SCUMMVM_CONF_OPTS += --disable-libcurl
 endif
 
+ifeq ($(BR2_PACKAGE_LIBFRIBIDI),y)
+SCUMMVM_DEPENDENCIES += libfribidi
+SCUMMVM_CONF_OPTS += --enable-fribidi
+else
+SCUMMVM_CONF_OPTS += --disable-fribidi
+endif
+
 ifeq ($(BR2_PACKAGE_LIBOPENMPT),y)
 SCUMMVM_DEPENDENCIES += libopenmpt
 SCUMMVM_CONF_OPTS += --enable-openmpt
@@ -97,13 +105,6 @@ SCUMMVM_DEPENDENCIES += libvpx
 SCUMMVM_CONF_OPTS += --enable-vpx
 else
 SCUMMVM_CONF_OPTS += --disable-vpx
-endif
-
-ifeq ($(BR2_PACKAGE_SDL3_NET),y)
-SCUMMVM_DEPENDENCIES += sdl3_net
-SCUMMVM_CONF_OPTS += --enable-sdlnet
-else
-SCUMMVM_CONF_OPTS += --disable-sdlnet
 endif
 
 SCUMMVM_CONF_ENV += PKG_CONFIG_LIBDIR="$(STAGING_DIR)/usr/lib/pkgconfig:$(STAGING_DIR)/usr/share/pkgconfig"
