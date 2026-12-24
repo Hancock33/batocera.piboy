@@ -15,6 +15,7 @@ define LIBRETRO_CORE_INFO_INSTALL_TARGET_CMDS
 	cp $(@D)/dist/info/*.info $(LIBRETRO_CORE_INFO_TARGET)
 	# batocera core names
 	mv $(LIBRETRO_CORE_INFO_TARGET)/bsnes_hd_beta_libretro.info $(LIBRETRO_CORE_INFO_TARGET)/bsnes_hd_libretro.info
+	mv $(LIBRETRO_CORE_INFO_TARGET)/DoubleCherryGB_libretro.info $(LIBRETRO_CORE_INFO_TARGET)/doublecherrygb_libretro.info
 	mv $(LIBRETRO_CORE_INFO_TARGET)/ep128emu_core_libretro.info $(LIBRETRO_CORE_INFO_TARGET)/ep128emu_libretro.info
 	cp $(LIBRETRO_CORE_INFO_TARGET)/genesis_plus_gx_libretro.info $(LIBRETRO_CORE_INFO_TARGET)/genesisplusgx-expanded_libretro.info
 	mv $(LIBRETRO_CORE_INFO_TARGET)/genesis_plus_gx_libretro.info $(LIBRETRO_CORE_INFO_TARGET)/genesisplusgx_libretro.info
