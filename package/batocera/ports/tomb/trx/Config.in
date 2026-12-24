@@ -1,10 +1,13 @@
 config BR2_PACKAGE_TRX
 	bool "trx"
 	select BR2_PACKAGE_FFMPEG
+	select BR2_PACKAGE_FFMPEG_SWSCALE
 	select BR2_PACKAGE_LIBGLEW
+	select BR2_PACKAGE_LUA
 	select BR2_PACKAGE_PCRE2
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_UTHASH
+	select BR2_PACKAGE_ZLIB
 
 	help
 	  Open source re-implementation of Tomb Raider 1/2

@@ -4005,12 +4005,13 @@ traider:
   group:                ports
   path:                 /userdata/roms/ports/traider
   comment_en:           |
-                        The original Tomb Raider files should go in this rom folder from your previous Windows installation.
-                        You can safely remove .exe & .dll files which are not necessary for TR1X to run the game.
-                        We highly recommend your folders are in lowercase to ensure all files are accounted for.
-                        Then create a launcher file with a .croft extension.
-                        i.e. Tomb Raider.croft
-                        This will allow EmulationStation (ES) to launch the game etc.
+                        TRX (PC and Snapdragon boards): put your original game files in games/tr1, games/tr2 or games/tr3 inside this folder.
+                        Do not leave a data folder directly in this folder.
+                        OpenLara (Raspberry Pi): put the original folders, such as DATA, directly beside the launcher file.
+                        The .exe & .dll files are not needed.
+                        Then create an empty launcher file, i.e. Tomb Raider.croft
+                        With TRX the extension chooses the game: .croft or .trx1 for Tomb Raider, .trx2 for Tomb Raider II, .trx3 for Tomb Raider III.
+                        This will allow EmulationStation (ES) to launch the game.
 
 twentyfourtyeight:
   name:                 '2048'

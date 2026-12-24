@@ -35,7 +35,6 @@ _TRX_SRC: Final = Path('/usr/bin/trx')
 _DEFAULT_MOD: Final = 'tr1'
 
 _VALID_MODS: Final = {
-    'trx1',
     'tr1',
     'tr1-ub',
     'tr1-demo-pc',
@@ -125,8 +124,10 @@ class TRX(Emulator):
         if config_file.exists():
             try:
                 config_data = json.loads(config_file.read_text(encoding='utf-8'))
-            except json.JSONDecodeError:
-                _logger.debug('Invalid JSON format in %s, overwriting with default settings.', config_file)
+            except ValueError:
+                # TRX also reads JSON5, and starts in fullscreen by default, so keep the user's settings
+                _logger.debug('%s is not plain JSON, leaving it unchanged', config_file)
+                return
 
         config_data.update({'is_fullscreen': True, 'width': self.resolution.width, 'height': self.resolution.height})
         config_file.write_text(json.dumps(config_data, indent=2), encoding='utf-8')
