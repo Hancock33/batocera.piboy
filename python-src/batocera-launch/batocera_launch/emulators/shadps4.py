@@ -89,9 +89,6 @@ def _default_config(discrete_index: int, width: int, height: int, /) -> dict[str
             'show_fps_counter': False,
             'show_splash': False,
             'sys_modules_dir': '',
-            'trophy_notification_duration': 6.0,
-            'trophy_notification_side': 'right',
-            'trophy_popup_disabled': False,
             'volume_slider': 100,
         },
         'Input': {
