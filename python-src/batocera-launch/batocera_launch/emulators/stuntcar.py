@@ -12,8 +12,6 @@ _DATA: Final = Path('/usr/share/stuntcar')
 
 @cached_dataclass
 class Stuntcar(Emulator):
-    needs_sdl_game_controller_config = True
-
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
         return {
@@ -26,5 +24,9 @@ class Stuntcar(Emulator):
 
         return Command(
             [_DATA / 'stuntcar', '-f'],
-            env={'SDL_JOYSTICK_HIDAPI': '0'},
+            env={
+                'SDL_JOYSTICK_HIDAPI': '0',
+                # stuntcar.keys drives the game, whose own pad support gives the same buttons other actions
+                'SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT': '0xffff/0xffff',
+            },
         )

@@ -6,11 +6,16 @@
 # Version: Commits on Dec 19, 2026
 STUNTCAR_VERSION = bceb480a15231fdce4ab5e07d3ab886dc021bae6
 STUNTCAR_SITE = $(call github,ptitSeb,stuntcarremake,$(STUNTCAR_VERSION))
-STUNTCAR_LICENSE = GPL-2.0
-STUNTCAR_DEPENDENCIES = openal sdl2 sdl2_mixer sdl2_ttf
+STUNTCAR_LICENSE = LGPL-3.0+
+STUNTCAR_LICENSE_FILES = LICENSE
+STUNTCAR_DEPENDENCIES = glm openal sdl2 sdl2_ttf
 STUNTCAR_EMULATOR_INFO = stuntcar.emulator.yml
 
 STUNTCAR_CONF_OPTS += -DSTUNT_SDL2=ON
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+STUNTCAR_DEPENDENCIES += libgl
+endif
 
 define STUNTCAR_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/stuntcar

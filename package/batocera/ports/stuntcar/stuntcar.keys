@@ -54,6 +54,21 @@
             "trigger": "y",
             "type": "key",
             "target": "KEY_DOWN"
+        },
+        {
+            "trigger": "r2",
+            "type": "key",
+            "target": "KEY_UP"
+        },
+        {
+            "trigger": "l2",
+            "type": "key",
+            "target": "KEY_DOWN"
+        },
+        {
+            "trigger": "pageup",
+            "type": "key",
+            "target": "KEY_ESC"
         }
     ]
 }
