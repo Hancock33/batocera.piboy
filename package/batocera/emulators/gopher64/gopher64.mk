@@ -3,8 +3,8 @@
 # gopher64
 #
 ################################################################################
-# Version: Commits on Dec 18, 2026
-GOPHER64_VERSION = v1.2.6
+# Version: Commits on Dec 24, 2026
+GOPHER64_VERSION = v1.2.8
 GOPHER64_SITE = https://github.com/gopher64/gopher64
 GOPHER64_SITE_METHOD = git
 GOPHER64_GIT_SUBMODULES = YES

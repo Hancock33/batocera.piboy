@@ -3,8 +3,8 @@
 # libdovi
 #
 ################################################################################
-# Version: Commits on Sept 10, 2026
-LIBDOVI_VERSION = 2.3.4
+# Version: Commits on Dec 24, 2026
+LIBDOVI_VERSION = 2.3.5
 LIBDOVI_SITE = $(call github,quietvoid,dovi_tool,$(LIBDOVI_VERSION))
 LIBDOVI_LICENSE = MIT
 LIBDOVI_LICENSE_FILES = LICENSE

@@ -3,8 +3,8 @@
 # trx
 #
 ################################################################################
-# Version: Commits on Nov 02, 2026
-TRX_VERSION = trx-1.12
+# Version: Commits on Dec 24, 2026
+TRX_VERSION = trx-1.13
 TRX_SITE = $(call github,LostArtefacts,TRX,$(TRX_VERSION))
 TRX_LICENSE = GPL-3.0
 TRX_LICENSE_FILES = COPYING.md

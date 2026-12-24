@@ -3,8 +3,8 @@
 # omf2097
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-OMF2097_VERSION = 16f10739e8a11cc216106c19fa280dd59062df7b
+# Version: Commits on Dec 24, 2026
+OMF2097_VERSION = 5020ef34cefc0f97815966b76ea9a522cc640c14
 OMF2097_SITE = $(call github,omf2097,openomf,$(OMF2097_VERSION))
 OMF2097_LICENSE = MIT
 OMF2097_DEPENDENCIES = enet libconfuse libepoxy libpng libxmp opusfile sdl2 sdl2_mixer

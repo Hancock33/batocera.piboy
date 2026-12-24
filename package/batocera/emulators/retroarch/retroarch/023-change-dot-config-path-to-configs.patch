@@ -43,27 +43,27 @@ index 057acac..dc98147 100644
        return true;
     }
 diff --git a/frontend/drivers/platform_unix.c b/frontend/drivers/platform_unix.c
-index 641caf5..50d5e9d 100644
+index 369a4c2..5d01a67 100644
 --- a/frontend/drivers/platform_unix.c
 +++ b/frontend/drivers/platform_unix.c
-@@ -3305,7 +3305,7 @@ static void frontend_unix_get_env(int *argc,
-    else if (home)
+@@ -3331,7 +3331,7 @@ static void frontend_unix_get_env(int *argc,
     {
-       size_t _len = strlcpy(base_path, home, sizeof(base_path));
--      strlcpy_lit(base_path + _len, "/.config/retroarch", sizeof(base_path) - _len);
-+      strlcpy_lit(base_path + _len, "/config/retroarch", sizeof(base_path) - _len);
+       size_t _len = 0;
+       strlcpy_append(base_path, sizeof(base_path), &_len, home);
+-      strlcpy_append(base_path, sizeof(base_path), &_len, "/.config/retroarch");
++      strlcpy_append(base_path, sizeof(base_path), &_len, "/configs/retroarch");
     }
     else
        strlcpy_lit(base_path, "retroarch", sizeof(base_path));
-@@ -4090,7 +4090,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
-    else if (home)
-    {
-       size_t _len = strlcpy(base_path, home, sizeof(base_path));
--      strlcpy_lit(base_path + _len, "/.config/retroarch", sizeof(base_path) - _len);
-+      strlcpy_lit(base_path + _len, "/config/retroarch", sizeof(base_path) - _len);
-    }
+@@ -4136,7 +4136,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
+    if (xdg && *xdg)
+       fill_pathname_join(path, xdg, "retroarch", sizeof(path));
+    else if (home && *home)
+-      fill_pathname_join(path, home, ".config/retroarch", sizeof(path));
++      fill_pathname_join(path, home, "configs/retroarch", sizeof(path));
  #endif
  
+    if (*path)
 diff --git a/pkg/sailfishos/retroarch-sailfishos.spec b/pkg/sailfishos/retroarch-sailfishos.spec
 index bbdc9ac..42992c5 100644
 --- a/pkg/sailfishos/retroarch-sailfishos.spec

@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 24, 2026
-DUCKSTATION_VERSION = 5d7bb47b5920a14b691147ac1da0b1fd421970ff
+DUCKSTATION_VERSION = 7d9b119e5bc91375400e28f2b488287e357580db
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
 DUCKSTATION_LICENSE = CC-BY-NC-ND-4.0, PolyForm-Strict-1.0.0
 DUCKSTATION_LICENSE_FILES = LICENSE

@@ -1,16 +1,16 @@
 diff --git a/mupen64plus-rsp-hle/src/hle.c b/mupen64plus-rsp-hle/src/hle.c
-index 7efcbd80..223981cb 100644
+index 403df74..5a459a4 100644
 --- a/mupen64plus-rsp-hle/src/hle.c
 +++ b/mupen64plus-rsp-hle/src/hle.c
-@@ -35,6 +35,7 @@
- #include "hle_internal.h"
+@@ -36,6 +36,7 @@
  #include "memory.h"
  #include "ucodes.h"
+ #include "hle_state.h"
 +#include "../../Graphics/plugin.h"
  
  #define min(a,b) (((a) < (b)) ? (a) : (b))
  
-@@ -708,6 +709,9 @@ static ucode_func_t try_normal_task_detection(struct hle_t* hle)
+@@ -707,6 +708,9 @@ static ucode_func_t try_normal_task_detection(struct hle_t* hle)
       * Gauntlet Legends' custom F3DEX2 derivative, and the BOSS Game
       * Studios microcode (World Driver Championship, Stunt Racer 64). */
      case 0x28b9e:
