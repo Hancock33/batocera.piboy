@@ -112,9 +112,7 @@ def _fill_ini_player(
     ini_config.set(section, 'Version', '2')
     ini_config.set(section, 'mode', '0')
     ini_config.set(section, 'device', str(controller.index))
-    # TODO: python 3 remove hack to overcome ConfigParser limitation with utf8 in python 2.7
-    name_encode = controller.real_name.encode('ascii', 'ignore')
-    ini_config.set(section, 'name', str(name_encode))
+    ini_config.set(section, 'name', controller.real_name.encode('ascii', 'ignore').decode('ascii'))
     ini_config.set(section, 'plugged', 'True')
     ini_config.set(section, 'plugin', '2')
     ini_config.set(section, 'AnalogDeadzone', pad_config['AnalogDeadzone'])

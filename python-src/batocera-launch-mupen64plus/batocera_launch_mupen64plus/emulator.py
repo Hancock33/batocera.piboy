@@ -156,6 +156,8 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
         # Create section for Audio-SDL
         if not ini_config.has_section('Audio-SDL'):
             ini_config.add_section('Audio-SDL')
+        # without a version the plugin drops the section and uses its own defaults
+        ini_config.set('Audio-SDL', 'Version', '1')
 
         # Default to disabled as it causes issues
         ini_config.set('Audio-SDL', 'AUDIO_SYNC', str(self.config.get_bool('mupen64plus_AudioSync')))
