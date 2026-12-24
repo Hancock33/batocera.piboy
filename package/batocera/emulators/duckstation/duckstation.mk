@@ -9,10 +9,10 @@ DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
 DUCKSTATION_LICENSE = CC-BY-NC-ND-4.0, PolyForm-Strict-1.0.0
 DUCKSTATION_LICENSE_FILES = LICENSE
 DUCKSTATION_DEPENDENCIES += boost cpuinfo duckstation-common duckstation-patches ecm ffmpeg fmt
-DUCKSTATION_DEPENDENCIES += fontconfig freetype harfbuzz jpeg libbacktrace libcurl libdrm libevdev libpng
-DUCKSTATION_DEPENDENCIES += libsoundtouch libxcb libxkbcommon libzip noto-cjk-fonts plutosvg plutovg qt6base
-DUCKSTATION_DEPENDENCIES += qt6svg qt6tools sdl3 spirv-cross sqlite stenzek-shaderc udev wayland webp
-DUCKSTATION_DEPENDENCIES += xlib_libX11 zlib zstd
+DUCKSTATION_DEPENDENCIES += fontconfig freetype harfbuzz jpeg libbacktrace libcurl libdrm libevdev
+DUCKSTATION_DEPENDENCIES += libpng libsoundtouch libxcb libxkbcommon libzip noto-cjk-fonts plutosvg
+DUCKSTATION_DEPENDENCIES += plutovg qt6base qt6svg qt6tools sdl3 spirv-cross sqlite stenzek-shaderc
+DUCKSTATION_DEPENDENCIES += udev wayland webp xlib_libX11 zlib zstd
 DUCKSTATION_DEPENDENCIES += host-clang host-spirv-cross
 DUCKSTATION_EMULATOR_INFO = duckstation.duckstation.core.yml
 
