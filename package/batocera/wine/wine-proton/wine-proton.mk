@@ -400,7 +400,7 @@ ifeq ($(BR2_PACKAGE_WINE_MONO),y)
 ifneq (wine-mono-$(WINE_PROTON_MONO_VERSION),$(WINE_MONO_VERSION))
 define WINE_PROTON_LINK_MONO
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/wine/mono
-	ln -sfn ../$(WINE_MONO_VERSION) $(TARGET_DIR)/usr/share/wine/mono/wine-mono-$(WINE_PROTON_MONO_VERSION)
+	ln -sfn $(WINE_MONO_VERSION) $(TARGET_DIR)/usr/share/wine/mono/wine-mono-$(WINE_PROTON_MONO_VERSION)
 endef
 WINE_PROTON_POST_INSTALL_TARGET_HOOKS += WINE_PROTON_LINK_MONO
 endif
