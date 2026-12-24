@@ -167,7 +167,6 @@ class Puae(Core):
         # Zoom Mode
         zoom_mode = self.config.get('zoom_mode', 'automatic')
         core_options.set('puae_crop', 'auto' if zoom_mode == 'automatic' else zoom_mode)
-        core_options.set('puae_zoom_mode', 'deprecated')
 
         # Frameskip
         core_options.set_from_config('puae_gfx_framerate', 'gfx_framerate', default='disabled')
