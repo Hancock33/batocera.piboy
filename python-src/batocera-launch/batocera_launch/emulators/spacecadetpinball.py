@@ -15,6 +15,11 @@ class Spacecadetpinball(Emulator):
             'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4']},
         }
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        # the size of the table and its side panel, scaled uniformly
+        return 600 / 416
+
     async def configure(self) -> Command:
         return Command(
             ['SpaceCadetPinball', '--fullscreen'],
