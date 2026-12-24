@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+from fractions import Fraction
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
@@ -75,9 +76,14 @@ class DXXRebirth(Emulator):
         config_file = self.config_dir / 'descent.cfg'
         self.config_dir.mkdir(parents=True, exist_ok=True)
 
+        # the game stores the aspect ratio in 8-bit values, with X as the height and Y as the width
+        aspect_ratio = Fraction(self.resolution.width, self.resolution.height).limit_denominator(64)
+
         options = {
             'ResolutionX': str(self.resolution.width),
             'ResolutionY': str(self.resolution.height),
+            'AspectX': str(aspect_ratio.denominator),
+            'AspectY': str(aspect_ratio.numerator),
             'WindowMode': '0',
             'VSync': self.config.get_str('rebirth_vsync', '0'),
             'TexFilt': self.config.get_str('rebirth_filtering', '0'),
@@ -85,7 +91,12 @@ class DXXRebirth(Emulator):
             'Multisample': self.config.get_str('rebirth_multisample', '0'),
         }
 
-        lines = config_file.read_text().splitlines() if config_file.is_file() else []
+        # LastMission holds the raw bytes of the mission file, which may not be UTF-8
+        lines = (
+            config_file.read_text(encoding='utf-8', errors='surrogateescape').splitlines()
+            if config_file.is_file()
+            else []
+        )
         found: set[str] = set()
         for i, line in enumerate(lines):
             key = line.split('=', 1)[0]
@@ -93,6 +104,6 @@ class DXXRebirth(Emulator):
                 lines[i] = f'{key}={options[key]}'
                 found.add(key)
         lines.extend(f'{key}={value}' for key, value in options.items() if key not in found)
-        config_file.write_text('\n'.join(lines) + '\n')
+        config_file.write_text('\n'.join(lines) + '\n', encoding='utf-8', errors='surrogateescape')
 
         return Command([self.rom_binary, '-hogdir', self.rom.parent])
