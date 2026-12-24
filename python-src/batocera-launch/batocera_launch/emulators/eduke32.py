@@ -76,8 +76,9 @@ def launch_file_args(rom: Path, /) -> list[str | Path]:
     """Build the command line from a .eduke32 or .ionfury launch file.
 
     The launch file holds eduke32 arguments, e.g. -gamegrp "Duke Nukem 3d/DUKE3D.GRP" -g "Duke Nukem 3d/ADDON.GRP".
-    Paths that exist relative to the roms folder are made absolute. Without -game_dir, the game folder is the
-    folder of the last add-on group, else of the main group, so the add-on's CON and DEF files are found.
+    Paths that exist relative to the roms folder are made absolute, except for the main group, which is given by
+    name with its folder as a search path. Without -game_dir, the game folder is the folder of the last add-on
+    group, else of the main group, so the add-on's CON and DEF files are found.
     """
     base_dir = rom.parent
     lines = [line for line in rom.read_text(encoding='utf-8').splitlines() if line.strip()]
@@ -105,7 +106,10 @@ def launch_file_args(rom: Path, /) -> list[str | Path]:
 
         lowered = option.lower()
         if lowered == '-gamegrp' and isinstance(value, Path):
+            # eduke32 compares this with the bare names of the GRP files in its search paths. A full path never
+            # matches, and it then picks any known GRP, e.g. an add-on in the same folder.
             game_grp = value
+            value = value.name
         elif lowered in _GROUP_OPTIONS and isinstance(value, Path):
             last_group = value
         elif lowered == '-game_dir':
@@ -114,6 +118,9 @@ def launch_file_args(rom: Path, /) -> list[str | Path]:
             has_rts = True
 
         args.append(value)
+
+    if game_grp is not None:
+        args[:0] = ['-j', game_grp.parent]
 
     if not has_game_dir and (folder_of := last_group or game_grp) is not None:
         args.extend(['-game_dir', folder_of.parent])

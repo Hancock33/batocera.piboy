@@ -19,19 +19,7 @@ custom_features:
     choices:
       Skip: 1
       Show (Default): 0
+file_extensions:
+  - eduke32
 systems:
-  - name: eduke32
-    file_extensions:
-      - eduke32
-  - name: ionfury
-    file_extensions:
-      - ionfury
-  - name: pcexhumed
-    file_extensions:
-      - pcexhumed
-  - name: rednukem
-    file_extensions:
-      - rednukem
-  - name: voidsw
-    file_extensions:
-      - voidsw
+  - eduke32
