@@ -1,10 +1,13 @@
 diff --git a/src/engine/core/files.c b/src/engine/core/files.c
-index 74c14ec..16bf90d 100644
+index 74c14ec..b62c398 100644
 --- a/src/engine/core/files.c
 +++ b/src/engine/core/files.c
-@@ -770,8 +770,8 @@ void InitGameDirectories(char *argv0, char* argv_datapath)
+@@ -768,10 +768,10 @@ void InitGameDirectories(char *argv0, char* argv_datapath)
+ 	if (homedir == NULL)
+ 		homedir = ".";
      
- 	localdir = (char *)malloc(strlen(homedir)+10);
+-	localdir = (char *)malloc(strlen(homedir)+10);
++	localdir = (char *)malloc(strlen(homedir)+sizeof("/configs/avp"));
  	strcpy(localdir, homedir);
 -	strcat(localdir, "/");
 -	strcat(localdir, ".avp");

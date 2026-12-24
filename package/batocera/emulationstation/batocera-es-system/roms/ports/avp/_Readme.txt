@@ -1,6 +1,6 @@
 This port requires a copy of Aliens vs Predator (2000).
 
-All of the AvP game data, files and directories, need to be lowercase.
+Lowercase file and directory names are recommended, but other cases are found too.
 
 A proper install of the Gold edition should look similar to this:
 MD5 (avp_huds/alien.rif) = 4267d305ad3f18e6683f86b4eb755665
