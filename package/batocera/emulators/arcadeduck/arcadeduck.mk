@@ -11,7 +11,7 @@ ARCADEDUCK_LICENSE = GPL-3.0
 ARCADEDUCK_LICENSE_FILES = LICENSE
 ARCADEDUCK_DEPENDENCIES += cpuinfo dbus ecm ffmpeg fmt freetype jpeg libbacktrace
 ARCADEDUCK_DEPENDENCIES += libcurl libpng libsoundtouch minizip-zlib plutosvg qt6base qt6svg qt6tools
-ARCADEDUCK_DEPENDENCIES += sdl2 shaderc spirv-cross udev webp xxhash zstd
+ARCADEDUCK_DEPENDENCIES += sdl2 shaderc spirv-cross udev webp xxhash zlib zstd
 ARCADEDUCK_DEPENDENCIES += host-clang host-pkgconf
 ARCADEDUCK_EMULATOR_INFO = arcadeduck.emulator.yml
 
@@ -24,13 +24,14 @@ ARCADEDUCK_CONF_OPTS += -DUSE_PLUTOSVG=ON
 ARCADEDUCK_CONF_OPTS += -DUSE_SYSTEM_LIBS=ON
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
-ARCADEDUCK_DEPENDENCIES += qt6wayland
+ARCADEDUCK_DEPENDENCIES += qt6wayland wayland
 ARCADEDUCK_CONF_OPTS += -DENABLE_WAYLAND=ON
 else
 ARCADEDUCK_CONF_OPTS += -DENABLE_WAYLAND=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
+ARCADEDUCK_DEPENDENCIES += xlib_libX11 xlib_libXrandr
 ARCADEDUCK_CONF_OPTS += -DENABLE_X11=ON
 else
 ARCADEDUCK_CONF_OPTS += -DENABLE_X11=OFF
