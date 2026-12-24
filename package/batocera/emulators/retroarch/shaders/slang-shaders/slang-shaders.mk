@@ -26,11 +26,13 @@ define SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 	# Some shaders got the .slan(g) variants moved
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/interpolation/shaders
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/scalehq
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/xbr
 	cd $(TARGET_DIR)/usr/share/batocera/shaders/ && cp -f pixel-art-scaling/sharp-bilinear-simple.slangp ./interpolation/ && \
 		cp -f pixel-art-scaling/shaders/sharp-bilinear-simple.slang ./interpolation/shaders/
 	# slang equivalents of glsl-only presets used by the shader sets
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/handheld/*.slangp $(TARGET_DIR)/usr/share/batocera/shaders/handheld/
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/scalehq/*.slangp 	$(TARGET_DIR)/usr/share/batocera/shaders/scalehq/
+	cp -f $(SLANG_SHADERS_PKGDIR)/presets/xbr/*.slangp $(TARGET_DIR)/usr/share/batocera/shaders/xbr/
 endef
 SLANG_SHADERS_POST_INSTALL_TARGET_HOOKS = SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 endif
