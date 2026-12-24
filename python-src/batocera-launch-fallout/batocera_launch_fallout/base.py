@@ -53,6 +53,11 @@ class FalloutBase(Emulator):
             },
         }
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        # The game renders at the resolution written below, so its picture always fills the screen
+        return self.resolution.width / self.resolution.height
+
     @property
     def execution_path(self) -> Path:
         return self.rom.parent
@@ -80,8 +85,16 @@ class FalloutBase(Emulator):
     def _modify_config_file(self, cfg: CaseSensitiveConfigParser, /) -> None:
         pass
 
-    def _modify_ini_file(self, ini: CaseSensitiveConfigParser, /) -> None:
-        pass
+    def _set_option(
+        self, cfg: CaseSensitiveConfigParser, section: str, key: str, default: str, *, keep_existing: bool
+    ) -> None:
+        value = self.config.get_str(f'{self.CONFIG_PREFIX}_{key}')
+        if value is None:
+            # Not chosen in the menu: keep what the player set in the game
+            if keep_existing and cfg.has_option(section, key):
+                return
+            value = default
+        cfg.set(section, key, value)
 
     async def configure(self) -> Command:
         self.config_dir.mkdir(parents=True, exist_ok=True)
@@ -89,12 +102,15 @@ class FalloutBase(Emulator):
         ROM_BIN_FILE = self.rom.parent / self.EXE_NAME
         SRC_BIN_FILE = Path('/usr/bin') / self.EXE_NAME
 
-        # Copy latest binary to the rom directory
-        if not ROM_BIN_FILE.exists() or SRC_BIN_FILE.stat().st_mtime > ROM_BIN_FILE.stat().st_mtime:
-            shutil.copy(SRC_BIN_FILE, ROM_BIN_FILE)
+        # Copy the installed binary to the rom directory, keeping its date to notice when it was replaced
+        # (exFAT only stores even seconds)
+        if not ROM_BIN_FILE.exists() or abs(SRC_BIN_FILE.stat().st_mtime - ROM_BIN_FILE.stat().st_mtime) > 2:
+            shutil.copy2(SRC_BIN_FILE, ROM_BIN_FILE)
+
+        has_config = self.config_file_path.exists()
 
         # Copy cfg file to the config directory
-        if not self.config_file_path.exists() and self.src_config_file_path.exists():
+        if not has_config and self.src_config_file_path.exists():
             shutil.copy(self.src_config_file_path, self.config_file_path)
 
         # Now copy the ini file to the config directory
@@ -104,9 +120,10 @@ class FalloutBase(Emulator):
         ## Configure
 
         ## CFG Configuration
-        cfg = CaseSensitiveConfigParser()
+        # The files may come from any localised release, latin-1 passes every byte through unchanged
+        cfg = CaseSensitiveConfigParser(interpolation=None)
         if self.config_file_path.exists():
-            cfg.read(self.config_file_path)
+            cfg.read(self.config_file_path, encoding='latin-1')
 
         if not cfg.has_section('debug'):
             cfg.add_section('debug')
@@ -123,19 +140,19 @@ class FalloutBase(Emulator):
 
         self._modify_config_file(cfg)
 
-        cfg.set('preferences', 'game_difficulty', self.config.get(f'{self.CONFIG_PREFIX}_game_difficulty', '1'))
-        cfg.set('preferences', 'combat_difficulty', self.config.get(f'{self.CONFIG_PREFIX}_combat_difficulty', '1'))
-        cfg.set('preferences', 'violence_level', self.config.get(f'{self.CONFIG_PREFIX}_violence_level', '2'))
-        cfg.set('preferences', 'subtitles', self.config.get(f'{self.CONFIG_PREFIX}_subtitles', '0'))
-        cfg.set('system', 'language', self.config.get(f'{self.CONFIG_PREFIX}_language', 'english'))
+        self._set_option(cfg, 'preferences', 'game_difficulty', '1', keep_existing=has_config)
+        self._set_option(cfg, 'preferences', 'combat_difficulty', '1', keep_existing=has_config)
+        self._set_option(cfg, 'preferences', 'violence_level', '2', keep_existing=has_config)
+        self._set_option(cfg, 'preferences', 'subtitles', '0', keep_existing=has_config)
+        self._set_option(cfg, 'system', 'language', 'english', keep_existing=has_config)
 
-        with self.config_file_path.open('w') as configfile:
+        with self.config_file_path.open('w', encoding='latin-1') as configfile:
             cfg.write(configfile)
 
         ## INI Configuration
-        ini = CaseSensitiveConfigParser()
+        ini = CaseSensitiveConfigParser(interpolation=None)
         if self.ini_file_path.exists():
-            ini.read(self.ini_file_path)
+            ini.read(self.ini_file_path, encoding='latin-1')
 
         # [MAIN]
         if not ini.has_section('MAIN'):
@@ -149,9 +166,7 @@ class FalloutBase(Emulator):
         # fullscreen
         ini.set('MAIN', 'WINDOWED', '0')
 
-        self._modify_ini_file(ini)
-
-        with self.ini_file_path.open('w') as configfile:
+        with self.ini_file_path.open('w', encoding='latin-1') as configfile:
             ini.write(configfile)
 
         return Command([ROM_BIN_FILE])

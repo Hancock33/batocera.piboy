@@ -3241,7 +3241,7 @@ fallout1-ce:
 
                         You must own the game to play. Purchase your copy on GOG or Steam.
                         Copy the contents of your Fallout folder from your Windows installation to your roms folder:
-                        /userdata/roms/fallout1
+                        /userdata/roms/ports/fallout1
 
                         Create a blank file called `Fallout.game` this allows for scraping & helps launch the game via EmulationStation.
 
