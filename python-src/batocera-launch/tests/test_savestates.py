@@ -963,9 +963,7 @@ async def test_duckstation_starts_from_the_es_state(
 @pytest.mark.launch_config_user_settings({'state_slot': '3', 'state_filename': '/userdata/saves/ps2/test.2.p2s'})
 @pytest.mark.usefixtures('fake_fs', 'boot_spec')
 async def test_armsx2_takes_no_state_index(mocker: MockerFixture, launch_config: SystemConfig, launch_rom: Rom) -> None:
-    mocker.patch.object(Armsx2, '_configure_reg')
     mocker.patch.object(Armsx2, '_configure_ini')
-    mocker.patch.object(Armsx2, '_configure_audio')
     mocker.patch.object(Armsx2, 'get_sdl_game_controller_config', return_value='')
     mocker.patch('batocera_launch.emulators.armsx2.configure_emulator', return_value=False)
     (BIOS / 'ps2').mkdir(parents=True)
