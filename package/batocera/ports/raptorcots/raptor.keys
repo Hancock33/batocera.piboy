@@ -53,7 +53,7 @@
         {
             "trigger": "pagedown",
             "type": "key",
-            "target": "KEY_B"
+            "target": "KEY_RIGHTSHIFT"
         },
         {
             "trigger": "joystick1up",

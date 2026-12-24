@@ -5,10 +5,11 @@ from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import CONFIGS
+from batocera_common.paths import HOME
 from batocera_launch import Command, Emulator, HotkeysContext
 
-_CONFIG_DIR: Final = CONFIGS / 'raptor'
+# SDL_GetPrefPath("", "Raptor"), the only place the game looks for its settings
+_CONFIG_DIR: Final = HOME / '.local' / 'share' / 'Raptor'
 _SETUP_INI: Final = _CONFIG_DIR / 'SETUP.INI'
 _DEFAULT_SETUP_INI: Final = Path('/usr/share/raptor/SETUP.INI')
 
@@ -20,7 +21,8 @@ class Raptor(Emulator):
     @staticmethod
     def _ensure_config() -> None:
         _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        if not _SETUP_INI.is_file():
+        # the game prefers a lower case setup.ini
+        if not _SETUP_INI.is_file() and not (_CONFIG_DIR / 'setup.ini').is_file():
             shutil.copyfile(_DEFAULT_SETUP_INI, _SETUP_INI)
 
     @cached_property
