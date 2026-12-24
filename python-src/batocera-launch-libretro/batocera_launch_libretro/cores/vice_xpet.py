@@ -38,8 +38,6 @@ class ViceXpet(Core):
         core_options.set('vice_datasette_hotkeys', 'disabled')
         # Don't read 'vicerc'
         core_options.set('vice_read_vicerc', 'disabled')
-        # Select Joystick Type
-        core_options.set('vice_Controller', 'joystick')
         # Disable Turbo Fire
         core_options.set('vice_turbo_fire', 'disabled')
 
@@ -49,7 +47,6 @@ class ViceXpet(Core):
         # Zoom Mode
         zoom_mode = self.config.get('vice_zoom_mode', 'auto_disable')
         core_options.set('vice_crop', 'auto' if zoom_mode == 'automatic' else zoom_mode)
-        core_options.set('vice_zoom_mode', 'deprecated')
 
         # External palette
         core_options.set_from_config('vice_pet_external_palette', default='default')
