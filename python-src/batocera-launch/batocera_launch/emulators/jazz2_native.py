@@ -34,7 +34,8 @@ class Jazz2_Native(Emulator):
 
     @cached_property
     def sdl_controller_db_path(self) -> Path:
-        return Path('/usr/share/jazz2/gamecontrollerdb.txt')
+        # the game reads the one in its config folder last, so it wins over the shipped database
+        return CONFIGS / 'jazz2' / 'gamecontrollerdb.txt'
 
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
