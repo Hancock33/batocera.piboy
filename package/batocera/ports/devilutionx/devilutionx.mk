@@ -9,8 +9,8 @@ DEVILUTIONX_SITE = https://github.com/diasurgical/devilutionX.git
 DEVILUTIONX_SITE_METHOD = git
 DEVILUTIONX_LICENSE = Sustainable Use License
 DEVILUTIONX_LICENSE_FILES = LICENSE.md
-DEVILUTIONX_DEPENDENCIES += bzip2 fmt libpng libsodium lpeg lua lua-lpeg-patterns
-DEVILUTIONX_DEPENDENCIES += luafilesystem luasec luasocket sdl3 sdl3_image sdl3_mixer
+DEVILUTIONX_DEPENDENCIES += bzip2 libpng libsodium lua sdl3 sdl3_image sdl3_mixer zlib
+DEVILUTIONX_DEPENDENCIES += host-gettext
 DEVILUTIONX_EMULATOR_INFO = devilutionx.emulator.yml
 
 DEVILUTIONX_SUPPORTS_IN_SOURCE_BUILD = NO

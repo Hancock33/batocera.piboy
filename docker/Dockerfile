@@ -46,6 +46,7 @@ PACKAGES=(
     "openjdk-17-jdk-headless"  # use for kodi
     "python3"
     "rsync"
+    "smpq"  # devilutionx
     "subversion"
     "wget"
     "unzip"
