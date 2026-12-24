@@ -79,8 +79,6 @@ def _game_directory(rom: Path) -> str:
 
 @cached_dataclass
 class VKQuake2(Emulator):
-    needs_sdl_game_controller_config = True
-
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
         return {
@@ -146,4 +144,4 @@ class VKQuake2(Emulator):
         if directory != 'baseq2':
             args.extend(['+set', 'game', directory])
 
-        return Command(args, env={'SDL_JOYSTICK_HIDAPI': '0'})
+        return Command(args)
