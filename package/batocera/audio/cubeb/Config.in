@@ -1,9 +1,10 @@
 config BR2_PACKAGE_CUBEB
 	bool "cubeb"
+	select BR2_HOST_CMAKE_AT_LEAST_3_19
 	select BR2_PACKAGE_ALSA_LIB
 	select BR2_PACKAGE_JACK2
 	select BR2_PACKAGE_PULSEAUDIO
-	select BR2_PACKAGE_SPEEX
+	select BR2_PACKAGE_SPEEXDSP
 
 	help
 	  Cross platform audio library
