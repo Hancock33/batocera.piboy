@@ -113,6 +113,10 @@ def _write_pad_config(cfg: CaseSensitiveRawConfigParser, controllers: Controller
         _set(cfg, 'Controls', f'player_{n}_connected', 'true')
         _set(cfg, 'Controls', f'player_{n}_vibration_enabled', 'true')
 
+    # Slots left over from a launch with more pads; player 1 always stays connected
+    for n in range(max(len(controllers), 1), 8):
+        _set(cfg, 'Controls', f'player_{n}_connected', 'false')
+
 
 def _language_from_environment() -> int:
     return _LANGUAGES.get(os.environ.get('LANG', '')[:5], _LANGUAGES['en_US'])
@@ -172,7 +176,6 @@ class Lichii(Emulator):
         for key, value in {
             'fullscreen': 'true',
             'firstStart': 'false',
-            'show_whats_new': 'false',
             'check_for_updates': 'false',
             'enable_discord_presence': 'false',
             'hideInactiveMouse': 'true',
