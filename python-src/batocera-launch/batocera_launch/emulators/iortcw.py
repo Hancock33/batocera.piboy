@@ -20,13 +20,18 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Final
+import shutil
+from pathlib import Path
+from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.paths import ROMS
 from batocera_launch import Command, Emulator, HotkeysContext
 
-if TYPE_CHECKING:
-    from pathlib import Path
+# Game modules, which the game only looks for in its data and home folders
+_MODULES_SRC: Final = Path('/usr/bin/rtcw/main')
+# main in the DEFAULT_BASEDIR of iortcw.mk
+_MODULES_DST: Final = ROMS / 'ports' / 'rtcw' / 'main'
 
 # Controls and the settings that differ from the game's own defaults
 _DEFAULT_CONFIG: Final[str] = r"""
@@ -147,6 +152,9 @@ class IORTCW(Emulator):
         return self.rom.parent / 'rtcw' / 'main' / 'wolfconfig.cfg'
 
     async def configure(self) -> Command:
+        # every time, so that they always match the installed game
+        shutil.copytree(_MODULES_SRC, _MODULES_DST, dirs_exist_ok=True)
+
         self.config_file.parent.mkdir(parents=True, exist_ok=True)
 
         filtering = self.config.get_str('iortcw_filtering', '0')
