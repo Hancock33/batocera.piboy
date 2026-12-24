@@ -2724,6 +2724,7 @@ sm64:
                         For the EU the assets should be in a folder named [Game Name].e64 - ie "Super Mario 64 (EU).e64"
                         For the JP the assets should be in a folder named [Game Name].j64 - ie "Super Mario 64 (JP).j64"
                         For the US the assets should be in a folder named [Game Name].u64 - ie "Super Mario 64 (US).u64"
+                        The assets are the base.zip file created when the game is built for that region.
 
 snes:
   name:                 Super Nintendo Entertainment System

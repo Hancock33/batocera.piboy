@@ -35,12 +35,17 @@ class Sm64(Emulator):
     def execution_path(self) -> Path | None:
         return self.rom
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        # the picture is drawn for whatever shape the screen has
+        return self.resolution.width / self.resolution.height
+
     async def configure(self) -> Command:
         extension = self.rom.suffix.lower() if len(self.rom.suffix) >= 3 else _DEFAULT_REGION
         binary, savedir = _REGIONS.get(extension, _REGIONS[_DEFAULT_REGION])
         savedir.mkdir(parents=True, exist_ok=True)
 
-        args: list[str | Path] = [binary, '--gamedir', './', '--savepath', savedir]
+        args: list[str | Path] = [binary, '--fullscreen', '--gamedir', './', '--savepath', savedir]
 
         # Skip Intro
         if self.config.get_bool('nointro'):

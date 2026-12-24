@@ -7,7 +7,12 @@
 SM64PORT_VERSION = d7ca2c04364a6dd0dac58b47151e04e26887e6f0
 SM64PORT_SITE = $(call github,sm64pc,sm64ex,$(SM64PORT_VERSION))
 SM64PORT_DEPENDENCIES = sdl2
+SM64PORT_DEPENDENCIES += host-pkgconf
 SM64PORT_EMULATOR_INFO = sm64.emulator.yml
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+SM64PORT_DEPENDENCIES += libgl
+endif
 
 define SM64PORT_BUILD_CMDS
 	cp /mnt/smb/sm64/baserom.*.z64 $(@D)/
