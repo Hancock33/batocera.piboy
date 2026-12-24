@@ -10,7 +10,7 @@ XEMU_SITE_METHOD = git
 XEMU_GIT_SUBMODULES = YES
 XEMU_LICENSE = GPL-2.0
 XEMU_DEPENDENCIES = dsp56300 json-for-modern-cpp libcurl libepoxy libglib2 libgtk3 libpcap
-XEMU_DEPENDENCIES += libsamplerate pixman sdl3 slirp zlib
+XEMU_DEPENDENCIES += libsamplerate pixman sdl3 slirp vulkan-headers vulkan-loader zlib
 XEMU_DEPENDENCIES += host-cmake host-meson host-pkgconf host-python-distlib host-python-pyyaml
 XEMU_DEPENDENCIES += host-python3
 XEMU_EMULATOR_INFO = xemu.emulator.yml
@@ -22,11 +22,6 @@ XEMU_CONF_OPTS += --enable-lto
 XEMU_CONF_OPTS += --enable-pixman
 XEMU_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
 XEMU_CONF_OPTS += --target-list=i386-softmmu
-
-# Vulkan
-ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86),y)
-XEMU_DEPENDENCIES += vulkan-headers vulkan-loader
-endif
 
 ifeq ($(BR2_x86_x86_64_v3),y)
 XEMU_CONF_OPTS += --x86-version=3
