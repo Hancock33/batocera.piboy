@@ -174,7 +174,7 @@ class SonicMania(Emulator):
             with settings_file.open('w') as configfile:
                 config.write(configfile)
 
-        env = {'SDL_JOYSTICK_HIDAPI': '0'}
+        env: dict[str, str | Path] = {'SDL_JOYSTICK_HIDAPI': '0'}
         if vsync := self.config.get_str('smania_vsync'):
             # SDL_RENDER_VSYNC, set for every emulator, overrides the vsync setting of the game
             env['SDL_RENDER_VSYNC'] = '1' if vsync == 'y' else '0'
