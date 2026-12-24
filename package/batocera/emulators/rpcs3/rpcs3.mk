@@ -11,7 +11,7 @@ RPCS3_GIT_SUBMODULES = YES
 RPCS3_LICENSE = GPL-2.0
 RPCS3_DEPENDENCIES += alsa-lib cubeb faudio ffmpeg libcurl libevdev libglew libglu
 RPCS3_DEPENDENCIES += libpng libusb llvm mesa3d openal protobuf pugixml
-RPCS3_DEPENDENCIES += qt6base qt6multimedia qt6svg rtmidi sdl3 zlib zstd
+RPCS3_DEPENDENCIES += qt6base qt6multimedia qt6svg rtmidi sdl3 udev zlib zstd
 RPCS3_EMULATOR_INFO = rpcs3.emulator.yml
 
 RPCS3_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -53,6 +53,14 @@ RPCS3_DEPENDENCIES += vulkan-headers vulkan-loader
 RPCS3_CONF_OPTS += -DUSE_VULKAN=ON
 else
 RPCS3_CONF_OPTS += -DUSE_VULKAN=OFF
+endif
+
+ifeq ($(BR2_PACKAGE_XORG7),y)
+RPCS3_DEPENDENCIES += libxkbcommon xlib_libX11
+endif
+
+ifeq ($(BR2_PACKAGE_WAYLAND),y)
+RPCS3_DEPENDENCIES += wayland
 endif
 
 define RPCS3_VER_STRING
