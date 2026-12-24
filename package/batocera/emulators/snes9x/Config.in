@@ -1,6 +1,9 @@
 config BR2_PACKAGE_SNES9X
 	bool "snes9x"
 	select BR2_PACKAGE_BATOCERA_QT6
+	select BR2_PACKAGE_LIBPNG
+	select BR2_PACKAGE_SDL3
+	select BR2_PACKAGE_ZLIB
 
 	help
 	  Snes9x - Portable Super Nintendo Entertainment System emulator
