@@ -8,7 +8,9 @@ STK_VERSION = 1.5
 STK_SOURCE = SuperTuxKart-$(STK_VERSION)-src.tar.gz
 STK_SITE = https://github.com/supertuxkart/stk-code/releases/download/$(STK_VERSION)
 STK_LICENSE = GPL-2.0
-STK_DEPENDENCIES = sdl2 sdl2_mixer shaderc
+STK_DEPENDENCIES = freetype harfbuzz jpeg libcurl libogg libpng libvorbis openal
+STK_DEPENDENCIES += openssl sdl2 shaderc sqlite zlib
+STK_DEPENDENCIES += host-pkgconf
 STK_EMULATOR_INFO = stk.emulator.yml
 
 STK_SUPPORTS_IN_SOURCE_BUILD = NO
