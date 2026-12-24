@@ -6,7 +6,7 @@ diff --git a/src/config.c b/src/config.c
  {
  	// defaults
 -	fullscreen_display = -1;
-+	fullscreen_display = 1;
++	fullscreen_display = 0;
  	set_scaler_by_name("Scale2x");
  	memcpy(keySettings, defaultKeySettings, sizeof(keySettings));
  	memcpy(mouseSettings, defaultMouseSettings, sizeof(mouseSettings));

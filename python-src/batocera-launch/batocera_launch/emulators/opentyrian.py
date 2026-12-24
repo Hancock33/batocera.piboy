@@ -23,7 +23,8 @@ class Tyrian(Emulator):
 
     @cached_property
     def in_game_ratio(self) -> float:
-        return 16 / 9
+        # both games keep the 320x200 picture in shape, unless changed in their setup menu
+        return 16 / 10
 
     async def configure(self) -> Command:
         if '2000' in self.rom.name:
