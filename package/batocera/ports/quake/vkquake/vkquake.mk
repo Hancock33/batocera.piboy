@@ -8,8 +8,8 @@ VKQUAKE_VERSION = 1.38.0
 VKQUAKE_SITE = $(call github,Novum,vkQuake,$(VKQUAKE_VERSION))
 VKQUAKE_LICENSE = GPL-2.0
 VKQUAKE_LICENSE_FILES = LICENSE.txt
-VKQUAKE_DEPENDENCIES = alsa-lib flac glslang libvorbis mpg123 opus
-VKQUAKE_DEPENDENCIES += opusfile sdl3 spirv-tools vulkan-headers vulkan-loader
+VKQUAKE_DEPENDENCIES = flac libcurl libvorbis mpg123 opus opusfile sdl3 vulkan-headers
+VKQUAKE_DEPENDENCIES += vulkan-loader
 VKQUAKE_DEPENDENCIES += host-glslang host-spirv-tools
 VKQUAKE_EMULATOR_INFO = vkquake.emulator.yml
 
