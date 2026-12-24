@@ -65,18 +65,16 @@ class Wine(Emulator):
         if self.system == 'windows_installers':
             return Command(['batocera-wine', 'windows', 'install', self.rom])
 
-        if self.system == 'windows' or self.system == 'popcap' or self.system == 'bigfish':
-            if self.rom.suffix == '.wsquashfs':
-                return Command(['batocera-wine', 'windows', 'play', self.rom])
-            if 'squashfs' in str(self.rom) and self.rom.suffix == '':
-                romsInDir = [str(p) for p in Path(self.rom).glob('*.wineexe')]
-                rom = romsInDir[0].replace('.wineexe', '.exe')
-                return Command(['batocera-wine', 'windows', 'play', rom])
-        else:
-            return Command(['batocera-wine', 'windows', 'play', self.rom])
-
-        if self.system != 'windows':
+        if self.system not in ('windows', 'popcap', 'bigfish'):
             raise BatoceraException(f'Invalid system: {self.system}')
+
+        rom = self.rom
+        if 'squashfs' in str(rom) and rom.suffix == '':
+            # a mounted .squashfs names its executable with a .wineexe file next to it
+            marker = next(iter(sorted(rom.glob('*.wineexe'))), None)
+            if marker is None:
+                raise BatoceraException(f'No .wineexe file found in {rom}')
+            rom = marker.with_suffix('.exe')
 
         language = self.config.get_str('system.language', 'en_US')
         environment: dict[str, str | Path] = {
@@ -99,4 +97,4 @@ class Wine(Emulator):
                 '/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json:/usr/share/vulkan/icd.d/nvidia_icd.i686.json'
             )
 
-        return Command(['batocera-wine', 'windows', 'play', self.rom], env=environment)
+        return Command(['batocera-wine', 'windows', 'play', rom], env=environment)
