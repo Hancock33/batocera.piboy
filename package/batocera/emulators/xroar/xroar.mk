@@ -23,6 +23,7 @@ XROAR_CONF_OPTS += --without-gtk3
 XROAR_CONF_OPTS += --without-gtkgl
 XROAR_CONF_OPTS += --without-oss
 XROAR_CONF_OPTS += --without-pulse
+XROAR_CONF_OPTS += --without-sdl3
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
 XROAR_DEPENDENCIES += xlib_libX11 xlib_libXext
