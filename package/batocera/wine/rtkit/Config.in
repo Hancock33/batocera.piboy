@@ -2,6 +2,7 @@ config BR2_PACKAGE_RTKIT
 	bool "rtkit"
 	# Wine unconditionally builds shared libraries
 	depends on !BR2_STATIC_LIBS
+	select BR2_PACKAGE_DBUS
 	select BR2_PACKAGE_LIBCAP
 	select BR2_PACKAGE_POLKIT
 
