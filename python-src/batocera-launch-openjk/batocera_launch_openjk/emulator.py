@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import logging
+import platform
 import shutil
 from pathlib import Path
 from typing import Final
@@ -38,6 +39,9 @@ _logger = logging.getLogger(__name__)
 
 _JEDI_ACADEMY: Final = Path('/usr/bin/JediAcademy')
 _JEDI_OUTCAST: Final = Path('/usr/bin/JediOutcast')
+
+# OpenJK names its binaries after its own architecture names
+_ARCH_NAMES: Final = {'aarch64': 'arm64'}
 
 _OUTCAST_TEXT_LANGUAGES: Final = {'english': '0', 'french': '1', 'german': '2', 'spanish': '7'}
 # values stored by older yml choices
@@ -115,15 +119,17 @@ class OpenJK(Emulator):
     async def configure(self) -> Command:
         rom_name = self.rom.name.lower()
         outcast = False
+        machine = platform.machine()
+        arch = _ARCH_NAMES.get(machine, machine)
         if 'academy' in rom_name:
             _logger.info('Found Jedi Academy!')
             binary_src_path = _JEDI_ACADEMY
-            binary_dest = self.rom.parent / 'openjk_sp.x86_64'
+            binary_dest = self.rom.parent / f'openjk_sp.{arch}'
             config_file = CONFIGS / 'openjk' / 'base' / 'openjk_sp.cfg'
         elif 'outcast' in rom_name:
             _logger.info('Found Jedi Outcast!')
             binary_src_path = _JEDI_OUTCAST
-            binary_dest = self.rom.parent / 'openjo_sp.x86_64'
+            binary_dest = self.rom.parent / f'openjo_sp.{arch}'
             config_file = CONFIGS / 'openjo' / 'base' / 'openjo_sp.cfg'
             outcast = True
         else:
