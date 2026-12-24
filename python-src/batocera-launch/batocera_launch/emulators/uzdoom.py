@@ -71,7 +71,7 @@ _DEFAULT_BINDINGS: Final = {
     'F8': 'togglemessages',
     'F9': 'quickload',
     'F10': 'menu_quit',
-    'F11': 'bumpgamma',
+    'F11': 'bumplight',
     'F12': 'spynext',
     'SysRq': 'screenshot',
     'Pause': 'pause',
@@ -106,7 +106,7 @@ _DEFAULT_BINDINGS: Final = {
 
 _DEFAULT_AUTOMAP_BINDINGS: Final = {
     '0': 'am_gobig',
-    '=': '+am_zoomin',
+    'Equals': '+am_zoomin',
     '-': '+am_zoomout',
     'P': 'am_toggletexture',
     'F': 'am_togglefollow',
@@ -151,8 +151,8 @@ _JOY_AUTOMAP_BINDINGS: Final = {
     'a': 'am_clearmarks',
     'b': 'am_setmark',
     'y': 'am_togglefollow',
-    'pageup': 'am_zoomin',
-    'pagedown': 'am_zoomout',
+    'pageup': '+am_zoomin',
+    'pagedown': '+am_zoomout',
 }
 
 _JOY_BINDING_RE: Final = re.compile(r'Joy\d+\s*=')
@@ -358,7 +358,7 @@ class UZDoom(Emulator):
 
         args: list[str | Path] = ['/usr/share/uzdoom/uzdoom', '+logfile', 'uzdoom']
 
-        if self.rom.suffix == '.uzdoom' or self.rom.suffix == '.uwad':
+        if self.rom.suffix in {'.gzdoom', '.uzdoom', '.uwad'}:
             args.extend(shlex.split(self.rom.read_text()))
         else:
             args.extend(['-iwad', self.rom.name])
