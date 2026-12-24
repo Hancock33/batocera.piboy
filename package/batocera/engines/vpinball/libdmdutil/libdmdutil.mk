@@ -6,7 +6,7 @@
 # Version: Commits on Dec 21, 2026
 LIBDMDUTIL_VERSION = 4e949b92bef9fd2e3ac5460c54d088d097243f07
 LIBDMDUTIL_SITE = $(call github,vpinball,libdmdutil,$(LIBDMDUTIL_VERSION))
-LIBDMDUTIL_LICENSE = BSD-3-Clause
+LIBDMDUTIL_LICENSE = GPL-3.0+
 LIBDMDUTIL_LICENSE_FILES = LICENSE
 LIBDMDUTIL_DEPENDENCIES = cargs libframeutil libpupdmd libserialport libserum
 LIBDMDUTIL_DEPENDENCIES += libusb libvni libzedmd sockpp
