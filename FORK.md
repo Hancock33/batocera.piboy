@@ -11,8 +11,8 @@ resolved by looking it up here.
   EmulationStation and RetroArch with only the FBNeo core. `x86_wow64` and `aarch32-subsystem` only build the 32-bit
   libraries those two images embed.
 - Every other upstream board config lives in `configs/unsupported/`. Their
-  `board/batocera/<vendor>` trees are kept so merges stay clean, but the
-  packages that only they use are not sourced from the top-level `Config.in`.
+  `board/batocera/<vendor>` trees are kept so merges stay clean, and the
+  packages that only they use are still sourced from the top-level `Config.in`.
 - The `buildroot` submodule points at
   [Hancock33/buildroot](https://github.com/Hancock33/buildroot).
 
