@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING, Final
 
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import BATOCERA_SHARE_DIR, BIOS, CACHE, CHEATS, CONFIGS, ROMS, SAVES, SCREENSHOTS
+from batocera_common.paths import BIOS, CACHE, CHEATS, CONFIGS, ROMS, SAVES, SCREENSHOTS
 from batocera_launch import BatoceraException, Command, Emulator, Gun, HotkeysContext, state_manager
 
 if TYPE_CHECKING:
@@ -43,10 +43,10 @@ _LANGUAGES: Final = {
     'ja_JP': 'ja',
     'nl_NL': 'nl',
     'pl_PL': 'pl',
-    'pt_BR': 'pt-br',
-    'pt_PT': 'pt-pt',
+    'pt_BR': 'pt-BR',
+    'pt_PT': 'pt-PT',
     'ru_RU': 'ru',
-    'zh_CN': 'zh-cn',
+    'zh_CN': 'zh-CN',
 }
 
 _BIOS_LISTS: Final[Mapping[str, Sequence[str]]] = {
@@ -247,7 +247,6 @@ class Duckstation(Emulator):
         settings.set('Main', 'StartPaused', 'false')
         settings.set('Main', 'StartFullscreen', 'true')
         settings.set('Main', 'PauseOnFocusLoss', 'false')
-        settings.set('Main', 'PauseOnMenu', 'true')
         settings.set('Main', 'ConfirmPowerOff', 'false')
         settings.set('Main', 'ApplyGameSettings', 'true')
         settings.set('Main', 'SetupWizardIncomplete', 'false')
@@ -268,7 +267,6 @@ class Duckstation(Emulator):
         settings.set('Main', 'Language', _language())
 
         ## [ControllerPorts]
-        settings.set('ControllerPorts', 'ControllerSettingsMigrated', 'true')
         settings.set('ControllerPorts', 'MultitapMode', 'Disabled')
         settings.set('ControllerPorts', 'PointerXScale', '8')
         settings.set('ControllerPorts', 'PointerYScale', '8')
@@ -314,7 +312,8 @@ class Duckstation(Emulator):
         settings.set('GPU', 'PGXPEnable', pgxp)
         settings.set('GPU', 'PGXPCulling', pgxp)
         settings.set('GPU', 'PGXPTextureCorrection', pgxp)
-        settings.set('GPU', 'PGXPPreserveProjFP', pgxp)
+        # Automatic follows DuckStation's game database
+        settings.set('GPU', 'PGXPPreserveProjFP', 'Automatic')
         settings.set('GPU', 'PGXPDepthBuffer', self.config.get('duckstation_pgxp_depth', 'false'))
         if self.config.get_bool('duckstation_truecolour'):
             dithering_mode = 'TrueColor'
@@ -334,8 +333,10 @@ class Duckstation(Emulator):
             else:
                 settings.set('GPU', 'Multisamples', antialiasing)
                 settings.set('GPU', 'PerSampleShading', 'false')
-        settings.set('GPU', 'EnableTextureCache', 'true')
-        settings.set('GPU', 'UseSoftwareRendererForReadbacks', 'true')
+        # Also draws everything on the CPU, can be turned off in batocera.conf on slow boards
+        settings.set(
+            'GPU', 'UseSoftwareRendererForReadbacks', self.config.get('duckstation_software_readbacks', 'true')
+        )
 
         ## [Display]
         aspect_ratio = self.config.get_str('duckstation_ratio')
@@ -375,6 +376,7 @@ class Duckstation(Emulator):
         if self.config.get_bool('retroachievements'):
             settings.set('Cheevos', 'Enabled', 'true')
             settings.set('Cheevos', 'Username', self.config.get('retroachievements.username', ''))
+            # Plain token, 008-plain-token.patch lets DuckStation accept it
             settings.set('Cheevos', 'Token', self.config.get('retroachievements.token', ''))
             # For "hardcore" retroachievement points (no save, no rewind...)
             settings.set(
@@ -390,6 +392,8 @@ class Duckstation(Emulator):
         custom_textures = self.config.get_str('duckstation_custom_textures', 'normal')
         enable_replacements = 'false' if custom_textures in ('false', '0') else 'true'
 
+        # Replacements need the texture cache, which only costs time without them
+        settings.set('GPU', 'EnableTextureCache', enable_replacements)
         settings.set('TextureReplacements', 'EnableTextureReplacements', enable_replacements)
         settings.set('TextureReplacements', 'EnableVRAMWriteReplacements', enable_replacements)
         settings.set('TextureReplacements', 'PreloadTextures', 'true' if custom_textures == 'preload' else 'false')
@@ -397,7 +401,6 @@ class Duckstation(Emulator):
         ## [InputSources]
         settings.set('InputSources', 'SDL', 'true')
         settings.set('InputSources', 'SDLControllerEnhancedMode', 'false')
-        settings.set('InputSources', 'Evdev', 'false')
         settings.set('InputSources', 'XInput', 'false')
         settings.set('InputSources', 'RawInput', 'true' if self.config.use_guns and self.guns else 'false')
 
@@ -467,8 +470,6 @@ class Duckstation(Emulator):
             for option, binding in _PAD_BINDINGS.items():
                 settings.set(section, option, f'{sdl}/{binding}')
 
-            settings.set(section, 'VibrationBias', '8')
-
             # D-Pad to Joystick
             digitalmode = self.config.get_str('duckstation_digitalmode')
             settings.set(section, 'AnalogDPadInDigitalMode', digitalmode or 'false')
@@ -535,14 +536,3 @@ class Duckstation(Emulator):
         }
 
         return Command(args, env=env)
-
-    def _determine_pgxp_config(self) -> str:
-        pgxp = self.config.get('duckstation_pgxp', 'true')
-        arch_path = BATOCERA_SHARE_DIR / 'batocera.arch'
-
-        if arch_path.exists():
-            arch = arch_path.read_text().strip()
-            if arch != 'x86_64':
-                pgxp = 'false'
-
-        return pgxp

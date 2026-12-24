@@ -1,0 +1,8 @@
+config BR2_PACKAGE_DUCKSTATION_PATCHES
+	bool "duckstation-patches"
+
+	help
+	  Game patches and cheats for DuckStation, installed as
+	  patches.zip and cheats.zip.
+
+	  https://github.com/duckstation/chtdb
