@@ -8,7 +8,7 @@ CLK_VERSION = 2026-12-17
 CLK_SITE = https://github.com/TomHarte/CLK
 CLK_SITE_METHOD = git
 CLK_LICENSE = MIT
-CLK_DEPENDENCIES = libgl sdl2
+CLK_DEPENDENCIES = libgl sdl2 zlib
 CLK_EMULATOR_INFO = clk.emulator.yml
 
 define CLK_INSTALL_TARGET_CMDS
