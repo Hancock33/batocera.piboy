@@ -9,8 +9,8 @@ MOONLIGHT_EMBEDDED_SITE = https://github.com/moonlight-stream/moonlight-embedded
 MOONLIGHT_EMBEDDED_SITE_METHOD = git
 MOONLIGHT_EMBEDDED_GIT_SUBMODULES = YES
 MOONLIGHT_EMBEDDED_LICENSE = GPL-3.0
-MOONLIGHT_EMBEDDED_DEPENDENCIES += alsa-lib avahi enet expat ffmpeg libcec
-MOONLIGHT_EMBEDDED_DEPENDENCIES += libcurl libevdev moonlight-common opus sdl2 udev
+MOONLIGHT_EMBEDDED_DEPENDENCIES += alsa-lib avahi expat ffmpeg libcec libcurl libevdev
+MOONLIGHT_EMBEDDED_DEPENDENCIES += moonlight-common openssl opus sdl2 udev util-linux
 
 MOONLIGHT_EMBEDDED_CONF_OPTS += "-DCMAKE_INSTALL_SYSCONFDIR=/etc"
 
