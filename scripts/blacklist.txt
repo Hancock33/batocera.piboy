@@ -22,6 +22,7 @@ libvni.mk
 libwinevbs.mk
 libzedmd.mk
 lichii.mk
+mali-G610.mk
 munt.mk
 noto-cjk-fonts.mk
 openxr-sdk.mk
