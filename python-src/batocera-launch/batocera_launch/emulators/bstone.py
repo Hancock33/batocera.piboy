@@ -20,14 +20,14 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+import shutil
+from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import CONFIGS, SCREENSHOTS
+from batocera_common.paths import SAVES, SCREENSHOTS
 from batocera_launch import Command, Emulator, HotkeysContext
 
-if TYPE_CHECKING:
-    from pathlib import Path
+_SAVES: Final = SAVES / 'bstone'
 
 
 @cached_dataclass
@@ -48,10 +48,6 @@ class BStone(Emulator):
         }
 
     @cached_property
-    def config_dir(self) -> Path:
-        return CONFIGS / 'bstone'
-
-    @cached_property
     def in_game_ratio(self) -> float:
         if self.config.get_bool('bstone_widescreen') or self.config.get_bool('bstone_ui_stretched'):
             return 16 / 9
@@ -59,9 +55,15 @@ class BStone(Emulator):
         return 4 / 3
 
     async def configure(self) -> Command:
-        # the game does not create these: its log goes to the first, screenshots to the second
-        self.config_dir.mkdir(parents=True, exist_ok=True)
+        # the game does not create these
+        _SAVES.mkdir(parents=True, exist_ok=True)
         (SCREENSHOTS / 'bstone').mkdir(parents=True, exist_ok=True)
+
+        # everything used to be saved beside the folder, as bstonebstone_*
+        for old in SAVES.glob('bstonebstone_*'):
+            new = _SAVES / old.name.removeprefix('bstone')
+            if not new.exists():
+                shutil.move(old, new)
 
         rom_dir = self.rom.parent
 
@@ -80,7 +82,7 @@ class BStone(Emulator):
             [
                 '/usr/bin/bstone',
                 '--profile_dir',
-                self.config_dir,
+                _SAVES,
                 '--data_dir',
                 rom_dir,
                 # the game refuses several of them, without any it asks which one to play

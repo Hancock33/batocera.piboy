@@ -1,15 +1,7 @@
 diff --git a/src/bstone/src/3d_main.cpp b/src/bstone/src/3d_main.cpp
+index fb2442a..4c0ec34 100644
 --- a/src/bstone/src/3d_main.cpp
 +++ b/src/bstone/src/3d_main.cpp
-@@ -10775,7 +10775,7 @@ const std::string& get_profile_dir()
- {
- 	static std::string profile_dir;
- 	static auto is_initialized = false;
--
-+	profile_dir = "/userdata/saves/bstone";
- 	if (!is_initialized)
- 	{
- 		is_initialized = true;
 @@ -10815,8 +10815,9 @@ const std::string& get_screenshot_dir()
  {
  	static auto is_initialized = false;
