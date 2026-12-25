@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 from typing import Final
@@ -18,12 +19,25 @@ _DEFAULT_SETUP_INI: Final = Path('/usr/share/raptor/SETUP.INI')
 class Raptor(Emulator):
     needs_sdl_game_controller_config = True
 
-    @staticmethod
-    def _ensure_config() -> None:
+    def _write_config(self) -> None:
         _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+
         # the game prefers a lower case setup.ini
-        if not _SETUP_INI.is_file() and not (_CONFIG_DIR / 'setup.ini').is_file():
-            shutil.copyfile(_DEFAULT_SETUP_INI, _SETUP_INI)
+        setup_ini = _CONFIG_DIR / 'setup.ini'
+        if not setup_ini.is_file():
+            setup_ini = _SETUP_INI
+            if not setup_ini.is_file():
+                shutil.copyfile(_DEFAULT_SETUP_INI, setup_ini)
+
+        # the text menu shown before the game, which the game turns on if the setting is missing
+        setting = b'setup_menu=' + self.config.get_bool('raptor_setup_menu', return_values=(b'1', b'0'))
+        content = setup_ini.read_bytes()
+        updated, count = re.subn(rb'^setup_menu=[^\r\n]*', setting, content, flags=re.MULTILINE)
+        if not count:
+            section = rb'[Setup]\1' + setting + rb'\1'
+            updated = re.sub(rb'^\[Setup\](\r?\n)', section, content, count=1, flags=re.MULTILINE)
+        if updated != content:
+            setup_ini.write_bytes(updated)
 
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
@@ -37,7 +51,7 @@ class Raptor(Emulator):
         return self.rom.parent
 
     async def configure(self) -> Command:
-        self._ensure_config()
+        self._write_config()
 
         return Command(
             ['raptor'],
