@@ -25,7 +25,9 @@ from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.paths import CONFIGS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
+from batocera_launch.fs.move import move_files
 
 _logger = logging.getLogger(__name__)
 
@@ -50,5 +52,8 @@ class Hcl(Emulator):
     async def configure(self) -> Command:
         if not (_ROM_DIR / 'data' / 'map').is_dir():
             _logger.error('ERROR: Game assets not installed. You can get them from the Batocera Content Downloader.')
+
+        # the settings stay in the old folder
+        move_files(CONFIGS / 'hydracastlelabyrinth', SAVES / 'hcl', 'save.tmp', 'save.map')
 
         return Command(['hcl', '-d'])
