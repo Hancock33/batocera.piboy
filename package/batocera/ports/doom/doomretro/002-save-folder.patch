@@ -1,0 +1,14 @@
+diff --git a/src/d_iwad.c b/src/d_iwad.c
+index 41c3669..4417a06 100644
+--- a/src/d_iwad.c
++++ b/src/d_iwad.c
+@@ -918,8 +918,7 @@ void D_SetSaveGameFolder(bool output)
+ 
+         M_MakeDirectory(appdatafolder);
+ 
+-        tempsavegamefolder = M_StringJoin(appdatafolder,
+-            DIR_SEPARATOR_S DOOMRETRO_SAVEGAMESFOLDER DIR_SEPARATOR_S, NULL);
++        tempsavegamefolder = M_StringDuplicate("/userdata/saves/doomretro/");
+         M_MakeDirectory(tempsavegamefolder);
+ 
+         if (*pwadfile)

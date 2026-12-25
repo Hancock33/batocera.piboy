@@ -5,8 +5,9 @@ from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import ROMS
+from batocera_common.paths import HOME, ROMS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
+from batocera_launch.fs.move import move_files
 
 _DOOMRETRO_BIN: Final = Path('/usr/bin/doomretro')
 _WAD_DIR: Final = ROMS / 'ports' / 'doom'
@@ -24,6 +25,9 @@ class Doomretro(Emulator):
         }
 
     async def configure(self) -> Command:
+        # one folder per WAD, which used to be beside the settings
+        move_files(HOME / '.config' / 'doomretro' / 'savegames', SAVES / 'doomretro', '**/*')
+
         args: list[str | Path] = [_DOOMRETRO_BIN]
 
         if self.rom.suffix in {'.uzdoom', '.uwad'}:
