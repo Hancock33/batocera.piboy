@@ -13,7 +13,7 @@ ARMSX2_LICENSE_FILES = COPYING.GPLv3
 ARMSX2_DEPENDENCIES += alsa-lib dbus fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
 ARMSX2_DEPENDENCIES += libpcap libpng lz4 pcsx2-patches plutosvg plutovg qt6base qt6svg
 ARMSX2_DEPENDENCIES += qt6tools sdl3 udev webp zlib zstd
-ARMSX2_DEPENDENCIES += host-clang
+ARMSX2_DEPENDENCIES += host-clang host-mold
 ARMSX2_EMULATOR_INFO = armsx2.emulator.yml
 
 ARMSX2_SUPPORTS_IN_SOURCE_BUILD = NO
