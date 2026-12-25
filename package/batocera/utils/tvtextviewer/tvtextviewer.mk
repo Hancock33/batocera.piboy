@@ -9,14 +9,16 @@ TVTEXTVIEWER_SITE = https://github.com/lethal-guitar/TvTextViewer.git
 TVTEXTVIEWER_SITE_METHOD = git
 TVTEXTVIEWER_GIT_SUBMODULES = YES
 TVTEXTVIEWER_LICENSE = MIT
-TVTEXTVIEWER_DEPENDENCIES = sdl2
+TVTEXTVIEWER_LICENSE_FILES = LICENSE
+TVTEXTVIEWER_DEPENDENCIES = libgles sdl2
+TVTEXTVIEWER_DEPENDENCIES += host-pkgconf
 
 define TVTEXTVIEWER_BUILD_CMDS
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D)/ -f Makefile
 endef
 
 define TVTEXTVIEWER_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0754 $(@D)/text_viewer $(TARGET_DIR)/usr/bin/text_viewer
+	$(INSTALL) -D -m 0755 $(@D)/text_viewer $(TARGET_DIR)/usr/bin/text_viewer
 endef
 
 $(eval $(generic-package))
