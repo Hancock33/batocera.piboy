@@ -4,7 +4,9 @@ from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.paths import CONFIGS
 from batocera_launch import Command, Emulator, HotkeysContext
+from batocera_launch.fs.move import move_files
 
 _OPENLARA_BIN: Final = Path('/usr/bin/OpenLara')
 
@@ -31,4 +33,7 @@ class Openlara(Emulator):
         return self.rom.parent
 
     async def configure(self) -> Command:
+        # saves and settings used to go to a misspelt folder
+        move_files(CONFIGS / 'opernlara', CONFIGS / 'openlara', '**/*')
+
         return Command([_OPENLARA_BIN])

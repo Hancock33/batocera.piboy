@@ -1,5 +1,5 @@
 diff --git a/src/platform/sdl2/main.cpp b/src/platform/sdl2/main.cpp
-index 7ba7b7f..bf8897e 100644
+index 7ba7b7f..f9963e3 100644
 --- a/src/platform/sdl2/main.cpp
 +++ b/src/platform/sdl2/main.cpp
 @@ -579,8 +579,7 @@ int main(int argc, char **argv) {
@@ -8,7 +8,7 @@ index 7ba7b7f..bf8897e 100644
          home = getpwuid(getuid())->pw_dir;
 -    strcat(cacheDir, home);
 -    strcat(cacheDir, "/.openlara/");
-+    strcat(cacheDir, "/userdata/system/configs/opernlara/");
++    strcat(cacheDir, "/userdata/system/configs/openlara/");
  
      struct stat st = {0};
      if (stat(cacheDir, &st) == -1 && mkdir(cacheDir, 0777) == -1)
