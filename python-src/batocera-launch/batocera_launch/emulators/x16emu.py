@@ -56,6 +56,7 @@ class X16emu(Emulator):
             '-ram',
             '2048',
             '-rtc',
+            '-fullscreen',
         ]
 
         if self.rom.suffix == '.img':
