@@ -55,7 +55,9 @@ ps2:
   core:     armsx2
 psp:
   options:
-    frameskip: automatic
+    # Auto only works with frameskip on, which is then the most frames skipped in a row
+    autoframeskip: 1
+    frameskip: 1
 psx:
   emulator: duckstation
   core:     duckstation
