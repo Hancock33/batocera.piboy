@@ -52,20 +52,31 @@ LIBRETRO_SCUMMVM_MAKE_OPTS += USE_SYSTEM_theora=1
 LIBRETRO_SCUMMVM_MAKE_OPTS += USE_SYSTEM_vorbis=1
 LIBRETRO_SCUMMVM_MAKE_OPTS += USE_SYSTEM_z=1
 
-define LIBRETRO_SCUMMVM_CLONE_AND_INIT
+# Commits from backends/platform/libretro/dependencies.mk
+LIBRETRO_SCUMMVM_LIBRETRO_DEPS_VERSION = bab7d258c451c0e7cba4b6a79f1b062c13efff38
+LIBRETRO_SCUMMVM_LIBRETRO_DEPS_SOURCE = libretro-deps-$(LIBRETRO_SCUMMVM_LIBRETRO_DEPS_VERSION).tar.gz
+LIBRETRO_SCUMMVM_LIBRETRO_COMMON_VERSION = 879c8d507b0b52e77e27d759239c2b5df1e26dfd
+LIBRETRO_SCUMMVM_LIBRETRO_COMMON_SOURCE = libretro-common-$(LIBRETRO_SCUMMVM_LIBRETRO_COMMON_VERSION).tar.gz
+LIBRETRO_SCUMMVM_EXTRA_DOWNLOADS += $(call github,libretro,libretro-deps,$(LIBRETRO_SCUMMVM_LIBRETRO_DEPS_VERSION))/$(LIBRETRO_SCUMMVM_LIBRETRO_DEPS_SOURCE)
+LIBRETRO_SCUMMVM_EXTRA_DOWNLOADS += $(call github,libretro,libretro-common,$(LIBRETRO_SCUMMVM_LIBRETRO_COMMON_VERSION))/$(LIBRETRO_SCUMMVM_LIBRETRO_COMMON_SOURCE)
+
+# $(1): dependency name, $(2): commit, $(3): archive
+define LIBRETRO_SCUMMVM_EXTRACT_DEP
+	if ! grep -qE "^DEPS_COMMIT_$(1) +:= $(2)$$" $(@D)/backends/platform/libretro/dependencies.mk; then \
+		echo "scummvm wants another $(1) commit, update libretro-scummvm.mk to match"; \
+		exit 1; \
+	fi
 	$(INSTALL) -d $(@D)/backends/platform/libretro/deps/$(1)
-	git -C $(@D)/backends/platform/libretro/deps/$(1) init
-	git -C $(@D)/backends/platform/libretro/deps/$(1) remote add origin https://github.com/libretro/$(1)
-	git -C $(@D)/backends/platform/libretro/deps/$(1) fetch --depth 1 origin $(2)
-	git -C $(@D)/backends/platform/libretro/deps/$(1) checkout FETCH_HEAD
-	git -C $(@D)/backends/platform/libretro/deps/$(1) submodule update --init --recursive --depth 1
+	$(TAR) -xzf $(LIBRETRO_SCUMMVM_DL_DIR)/$(3) -C $(@D)/backends/platform/libretro/deps/$(1) --strip-components=1
 endef
 
-# Details from backends/platform/libretro/dependencies.mk
-define LIBRETRO_SCUMMVM_GIT_DL
-	$(call LIBRETRO_SCUMMVM_CLONE_AND_INIT,libretro-deps,bab7d258c451c0e7cba4b6a79f1b062c13efff38)
-	$(call LIBRETRO_SCUMMVM_CLONE_AND_INIT,libretro-common,879c8d507b0b52e77e27d759239c2b5df1e26dfd)
+# configure_submodules.sh replaces any folder that is not a git checkout, so make it only report success
+define LIBRETRO_SCUMMVM_EXTRACT_DEPS
+	$(call LIBRETRO_SCUMMVM_EXTRACT_DEP,libretro-deps,$(LIBRETRO_SCUMMVM_LIBRETRO_DEPS_VERSION),$(LIBRETRO_SCUMMVM_LIBRETRO_DEPS_SOURCE))
+	$(call LIBRETRO_SCUMMVM_EXTRACT_DEP,libretro-common,$(LIBRETRO_SCUMMVM_LIBRETRO_COMMON_VERSION),$(LIBRETRO_SCUMMVM_LIBRETRO_COMMON_SOURCE))
+	$(SED) '2i echo 0; exit 0' $(@D)/backends/platform/libretro/scripts/configure_submodules.sh
 endef
+LIBRETRO_SCUMMVM_POST_EXTRACT_HOOKS += LIBRETRO_SCUMMVM_EXTRACT_DEPS
 
 define LIBRETRO_SCUMMVM_BUILD_CMDS
 	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/backends/platform/libretro/Makefile
@@ -78,8 +89,6 @@ define LIBRETRO_SCUMMVM_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/backends/platform/libretro/scummvm_libretro.so   $(TARGET_DIR)/usr/lib/libretro/scummvm_libretro.so
 	$(INSTALL) -D $(@D)/backends/platform/libretro/scummvm_libretro.info $(TARGET_DIR)/usr/share/libretro/info/scummvm_libretro.info
 endef
-
-LIBRETRO_SCUMMVM_POST_EXTRACT_HOOKS = LIBRETRO_SCUMMVM_GIT_DL
 
 $(eval $(generic-package))
 $(eval $(emulator-info-package))
