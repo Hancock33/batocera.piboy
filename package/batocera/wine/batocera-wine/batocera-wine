@@ -222,8 +222,6 @@ wine_options() {
     NTSYNC="$(get_setting ntsync "${SYSTEM}" "${ROMGAMENAME}")"
     FSR="$(get_setting fsr "${SYSTEM}" "${ROMGAMENAME}")"
     FPS_LIMIT="$(get_setting fps_limit "${SYSTEM}" "${ROMGAMENAME}")"
-    ALLOW_XIM="$(get_setting allow_xim "${SYSTEM}" "${ROMGAMENAME}")"
-    NO_WRITE_WATCH="$(get_setting no_write_watch "${SYSTEM}" "${ROMGAMENAME}")"
     FORCE_LARGE_ADRESS="$(get_setting force_large_adress "${SYSTEM}" "${ROMGAMENAME}")"
     HEAP_DELAY_FREE="$(get_setting heap_delay_free "${SYSTEM}" "${ROMGAMENAME}")"
     HIDE_NVIDIA_GPU="$(get_setting hide_nvidia_gpu "${SYSTEM}" "${ROMGAMENAME}")"
@@ -329,14 +327,7 @@ wine_options() {
         export DOTNET_SYSTEM_GLOBALIZATION_USENLS=1
     fi
 
-    # Disable XIM support until libx11 >= 1.7 is widespread
-    export WINE_ALLOW_XIM=0
-    [[ "${ALLOW_XIM}" = 1 ]] && WINE_ALLOW_XIM=1
-
     # Advanced options from proton
-    export WINE_DISABLE_WRITE_WATCH=0
-    [[ "${NO_WRITE_WATCH}" = 1 ]] && WINE_DISABLE_WRITE_WATCH=1
-
     # unset leaves large address aware on
     [[ "${FORCE_LARGE_ADRESS}" = 0 ]] && export WINE_LARGE_ADDRESS_AWARE=0
 
