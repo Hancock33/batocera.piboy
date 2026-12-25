@@ -91,7 +91,7 @@ RETROARCH_CONF_OPTS += --disable-sdl
 RETROARCH_CONF_OPTS += --disable-sdl2
 endif
 
-ifeq ($(BR2_PACKAGE_UDEV),y)
+ifeq ($(BR2_PACKAGE_HAS_UDEV),y)
 RETROARCH_DEPENDENCIES += udev
 endif
 
@@ -107,6 +107,54 @@ RETROARCH_CONF_OPTS += --enable-x11
 RETROARCH_DEPENDENCIES += xserver_xorg-server
 else
 RETROARCH_CONF_OPTS += --disable-x11
+endif
+
+ifeq ($(BR2_PACKAGE_FONTCONFIG),y)
+RETROARCH_DEPENDENCIES += fontconfig
+endif
+
+ifeq ($(BR2_PACKAGE_LIBASS),y)
+RETROARCH_DEPENDENCIES += libass
+endif
+
+ifeq ($(BR2_PACKAGE_LIBFRIBIDI),y)
+RETROARCH_DEPENDENCIES += libfribidi
+endif
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGBM),y)
+RETROARCH_DEPENDENCIES += libgbm
+endif
+
+ifeq ($(BR2_PACKAGE_LIBV4L),y)
+RETROARCH_DEPENDENCIES += libv4l
+endif
+
+ifeq ($(BR2_PACKAGE_LIBXCB),y)
+RETROARCH_DEPENDENCIES += libxcb
+endif
+
+ifeq ($(BR2_PACKAGE_XLIB_LIBX11),y)
+RETROARCH_DEPENDENCIES += xlib_libX11
+endif
+
+ifeq ($(BR2_PACKAGE_XLIB_LIBXEXT),y)
+RETROARCH_DEPENDENCIES += xlib_libXext
+endif
+
+ifeq ($(BR2_PACKAGE_XLIB_LIBXI),y)
+RETROARCH_DEPENDENCIES += xlib_libXi
+endif
+
+ifeq ($(BR2_PACKAGE_XLIB_LIBXINERAMA),y)
+RETROARCH_DEPENDENCIES += xlib_libXinerama
+endif
+
+ifeq ($(BR2_PACKAGE_XLIB_LIBXRANDR),y)
+RETROARCH_DEPENDENCIES += xlib_libXrandr
+endif
+
+ifeq ($(BR2_PACKAGE_XLIB_LIBXXF86VM),y)
+RETROARCH_DEPENDENCIES += xlib_libXxf86vm
 endif
 
 ifeq ($(BR2_PACKAGE_ZLIB),y)

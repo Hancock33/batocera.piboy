@@ -1,6 +1,7 @@
 config BR2_PACKAGE_LIBRETRO_GEOLITH
 	bool "libretro-geolith"
 	depends on BR2_INSTALL_LIBSTDCPP
+	select BR2_PACKAGE_ZLIB
 
 	help
 	  Highly accurate emulator for the Neo Geo AES and MVS

@@ -1,6 +1,7 @@
 config BR2_PACKAGE_SIMCOUPE
 	bool "simcoupe"
 	depends on BR2_INSTALL_LIBSTDCPP
+	select BR2_PACKAGE_BZIP2
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_ZLIB
 

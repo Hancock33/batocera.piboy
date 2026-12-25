@@ -4,6 +4,7 @@ config BR2_PACKAGE_QTSIXA_SHANWAN
 	select BR2_PACKAGE_LIBUSB
 	select BR2_PACKAGE_LIBUSB_COMPAT
 	select BR2_PACKAGE_QTSIXA
+	select BR2_PACKAGE_ZLIB
 
 	help
 	  Support for ps3 controllers.

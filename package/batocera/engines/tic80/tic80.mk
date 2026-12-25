@@ -16,6 +16,9 @@ TIC80_EMULATOR_INFO = tic80.emulator.yml
 TIC80_SUPPORTS_IN_SOURCE_BUILD = NO
 
 TIC80_CONF_OPTS += -DBUILD_PRO=TRUE
+# Link the bundled zip library statically: a shared one is not installed, and
+# its libzip.so name clashes with the unrelated libzip package
+TIC80_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 TIC80_CONF_OPTS += -DBUILD_SDL=ON
 TIC80_CONF_OPTS += -DBUILD_SDLGPU=ON
 TIC80_CONF_OPTS += -DBUILD_SOKOL=OFF

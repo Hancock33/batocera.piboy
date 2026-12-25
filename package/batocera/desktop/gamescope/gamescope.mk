@@ -12,7 +12,7 @@ GAMESCOPE_LICENSE = BSD-2-Clause
 GAMESCOPE_LICENSE_FILES = LICENSE
 
 ifeq ($(BR2_PACKAGE_GAMESCOPE_WSI_LAYER_ONLY),y)
-GAMESCOPE_DEPENDENCIES += glm stb vulkan-headers vulkan-loader wayland wayland-protocols xlib_libX11
+GAMESCOPE_DEPENDENCIES += glm libxcb stb vulkan-headers vulkan-loader wayland wayland-protocols xlib_libX11
 
 GAMESCOPE_CONF_OPTS += -Denable_gamescope=false
 GAMESCOPE_CONF_OPTS += -Denable_gamescope_wsi_layer=true

@@ -9,6 +9,7 @@ config BR2_PACKAGE_IKEMEN
 	select BR2_PACKAGE_LIBXMP
 	select BR2_PACKAGE_MESA3D
 	select BR2_PACKAGE_SDL2
+	select BR2_PACKAGE_XLIB_LIBX11
 
 	help
 	  A MUGEN emulator written in GoLang

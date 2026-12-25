@@ -8,7 +8,8 @@ PYTHON_PYGAME2_VERSION = 2.5.9
 PYTHON_PYGAME2_SITE = $(call github,pygame-community,pygame-ce,$(PYTHON_PYGAME2_VERSION))
 PYTHON_PYGAME2_LICENSE = LGPL-2.1+
 PYTHON_PYGAME2_LICENSE_FILES = LGPL
-PYTHON_PYGAME2_DEPENDENCIES = jpeg libpng sdl2 sdl2_image sdl2_mixer sdl2_ttf
+PYTHON_PYGAME2_DEPENDENCIES = freetype jpeg libpng libportmidi sdl2 sdl2_image
+PYTHON_PYGAME2_DEPENDENCIES += sdl2_mixer sdl2_ttf
 PYTHON_PYGAME2_DEPENDENCIES += host-python-cython
 
 PYTHON_PYGAME2_SETUP_TYPE = setuptools

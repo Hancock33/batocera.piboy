@@ -7,13 +7,24 @@
 MAME_VERSION = mame0289
 MAME_SITE = https://github.com/Hancock33/batocera-mame-builds/releases/download/$(MAME_VERSION)
 MAME_LICENSE = MAME
-MAME_DEPENDENCIES += alsa-lib expat flac fontconfig glm jpeg libpng libportmidi
-MAME_DEPENDENCIES += lua mame-history portaudio pugixml pulseaudio rapidjson
-MAME_DEPENDENCIES += sdl2 sdl2_ttf sqlite zlib zstd
+MAME_DEPENDENCIES += expat flac fontconfig jpeg libportmidi mame-history pipewire
+MAME_DEPENDENCIES += portaudio pugixml pulseaudio sdl2 sdl2_ttf sqlite zlib zstd
 
 $(eval $(call register,mame.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,bgfxbackend.mame.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,sega-arcade.mame.emulator.yml))
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+MAME_DEPENDENCIES += libgl
+endif
+
+ifeq ($(BR2_PACKAGE_HAS_UDEV),y)
+MAME_DEPENDENCIES += udev
+endif
+
+ifeq ($(BR2_PACKAGE_XORG7),y)
+MAME_DEPENDENCIES += xlib_libX11 xlib_libXi
+endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
 MAME_CROSS_ARCH = x86_64

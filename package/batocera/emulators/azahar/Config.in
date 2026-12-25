@@ -12,6 +12,7 @@ config BR2_PACKAGE_AZAHAR
 	select BR2_PACKAGE_QT6MULTIMEDIA
 	select BR2_PACKAGE_QT6TOOLS
 	select BR2_PACKAGE_SDL2
+	select BR2_PACKAGE_ZSTD
 
 	help
 	  Azahar is a Citra fork and emulator for the Nintendo 3DS.

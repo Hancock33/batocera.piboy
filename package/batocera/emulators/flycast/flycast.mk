@@ -10,7 +10,7 @@ FLYCAST_SITE_METHOD = git
 FLYCAST_GIT_SUBMODULES = YES
 FLYCAST_LICENSE = GPL-2.0
 FLYCAST_LICENSE_FILES = LICENSE
-FLYCAST_DEPENDENCIES += libao libcurl libminiupnpc libzip sdl2 udev zlib
+FLYCAST_DEPENDENCIES += libao libcurl libminiupnpc libpng libzip sdl2 udev zlib
 FLYCAST_EMULATOR_INFO = flycast.emulator.yml
 
 FLYCAST_SUPPORTS_IN_SOURCE_BUILD = NO

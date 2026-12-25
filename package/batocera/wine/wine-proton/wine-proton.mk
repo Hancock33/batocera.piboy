@@ -145,6 +145,10 @@ else
 WINE_PROTON_CONF_OPTS += --without-pipewire
 endif
 
+ifeq ($(BR2_PACKAGE_LIBDRM),y)
+WINE_PROTON_DEPENDENCIES += libdrm
+endif
+
 ifeq ($(BR2_PACKAGE_LIBUNWIND),y)
 WINE_PROTON_CONF_OPTS += --with-unwind
 WINE_PROTON_DEPENDENCIES += libunwind

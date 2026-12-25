@@ -39,6 +39,9 @@ PPSSPP_TARGET_BINARY = PPSSPPSDL
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_ANY),y)
 PPSSPP_CONF_OPTS += -DOpenGL_GL_PREFERENCE=GLVND
 PPSSPP_DEPENDENCIES += libgl libglew libglu
+else
+# the other boards use GLES
+PPSSPP_DEPENDENCIES += libegl libgles
 endif
 
 # enable vulkan if we are building with it

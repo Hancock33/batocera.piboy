@@ -9,7 +9,7 @@ JSTEST2_SITE = https://github.com/Grumbel/sdl-jstest
 JSTEST2_SITE_METHOD = git
 JSTEST2_GIT_SUBMODULES = YES
 JSTEST2_LICENSE = GPL-3.0+
-JSTEST2_DEPENDENCIES = ncurses sdl2
+JSTEST2_DEPENDENCIES = ncurses sdl2 sdl3
 
 define JSTEST2_GAMECONTROLLER_DB
 	rm -f $(TARGET_DIR)/usr/share/sdl-jstest/gamecontrollerdb.txt

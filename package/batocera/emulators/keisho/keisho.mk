@@ -10,7 +10,7 @@ KEISHO_SITE_METHOD = git
 KEISHO_GIT_SUBMODULES = YES
 KEISHO_LICENSE = GPL-3.0+
 KEISHO_LICENSE_FILES = LICENSE
-KEISHO_DEPENDENCIES = fontconfig libcurl miniz pugixml sdl3 udev
+KEISHO_DEPENDENCIES = fontconfig harfbuzz libcurl miniz pugixml sdl3 udev
 KEISHO_DEPENDENCIES += host-pkgconf host-shaderc
 KEISHO_EMULATOR_INFO = keisho.emulator.yml
 

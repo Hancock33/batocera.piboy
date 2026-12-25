@@ -8,8 +8,9 @@ XBASED_VERSION = v1.4.7
 XBASED_SITE = $(call github,crazyriddler,xbased,$(XBASED_VERSION))
 XBASED_LICENSE = GPL-3.0+
 XBASED_LICENSE_FILES = COPYING LICENSE
-XBASED_DEPENDENCIES = glslang libchdr nv2a-vsh-cpu sdl3 slirp spirv-reflect vulkan-headers
-XBASED_DEPENDENCIES += vulkan-loader vulkan-sdk xxhash zlib zydis
+XBASED_DEPENDENCIES = glslang libchdr libglib2 nv2a-vsh-cpu sdl3 slirp spirv-reflect
+XBASED_DEPENDENCIES += spirv-tools vulkan-headers vulkan-loader vulkan-sdk xxhash zlib
+XBASED_DEPENDENCIES += zydis
 XBASED_DEPENDENCIES += host-clang host-lld
 XBASED_EMULATOR_INFO = xbased.emulator.yml
 

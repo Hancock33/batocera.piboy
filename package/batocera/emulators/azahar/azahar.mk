@@ -9,7 +9,7 @@ AZAHAR_SITE = https://github.com/azahar-emu/azahar.git
 AZAHAR_SITE_METHOD = git
 AZAHAR_GIT_SUBMODULES = YES
 AZAHAR_LICENSE = GPL-3.0+
-AZAHAR_DEPENDENCIES += boost cubeb ffmpeg sdl2
+AZAHAR_DEPENDENCIES += boost cubeb ffmpeg sdl2 zstd
 
 AZAHAR_SUPPORTS_IN_SOURCE_BUILD = NO
 

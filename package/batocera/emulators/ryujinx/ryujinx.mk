@@ -9,7 +9,8 @@ RYUJINX_SITE = https://git.ryujinx.app/projects/Kenji-NX.git
 RYUJINX_SITE_METHOD = git
 RYUJINX_GIT_SUBMODULES = YES
 RYUJINX_LICENSE = MIT
-RYUJINX_DEPENDENCIES = adwaita-icon-theme hicolor-icon-theme librsvg openal sdl3
+RYUJINX_DEPENDENCIES = adwaita-icon-theme alsa-lib fontconfig hicolor-icon-theme jack2
+RYUJINX_DEPENDENCIES += librsvg openal pulseaudio sdl3
 RYUJINX_EMULATOR_INFO = ryujinx.emulator.yml
 
 RYUJINX_DOTNET_VERSION = 11.0.101
