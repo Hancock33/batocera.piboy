@@ -14,7 +14,6 @@ PCSX2X6_LICENSE_FILES = COPYING.GPLv3
 PCSX2X6_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
 PCSX2X6_DEPENDENCIES += libpcap libpng lz4 pcsx2x6-patches plutosvg plutovg qt6base qt6svg
 PCSX2X6_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
-PCSX2X6_DEPENDENCIES += host-clang
 PCSX2X6_EMULATOR_INFO = pcsx2x6.emulator.yml
 
 PCSX2X6_HASH = 64f063a6351549b0de9c97971636b23360dbcdab
