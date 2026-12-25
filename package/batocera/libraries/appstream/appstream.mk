@@ -36,4 +36,3 @@ APPSTREAM_CONF_OPTS += -Dzstd-support=false
 endif
 
 $(eval $(meson-package))
-$(eval $(host-meson-package))
