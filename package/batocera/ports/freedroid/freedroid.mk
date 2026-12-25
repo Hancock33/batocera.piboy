@@ -18,8 +18,6 @@ define FREEDROID_INSTALL_TARGET_CMDS
 	# install es media
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/freedroid
 	cp -a  $(FREEDROID_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/freedroid/
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(FREEDROID_PKGDIR)/freedroid.keys
 endef
 
 $(eval $(autotools-package))
