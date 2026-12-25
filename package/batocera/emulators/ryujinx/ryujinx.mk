@@ -23,10 +23,16 @@ RYUJINX_DOTNET_FILE = dotnet-sdk-$(RYUJINX_DOTNET_VERSION)-linux-arm64.tar.gz
 RYUJINX_EXTRA_DOWNLOADS = https://builds.dotnet.microsoft.com/dotnet/Sdk/$(RYUJINX_DOTNET_VERSION)/$(RYUJINX_DOTNET_FILE)
 endif
 
+# Keep the NuGet caches in the build folder, away from the build user's own
+RYUJINX_DOTNET_ENV = PATH=$(HOST_DIR)/dotnet:$(PATH)
+RYUJINX_DOTNET_ENV += DOTNET_CLI_TELEMETRY_OPTOUT=1
+RYUJINX_DOTNET_ENV += NUGET_HTTP_CACHE_PATH=$(@D)/.nuget/http-cache
+RYUJINX_DOTNET_ENV += NUGET_PACKAGES=$(@D)/.nuget/packages
+RYUJINX_DOTNET_ENV += NUGET_PLUGINS_CACHE_PATH=$(@D)/.nuget/plugins-cache
+RYUJINX_DOTNET_ENV += NUGET_SCRATCH=$(@D)/.nuget/scratch
+
 define RYUJINX_BUILD_CMDS
-	cd $(@D) && PATH=$(HOST_DIR)/dotnet:$(PATH) DOTNET_CLI_TELEMETRY_OPTOUT=1 && \
-	dotnet nuget locals all -c && \
-	dotnet publish -c Release -r linux-x64 --nologo --self-contained true -p:DebugType=none -p:ExtraDefineConstants=DISABLE_UPDATER -o ./publish src/Ryujinx
+	cd $(@D) && $(RYUJINX_DOTNET_ENV) $(HOST_DIR)/dotnet/dotnet publish -c Release -r linux-x64 --nologo --self-contained true -p:DebugType=none -p:ExtraDefineConstants=DISABLE_UPDATER -o ./publish src/Ryujinx
 endef
 
 define RYUJINX_INSTALL_TARGET_CMDS
@@ -41,9 +47,6 @@ define RYUJINX_DOTNET_INSTALL
 	rm -rf $(HOST_DIR)/dotnet
 	mkdir $(HOST_DIR)/dotnet
 	$(TAR) -xf $(RYUJINX_DL_DIR)/$(RYUJINX_DOTNET_FILE) -C $(HOST_DIR)/dotnet
-	rm -rf $(HOME)/.local/share/NuGet
-	rm -rf $(HOME)/.nuget/packages
-	rm -rf /tmp/NuGetScratch*
 endef
 
 RYUJINX_POST_EXTRACT_HOOKS += RYUJINX_DOTNET_INSTALL
