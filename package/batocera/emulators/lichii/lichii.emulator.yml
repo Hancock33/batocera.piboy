@@ -42,13 +42,6 @@ custom_features:
       Force 21:9: 2
       Force 16:10: 3
       Stretch to window: 4
-  lichii_backend:
-    submenu: RENDERING
-    prompt: GRAPHICS API
-    description: Choose which graphics API library to use.
-    choices:
-      OpenGL: 0
-      Vulkan (Default): 1
   lichii_anisotropy:
     submenu: RENDERING
     prompt: ANISOTROPIC FILTERING

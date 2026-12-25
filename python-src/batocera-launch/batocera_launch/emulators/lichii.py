@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, Final
 from batocera_common.configparser import CaseSensitiveRawConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CACHE, CONFIGS, SAVES
-from batocera_common.vulkan import get_vulkan_info
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
@@ -17,7 +16,6 @@ _LICHII_BIN: Final = Path('/usr/bin/lichii')
 _ROMS: Final = Path('/userdata/roms/switch')
 _SAVES: Final = SAVES / 'switch'
 
-_BACKEND_OPENGL: Final = '0'
 _BACKEND_VULKAN: Final = '1'
 
 _BUTTONMAPPING: Final[dict[str, str]] = {
@@ -151,7 +149,7 @@ class Lichii(Emulator):
         for directory in (_ROMS, _ROMS / 'dlc', _ROMS / 'update'):
             directory.mkdir(parents=True, exist_ok=True)
 
-        await self._write_config(self.config_dir / 'qt-config.ini')
+        self._write_config(self.config_dir / 'qt-config.ini')
 
         # Lichii keeps its data in $XDG_DATA_HOME/lichii, its settings in $XDG_CONFIG_HOME/lichii
         # and its caches in $XDG_CACHE_HOME/lichii. Keys and amiibo are shared with the other
@@ -167,7 +165,7 @@ class Lichii(Emulator):
             },
         )
 
-    async def _write_config(self, config_file: Path, /) -> None:
+    def _write_config(self, config_file: Path, /) -> None:
         cfg = CaseSensitiveRawConfigParser()
         if config_file.exists():
             cfg.read(config_file)
@@ -208,7 +206,9 @@ class Lichii(Emulator):
         _set(cfg, 'Core', 'use_multi_core', 'true')
 
         # Renderer. The fallbacks are Lichii's own defaults.
-        await self._configure_backend(cfg)
+        # vulkan_device is left alone: Lichii sorts the devices itself, discrete GPUs first,
+        # so its index 0 is not vulkaninfo's GPU0.
+        _set(cfg, 'Renderer', 'backend', _BACKEND_VULKAN)
         for key, option, default in (
             ('aspect_ratio', 'lichii_ratio', '0'),
             ('use_vsync', 'lichii_vsync', '2'),
@@ -237,12 +237,3 @@ class Lichii(Emulator):
 
         with config_file.open('w') as f:
             cfg.write(f)
-
-    async def _configure_backend(self, cfg: CaseSensitiveRawConfigParser, /) -> None:
-        backend = self.config.get_str('lichii_backend', _BACKEND_VULKAN) or _BACKEND_VULKAN
-        if backend == _BACKEND_VULKAN and not await get_vulkan_info():
-            # no Vulkan driver on this machine
-            backend = _BACKEND_OPENGL
-        _set(cfg, 'Renderer', 'backend', backend)
-        # vulkan_device is left alone: Lichii sorts the devices itself, discrete GPUs first,
-        # so its index 0 is not vulkaninfo's GPU0.
