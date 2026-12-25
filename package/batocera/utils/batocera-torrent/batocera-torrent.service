@@ -10,7 +10,7 @@ FILE_PID="${COMMON_DIR}/transmission.pid"
 
 case "${1}" in
     start)
-	mkdir -p "${COMMON_DIR}" || exit 1
+	mkdir -p "${COMMON_DIR}" "${DIR_INPUT}" || exit 1
 	if ! transmission-daemon \
 	     -g "${DIR_CONFIG}" \
 	     -w "${DIR_OUTPUT}" \

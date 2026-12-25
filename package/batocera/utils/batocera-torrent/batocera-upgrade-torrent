@@ -153,6 +153,7 @@ add_from_torrent() {
 	return 1
     fi
 
+    mkdir -p "${G_BASE_DIR}/input" || return 1
     # transmission seems to not automatically start the torrent from input, or just at boot, so explicitly add it
     if transmission-remote -a "${G_BASE_DIR}/tmp/boot.tar.xz.torrent.tmp" >/dev/null
     then
@@ -329,8 +330,8 @@ file_ready_for_update() {
 }
 
 verify_local_torrent_output() {
-    BOARD=$1
-    MASTER_VERSION=$2
+    MASTER_VERSION=$1
+    BOARD=$2
 
     TARGET_FILE="boot-${BOARD}-${MASTER_VERSION}.tar.xz"
 
@@ -358,7 +359,7 @@ file_check_sum_on_web() {
 
     if test "${LOCAL_CHK}" != "${WEB_CHK}"
     then
-	echo "Attempt ${WEB_CHK} checksum. Got ${WEB_CHK}" >&2
+	echo "Expected checksum ${WEB_CHK}. Got ${LOCAL_CHK}" >&2
 	return 1
     fi
 
