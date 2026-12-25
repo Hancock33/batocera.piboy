@@ -579,6 +579,8 @@ class Amiberry(Emulator):
                 args.append('cpu_cycle_exact=true')
                 args.append('-s')
                 args.append('blitter_cycle_exact=true')
+            case _:  # auto: keep the preset's value
+                pass
 
         # default fastram to 8MB
         args.append('-s')
