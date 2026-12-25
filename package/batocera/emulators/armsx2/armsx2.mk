@@ -71,6 +71,7 @@ define ARMSX2_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/armsx2-qt $(TARGET_DIR)/usr/armsx2/bin/armsx2-qt
 	cp -pr  $(@D)/bin/resources $(TARGET_DIR)/usr/armsx2/bin/
 	cp -pr  $(@D)/buildroot-build/bin/translations $(TARGET_DIR)/usr/armsx2/bin/
+	cp -pr $(ARMSX2_PKGDIR)/textures $(ARMSX2_PKGDIR)/crosshairs $(TARGET_DIR)/usr/armsx2/bin/resources/
 	# use our SDL config
 	rm -f $(TARGET_DIR)/usr/armsx2/bin/resources/game_controller_db.txt
 endef

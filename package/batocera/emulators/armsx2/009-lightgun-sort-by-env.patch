@@ -1,0 +1,42 @@
+diff --git a/pcsx2/USB/usb-lightgun/guncon2.cpp b/pcsx2/USB/usb-lightgun/guncon2.cpp
+index 2d3bc22..36fda00 100644
+--- a/pcsx2/USB/usb-lightgun/guncon2.cpp
++++ b/pcsx2/USB/usb-lightgun/guncon2.cpp
+@@ -627,6 +627,29 @@ namespace usb_lightgun
+ 		return strverscmp(static_cast<const event_udev_entry*>(a)->devnode, static_cast<const event_udev_entry*>(b)->devnode);
+ 	}
+ 
++	// LIGHTGUN1, LIGHTGUN2, ... name the device node to use for each gun.
++	static void sort_lightguns_via_env(event_udev_entry* sorted, size_t count)
++	{
++		for (size_t target = 0; target < count; target++)
++		{
++			const char* wanted = getenv(fmt::format("LIGHTGUN{}", target + 1).c_str());
++			if (!wanted || wanted[0] == '\0')
++				continue;
++
++			// Start at target, so guns already placed stay where they are.
++			for (size_t i = target; i < count; i++)
++			{
++				if (strcmp(sorted[i].devnode, wanted) != 0)
++					continue;
++
++				const event_udev_entry match = sorted[i];
++				memmove(&sorted[target + 1], &sorted[target], (i - target) * sizeof(*sorted));
++				sorted[target] = match;
++				break;
++			}
++		}
++	}
++
+ 	// Opens the light gun for this port, or the one chosen with the numdevice setting.
+ 	static void udev_open_gun(GunCon2State* us)
+ 	{
+@@ -659,6 +682,7 @@ namespace usb_lightgun
+ 		}
+ 
+ 		qsort(sorted, count, sizeof(sorted[0]), sort_devnodes);
++		sort_lightguns_via_env(sorted, count);
+ 
+ 		const size_t index = (us->numdevice >= 0) ? static_cast<size_t>(us->numdevice) : us->port;
+ 		if (index < count)
