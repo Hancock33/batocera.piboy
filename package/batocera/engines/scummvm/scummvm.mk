@@ -9,7 +9,7 @@ SCUMMVM_SITE = $(call github,scummvm,scummvm,$(SCUMMVM_VERSION))
 SCUMMVM_LICENSE = GPL-2.0+
 SCUMMVM_LICENSE_FILES = COPYING
 SCUMMVM_DEPENDENCIES += faad2 flac fluidsynth freetype jpeg libmad
-SCUMMVM_DEPENDENCIES += libmpeg2 libogg libpng libtheora sdl3 zlib
+SCUMMVM_DEPENDENCIES += libmpeg2 libogg libopenmpt libpng libtheora sdl3 zlib
 SCUMMVM_EMULATOR_INFO = scummvm.emulator.yml
 
 # Not an autoconf script: it only knows its own options, so the generic
@@ -34,6 +34,7 @@ SCUMMVM_CONF_OPTS += --enable-mad
 SCUMMVM_CONF_OPTS += --enable-mpeg2
 SCUMMVM_CONF_OPTS += --enable-mt32emu
 SCUMMVM_CONF_OPTS += --enable-ogg
+SCUMMVM_CONF_OPTS += --enable-openmpt
 SCUMMVM_CONF_OPTS += --enable-png
 SCUMMVM_CONF_OPTS += --enable-theoradec
 SCUMMVM_CONF_OPTS += --enable-zlib
@@ -91,13 +92,6 @@ SCUMMVM_DEPENDENCIES += libfribidi
 SCUMMVM_CONF_OPTS += --enable-fribidi
 else
 SCUMMVM_CONF_OPTS += --disable-fribidi
-endif
-
-ifeq ($(BR2_PACKAGE_LIBOPENMPT),y)
-SCUMMVM_DEPENDENCIES += libopenmpt
-SCUMMVM_CONF_OPTS += --enable-openmpt
-else
-SCUMMVM_CONF_OPTS += --disable-openmpt
 endif
 
 ifeq ($(BR2_PACKAGE_LIBVPX),y)
