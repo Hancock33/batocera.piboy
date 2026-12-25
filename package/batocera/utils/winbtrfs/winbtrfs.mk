@@ -16,7 +16,7 @@ define WINBTRFS_EXTRACT_CMDS
 endef
 
 define WINBTRFS_INSTALL_IMAGES_CMDS
-	$(INSTALL) -D -m 0644 -t $(BINARIES_DIR)/tools/btrfs_on_windows $(@D)/btrfs.cat $(@D)/btrfs.inf $(WINBTRFS_PKGDIR)/readme.txt
+	$(INSTALL) -D -m 0644 -t $(BINARIES_DIR)/tools/btrfs_on_windows $(@D)/btrfs.cat $(@D)/btrfs.inf $(@D)/btrfs-vol.inf $(WINBTRFS_PKGDIR)/readme.txt
 	cp -pr $(@D)/x86 $(@D)/amd64 $(BINARIES_DIR)/tools/btrfs_on_windows/
 endef
 
