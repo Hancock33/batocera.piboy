@@ -23,8 +23,9 @@ endif
 
 ifeq ($(BR2_i386),y)
 LINUXLOADER_DEPENDENCIES += alsa-lib alsa-plugins alsa-utils faudio libbsd libfreeglut libgl libglew
-LINUXLOADER_DEPENDENCIES += ncurses openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf udev xlib_libX11
-LINUXLOADER_DEPENDENCIES += xlib_libXScrnSaver xlib_libXcursor xlib_libXext xlib_libXi xlib_libXmu zlib
+LINUXLOADER_DEPENDENCIES += ncurses openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf udev
+LINUXLOADER_DEPENDENCIES += xlib_libX11 xlib_libXScrnSaver xlib_libXcursor xlib_libXext xlib_libXi
+LINUXLOADER_DEPENDENCIES += xlib_libXmu zlib
 
 define LINUXLOADER_FIX_CMAKELISTS
 	# Allow dynamic linking of FAudio instead of forcing static
