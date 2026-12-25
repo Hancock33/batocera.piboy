@@ -5,6 +5,7 @@
     batobuild build image              build images; asks RPI / X86
     batobuild build sub                build subsystems only
     batobuild build all --rpi --x86    subsystems, then images
+    batobuild host [--rpi] [--x86]     build all host packages only
     batobuild clean image              remove .stamp*_installed for all packages
     batobuild clean image --deep       remove source folder for all packages
     batobuild clean sub                remove .stamp*_installed for all packages
@@ -300,24 +301,39 @@ def needs_build(t: Target, pkg: dict) -> bool:
     return installs or not (stamps / ".stamp_built").exists()
 
 
+def show_info(t: Target) -> dict[str, dict]:
+    """Packages of a configured tree, by name, from buildroot's `make show-info`.
+
+    Raises OSError or ValueError if that fails.
+    """
+    proc = subprocess.run(["make", "--no-print-directory", "-s", "show-info"],
+                          cwd=t.path, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, encoding="utf-8", errors="replace")
+    blob = next((line for line in proc.stdout.splitlines() if line.startswith("{")), "")
+    # root filesystems are listed too, but have no stamp_dir
+    return {name: p for name, p in json.loads(blob).items() if "stamp_dir" in p}
+
+
+def make_counter(t: Target, packages: dict[str, dict],
+                 wanted: Iterable[str] | None = None) -> PackageCounter:
+    """Counter for building the wanted packages (default: all of them)."""
+    names = set(packages if wanted is None else wanted)
+    pending = {name for name in names if needs_build(t, packages[name])}
+    done = sorted(names - pending)
+    info(f"{len(names)} packages: {len(pending)} to build, {len(done)} already done"
+         + (f" ({', '.join(done)})" if 0 < len(done) <= 5 else ""))
+    return PackageCounter(set(packages), pending)
+
+
 def count_packages(t: Target) -> PackageCounter | None:
     """Ask buildroot for the package list; None (no counter) if that fails."""
     step(f"Counting packages for {t.label()}")
     try:
-        proc = subprocess.run(["make", "--no-print-directory", "-s", "show-info"],
-                              cwd=t.path, stdout=subprocess.PIPE,
-                              stderr=subprocess.PIPE, encoding="utf-8", errors="replace")
-        blob = next(line for line in proc.stdout.splitlines() if line.startswith("{"))
-        # root filesystems are listed too, but have no stamp_dir
-        packages = {name: p for name, p in json.loads(blob).items() if "stamp_dir" in p}
-    except (OSError, StopIteration, ValueError) as exc:
+        packages = show_info(t)
+    except (OSError, ValueError) as exc:
         warn(f"no package counter: `make show-info` failed ({type(exc).__name__})")
         return None
-    pending = {name for name, p in packages.items() if needs_build(t, p)}
-    done = sorted(set(packages) - pending)
-    info(f"{len(packages)} packages: {len(pending)} to build, {len(done)} already done"
-         + (f" ({', '.join(done)})" if 0 < len(done) <= 5 else ""))
-    return PackageCounter(set(packages), pending)
+    return make_counter(t, packages)
 
 
 def run_counted(cmd: list[str], cwd: Path, env: dict | None, counter: PackageCounter) -> int:
@@ -527,6 +543,46 @@ def cmd_build(s: Session, a: argparse.Namespace) -> int:
     return 1 if any(rc for _t, rc, _s in results) else 0
 
 
+def cmd_host(s: Session, a: argparse.Namespace) -> int:
+    """Build every host package of the selected trees, and what those depend on."""
+    banner("Building Batocera host packages")
+    archs = pick_archs(a, "Build host packages for")
+    if not archs:
+        fail("Nothing selected - pass --rpi and/or --x86 (or --all).", 2)
+    targets = [t for t in TARGETS if t.arch in archs]
+
+    if not a.no_sync:
+        s.sync_repo()
+    s.configure(targets)
+
+    failed: list[str] = []
+    for t in targets:
+        banner(f"Building host packages - {t.name}")
+        step(f"Listing host packages for {t.label()}")
+        try:
+            packages = show_info(t)
+        except (OSError, ValueError) as exc:
+            warn(f"`make show-info` failed in {t.path} ({type(exc).__name__})")
+            failed.append(t.name)
+            continue
+        hosts = sorted(name for name, p in packages.items() if p.get("type") == "host")
+        if not hosts:  # a bare `make` would build the whole image
+            warn("no host packages found - skipped")
+            continue
+        counter = make_counter(t, packages, hosts)
+        env = {**os.environ, "CONFIG_SHELL": "/bin/bash"}
+        with background(t.bg):
+            rc = s.run(brmake_command(*hosts), cwd=t.path, env=env, counter=counter)
+        if rc:
+            failed.append(t.name)
+    print()
+    if failed:
+        print(red(f"✘ Failed: {', '.join(failed)}"))
+        return 1
+    print(f"{green('✔')} " + ("Dry run finished." if s.dry_run else "All host packages built."))
+    return 0
+
+
 def cmd_clean(s: Session, a: argparse.Namespace) -> int:
     kind = a.what
     deep = a.deep
@@ -724,6 +780,7 @@ MENU = (
     ("Build images", ["build", "image"]),
     ("Build subsystems", ["build", "sub"]),
     ("Build subsystems + images", ["build", "all"]),
+    ("Build all host packages only", ["host"]),
     ("Complete Clean subsystems", ["clean", "sub", "--deep"]),
     ("Complete Clean images", ["clean", "image", "--deep"]),
     ("Clean subsystems (remove .stamp_installed)", ["clean", "sub"]),
@@ -792,6 +849,11 @@ def build_parser() -> argparse.ArgumentParser:
                    help="continue with other targets if one fails (default); "
                         "--no-keep-going stops at the first failure")
     b.set_defaults(func=cmd_build)
+
+    h = sp.add_parser("host", help="build all host packages only")
+    add_common(h, sub=True)
+    add_targets(h)
+    h.set_defaults(func=cmd_host)
 
     c = sp.add_parser("clean", help="clean build directories")
     add_common(c, sub=True)
