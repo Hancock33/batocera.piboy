@@ -3,7 +3,6 @@ config BR2_PACKAGE_HURRICAN
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_LIBEPOXY
 	select BR2_PACKAGE_LIBMODPLUG
-	select BR2_PACKAGE_LIBOPENMPT
 	select BR2_PACKAGE_LIBPNG
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_SDL2_IMAGE
@@ -11,8 +10,8 @@ config BR2_PACKAGE_HURRICAN
 
 	help
 	  A fork of Hurrican, a freeware jump and shoot game created
-	  by Poke53280, with SDL2 enabled by default, support for
-	  libopenmpt and CRT simulation.
+	  by Poke53280, with SDL2 enabled by default and CRT
+	  simulation.
 
 	  https://github.com/drfiemost/Hurrican
 

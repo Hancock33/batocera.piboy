@@ -9,7 +9,7 @@ HURRICAN_SITE = https://github.com/HurricanGame/Hurrican.git
 HURRICAN_SITE_METHOD = git
 HURRICAN_GIT_SUBMODULES = YES
 HURRICAN_LICENSE = GPL-2.0
-HURRICAN_DEPENDENCIES = libepoxy libopenmpt sdl2 sdl2_image sdl2_mixer
+HURRICAN_DEPENDENCIES = libepoxy sdl2 sdl2_image sdl2_mixer
 HURRICAN_EMULATOR_INFO = hurrican.emulator.yml
 
 HURRICAN_SUPPORTS_IN_SOURCE_BUILD = NO
