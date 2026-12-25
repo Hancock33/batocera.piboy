@@ -8,7 +8,9 @@ NTFS_PLUS_VERSION = 1.0.0
 NTFS_PLUS_SITE = $(call github,ntfsprogs-plus,ntfsprogs-plus,$(NTFS_PLUS_VERSION))
 NTFS_PLUS_LICENSE = GPL-2.0+, LGPL-2.0+
 NTFS_PLUS_LICENSE_FILES = COPYING COPYING.LIB
-NTFS_PLUS_DEPENDENCIES = host-pkgconf
+# configure.ac always needs the m4 macro from libgcrypt
+NTFS_PLUS_DEPENDENCIES = libgcrypt
+NTFS_PLUS_DEPENDENCIES += host-pkgconf
 
 NTFS_PLUS_CONF_OPTS += --disable-ldconfig
 NTFS_PLUS_AUTORECONF = YES
@@ -20,7 +22,9 @@ endif
 ifeq ($(BR2_PACKAGE_NTFS_PLUS_ENCRYPTED),y)
 NTFS_PLUS_CONF_ENV += LIBGCRYPT_CONFIG=$(STAGING_DIR)/usr/bin/libgcrypt-config
 NTFS_PLUS_CONF_OPTS += --enable-crypto
-NTFS_PLUS_DEPENDENCIES += gnutls libgcrypt
+NTFS_PLUS_DEPENDENCIES += gnutls
+else
+NTFS_PLUS_CONF_OPTS += --disable-crypto
 endif
 
 $(eval $(autotools-package))
