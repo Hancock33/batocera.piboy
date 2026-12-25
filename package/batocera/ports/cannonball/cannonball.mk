@@ -6,7 +6,8 @@
 # Version: Commits on Jan 30, 2022
 CANNONBALL_VERSION = 27493ebf62be3498dff93ed6a45e8e2db819bae1
 CANNONBALL_SITE = $(call github,djyt,cannonball,$(CANNONBALL_VERSION))
-CANNONBALL_LICENSE = GPL-2.0
+CANNONBALL_LICENSE = Cannonball (non-commercial)
+CANNONBALL_LICENSE_FILES = docs/license.txt
 CANNONBALL_DEPENDENCIES = boost sdl2
 CANNONBALL_EMULATOR_INFO = cannonball.emulator.yml
 
