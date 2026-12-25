@@ -12,7 +12,7 @@ XENIA_EDGE_LICENSE = BSD-3-Clause
 XENIA_EDGE_LICENSE_FILES = LICENSE
 XENIA_EDGE_DEPENDENCIES += at-spi2-core cairo expat fontconfig gdk-pixbuf libcurl libgl
 XENIA_EDGE_DEPENDENCIES += libglib2 libgtk3 libpng libxcb libxkbcommon lz4 pango sdl3
-XENIA_EDGE_DEPENDENCIES += xlib_libSM xlib_libX11 zlib
+XENIA_EDGE_DEPENDENCIES += xenia-edge-patches xlib_libSM xlib_libX11 zlib
 XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
 XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
 
@@ -43,29 +43,19 @@ define XENIA_EDGE_EXTRACT_SLANG
 endef
 XENIA_EDGE_POST_EXTRACT_HOOKS += XENIA_EDGE_EXTRACT_SLANG
 
+# CMake builds the game patches in this folder into the binary
+define XENIA_EDGE_LINK_PATCHES
+	$(INSTALL) -d $(@D)/build/data_repos/game-patches
+	ln -sfn $(STAGING_DIR)/usr/share/xenia-edge/patches $(@D)/build/data_repos/game-patches/patches
+endef
+XENIA_EDGE_PRE_CONFIGURE_HOOKS += XENIA_EDGE_LINK_PATCHES
+
 XENIA_EDGE_CONF_OPTS += -DXE_BUILD_BRANCH=batocera
 XENIA_EDGE_CONF_OPTS += -DXE_BUILD_COMMIT=$(XENIA_EDGE_VERSION)
 
 define XENIA_EDGE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/bin/Linux/xenia_edge $(TARGET_DIR)/usr/bin/xenia-edge/xenia_edge
 endef
-
-define XENIA_EDGE_POST_PROCESS
-	# get the latest patches
-	rm -rf $(TARGET_DIR)/usr/bin/xenia-edge/patches && $(INSTALL) -d $(TARGET_DIR)/usr/bin/xenia-edge/patches
-	rm -rf $(@D)/temp && $(INSTALL) -d $(@D)/temp
-	( cd $(@D)/temp && git init && \
-		git remote add origin https://github.com/xenia-canary/game-patches.git && \
-		git config core.sparsecheckout true && \
-		echo "patches/*.toml" >> .git/info/sparse-checkout && \
-		git pull --depth=1 origin main && \
-		mv -f patches/*.toml $(TARGET_DIR)/usr/bin/xenia-edge/patches \
-	)
-
-	# Clean up the temporary directory
-	rm -rf $(@D)/temp
-endef
-XENIA_EDGE_POST_INSTALL_TARGET_HOOKS += XENIA_EDGE_POST_PROCESS
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

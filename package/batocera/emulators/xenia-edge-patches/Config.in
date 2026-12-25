@@ -1,0 +1,7 @@
+config BR2_PACKAGE_XENIA_EDGE_PATCHES
+	bool "xenia-edge-patches"
+
+	help
+	  Game patches for Xenia Edge.
+
+	  https://github.com/xenia-canary/game-patches
