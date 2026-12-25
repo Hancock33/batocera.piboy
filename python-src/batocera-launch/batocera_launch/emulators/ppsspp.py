@@ -292,11 +292,13 @@ class PPSSPP(Emulator):
         # VSync
         ini_config.set('Graphics', 'VerticalSync', str(self.config.get_bool('vsync', False)))
 
-        # Frame skipping
-        ini_config.set('Graphics', 'FrameSkip', self.config.get_str('frameskip', '0'))
-
-        # Auto frameskip
-        ini_config.set('Graphics', 'AutoFrameSkip', str(self.config.get_bool('autoframeskip', False)))
+        # Frame skipping. Auto only skips when FrameSkip is on, which is then the most frames skipped in a row
+        auto_frameskip = self.config.get_bool('autoframeskip', False)
+        frameskip = self.config.get_str('frameskip', '0')
+        if auto_frameskip and frameskip == '0':
+            frameskip = '1'
+        ini_config.set('Graphics', 'FrameSkip', frameskip)
+        ini_config.set('Graphics', 'AutoFrameSkip', str(auto_frameskip))
 
         # Skip Buffer Effects
         ini_config.set('Graphics', 'SkipBufferEffects', str(self.config.get_bool('skip_buffer_effects', False)))
