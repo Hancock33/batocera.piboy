@@ -3,10 +3,14 @@
 # firmware-radxa-rkwifibt
 #
 ################################################################################
-# Version: Commits on Nov 11, 2022
-FIRMWARE_RADXA_RKWIFIBT_VERSION = e7a4fc70448ca2f66b3df50cabe527916b42bdad
+# Version: Commits on Mar 10, 2022
+FIRMWARE_RADXA_RKWIFIBT_VERSION = 421b7dd8f3c67f66910710838a0be03f3575a3c9
 FIRMWARE_RADXA_RKWIFIBT_SITE = $(call github,JeffyCN,mirrors,$(FIRMWARE_RADXA_RKWIFIBT_VERSION))
 FIRMWARE_RADXA_RKWIFIBT_LICENSE = PROPRIETARY
+FIRMWARE_RADXA_RKWIFIBT_LICENSE_FILES = LICENSE
+
+# Keep this commit of the rkwifibt branch, the default branch is a kernel tree
+# and later rkwifibt commits no longer have realtek/rtk_hciattach
 
 # - rtl8821cs firmware is installed -- these were provided as part of the Indiedroid Nova BSP
 # - rtk_hciattach is patched to be compatible with the above firmware and then built and installed.
@@ -35,8 +39,7 @@ define FIRMWARE_RADXA_RKWIFIBT_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/brcm
 	$(INSTALL) -D -m 0644 $(@D)/firmware/broadcom/AP6275P/bt/BCM4362A2.hcd $(TARGET_DIR)/lib/firmware/brcm
 	# symlinks for compatibility
-	ln -sf /lib/firmware/ap6275p/nvram_ap6275p.txt \
-	    $(TARGET_DIR)/lib/firmware/ap6275p/nvram_AP6275P.txt
+	ln -sf nvram_AP6275P.txt $(TARGET_DIR)/lib/firmware/ap6275p/nvram_ap6275p.txt
 	ln -sf /lib/firmware/brcm/BCM4362A2.hcd \
 	    $(TARGET_DIR)/lib/firmware/ap6275p/BCM4362A2.hcd
 endef

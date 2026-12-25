@@ -24,7 +24,7 @@ start() {
 
                 # Run the userspace driver
                 echo "Starting userspace driver on $tty."
-                BT_TTY_DEV="$tty" nohup /usr/bin/bt_load_rtk_firmware 2>&1 > "$log" &
+                BT_TTY_DEV="$tty" nohup /usr/bin/bt_load_rtk_firmware > "$log" 2>&1 &
                 echo "Check $log for more information."
                 exit 0
             fi
