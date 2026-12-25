@@ -8,7 +8,8 @@ UZDOOM_VERSION = eb6efb273a8ea319cec77fd4a741ccb9d7606113
 UZDOOM_SITE = https://github.com/UZDoom/UZDoom.git
 UZDOOM_SITE_METHOD = git
 UZDOOM_LICENSE = GPL-3.0
-UZDOOM_DEPENDENCIES = bzip2 fluidsynth libgles libvpx openal sdl2 webp zmusic
+UZDOOM_DEPENDENCIES = alsa-lib bzip2 libgles libpng libsndfile libvpx mpg123 openal
+UZDOOM_DEPENDENCIES += sdl2 zlib
 UZDOOM_DEPENDENCIES += host-uzdoom
 
 UZDOOM_SUPPORTS_IN_SOURCE_BUILD = NO
