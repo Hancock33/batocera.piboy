@@ -27,8 +27,6 @@ define STUNTCAR_INSTALL_TARGET_CMDS
 	# install media
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/stuntcar
 	cp -a  $(STUNTCAR_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/stuntcar/
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(STUNTCAR_PKGDIR)/stuntcar.keys
 endef
 
 $(eval $(cmake-package))
