@@ -11,7 +11,7 @@ VITA3K_GIT_SUBMODULES = YES
 VITA3K_LICENSE = GPL-3.0
 VITA3K_DEPENDENCIES += boost libcurl openssl python-ruamel-yaml qt6base qt6multimedia qt6svg qt6tools
 VITA3K_DEPENDENCIES += sdl3 xlib_libX11 zlib
-VITA3K_DEPENDENCIES += host-clang host-ninja
+VITA3K_DEPENDENCIES += host-ninja
 VITA3K_EMULATOR_INFO = vita3k.emulator.yml
 
 VITA3K_EXTRACT_DEPENDENCIES = host-libcurl
