@@ -3799,8 +3799,7 @@ rott:
                         You should include DARKWAR.WAD, DARKWAR.RTL, DARKWAR.RTC & REMOTE1.RTS as a minimum.
                         File names can be upper or lower case.
                         Then create the file `Rise of the Triad.game`. This will enable EmulationStation to launch the game.
-                        You do not need to enable the joystick or gamepad as compatibility doesn't work well yet.
-                        We have mapped the controller to keyboard events as a result.
+                        The buttons can be changed in the game, under "Customize Gamepad".
                         For more info: https://wiki.batocera.org/systems:taradino
   comment_fr:           |
                         Trouvez la documentation ici: https://wiki.batocera.org/systems:taradino
