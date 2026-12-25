@@ -20,7 +20,7 @@
 
 log="/userdata/system/logs/steam.log"
 steam_file="/userdata/roms/steam/Steam.steam"
-steam_png="/userdata/roms/flatpak/images/Valve Corporation.png"
+steam_png="/userdata/roms/flatpak/images/Steam.png"
 
 # Array to catch blacklisted apps in lowercase, regex according to https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#index-_005b_005b
 blacklisted_apps=("runtime" "proton" "redistributables" "dedicated" "workshop"
@@ -49,14 +49,19 @@ es_add_game_end() {
   return 0
 }
 
+# Escape the characters that XML reserves
+xml_escape() {
+  sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' <<< "$1"
+}
+
 # Add Game (Working Part)
 es_add_game() {
   # GAME_BASENAME=$1, GAME_NAME=$2, GAME_IMAGE=$3
   touch /tmp/batocera-steam-update.tmp || return 1
   cat >> /tmp/batocera-steam-update.tmp <<-_EOF_
 		<game>
-		  <path>./${1}</path>
-		  <name>${2}</name>
+		  <path>./$(xml_escape "${1}")</path>
+		  <name>$(xml_escape "${2}")</name>
 		  <desc></desc>
 		  <rating></rating>
 		  <releasedate></releasedate>
@@ -64,7 +69,7 @@ es_add_game() {
 		  <publisher></publisher>
 		  <genre></genre>
 		  <players></players>
-		  <image>${3}</image>
+		  <image>$(xml_escape "${3}")</image>
 		  <manual></manual>
 		  <video></video>
 		</game>
@@ -141,14 +146,14 @@ es_add_game_worker(){
 #          MAIN                #
 ################################
 
-# Create Steam Main application
-create_steam_app || exit 1
-
 # Start the game list
 es_add_game_begin || exit 1
 
+# Create Steam Main application
+create_steam_app || exit 1
+
 # Create Single entry for each desktop file
-readarray -t desktop_files < <(find "${steam_search_dirs[@]}" -name *.desktop 2>/dev/null)
+readarray -t desktop_files < <(find "${steam_search_dirs[@]}" -name "*.desktop" 2>/dev/null)
 es_add_game_worker "${desktop_files[@]}" || exit 1
 
 # End the game list
