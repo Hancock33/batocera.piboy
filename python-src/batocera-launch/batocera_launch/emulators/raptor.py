@@ -6,8 +6,9 @@ from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import HOME
+from batocera_common.paths import HOME, ROMS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
+from batocera_launch.fs.move import move_files
 
 # SDL_GetPrefPath("", "Raptor"), the only place the game looks for its settings
 _CONFIG_DIR: Final = HOME / '.local' / 'share' / 'Raptor'
@@ -52,6 +53,8 @@ class Raptor(Emulator):
 
     async def configure(self) -> Command:
         self._write_config()
+        # the pilots used to be saved beside the game data
+        move_files(ROMS / 'ports' / 'raptor', SAVES / 'raptor', 'CHAR*.FIL')
 
         return Command(
             ['raptor'],
