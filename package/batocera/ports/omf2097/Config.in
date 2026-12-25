@@ -14,7 +14,7 @@ config BR2_PACKAGE_OMF2097
 	help
 	  One Must Fall 2097 Remake
 
-	  www.openomf.org
+	  https://github.com/omf2097/openomf
 
 comment "omf2097 needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

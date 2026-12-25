@@ -25,5 +25,7 @@ config BR2_PACKAGE_DMD_SIMULATOR
 	  dmd-simulator is a daemon that simulates a real dmd
 	  on a web server
 
+	  https://github.com/batocera-linux/dmd-simulator
+
 config BR2_PACKAGE_DMD_SIMULATOR_DMD_PLAY_BIN
 	bool "dmd-simulator-dmd-play-bin"

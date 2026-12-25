@@ -4,9 +4,7 @@
 #
 ################################################################################
 
-BATOCERA_LAUNCH_GAELCO_SETUP_TYPE=hatch
-BATOCERA_LAUNCH_GAELCO_DEPENDENCIES = \
-	python-batocera-common \
-	batocera-launch
+BATOCERA_LAUNCH_GAELCO_SETUP_TYPE = hatch
+BATOCERA_LAUNCH_GAELCO_DEPENDENCIES += batocera-launch python-batocera-common
 
 $(eval $(local-python-package))

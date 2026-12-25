@@ -4,5 +4,4 @@ config BR2_PACKAGE_LIBPINMAME
 	help
 	  PinMAME - Pinball Multiple Arcade Machine Emulator.
 
-	  www.vpforums.org
 	  https://github.com/vpinball/pinmame

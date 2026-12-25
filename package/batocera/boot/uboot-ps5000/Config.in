@@ -4,3 +4,5 @@ config BR2_PACKAGE_UBOOT_PS5000
 
 	help
 	  uboot files for PS5000
+
+	  https://github.com/rk3128-cfw/caesar-u-boot

@@ -3,3 +3,5 @@ config BR2_PACKAGE_UBOOT_ODROID_XU4
 
 	help
 	  uboot files for odroid xu4
+
+	  https://github.com/hardkernel/u-boot
