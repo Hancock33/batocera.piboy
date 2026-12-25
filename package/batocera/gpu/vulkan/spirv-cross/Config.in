@@ -11,6 +11,6 @@ config BR2_PACKAGE_SPIRV_CROSS
 
 	  https://github.com/KhronosGroup/SPIRV-Cross
 
-comment "spirv-tools needs a toolchain w/ C++, dynamic library, gcc >= 8"
+comment "spirv-cross needs a toolchain w/ C++, dynamic library, gcc >= 8"
 	depends on !BR2_INSTALL_LIBSTDCPP || BR2_STATIC_LIBS || \
 	  !BR2_TOOLCHAIN_GCC_AT_LEAST_8
