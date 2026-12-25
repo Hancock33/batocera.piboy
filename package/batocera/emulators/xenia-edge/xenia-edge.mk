@@ -13,7 +13,7 @@ XENIA_EDGE_LICENSE_FILES = LICENSE
 XENIA_EDGE_DEPENDENCIES += at-spi2-core cairo expat fontconfig gdk-pixbuf libcurl libgl
 XENIA_EDGE_DEPENDENCIES += libglib2 libgtk3 libpng libxcb libxkbcommon lz4 pango
 XENIA_EDGE_DEPENDENCIES += sdl2-gamecontrollerdb sdl3 x360db xenia-edge-patches
-XENIA_EDGE_DEPENDENCIES += xlib_libSM xlib_libX11 zlib
+XENIA_EDGE_DEPENDENCIES += xenia-edge-xstorage xlib_libSM xlib_libX11 zlib
 XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
 XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
 
@@ -53,6 +53,7 @@ define XENIA_EDGE_ADD_DATA
 	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/sdlcontrollerdb/gamecontrollerdb.txt $(XENIA_EDGE_DATA_DIR)/SDL_GameControllerDB/gamecontrollerdb.txt
 	$(INSTALL) -D -m 0644 $(@D)/assets/game-compatibility/master.json $(XENIA_EDGE_DATA_DIR)/game-compatibility/master.json
 	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/x360db/games.json $(XENIA_EDGE_DATA_DIR)/x360db/games.json
+	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/xenia-edge/xstorage.json $(XENIA_EDGE_DATA_DIR)/xstorage/xstorage.json
 endef
 XENIA_EDGE_PRE_CONFIGURE_HOOKS += XENIA_EDGE_ADD_DATA
 
