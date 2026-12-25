@@ -39,9 +39,9 @@ define SUPERTUX2_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
 	touch $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2/SuperTux2.game
 	cp -a $(SUPERTUX2_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/supertux2
-	# install game data, first removing the link to the roms folder that older builds made
+	# the game data is about 313 MB, so it is read from the roms folder instead
 	rm -rf $(TARGET_DIR)/usr/share/supertux2
-	cp -a $(@D)/data $(TARGET_DIR)/usr/share/supertux2
+	ln -sf /userdata/roms/ports/supertux2 $(TARGET_DIR)/usr/share/supertux2
 	# copy binaries
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/supertux2 $(TARGET_DIR)/usr/bin/supertux2
 endef
