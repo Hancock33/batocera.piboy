@@ -38,7 +38,7 @@ PPSSPP_TARGET_BINARY = PPSSPPSDL
 # make sure to select glvnd and depends on glew / glu because of X11 desktop GL
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_ANY),y)
 PPSSPP_CONF_OPTS += -DOpenGL_GL_PREFERENCE=GLVND
-PPSSPP_DEPENDENCIES += libglew libglu
+PPSSPP_DEPENDENCIES += libgl libglew libglu
 endif
 
 # enable vulkan if we are building with it

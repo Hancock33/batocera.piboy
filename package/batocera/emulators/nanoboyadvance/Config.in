@@ -1,9 +1,13 @@
 config BR2_PACKAGE_NANOBOYADVANCE
 	bool "nanoboyadvance"
 	depends on BR2_PACKAGE_HAS_LIBGL
+	select BR2_PACKAGE_BZIP2
+	select BR2_PACKAGE_FMT
 	select BR2_PACKAGE_QT6BASE
 	select BR2_PACKAGE_QT6WAYLAND if BR2_PACKAGE_BATOCERA_WAYLAND
 	select BR2_PACKAGE_SDL2
+	select BR2_PACKAGE_XZ
+	select BR2_PACKAGE_ZLIB
 
 	help
 	  NanoBoyAdvance - Accurate Game Boy Advance emulator.

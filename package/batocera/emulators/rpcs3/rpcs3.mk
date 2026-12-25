@@ -55,6 +55,14 @@ else
 RPCS3_CONF_OPTS += -DUSE_VULKAN=OFF
 endif
 
+ifeq ($(BR2_PACKAGE_HAS_LIBEGL),y)
+RPCS3_DEPENDENCIES += libegl
+endif
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+RPCS3_DEPENDENCIES += libgl
+endif
+
 ifeq ($(BR2_PACKAGE_XORG7),y)
 RPCS3_DEPENDENCIES += libxkbcommon xlib_libX11
 endif

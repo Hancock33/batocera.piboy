@@ -10,7 +10,7 @@ ETLEGACY_SITE_METHOD = git
 ETLEGACY_GIT_SUBMODULES = YES
 ETLEGACY_LICENSE = GPL-3.0
 ETLEGACY_LICENSE_FILES = COPYING.txt
-ETLEGACY_DEPENDENCIES += freetype jpeg libcurl libglew libglu libogg libpng libtheora
+ETLEGACY_DEPENDENCIES += freetype jpeg libcurl libgl libglew libglu libogg libpng libtheora
 ETLEGACY_DEPENDENCIES += libvorbis openal openssl sdl2 sqlite xlib_libX11 zlib
 ETLEGACY_EMULATOR_INFO = etlegacy.emulator.yml
 

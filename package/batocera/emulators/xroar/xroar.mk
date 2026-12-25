@@ -25,6 +25,10 @@ XROAR_CONF_OPTS += --without-oss
 XROAR_CONF_OPTS += --without-pulse
 XROAR_CONF_OPTS += --without-sdl3
 
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+XROAR_DEPENDENCIES += libgl
+endif
+
 ifeq ($(BR2_PACKAGE_XORG7),y)
 XROAR_DEPENDENCIES += xlib_libX11 xlib_libXext
 XROAR_CONF_OPTS += --with-x

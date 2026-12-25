@@ -9,8 +9,8 @@ XASH3D_FWGS_SITE = https://github.com/FWGS/xash3d-fwgs.git
 XASH3D_FWGS_SITE_METHOD = git
 XASH3D_FWGS_GIT_SUBMODULES = YES
 XASH3D_FWGS_LICENSE = GPL-3.0+
-XASH3D_FWGS_DEPENDENCIES += bzip2 fontconfig freetype hlsdk-xash3d libogg libvorbis mpg123
-XASH3D_FWGS_DEPENDENCIES += opus opusfile sdl2 sdl2_image sdl2_mixer sdl2_ttf zlib
+XASH3D_FWGS_DEPENDENCIES += bzip2 freetype hlsdk-xash3d libogg libvorbis mpg123
+XASH3D_FWGS_DEPENDENCIES += opus opusfile sdl2 zlib
 XASH3D_FWGS_DEPENDENCIES += host-pkgconf
 XASH3D_FWGS_EMULATOR_INFO = xash3d_fwgs.emulator.yml
 

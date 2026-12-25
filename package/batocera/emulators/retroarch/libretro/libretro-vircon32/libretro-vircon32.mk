@@ -20,6 +20,10 @@ else
 LIBRETRO_VIRCON32_CONF_OPTS += -DENABLE_OPENGLES2=ON
 endif
 
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+LIBRETRO_VIRCON32_DEPENDENCIES += libgl
+endif
+
 define LIBRETRO_VIRCON32_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/buildroot-build/vircon32_libretro.so	$(TARGET_DIR)/usr/lib/libretro/vircon32_libretro.so
 	$(INSTALL) -D $(@D)/Assets/StandardBios.v32					$(TARGET_DIR)/usr/share/batocera/datainit/bios

@@ -8,7 +8,7 @@ DXX_REBIRTH_VERSION = 5bdea2b5a41e71a9e5315ed559f1b2021e1c0a98
 DXX_REBIRTH_SITE = $(call github,dxx-rebirth,dxx-rebirth,$(DXX_REBIRTH_VERSION))
 DXX_REBIRTH_LICENSE = GPL-3.0
 DXX_REBIRTH_LICENSE_FILES = COPYING.txt
-DXX_REBIRTH_DEPENDENCIES = libglu libpng physfs sdl2 sdl2_image sdl2_mixer
+DXX_REBIRTH_DEPENDENCIES = libgl libglu libpng physfs sdl2 sdl2_image sdl2_mixer
 DXX_REBIRTH_DEPENDENCIES += host-pkgconf host-scons
 DXX_REBIRTH_EMULATOR_INFO = dxx-rebirth.emulator.yml
 

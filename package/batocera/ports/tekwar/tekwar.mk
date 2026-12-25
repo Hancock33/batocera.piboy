@@ -9,7 +9,7 @@ TEKWAR_SITE = https://github.com/jonof/jftekwar.git
 TEKWAR_SITE_METHOD = git
 TEKWAR_GIT_SUBMODULES = YES
 TEKWAR_LICENSE = GPL-3.0
-TEKWAR_DEPENDENCIES += sdl2
+TEKWAR_DEPENDENCIES += alsa-lib fluidsynth libvorbis sdl2
 TEKWAR_DEPENDENCIES += host-pkgconf
 TEKWAR_EMULATOR_INFO = etekwar.emulator.yml
 

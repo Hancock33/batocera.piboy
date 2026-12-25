@@ -20,6 +20,10 @@ DOSBOX_X_CONF_OPTS += --enable-sdl2
 DOSBOX_X_CONF_OPTS += --enable-unaligned_memory
 DOSBOX_X_CONF_OPTS += --with-sdl2-prefix="$(STAGING_DIR)/usr"
 
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+DOSBOX_X_DEPENDENCIES += libgl
+endif
+
 define DOSBOX_X_CONFIGURE_CONFIG
 	$(INSTALL) -D -m 0644 $(@D)/dosbox-x.reference.conf $(TARGET_DIR)/usr/share/batocera/datainit/system/configs/dosbox/dosboxx.conf
 endef

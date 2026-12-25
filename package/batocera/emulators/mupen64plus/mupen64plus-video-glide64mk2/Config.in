@@ -1,7 +1,6 @@
 config BR2_PACKAGE_MUPEN64PLUS_VIDEO_GLIDE64MK2
 	bool "mupen64plus-video-glide64mk2"
 	depends on BR2_INSTALL_LIBSTDCPP
-	select BR2_PACKAGE_ALSA_LIB
 	select BR2_PACKAGE_LIBPNG
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_ZLIB
@@ -12,5 +11,5 @@ config BR2_PACKAGE_MUPEN64PLUS_VIDEO_GLIDE64MK2
 
 	  https://github.com/mupen64plus/
 
-comment "MUPEN64PLUS_VIDEO_GLIDE64MK2 needs a toolchain w/ C++, ALSA and SDL2"
-	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_PACKAGE_SDL2 || !BR2_PACKAGE_ALSA_LIB
+comment "MUPEN64PLUS_VIDEO_GLIDE64MK2 needs a toolchain w/ C++ and SDL2"
+	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_PACKAGE_SDL2
