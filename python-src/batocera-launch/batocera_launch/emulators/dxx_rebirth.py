@@ -85,7 +85,7 @@ class DXXRebirth(Emulator):
             'AspectX': str(aspect_ratio.denominator),
             'AspectY': str(aspect_ratio.numerator),
             'WindowMode': '0',
-            'VSync': self.config.get_str('rebirth_vsync', '0'),
+            'VSync': self.config.get_str('rebirth_vsync', '1'),
             'TexFilt': self.config.get_str('rebirth_filtering', '0'),
             'TexAnisotropy': self.config.get_str('rebirth_anisotropy', '0'),
             'Multisample': self.config.get_str('rebirth_multisample', '0'),
