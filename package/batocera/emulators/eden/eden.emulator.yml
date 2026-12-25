@@ -47,7 +47,7 @@ custom_features:
     description: Choose which graphics API library to use.
     choices:
       OpenGL: 0
-      Vulkan: 1
+      Vulkan (Default): 1
   eden_anisotropy:
     submenu: RENDERING
     prompt: ANISOTROPIC FILTERING

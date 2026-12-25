@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Final
 from batocera_common.configparser import CaseSensitiveRawConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CACHE, CONFIGS, SAVES
+from batocera_common.vulkan import get_vulkan_info
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
@@ -17,6 +18,8 @@ _ROMS: Final = Path('/userdata/roms/switch')
 _DATA: Final = CONFIGS / 'eden'
 _SAVES: Final = SAVES / 'switch'
 
+_BACKEND_OPENGL: Final = '0'
+_BACKEND_VULKAN: Final = '1'
 _BUTTONMAPPING: Final[dict[str, str]] = {
     'button_a': 'a',
     'button_b': 'b',
@@ -150,7 +153,7 @@ class Eden(Emulator):
         for directory in (_ROMS, _ROMS / 'dlc', _ROMS / 'update'):
             directory.mkdir(parents=True, exist_ok=True)
 
-        self._write_config(self.config_dir / 'qt-config.ini')
+        await self._write_config(self.config_dir / 'qt-config.ini')
 
         return Command(
             [_EDEN_BIN, '-f', '-g', self.rom],
@@ -163,7 +166,7 @@ class Eden(Emulator):
             },
         )
 
-    def _write_config(self, config_file: Path, /) -> None:
+    async def _write_config(self, config_file: Path, /) -> None:
         cfg = CaseSensitiveRawConfigParser()
         if config_file.exists():
             cfg.read(config_file)
@@ -211,10 +214,14 @@ class Eden(Emulator):
         _set(cfg, 'Cpu', 'cpu_accuracy', self.config.get_str('eden_cpuaccuracy', '0'))
 
         # Renderer
+        backend = self.config.get_str('eden_backend', _BACKEND_VULKAN) or _BACKEND_VULKAN
+        if backend == _BACKEND_VULKAN and not await get_vulkan_info():
+            # no Vulkan driver on this machine
+            backend = _BACKEND_OPENGL
+        _set(cfg, 'Renderer', 'backend', backend)
         # vulkan_device is left alone: Eden sorts the devices itself, discrete GPUs first,
         # so its index 0 is not vulkaninfo's GPU0.
         for key, option, default in (
-            ('backend', 'eden_backend', '0'),
             ('nvdec_emulation', 'eden_nvdec_emu', '2'),
             ('use_vsync', 'eden_vsync', '1'),
             ('max_anisotropy', 'eden_anisotropy', '0'),
