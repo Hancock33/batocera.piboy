@@ -45,10 +45,13 @@ _VALID_MODS: Final = {
     'tr3',
     'tr3-la',
     'tr3-level',
+    'tr4',
+    'tr4-level',
 }
 
-_EXPANSION_MODS: Final[dict[str, str]] = {'.trx1': 'tr1-ub', '.trx2': 'tr2-gm', '.trx3': 'tr3-la'}
-_BASE_MODS: Final[dict[str, str]] = {'.trx1': 'tr1', '.trx2': 'tr2', '.trx3': 'tr3'}
+# TRX has no expansion pack for Tomb Raider IV
+_EXPANSION_MODS: Final[dict[str, str]] = {'.trx1': 'tr1-ub', '.trx2': 'tr2-gm', '.trx3': 'tr3-la', '.trx4': 'tr4'}
+_BASE_MODS: Final[dict[str, str]] = {'.trx1': 'tr1', '.trx2': 'tr2', '.trx3': 'tr3', '.trx4': 'tr4'}
 
 
 def _copy_item(item: Path, dest: Path, /) -> None:
@@ -112,7 +115,7 @@ class TRX(Emulator):
         if trx_bin.exists():
             trx_bin.chmod(0o755)
 
-        # Each engine (TR1/TR2/TR3) keeps its own settings file, named TR<N>X.json5
+        # Each engine (TR1 to TR4) keeps its own settings file, named TR<N>X.json5
         await self._write_config(rom_dir / 'cfg' / f'TR{_engine_version(self.mod)}X.json5')
 
         return Command([trx_bin, '--mod', self.mod], {'SDL_JOYSTICK_HIDAPI': '0'})

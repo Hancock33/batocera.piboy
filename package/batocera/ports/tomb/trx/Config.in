@@ -10,7 +10,7 @@ config BR2_PACKAGE_TRX
 	select BR2_PACKAGE_ZLIB
 
 	help
-	  Open source re-implementation of Tomb Raider 1/2
+	  Open source re-implementation of Tomb Raider 1 to 4
 	  along with additional enhancements and bugfixes.
 
 	  https://github.com/LostArtefacts/TRX

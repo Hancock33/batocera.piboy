@@ -4005,12 +4005,13 @@ traider:
   group:                ports
   path:                 /userdata/roms/ports/traider
   comment_en:           |
-                        TRX (PC and Snapdragon boards): put your original game files in games/tr1, games/tr2 or games/tr3 inside this folder.
+                        TRX (PC and Snapdragon boards): put your original game files in games/tr1, games/tr2, games/tr3 or games/tr4 inside this folder.
+                        With TRX, level files go in a levels folder and keep audio, music and fmv as they are, i.e. games/tr4/levels and games/tr4/audio.
                         Do not leave a data folder directly in this folder.
                         OpenLara (Raspberry Pi): put the original folders, such as DATA, directly beside the launcher file.
                         The .exe & .dll files are not needed.
                         Then create an empty launcher file, i.e. Tomb Raider.croft
-                        With TRX the extension chooses the game: .croft or .trx1 for Tomb Raider, .trx2 for Tomb Raider II, .trx3 for Tomb Raider III.
+                        With TRX the extension chooses the game: .croft or .trx1 for Tomb Raider, .trx2 for Tomb Raider II, .trx3 for Tomb Raider III, .trx4 for Tomb Raider IV (support is still early).
                         This will allow EmulationStation (ES) to launch the game.
 
 twentyfourtyeight:

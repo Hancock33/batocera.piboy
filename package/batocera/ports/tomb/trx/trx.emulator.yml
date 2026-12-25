@@ -24,5 +24,6 @@ file_extensions:
   - trx1
   - trx2
   - trx3
+  - trx4
 systems:
   - traider
