@@ -48,7 +48,8 @@ class F2bgl(Emulator):
             args.append('--subtitles')
         if language := self.config.get('f2b_lang'):
             args.extend([f'--language={language}', f'--voice={language}'])
-        if level := self.config.get('f2b_level'):
-            args.append(f'--level={level}')
+        if level := self.config.get_int('f2b_level'):
+            # the game counts from zero
+            args.append(f'--level={level - 1}')
 
         return Command(args)
