@@ -3,8 +3,8 @@
 # libretro-nuance
 #
 ################################################################################
-# Version: Commits on Dec 23, 2026
-LIBRETRO_NUANCE_VERSION = 26e2a46c239f1a18c42e9dac7112c81c573d726c
+# Version: Commits on Dec 25, 2026
+LIBRETRO_NUANCE_VERSION = b9d621112246328fb30acee166e61d1227c89869
 LIBRETRO_NUANCE_SITE = https://github.com/andkrau/NuanceResurrection.git
 LIBRETRO_NUANCE_SITE_METHOD = git
 LIBRETRO_NUANCE_GIT_SUBMODULES = YES
