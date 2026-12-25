@@ -9,6 +9,7 @@ AMIBERRY_SITE = $(call github,BlitterStudio,amiberry,$(AMIBERRY_VERSION))
 AMIBERRY_LICENSE = GPL-3.0
 AMIBERRY_DEPENDENCIES += enet flac json-for-modern-cpp libcurl libmpeg2 libpcap libpng
 AMIBERRY_DEPENDENCIES += libportmidi libserialport mpg123 sdl3 sdl3_image zlib zstd
+AMIBERRY_DEPENDENCIES += host-pkgconf
 AMIBERRY_EMULATOR_INFO = amiberry.emulator.yml
 
 AMIBERRY_SUPPORTS_IN_SOURCE_BUILD = NO
