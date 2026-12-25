@@ -7,7 +7,6 @@ from batocera_common.paths import ROMS
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
-    from collections.abc import Collection
     from pathlib import Path
 
 _ROM_DIR: Final = ROMS / 'ports' / 'awgl'
@@ -15,19 +14,15 @@ _ROM_DIR: Final = ROMS / 'ports' / 'awgl'
 # Game versions, detected from the rom name; each one has its own data directory.
 _VERSIONS: Final = ('15th', '20th', '3DO', 'Amiga', 'Atari', 'DOS', 'Win31')
 
-_RENDERERS: Final = ('original', 'software', 'gl')
-_AUDIO_MODES: Final = ('original', 'remastered')
 _LANGUAGES: Final = ('us', 'fr', 'de', 'es', 'it')
-_DIFFICULTIES: Final = ('easy', 'normal', 'hard')
+_ENGINE_OPTIONS: Final[dict[str, tuple[str, ...]]] = {
+    'render': ('original', 'software', 'gl'),
+    'audio': ('original', 'remastered'),
+    'difficulty': ('easy', 'normal', 'hard'),
+}
 # The engine looks for these in its working directory.
 _MT32_ROMS: Final = ('CM32L_CONTROL.ROM', 'CM32L_PCM.ROM')
 _FULLSCREEN_FLAGS: Final[dict[str, str]] = {'stretched': '--fullscreen', 'wide': '--fullscreen-ar'}
-
-
-def _choice(value: str | None, options: Collection[str], /) -> str:
-    if value is not None and value in options:
-        return value
-    return next(iter(options))
 
 
 @cached_dataclass
@@ -60,15 +55,16 @@ class Awgl(Emulator):
                 if version == 'DOS' and all((_ROM_DIR / name).is_file() for name in _MT32_ROMS):
                     args.append('--mt32')
 
-        args.extend(
-            (
-                f'--render={_choice(self.config.get_str("awgl_render"), _RENDERERS)}',
-                _FULLSCREEN_FLAGS.get(self.config.get_str('awgl_fullscreen') or '', '--fullscreen'),
-                f'--audio={_choice(self.config.get_str("awgl_audio"), _AUDIO_MODES)}',
-                f'--language={_choice(self.config.get_str("awgl_language"), _LANGUAGES)}',
-                f'--difficulty={_choice(self.config.get_str("awgl_difficulty"), _DIFFICULTIES)}',
-            )
-        )
+        args.append(_FULLSCREEN_FLAGS.get(self.config.get_str('awgl_fullscreen') or '', '--fullscreen'))
+
+        # the engine defaults to French
+        language = self.config.get_str('awgl_language')
+        args.append(f'--language={language if language in _LANGUAGES else "us"}')
+
+        # left alone, the engine picks the renderer that suits the version, remastered sound and normal difficulty
+        for option, choices in _ENGINE_OPTIONS.items():
+            if (value := self.config.get_str(f'awgl_{option}')) in choices:
+                args.append(f'--{option}={value}')
 
         # EGA screen mode for DOS
         if self.config.get_str('awgl_egados') == 'enabled':
