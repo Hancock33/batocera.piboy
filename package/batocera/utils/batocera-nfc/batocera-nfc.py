@@ -65,7 +65,7 @@ def on_connect(tag):
     if NFC_WRITE_TAG_PATH.exists() and (time.time() - NFC_WRITE_TAG_PATH.stat().st_mtime) < NFC_WRITE_TIME: # ignore the tag if it has more than Xs
         gwrite = True
         if not tag.ndef.is_writeable:
-            print("write only tag.")
+            print("read only tag.")
             return True
         record = ndef.TextRecord(NFC_WRITE_TAG_PATH.read_text(), "en")
         tag.ndef.records = [record]
