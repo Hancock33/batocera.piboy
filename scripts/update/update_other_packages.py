@@ -57,7 +57,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import update_libretro_cores as gitpkg  # noqa: E402
 
-UA = "Mozilla/5.0 (X11; Linux x86_64) batocera-update-other-packages"
+# No "Mozilla": gitlab.nura.eco answers browser-like agents with a bot check page.
+UA = "batocera-update-other-packages/1.0"
 
 # Packages built from release tarballs published in a directory listing.
 TARBALL = {
