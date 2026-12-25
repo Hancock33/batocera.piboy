@@ -3,8 +3,8 @@
 # xbased
 #
 ################################################################################
-# Version: Commits on Dec 23, 2026
-XBASED_VERSION = v1.4.7
+# Version: Commits on Dec 25, 2026
+XBASED_VERSION = v1.4.8
 XBASED_SITE = $(call github,crazyriddler,xbased,$(XBASED_VERSION))
 XBASED_LICENSE = GPL-3.0+
 XBASED_LICENSE_FILES = COPYING LICENSE
