@@ -22,11 +22,11 @@ platform_subtype and platform_version a downstream kernel has in
 /sys/devices/soc0. Build the tree's socinfo that way from the SMEM socinfo
 mainline shows in debugfs, instead of linking mainline's soc0.
 ---
- msm-firmware-loader.sh | 236 ++++++++++++++++++++++++++++++++++-------
+ msm-firmware-loader.sh | 236 ++++++++++++++++++++++++++++++++++++++++---------
  1 file changed, 195 insertions(+), 41 deletions(-)
 
 diff --git a/msm-firmware-loader.sh b/msm-firmware-loader.sh
-index afb856a..e672d7e 100644
+index ca83571..07a474a 100644
 --- a/msm-firmware-loader.sh
 +++ b/msm-firmware-loader.sh
 @@ -105,6 +105,111 @@ link_path() {
@@ -247,8 +247,8 @@ index afb856a..e672d7e 100644
 +
  # Preparations:
  
- # This script is intended to run before udev. This means that writeable fs
-@@ -201,22 +394,6 @@ do
+ # This script is intended to run early in the boot process, however the
+@@ -202,22 +395,6 @@ do
  		mkdir -p "$BASEDIR/mnt/$PARTNAME"
  		mount -o ro,nodev,noexec,nosuid \
  			"/dev/$DEVNAME" "$BASEDIR/mnt/$PARTNAME"
@@ -271,7 +271,7 @@ index afb856a..e672d7e 100644
  	fi
  done
  
-@@ -262,29 +439,6 @@ do
+@@ -263,29 +440,6 @@ do
  	ln -s "$@" "$BASEDIR/blobs/" 2>/dev/null || :
  done
  

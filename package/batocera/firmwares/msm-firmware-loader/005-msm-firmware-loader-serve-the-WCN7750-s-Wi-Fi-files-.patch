@@ -12,14 +12,14 @@ Android also loads the unit's calibrated bdwlan.elf from persist, so
 mount persist read-only for it when the board has one, and fall back to
 the modem's copy.
 ---
- msm-firmware-loader.sh | 42 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+ msm-firmware-loader.sh | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
 diff --git a/msm-firmware-loader.sh b/msm-firmware-loader.sh
-index 01447f7..df0815f 100644
+index f55f3a6..95c9ae2 100644
 --- a/msm-firmware-loader.sh
 +++ b/msm-firmware-loader.sh
-@@ -393,12 +393,16 @@ then
+@@ -394,12 +394,16 @@ then
  fi
  
  # /dev/disk/by-partlabel symlinks don't exist yet, scan sysfs for names instead
@@ -36,7 +36,7 @@ index 01447f7..df0815f 100644
  	if [ -z "${FW_PARTITIONS##*"$PARTNAME"*}" ] && [ -n "$PARTNAME" ] && [ ! -d "$BASEDIR/mnt/$PARTNAME" ]
  	then
  		mkdir -p "$BASEDIR/mnt/$PARTNAME"
-@@ -516,6 +520,40 @@ do
+@@ -517,6 +521,40 @@ do
  	ln -s "$@" "$BASEDIR/target/qca/" 2>/dev/null || :
  done
  

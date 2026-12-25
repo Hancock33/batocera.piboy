@@ -31,11 +31,11 @@ Files under /usr/lib/msm-firmware-loader/override, laid out as under
 /lib/firmware, win over the partitions for their paths, so one board can be
 given a known-good blob without changing the rule for every board.
 ---
- msm-firmware-loader.sh | 205 +++++++++++++++++++++--------------------
- 1 file changed, 107 insertions(+), 98 deletions(-)
+ msm-firmware-loader.sh | 200 +++++++++++++++++++++++++------------------------
+ 1 file changed, 103 insertions(+), 97 deletions(-)
 
 diff --git a/msm-firmware-loader.sh b/msm-firmware-loader.sh
-index fd10b81..2dddd1a 100644
+index 9963e36..ca83571 100644
 --- a/msm-firmware-loader.sh
 +++ b/msm-firmware-loader.sh
 @@ -90,18 +90,25 @@ gpt_get_slot() {
@@ -48,9 +48,9 @@ index fd10b81..2dddd1a 100644
 +	[ -e "$1" ] || [ -L "$1" ]
 +}
 +
- # Check path $1 for existence and link it to $2
+ # Check paths $1 and $2 for existence and link $1 to $2
  link_path() {
- 	if [ -e "$1" ]
+ 	if [ -e "$1" ] && [ ! -e "$2" ]
  	then
 -		mkdir -p "$(dirname "$2")"
 +		mkdir -p "${2%/*}"
@@ -66,7 +66,7 @@ index fd10b81..2dddd1a 100644
  FW_PARTITIONS="
  	apnhlos
  	bluetooth$AB_SLOT
-@@ -121,16 +128,19 @@ SUPER_PARTITIONS="
+@@ -121,6 +128,9 @@ SUPER_PARTITIONS="
  # Base directory to be used to unfold the partitions into.
  BASEDIR="/run/msm-firmware-loader"
  
@@ -75,11 +75,9 @@ index fd10b81..2dddd1a 100644
 +
  # Preparations:
  
- # This script is intended to run before udev. This means that writeable fs
- # may not be available yet. Since this script only creates symlinks, it
- # uses tmpfs to work around the early-run limitations as well as to reduce
- # disk wear slightly.
-+mkdir -p "$BASEDIR"
+ # This script is intended to run early in the boot process, however the
+@@ -131,8 +141,7 @@ BASEDIR="/run/msm-firmware-loader"
+ mkdir -p "$BASEDIR"
  mount -o mode=755,nodev,noexec,nosuid -t tmpfs none "$BASEDIR"
  
 -mkdir -p "$BASEDIR/mnt"
@@ -88,7 +86,7 @@ index fd10b81..2dddd1a 100644
  
  # Scanning and mounting partitions we're interested in:
  
-@@ -216,45 +226,41 @@ done
+@@ -218,45 +227,41 @@ done
  # This is needed for devices that require blobs either not present
  # on the partitions (e.g. venus on many msm8916 devices) or if
  # the device has secure-boot disabled and can run newer blobs.
@@ -157,7 +155,7 @@ index fd10b81..2dddd1a 100644
  
  # Mount hexagonrpc paths, see
  # https://github.com/linux-msm/hexagonrpc#hexagonfs
-@@ -279,85 +285,85 @@ link_path "$BASEDIR/mnt/vendor$AB_SLOT/etc/sensors/sns_reg_config" "$BASEDIR/hex
+@@ -281,86 +286,87 @@ link_path "$BASEDIR/mnt/vendor$AB_SLOT/etc/sensors/sns_reg_config" "$BASEDIR/hex
  # runtime-specific, the closest we have is socinfo from runtime kernel.
  link_path "/sys/devices/soc0" "$BASEDIR/hexagonrpc/socinfo"
  
@@ -278,35 +276,36 @@ index fd10b81..2dddd1a 100644
 -# devicetree to separate similarly named but differently signed blobs
 -# between different devices. This script handles those by guessing
 -# the common prefix and symlinking the firmware tree to it, which
--# relies on following implications:
--#  - The device uses the same firmware prefix for all blobs;
--#  - All blob file names in the prefix are same as in downstream,
--#    with the exception that .mbn instead of legacy .mdt may be used
--FIRMWARE_PREFIX=$(find /sys/firmware/devicetree -name "firmware-name" | head -n1 | xargs cat | xargs dirname)
+-# relies on an assumption that all blob file names in the prefix are
+-# same as in downstream, with the exception that .mbn instead of
+-# legacy .mdt may be used
+-FIRMWARE_PREFIX=$(find /sys/firmware/devicetree -name "firmware-name" -exec cat {} ';' | tr '\0' '\n' | xargs -n1 dirname | sort -u)
 -
--if [ -n "$FIRMWARE_PREFIX" ]
+-for path in $FIRMWARE_PREFIX
 +# Bluetooth firmware: the bluetooth partition's image/, as qca/<name>.
 +for dir in "$BASEDIR"/mnt/bluetooth*/image
-+do
+ do
+-	link_path "$BASEDIR/target" "$BASEDIR/target/$path"
 +	set -- "$dir"/*
 +	glob_matched "$1" || continue
 +	mkdir -p "$BASEDIR/target/qca"
 +	ln -s "$@" "$BASEDIR/target/qca/" 2>/dev/null || :
-+done
-+
+ done
+ 
 +# Overrides: the way to give one board a known-good blob for one path when its
 +# own partitions carry a bad one. Signed images (DSPs, zap shaders) only load
 +# from the same device's own copy, so this suits open ones (GPU microcode,
 +# Bluetooth, amp configs) or a copy taken from that device.
 +if [ -d "$OVERRIDE_DIR" ]
- then
--	link_path "$BASEDIR/target" "$BASEDIR/target/$FIRMWARE_PREFIX"
++then
 +	(cd "$OVERRIDE_DIR" && find . -type f) | while read -r f
 +	do
 +		f="${f#./}"
 +		case "$f" in */*) mkdir -p "$BASEDIR/target/${f%/*}" ;; esac
 +		ln -sfn "$OVERRIDE_DIR/$f" "$BASEDIR/target/$f"
 +	done
- fi
- 
++fi
++
  # Set the new custom firmware path:
+ printf "%s" "$BASEDIR/target" > /sys/module/firmware_class/parameters/path
+ 
