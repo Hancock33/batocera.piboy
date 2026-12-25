@@ -16,6 +16,7 @@ ROCKCHIP_RGA_SITE = https://github.com/batocera-linux/rockchip-packages/releases
 endif
 
 ROCKCHIP_RGA_LICENSE = Apache-2.0
+ROCKCHIP_RGA_LICENSE_FILES = COPYING
 ROCKCHIP_RGA_DEPENDENCIES = libdrm
 
 ROCKCHIP_RGA_INSTALL_STAGING = YES
