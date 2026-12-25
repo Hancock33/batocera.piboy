@@ -3,8 +3,8 @@
 # libretro-melonds
 #
 ################################################################################
-# Version: Commits on Nov 15, 2026
-LIBRETRO_MELONDS_VERSION = 4081e8358e66f1ea11879560be6b813dfeaab75a
+# Version: Commits on Dec 24, 2026
+LIBRETRO_MELONDS_VERSION = e67278ed388452bce6d41b54180d26065fd65e21
 LIBRETRO_MELONDS_SITE = $(call github,libretro,melonds,$(LIBRETRO_MELONDS_VERSION))
 LIBRETRO_MELONDS_LICENSE = GPL-2.0
 LIBRETRO_MELONDS_DEPENDENCIES = libpcap
