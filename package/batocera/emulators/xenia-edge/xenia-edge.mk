@@ -11,8 +11,9 @@ XENIA_EDGE_GIT_SUBMODULES = YES
 XENIA_EDGE_LICENSE = BSD-3-Clause
 XENIA_EDGE_LICENSE_FILES = LICENSE
 XENIA_EDGE_DEPENDENCIES += at-spi2-core cairo expat fontconfig gdk-pixbuf libcurl libgl
-XENIA_EDGE_DEPENDENCIES += libglib2 libgtk3 libpng libxcb libxkbcommon lz4 pango sdl3
-XENIA_EDGE_DEPENDENCIES += xenia-edge-patches xlib_libSM xlib_libX11 zlib
+XENIA_EDGE_DEPENDENCIES += libglib2 libgtk3 libpng libxcb libxkbcommon lz4 pango
+XENIA_EDGE_DEPENDENCIES += sdl2-gamecontrollerdb sdl3 x360db xenia-edge-patches
+XENIA_EDGE_DEPENDENCIES += xlib_libSM xlib_libX11 zlib
 XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
 XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
 
@@ -43,12 +44,17 @@ define XENIA_EDGE_EXTRACT_SLANG
 endef
 XENIA_EDGE_POST_EXTRACT_HOOKS += XENIA_EDGE_EXTRACT_SLANG
 
-# CMake builds the game patches in this folder into the binary
-define XENIA_EDGE_LINK_PATCHES
-	$(INSTALL) -d $(@D)/build/data_repos/game-patches
-	ln -sfn $(STAGING_DIR)/usr/share/xenia-edge/patches $(@D)/build/data_repos/game-patches/patches
+XENIA_EDGE_DATA_DIR = $(@D)/build/data_repos
+
+# CMake builds the data in this folder into the binary
+define XENIA_EDGE_ADD_DATA
+	$(INSTALL) -d $(XENIA_EDGE_DATA_DIR)/game-patches
+	ln -sfn $(STAGING_DIR)/usr/share/xenia-edge/patches $(XENIA_EDGE_DATA_DIR)/game-patches/patches
+	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/sdlcontrollerdb/gamecontrollerdb.txt $(XENIA_EDGE_DATA_DIR)/SDL_GameControllerDB/gamecontrollerdb.txt
+	$(INSTALL) -D -m 0644 $(@D)/assets/game-compatibility/master.json $(XENIA_EDGE_DATA_DIR)/game-compatibility/master.json
+	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/x360db/games.json $(XENIA_EDGE_DATA_DIR)/x360db/games.json
 endef
-XENIA_EDGE_PRE_CONFIGURE_HOOKS += XENIA_EDGE_LINK_PATCHES
+XENIA_EDGE_PRE_CONFIGURE_HOOKS += XENIA_EDGE_ADD_DATA
 
 XENIA_EDGE_CONF_OPTS += -DXE_BUILD_BRANCH=batocera
 XENIA_EDGE_CONF_OPTS += -DXE_BUILD_COMMIT=$(XENIA_EDGE_VERSION)
