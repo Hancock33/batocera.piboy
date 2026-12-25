@@ -1,5 +1,7 @@
 config BR2_PACKAGE_WSDD
 	bool "wsdd"
+	select BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON3_PYEXPAT
 
 	help
 	  wsdd implements a Web Service Discovery host daemon. This
