@@ -1,8 +1,8 @@
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
-index 32c02693d..3e2167217 100644
+index 7ff515b..e392980 100644
 --- a/vita3k/gui-qt/src/main_window.cpp
 +++ b/vita3k/gui-qt/src/main_window.cpp
-@@ -1433,7 +1433,7 @@ void MainWindow::on_stop_triggered() {
+@@ -1439,7 +1439,7 @@ void MainWindow::on_stop_triggered() {
  }
  
  void MainWindow::on_ps_button() {
@@ -10,4 +10,4 @@ index 32c02693d..3e2167217 100644
 +    //on_pause_triggered();
  }
  
- void MainWindow::refresh_emulation_actions() {
+ void MainWindow::sync_focus_pause_state(Qt::ApplicationState state) {

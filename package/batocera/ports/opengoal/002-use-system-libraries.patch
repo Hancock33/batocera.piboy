@@ -65,4 +65,4 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +endif()
  build_third_party_lib(imgui imgui)
  
- # build the game code in C++
+ add_subdirectory(third-party/ffmpeg)

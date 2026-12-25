@@ -1,8 +1,8 @@
 diff --git a/gfx/drivers_context/wayland_ctx.c b/gfx/drivers_context/wayland_ctx.c
-index 8a258e8..4833946 100644
+index f587894..d76ffd8 100644
 --- a/gfx/drivers_context/wayland_ctx.c
 +++ b/gfx/drivers_context/wayland_ctx.c
-@@ -701,6 +701,10 @@ error:
+@@ -705,6 +705,10 @@ error:
  static void gfx_ctx_wl_input_driver(void *data,
        const char *joypad_name)
  {

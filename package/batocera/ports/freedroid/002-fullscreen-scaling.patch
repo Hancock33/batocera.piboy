@@ -1,8 +1,8 @@
 diff --git a/src/input.c b/src/input.c
-index a53f44e..46c8845 100644
+index 9588d29..0292d66 100644
 --- a/src/input.c
 +++ b/src/input.c
-@@ -340,6 +340,9 @@ handle_input_event (SDL_Event event)
+@@ -342,6 +342,9 @@ handle_input_event (SDL_Event event)
  {
    Uint8 axis;
  

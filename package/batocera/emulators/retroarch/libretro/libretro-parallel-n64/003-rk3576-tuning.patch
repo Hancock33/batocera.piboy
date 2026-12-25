@@ -10,7 +10,7 @@ diff --git a/Makefile b/Makefile
  else ifneq (,$(findstring sm8250,$(platform)))
     override platform += unix
  else ifneq (,$(findstring n2,$(platform)))
-@@ -262,6 +264,16 @@ else ifneq (,$(findstring unix,$(platform)))
+@@ -295,6 +297,16 @@ else ifneq (,$(findstring unix,$(platform)))
        CPUFLAGS += -D__NEON_OPT -march=armv8.2-a+crypto+dotprod+rcpc+sb+ssbs -mcpu=cortex-a76.cortex-a55 -mtune=cortex-a76.cortex-a55
     endif
     

@@ -1,8 +1,8 @@
 diff --git a/configuration.c b/configuration.c
-index 60b2c37..5f39486 100644
+index bceaf04..c5271bb 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -10474,12 +10474,33 @@ static void save_keybind_mbutton(config_file_t *conf,
+@@ -10567,12 +10567,33 @@ static void save_keybind_mbutton(config_file_t *conf,
        case RETRO_DEVICE_ID_MOUSE_MIDDLE:
           config_set_uint64(conf, key, 3);
           break;
@@ -38,7 +38,7 @@ index 60b2c37..5f39486 100644
        case RETRO_DEVICE_ID_MOUSE_WHEELUP:
           config_set_string(conf, key, "wu");
           break;
-@@ -13633,11 +13654,32 @@ static void input_config_set_mouse_button(struct retro_keybind *bind,
+@@ -13760,11 +13781,32 @@ static void input_config_set_mouse_button(struct retro_keybind *bind,
              RETRO_KEYBIND_SET_MBUTTON(bind, RETRO_DEVICE_ID_MOUSE_MIDDLE);
              break;
           case 4:
@@ -145,10 +145,10 @@ index e0c4c44..d6059de 100644
              return mouse->wu;
           case RETRO_DEVICE_ID_MOUSE_WHEELDOWN:
 diff --git a/input/input_driver.c b/input/input_driver.c
-index 6708062..a820252 100644
+index 8d53c90..9f65ee4 100644
 --- a/input/input_driver.c
 +++ b/input/input_driver.c
-@@ -2526,7 +2526,7 @@ static void input_port_keys_refresh(input_port_keys_t *k,
+@@ -2530,7 +2530,7 @@ static void input_port_keys_refresh(input_port_keys_t *k,
              k->bind[k->count++] = (uint8_t)i;
              k->live[i >> 5]    |= (1u << (i & 31));
           }
@@ -157,7 +157,7 @@ index 6708062..a820252 100644
           {
              k->has_mbutton[i >> 5] |= (1u << (i & 31));
              k->mbutton[i]           = (uint8_t)RETRO_KEYBIND_MBUTTON(INPUT_CONFIG_BIND(port, i));
-@@ -5043,8 +5043,15 @@ static int16_t input_state_device(
+@@ -5057,8 +5057,15 @@ static int16_t input_state_device(
  #define CORE_HOLD_MOUSE_IDS ( (1u << RETRO_DEVICE_ID_MOUSE_LEFT) \
                              | (1u << RETRO_DEVICE_ID_MOUSE_RIGHT) \
                              | (1u << RETRO_DEVICE_ID_MOUSE_MIDDLE) \
@@ -175,7 +175,7 @@ index 6708062..a820252 100644
                              | (1u << RETRO_DEVICE_ID_LIGHTGUN_AUX_A) \
                              | (1u << RETRO_DEVICE_ID_LIGHTGUN_AUX_B) \
 diff --git a/libretro-common/include/libretro.h b/libretro-common/include/libretro.h
-index ab1c5dd..d1c7542 100644
+index e7f706f..8d48308 100644
 --- a/libretro-common/include/libretro.h
 +++ b/libretro-common/include/libretro.h
 @@ -435,8 +435,15 @@ extern "C" {
@@ -197,10 +197,10 @@ index ab1c5dd..d1c7542 100644
  /* Id values for LIGHTGUN. */
  #define RETRO_DEVICE_ID_LIGHTGUN_SCREEN_X        13 /*Absolute Position*/
 diff --git a/menu/menu_driver.c b/menu/menu_driver.c
-index e8f6f8b..846b964 100644
+index be5bb1d..4be0db6 100644
 --- a/menu/menu_driver.c
 +++ b/menu/menu_driver.c
-@@ -1851,8 +1851,15 @@ static bool menu_bind_find_key_or_mouse(
+@@ -1914,8 +1914,15 @@ static bool menu_bind_find_key_or_mouse(
           case RETRO_DEVICE_ID_MOUSE_LEFT:
           case RETRO_DEVICE_ID_MOUSE_RIGHT:
           case RETRO_DEVICE_ID_MOUSE_MIDDLE:

@@ -1,5 +1,5 @@
 diff --git a/Source/Core/Core/Config/MainSettings.cpp b/Source/Core/Core/Config/MainSettings.cpp
-index 7d44880a26..88c20b3c57 100644
+index 7d44880..88c20b3 100644
 --- a/Source/Core/Core/Config/MainSettings.cpp
 +++ b/Source/Core/Core/Config/MainSettings.cpp
 @@ -357,6 +357,8 @@ const Info<std::string> MAIN_SKYLANDERS_PATH{{System::Main, "General", "Skylande
@@ -12,10 +12,10 @@ index 7d44880a26..88c20b3c57 100644
  {
    return Config::Info<std::string>{{Config::System::Main, "General", fmt::format("ISOPath{}", idx)},
 diff --git a/Source/Core/Core/Config/MainSettings.h b/Source/Core/Core/Config/MainSettings.h
-index fac0be49a9..404cc57d2c 100644
+index c6215b0..4c4ff3a 100644
 --- a/Source/Core/Core/Config/MainSettings.h
 +++ b/Source/Core/Core/Config/MainSettings.h
-@@ -218,6 +218,8 @@ extern const Info<std::string> MAIN_GDB_SOCKET;
+@@ -217,6 +217,8 @@ extern const Info<std::string> MAIN_GDB_SOCKET;
  extern const Info<int> MAIN_GDB_PORT;
  extern const Info<int> MAIN_ISO_PATH_COUNT;
  extern const Info<std::string> MAIN_SKYLANDERS_PATH;
@@ -25,7 +25,7 @@ index fac0be49a9..404cc57d2c 100644
  void SetIsoPaths(std::span<const std::string> paths);
  
 diff --git a/Source/Core/DolphinQt/MainWindow.cpp b/Source/Core/DolphinQt/MainWindow.cpp
-index e8dba0dd22..f52df31f76 100644
+index e8dba0d..f52df31 100644
 --- a/Source/Core/DolphinQt/MainWindow.cpp
 +++ b/Source/Core/DolphinQt/MainWindow.cpp
 @@ -1547,6 +1547,10 @@ void MainWindow::StateLoadSlot()

@@ -1,5 +1,5 @@
 diff --git a/Source/Core/Core/BootManager.cpp b/Source/Core/Core/BootManager.cpp
-index 85444ef0b6..cb7b6a3827 100644
+index 7dbef55..916d9cd 100644
 --- a/Source/Core/Core/BootManager.cpp
 +++ b/Source/Core/Core/BootManager.cpp
 @@ -56,6 +56,11 @@ bool BootCore(Core::System& system, std::unique_ptr<BootParameters> boot,
@@ -15,7 +15,7 @@ index 85444ef0b6..cb7b6a3827 100644
    auto& movie = system.GetMovie();
    if (movie.IsPlayingInput() && movie.IsConfigSaved())
 diff --git a/Source/Core/Core/ConfigManager.cpp b/Source/Core/Core/ConfigManager.cpp
-index 32f74a030f..122176c2d4 100644
+index 32f74a0..122176c 100644
 --- a/Source/Core/Core/ConfigManager.cpp
 +++ b/Source/Core/Core/ConfigManager.cpp
 @@ -231,6 +231,10 @@ void SConfig::SetRunningGameMetadata(const std::string& game_id)
@@ -30,7 +30,7 @@ index 32f74a030f..122176c2d4 100644
                                       u64 title_id, u16 revision, DiscIO::Region region,
                                       u32 simulated_memory_size)
 diff --git a/Source/Core/Core/ConfigManager.h b/Source/Core/Core/ConfigManager.h
-index 039dcffd7a..b7947390cc 100644
+index 039dcff..b794739 100644
 --- a/Source/Core/Core/ConfigManager.h
 +++ b/Source/Core/Core/ConfigManager.h
 @@ -59,6 +59,9 @@ struct SConfig
@@ -52,10 +52,10 @@ index 039dcffd7a..b7947390cc 100644
    std::string m_game_id_elf_dol;
    std::string m_gametdb_id;
 diff --git a/Source/Core/Core/Core.cpp b/Source/Core/Core/Core.cpp
-index fc614fd24c..61aa0dc125 100644
+index 72fb595..77a7d90 100644
 --- a/Source/Core/Core/Core.cpp
 +++ b/Source/Core/Core/Core.cpp
-@@ -774,10 +774,14 @@ void SaveScreenShot()
+@@ -781,10 +781,14 @@ void SaveScreenShot()
      g_frame_dumper->SaveScreenshot(*name);
  }
  
@@ -73,7 +73,7 @@ index fc614fd24c..61aa0dc125 100644
  
  static bool PauseAndLock(Core::System& system)
 diff --git a/Source/Core/Core/Core.h b/Source/Core/Core/Core.h
-index 7dff8e13d5..14d8f2ee00 100644
+index 7dff8e1..14d8f2e 100644
 --- a/Source/Core/Core/Core.h
 +++ b/Source/Core/Core/Core.h
 @@ -149,6 +149,7 @@ void SetState(Core::System& system, State state, bool report_state_change = true
@@ -85,7 +85,7 @@ index 7dff8e13d5..14d8f2ee00 100644
  
  // This displays messages in a user-visible way.
 diff --git a/Source/Core/Core/State.cpp b/Source/Core/Core/State.cpp
-index 303edf21f3..da737f929b 100644
+index a58ce74..a98498d 100644
 --- a/Source/Core/Core/State.cpp
 +++ b/Source/Core/Core/State.cpp
 @@ -306,11 +306,10 @@ static std::string SystemTimeAsDoubleToString(double time)

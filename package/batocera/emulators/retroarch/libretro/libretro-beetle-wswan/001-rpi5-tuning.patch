@@ -1,8 +1,8 @@
 diff --git a/Makefile b/Makefile
-index 0ff75fcf5c..fbca2d9802 100644
+index 136998f..e49f650 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -76,6 +76,8 @@ ifneq (,$(findstring unix,$(platform)))
+@@ -72,6 +72,8 @@ ifneq (,$(findstring unix,$(platform)))
           endif
        else ifneq (,$(findstring rpi4,$(platform)))
           FLAGS += -mcpu=cortex-a72 -mtune=cortex-a72

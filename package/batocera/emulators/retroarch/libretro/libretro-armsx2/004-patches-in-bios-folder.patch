@@ -1,7 +1,7 @@
 diff --git a/pcsx2/Patch.cpp b/pcsx2/Patch.cpp
 --- a/pcsx2/Patch.cpp
 +++ b/pcsx2/Patch.cpp
-@@ -315,7 +315,7 @@ zip_t* Patch::OpenNewPatchesZip()
+@@ -320,7 +320,7 @@ zip_t* Patch::OpenNewPatchesZip()
  	}
  #endif
  

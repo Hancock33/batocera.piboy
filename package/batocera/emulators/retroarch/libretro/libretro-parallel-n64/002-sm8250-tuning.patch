@@ -10,7 +10,7 @@ diff --git a/Makefile b/Makefile
  else ifneq (,$(findstring n2,$(platform)))
     override platform += unix
     else ifneq (,$(findstring h5,$(platform)))
-@@ -269,6 +271,16 @@ else ifneq (,$(findstring unix,$(platform)))
+@@ -302,6 +304,16 @@ else ifneq (,$(findstring unix,$(platform)))
        WITH_DYNAREC=aarch64
        CPUFLAGS += -D__NEON_OPT -march=armv8-a+crc -mcpu=cortex-a53 -mtune=cortex-a53
     endif

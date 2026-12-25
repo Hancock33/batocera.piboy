@@ -1,8 +1,8 @@
 diff --git a/src/core/system.cpp b/src/core/system.cpp
-index 31f1fee..ce3e8e9 100644
+index df1de9b..24efb04 100644
 --- a/src/core/system.cpp
 +++ b/src/core/system.cpp
-@@ -5891,13 +5891,6 @@ void System::WarnAboutUnsafeSettings()
+@@ -5892,13 +5892,6 @@ void System::WarnAboutUnsafeSettings()
      if (g_settings.spu_immediate_key_on_off)
        append(TRANSLATE_SV("System", "SPU immediate key on/off is enabled. This may break sound in some games."));
  

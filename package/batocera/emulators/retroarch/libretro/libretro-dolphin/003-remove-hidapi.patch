@@ -1,7 +1,7 @@
 diff --git a/Source/Core/Core/CMakeLists.txt b/Source/Core/Core/CMakeLists.txt
 --- a/Source/Core/Core/CMakeLists.txt
 +++ b/Source/Core/Core/CMakeLists.txt
-@@ -825,15 +825,6 @@ if(CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
+@@ -822,15 +822,6 @@ if(CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
    target_link_options(core PUBLIC -Wl,-zwxneeded)
  endif()
  
