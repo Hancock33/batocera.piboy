@@ -30,7 +30,7 @@ _CONFIG_XML: Final = """\
     <SoundVolume>50</SoundVolume>
     <MusicVolume>7</MusicVolume>
     <SoundOn>true</SoundOn>
-    <MusicOn>false</MusicOn>
+    <MusicOn>true</MusicOn>
     <MusicRpcServerPath>MidiProc.exe</MusicRpcServerPath>
   </Audio>
   <Font>
@@ -76,8 +76,8 @@ _CONFIG_XML: Final = """\
     <SpringBoardSpringSpeed>11</SpringBoardSpringSpeed>
     <ClawMinFallHeight>500</ClawMinFallHeight>
     <LoadAllLevelSaves>false</LoadAllLevelSaves>
-    <ShowFps>true</ShowFps>
-    <ShowPosition>true</ShowPosition>
+    <ShowFps>false</ShowFps>
+    <ShowPosition>false</ShowPosition>
   </GlobalOptions>
   <ControlOptions>
     <UseAlternateControls>false</UseAlternateControls>
@@ -100,10 +100,20 @@ _CONFIG_XML: Final = """\
 </Configuration>
 """
 
-# The default used to unlock every level, which also stops the game from saving
-_OLD_CONFIG_XML: Final = _CONFIG_XML.replace(
+# The default used to have no music, and to show the frame rate and the position
+_SILENT_CONFIG_XML: Final = (
+    _CONFIG_XML.replace('<MusicOn>true</MusicOn>', '<MusicOn>false</MusicOn>')
+    .replace('<ShowFps>false</ShowFps>', '<ShowFps>true</ShowFps>')
+    .replace('<ShowPosition>false</ShowPosition>', '<ShowPosition>true</ShowPosition>')
+)
+
+# Before that it also unlocked every level, which stops the game from saving
+_UNLOCKED_CONFIG_XML: Final = _SILENT_CONFIG_XML.replace(
     '<LoadAllLevelSaves>false</LoadAllLevelSaves>', '<LoadAllLevelSaves>true</LoadAllLevelSaves>'
 )
+
+# An untouched one of these is replaced, a customised file is left alone
+_OLD_CONFIGS: Final = (_SILENT_CONFIG_XML.strip(), _UNLOCKED_CONFIG_XML.strip())
 
 
 @cached_dataclass
@@ -122,7 +132,7 @@ class Openclaw(Emulator):
             shutil.copy(_CLAW_SRC / 'SAVES.XML', saves)
 
         config = _CLAW_DST / 'config.xml'
-        if not config.exists() or config.read_text(encoding='utf-8').strip() == _OLD_CONFIG_XML.strip():
+        if not config.exists() or config.read_text(encoding='utf-8').strip() in _OLD_CONFIGS:
             config.write_text(_CONFIG_XML, encoding='utf-8')
 
     @cached_property
