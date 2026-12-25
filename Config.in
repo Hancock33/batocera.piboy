@@ -67,7 +67,6 @@ menu "batocera.linux"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/firmwares/wave511-firmware/Config.in"
     endmenu
     menu "GPU"
-      source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/gpu/gl4es/Config.in"
       menu "Mali"
         source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/gpu/mali/libmali/Config.in"
         source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/gpu/mali/mali-G610/Config.in"
