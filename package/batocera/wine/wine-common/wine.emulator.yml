@@ -90,20 +90,6 @@ custom_features:
     choices:
       "Off": 0
       "On": 1
-  allow_xim:
-    group: ADVANCED OPTIONS
-    prompt: ENABLE XIM
-    description: Enable support for Chinese, Japanese and Korean input methods.
-    choices:
-      "Off": 0
-      "On": 1
-  no_write_watch:
-    group: ADVANCED OPTIONS
-    prompt: NO WRITE WATCH
-    description: Disable support for memory write watches in ntdll.
-    choices:
-      "Off": 0
-      "On": 1
   force_large_adress:
     group: ADVANCED OPTIONS
     prompt: FORCE LARGE ADDRESS
