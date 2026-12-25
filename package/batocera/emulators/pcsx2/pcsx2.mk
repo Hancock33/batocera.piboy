@@ -14,7 +14,6 @@ PCSX2_LICENSE_FILES = COPYING.GPLv3
 PCSX2_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
 PCSX2_DEPENDENCIES += libpcap libpng lz4 pcsx2-patches plutosvg plutovg qt6base qt6svg
 PCSX2_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
-PCSX2_DEPENDENCIES += host-clang
 PCSX2_EMULATOR_INFO = pcsx2.emulator.yml
 
 PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
