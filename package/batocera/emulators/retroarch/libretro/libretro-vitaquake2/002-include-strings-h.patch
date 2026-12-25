@@ -1,0 +1,11 @@
+diff --git a/libretro/libretro.c b/libretro/libretro.c
+--- a/libretro/libretro.c
++++ b/libretro/libretro.c
+@@ -20,6 +20,7 @@
+  */
+ 
+ #include <ctype.h>
++#include <strings.h>
+ #include <libretro.h>
+ #include <libretro_file.h>
+ #include <retro_dirent.h>
