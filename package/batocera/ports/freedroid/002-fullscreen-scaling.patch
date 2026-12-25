@@ -1,0 +1,221 @@
+diff --git a/src/input.c b/src/input.c
+index a53f44e..46c8845 100644
+--- a/src/input.c
++++ b/src/input.c
+@@ -340,6 +340,9 @@ handle_input_event (SDL_Event event)
+ {
+   Uint8 axis;
+ 
++  // mouse events come in window coordinates, the game wants screen coordinates
++  SDL_ConvertEventToRenderCoordinates (SDL_GetRenderer (FD_GetWindow ()), &event);
++
+       switch( event.type )
+ 	{
+ 	case SDL_EVENT_QUIT:
+diff --git a/src/sdl_compat.c b/src/sdl_compat.c
+index d738826..aa81919 100644
+--- a/src/sdl_compat.c
++++ b/src/sdl_compat.c
+@@ -1,45 +1,120 @@
+ #include "system.h"
+ 
+ static SDL_Window *fd_window = NULL;
++static SDL_Renderer *fd_renderer = NULL;
++static SDL_Texture *fd_texture = NULL;
++static SDL_Surface *fd_screen = NULL;
+ 
++/*
++ * The game draws into a fixed size surface, which is scaled to the window
++ * (keeping the aspect ratio) by the renderer.
++ */
+ SDL_Surface *
+ FD_SetVideoMode(int width, int height, int bpp, Uint32 flags)
+ {
+ 	bool want_fullscreen = ((flags & SDL_FULLSCREEN) != 0);
+-	SDL_DisplayMode fullscreen_mode;
+-	SDL_DisplayMode *mode = NULL;
+-	SDL_DisplayID display = 0;
+ 
+ 	(void)bpp;
+ 
+ 	if (!fd_window) {
+-		fd_window = SDL_CreateWindow("Freedroid", width, height, 0);
++		fd_window = SDL_CreateWindow("Freedroid", width, height, SDL_WINDOW_RESIZABLE);
+ 		if (!fd_window)
+ 			return NULL;
+ 	}
+ 
+-	display = SDL_GetDisplayForWindow(fd_window);
+-	if (!display)
+-		display = SDL_GetPrimaryDisplay();
++	if (!fd_renderer) {
++		fd_renderer = SDL_CreateRenderer(fd_window, NULL);
++		if (!fd_renderer)
++			return NULL;
++	}
+ 
+-	if (want_fullscreen && display) {
+-		if (SDL_GetClosestFullscreenDisplayMode(display, width, height, 0.0f, false, &fullscreen_mode))
+-			mode = &fullscreen_mode;
++	if (!fd_screen) {
++		fd_screen = SDL_CreateSurface(width, height, SDL_PIXELFORMAT_XRGB8888);
++		if (!fd_screen)
++			return NULL;
+ 	}
+ 
+-	if (!SDL_SetWindowFullscreenMode(fd_window, mode))
++	if (!fd_texture) {
++		fd_texture = SDL_CreateTexture(fd_renderer, SDL_PIXELFORMAT_XRGB8888,
++					       SDL_TEXTUREACCESS_STATIC, width, height);
++		if (!fd_texture)
++			return NULL;
++	}
++
++	if (!SDL_SetRenderLogicalPresentation(fd_renderer, width, height,
++					      SDL_LOGICAL_PRESENTATION_LETTERBOX))
+ 		return NULL;
+ 
+-	if (!want_fullscreen && !SDL_SetWindowSize(fd_window, width, height))
++	/* no exclusive mode: use the desktop resolution and scale to it */
++	if (!SDL_SetWindowFullscreenMode(fd_window, NULL))
+ 		return NULL;
+ 
+ 	if (!SDL_SetWindowFullscreen(fd_window, want_fullscreen))
+ 		return NULL;
+ 
+-	if (!SDL_SyncWindow(fd_window))
+-		return NULL;
++	/* a timeout is harmless here, the renderer follows the window size */
++	SDL_SyncWindow(fd_window);
++
++	FD_UpdateScreen();
++
++	return fd_screen;
++}
+ 
+-	return SDL_GetWindowSurface(fd_window);
++static bool
++FD_Present(void)
++{
++	SDL_SetRenderDrawColor(fd_renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);
++	SDL_RenderClear(fd_renderer);
++	SDL_RenderTexture(fd_renderer, fd_texture, NULL, NULL);
++	return SDL_RenderPresent(fd_renderer);
++}
++
++bool
++FD_UpdateScreenRects(const SDL_Rect *rects, int numrects)
++{
++	SDL_Rect bounds, area;
++	int i;
++
++	if (!fd_screen || !fd_texture)
++		return false;
++
++	bounds.x = 0;
++	bounds.y = 0;
++	bounds.w = fd_screen->w;
++	bounds.h = fd_screen->h;
++
++	for (i = 0; i < numrects; i++) {
++		if (!SDL_GetRectIntersection(&rects[i], &bounds, &area))
++			continue;
++		if (!SDL_UpdateTexture(fd_texture, &area,
++				       (const Uint8 *)fd_screen->pixels
++				       + area.y * fd_screen->pitch + area.x * 4,
++				       fd_screen->pitch))
++			return false;
++	}
++
++	return FD_Present();
++}
++
++bool
++FD_UpdateScreen(void)
++{
++	if (!fd_screen || !fd_texture)
++		return false;
++
++	if (!SDL_UpdateTexture(fd_texture, NULL, fd_screen->pixels, fd_screen->pitch))
++		return false;
++
++	return FD_Present();
++}
++
++void
++FD_WarpMouse(float x, float y)
++{
++	float window_x, window_y;
++
++	if (fd_renderer && SDL_RenderCoordinatesToWindow(fd_renderer, x, y, &window_x, &window_y))
++		SDL_WarpMouseInWindow(fd_window, window_x, window_y);
+ }
+ 
+ SDL_Window *
+@@ -51,6 +126,21 @@ FD_GetWindow(void)
+ void
+ FD_DestroyWindow(void)
+ {
++	if (fd_texture)
++	{
++		SDL_DestroyTexture(fd_texture);
++		fd_texture = NULL;
++	}
++	if (fd_renderer)
++	{
++		SDL_DestroyRenderer(fd_renderer);
++		fd_renderer = NULL;
++	}
++	if (fd_screen)
++	{
++		SDL_DestroySurface(fd_screen);
++		fd_screen = NULL;
++	}
+ 	if (fd_window)
+ 	{
+ 		SDL_DestroyWindow(fd_window);
+diff --git a/src/sdl_compat.h b/src/sdl_compat.h
+index b3d1412..d98ff01 100644
+--- a/src/sdl_compat.h
++++ b/src/sdl_compat.h
+@@ -10,11 +10,18 @@ extern "C" {
+ SDL_Surface *FD_SetVideoMode(int width, int height, int bpp, Uint32 flags);
+ SDL_Window *FD_GetWindow(void);
+ void FD_DestroyWindow(void);
++bool FD_UpdateScreen(void);
++bool FD_UpdateScreenRects(const SDL_Rect *rects, int numrects);
++void FD_WarpMouse(float x, float y);
+ 
+ #ifdef __cplusplus
+ }
+ #endif
+ 
++/* the screen is an offscreen surface, present it through the renderer */
++#define SDL_UpdateWindowSurface(window) FD_UpdateScreen()
++#define SDL_UpdateWindowSurfaceRects(window, rects, numrects) FD_UpdateScreenRects((rects), (numrects))
++
+ #ifndef SDL_FULLSCREEN
+ #define SDL_FULLSCREEN 0x80000000u
+ #endif
+diff --git a/src/ship.c b/src/ship.c
+index d43f417..42678d5 100644
+--- a/src/ship.c
++++ b/src/ship.c
+@@ -362,7 +362,7 @@ EnterKonsole (void)
+               if (show_cursor)
+                 {
+                   mousemove_buf = last_mouse_event;
+-                  SDL_WarpMouseInWindow (FD_GetWindow(),
++                  FD_WarpMouse (
+                                          Cons_Menu_Rects[pos].x+Cons_Menu_Rects[pos].w/2,
+                                          Cons_Menu_Rects[pos].y+Cons_Menu_Rects[pos].h/2);
+                   update_input ();  // this sets a new last_mouse_event
+@@ -382,7 +382,7 @@ EnterKonsole (void)
+               if (show_cursor)
+                 {
+                   mousemove_buf = last_mouse_event;
+-                  SDL_WarpMouseInWindow (FD_GetWindow(),
++                  FD_WarpMouse (
+                                          Cons_Menu_Rects[pos].x+Cons_Menu_Rects[pos].w/2,
+                                          Cons_Menu_Rects[pos].y+Cons_Menu_Rects[pos].h/2);
+                   update_input ();  // this sets a new last_mouse_event

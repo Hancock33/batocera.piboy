@@ -17,6 +17,6 @@ class Freedroid(Emulator):
 
     async def configure(self) -> Command:
         return Command(
-            ['freedroid', '-w'],
+            ['freedroid', '-f'],
             env={'SDL_JOYSTICK_HIDAPI': '0'},
         )
