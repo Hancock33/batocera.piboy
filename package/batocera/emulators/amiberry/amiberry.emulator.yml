@@ -65,9 +65,9 @@ custom_features:
   amiberry_cycle_exact:
     group: ADVANCED OPTIONS
     prompt: CYCLE EXACT
-    description: Accurate cpu and blitter timings.
+    description: Accurate cpu and blitter timings. By default on for every model but the A4000.
     choices:
-      "ON (Default)": "on"
+      "ON": "on"
       "OFF": "off"
   amiberry_z3_fastram:
     group: ADVANCED OPTIONS

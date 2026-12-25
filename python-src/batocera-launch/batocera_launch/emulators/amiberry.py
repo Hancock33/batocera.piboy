@@ -574,7 +574,7 @@ class Amiberry(Emulator):
                 args.append('cpu_cycle_exact=false')
                 args.append('-s')
                 args.append('blitter_cycle_exact=false')
-            case _:  # on
+            case 'on':
                 args.append('-s')
                 args.append('cpu_cycle_exact=true')
                 args.append('-s')
