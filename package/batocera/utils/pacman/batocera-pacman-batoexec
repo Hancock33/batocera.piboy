@@ -58,6 +58,8 @@ def call_es(system, elem, mode):
     except Exception as e:
         print (f"WARNING: Looks like {ES_SERVER} is not responding ({e}) - processing local files")
         if not os.path.isfile(ROMPATH+'/'+system+'/gamelist.xml'):
+            if mode == 'uninstall':
+                return(0)
             if not os.path.isdir(ROMPATH+'/'+system):
                 os.mkdir(ROMPATH+'/'+system)
             out=open(ROMPATH+'/'+system+'/gamelist.xml', 'w')
@@ -66,12 +68,16 @@ def call_es(system, elem, mode):
             out.close()
             return(0)
         else:
-            # add another XML element in the file
+            # add the games to the file, or remove them from it
             xmltree=ET.parse(ROMPATH+'/'+system+'/gamelist.xml')
             root=xmltree.getroot()
             oldgl=root.find('.')
             for g in freshgl.iterfind('game'):
-                oldgl.append(g)
+                for old in oldgl.findall('game'):
+                    if old.findtext('path') == g.findtext('path'):
+                        oldgl.remove(old)
+                if mode == 'install':
+                    oldgl.append(g)
             out=open(ROMPATH+'/'+system+'/gamelist.xml', 'w')
             dumpxml=ET.tostring(root, encoding='utf8').decode('utf8')
             out.write(dumpxml)
