@@ -26,11 +26,13 @@ from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import SCREENSHOTS
+from batocera_common.paths import HOME, SAVES, SCREENSHOTS
 from batocera_launch import Command, Controller, Emulator, HotkeysContext
+from batocera_launch.fs.move import move_files
 
 _SYSTEM_DIR: Final = Path('/usr/share/SDLPoP')
 _SCREENSHOTS_DIR: Final = SCREENSHOTS / 'sdlpop'
+_SAVES: Final = SAVES / 'sdlpop'
 
 
 @cached_dataclass
@@ -83,8 +85,11 @@ class SdlPop(Emulator):
         if not system_screenshots.exists():
             system_screenshots.symlink_to(_SCREENSHOTS_DIR, target_is_directory=True)
 
+        # saved games and best times, also those of custom level sets. The settings stay in the old folder
+        move_files(HOME / '.SDLPoP', _SAVES, '**/*.SAV', '**/*.HOF')
+
         args: list[str | Path] = ['SDLPoP']
         if pad := Controller.find_player_number(self.controllers, 1):
             args.append(f'joynum={pad.index}')
 
-        return Command(args)
+        return Command(args, env={'SDLPOP_SAVE_PATH': _SAVES})
