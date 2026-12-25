@@ -124,6 +124,7 @@ Built with ![love](.github/love.png)
 
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
+Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|5604c2db789ee6255311d21a47884b143108956f|Dec 25, 2026
 Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|a6519f734c3f31e2c32dbfb03c0bff912d1f7529|Dec 25, 2026
 Emulators|[duckstation](http://github.com/stenzek/duckstation)|323a0dce02174fb75c06008ab0d7ea88847b1c7c|Dec 25, 2026
 Emulators|[duckstation-patches](http://github.com/duckstation/chtdb)|56d974e8029b0650f80afc1dcf95cb42700ee962|Dec 25, 2026
@@ -162,7 +163,6 @@ Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance
 Emulators|[libretro-vitaquake2](http://github.com/libretro/vitaquake2)|096076ddb4eb73fc5b439674b5e6fc552ee2ae91|Dec 25, 2026
 Emulators|[libretro-vitaquake3](http://github.com/libretro/vitaquake3)|23904b01133478a8990f072b3c115006a10d4434|Dec 25, 2026
 Audio|[wildmidi](http://github.com/Mindwerks/wildmidi)|wildmidi-0.5.2|Dec 24, 2026
-Emulationstation|[batocera-emulationstation](https://github.com/batocera-linux/batocera-emulationstation)|1554c079ca956da8e03870d5ba244e97a6ed76f3|Dec 24, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|3.0.6|Dec 24, 2026
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|6aebdc0a550466d744307ba1597121fbc5564cb1|Dec 24, 2026
 Emulators|[gopher64](https://github.com/gopher64/gopher64)|v1.2.8|Dec 24, 2026
@@ -251,7 +251,6 @@ Engines|[libdof](http://github.com/jsm174/libdof)|e6dc2bdba1b5715870630c0a839092
 Emulators|[libretro-genesisplusgx](http://github.com/ekeeke/Genesis-Plus-GX)|6f6d34f43e4bb691588361f99f0733b78424c698|Dec 20, 2026
 Emulators|[libretro-theodore](https://github.com/Zlika/theodore.git)|83d1fab9b7443aaabb2fd62daafa056d81b6327b|Dec 20, 2026
 Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|4adeb1f435a40474991caf0e175ff4d25f2cc437|Dec 19, 2026
-Gpu|[gl4es](http://github.com/ptitSeb/gl4es)|afa2a3466a91b6e84c284e95e7586107c4cbd869|Dec 19, 2026
 Libraries|[asio](http://github.com/chriskohlhoff/asio)|asio-1-40-0|Dec 19, 2026
 Ports|[stuntcar](http://github.com/ptitSeb/stuntcarremake)|bceb480a15231fdce4ab5e07d3ab886dc021bae6|Dec 19, 2026
 Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|97ba266553f8fde84f014ab6a1d4a284d850023b|Dec 19, 2026
