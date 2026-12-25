@@ -11,6 +11,14 @@ BLOODMOD_LICENSE = GPL-3.0
 BLOODMOD_LICENSE_FILES = COPYING.txt
 BLOODMOD_DEPENDENCIES = dhewm3
 
+# -ffinite-math-only causes errors on the Pi 5, so dhewm3 leaves it out too
+ifeq ($(BR2_aarch64),y)
+define BLOODMOD_REMOVE_FINITE_MATH
+	$(SED) 's/ -ffinite-math-only//' $(@D)/CMakeLists.txt
+endef
+BLOODMOD_POST_PATCH_HOOKS += BLOODMOD_REMOVE_FINITE_MATH
+endif
+
 define BLOODMOD_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/bloodmod*.so
 endef
