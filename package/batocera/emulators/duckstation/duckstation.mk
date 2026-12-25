@@ -13,7 +13,7 @@ DUCKSTATION_DEPENDENCIES += fontconfig freetype harfbuzz jpeg libbacktrace libcu
 DUCKSTATION_DEPENDENCIES += libsoundtouch libxcb libzip noto-cjk-fonts plutosvg plutovg qt6base qt6svg
 DUCKSTATION_DEPENDENCIES += qt6tools sdl3 spirv-cross sqlite stenzek-shaderc
 DUCKSTATION_DEPENDENCIES += udev wayland webp xlib_libX11 zlib zstd
-DUCKSTATION_DEPENDENCIES += host-clang host-spirv-cross
+DUCKSTATION_DEPENDENCIES += host-spirv-cross
 DUCKSTATION_EMULATOR_INFO = duckstation.duckstation.core.yml
 
 DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
