@@ -15,6 +15,14 @@ D3LE_CONF_OPTS += -DBASE=OFF
 D3LE_CONF_OPTS += -DD3XP=ON
 D3LE_CONF_OPTS += -DD3XP_NAME=d3le
 
+# -ffinite-math-only causes errors on the Pi 5, so dhewm3 leaves it out too
+ifeq ($(BR2_aarch64),y)
+define D3LE_REMOVE_FINITE_MATH
+	$(SED) 's/ -ffinite-math-only//' $(@D)/CMakeLists.txt
+endef
+D3LE_POST_PATCH_HOOKS += D3LE_REMOVE_FINITE_MATH
+endif
+
 define D3LE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/d3le.so
 endef
