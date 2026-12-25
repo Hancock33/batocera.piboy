@@ -69,6 +69,7 @@ DEFAULT_EXCLUDE = {
     "firmware-radxa-rkwifibt",  # later commits no longer have realtek/rtk_hciattach
     "jstest2",
     "libretro-peel3ds",  # pinned to the base commit of the Peel-3DS patches
+    "mali-G610",  # later commits no longer have the g6p0 libraries
 } | other.DEFAULT_EXCLUDE
 
 

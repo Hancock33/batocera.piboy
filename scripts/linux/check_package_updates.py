@@ -109,6 +109,12 @@ GROUPS = {
     ]
 }
 
+# Packages pinned to an old commit on purpose, no update is offered for them.
+PINNED = {
+    "firmware-radxa-rkwifibt",  # later commits no longer have realtek/rtk_hciattach
+    "mali-G610",  # later commits no longer have the g6p0 libraries
+}
+
 
 # --- WEB HELPERS ---
 def fetch_url(url, as_json=False, silent=False):
@@ -917,7 +923,7 @@ def get_pkg_versions(pkg, props):
     ]
     is_no_site = any(pat in pkg or pat in props["file"] for pat in no_site_patterns)
 
-    if is_no_site or not site:
+    if is_no_site or not site or pkg in PINNED:
         return cur_version_raw, ""
 
     # A raw, unresolved buildroot macro (e.g. leftover "$(SOME_VAR)" that
