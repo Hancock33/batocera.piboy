@@ -12,7 +12,7 @@ ARCADEDUCK_LICENSE_FILES = LICENSE
 ARCADEDUCK_DEPENDENCIES += cpuinfo dbus ecm ffmpeg fmt freetype jpeg libbacktrace
 ARCADEDUCK_DEPENDENCIES += libcurl libpng libsoundtouch minizip-zlib plutosvg qt6base qt6svg qt6tools
 ARCADEDUCK_DEPENDENCIES += sdl2 shaderc spirv-cross udev webp xxhash zlib zstd
-ARCADEDUCK_DEPENDENCIES += host-clang host-pkgconf
+ARCADEDUCK_DEPENDENCIES += host-pkgconf
 ARCADEDUCK_EMULATOR_INFO = arcadeduck.emulator.yml
 
 ARCADEDUCK_SUPPORTS_IN_SOURCE_BUILD = NO
