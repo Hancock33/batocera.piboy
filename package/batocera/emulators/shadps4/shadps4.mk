@@ -13,7 +13,7 @@ SHADPS4_LICENSE_FILES = LICENSE
 SHADPS4_DEPENDENCIES += alsa-lib boost cli11 ffmpeg fmt freetype glslang json-for-modern-cpp
 SHADPS4_DEPENDENCIES += libabseil-cpp libevdev libminiupnpc libpng miniz openal protobuf pugixml
 SHADPS4_DEPENDENCIES += pulseaudio sdl3 udev util-linux vulkan-headers vulkan-loader
-SHADPS4_DEPENDENCIES += vulkan-validationlayers xxhash zlib zstd
+SHADPS4_DEPENDENCIES += xxhash zlib zstd
 SHADPS4_DEPENDENCIES += host-glslang host-protobuf
 SHADPS4_EMULATOR_INFO = shadps4.emulator.yml
 
