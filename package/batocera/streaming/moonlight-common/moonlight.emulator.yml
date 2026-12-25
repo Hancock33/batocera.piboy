@@ -12,6 +12,7 @@ custom_features:
     choices:
       h264 (less latency): h264
       h265 (HEVC) (higher quality at lower bitrates): h265
+      AV1 (newer hardware only): av1
   moonlight_resolution:
     prompt: VIDEO STREAM RESOLUTION
     choices:

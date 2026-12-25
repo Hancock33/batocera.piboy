@@ -106,25 +106,15 @@ class Moonlight(Emulator):
         if not host:
             return args
 
-        # resolution
-        match self.config.get_str('moonlight_resolution'):
-            case '1':
-                args.append('--1080')
-            case '2':
-                args.append('--4K')
-            case _:
-                args.append('--720')
+        # resolution, when not set the one chosen in Moonlight is used
+        resolutions = {'0': '--720', '1': '--1080', '2': '--4K'}
+        if resolution := resolutions.get(self.config.get_str('moonlight_resolution', '')):
+            args.append(resolution)
 
-        # framerate
-        match self.config.get_str('moonlight_framerate'):
-            case '0':
-                framerate = '30'
-            case '2':
-                framerate = '120'
-            case _:
-                framerate = '60'
-        args.append('--fps')
-        args.append(framerate)
+        # framerate, when not set the one chosen in Moonlight is used
+        framerates = {'0': '30', '1': '60', '2': '120'}
+        if framerate := framerates.get(self.config.get_str('moonlight_framerate', '')):
+            args.extend(['--fps', framerate])
 
         # bitrate
         match self.config.get_str('moonlight_bitrate'):
@@ -142,7 +132,7 @@ class Moonlight(Emulator):
             args.append('--bitrate')
             args.append(bitrate)
 
-        if codec := {'h264': 'H.264', 'h265': 'HEVC'}.get(self.config.get_str('moonlight_codec', '')):
+        if codec := {'h264': 'H.264', 'h265': 'HEVC', 'av1': 'AV1'}.get(self.config.get_str('moonlight_codec', '')):
             args.extend(['--video-codec', codec])
 
         if self.config.get_str('moonlight_hdr'):
