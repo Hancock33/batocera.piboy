@@ -16,9 +16,9 @@ custom_features:
   bermuda_aspect:
     group: VIDEO SETTINGS
     prompt:      ASPECT RATIO
-    description: Select full screen mode.
+    description: Shape of the picture. If not set, it follows the shape of the screen.
     choices:
-      "4:3 (Default)": 0
+      "4:3": 0
       "16:9": 1
 file_extensions:
   - game

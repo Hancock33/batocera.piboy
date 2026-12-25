@@ -26,7 +26,11 @@ class Bermuda(Emulator):
 
     @cached_property
     def in_game_ratio(self) -> float:
-        return 16 / 9 if self.config.get_str('bermuda_aspect') == '1' else 4 / 3
+        aspect = _ASPECTS.get(self.config.get_str('bermuda_aspect') or '')
+        if aspect is None:
+            # the same test as the engine
+            return 16 / 9 if self.resolution.width / self.resolution.height >= 16 / 9 else 4 / 3
+        return 16 / 9 if aspect == '16:9' else 4 / 3
 
     async def configure(self) -> Command:
         args: list[str | Path] = [
