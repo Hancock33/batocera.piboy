@@ -1,0 +1,15 @@
+Pin lunasvg, so that a build does not depend on the day it is run.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index a26925e..73b1104 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -10,7 +10,7 @@ include(FetchContent)
+ FetchContent_Declare(
+   lunasvg
+   GIT_REPOSITORY https://github.com/sammycage/lunasvg
+-  GIT_TAG master
++  GIT_TAG 470e78e2953dcf0d4b46322d64eed6ca84156fec
+ )
+ set(LUNASVG_BUILD_EXAMPLES OFF)
+ FetchContent_MakeAvailable(lunasvg)
