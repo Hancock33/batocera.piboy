@@ -7,7 +7,7 @@
 RAZE_VERSION = fa99ac62924d5b2cbb67f46b932bd6acf8952b63
 RAZE_SITE = $(call github,ZDoom,Raze,$(RAZE_VERSION))
 RAZE_LICENSE = GPL-2.0
-RAZE_DEPENDENCIES = bzip2 fluidsynth libvpx openal sdl2 webp zmusic
+RAZE_DEPENDENCIES = bzip2 libvpx openal sdl2 zmusic
 RAZE_DEPENDENCIES += host-raze
 RAZE_EMULATOR_INFO = raze.emulator.yml
 
