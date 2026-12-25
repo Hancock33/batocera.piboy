@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import shutil
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import SAVES
-from batocera_launch import Command, Emulator, HotkeysContext
+from batocera_launch import BatoceraException, Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -43,6 +44,8 @@ class Sm64(Emulator):
     async def configure(self) -> Command:
         extension = self.rom.suffix.lower() if len(self.rom.suffix) >= 3 else _DEFAULT_REGION
         binary, savedir = _REGIONS.get(extension, _REGIONS[_DEFAULT_REGION])
+        if shutil.which(binary) is None:
+            raise BatoceraException(f'This image was built without {binary}, the version for this region')
         savedir.mkdir(parents=True, exist_ok=True)
 
         args: list[str | Path] = [binary, '--fullscreen', '--gamedir', './', '--savepath', savedir]
