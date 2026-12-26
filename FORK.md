@@ -34,6 +34,8 @@ Add a line here whenever a change is made that upstream would not make.
   flatpak, syncthing, rclone, pacman, torrent upgrades, openvpn, ledspicer,
   light guns, wheel calibrator, pcmanfm, l3afpad and the desktop apps.
   Upstream changes to those `select` lines need the guard kept.
+- `external.mk` builds the target `python3` with LTO when `BR2_ENABLE_LTO` is
+  set, Buildroot's own package has no option for it.
 - `x86_64-lite` is left out of the systems report (`Makefile`).
 - `batocera-upgrade` and `batocera-upgrade-torrent` only go online when
   `updates.url` is set: the official server would replace this build with

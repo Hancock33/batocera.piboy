@@ -25,6 +25,13 @@ export BATOCERA_RUFOMACULATA_DIRS := \
 # the target, as eudev rebuilds hwdb.bin from it on every build
 ROOTFS_SQUASHFS_ARGS += -wildcards -e $(BATOCERA_RUFOMACULATA_DIRS) lib/udev/hwdb.d
 
+# BR2_ENABLE_LTO only reaches packages that check for it and Buildroot's python3
+# does not. The launcher starts a new interpreter for every game. Python keeps
+# these flags to itself, extension modules from other packages are built as before.
+ifeq ($(BR2_ENABLE_LTO),y)
+PYTHON3_CONF_OPTS += --with-lto
+endif
+
 include $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/pkg-boot.mk
 include $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/pkg-emulator-info.mk
 include $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/pkg-local-python.mk
