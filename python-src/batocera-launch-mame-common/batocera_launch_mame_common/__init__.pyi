@@ -2,9 +2,6 @@ from .atom import is_atom_floppy as is_atom_floppy
 from .autorun import (
     get_atom_autorun_command as get_atom_autorun_command,
     get_autorun_command as get_autorun_command,
-    get_coco_autorun_command as get_coco_autorun_command,
-    get_fm7_autorun_command as get_fm7_autorun_command,
-    get_generic_autorun_command as get_generic_autorun_command,
 )
 from .coin_limit import get_coin_limit as get_coin_limit, set_up_coin_limit as set_up_coin_limit
 from .control_config import (

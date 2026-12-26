@@ -45,6 +45,7 @@ def _autorun(
         ('bbcmicro', 'game.ssd', None, '', (r'*cat\n\n\n\n*exec !boot\n', 3)),
         ('bbcmicro', 'game.zip', 'cass', '', (r'*tape\nchain""\n', 2)),
         ('bbcmicro', 'game.zip', None, 'bbcm_flop', (r'*cat\n\n\n\n*exec !boot\n', 3)),
+        ('bbcmicro', 'game.zip', None, 'bbcb_flop_orig', (r'*cat\n\n\n\n*exec !boot\n', 3)),
         ('bbcmicro', 'game.zip', None, 'bbcm_cart', ('', 0)),
         ('fm7', 'game.zip', 'cass', '', (r'LOADM”“,,R\n', 5)),
         ('fm7', 'game.zip', 'flop1', '', ('', 0)),

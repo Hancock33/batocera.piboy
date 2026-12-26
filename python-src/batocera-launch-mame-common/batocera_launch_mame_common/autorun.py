@@ -176,7 +176,7 @@ def get_autorun_command(
             if alt_rom_type == 'cass' or soft_list.endswith('cass'):
                 return r'*tape\nchain""\n', 2
 
-            if (alt_rom_type and alt_rom_type.startswith('flop')) or soft_list.endswith('flop'):
+            if (alt_rom_type and alt_rom_type.startswith('flop')) or 'flop' in soft_list:
                 return r'*cat\n\n\n\n*exec !boot\n', 3
         else:
             return r'*cat\n\n\n\n*exec !boot\n', 3

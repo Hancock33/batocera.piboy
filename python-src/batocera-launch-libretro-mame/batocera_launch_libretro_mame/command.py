@@ -32,9 +32,7 @@ from batocera_launch.paths import USER_DECORATIONS
 from batocera_launch_mame_common import (
     MessSystemInfo,
     get_atom_autorun_command,
-    get_coco_autorun_command,
-    get_fm7_autorun_command,
-    get_generic_autorun_command,
+    get_autorun_command,
     set_up_coin_limit,
 )
 from batocera_launch_mame_common.paths import MAME_BIN_DIR
@@ -113,13 +111,19 @@ class MAMECommand(MAMEBase):
                     args.append('-flop1')
                 else:
                     args.append('-cart1')
-            elif self.system == 'coco':
-                if self.rom.suffix.casefold() == '.cas':
+            elif self.system in {'coco', 'dragon64'}:
+                if rom_extension == '.cas':
                     args.append('-cass')
-                elif self.rom.suffix.casefold() == '.dsk':
+                elif rom_extension == '.dsk':
                     args.append('-flop1')
                 else:
                     args.append('-cart')
+            elif self.system == 'sc3000':
+                args.append('-cass' if rom_extension in {'.cas', '.wav', '.bit'} else '-cart')
+            elif self.system == 'segaai':
+                args.append('-cass' if rom_extension in {'.wav', '.flac', '.cas'} else '-card')
+            elif self.system == 'mc10':
+                args.append('-cart' if rom_extension == '.rom' else '-cass')
             elif self.system == 'apple2gs':
                 args.append(_apple2gs_flop_type(self.rom))
             elif self.mess_system_info is not None:
@@ -221,29 +225,14 @@ class MAMECommand(MAMEBase):
         soft_list: str,
         /,
     ) -> tuple[str, int]:
-        # bbc has different boots for floppy & cassette, no special boot for carts
-        if self.system == 'bbcmicro':
-            if alt_rom_type or soft_list:
-                if alt_rom_type == 'cass' or soft_list[-4:] == 'cass':
-                    return r'*tape\nchain""\n', 2
-
-                if (alt_rom_type and alt_rom_type.startswith('flop')) or 'flop' in soft_list:
-                    return r'*cat\n\n\n\n*exec !boot\n', 3
-            else:
-                return r'*cat\n\n\n\n*exec !boot\n', 3
-
-            return '', 0
-
-        if self.system == 'fm7':
-            return get_fm7_autorun_command(alt_rom_type, soft_list)
-
-        if self.system == 'coco':
-            return get_coco_autorun_command(self.config_dir, self.system, self.rom, alt_rom_type, soft_list)
-
         if self.system == 'atom':
             return get_atom_autorun_command(self.rom, mess_system, alt_rom_type, soft_list, autorun_delay=2)
 
-        return get_generic_autorun_command(self.rom, mess_system, alt_rom_type, soft_list)
+        # anything but a .rom is loaded as a cassette, archives included
+        if self.system == 'mc10' and not alt_rom_type and not soft_list and self.rom.suffix.lower() != '.rom':
+            alt_rom_type = 'cass'
+
+        return get_autorun_command(self.config_dir, self.system, self.rom, mess_system, alt_rom_type, soft_list)
 
     def __build_command_line(self) -> list[str]:
         command_line: list[str | Path] = []
@@ -287,45 +276,40 @@ class MAMECommand(MAMEBase):
             ):
                 soft_list = 'fmtowns_cd'
 
-            if not mess_system.name:
-                command_line.append(self.rom.stem)
-                command_line.extend(['-cfg_directory', _quote(self.cfg_path)])
-                command_line.extend(['-rompath', _quote(f'{self.rom.parent};{BIOS}')])
+            command_line.extend(self.__system_args())
+
+            alt_rom_type = self.config.get_str('altromtype')
+
+            if soft_list:
+                _prep_software_list(self.bios_dir, soft_list, self.rom.parent)
+                command_line.append(self.rom.parent.name if soft_list in _SUBDIR_SOFT_LIST else self.rom.stem)
+                command_line.extend(['-rompath', _quote(f'{_SOFT_DIR};{BIOS}')])
+                command_line.extend(['-swpath', _quote(_SOFT_DIR)])
+                command_line.append('-verbose')
             else:
-                command_line.extend(self.__system_args())
+                command_line.extend(self.__mess_media_args())
 
-                alt_rom_type = self.config.get_str('altromtype')
+            if self.config.get_bool('enableui', True):
+                command_line.append('-ui_active')
 
-                if soft_list:
-                    _prep_software_list(self.bios_dir, soft_list, self.rom.parent)
-                    command_line.append(self.rom.parent.name if soft_list in _SUBDIR_SOFT_LIST else self.rom.stem)
-                    command_line.extend(['-rompath', _quote(f'{_SOFT_DIR};{BIOS}')])
-                    command_line.extend(['-swpath', _quote(_SOFT_DIR)])
-                    command_line.append('-verbose')
-                else:
-                    command_line.extend(self.__mess_media_args())
+            self.cfg_path.mkdir(parents=True, exist_ok=True)
+            command_line.extend(['-cfg_directory', _quote(self.cfg_path)])
 
-                if self.config.get_bool('enableui', True):
-                    command_line.append('-ui_active')
+            # lr-mame does NOT support multiple ini paths
+            ini_dir = self.saves_dir / 'mame' / 'ini'
+            ini_dir.mkdir(parents=True, exist_ok=True)
+            ini_file = ini_dir / 'batocera.ini'
+            ini_file.unlink(missing_ok=True)
 
-                self.cfg_path.mkdir(parents=True, exist_ok=True)
-                command_line.extend(['-cfg_directory', _quote(self.cfg_path)])
+            command_line.extend(['-inipath', _quote(ini_dir)])
 
-                # lr-mame does NOT support multiple ini paths
-                ini_dir = self.saves_dir / 'mame' / 'ini'
-                ini_dir.mkdir(parents=True, exist_ok=True)
-                ini_file = ini_dir / 'batocera.ini'
-                ini_file.unlink(missing_ok=True)
-
-                command_line.extend(['-inipath', _quote(ini_dir)])
-
-                autorun_command, autorun_delay = self.__get_autorun_command(mess_system, alt_rom_type, soft_list)
-                if autorun_command:
-                    if autorun_command.startswith("'"):
-                        autorun_command = autorun_command.replace("'", '')
-                    ini_file.write_text(
-                        f'autoboot_command          {autorun_command}\nautoboot_delay            {autorun_delay}'
-                    )
+            autorun_command, autorun_delay = self.__get_autorun_command(mess_system, alt_rom_type, soft_list)
+            if autorun_command:
+                if autorun_command.startswith("'"):
+                    autorun_command = autorun_command.replace("'", '')
+                ini_file.write_text(
+                    f'autoboot_command          {autorun_command}\nautoboot_delay            {autorun_delay}'
+                )
 
         # Art paths - lr-mame displays artwork in the game area and not in the bezel area,
         # so using regular MAME artwork + shaders is not recommended.

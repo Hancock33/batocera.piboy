@@ -150,3 +150,43 @@ def test_pad_without_stick_keeps_mame_defaults(
     mocker: MockerFixture, tmp_path: Path, launch_config: SystemConfig, launch_rom: Rom
 ) -> None:
     assert _adstick_ports(mocker, tmp_path, launch_config, launch_rom, [_controller(0, stick=False)], 0) == {}
+
+
+@pytest.mark.launch_config_emulator('mame')
+@pytest.mark.parametrize(
+    'mouse_player',
+    [
+        pytest.param(1, marks=pytest.mark.launch_config_user_settings({'altlayout': 'default', 'use_mouse': '1'})),
+        pytest.param(
+            2,
+            marks=pytest.mark.launch_config_user_settings(
+                {'altlayout': 'default', 'use_mouse': '1', 'use_trackballs': '1'}
+            ),
+        ),
+    ],
+)
+def test_second_player_mouse_buttons(
+    mocker: MockerFixture, tmp_path: Path, launch_config: SystemConfig, launch_rom: Rom, mouse_player: int
+) -> None:
+    for module in ('mame_controls', 'mess_system_info'):
+        mocker.patch(f'batocera_launch_mame_common.{module}.MAME_DATA_DIR', _RESOURCES)
+
+    mame = MAME(config=launch_config, profiler=mocker.Mock())
+    mame.rom = launch_rom
+    mame.controllers = [_controller(0), _controller(1)]
+    mame.guns = []
+    mame.wheels = {}
+    mame.trackballs = []
+    mame.spinners = []
+    mame.write_control_config(tmp_path, 'mame', 'none', False)
+
+    codes = {
+        code
+        for port in ET.parse(tmp_path / 'default.cfg').getroot().iterfind('.//port')
+        if port.attrib['type'].startswith('P2_BUTTON')
+        for newseq in port.iterfind('newseq')
+        for code in (newseq.text or '').split()
+        if code.startswith('MOUSECODE_')
+    }
+    assert codes
+    assert all(code.startswith(f'MOUSECODE_{mouse_player}_') for code in codes)
