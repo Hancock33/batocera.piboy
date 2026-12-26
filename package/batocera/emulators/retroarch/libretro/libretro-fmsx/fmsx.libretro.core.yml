@@ -159,7 +159,6 @@ systems:
     file_extensions:
       add:
         - mx2
-        - ogv
   - name: msx2+
     file_extensions:
       add:

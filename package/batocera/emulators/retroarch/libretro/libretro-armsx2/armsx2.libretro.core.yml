@@ -87,5 +87,6 @@ file_extensions:
   - cso
   - chd
   - zso
+  - m3u
 systems:
   - name: ps2

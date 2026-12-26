@@ -44,7 +44,6 @@ systems:
         - mx1
       add:
         - mx2
-        - ogv
   - name: msx2+
     file_extensions: &msx2plus
       values: *msx1

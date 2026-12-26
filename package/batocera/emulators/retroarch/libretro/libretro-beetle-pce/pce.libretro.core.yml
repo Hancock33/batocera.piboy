@@ -28,8 +28,6 @@ systems:
       - pce
       - cue
       - ccd
-      - iso
-      - img
       - chd
       - toc
       - m3u

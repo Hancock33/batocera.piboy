@@ -26,7 +26,6 @@ custom_features:
       'On': true
 file_extensions:
   - cue
-  - iso
   - chd
 systems:
   - neogeocd

@@ -467,9 +467,6 @@ systems:
     file_extensions:
       - pce
       - cue
-      - ccd
-      - iso
-      - img
       - chd
   - name: supergrafx
     file_extensions:
@@ -488,7 +485,4 @@ systems:
     file_extensions:
       - pce
       - cue
-      - ccd
-      - iso
-      - img
       - chd

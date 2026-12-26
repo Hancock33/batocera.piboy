@@ -112,13 +112,11 @@ custom_features:
 file_extensions:
   - cue
   - img
-  - mdf
   - pbp
-  - toc
-  - cbn
   - m3u
-  - ccd
   - chd
   - iso
+  - mds
+  - ecm
 systems:
   - psx

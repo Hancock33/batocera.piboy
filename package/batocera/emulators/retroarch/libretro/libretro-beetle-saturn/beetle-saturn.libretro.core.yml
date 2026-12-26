@@ -39,8 +39,6 @@ file_extensions:
   - ccd
   - m3u
   - chd
-  - iso
-  - mds
   - toc
 systems:
   - saturn
