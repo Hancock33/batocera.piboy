@@ -1,3 +1,5 @@
+features:
+  - cheevos
 custom_features:
   # System
   gearsystem_system:

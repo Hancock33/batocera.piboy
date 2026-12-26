@@ -1,6 +1,7 @@
 features:
   - netplay
   - padtokeyboard
+  - cheevos
 shared_features:
   - rewind
   - autosave

@@ -1,3 +1,5 @@
+features:
+  - cheevos
 shared_features:
   - rewind
   - autosave

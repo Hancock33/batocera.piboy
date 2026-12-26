@@ -1,6 +1,5 @@
 features:
   - netplay
-  - cheevos
 shared_features:
   - rewind
   - autosave
