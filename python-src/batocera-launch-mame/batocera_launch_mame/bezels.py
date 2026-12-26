@@ -120,7 +120,9 @@ class MAMEBezels(MAMEBase):
                 bz_height = image_height - bz_y - bz_bottom
             else:
                 image_width, image_height = get_image_size(bezel_files.png)
-                rotate = await get_machine_rotation(self.rom.stem, tmp_zip_dir)
+                # MESS roms run on the machine of the system
+                machine = (self.config.get_str('altmodel') or mess_system_name) if mess_system_name else self.rom.stem
+                rotate = await get_machine_rotation(machine)
 
                 # assumes that all bezels are set up for 4:3H or 3:4V aspects
                 if rotate == 270 or rotate == 90:

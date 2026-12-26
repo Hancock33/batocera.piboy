@@ -20,32 +20,70 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-from xml.dom import minidom
+import json
+import logging
+import xml.etree.ElementTree as ET
+from typing import Final
 
 from batocera_common.asyncio import run
+from batocera_common.paths import CACHE
 from batocera_launch import BatoceraException
 
 from .paths import MAME_BIN_DIR
 
-if TYPE_CHECKING:
-    from pathlib import Path
+_logger: Final = logging.getLogger(__name__)
+
+_MAME: Final = MAME_BIN_DIR / 'mame'
+_ROTATION_CACHE: Final = CACHE / 'mame' / 'rotation.json'
 
 
-async def get_machine_rotation(machine: str, tmpdir: Path, /) -> int:
+def _get_mame_id() -> str:
+    # another MAME build may describe its machines differently
+    stat = _MAME.stat()
+    return f'{stat.st_size}-{int(stat.st_mtime)}'
+
+
+def _load_rotations(mame_id: str, /) -> dict[str, int]:
     try:
-        result = await run(MAME_BIN_DIR / 'mame', '-listxml', machine, check=True, text=True)
+        cache = json.loads(_ROTATION_CACHE.read_text())
+        return dict(cache['rotations']) if cache['mame'] == mame_id else {}
+    except FileNotFoundError:
+        return {}
+    except Exception:
+        _logger.warning('Ignoring the broken file %s', _ROTATION_CACHE)
+        return {}
+
+
+async def _read_machine_rotation(machine: str, /) -> int:
+    try:
+        result = await run(_MAME, '-listxml', machine, check=True, text=True)
     except Exception as e:
         raise BatoceraException(f'mame -listxml {machine} failed') from e
 
-    info_file = tmpdir / 'infos.xml'
-    info_file.write_text(result.stdout)
-
-    info_dom = minidom.parse(str(info_file))
-    display = info_dom.getElementsByTagName('display')
-
     # vector screens have no width or height
-    for element in display:
-        return int(element.getAttribute('rotate'))
+    display = next(ET.fromstring(result.stdout).iter('display'), None)
 
-    raise BatoceraException('Display element not found')
+    if display is None:
+        raise BatoceraException('Display element not found')
+
+    return int(display.get('rotate', '0'))
+
+
+async def get_machine_rotation(machine: str, /) -> int:
+    """Return the rotation of the first screen of the machine.
+
+    Starting MAME to ask for it is slow, so the answer is kept for the next launch.
+    """
+    mame_id = _get_mame_id()
+    rotations = _load_rotations(mame_id)
+
+    if machine not in rotations:
+        rotations[machine] = await _read_machine_rotation(machine)
+
+        try:
+            _ROTATION_CACHE.parent.mkdir(parents=True, exist_ok=True)
+            _ROTATION_CACHE.write_text(json.dumps({'mame': mame_id, 'rotations': rotations}))
+        except OSError:
+            _logger.warning('Could not write %s', _ROTATION_CACHE)
+
+    return rotations[machine]

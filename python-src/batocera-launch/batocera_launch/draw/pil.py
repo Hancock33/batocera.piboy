@@ -23,7 +23,7 @@ from __future__ import annotations
 import logging
 import struct
 from pathlib import Path
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Final, cast
 
 from PIL import Image, ImageDraw, ImageOps
 
@@ -40,6 +40,9 @@ if TYPE_CHECKING:
     from ..config.config import SystemConfig
 
 _logger = logging.getLogger(__name__)
+
+# The images are temporary, the default level (6) takes several times longer to write
+PNG_COMPRESS_LEVEL: Final = 1
 
 
 # Much faster than PIL Image.size
@@ -67,7 +70,7 @@ def create_transparent_image(path: StrPath, width: int, height: int, /) -> None:
     path = Path(path)
     image = Image.new('RGBA', (width, height), (0, 0, 0, 0))
     ImageDraw.Draw(image)
-    image.save(path, format='PNG', mode='RGBA')
+    image.save(path, format='PNG', mode='RGBA', compress_level=PNG_COMPRESS_LEVEL)
 
 
 def resize_image(
@@ -80,7 +83,7 @@ def resize_image(
         _alpha_paste(input_path, output_path, fillcolor, (width, height), stretch)
     else:
         output_image = input_image.resize((width, height), Image.Resampling.BICUBIC)  # pyright: ignore[reportUnknownMemberType]
-        output_image.save(output_path, mode='RGBA', format='PNG')
+        output_image.save(output_path, mode='RGBA', format='PNG', compress_level=PNG_COMPRESS_LEVEL)
 
 
 def transparent_area(input_path: StrPath, width: int, height: int, /) -> tuple[int, int, int, int] | None:
@@ -112,7 +115,7 @@ def transparent_area(input_path: StrPath, width: int, height: int, /) -> tuple[i
 
 def fit_image(input_path: StrPath, output_path: StrPath, width: int, height: int, /) -> None:
     output_image = ImageOps.fit(Image.open(input_path).convert('RGBA'), (width, height), Image.Resampling.BICUBIC)
-    output_image.save(output_path, mode='RGBA', format='PNG')
+    output_image.save(output_path, mode='RGBA', format='PNG', compress_level=PNG_COMPRESS_LEVEL)
 
 
 def pad_image(
@@ -137,7 +140,7 @@ def pad_image(
         else:
             output_image = ImageOps.pad(input_image, (width, height), color=fill_color, centering=(0.5, 0.5))
 
-        output_image.save(output_png, mode='RGBA', format='PNG')
+        output_image.save(output_png, mode='RGBA', format='PNG', compress_level=PNG_COMPRESS_LEVEL)
 
 
 def add_qr_code(input_png: StrPath, output_png: StrPath, code: str, corner: str, /) -> None:
@@ -172,7 +175,7 @@ def add_qr_code(input_png: StrPath, output_png: StrPath, code: str, corner: str,
     else:  # default = NE
         new_bezel.paste(qr_image, (width - x, 0, width, x))
 
-    new_bezel.save(output_png)
+    new_bezel.save(output_png, compress_level=PNG_COMPRESS_LEVEL)
 
 
 def add_tattoo_image(input_path: StrPath, output_path: StrPath, config: SystemConfig, /) -> None:
@@ -253,7 +256,7 @@ def add_tattoo_image(input_path: StrPath, output_path: StrPath, config: SystemCo
 
     new_image = Image.new('RGBA', (width, height), (0, 0, 0, 255))
     new_image.paste(back_image, (0, 0, width, height))
-    new_image.save(output_path, mode='RGBA', format='PNG')
+    new_image.save(output_path, mode='RGBA', format='PNG', compress_level=PNG_COMPRESS_LEVEL)
 
 
 def _alpha_paste(
@@ -290,4 +293,4 @@ def _alpha_paste(
     else:
         output_image = ImageOps.pad(new_image, screen_size, color=fill_color, centering=(0.5, 0.5))
 
-    output_image.save(output_png, mode='RGBA', format='PNG')
+    output_image.save(output_png, mode='RGBA', format='PNG', compress_level=PNG_COMPRESS_LEVEL)
