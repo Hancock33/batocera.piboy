@@ -97,8 +97,6 @@ class Vkquake3(Emulator):
                 file.write(init_line)
                 file.writelines(defaults)
                 file.write(f'seta com_hunkMegs "{self.config.get_str("ioquake3_mem", "256")}"\n')
-                if self.core == 'vkquake3':
-                    file.write(f'seta cl_renderer "{self.config.get_str("vkquake3_api", "opengl2")}"\n')
                 file.writelines(controls)
             return
 
@@ -120,6 +118,9 @@ class Vkquake3(Emulator):
                     line = 'seta in_joystickUseAnalog "1"\n'
                 elif line.startswith('seta in_joystick '):
                     line = 'seta in_joystick "1"\n'
+                # only the Vulkan renderer is included
+                elif line.startswith('seta cl_renderer'):
+                    line = 'seta cl_renderer "vulkan"\n'
                 # network downloads
                 elif line.startswith('seta cl_allowDownload'):
                     line = 'seta cl_allowDownload "1"\n'
@@ -127,13 +128,6 @@ class Vkquake3(Emulator):
                 # Memory
                 elif line.startswith('seta com_hunkMegs'):
                     line = f'seta com_hunkMegs "{self.config.get_str("ioquake3_mem", "256")}"\n'
-                # API
-                elif line.startswith('seta cl_renderer'):
-                    if self.core == 'vkquake3':
-                        line = f'seta cl_renderer "{self.config.get_str("vkquake3_api", "opengl2")}"\n'
-                    else:
-                        # ioquake3 doesn't use this, so remove it if a vkquake3 setting gets added
-                        continue
 
                 file.write(line)
 
@@ -155,6 +149,7 @@ class Vkquake3(Emulator):
             'seta in_joystickUseAnalog "1"\n',
             'seta in_joystick "1"\n',
             'seta cl_allowDownload "1"\n',
+            'seta cl_renderer "vulkan"\n',
         ]
 
         if not self.roms_dir.is_dir():

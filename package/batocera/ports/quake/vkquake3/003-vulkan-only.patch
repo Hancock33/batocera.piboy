@@ -1,0 +1,37 @@
+Only build the Vulkan renderer and use it by default.
+
+diff --git a/Makefile b/Makefile
+index 1cbb527a..157982f8 100644
+--- a/Makefile
++++ b/Makefile
+@@ -991,7 +991,7 @@ endif
+ 
+ ifneq ($(BUILD_CLIENT),0)
+   ifneq ($(USE_RENDERER_DLOPEN),0)
+-    TARGETS += $(B)/$(CLIENTBIN)$(FULLBINEXT) $(B)/renderer_opengl1_$(SHLIBNAME) 
++    TARGETS += $(B)/$(CLIENTBIN)$(FULLBINEXT)
+     ifneq ($(BUILD_RENDERER_OPENGL2),0)
+       TARGETS += $(B)/renderer_opengl2_$(SHLIBNAME)
+     endif
+diff --git a/code/client/cl_main.c b/code/client/cl_main.c
+index 528df6a9..2a9be5bc 100644
+--- a/code/client/cl_main.c
++++ b/code/client/cl_main.c
+@@ -3207,7 +3207,7 @@ void CL_InitRef( void ) {
+ 	Com_Printf( "----- Initializing Renderer ----\n" );
+ 
+ #ifdef USE_RENDERER_DLOPEN
+-	cl_renderer = Cvar_Get("cl_renderer", "opengl2", CVAR_ARCHIVE | CVAR_LATCH);
++	cl_renderer = Cvar_Get("cl_renderer", "vulkan", CVAR_ARCHIVE | CVAR_LATCH);
+ 
+ 	Com_sprintf(dllName, sizeof(dllName), "renderer_%s_" ARCH_STRING DLL_EXT, cl_renderer->string);
+ 
+@@ -3216,7 +3216,7 @@ void CL_InitRef( void ) {
+ 		Com_Printf("failed:\n\"%s\"\n", Sys_LibraryError());
+ 		Cvar_ForceReset("cl_renderer");
+ 
+-		Com_sprintf(dllName, sizeof(dllName), "renderer_opengl2_" ARCH_STRING DLL_EXT);
++		Com_sprintf(dllName, sizeof(dllName), "renderer_vulkan_" ARCH_STRING DLL_EXT);
+ 		rendererLib = Sys_LoadDll(dllName, qfalse);
+ 	}
+ 
