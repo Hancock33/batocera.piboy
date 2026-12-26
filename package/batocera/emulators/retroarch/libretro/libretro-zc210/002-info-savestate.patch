@@ -1,0 +1,12 @@
+diff --git a/info/zc210_libretro.info b/info/zc210_libretro.info
+index 27cf83f..6479fb6 100644
+--- a/info/zc210_libretro.info
++++ b/info/zc210_libretro.info
+@@ -8,6 +8,7 @@ display_version = "2.10"
+ is_experimental = "false"
+ supported_extensions = "qst"
+ supports_no_game = "false"
++savestate = "false"
+ firmware_count = 21
+ firmware0_desc = "zc210/zcdata.dat (Zelda Classic Datafile)"
+ firmware0_path = "zc210/zcdata.dat"

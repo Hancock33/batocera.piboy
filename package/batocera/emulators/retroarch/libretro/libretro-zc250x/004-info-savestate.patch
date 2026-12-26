@@ -1,0 +1,10 @@
+--- a/info/zc250x_libretro.info
++++ b/info/zc250x_libretro.info
+@@ -8,6 +8,7 @@
+ is_experimental = "false"
+ supported_extensions = "qst"
+ supports_no_game = "false"
++savestate = "false"
+ firmware_count = 21
+ firmware0_desc = "zc250x/zcdata.dat (Zelda Classic Datafile)"
+ firmware0_path = "zc250x/zcdata.dat"
