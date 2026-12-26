@@ -1,0 +1,104 @@
+Use an Xbox style layout: A jump, X shoot, B grenade, Y change weapon, RT lightning,
+LB power line, RB smart bomb. The left stick works as well as the D-pad.
+
+diff --git a/Hurrican/src/DX8Joystick.cpp b/Hurrican/src/DX8Joystick.cpp
+index e76c915..ae96185 100644
+--- a/Hurrican/src/DX8Joystick.cpp
++++ b/Hurrican/src/DX8Joystick.cpp
+@@ -34,6 +34,7 @@ constexpr SDL_GameControllerButton ControllerButtons[] = {
+ };
+ constexpr int NumControllerButtons = sizeof(ControllerButtons) / sizeof(ControllerButtons[0]);
+ constexpr Sint16 TriggerThreshold = 16384;
++constexpr int StickThreshold = 500;
+ #endif
+ 
+ constexpr Uint16 rumble[4] = { 20000, 40000, 60000, 30000 };
+@@ -187,10 +188,15 @@ void DirectJoystickClass::UpdateController() {
+     JoystickX = static_cast<int>(SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_LEFTX) * (1000.0f / 32767.0f));
+     JoystickY = static_cast<int>(SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_LEFTY) * (1000.0f / 32767.0f));
+ 
+-    const int x = SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_RIGHT) -
+-                  SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_LEFT);
+-    const int y = SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_DOWN) -
+-                  SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_UP);
++    // the left stick moves the player like the D-pad does
++    int x = SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_RIGHT) -
++            SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_LEFT);
++    int y = SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_DOWN) -
++            SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_UP);
++    if (x == 0 && y == 0) {
++        x = (JoystickX > StickThreshold) - (JoystickX < -StickThreshold);
++        y = (JoystickY > StickThreshold) - (JoystickY < -StickThreshold);
++    }
+ 
+     // hundredths of a degree clockwise from up, -1 for centered
+     static constexpr int directions[3][3] = {
+diff --git a/Hurrican/src/Gameplay.cpp b/Hurrican/src/Gameplay.cpp
+index bbf5357..131b7fc 100644
+--- a/Hurrican/src/Gameplay.cpp
++++ b/Hurrican/src/Gameplay.cpp
+@@ -14,6 +14,8 @@
+ 
+ #include "Gameplay.hpp"
+ #include <stdio.h>
++#include <algorithm>
++#include <iterator>
+ #include "Console.hpp"
+ #include "DX8Font.hpp"
+ #include "DX8Graphics.hpp"
+@@ -611,15 +613,15 @@ void CreateDefaultControlsConfig(int player) {
+         Player[0].AktionJoystick[AKTION_OBEN] = -1;
+         Player[0].AktionJoystick[AKTION_UNTEN] = -1;
+         Player[0].AktionJoystick[AKTION_JUMP] = 0;
+-        Player[0].AktionJoystick[AKTION_SHOOT] = 1;
+-        Player[0].AktionJoystick[AKTION_BLITZ] = 2;
+-        Player[0].AktionJoystick[AKTION_POWERLINE] = 3;
+-        Player[0].AktionJoystick[AKTION_GRANATE] = 4;
++        Player[0].AktionJoystick[AKTION_SHOOT] = 2;
++        Player[0].AktionJoystick[AKTION_BLITZ] = 11;
++        Player[0].AktionJoystick[AKTION_POWERLINE] = 4;
++        Player[0].AktionJoystick[AKTION_GRANATE] = 1;
+         Player[0].AktionJoystick[AKTION_SMARTBOMB] = 5;
+         Player[0].AktionJoystick[AKTION_WAFFE_SPREAD] = -1;
+         Player[0].AktionJoystick[AKTION_WAFFE_LASER] = -1;
+         Player[0].AktionJoystick[AKTION_WAFFE_BOUNCE] = -1;
+-        Player[0].AktionJoystick[AKTION_WAFFEN_CYCLE] = 6;
++        Player[0].AktionJoystick[AKTION_WAFFEN_CYCLE] = 3;
+ #endif
+         Player[0].Walk_UseAxxis = false;  // By default, use the HAT switch (DPAD) for movement..
+         Player[0].Look_UseAxxis = false;  // and also looking.
+@@ -670,15 +672,15 @@ void CreateDefaultControlsConfig(int player) {
+         Player[1].AktionJoystick[AKTION_OBEN] = -1;
+         Player[1].AktionJoystick[AKTION_UNTEN] = -1;
+         Player[1].AktionJoystick[AKTION_JUMP] = 0;
+-        Player[1].AktionJoystick[AKTION_SHOOT] = 1;
+-        Player[1].AktionJoystick[AKTION_BLITZ] = 2;
+-        Player[1].AktionJoystick[AKTION_POWERLINE] = 3;
+-        Player[1].AktionJoystick[AKTION_GRANATE] = 4;
++        Player[1].AktionJoystick[AKTION_SHOOT] = 2;
++        Player[1].AktionJoystick[AKTION_BLITZ] = 11;
++        Player[1].AktionJoystick[AKTION_POWERLINE] = 4;
++        Player[1].AktionJoystick[AKTION_GRANATE] = 1;
+         Player[1].AktionJoystick[AKTION_SMARTBOMB] = 5;
+         Player[1].AktionJoystick[AKTION_WAFFE_SPREAD] = -1;
+         Player[1].AktionJoystick[AKTION_WAFFE_LASER] = -1;
+         Player[1].AktionJoystick[AKTION_WAFFE_BOUNCE] = -1;
+-        Player[1].AktionJoystick[AKTION_WAFFEN_CYCLE] = 6;
++        Player[1].AktionJoystick[AKTION_WAFFEN_CYCLE] = 3;
+ 
+         Player[1].Walk_UseAxxis = false;  // By default, use the HAT switch (DPAD) for movement
+         Player[1].Look_UseAxxis = false;  // and the analog stick for looking    -DKS
+@@ -814,6 +816,13 @@ bool LoadConfig() {
+ 
+     PartikelSystem.SetParticleCount();
+ 
++    // Move pads that still have the old default buttons to the current ones
++    static constexpr int OldButtons[MAX_AKTIONEN] = {-1, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, -1, -1, -1};
++    static constexpr int NewButtons[MAX_AKTIONEN] = {-1, -1, -1, -1, -1, 0, 2, 11, 4, 1, 5, 3, -1, -1, -1};
++    for (auto &player : Player)
++        if (std::equal(std::begin(OldButtons), std::end(OldButtons), std::begin(player.AktionJoystick)))
++            std::copy(std::begin(NewButtons), std::end(NewButtons), std::begin(player.AktionJoystick));
++
+     if (!JoystickFound) {
+         Player[0].ControlType = CONTROLTYPE_KEYBOARD;
+         Player[1].ControlType = CONTROLTYPE_KEYBOARD;
