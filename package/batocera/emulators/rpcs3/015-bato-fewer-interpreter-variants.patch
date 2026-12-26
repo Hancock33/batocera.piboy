@@ -1,0 +1,24 @@
+diff --git a/rpcs3/Emu/RSX/VK/VKShaderInterpreter.cpp b/rpcs3/Emu/RSX/VK/VKShaderInterpreter.cpp
+index 768fc7f..a3415de 100644
+--- a/rpcs3/Emu/RSX/VK/VKShaderInterpreter.cpp
++++ b/rpcs3/Emu/RSX/VK/VKShaderInterpreter.cpp
+@@ -721,11 +721,14 @@ namespace vk
+ 		std::vector<VkFormat> possible_color_formats =
+ 		{
+ 			VK_FORMAT_B8G8R8A8_UNORM,
+-			VK_FORMAT_R8G8B8A8_UNORM,
+-			VK_FORMAT_R16G16B16A16_SFLOAT,
+-			VK_FORMAT_R8G8_UNORM,
+-			VK_FORMAT_R32_SFLOAT,
+-			VK_FORMAT_R8_UNORM,
++
++			// Each format adds over 1000 pipelines, which takes far too long to build at boot.
++			// The other formats are built on first use instead.
++			// VK_FORMAT_R8G8B8A8_UNORM,
++			// VK_FORMAT_R16G16B16A16_SFLOAT,
++			// VK_FORMAT_R8G8_UNORM,
++			// VK_FORMAT_R32_SFLOAT,
++			// VK_FORMAT_R8_UNORM,
+ 
+ 			// These formats are so rarely used, we can skip them and not stutter so badly
+ 			// VK_FORMAT_R5G6B5_UNORM_PACK16,
