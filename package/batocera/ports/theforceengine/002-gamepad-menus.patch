@@ -1,0 +1,62 @@
+Skip cutscenes with Start or B, and open the menu with Start. The guide button
+is the hotkey.
+
+diff --git a/TheForceEngine/TFE_Asset/ogvPlayer.cpp b/TheForceEngine/TFE_Asset/ogvPlayer.cpp
+index e56b26e..0807f8a 100644
+--- a/TheForceEngine/TFE_Asset/ogvPlayer.cpp
++++ b/TheForceEngine/TFE_Asset/ogvPlayer.cpp
+@@ -297,7 +297,8 @@ namespace TFE_OgvPlayer
+ 
+ 		if (!s_playing) { return false; }
+ 
+-		if (TFE_Input::keyPressed(KEY_ESCAPE) || TFE_Input::keyPressed(KEY_RETURN) || TFE_Input::keyPressed(KEY_SPACE))
++		if (TFE_Input::keyPressed(KEY_ESCAPE) || TFE_Input::keyPressed(KEY_RETURN) || TFE_Input::keyPressed(KEY_SPACE) ||
++			TFE_Input::buttonPressed(CONTROLLER_BUTTON_START) || TFE_Input::buttonPressed(CONTROLLER_BUTTON_A) || TFE_Input::buttonPressed(CONTROLLER_BUTTON_B))
+ 		{
+ 			close();
+ 			return false;
+diff --git a/TheForceEngine/TFE_DarkForces/Landru/cutscene.cpp b/TheForceEngine/TFE_DarkForces/Landru/cutscene.cpp
+index b2ac86a..a0e249e 100644
+--- a/TheForceEngine/TFE_DarkForces/Landru/cutscene.cpp
++++ b/TheForceEngine/TFE_DarkForces/Landru/cutscene.cpp
+@@ -748,7 +748,8 @@ namespace TFE_DarkForces
+ 		// Alt+Enter (fullscreen toggle) so it doesn't double as a skip.
+ 		if (TFE_Input::keyPressed(KEY_ESCAPE) ||
+ 			(TFE_Input::keyPressed(KEY_RETURN) && !TFE_Input::keyDown(KEY_LALT) && !TFE_Input::keyDown(KEY_RALT)) ||
+-			TFE_Input::keyPressed(KEY_SPACE))
++			TFE_Input::keyPressed(KEY_SPACE) || TFE_Input::buttonPressed(CONTROLLER_BUTTON_START) ||
++			TFE_Input::buttonPressed(CONTROLLER_BUTTON_A) || TFE_Input::buttonPressed(CONTROLLER_BUTTON_B))
+ 		{
+ 			ogvCutscene_teardown();
+ 			return JFALSE;
+diff --git a/TheForceEngine/TFE_DarkForces/Landru/cutscene_player.cpp b/TheForceEngine/TFE_DarkForces/Landru/cutscene_player.cpp
+index 798c052..470aad7 100644
+--- a/TheForceEngine/TFE_DarkForces/Landru/cutscene_player.cpp
++++ b/TheForceEngine/TFE_DarkForces/Landru/cutscene_player.cpp
+@@ -211,11 +211,11 @@ namespace TFE_DarkForces
+ 		// TFE: Added since inputs can be skipped at low framerates.
+ 		// Ignore Enter key if player is pressing Alt-Enter (to switch between windowed and fullscreen)
+ 		if (TFE_Input::keyPressed(KEY_ESCAPE) || (TFE_Input::keyPressed(KEY_RETURN) && !TFE_Input::keyDown(KEY_LALT) 
+-			&& !TFE_Input::keyDown(KEY_RALT)))
++			&& !TFE_Input::keyDown(KEY_RALT)) || TFE_Input::buttonPressed(CONTROLLER_BUTTON_START) || TFE_Input::buttonPressed(CONTROLLER_BUTTON_B))
+ 		{
+ 			s_skipSceneInput = JTRUE;
+ 		}
+-		else if (TFE_Input::keyPressed(KEY_SPACE))
++		else if (TFE_Input::keyPressed(KEY_SPACE) || TFE_Input::buttonPressed(CONTROLLER_BUTTON_A))
+ 		{
+ 			s_nextSceneInput = JTRUE;
+ 			if (TFE_A11Y::cutsceneCaptionsEnabled()) TFE_A11Y::clearActiveCaptions();
+diff --git a/TheForceEngine/TFE_Input/inputMapping.cpp b/TheForceEngine/TFE_Input/inputMapping.cpp
+index d1a47c6..81ab459 100644
+--- a/TheForceEngine/TFE_Input/inputMapping.cpp
++++ b/TheForceEngine/TFE_Input/inputMapping.cpp
+@@ -113,7 +113,7 @@ namespace TFE_Input
+ 		{ IADF_CROUCH, ITYPE_CONTROLLER, CONTROLLER_BUTTON_X },
+ 		{ IADF_USE,    ITYPE_CONTROLLER, CONTROLLER_BUTTON_Y },
+ 
+-		{ IADF_MENU_TOGGLE, ITYPE_CONTROLLER, CONTROLLER_BUTTON_GUIDE },
++		{ IADF_MENU_TOGGLE, ITYPE_CONTROLLER, CONTROLLER_BUTTON_START },
+ 
+ 		{ IADF_PRIMARY_FIRE,   ITYPE_CONTROLLER_AXIS, AXIS_RIGHT_TRIGGER },
+ 		{ IADF_SECONDARY_FIRE, ITYPE_CONTROLLER_AXIS, AXIS_LEFT_TRIGGER },

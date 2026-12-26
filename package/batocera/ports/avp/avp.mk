@@ -26,8 +26,6 @@ define AVP_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0754 $(@D)/buildroot-build/avp $(TARGET_DIR)/usr/bin/avp
 	# bloom shaders, found through the working directory set by the launcher
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/avp/shaders $(@D)/shaders/*
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(AVP_PKGDIR)/avp.keys
 endef
 
 $(eval $(cmake-package))

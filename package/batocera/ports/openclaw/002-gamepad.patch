@@ -1,0 +1,137 @@
+Make an Xbox style pad press the default keys, which works in the menus and in
+the game. The game itself ignores pads.
+
+diff --git a/OpenClaw/Engine/GameApp/BaseGameApp.cpp b/OpenClaw/Engine/GameApp/BaseGameApp.cpp
+index 64533c3..02b7240 100644
+--- a/OpenClaw/Engine/GameApp/BaseGameApp.cpp
++++ b/OpenClaw/Engine/GameApp/BaseGameApp.cpp
+@@ -215,7 +215,10 @@ void BaseGameApp::StepLoop() {
+         // Handle all input events
+         while (SDL_PollEvent(&event))
+         {
+-            OnEvent(event);
++            if (!OnGamepadEvent(event))
++            {
++                OnEvent(event);
++            }
+         }
+ 
+         // Handle all touch events
+@@ -282,6 +285,91 @@ int32 BaseGameApp::Run()
+     return 0;
+ }
+ 
++void BaseGameApp::OnGamepadKey(SDL_Keycode key, bool isPressed)
++{
++    SDL_Event event;
++    SDL_zero(event);
++    event.type = isPressed ? SDL_KEYDOWN : SDL_KEYUP;
++    event.key.state = isPressed ? SDL_PRESSED : SDL_RELEASED;
++    event.key.keysym.sym = key;
++    event.key.keysym.scancode = SDL_GetScancodeFromKey(key);
++    OnEvent(event);
++}
++
++// Xbox style gamepads press the default keys, which works in the menus and in the game
++bool BaseGameApp::OnGamepadEvent(const SDL_Event& event)
++{
++    switch (event.type)
++    {
++        case SDL_CONTROLLERDEVICEADDED:
++        {
++            SDL_GameControllerOpen(event.cdevice.which);
++            return true;
++        }
++
++        case SDL_CONTROLLERDEVICEREMOVED:
++        {
++            if (SDL_GameController* pGamepad = SDL_GameControllerFromInstanceID(event.cdevice.which))
++            {
++                SDL_GameControllerClose(pGamepad);
++            }
++            return true;
++        }
++
++        case SDL_CONTROLLERBUTTONDOWN:
++        case SDL_CONTROLLERBUTTONUP:
++        {
++            const bool isPressed = event.cbutton.state == SDL_PRESSED;
++            switch (event.cbutton.button)
++            {
++                case SDL_CONTROLLER_BUTTON_A:
++                    // Attack, and select in the menus where the attack key does nothing
++                    OnGamepadKey(SDLK_LCTRL, isPressed);
++                    OnGamepadKey(SDLK_RETURN, isPressed);
++                    break;
++                case SDL_CONTROLLER_BUTTON_B: OnGamepadKey(SDLK_SPACE, isPressed); break;    // Jump
++                case SDL_CONTROLLER_BUTTON_X: OnGamepadKey(SDLK_LALT, isPressed); break;     // Fire
++                case SDL_CONTROLLER_BUTTON_Y: OnGamepadKey(SDLK_LSHIFT, isPressed); break;   // Change ammo
++                case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: OnGamepadKey(SDLK_z, isPressed); break;
++                case SDL_CONTROLLER_BUTTON_START: OnGamepadKey(SDLK_RETURN, isPressed); break;
++                case SDL_CONTROLLER_BUTTON_BACK: OnGamepadKey(SDLK_ESCAPE, isPressed); break;
++                case SDL_CONTROLLER_BUTTON_DPAD_UP: OnGamepadKey(SDLK_UP, isPressed); break;
++                case SDL_CONTROLLER_BUTTON_DPAD_DOWN: OnGamepadKey(SDLK_DOWN, isPressed); break;
++                case SDL_CONTROLLER_BUTTON_DPAD_LEFT: OnGamepadKey(SDLK_LEFT, isPressed); break;
++                case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: OnGamepadKey(SDLK_RIGHT, isPressed); break;
++                default: break;
++            }
++            return true;
++        }
++
++        case SDL_CONTROLLERAXISMOTION:
++        {
++            static const SDL_Keycode keys[2][2] = { { SDLK_LEFT, SDLK_RIGHT }, { SDLK_UP, SDLK_DOWN } };
++            static bool pressed[2][2] = {};
++
++            int axis;
++            if (event.caxis.axis == SDL_CONTROLLER_AXIS_LEFTX) { axis = 0; }
++            else if (event.caxis.axis == SDL_CONTROLLER_AXIS_LEFTY) { axis = 1; }
++            else { return true; }
++
++            for (int side = 0; side < 2; side++)
++            {
++                const int value = side ? event.caxis.value : -event.caxis.value;
++                const bool isPressed = value > (pressed[axis][side] ? 12000 : 16000);
++                if (isPressed != pressed[axis][side])
++                {
++                    pressed[axis][side] = isPressed;
++                    OnGamepadKey(keys[axis][side], isPressed);
++                }
++            }
++            return true;
++        }
++
++        default:
++            return false;
++    }
++}
++
+ void BaseGameApp::OnEvent(SDL_Event& event)
+ {
+     switch (event.type)
+@@ -774,6 +862,12 @@ bool BaseGameApp::InitializeDisplay(GameOptions& gameOptions)
+ {
+     LOG(">>>>> Initializing display...");
+ 
++    // Gamepads present at startup are announced with SDL_CONTROLLERDEVICEADDED. The game is playable without any
++    if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) != 0)
++    {
++        LOG_WARNING("Gamepads are not available: " + std::string(SDL_GetError()));
++    }
++
+     if (SDL_Init(SDL_INIT_TIMER | SDL_INIT_AUDIO | SDL_INIT_VIDEO) != 0)
+     {
+         LOG_ERROR("Failed to initialize SDL2 library. Error: %s" + std::string(SDL_GetError()));
+diff --git a/OpenClaw/Engine/GameApp/BaseGameApp.h b/OpenClaw/Engine/GameApp/BaseGameApp.h
+index 731f317..867bc8a 100644
+--- a/OpenClaw/Engine/GameApp/BaseGameApp.h
++++ b/OpenClaw/Engine/GameApp/BaseGameApp.h
+@@ -249,6 +249,8 @@ public:
+ 
+     // HW Events
+     void OnEvent(SDL_Event& event);
++    bool OnGamepadEvent(const SDL_Event& event);
++    void OnGamepadKey(SDL_Keycode key, bool isPressed);
+     void OnDisplayChange(int newWidth, int newHeight);
+     void VOnRestore();
+     void VOnMinimized();

@@ -34,11 +34,5 @@ define OPENMOHAA_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin/openmohaa $(@D)/buildroot-build/openmohaa $(@D)/buildroot-build/code/client/cgame/cgame.so $(@D)/buildroot-build/code/server/fgame/game.so
 endef
 
-define OPENMOHAA_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENMOHAA_PKGDIR)/mohaa.keys
-endef
-
-OPENMOHAA_POST_INSTALL_TARGET_HOOKS += OPENMOHAA_EVMAPY
-
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

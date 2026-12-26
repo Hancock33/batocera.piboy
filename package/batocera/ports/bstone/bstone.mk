@@ -16,8 +16,6 @@ BSTONE_CONF_OPTS += -DBSTONE_CI_GIT_HASH="$(shell echo $(BSTONE_VERSION) | cut -
 
 define BSTONE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/src/bstone/bstone $(TARGET_DIR)/usr/bin/bstone
-	# evmapy config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(BSTONE_PKGDIR)/bstone.keys
 endef
 
 $(eval $(cmake-package))

@@ -28,6 +28,6 @@ class Tyrian(Emulator):
 
     async def configure(self) -> Command:
         if '2000' in self.rom.name:
-            return Command(['opentyrian2000', f'-t{_TYRIAN2000_DATA}/', '-j'])
+            return Command(['opentyrian2000', f'-t{_TYRIAN2000_DATA}/'])
 
         return Command(['opentyrian', f'-t{_TYRIAN_DATA}/', '-j'])

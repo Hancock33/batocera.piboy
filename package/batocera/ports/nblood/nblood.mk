@@ -31,9 +31,6 @@ define NBLOOD_BUILD_CMDS
 endef
 
 define NBLOOD_INSTALL_TARGET_CMDS
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/evmapy
-	$(INSTALL) -D -m 0644 $(NBLOOD_PKGDIR)/*.keys $(TARGET_DIR)/usr/share/evmapy
-
 	$(INSTALL) -m 0755 $(@D)/nblood      $(TARGET_DIR)/usr/bin/nblood
 	$(INSTALL) -m 0755 $(@D)/pcexhumed   $(TARGET_DIR)/usr/bin/pcexhumed
 	$(INSTALL) -m 0755 $(@D)/rednukem    $(TARGET_DIR)/usr/bin/rednukem

@@ -1,0 +1,35 @@
+Use the triggers as flippers too.
+
+diff --git a/SpaceCadetPinball/winmain.cpp b/SpaceCadetPinball/winmain.cpp
+index 836556f..beb3e8c 100644
+--- a/SpaceCadetPinball/winmain.cpp
++++ b/SpaceCadetPinball/winmain.cpp
+@@ -1042,6 +1042,28 @@ int winmain::event_handler(const SDL_Event* event)
+ 	case SDL_CONTROLLERBUTTONUP:
+ 		pb::InputUp({InputTypes::GameController, event->cbutton.button});
+ 		break;
++	case SDL_CONTROLLERAXISMOTION:
++		{
++			// The triggers work the flippers too, as the shoulder buttons do
++			static bool triggerDown[2] = {false, false};
++			const bool isLeft = event->caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT;
++			if (!isLeft && event->caxis.axis != SDL_CONTROLLER_AXIS_TRIGGERRIGHT)
++				break;
++
++			bool& isDown = triggerDown[isLeft ? 0 : 1];
++			const bool pressed = event->caxis.value > (isDown ? 11000 : 18000);
++			if (pressed == isDown)
++				break;
++
++			isDown = pressed;
++			const GameInput input{InputTypes::GameController,
++				isLeft ? SDL_CONTROLLER_BUTTON_LEFTSHOULDER : SDL_CONTROLLER_BUTTON_RIGHTSHOULDER};
++			if (pressed)
++				pb::InputDown(input);
++			else
++				pb::InputUp(input);
++		}
++		break;
+ 	default: ;
+ 	}
+ 

@@ -29,12 +29,5 @@ else
 VCMI_DEPENDENCIES += lua
 endif
 
-define VCMI_EVMAPY
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(VCMI_PKGDIR)/vcmi.keys
-endef
-
-VCMI_POST_INSTALL_TARGET_HOOKS += VCMI_EVMAPY
-
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

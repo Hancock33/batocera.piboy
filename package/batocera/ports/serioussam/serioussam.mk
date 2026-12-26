@@ -41,8 +41,6 @@ SERIOUSSAM_CONF_OPTS += -DUSE_ASM=OFF
 endif
 
 define SERIOUSSAM_INSTALL_TARGET_CMDS
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(SERIOUSSAM_PKGDIR)/*.keys
 	# TFE Assets
 	rm -rf $(TARGET_DIR)/usr/share/game_assets/samtfe
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/game_assets/samtfe/Bin

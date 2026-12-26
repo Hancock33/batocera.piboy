@@ -42,11 +42,5 @@ define OPENJKDF2_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/openjkdf2 $(TARGET_DIR)/usr/bin/openjkdf2
 endef
 
-define OPENJKDF2_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENJKDF2_PKGDIR)/openjkdf2.keys
-endef
-
-OPENJKDF2_POST_INSTALL_TARGET_HOOKS += OPENJKDF2_EVMAPY
-
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

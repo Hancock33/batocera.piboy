@@ -35,9 +35,6 @@ define ECWOLF_INSTALL_TARGET_CMDS
 	$(TARGET_STRIP) $(TARGET_DIR)/usr/share/ecwolf/ecwolf
 	$(INSTALL) -D -m 0644 $(@D)/ecwolf.pk3 $(TARGET_DIR)/usr/share/ecwolf/ecwolf.pk3
 	ln -sf /usr/share/ecwolf/ecwolf $(TARGET_DIR)/usr/bin/ecwolf
-
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(ECWOLF_PKGDIR)/ecwolf.keys
 endef
 
 $(eval $(cmake-package))

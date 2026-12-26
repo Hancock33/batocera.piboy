@@ -24,8 +24,6 @@ define SPACECADETPINBALL_HD_INSTALL_TARGET_CMDS
 	ln -sfn /userdata/roms/ports/spacecadetpinball/HD $(TARGET_DIR)/usr/share/spacecadetpinball/HD
 	ln -sfn /userdata/roms/ports/spacecadetpinball/Music $(TARGET_DIR)/usr/share/spacecadetpinball/Music
 	ln -sf /usr/share/spacecadetpinball/SpaceCadetPinball $(TARGET_DIR)/usr/bin/SpaceCadetPinball
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(SPACECADETPINBALL_HD_PKGDIR)/spacecadetpinball.keys
 endef
 
 $(eval $(cmake-package))

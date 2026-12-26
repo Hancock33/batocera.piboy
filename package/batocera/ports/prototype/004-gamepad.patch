@@ -1,0 +1,173 @@
+Control the game and its menus with an Xbox style pad, whatever its raw button
+numbers are.
+
+diff --git a/Engine.cpp b/Engine.cpp
+index 2d3c54b..a912fab 100755
+--- a/Engine.cpp
++++ b/Engine.cpp
+@@ -305,7 +305,7 @@ PROFILE_START_SLICE("ENGINE_Pump");
+ 					//joystick buttons
+ 					case SDL_JOYBUTTONDOWN:
+ 						{
+-							if(!bJoystickSupported)
++							if(!bJoystickSupported || IsGamepad(event.jbutton.which))
+ 								break;
+ 							int b = event.jbutton.button;
+ 							if(b<20)
+@@ -314,7 +314,7 @@ PROFILE_START_SLICE("ENGINE_Pump");
+ 						break;
+ 					case SDL_JOYBUTTONUP:
+ 						{
+-							if(!bJoystickSupported)
++							if(!bJoystickSupported || IsGamepad(event.jbutton.which))
+ 								break;
+ 							int b = event.jbutton.button;
+ 							if(b<20)
+@@ -323,16 +323,26 @@ PROFILE_START_SLICE("ENGINE_Pump");
+ 						break;
+ 					//joystick motion
+ 					case SDL_JOYAXISMOTION:
+-						if(!bJoystickSupported)
++						if(!bJoystickSupported || IsGamepad(event.jaxis.which))
+ 							break;
+ 						CheckJoystickMotion(event);
+ 						break;
+ 					//joystick hat (it the crosspad on a Xbox360 joystick)
+ 					case SDL_JOYHATMOTION:
+-						if(!bJoystickSupported)
++						if(!bJoystickSupported || IsGamepad(event.jhat.which))
+ 							break;
+ 						CheckJoystickHat(event);
+ 						break;
++#ifdef USE_SDL2
++					//pads with a known layout
++					case SDL_CONTROLLERBUTTONDOWN:
++					case SDL_CONTROLLERBUTTONUP:
++						CheckGamepadButton(event);
++						break;
++					case SDL_CONTROLLERAXISMOTION:
++						CheckGamepadAxis(event);
++						break;
++#endif
+ 
+ 					case SDL_QUIT:
+ 					bQuit = true;
+@@ -528,6 +538,69 @@ void Engine::CheckJoystickMotion(SDL_Event event)
+ //	gLog.OutPut("CheckJoystick END\n");
+ }
+ 
++//================================================================================================//
++						/***********************************
++						** Pads SDL knows the layout of **	
++						************************************/
++//================================================================================================//
++bool Engine::IsGamepad(int joystick)
++{
++#ifdef USE_SDL2
++	return SDL_GameControllerFromInstanceID(joystick) != NULL;
++#else
++	return false;
++#endif
++}
++
++#ifdef USE_SDL2
++//they press the default keys, which work in the menus and in the game
++void Engine::CheckGamepadButton(SDL_Event event)
++{
++	int key;
++	switch(event.cbutton.button)
++	{
++		case SDL_CONTROLLER_BUTTON_DPAD_UP:	key = SDLK_UP; break;
++		case SDL_CONTROLLER_BUTTON_DPAD_DOWN:	key = SDLK_DOWN; break;
++		case SDL_CONTROLLER_BUTTON_DPAD_LEFT:	key = SDLK_LEFT; break;
++		case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:	key = SDLK_RIGHT; break;
++		case SDL_CONTROLLER_BUTTON_A:
++		case SDL_CONTROLLER_BUTTON_START:	key = SDLK_z; break;
++		case SDL_CONTROLLER_BUTTON_B:		key = SDLK_x; break;
++		case SDL_CONTROLLER_BUTTON_BACK:	key = SDLK_ESCAPE; break;
++		default: return;
++	}
++	KeyStateAlltered(key, event.cbutton.state == SDL_PRESSED);
++}
++
++void Engine::CheckGamepadAxis(SDL_Event event)
++{
++	int *old, negative, positive;
++	if(event.caxis.axis == SDL_CONTROLLER_AXIS_LEFTX)
++	{
++		old = &oldPadAxisH;
++		negative = SDLK_LEFT;
++		positive = SDLK_RIGHT;
++	}
++	else if(event.caxis.axis == SDL_CONTROLLER_AXIS_LEFTY)
++	{
++		old = &oldPadAxisV;
++		negative = SDLK_UP;
++		positive = SDLK_DOWN;
++	}
++	else
++		return;
++
++	int axis = event.caxis.value<-16384 ? -1 : (event.caxis.value>16384 ? 1 : 0);
++	if(axis == *old)
++		return;
++	if(*old != 0)
++		KeyStateAlltered(*old<0 ? negative : positive, false);
++	if(axis != 0)
++		KeyStateAlltered(axis<0 ? negative : positive, true);
++	*old = axis;
++}
++#endif
++
+ void Engine::CheckJoystickHat(SDL_Event event)
+ {
+ //	gLog.OutPut("CheckJoystickHat START\n");
+diff --git a/Engine.h b/Engine.h
+index 03a845a..66f1d9e 100755
+--- a/Engine.h
++++ b/Engine.h
+@@ -165,6 +165,11 @@ private:
+ 		void InitializeKeys();
+ 		void CheckJoystickMotion(SDL_Event e);
+ 		void CheckJoystickHat(SDL_Event e);
++		bool IsGamepad(int joystick);
++#ifdef USE_SDL2
++		void CheckGamepadButton(SDL_Event e);
++		void CheckGamepadAxis(SDL_Event e);
++#endif
+ 		void ConfigureKey(int keyIndex, bool set, int keyPressed);
+ 		void KeyStateAlltered(int key,bool state);
+ 		void KeysPostUpdate();
+diff --git a/UTIL_SDL.cpp b/UTIL_SDL.cpp
+index 6126ce5..c899a2f 100755
+--- a/UTIL_SDL.cpp
++++ b/UTIL_SDL.cpp
+@@ -115,7 +115,11 @@ namespace UTIL_SDL
+ 		SDL_Joystick* pad;
+ 		gLog.OutPut("\n[Searching for Joystick]\n");
+ 
++#ifdef USE_SDL2
++		SDL_InitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
++#else
+ 		SDL_Init(SDL_INIT_JOYSTICK);
++#endif
+ 		int numJoy=0;
+ 		if(!(numJoy=SDL_NumJoysticks()))
+ 		{
+@@ -126,6 +130,16 @@ namespace UTIL_SDL
+ 		for(int n=0; n<numJoy; n++)
+ 		{
+ 			char sz[256];
++#ifdef USE_SDL2
++			// pads SDL knows the layout of send SDL_CONTROLLER* events
++			if(SDL_IsGameController(n) && SDL_GameControllerOpen(n))
++			{
++				sprintf(sz,"Game controller %i found and intialized.\n",n);
++				gLog.OutPut(sz);
++				bJoyFound = true;
++				continue;
++			}
++#endif
+ 			pad = SDL_JoystickOpen(n);
+ 			if(!pad)
+ 			{

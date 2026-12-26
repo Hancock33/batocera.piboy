@@ -44,11 +44,5 @@ define VKQUAKE3_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/build/release-linux-$(VKQUAKE3_ARCH)/renderer_vulkan_$(VKQUAKE3_ARCH).so   $(TARGET_DIR)/usr/bin/quake3/
 endef
 
-define VKQUAKE3_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(VKQUAKE3_PKGDIR)/quake3.keys
-endef
-
-VKQUAKE3_POST_INSTALL_TARGET_HOOKS += VKQUAKE3_EVMAPY
-
 $(eval $(generic-package))
 $(eval $(emulator-info-package))

@@ -149,7 +149,4 @@ class Openclaw(Emulator):
     async def configure(self) -> Command:
         self._ensure_config()
 
-        return Command(
-            ['openclaw'],
-            env={'SDL_AUTO_UPDATE_JOYSTICKS': '0'},
-        )
+        return Command(['openclaw'])

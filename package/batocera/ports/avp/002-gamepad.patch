@@ -1,0 +1,155 @@
+Make an Xbox style pad work without any configuration. It presses the game's
+default keys, enter and escape in the menus, and the right stick is the mouse.
+The game's own joystick code is off by default and has no second stick.
+
+diff --git a/src/frontend/main.c b/src/frontend/main.c
+index bf96694..561040e 100644
+--- a/src/frontend/main.c
++++ b/src/frontend/main.c
+@@ -1319,6 +1319,113 @@ static void handle_keypress(int key, int unicode, int press)
+ 	KeyboardInput[key] = press;
+ }
+ 
++static bool PadAxisPressed(SDL_GamepadAxis axis, int sign, bool wasPressed)
++{
++	int value = SDL_GetGamepadAxis(gamepad, axis) * sign;
++
++	return value > (wasPressed ? 10000 : 14000);
++}
++
++/* Presses the default keys for an Xbox style pad, which works in the menus and in the game */
++static void HandleGamepadKeys(void)
++{
++	enum { PAD_LEFT = SDL_GAMEPAD_BUTTON_COUNT, PAD_RIGHT, PAD_UP, PAD_DOWN, PAD_INPUTS };
++	static int heldKey[PAD_INPUTS]; /* key + 1, so that zero means none */
++	const bool inMenu = AvP.GameMode != I_GM_Playing || InGameMenusAreRunning();
++	int i;
++
++	for (i = 0; i < PAD_INPUTS; i++)
++	{
++		const bool wasPressed = heldKey[i] != 0;
++		bool pressed = false;
++		int key = -1;
++
++		switch (i)
++		{
++		case SDL_GAMEPAD_BUTTON_SOUTH: key = inMenu ? KEY_CR : KEY_RIGHTSHIFT; break; /* jump */
++		case SDL_GAMEPAD_BUTTON_EAST: key = inMenu ? KEY_ESCAPE : KEY_RIGHTCTRL; break; /* crouch */
++		case SDL_GAMEPAD_BUTTON_WEST: key = KEY_SPACE; break; /* operate */
++		case SDL_GAMEPAD_BUTTON_NORTH: key = KEY_SLASH; break; /* vision */
++		case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: key = KEY_LBRACKET; break; /* previous weapon */
++		case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: key = KEY_RBRACKET; break; /* next weapon */
++		case SDL_GAMEPAD_BUTTON_LEFT_STICK: key = KEY_LEFTSHIFT; break; /* walk */
++		case SDL_GAMEPAD_BUTTON_RIGHT_STICK: key = KEY_FSTOP; break; /* flare, cloak or taunt */
++		case SDL_GAMEPAD_BUTTON_START: key = KEY_ESCAPE; break;
++		case SDL_GAMEPAD_BUTTON_BACK: key = KEY_TAB; break;
++		case SDL_GAMEPAD_BUTTON_DPAD_UP: key = KEY_UP; break;
++		case SDL_GAMEPAD_BUTTON_DPAD_DOWN: key = KEY_DOWN; break;
++		case SDL_GAMEPAD_BUTTON_DPAD_LEFT: key = KEY_LEFT; break;
++		case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: key = KEY_RIGHT; break;
++		case PAD_LEFT: key = inMenu ? KEY_LEFT : KEY_A; break;
++		case PAD_RIGHT: key = inMenu ? KEY_RIGHT : KEY_D; break;
++		case PAD_UP: key = inMenu ? KEY_UP : KEY_W; break;
++		case PAD_DOWN: key = inMenu ? KEY_DOWN : KEY_S; break;
++		}
++		if (key == -1)
++			continue;
++
++		if (gamepad)
++		{
++			if (i < SDL_GAMEPAD_BUTTON_COUNT)
++				pressed = SDL_GetGamepadButton(gamepad, (SDL_GamepadButton)i);
++			else
++				pressed = PadAxisPressed(i <= PAD_RIGHT ? SDL_GAMEPAD_AXIS_LEFTX : SDL_GAMEPAD_AXIS_LEFTY,
++					(i == PAD_LEFT || i == PAD_UP) ? -1 : 1, wasPressed);
++		}
++
++		if (pressed && !wasPressed)
++		{
++			handle_keypress(key, 0, 1);
++			heldKey[i] = key + 1;
++		}
++		else if (!pressed && wasPressed)
++		{
++			/* release the key that was pressed, a menu may have opened since */
++			handle_keypress(heldKey[i] - 1, 0, 0);
++			heldKey[i] = 0;
++		}
++	}
++}
++
++/* The triggers are the mouse buttons and the right stick moves the mouse */
++static void HandleGamepadMouse(float *x, float *y, int *buttons)
++{
++	static bool leftTrigger, rightTrigger;
++	float stick[2];
++	int i;
++
++	if (!gamepad)
++	{
++		leftTrigger = rightTrigger = false;
++		return;
++	}
++
++	leftTrigger = PadAxisPressed(SDL_GAMEPAD_AXIS_LEFT_TRIGGER, 1, leftTrigger);
++	rightTrigger = PadAxisPressed(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, 1, rightTrigger);
++	if (leftTrigger)
++		*buttons |= SDL_BUTTON_MASK(3);
++	if (rightTrigger)
++		*buttons |= SDL_BUTTON_MASK(1);
++
++	for (i = 0; i < 2; i++)
++	{
++		const float deadzone = 0.2f;
++		float value = SDL_GetGamepadAxis(gamepad, i ? SDL_GAMEPAD_AXIS_RIGHTY : SDL_GAMEPAD_AXIS_RIGHTX) / 32767.0f;
++		float size = SDL_fabsf(value);
++
++		if (size < deadzone)
++		{
++			stick[i] = 0.0f;
++			continue;
++		}
++		size = SDL_min((size - deadzone) / (1.0f - deadzone), 1.0f);
++		/* mouse counts for this frame, NormalFrameTime is 65536 for one second */
++		stick[i] = (value < 0.0f ? -1.0f : 1.0f) * size * size * NormalFrameTime / 65536.0f;
++	}
++	*x += stick[0] * 1200.0f;
++	*y += stick[1] * 700.0f;
++}
++
+ void CheckForWindowsMessages()
+ {
+ 	SDL_Event event;
+@@ -1458,6 +1565,8 @@ void CheckForWindowsMessages()
+ 		}
+ 	}
+ 
++	HandleGamepadKeys();
++
+ 	wantmouse = (SDL_GetWindowRelativeMouseMode(window) == true);
+ 	if (lastWantMouse != -1 && wantmouse != lastWantMouse)
+ 	{
+@@ -1472,6 +1581,7 @@ void CheckForWindowsMessages()
+ 		x = 0.0f;
+ 		y = 0.0f;
+ 	}
++	HandleGamepadMouse(&x, &y, &buttons);
+ 
+ 	if (wantmouse)
+ 	{
+@@ -1513,6 +1623,15 @@ void CheckForWindowsMessages()
+ 	{
+ 		int x;
+ 		ReadJoysticks();
++		if (gamepad)
++		{
++			/* already handled as keys and mouse */
++			JoystickData.dwXpos = 32768;
++			JoystickData.dwYpos = 32768;
++			JoystickData.dwRpos = 32768;
++			JoystickData.dwUpos = 32768;
++			JoystickData.dwPOV = (DWORD)-1;
++		}
+ 
+ 		for (x = 0; x < 16; x++)
+ 		{

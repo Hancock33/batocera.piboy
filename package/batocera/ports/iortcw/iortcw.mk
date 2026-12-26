@@ -84,11 +84,5 @@ define IORTCW_INSTALL_TARGET_CMDS
 		$(INSTALL) -D $(@D)/MP/build/release-linux-$(IORTCW_ARCH)/renderer_mp*.so		$(TARGET_DIR)/usr/bin/rtcw/;)
 endef
 
-define IORTCW_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(IORTCW_PKGDIR)/rtcw.keys
-endef
-
-IORTCW_POST_INSTALL_TARGET_HOOKS += IORTCW_EVMAPY
-
 $(eval $(generic-package))
 $(eval $(emulator-info-package))

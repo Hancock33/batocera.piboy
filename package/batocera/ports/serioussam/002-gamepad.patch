@@ -1,0 +1,510 @@
+Make an Xbox style pad work without any configuration. It presses the default
+keys and mouse buttons, the menu keys in the menus, and the right stick is the
+mouse.
+
+diff --git a/SamTFE/Sources/Engine/Base/SDL/SDLInput.cpp b/SamTFE/Sources/Engine/Base/SDL/SDLInput.cpp
+index d8bba52..246cdec 100644
+--- a/SamTFE/Sources/Engine/Base/SDL/SDLInput.cpp
++++ b/SamTFE/Sources/Engine/Base/SDL/SDLInput.cpp
+@@ -308,8 +308,205 @@ static void SetKeyFromEvent(const SDL_Event *event, const BOOL bDown)
+ }
+ 
+ 
++// Xbox style pads press the default keys and mouse buttons. The game reads them as
++// SDL events, the menus as well. The right stick moves the mouse, see GetInput().
++static SDL_GameController *_pGamepad = NULL;
++
++enum PadInput {
++  PAD_LEFT = SDL_CONTROLLER_BUTTON_MAX, PAD_RIGHT, PAD_UP, PAD_DOWN,
++  PAD_LEFTTRIGGER, PAD_RIGHTTRIGGER,
++  PAD_INPUTS
++};
++
++// mouse buttons and the wheel are negative
++#define PADKEY_MOUSE(button) (-(button))
++#define PADKEY_WHEELUP   (-100)
++#define PADKEY_WHEELDOWN (-101)
++
++static int GetPadKey(int iInput, BOOL bInMenu)
++{
++  if (bInMenu) {
++    switch (iInput) {
++      case SDL_CONTROLLER_BUTTON_A:
++      case SDL_CONTROLLER_BUTTON_START:       return SDLK_RETURN;
++      case SDL_CONTROLLER_BUTTON_B:
++      case SDL_CONTROLLER_BUTTON_BACK:        return SDLK_ESCAPE;
++      case SDL_CONTROLLER_BUTTON_X:           return SDLK_BACKSPACE;
++      case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:  return SDLK_PAGEUP;
++      case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: return SDLK_PAGEDOWN;
++      case SDL_CONTROLLER_BUTTON_DPAD_UP:
++      case PAD_UP:                            return SDLK_UP;
++      case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
++      case PAD_DOWN:                          return SDLK_DOWN;
++      case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
++      case PAD_LEFT:                          return SDLK_LEFT;
++      case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
++      case PAD_RIGHT:                         return SDLK_RIGHT;
++      default:                                return 0;
++    }
++  }
++
++  switch (iInput) {
++    case SDL_CONTROLLER_BUTTON_A:             return SDLK_SPACE;       // jump
++    case SDL_CONTROLLER_BUTTON_B:             return SDLK_c;           // duck
++    case SDL_CONTROLLER_BUTTON_X:             return SDLK_LALT;        // reload
++    case SDL_CONTROLLER_BUTTON_Y:             return PADKEY_MOUSE(SDL_BUTTON_MIDDLE);  // flip weapon
++    case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:  return PADKEY_WHEELUP;   // previous weapon
++    case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: return PADKEY_WHEELDOWN; // next weapon
++    case SDL_CONTROLLER_BUTTON_LEFTSTICK:     return SDLK_LSHIFT;      // walk
++    case SDL_CONTROLLER_BUTTON_RIGHTSTICK:    return SDLK_HOME;        // center view
++    case SDL_CONTROLLER_BUTTON_START:         return SDLK_RETURN;      // NETRICSA
++    case SDL_CONTROLLER_BUTTON_BACK:          return SDLK_ESCAPE;
++    case SDL_CONTROLLER_BUTTON_DPAD_UP:
++    case PAD_UP:                              return SDLK_UP;
++    case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
++    case PAD_DOWN:                            return SDLK_DOWN;
++    case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
++    case PAD_LEFT:                            return SDLK_LEFT;
++    case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
++    case PAD_RIGHT:                           return SDLK_RIGHT;
++    case PAD_LEFTTRIGGER:                     return PADKEY_MOUSE(SDL_BUTTON_RIGHT);   // use, sniper zoom
++    case PAD_RIGHTTRIGGER:                    return SDLK_LCTRL;       // fire
++    default:                                  return 0;
++  }
++}
++
++static void PushPadKey(int iKey, BOOL bDown)
++{
++  SDL_Event event;
++  SDL_zero(event);
++
++  if (iKey==PADKEY_WHEELUP || iKey==PADKEY_WHEELDOWN) {
++    if (!bDown) return;
++    event.type = SDL_MOUSEWHEEL;
++    event.wheel.y = (iKey==PADKEY_WHEELUP) ? 1 : -1;
++  } else if (iKey<0) {
++    event.type = bDown ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP;
++    event.button.button = (Uint8)-iKey;
++    event.button.state = bDown ? SDL_PRESSED : SDL_RELEASED;
++  } else {
++    event.type = bDown ? SDL_KEYDOWN : SDL_KEYUP;
++    event.key.state = bDown ? SDL_PRESSED : SDL_RELEASED;
++    event.key.keysym.sym = (SDL_Keycode)iKey;
++    event.key.keysym.scancode = SDL_GetScancodeFromKey((SDL_Keycode)iKey);
++  }
++  SDL_PushEvent(&event);
++}
++
++static void SetPadInput(int iInput, BOOL bDown)
++{
++  static int aiHeldKeys[PAD_INPUTS];
++
++  if (bDown && aiHeldKeys[iInput]==0) {
++    // input is only enabled while playing
++    const int iKey = GetPadKey(iInput, !_pInput->IsInputEnabled());
++    if (iKey!=0) {
++      PushPadKey(iKey, TRUE);
++      aiHeldKeys[iInput] = iKey;
++    }
++  } else if (!bDown && aiHeldKeys[iInput]!=0) {
++    // release the key that was pressed, a menu may have opened since
++    PushPadKey(aiHeldKeys[iInput], FALSE);
++    aiHeldKeys[iInput] = 0;
++  }
++}
++
++static void SetPadAxis(int iInput, int iValue)
++{
++  static BOOL abHeld[PAD_INPUTS];
++  const BOOL bDown = iValue>(abHeld[iInput] ? 10000 : 14000);
++  if (bDown!=abHeld[iInput]) {
++    abHeld[iInput] = bDown;
++    SetPadInput(iInput, bDown);
++  }
++}
++
++static void OpenGamepad(int iDevice)
++{
++  if (_pGamepad==NULL && SDL_IsGameController(iDevice)) {
++    _pGamepad = SDL_GameControllerOpen(iDevice);
++  }
++}
++
++static void HandlePadEvent(const SDL_Event *event)
++{
++  switch (event->type) {
++    case SDL_CONTROLLERDEVICEADDED:
++      OpenGamepad(event->cdevice.which);
++      break;
++
++    case SDL_CONTROLLERDEVICEREMOVED:
++      if (_pGamepad!=NULL && SDL_GameControllerFromInstanceID(event->cdevice.which)==_pGamepad) {
++        SDL_GameControllerClose(_pGamepad);
++        _pGamepad = NULL;
++        for (int i=0; i<PAD_INPUTS; i++) {
++          SetPadInput(i, FALSE);
++        }
++      }
++      break;
++
++    case SDL_CONTROLLERBUTTONDOWN:
++    case SDL_CONTROLLERBUTTONUP:
++      if (event->cbutton.button<SDL_CONTROLLER_BUTTON_MAX) {
++        SetPadInput(event->cbutton.button, event->cbutton.state==SDL_PRESSED);
++      }
++      break;
++
++    case SDL_CONTROLLERAXISMOTION:
++      switch (event->caxis.axis) {
++        case SDL_CONTROLLER_AXIS_LEFTX:
++          SetPadAxis(PAD_LEFT, -event->caxis.value);
++          SetPadAxis(PAD_RIGHT, event->caxis.value);
++          break;
++        case SDL_CONTROLLER_AXIS_LEFTY:
++          SetPadAxis(PAD_UP, -event->caxis.value);
++          SetPadAxis(PAD_DOWN, event->caxis.value);
++          break;
++        case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
++          SetPadAxis(PAD_LEFTTRIGGER, event->caxis.value);
++          break;
++        case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
++          SetPadAxis(PAD_RIGHTTRIGGER, event->caxis.value);
++          break;
++      }
++      break;
++  }
++}
++
++// mouse movement of the right stick since the last call
++static void AddPadLook(int &iMouseX, int &iMouseY)
++{
++  static Uint32 tmLast = 0;
++  static FLOAT afRest[2] = { 0.0f, 0.0f };
++  // mouse counts per second at full deflection
++  static const FLOAT afSpeed[2] = { 1000.0f, 600.0f };
++  const Uint32 tmNow = SDL_GetTicks();
++  const Uint32 tmPassed = Min(tmNow-tmLast, Uint32(50));
++  tmLast = tmNow;
++
++  if (_pGamepad==NULL) {
++    return;
++  }
++
++  int aiMove[2];
++  for (int i=0; i<2; i++) {
++    const FLOAT fValue = SDL_GameControllerGetAxis(_pGamepad,
++      i==0 ? SDL_CONTROLLER_AXIS_RIGHTX : SDL_CONTROLLER_AXIS_RIGHTY)/32767.0f;
++    if (Abs(fValue)>=0.2f) {
++      afRest[i] += fValue*Abs(fValue)*afSpeed[i]*tmPassed/1000.0f;
++    }
++    aiMove[i] = (int)afRest[i];
++    afRest[i] -= aiMove[i];
++  }
++  iMouseX += aiMove[0];
++  iMouseY += aiMove[1];
++}
++
++
+ static void sdl_event_handler(const SDL_Event *event)
+ {
++    HandlePadEvent(event);
++
+     switch (event->type)
+     {
+         case SDL_MOUSEMOTION:
+@@ -524,6 +721,13 @@ BOOL CInput::PlatformInit(void)
+ 
+   sl_csInput.cs_iIndex = 3000;
+ 
++  // the game is playable without a pad
++  if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) == 0) {
++    for (int i = 0; i < SDL_NumJoysticks(); i++) {
++      OpenGamepad(i);
++    }
++  }
++
+   return(TRUE);
+ }
+ 
+@@ -531,6 +735,11 @@ BOOL CInput::PlatformInit(void)
+ // destructor
+ CInput::~CInput()
+ {
++  if (_pGamepad != NULL) {
++    SDL_GameControllerClose(_pGamepad);
++    _pGamepad = NULL;
++  }
++
+   if (sticks != NULL) {
+     int max = ctJoysticks;
+     for (int i = 0; i < max; i++) {
+@@ -670,7 +879,7 @@ void CInput::DisableInput( void)
+   // skip if allready disabled
+   if( !inp_bInputEnabled) return;
+ 
+-  SDL_JoystickEventState(SDL_DISABLE);
++  // the joystick events stay on, a pad works in the menus too
+ 
+   // show mouse on screen
+   SDL_SetRelativeMouseMode(SDL_FALSE);
+@@ -759,6 +968,7 @@ void CInput::GetInput(BOOL bPreScan)
+   #ifdef USE_MOUSEWARP
+   int iMx, iMy;
+   SDL_GetRelativeMouseState(&iMx, &iMy);
++  AddPadLook(iMx, iMy);
+   mouse_relative_x = iMx;
+   mouse_relative_y = iMy;
+   #else
+diff --git a/SamTSE/Sources/Engine/Base/SDL/SDLInput.cpp b/SamTSE/Sources/Engine/Base/SDL/SDLInput.cpp
+index 703786f..aa0d479 100644
+--- a/SamTSE/Sources/Engine/Base/SDL/SDLInput.cpp
++++ b/SamTSE/Sources/Engine/Base/SDL/SDLInput.cpp
+@@ -321,8 +321,205 @@ static void SetKeyFromEvent(const SDL_Event *event, const BOOL bDown)
+ }
+ 
+ 
++// Xbox style pads press the default keys and mouse buttons. The game reads them as
++// SDL events, the menus as well. The right stick moves the mouse, see GetInput().
++static SDL_GameController *_pGamepad = NULL;
++
++enum PadInput {
++  PAD_LEFT = SDL_CONTROLLER_BUTTON_MAX, PAD_RIGHT, PAD_UP, PAD_DOWN,
++  PAD_LEFTTRIGGER, PAD_RIGHTTRIGGER,
++  PAD_INPUTS
++};
++
++// mouse buttons and the wheel are negative
++#define PADKEY_MOUSE(button) (-(button))
++#define PADKEY_WHEELUP   (-100)
++#define PADKEY_WHEELDOWN (-101)
++
++static int GetPadKey(int iInput, BOOL bInMenu)
++{
++  if (bInMenu) {
++    switch (iInput) {
++      case SDL_CONTROLLER_BUTTON_A:
++      case SDL_CONTROLLER_BUTTON_START:       return SDLK_RETURN;
++      case SDL_CONTROLLER_BUTTON_B:
++      case SDL_CONTROLLER_BUTTON_BACK:        return SDLK_ESCAPE;
++      case SDL_CONTROLLER_BUTTON_X:           return SDLK_BACKSPACE;
++      case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:  return SDLK_PAGEUP;
++      case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: return SDLK_PAGEDOWN;
++      case SDL_CONTROLLER_BUTTON_DPAD_UP:
++      case PAD_UP:                            return SDLK_UP;
++      case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
++      case PAD_DOWN:                          return SDLK_DOWN;
++      case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
++      case PAD_LEFT:                          return SDLK_LEFT;
++      case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
++      case PAD_RIGHT:                         return SDLK_RIGHT;
++      default:                                return 0;
++    }
++  }
++
++  switch (iInput) {
++    case SDL_CONTROLLER_BUTTON_A:             return SDLK_SPACE;       // jump
++    case SDL_CONTROLLER_BUTTON_B:             return SDLK_c;           // duck
++    case SDL_CONTROLLER_BUTTON_X:             return SDLK_LALT;        // reload
++    case SDL_CONTROLLER_BUTTON_Y:             return PADKEY_MOUSE(SDL_BUTTON_MIDDLE);  // flip weapon
++    case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:  return PADKEY_WHEELUP;   // previous weapon
++    case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: return PADKEY_WHEELDOWN; // next weapon
++    case SDL_CONTROLLER_BUTTON_LEFTSTICK:     return SDLK_LSHIFT;      // walk
++    case SDL_CONTROLLER_BUTTON_RIGHTSTICK:    return SDLK_HOME;        // center view
++    case SDL_CONTROLLER_BUTTON_START:         return SDLK_RETURN;      // NETRICSA
++    case SDL_CONTROLLER_BUTTON_BACK:          return SDLK_ESCAPE;
++    case SDL_CONTROLLER_BUTTON_DPAD_UP:
++    case PAD_UP:                              return SDLK_UP;
++    case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
++    case PAD_DOWN:                            return SDLK_DOWN;
++    case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
++    case PAD_LEFT:                            return SDLK_LEFT;
++    case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
++    case PAD_RIGHT:                           return SDLK_RIGHT;
++    case PAD_LEFTTRIGGER:                     return PADKEY_MOUSE(SDL_BUTTON_RIGHT);   // use, sniper zoom
++    case PAD_RIGHTTRIGGER:                    return SDLK_LCTRL;       // fire
++    default:                                  return 0;
++  }
++}
++
++static void PushPadKey(int iKey, BOOL bDown)
++{
++  SDL_Event event;
++  SDL_zero(event);
++
++  if (iKey==PADKEY_WHEELUP || iKey==PADKEY_WHEELDOWN) {
++    if (!bDown) return;
++    event.type = SDL_MOUSEWHEEL;
++    event.wheel.y = (iKey==PADKEY_WHEELUP) ? 1 : -1;
++  } else if (iKey<0) {
++    event.type = bDown ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP;
++    event.button.button = (Uint8)-iKey;
++    event.button.state = bDown ? SDL_PRESSED : SDL_RELEASED;
++  } else {
++    event.type = bDown ? SDL_KEYDOWN : SDL_KEYUP;
++    event.key.state = bDown ? SDL_PRESSED : SDL_RELEASED;
++    event.key.keysym.sym = (SDL_Keycode)iKey;
++    event.key.keysym.scancode = SDL_GetScancodeFromKey((SDL_Keycode)iKey);
++  }
++  SDL_PushEvent(&event);
++}
++
++static void SetPadInput(int iInput, BOOL bDown)
++{
++  static int aiHeldKeys[PAD_INPUTS];
++
++  if (bDown && aiHeldKeys[iInput]==0) {
++    // input is only enabled while playing
++    const int iKey = GetPadKey(iInput, !_pInput->IsInputEnabled());
++    if (iKey!=0) {
++      PushPadKey(iKey, TRUE);
++      aiHeldKeys[iInput] = iKey;
++    }
++  } else if (!bDown && aiHeldKeys[iInput]!=0) {
++    // release the key that was pressed, a menu may have opened since
++    PushPadKey(aiHeldKeys[iInput], FALSE);
++    aiHeldKeys[iInput] = 0;
++  }
++}
++
++static void SetPadAxis(int iInput, int iValue)
++{
++  static BOOL abHeld[PAD_INPUTS];
++  const BOOL bDown = iValue>(abHeld[iInput] ? 10000 : 14000);
++  if (bDown!=abHeld[iInput]) {
++    abHeld[iInput] = bDown;
++    SetPadInput(iInput, bDown);
++  }
++}
++
++static void OpenGamepad(int iDevice)
++{
++  if (_pGamepad==NULL && SDL_IsGameController(iDevice)) {
++    _pGamepad = SDL_GameControllerOpen(iDevice);
++  }
++}
++
++static void HandlePadEvent(const SDL_Event *event)
++{
++  switch (event->type) {
++    case SDL_CONTROLLERDEVICEADDED:
++      OpenGamepad(event->cdevice.which);
++      break;
++
++    case SDL_CONTROLLERDEVICEREMOVED:
++      if (_pGamepad!=NULL && SDL_GameControllerFromInstanceID(event->cdevice.which)==_pGamepad) {
++        SDL_GameControllerClose(_pGamepad);
++        _pGamepad = NULL;
++        for (int i=0; i<PAD_INPUTS; i++) {
++          SetPadInput(i, FALSE);
++        }
++      }
++      break;
++
++    case SDL_CONTROLLERBUTTONDOWN:
++    case SDL_CONTROLLERBUTTONUP:
++      if (event->cbutton.button<SDL_CONTROLLER_BUTTON_MAX) {
++        SetPadInput(event->cbutton.button, event->cbutton.state==SDL_PRESSED);
++      }
++      break;
++
++    case SDL_CONTROLLERAXISMOTION:
++      switch (event->caxis.axis) {
++        case SDL_CONTROLLER_AXIS_LEFTX:
++          SetPadAxis(PAD_LEFT, -event->caxis.value);
++          SetPadAxis(PAD_RIGHT, event->caxis.value);
++          break;
++        case SDL_CONTROLLER_AXIS_LEFTY:
++          SetPadAxis(PAD_UP, -event->caxis.value);
++          SetPadAxis(PAD_DOWN, event->caxis.value);
++          break;
++        case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
++          SetPadAxis(PAD_LEFTTRIGGER, event->caxis.value);
++          break;
++        case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
++          SetPadAxis(PAD_RIGHTTRIGGER, event->caxis.value);
++          break;
++      }
++      break;
++  }
++}
++
++// mouse movement of the right stick since the last call
++static void AddPadLook(int &iMouseX, int &iMouseY)
++{
++  static Uint32 tmLast = 0;
++  static FLOAT afRest[2] = { 0.0f, 0.0f };
++  // mouse counts per second at full deflection
++  static const FLOAT afSpeed[2] = { 1000.0f, 600.0f };
++  const Uint32 tmNow = SDL_GetTicks();
++  const Uint32 tmPassed = Min(tmNow-tmLast, Uint32(50));
++  tmLast = tmNow;
++
++  if (_pGamepad==NULL) {
++    return;
++  }
++
++  int aiMove[2];
++  for (int i=0; i<2; i++) {
++    const FLOAT fValue = SDL_GameControllerGetAxis(_pGamepad,
++      i==0 ? SDL_CONTROLLER_AXIS_RIGHTX : SDL_CONTROLLER_AXIS_RIGHTY)/32767.0f;
++    if (Abs(fValue)>=0.2f) {
++      afRest[i] += fValue*Abs(fValue)*afSpeed[i]*tmPassed/1000.0f;
++    }
++    aiMove[i] = (int)afRest[i];
++    afRest[i] -= aiMove[i];
++  }
++  iMouseX += aiMove[0];
++  iMouseY += aiMove[1];
++}
++
++
+ static void sdl_event_handler(const SDL_Event *event)
+ {
++    HandlePadEvent(event);
++
+     switch (event->type)
+     {
+         case SDL_MOUSEMOTION:
+@@ -537,6 +734,13 @@ BOOL CInput::PlatformInit(void)
+ 
+   sl_csInput.cs_iIndex = 3000;
+ 
++  // the game is playable without a pad
++  if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) == 0) {
++    for (int i = 0; i < SDL_NumJoysticks(); i++) {
++      OpenGamepad(i);
++    }
++  }
++
+   return(TRUE);
+ }
+ 
+@@ -544,6 +748,11 @@ BOOL CInput::PlatformInit(void)
+ // destructor
+ CInput::~CInput()
+ {
++  if (_pGamepad != NULL) {
++    SDL_GameControllerClose(_pGamepad);
++    _pGamepad = NULL;
++  }
++
+   if (sticks != NULL) {
+     int max = ctJoysticks;
+     for (int i = 0; i < max; i++) {
+@@ -683,7 +892,7 @@ void CInput::DisableInput( void)
+   // skip if allready disabled
+   if( !inp_bInputEnabled) return;
+ 
+-  SDL_JoystickEventState(SDL_DISABLE);
++  // the joystick events stay on, a pad works in the menus too
+ 
+   // show mouse on screen
+   SDL_SetRelativeMouseMode(SDL_FALSE);
+@@ -772,6 +981,7 @@ void CInput::GetInput(BOOL bPreScan)
+   #ifdef USE_MOUSEWARP
+   int iMx, iMy;
+   SDL_GetRelativeMouseState(&iMx, &iMy);
++  AddPadLook(iMx, iMy);
+   mouse_relative_x = iMx;
+   mouse_relative_y = iMy;
+   #else

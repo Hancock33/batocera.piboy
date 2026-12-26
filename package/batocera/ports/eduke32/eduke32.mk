@@ -31,9 +31,6 @@ define EDUKE32_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/eduke32 $(TARGET_DIR)/usr/bin/eduke32
 	$(INSTALL) -D -m 0755 $(@D)/voidsw  $(TARGET_DIR)/usr/bin/voidsw
 	$(INSTALL) -D -m 0755 $(@D)/fury    $(TARGET_DIR)/usr/bin/ionfury
-
-	# evmap config
-	$(INSTALL) -D -m 0644 $(EDUKE32_PKGDIR)/ionfury.keys $(TARGET_DIR)/usr/share/evmapy/ionfury.keys
 endef
 
 $(eval $(generic-package))

@@ -1,0 +1,216 @@
+Give PCExhumed default controls for an Xbox style pad, like NBlood and Rednukem
+have, and let the pad control its menus, which only read the keyboard.
+
+diff --git a/source/exhumed/src/config.cpp b/source/exhumed/src/config.cpp
+index 951f399..5af32cc 100644
+--- a/source/exhumed/src/config.cpp
++++ b/source/exhumed/src/config.cpp
+@@ -439,6 +439,53 @@ void CONFIG_SetDefaultKeys(const char (*keyptr)[kMaxGameFuncLen], bool lazy/*=fa
+     }
+ }
+ 
++// the layout of an Xbox style controller, in the order of SDL's controller buttons
++static char const *const joystickdefaults[] =
++{
++    "Jump",
++    "Crouch",
++    "Open",
++    "Inventory",
++    "Map",
++    "",
++    "",                     // Start presses Escape, see HandleControllerKeys()
++    "Toggle_Crosshair",
++    "Look_Straight",
++    "Previous_Weapon",
++    "Next_Weapon",
++    "Zoom_In",
++    "Zoom_Out",
++    "Inventory_Left",
++    "Inventory_Right",
++};
++
++static int32_t const joystickanalogdefaults[] =
++{
++    analog_strafing,
++    analog_moving,
++    analog_turning,
++    analog_lookingupanddown,
++};
++
++static void CONFIG_SetJoystickDefaults(void)
++{
++    for (int i=0; i<MAXJOYBUTTONSANDHATS; i++)
++    {
++        CONFIG_SetJoystickButtonFunction(i, 0, i < ARRAY_SSIZE(joystickdefaults) ? CONFIG_FunctionNameToNum(joystickdefaults[i]) : -1);
++        CONFIG_SetJoystickButtonFunction(i, 1, -1);
++    }
++
++    for (int i=0; i<MAXJOYAXES; i++)
++    {
++        CONFIG_SetJoystickAnalogAxisScale(i, i == 3 ? DEFAULTJOYSTICKANALOGUESCALE/2 : DEFAULTJOYSTICKANALOGUESCALE);
++        CONFIG_SetJoystickAnalogAxisInvert(i, 0);
++        CONFIG_SetJoystickAnalogAxisDeadSaturate(i, DEFAULTJOYSTICKANALOGUEDEAD, DEFAULTJOYSTICKANALOGUESATURATE);
++        CONFIG_SetJoystickAnalogAxisFunction(i, i < ARRAY_SSIZE(joystickanalogdefaults) ? joystickanalogdefaults[i] : -1);
++        CONFIG_SetJoystickDigitalAxisFunction(i, 0, -1);
++        CONFIG_SetJoystickDigitalAxisFunction(i, 1, i == 4 ? gamefunc_Run : i == 5 ? gamefunc_Fire : -1);
++    }
++}
++
+ void CONFIG_SetDefaults()
+ {
+     scripthandle = -1;
+@@ -505,6 +552,8 @@ void CONFIG_SetDefaults()
+     memset(JoystickFunctions, -1, sizeof(JoystickFunctions));
+     memset(JoystickDigitalFunctions, -1, sizeof(JoystickDigitalFunctions));
+ 
++    CONFIG_SetJoystickDefaults();
++
+     CONTROL_MouseSensitivity = DEFAULTMOUSESENSITIVITY;
+ 
+     for (int i=0; i<MAXMOUSEBUTTONS; i++)
+@@ -773,6 +822,15 @@ void CONFIG_SetupJoystick(void)
+         JoystickAnalogueSaturate[i] = scale;
+     }
+ 
++    // older versions saved the controller without any function
++    bool configured = false;
++    for (i=0; i<MAXJOYBUTTONSANDHATS; i++)
++        configured |= JoystickFunctions[i][0] != -1 || JoystickFunctions[i][1] != -1;
++    for (i=0; i<MAXJOYAXES; i++)
++        configured |= JoystickDigitalFunctions[i][0] != -1 || JoystickDigitalFunctions[i][1] != -1;
++    if (!configured)
++        CONFIG_SetJoystickDefaults();
++
+     for (i=0; i<MAXJOYBUTTONSANDHATS; i++)
+     {
+         CONTROL_MapButton(JoystickFunctions[i][0], i, 0, controldevice_joystick);
+diff --git a/source/exhumed/src/exhumed.cpp b/source/exhumed/src/exhumed.cpp
+index 6adc774..d409882 100644
+--- a/source/exhumed/src/exhumed.cpp
++++ b/source/exhumed/src/exhumed.cpp
+@@ -842,6 +842,7 @@ void timerhandler()
+ void HandleAsync()
+ {
+     handleevents();
++    HandleControllerKeys();
+ }
+ 
+ int MyGetStringWidth(const char *str)
+diff --git a/source/exhumed/src/input.cpp b/source/exhumed/src/input.cpp
+index 461f636..f37906a 100644
+--- a/source/exhumed/src/input.cpp
++++ b/source/exhumed/src/input.cpp
+@@ -189,8 +189,70 @@ void WaitNoKey(int nSecs, void (*pFunc) (void))
+     }
+ }
+ 
++int ControllerMenuKeys::nCount = 0;
++
++// The menus, movies and maps read the keyboard
++void HandleControllerKeys()
++{
++    static struct
++    {
++        int const nButton, nAxis, nSign;    // an SDL controller button, or an axis
++        int const nMenuKey, nGameKey;
++        int nHeldKey;
++    } sKeys[] =
++    {
++        { 0,  -1, 0,  sc_Return,     0,         0 },    // A
++        { 1,  -1, 0,  sc_Escape,     0,         0 },    // B
++        { 4,  -1, 0,  sc_Escape,     0,         0 },    // Back
++        { 6,  -1, 0,  sc_Return,     sc_Escape, 0 },    // Start
++        { 11, -1, 0,  sc_UpArrow,    0,         0 },    // D-pad
++        { 12, -1, 0,  sc_DownArrow,  0,         0 },
++        { 13, -1, 0,  sc_LeftArrow,  0,         0 },
++        { 14, -1, 0,  sc_RightArrow, 0,         0 },
++        { -1, 0,  -1, sc_LeftArrow,  0,         0 },    // left stick
++        { -1, 0,  1,  sc_RightArrow, 0,         0 },
++        { -1, 1,  -1, sc_UpArrow,    0,         0 },
++        { -1, 1,  1,  sc_DownArrow,  0,         0 },
++    };
++
++    if (!joystick.isGameController)
++        return;
++
++    for (auto &k : sKeys)
++    {
++        bool bPressed;
++
++        if (k.nButton >= 0)
++            bPressed = (joystick.bits >> k.nButton) & 1;
++        else
++            bPressed = k.nAxis < joystick.numAxes && joystick.pAxis[k.nAxis] * k.nSign > (k.nHeldKey ? 12000 : 16000);
++
++        if (bPressed && !k.nHeldKey)
++        {
++            int const nKey = ControllerMenuKeys::nCount > 0 ? k.nMenuKey : k.nGameKey;
++
++            // a key that is pressed while this is held does not count
++            k.nHeldKey = nKey ? nKey : -1;
++            if (nKey)
++            {
++                keySetState(nKey, 1);
++                if (nKey == sc_Return || nKey == sc_Escape)
++                    keyBufferInsert(nKey == sc_Return ? '\r' : 27);
++            }
++        }
++        else if (!bPressed && k.nHeldKey)
++        {
++            if (k.nHeldKey > 0)
++                keySetState(k.nHeldKey, 0);
++            k.nHeldKey = 0;
++        }
++    }
++}
++
+ int WaitAnyKey(int nSecs)
+ {
++    ControllerMenuKeys controllerMenuKeys;
++
+     int nTotalTime = (int)totalclock + (kTimerTicks * nSecs);
+ 
+     while (1)
+diff --git a/source/exhumed/src/input.h b/source/exhumed/src/input.h
+index fb056e5..5eed87c 100644
+--- a/source/exhumed/src/input.h
++++ b/source/exhumed/src/input.h
+@@ -59,6 +59,16 @@ void ClearAllKeys();
+ void WaitNoKey(int nSecs, void (*pFunc) (void));
+ int WaitAnyKey(int nSecs);
+ 
++// While one exists, a controller sends the keys for the menus
++struct ControllerMenuKeys
++{
++    ControllerMenuKeys() { ++nCount; }
++    ~ControllerMenuKeys() { --nCount; }
++    static int nCount;
++};
++
++void HandleControllerKeys();
++
+ void UpdateInputs();
+ 
+ void ClearSpaceBar(short nPlayer);
+diff --git a/source/exhumed/src/menu.cpp b/source/exhumed/src/menu.cpp
+index ea82398..70eb15b 100644
+--- a/source/exhumed/src/menu.cpp
++++ b/source/exhumed/src/menu.cpp
+@@ -1597,6 +1597,8 @@ void menu_ResetZoom()
+ 
+ int menu_Menu(int bInLevelMenus)
+ {
++    ControllerMenuKeys controllerMenuKeys;
++
+     GrabPalette();
+ 
+     int var_1C = 0;
+@@ -2268,6 +2270,8 @@ void CheckBeforeScene(int nLevel)
+ 
+ int showmap(short nLevel, short nLevelNew, short nLevelBest)
+ {
++    ControllerMenuKeys controllerMenuKeys;
++
+     FadeOut(0);
+     EraseScreen(overscanindex);
+     GrabPalette();

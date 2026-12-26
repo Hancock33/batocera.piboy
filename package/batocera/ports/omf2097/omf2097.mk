@@ -21,13 +21,6 @@ HOST_OMF2097_CONF_OPTS += -DUSE_MINIUPNPC=OFF
 HOST_OMF2097_CONF_OPTS += -DUSE_NATPMP=OFF
 HOST_OMF2097_CONF_OPTS += -DUSE_TOOLS=ON
 
-define OMF2097_POST_PROCESS
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OMF2097_PKGDIR)/omf2097.keys
-endef
-
-OMF2097_POST_INSTALL_TARGET_HOOKS += OMF2097_POST_PROCESS
-
 $(eval $(cmake-package))
 $(eval $(host-cmake-package))
 $(eval $(emulator-info-package))

@@ -16,6 +16,15 @@ _SETUP_INI: Final = _CONFIG_DIR / 'SETUP.INI'
 _DEFAULT_SETUP_INI: Final = Path('/usr/share/raptor/SETUP.INI')
 
 
+def _set_setup_option(content: bytes, key: bytes, value: bytes, /) -> bytes:
+    setting = key + b'=' + value
+    updated, count = re.subn(rb'^' + key + rb'=[^\r\n]*', setting, content, flags=re.MULTILINE)
+    if not count:
+        section = rb'[Setup]\1' + setting + rb'\1'
+        updated = re.sub(rb'^\[Setup\](\r?\n)', section, content, count=1, flags=re.MULTILINE)
+    return updated
+
+
 @cached_dataclass
 class Raptor(Emulator):
     needs_sdl_game_controller_config = True
@@ -30,13 +39,18 @@ class Raptor(Emulator):
             if not setup_ini.is_file():
                 shutil.copyfile(_DEFAULT_SETUP_INI, setup_ini)
 
-        # the text menu shown before the game, which the game turns on if the setting is missing
-        setting = b'setup_menu=' + self.config.get_bool('raptor_setup_menu', return_values=(b'1', b'0'))
         content = setup_ini.read_bytes()
-        updated, count = re.subn(rb'^setup_menu=[^\r\n]*', setting, content, flags=re.MULTILINE)
-        if not count:
-            section = rb'[Setup]\1' + setting + rb'\1'
-            updated = re.sub(rb'^\[Setup\](\r?\n)', section, content, count=1, flags=re.MULTILINE)
+
+        # the text menu shown before the game, which the game turns on if the setting is missing
+        updated = _set_setup_option(
+            content, b'setup_menu', self.config.get_bool('raptor_setup_menu', return_values=(b'1', b'0'))
+        )
+
+        # The defaults ignore the pad. Only change them once, a later choice in the setup menu is kept.
+        if not re.search(rb'^joy_ipt_MenuNew=1', content, flags=re.MULTILINE):
+            updated = _set_setup_option(updated, b'Control', b'2')
+            updated = _set_setup_option(updated, b'joy_ipt_MenuNew', b'1')
+
         if updated != content:
             setup_ini.write_bytes(updated)
 
@@ -56,7 +70,4 @@ class Raptor(Emulator):
         # the pilots used to be saved beside the game data
         move_files(ROMS / 'ports' / 'raptor', SAVES / 'raptor', 'CHAR*.FIL')
 
-        return Command(
-            ['raptor'],
-            env={'SDL_AUTO_UPDATE_JOYSTICKS': '0'},
-        )
+        return Command(['raptor'])

@@ -15,8 +15,6 @@ RAPTORCOTS_SUPPORTS_IN_SOURCE_BUILD = NO
 define RAPTORCOTS_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/raptor $(TARGET_DIR)/usr/bin/raptor
 	$(INSTALL) -D -m 0644 "$(@D)/SETUP(ADLIB).INI" $(TARGET_DIR)/usr/share/raptor/SETUP.INI
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(RAPTORCOTS_PKGDIR)/raptor.keys
 endef
 
 $(eval $(cmake-package))

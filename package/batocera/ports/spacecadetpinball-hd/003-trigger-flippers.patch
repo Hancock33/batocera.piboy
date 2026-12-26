@@ -1,0 +1,52 @@
+Use the triggers as flippers too.
+
+diff --git a/SpaceCadetPinball/options.cpp b/SpaceCadetPinball/options.cpp
+index 61f2d1a..e192d3a 100644
+--- a/SpaceCadetPinball/options.cpp
++++ b/SpaceCadetPinball/options.cpp
+@@ -32,7 +32,8 @@ optionsStruct options::Options
+ 			{InputTypes::Keyboard, SDLK_LSHIFT},
+ 			{InputTypes::Mouse, SDL_BUTTON_LEFT},
+ 			{InputTypes::GameController, SDL_CONTROLLER_BUTTON_LEFTSHOULDER},
+-			{InputTypes::Keyboard, SDLK_LCTRL}, {InputTypes::Keyboard, SDLK_z}
++			{InputTypes::Keyboard, SDLK_LCTRL}, {InputTypes::Keyboard, SDLK_z}, {},
++			{InputTypes::ControllerTrigger, SDL_CONTROLLER_AXIS_TRIGGERLEFT}
+ 		},
+ 		{
+ 			"Right Flipper key",
+@@ -40,7 +41,8 @@ optionsStruct options::Options
+ 			{InputTypes::Keyboard, SDLK_RSHIFT},
+ 			{InputTypes::Mouse,SDL_BUTTON_RIGHT},
+ 			{InputTypes::GameController, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER},
+-			{InputTypes::Keyboard, SDLK_RCTRL}, {InputTypes::Keyboard, SDLK_PERIOD}, {InputTypes::Keyboard, SDLK_SLASH}
++			{InputTypes::Keyboard, SDLK_RCTRL}, {InputTypes::Keyboard, SDLK_PERIOD}, {InputTypes::Keyboard, SDLK_SLASH},
++			{InputTypes::ControllerTrigger, SDL_CONTROLLER_AXIS_TRIGGERRIGHT}
+ 		},
+ 		{
+ 			"Plunger key",
+diff --git a/SpaceCadetPinball/options.h b/SpaceCadetPinball/options.h
+index 5b63113..8fd5973 100644
+--- a/SpaceCadetPinball/options.h
++++ b/SpaceCadetPinball/options.h
+@@ -235,16 +235,17 @@ struct BoolOption : OptionBaseT<bool>
+ struct ControlOption : OptionBase
+ {
+ 	const Msg Description;
+-	static constexpr int SlotCount = 6; // Primary keyboard, mouse, controller, keyboard alternatives.
++	static constexpr int SlotCount = 7; // Primary keyboard, mouse, controller, keyboard alternatives, trigger.
+ 	GameInput Defaults[SlotCount];
+ 	GameInput Inputs[SlotCount];
+ 
+ 	ControlOption(LPCSTR name, Msg description, GameInput defaultKeyboard, GameInput defaultMouse,
+-	              GameInput defaultController, GameInput secondKey = {}, GameInput thirdKey = {}, GameInput fourthKey = {}) :
++	              GameInput defaultController, GameInput secondKey = {}, GameInput thirdKey = {}, GameInput fourthKey = {},
++	              GameInput trigger = {}) :
+ 		OptionBase(name),
+ 		Description(description),
+-		Defaults{defaultKeyboard, defaultMouse, defaultController, secondKey, thirdKey, fourthKey},
+-		Inputs{defaultKeyboard, defaultMouse, defaultController, secondKey, thirdKey, fourthKey}
++		Defaults{defaultKeyboard, defaultMouse, defaultController, secondKey, thirdKey, fourthKey, trigger},
++		Inputs{defaultKeyboard, defaultMouse, defaultController, secondKey, thirdKey, fourthKey, trigger}
+ 	{
+ 	}
+ 

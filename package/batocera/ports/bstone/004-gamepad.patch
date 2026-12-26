@@ -1,0 +1,267 @@
+Make an Xbox style pad press the default keys, which works in the menus and in
+the game. The game itself ignores pads.
+
+diff --git a/src/bstone/src/bstone_sys_event_mgr_sdl2.cpp b/src/bstone/src/bstone_sys_event_mgr_sdl2.cpp
+index e6b27bf..572f900 100644
+--- a/src/bstone/src/bstone_sys_event_mgr_sdl2.cpp
++++ b/src/bstone/src/bstone_sys_event_mgr_sdl2.cpp
+@@ -6,6 +6,10 @@ SPDX-License-Identifier: MIT
+ 
+ #include "bstone_sys_event_mgr_sdl2.h"
+ 
++#include <algorithm>
++#include <array>
++#include <vector>
++
+ #include "SDL.h"
+ 
+ #include "bstone_assert.h"
+@@ -39,6 +43,9 @@ private:
+ 	Logger& logger_;
+ 	bool is_initialized_{};
+ 	Sdl2Subsystem sdl2_subsystem_{};
++	Sdl2Subsystem sdl2_gamepad_subsystem_{};
++	std::vector<SDL_GameController*> gamepads_{};
++	std::array<bool, SDL_CONTROLLER_AXIS_MAX * 2> gamepad_axis_keys_{};
+ 
+ private:
+ 	bool do_is_initialized() const noexcept override;
+@@ -59,6 +66,15 @@ private:
+ 	static bool handle_event(const SDL_MouseWheelEvent& sdl_e, MouseWheelEvent& e) noexcept;
+ 	static bool handle_event(const SDL_WindowEvent& sdl_e, WindowEvent& e) noexcept;
+ 	static bool handle_event(const SDL_Event& sdl_e, Event& e) noexcept;
++
++	// Xbox style gamepads press the default keys.
++	void open_gamepad(int device_index);
++	void close_gamepad(SDL_JoystickID joystick_id);
++	bool handle_gamepad_event(const SDL_Event& sdl_e);
++	void handle_gamepad_axis(const SDL_ControllerAxisEvent& sdl_e);
++	static void push_key(SDL_Keycode sdl_key_code, bool is_pressed);
++	static SDL_Keycode map_gamepad_button(int sdl_button) noexcept;
++	static SDL_Keycode map_gamepad_axis(int sdl_axis, bool is_positive) noexcept;
+ };
+ 
+ // ==========================================================================
+@@ -78,11 +94,32 @@ try
+ 	auto sdl2_subsystem = Sdl2Subsystem{SDL_INIT_EVENTS};
+ 	sdl2_subsystem.swap(sdl2_subsystem_);
+ 	is_initialized_ = true;
++
++	// The game is playable without a gamepad.
++	try
++	{
++		auto sdl2_gamepad_subsystem = Sdl2Subsystem{SDL_INIT_GAMECONTROLLER};
++		sdl2_gamepad_subsystem.swap(sdl2_gamepad_subsystem_);
++
++		for (auto i = 0; i < SDL_NumJoysticks(); ++i)
++		{
++			open_gamepad(i);
++		}
++	}
++	catch (...)
++	{
++		logger_.log_warning("Gamepads are not available.");
++	}
+ } BSTONE_END_FUNC_CATCH_ALL_THROW_NESTED
+ 
+ Sdl2EventMgr::~Sdl2EventMgr()
+ {
+ 	logger_.log_information("Shut down SDL event manager.");
++
++	for (auto gamepad : gamepads_)
++	{
++		SDL_GameControllerClose(gamepad);
++	}
+ }
+ 
+ void* Sdl2EventMgr::operator new(std::size_t size)
+@@ -108,6 +145,11 @@ bool Sdl2EventMgr::do_poll_event(Event& e)
+ 
+ 	while (SDL_PollEvent(&sdl_e))
+ 	{
++		if (handle_gamepad_event(sdl_e))
++		{
++			continue;
++		}
++
+ 		if (handle_event(sdl_e, e))
+ 		{
+ 			e.common.timestamp = sdl_e.common.timestamp;
+@@ -451,6 +493,140 @@ bool Sdl2EventMgr::handle_event(const SDL_Event& sdl_e, Event& e) noexcept
+ 	}
+ }
+ 
++void Sdl2EventMgr::open_gamepad(int device_index)
++{
++	if (!SDL_IsGameController(device_index))
++	{
++		return;
++	}
++
++	const auto gamepad = SDL_GameControllerOpen(device_index);
++
++	if (gamepad == nullptr)
++	{
++		return;
++	}
++
++	if (std::find(gamepads_.cbegin(), gamepads_.cend(), gamepad) != gamepads_.cend())
++	{
++		// Already open, drop the extra reference.
++		SDL_GameControllerClose(gamepad);
++		return;
++	}
++
++	gamepads_.emplace_back(gamepad);
++}
++
++void Sdl2EventMgr::close_gamepad(SDL_JoystickID joystick_id)
++{
++	const auto gamepad = SDL_GameControllerFromInstanceID(joystick_id);
++	const auto iter = std::find(gamepads_.begin(), gamepads_.end(), gamepad);
++
++	if (gamepad != nullptr && iter != gamepads_.end())
++	{
++		SDL_GameControllerClose(gamepad);
++		gamepads_.erase(iter);
++	}
++}
++
++void Sdl2EventMgr::push_key(SDL_Keycode sdl_key_code, bool is_pressed)
++{
++	if (sdl_key_code == SDLK_UNKNOWN)
++	{
++		return;
++	}
++
++	auto sdl_e = SDL_Event{};
++	sdl_e.key.type = is_pressed ? SDL_KEYDOWN : SDL_KEYUP;
++	sdl_e.key.state = is_pressed ? SDL_PRESSED : SDL_RELEASED;
++	sdl_e.key.windowID = SDL_GetWindowID(SDL_GetKeyboardFocus());
++	sdl_e.key.keysym.sym = sdl_key_code;
++	sdl_e.key.keysym.scancode = SDL_GetScancodeFromKey(sdl_key_code);
++	SDL_PushEvent(&sdl_e);
++}
++
++SDL_Keycode Sdl2EventMgr::map_gamepad_button(int sdl_button) noexcept
++{
++	switch (sdl_button)
++	{
++		case SDL_CONTROLLER_BUTTON_A: return SDLK_RETURN; // Menu enter
++		case SDL_CONTROLLER_BUTTON_B: return SDLK_e; // Next weapon
++		case SDL_CONTROLLER_BUTTON_X: return SDLK_q; // Previous weapon
++		case SDL_CONTROLLER_BUTTON_Y: return SDLK_SPACE; // Use
++		case SDL_CONTROLLER_BUTTON_LEFTSHOULDER: return SDLK_a; // Strafe left
++		case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: return SDLK_d; // Strafe right
++		case SDL_CONTROLLER_BUTTON_LEFTSTICK: return SDLK_MINUS; // Radar zoom out
++		case SDL_CONTROLLER_BUTTON_RIGHTSTICK: return SDLK_EQUALS; // Radar zoom in
++		case SDL_CONTROLLER_BUTTON_BACK: return SDLK_ESCAPE; // Menu
++		case SDL_CONTROLLER_BUTTON_START: return SDLK_TAB; // Stats
++		case SDL_CONTROLLER_BUTTON_DPAD_UP: return SDLK_UP;
++		case SDL_CONTROLLER_BUTTON_DPAD_DOWN: return SDLK_DOWN;
++		case SDL_CONTROLLER_BUTTON_DPAD_LEFT: return SDLK_LEFT;
++		case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: return SDLK_RIGHT;
++		default: return SDLK_UNKNOWN;
++	}
++}
++
++SDL_Keycode Sdl2EventMgr::map_gamepad_axis(int sdl_axis, bool is_positive) noexcept
++{
++	switch (sdl_axis)
++	{
++		case SDL_CONTROLLER_AXIS_LEFTX: return is_positive ? SDLK_d : SDLK_a; // Strafe
++		case SDL_CONTROLLER_AXIS_LEFTY: return is_positive ? SDLK_s : SDLK_w; // Move
++		case SDL_CONTROLLER_AXIS_RIGHTX: return is_positive ? SDLK_RIGHT : SDLK_LEFT; // Turn
++		case SDL_CONTROLLER_AXIS_TRIGGERLEFT: return is_positive ? SDLK_LSHIFT : SDLK_UNKNOWN; // Run
++		case SDL_CONTROLLER_AXIS_TRIGGERRIGHT: return is_positive ? SDLK_LCTRL : SDLK_UNKNOWN; // Attack
++		default: return SDLK_UNKNOWN;
++	}
++}
++
++void Sdl2EventMgr::handle_gamepad_axis(const SDL_ControllerAxisEvent& sdl_e)
++{
++	if (sdl_e.axis >= SDL_CONTROLLER_AXIS_MAX)
++	{
++		return;
++	}
++
++	for (const auto is_positive : {false, true})
++	{
++		auto& is_pressed = gamepad_axis_keys_[sdl_e.axis * 2 + (is_positive ? 1 : 0)];
++		const auto value = is_positive ? int{sdl_e.value} : -int{sdl_e.value};
++		const auto is_now_pressed = value > (is_pressed ? 10000 : 14000);
++
++		if (is_now_pressed != is_pressed)
++		{
++			is_pressed = is_now_pressed;
++			push_key(map_gamepad_axis(sdl_e.axis, is_positive), is_now_pressed);
++		}
++	}
++}
++
++bool Sdl2EventMgr::handle_gamepad_event(const SDL_Event& sdl_e)
++{
++	switch (sdl_e.type)
++	{
++		case SDL_CONTROLLERDEVICEADDED:
++			open_gamepad(sdl_e.cdevice.which);
++			return true;
++
++		case SDL_CONTROLLERDEVICEREMOVED:
++			close_gamepad(sdl_e.cdevice.which);
++			return true;
++
++		case SDL_CONTROLLERBUTTONDOWN:
++		case SDL_CONTROLLERBUTTONUP:
++			push_key(map_gamepad_button(sdl_e.cbutton.button), sdl_e.cbutton.state == SDL_PRESSED);
++			return true;
++
++		case SDL_CONTROLLERAXISMOTION:
++			handle_gamepad_axis(sdl_e.caxis);
++			return true;
++
++		default:
++			return false;
++	}
++}
++
+ } // namespace
+ 
+ // ==========================================================================
+diff --git a/src/bstone/src/bstone_sys_system_mgr_sdl2.cpp b/src/bstone/src/bstone_sys_system_mgr_sdl2.cpp
+index a0f84b3..74bd6ca 100644
+--- a/src/bstone/src/bstone_sys_system_mgr_sdl2.cpp
++++ b/src/bstone/src/bstone_sys_system_mgr_sdl2.cpp
+@@ -202,20 +202,21 @@ void Sdl2SystemMgr::configure_event_types() noexcept
+ 	SDL_EventState(SDL_MOUSEBUTTONUP, SDL_ENABLE);
+ 	SDL_EventState(SDL_MOUSEWHEEL, SDL_ENABLE);
+ 
+-	SDL_EventState(SDL_JOYAXISMOTION, SDL_DISABLE);
++	// SDL makes the controller events out of the joystick ones.
++	SDL_EventState(SDL_JOYAXISMOTION, SDL_ENABLE);
+ 	SDL_EventState(SDL_JOYBALLMOTION, SDL_DISABLE);
+-	SDL_EventState(SDL_JOYHATMOTION, SDL_DISABLE);
+-	SDL_EventState(SDL_JOYBUTTONDOWN, SDL_DISABLE);
+-	SDL_EventState(SDL_JOYBUTTONUP, SDL_DISABLE);
+-	SDL_EventState(SDL_JOYDEVICEADDED, SDL_DISABLE);
+-	SDL_EventState(SDL_JOYDEVICEREMOVED, SDL_DISABLE);
++	SDL_EventState(SDL_JOYHATMOTION, SDL_ENABLE);
++	SDL_EventState(SDL_JOYBUTTONDOWN, SDL_ENABLE);
++	SDL_EventState(SDL_JOYBUTTONUP, SDL_ENABLE);
++	SDL_EventState(SDL_JOYDEVICEADDED, SDL_ENABLE);
++	SDL_EventState(SDL_JOYDEVICEREMOVED, SDL_ENABLE);
+ 	SDL_EventState(SDL_JOYBATTERYUPDATED, SDL_DISABLE); // v2.24.0+ (0x607)
+ 
+-	SDL_EventState(SDL_CONTROLLERAXISMOTION, SDL_DISABLE);
+-	SDL_EventState(SDL_CONTROLLERBUTTONDOWN, SDL_DISABLE);
+-	SDL_EventState(SDL_CONTROLLERBUTTONUP, SDL_DISABLE);
+-	SDL_EventState(SDL_CONTROLLERDEVICEADDED, SDL_DISABLE);
+-	SDL_EventState(SDL_CONTROLLERDEVICEREMOVED, SDL_DISABLE);
++	SDL_EventState(SDL_CONTROLLERAXISMOTION, SDL_ENABLE);
++	SDL_EventState(SDL_CONTROLLERBUTTONDOWN, SDL_ENABLE);
++	SDL_EventState(SDL_CONTROLLERBUTTONUP, SDL_ENABLE);
++	SDL_EventState(SDL_CONTROLLERDEVICEADDED, SDL_ENABLE);
++	SDL_EventState(SDL_CONTROLLERDEVICEREMOVED, SDL_ENABLE);
+ 	SDL_EventState(SDL_CONTROLLERDEVICEREMAPPED, SDL_DISABLE);
+ 	SDL_EventState(SDL_CONTROLLERTOUCHPADDOWN, SDL_DISABLE); // v2.0.14+ (0x656)
+ 	SDL_EventState(SDL_CONTROLLERTOUCHPADMOTION, SDL_DISABLE); // v2.0.14+ (0x657)

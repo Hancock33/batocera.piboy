@@ -33,7 +33,12 @@ class Etekwar(Emulator):
             'renderer = 3\n'
             'music = 1\n'
             'mouse = 1\n'
-            'joystick = 0\n'
+            'joystick = 1\n'
+            # the game sends the keys below for the buttons
+            'joystickbutton1 = -1\n'
+            'joystickbutton2 = -1\n'
+            'joystickbutton3 = -1\n'
+            'joystickbutton4 = -1\n'
             'keyforward = C8\n'
             'keybackward = D0\n'
             'keyturnleft = CB\n'
@@ -59,7 +64,4 @@ class Etekwar(Emulator):
         # .etekwar files hold extra eTekWar arguments. The game data is always read from roms/ports/etekwar.
         check_launch_file(self.rom, '.etekwar')
 
-        return Command(
-            ['etekwar', *resolve_launch_args(self.rom, frozenset())],
-            env={'SDL_AUTO_UPDATE_JOYSTICKS': '0'},
-        )
+        return Command(['etekwar', *resolve_launch_args(self.rom, frozenset())])

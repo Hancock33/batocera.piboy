@@ -17,11 +17,5 @@ ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
 CATACOMBGL_DEPENDENCIES += libgl
 endif
 
-define CATACOMBGL_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(CATACOMBGL_PKGDIR)/catacomb.keys
-endef
-
-CATACOMBGL_POST_INSTALL_TARGET_HOOKS = CATACOMBGL_EVMAPY
-
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

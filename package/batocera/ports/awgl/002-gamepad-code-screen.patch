@@ -1,0 +1,16 @@
+Open the code screen with X or Y. The guide button is the hotkey.
+
+diff --git a/systemstub_sdl.cpp b/systemstub_sdl.cpp
+index ad5cd10..5b19532 100644
+--- a/systemstub_sdl.cpp
++++ b/systemstub_sdl.cpp
+@@ -472,7 +472,8 @@ void SystemStub_SDL::processEvents() {
+ 				case SDL_CONTROLLER_BUTTON_BACK:
+ 					_pi.back = pressed;
+ 					break;
+-				case SDL_CONTROLLER_BUTTON_GUIDE:
++				case SDL_CONTROLLER_BUTTON_X:
++				case SDL_CONTROLLER_BUTTON_Y:
+ 					_pi.code = pressed;
+ 					break;
+ 				case SDL_CONTROLLER_BUTTON_START:

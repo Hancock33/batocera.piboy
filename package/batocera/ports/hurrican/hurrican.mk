@@ -26,8 +26,6 @@ define HURRICAN_INSTALL_TARGET_CMDS
 	# install media
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/hurrican
 	cp -a  $(HURRICAN_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/hurrican/
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(HURRICAN_PKGDIR)/hurrican.keys
 endef
 
 $(eval $(cmake-package))

@@ -34,11 +34,5 @@ ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
 OPENJK_DEPENDENCIES += libgl
 endif
 
-define OPENJK_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENJK_PKGDIR)/openjk.keys
-endef
-
-OPENJK_POST_INSTALL_TARGET_HOOKS += OPENJK_EVMAPY
-
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

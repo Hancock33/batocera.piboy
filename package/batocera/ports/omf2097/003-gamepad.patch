@@ -1,0 +1,87 @@
+Use the first two pads by default. A player whose pad is not found gets the
+keyboard.
+
+diff --git a/src/controller/joystick.c b/src/controller/joystick.c
+index fcd974a..5866db0 100644
+--- a/src/controller/joystick.c
++++ b/src/controller/joystick.c
+@@ -81,6 +81,15 @@ int joystick_name_to_id(const char *name, int offset) {
+     return -1;
+ }
+ 
++int joystick_nth_gamepad_id(int n) {
++    for(int i = 0; i < SDL_NumJoysticks(); i++) {
++        if(SDL_IsGameController(i) && n-- == 0) {
++            return i;
++        }
++    }
++    return -1;
++}
++
+ static int internal_joystick_poll(joystick *k, controller *ctrl, ctrl_event **ev, bool allow_esc) {
+     if(!SDL_GameControllerGetAttached(k->joy)) {
+         controller_close(ctrl, ev);
+diff --git a/src/controller/joystick.h b/src/controller/joystick.h
+index 0290b5b..cf1081d 100644
+--- a/src/controller/joystick.h
++++ b/src/controller/joystick.h
+@@ -26,6 +26,7 @@ void joystick_free(controller *ctrl);
+ int joystick_count(void);
+ int joystick_nth_id(int n);
+ int joystick_name_to_id(const char *name, int offset);
++int joystick_nth_gamepad_id(int n);
+ int joystick_offset(int id, const char *name);
+ 
+ bool joystick_init(void);
+diff --git a/src/game/game_state.c b/src/game/game_state.c
+index 746e509..a2f803c 100644
+--- a/src/game/game_state.c
++++ b/src/game/game_state.c
+@@ -1197,11 +1197,24 @@ void _setup_ai(game_state *gs, int player_id) {
+ }
+ 
+ int _setup_joystick(game_state *gs, int player_id, const char *joyname, int offset) {
++    // The settings of player two name the second pad, whichever player uses them
++    int control_id = joyname == settings_get()->keys.joy_name2 ? 1 : 0;
++    int joystick_id = joystick_name_to_id(joyname, offset < 0 ? 0 : offset);
++    if(joystick_id < 0 || !SDL_IsGameController(joystick_id)) {
++        // None chosen yet, or it is not plugged in: take the first or second pad there is
++        joystick_id = joystick_nth_gamepad_id(control_id);
++    }
++    if(joystick_id < 0) {
++        // fallback on the good old keyboard
++        _setup_keyboard(gs, player_id, control_id);
++        return 1;
++    }
++
+     controller *ctrl = omf_calloc(1, sizeof(controller));
+     game_player *player = game_state_get_player(gs, player_id);
+     controller_init(ctrl, gs);
+ 
+-    int res = joystick_create(ctrl, joystick_name_to_id(joyname, offset));
++    int res = joystick_create(ctrl, joystick_id);
+     if(player_id == 0) {
+         controller_set_delay(ctrl, settings_get()->keys.input1_delay);
+     } else {
+diff --git a/src/game/utils/settings.c b/src/game/utils/settings.c
+index 60f7e77..6f2a6da 100644
+--- a/src/game/utils/settings.c
++++ b/src/game/utils/settings.c
+@@ -120,7 +120,7 @@ const field f_advanced[] = {
+ 
+ const field f_keyboard[] = {
+     // Player one
+-    F_INT(settings_keyboard, ctrl_type1, CTRL_TYPE_KEYBOARD),
++    F_INT(settings_keyboard, ctrl_type1, CTRL_TYPE_GAMEPAD),
+     F_STRING(settings_keyboard, joy_name1, "None"),
+     F_INT(settings_keyboard, joy_offset1, -1),
+     F_STRING(settings_keyboard, key1_jump_up, "Up"),
+@@ -136,7 +136,7 @@ const field f_keyboard[] = {
+     F_INT(settings_keyboard, input1_delay, 0),
+ 
+     // Player two
+-    F_INT(settings_keyboard, ctrl_type2, CTRL_TYPE_KEYBOARD),
++    F_INT(settings_keyboard, ctrl_type2, CTRL_TYPE_GAMEPAD),
+     F_STRING(settings_keyboard, joy_name2, "None"),
+     F_INT(settings_keyboard, joy_offset2, -1),
+     F_STRING(settings_keyboard, key2_jump_up, "W"),
