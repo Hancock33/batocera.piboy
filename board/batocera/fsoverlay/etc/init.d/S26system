@@ -49,7 +49,9 @@ case "$1" in
   start)
     printf "Starting system: "
     # Remove carriage return characters from Windows files
-    dos2unix /userdata/system/batocera.conf
+    if grep -q "$(printf '\r')" /userdata/system/batocera.conf; then
+        dos2unix /userdata/system/batocera.conf
+    fi
 
     # configure
     ba_keyboard_lang # not detached, S33disablealtfn modifies the loaded keymap

@@ -78,10 +78,12 @@ while [ -e "${REBOOT_FLAG}" ]; do
     fi
 
     # with no screen connected EmulationStation exits at once, wait for one instead of relaunching in a loop
-    if [ -n "${BOOT_OUTPUTS}" ] && [ -z "$(batocera-resolution listOutputs)" ]; then
+    OUTPUTS=$(batocera-resolution listOutputs)
+    if [ -n "${BOOT_OUTPUTS}" ] && [ -z "${OUTPUTS}" ]; then
         echo "Standalone: No video output connected, waiting for one..." >> "$log"
-        while [ -e "${REBOOT_FLAG}" ] && [ -z "$(batocera-resolution listOutputs)" ]; do
+        while [ -e "${REBOOT_FLAG}" ] && [ -z "${OUTPUTS}" ]; do
             sleep 2
+            OUTPUTS=$(batocera-resolution listOutputs)
         done
     fi
 
@@ -103,7 +105,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
     # search for handheld and external screens
     AVSCREENS_HANDHELD_LAST=
     AVSCREENS_EXTERNAL_LAST=
-    for AVSCREEN in $(batocera-resolution listOutputs)
+    for AVSCREEN in ${OUTPUTS}
     do
 	AVSCREEN_IS_HANDHELD=$(batocera-settings-get-master display.handheld.${AVSCREEN})
 	if test "${AVSCREEN_IS_HANDHELD}" = 1
@@ -173,7 +175,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
 
     # Validate output 1
     if [ -n "${settings_output}" ]; then
-        if ! batocera-resolution listOutputs | grep -qE '^'"${settings_output}"'$'; then
+        if ! echo "${OUTPUTS}" | grep -qE '^'"${settings_output}"'$'; then
             echo "Standalone: Invalid output - ${settings_output}" >> $log
             settings_output=
         fi
@@ -183,7 +185,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
         if [ -z "${settings_output}" -o "${settings_output}" = "${settings_output2}" ]; then
             settings_output2=
         else
-            if ! batocera-resolution listOutputs | grep -qE '^'"${settings_output2}"'$'; then
+            if ! echo "${OUTPUTS}" | grep -qE '^'"${settings_output2}"'$'; then
                 echo "Standalone: Invalid output - ${settings_output2}" >> $log
                 settings_output2=
             fi
@@ -194,7 +196,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
         if [ -z "${settings_output}" -o -z "${settings_output2}" -o "${settings_output}" = "${settings_output3}" -o "${settings_output2}" = "${settings_output3}" ]; then
             settings_output3=
         else
-            if ! batocera-resolution listOutputs | grep -qE '^'"${settings_output3}"'$'; then
+            if ! echo "${OUTPUTS}" | grep -qE '^'"${settings_output3}"'$'; then
                 echo "Standalone: Invalid output - ${settings_output3}" >> $log
                 settings_output3=
             fi
@@ -207,7 +209,7 @@ while [ -e "${REBOOT_FLAG}" ]; do
     fi
 
     if [ -z "${settings_output}" ] && [ -n "${LAST_PRIMARY_SCREEN}" ]; then
-        if batocera-resolution listOutputs | grep -qE "^${LAST_PRIMARY_SCREEN}$"; then
+        if echo "${OUTPUTS}" | grep -qE "^${LAST_PRIMARY_SCREEN}$"; then
             settings_output="${LAST_PRIMARY_SCREEN}"
             echo "Standalone: Restored last primary video output - ${settings_output}" >> $log
         fi
@@ -217,16 +219,16 @@ while [ -e "${REBOOT_FLAG}" ]; do
         settings_output=$(batocera-resolution currentOutput)
         echo "Standalone: First video output defaulted to - ${settings_output}" >> $log
         # currentOutput may be unplugged after an event of type unplugging it (/var/run/switch_screen_request)
-        if ! batocera-resolution listOutputs | grep -qE "^${settings_output}$"; then
+        if ! echo "${OUTPUTS}" | grep -qE "^${settings_output}$"; then
             echo "Standalone: Default output '${settings_output}' not connected. Finding first available." >> "$log"
-            settings_output=$(batocera-resolution listOutputs | head -1)
+            settings_output=$(echo "${OUTPUTS}" | head -1)
         fi
     fi
     # If screen2 is empty, take the first one found which is not screen1
     if [ -z "${settings_output2}" ]; then
         user_output2="$(batocera-settings-get-master global.videooutput2)"
         if [ "${user_output2}" != "none" ]; then
-            settings_output2=$(batocera-resolution listOutputs | grep -vE "^${settings_output}$" | head -1)
+            settings_output2=$(echo "${OUTPUTS}" | grep -vE "^${settings_output}$" | head -1)
             if [ -n "${settings_output2}" ]; then
                 echo "Standalone: Auto-selected second video output: ${settings_output2}" >> "$log"
             fi

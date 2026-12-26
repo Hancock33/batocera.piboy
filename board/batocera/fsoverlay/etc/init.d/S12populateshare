@@ -48,7 +48,7 @@ do
 	find "$IN""/""$DIR" -mindepth 1 -maxdepth 1 -type d |
 	    while read SUBDIR
 	    do
-		BNAME=$(basename "$SUBDIR")
+		BNAME=${SUBDIR##*/}
 		TDIR="$OUT""/""$DIR""/""$BNAME"
 		if test ! -e "$TDIR" # ASSUME THAT PARENTS ARE LISTED BEFORE CHILDREN
 		then
@@ -161,7 +161,9 @@ if test "${DOUPDATE}" = 1 && test -x /usr/bin/keisho; then
 fi
 
 # save to avoid redoing that every time
-cp /usr/share/batocera/batocera.version /userdata/system/data.version
+if test "${DOUPDATE}" = 1; then
+    cp /usr/share/batocera/batocera.version /userdata/system/data.version
+fi
 
 # call user script with start condition
 test -e /boot/postshare.sh && bash /boot/postshare.sh start
