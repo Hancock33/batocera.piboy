@@ -1,0 +1,134 @@
+Combine the D-pad and both sticks. A resting stick cleared the direction held
+on the D-pad or on the other stick.
+
+diff --git a/systemstub_sdl.cpp b/systemstub_sdl.cpp
+index 5b19532..09c77b5 100644
+--- a/systemstub_sdl.cpp
++++ b/systemstub_sdl.cpp
+@@ -24,6 +24,7 @@ struct SystemStub_SDL : SystemStub {
+ 	SDL_Texture *_texture;
+ 	SDL_Joystick *_joystick;
+ 	SDL_GameController *_controller;
++	int _controllerDirMask;
+ 	int _screenshot;
+ 
+ 	SystemStub_SDL();
+@@ -39,6 +40,7 @@ struct SystemStub_SDL : SystemStub {
+ 	virtual void setScreenPixels555(const uint16_t *data, int w, int h);
+ 
+ 	virtual void processEvents();
++	void updateControllerDirMask();
+ 	virtual void sleep(uint32_t duration);
+ 	virtual uint32_t getTimeStamp();
+ 
+@@ -93,6 +95,7 @@ void SystemStub_SDL::init(const char *title, const DisplayMode *dm) {
+ 	}
+ 	_joystick = 0;
+ 	_controller = 0;
++	_controllerDirMask = 0;
+ 	if (SDL_NumJoysticks() > 0) {
+ 
+ #if SDL_COMPILEDVERSION >= SDL_VERSIONNUM(2,0,2)
+@@ -268,6 +271,32 @@ void SystemStub_SDL::setScreenPixels555(const uint16_t *data, int w, int h) {
+ 	}
+ }
+ 
++void SystemStub_SDL::updateControllerDirMask() {
++	static const struct {
++		SDL_GameControllerButton button;
++		SDL_GameControllerAxis axes[2];
++		int sign;
++		int dir;
++	} dirs[] = {
++		{ SDL_CONTROLLER_BUTTON_DPAD_LEFT,  { SDL_CONTROLLER_AXIS_LEFTX, SDL_CONTROLLER_AXIS_RIGHTX }, -1, PlayerInput::DIR_LEFT },
++		{ SDL_CONTROLLER_BUTTON_DPAD_RIGHT, { SDL_CONTROLLER_AXIS_LEFTX, SDL_CONTROLLER_AXIS_RIGHTX },  1, PlayerInput::DIR_RIGHT },
++		{ SDL_CONTROLLER_BUTTON_DPAD_UP,    { SDL_CONTROLLER_AXIS_LEFTY, SDL_CONTROLLER_AXIS_RIGHTY }, -1, PlayerInput::DIR_UP },
++		{ SDL_CONTROLLER_BUTTON_DPAD_DOWN,  { SDL_CONTROLLER_AXIS_LEFTY, SDL_CONTROLLER_AXIS_RIGHTY },  1, PlayerInput::DIR_DOWN },
++	};
++	int mask = 0;
++	for (int i = 0; i < 4; ++i) {
++		if (SDL_GameControllerGetButton(_controller, dirs[i].button)
++			|| SDL_GameControllerGetAxis(_controller, dirs[i].axes[0]) * dirs[i].sign > kJoystickCommitValue
++			|| SDL_GameControllerGetAxis(_controller, dirs[i].axes[1]) * dirs[i].sign > kJoystickCommitValue) {
++			mask |= dirs[i].dir;
++		}
++	}
++	if (mask != _controllerDirMask) {
++		_pi.dirMask = (_pi.dirMask & ~_controllerDirMask) | mask;
++		_controllerDirMask = mask;
++	}
++}
++
+ void SystemStub_SDL::processEvents() {
+ 	SDL_Event ev;
+ 	while(SDL_PollEvent(&ev)) {
+@@ -434,34 +463,7 @@ void SystemStub_SDL::processEvents() {
+ #ifndef PYRA
+ 		case SDL_CONTROLLERAXISMOTION:
+ 			if (_controller) {
+-				switch (ev.caxis.axis) {
+-				case SDL_CONTROLLER_AXIS_LEFTX:
+-				case SDL_CONTROLLER_AXIS_RIGHTX:
+-					if (ev.caxis.value < -kJoystickCommitValue) {
+-						_pi.dirMask |= PlayerInput::DIR_LEFT;
+-					} else {
+-						_pi.dirMask &= ~PlayerInput::DIR_LEFT;
+-					}
+-					if (ev.caxis.value > kJoystickCommitValue) {
+-						_pi.dirMask |= PlayerInput::DIR_RIGHT;
+-					} else {
+-						_pi.dirMask &= ~PlayerInput::DIR_RIGHT;
+-					}
+-					break;
+-				case SDL_CONTROLLER_AXIS_LEFTY:
+-				case SDL_CONTROLLER_AXIS_RIGHTY:
+-					if (ev.caxis.value < -kJoystickCommitValue) {
+-						_pi.dirMask |= PlayerInput::DIR_UP;
+-					} else {
+-						_pi.dirMask &= ~PlayerInput::DIR_UP;
+-					}
+-					if (ev.caxis.value > kJoystickCommitValue) {
+-						_pi.dirMask |= PlayerInput::DIR_DOWN;
+-					} else {
+-						_pi.dirMask &= ~PlayerInput::DIR_DOWN;
+-					}
+-					break;
+-				}
++				updateControllerDirMask();
+ 			}
+ 			break;
+ 		case SDL_CONTROLLERBUTTONDOWN:
+@@ -480,32 +482,10 @@ void SystemStub_SDL::processEvents() {
+ 					_pi.pause = pressed;
+ 					break;
+ 				case SDL_CONTROLLER_BUTTON_DPAD_UP:
+-					if (pressed) {
+-						_pi.dirMask |= PlayerInput::DIR_UP;
+-					} else {
+-						_pi.dirMask &= ~PlayerInput::DIR_UP;
+-					}
+-					break;
+ 				case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
+-					if (pressed) {
+-						_pi.dirMask |= PlayerInput::DIR_DOWN;
+-					} else {
+-						_pi.dirMask &= ~PlayerInput::DIR_DOWN;
+-					}
+-					break;
+ 				case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
+-					if (pressed) {
+-						_pi.dirMask |= PlayerInput::DIR_LEFT;
+-					} else {
+-						_pi.dirMask &= ~PlayerInput::DIR_LEFT;
+-					}
+-					break;
+ 				case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
+-					if (pressed) {
+-						_pi.dirMask |= PlayerInput::DIR_RIGHT;
+-					} else {
+-						_pi.dirMask &= ~PlayerInput::DIR_RIGHT;
+-					}
++					updateControllerDirMask();
+ 					break;
+ 				case SDL_CONTROLLER_BUTTON_A:
+ 					_pi.action = pressed;
