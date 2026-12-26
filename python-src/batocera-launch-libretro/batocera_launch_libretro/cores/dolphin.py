@@ -145,6 +145,9 @@ class Dolphin(Core):
             # Emulated CPU Clock
             core_options.set_from_config('dolphin_cpu_clock_rate', 'wii_cpu_clock', default='auto')
 
+            # Frame Skip
+            core_options.set_from_config('dolphin_frame_skip', 'wii_frame_skip', default='0')
+
             # CPU Vertex Culling
             core_options.set_from_config('dolphin_cpu_cull', 'wii_cpu_cull', default='disabled')
 
