@@ -82,9 +82,6 @@ case "$1" in
     start)
         alsactl init 2>&1 | logger -t "$TAG" -p "user.info"
         start_pipewire
-        if [ "$(batocera-model)" = "Galileo" ]; then
-            amixer -c 1 sset 'Right DAI Sel Mux' Right > /dev/null 2>&1
-        fi
     ;;
     stop)
         stop_pipewire
