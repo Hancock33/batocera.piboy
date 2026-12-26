@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 26, 2026
-LIBRETRO_BSNES_JG_VERSION = 9f57e287a1b1e98d115a2afc69262df4958e56a1
+LIBRETRO_BSNES_JG_VERSION = 5f8ffdff1862cbcbfeda81bacce2195c3dcb5e81
 LIBRETRO_BSNES_JG_SITE = $(call github,libretro,bsnes-jg,$(LIBRETRO_BSNES_JG_VERSION))
 LIBRETRO_BSNES_JG_LICENSE = GPL-3.0
 LIBRETRO_BSNES_JG_EMULATOR_INFO = bsnes-jg.libretro.core.yml

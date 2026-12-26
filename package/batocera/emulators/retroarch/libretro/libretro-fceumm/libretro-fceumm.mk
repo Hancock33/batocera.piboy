@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 26, 2026
-LIBRETRO_FCEUMM_VERSION = 2423a0bf4649611a8218561b4e51b8518a6aecb7
+LIBRETRO_FCEUMM_VERSION = f88ed7e8a2d59276add9d36e7d9b67874810d66f
 LIBRETRO_FCEUMM_SITE = $(call github,libretro,libretro-fceumm,$(LIBRETRO_FCEUMM_VERSION))
 LIBRETRO_FCEUMM_LICENSE = GPL-2.0
 LIBRETRO_FCEUMM_EMULATOR_INFO = fceumm.libretro.core.yml

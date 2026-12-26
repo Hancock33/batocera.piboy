@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 26, 2026
-LIBRETRO_SNES9X_NEXT_VERSION = 0f86daa55c401fcd284d0e335c9dde40b36e77b3
+LIBRETRO_SNES9X_NEXT_VERSION = cdda0214f9244e0bd1ee90e8962f439d163af0a0
 LIBRETRO_SNES9X_NEXT_SITE = $(call github,libretro,snes9x2010,$(LIBRETRO_SNES9X_NEXT_VERSION))
 LIBRETRO_SNES9X_NEXT_LICENSE = Non-commercial
 LIBRETRO_SNES9X_NEXT_EMULATOR_INFO = snes9x_next.libretro.core.yml
