@@ -3,8 +3,8 @@
 # libretro-gpsp
 #
 ################################################################################
-# Version: Commits on Dec 25, 2026
-LIBRETRO_GPSP_VERSION = 632888f721bf80957954f71d869355ff46eeb875
+# Version: Commits on Dec 26, 2026
+LIBRETRO_GPSP_VERSION = ea9a950af109291bb35c429dac9fbab9f3675e3e
 LIBRETRO_GPSP_SITE = $(call github,libretro,gpsp,$(LIBRETRO_GPSP_VERSION))
 LIBRETRO_GPSP_LICENSE = GPL-2.0
 LIBRETRO_GPSP_EMULATOR_INFO = gpsp.libretro.core.yml

@@ -3,8 +3,8 @@
 # libretro-beetle-pce
 #
 ################################################################################
-# Version: Commits on Dec 25, 2026
-LIBRETRO_BEETLE_PCE_VERSION = 6f0a47cca9a6ff390e5902a327d06d9398013665
+# Version: Commits on Dec 26, 2026
+LIBRETRO_BEETLE_PCE_VERSION = 96126924d809a33b525120a94a5de98acce09829
 LIBRETRO_BEETLE_PCE_SITE = $(call github,libretro,beetle-pce-libretro,$(LIBRETRO_BEETLE_PCE_VERSION))
 LIBRETRO_BEETLE_PCE_LICENSE = GPL-2.0
 LIBRETRO_BEETLE_PCE_EMULATOR_INFO = pce.libretro.core.yml

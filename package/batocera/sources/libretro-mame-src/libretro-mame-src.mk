@@ -3,8 +3,8 @@
 # libretro-mame-src
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-LIBRETRO_MAME_SRC_VERSION = 97ba266553f8fde84f014ab6a1d4a284d850023b
+# Version: Commits on Dec 26, 2026
+LIBRETRO_MAME_SRC_VERSION = 201692b36c4c4e61f1d430595d3c63a025a1dfd6
 LIBRETRO_MAME_SRC_SITE = $(call github,hancock33,lr-mame,$(LIBRETRO_MAME_SRC_VERSION))
 LIBRETRO_MAME_SRC_LICENSE = MAME
 LIBRETRO_MAME_SRC_DEPENDENCIES = alsa-lib fontconfig sdl2 sdl2_ttf zlib

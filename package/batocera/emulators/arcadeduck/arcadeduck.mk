@@ -3,8 +3,8 @@
 # arcadeduck
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-ARCADEDUCK_VERSION = 4adeb1f435a40474991caf0e175ff4d25f2cc437
+# Version: Commits on Dec 23, 2026
+ARCADEDUCK_VERSION = 1bb12d9330589184965e71e370751a0c1a0854c0
 ARCADEDUCK_BRANCH = dev
 ARCADEDUCK_SITE = $(call github,StillJC,ArcadeDuck,$(ARCADEDUCK_VERSION))
 ARCADEDUCK_LICENSE = GPL-3.0

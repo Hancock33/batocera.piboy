@@ -57,6 +57,7 @@ rtmidi.mk
 ryzenadj.mk
 sockpp.mk
 sound-open-firmware.mk
+spacecadetpinball-hd.mk
 srb2.mk
 stk.mk
 switchres.mk

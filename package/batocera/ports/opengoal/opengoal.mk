@@ -3,8 +3,8 @@
 # opengoal
 #
 ################################################################################
-# Version: Commits on Dec 25, 2026
-OPENGOAL_VERSION = v0.3.10
+# Version: Commits on Dec 26, 2026
+OPENGOAL_VERSION = v0.4.2
 OPENGOAL_SITE = $(call github,open-goal,jak-project,$(OPENGOAL_VERSION))
 OPENGOAL_LICENSE = ISC
 OPENGOAL_LICENSE_FILES = LICENSE
