@@ -51,16 +51,19 @@ class MAMEBezels(MAMEBase):
             await self.__write_bezel_config(None)
 
     async def __write_bezel_config(self, bezel_set: str | None, /) -> None:
-        mess_system_name = self.mess_system_info.name if self.mess_system_info else None
+        # MAME looks for the artwork of the machine it runs: the model of a MESS system, or the rom
+        if self.mess_system_info is not None and self.mess_system_info.name:
+            machine = self.config.get_str('altmodel') or self.mess_system_info.name
+        else:
+            machine = self.rom.stem
 
-        tmp_zip_dir = Path('/var/run/mame_artwork') / (mess_system_name if mess_system_name else self.rom.stem)
+        artwork_dir = Path('/var/run/mame_artwork')
+        tmp_zip_dir = artwork_dir / machine
 
         # clean, in case no bezel is set, and in case we want to recreate it
-        if tmp_zip_dir.exists():
-            shutil.rmtree(tmp_zip_dir)
-
-        art_file = tmp_zip_dir.with_name(f'{tmp_zip_dir.name}.zip')
-        art_file.unlink(missing_ok=True)
+        # MAME also uses the artwork of the parent machine, so remove what other launches left too
+        if artwork_dir.exists():
+            shutil.rmtree(artwork_dir)
 
         gun_border_dimensions = self.gun_border_dimensions
 
@@ -92,7 +95,7 @@ class MAMEBezels(MAMEBase):
 
         # copy the png inside
         if bezel_files.mame_zip is not None and bezel_files.mame_zip.exists():
-            art_file.symlink_to(bezel_files.mame_zip)
+            (artwork_dir / f'{machine}.zip').symlink_to(bezel_files.mame_zip)
 
             # hum, not nice if guns need borders
             return
@@ -120,8 +123,6 @@ class MAMEBezels(MAMEBase):
                 bz_height = image_height - bz_y - bz_bottom
             else:
                 image_width, image_height = get_image_size(bezel_files.png)
-                # MESS roms run on the machine of the system
-                machine = (self.config.get_str('altmodel') or mess_system_name) if mess_system_name else self.rom.stem
                 rotate = await get_machine_rotation(machine)
 
                 # assumes that all bezels are set up for 4:3H or 3:4V aspects
