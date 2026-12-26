@@ -120,7 +120,8 @@ class MAMECommand(MAMEBase):
                 command_line.append(set_up_soft_list(soft_list, self.rom))
                 command_line.extend(['-rompath', _quote(f'{SOFT_LIST_DIR};{BIOS}')])
                 command_line.extend(['-swpath', _quote(SOFT_LIST_DIR)])
-                command_line.append('-verbose')
+                if self.config.es_settings.get_str('LogLevel') == 'debug':
+                    command_line.append('-verbose')
             else:
                 media_args = get_mess_media_args(self.config, self.system, self.rom, mess_system, self.mess_model)
                 media_args.extend(
