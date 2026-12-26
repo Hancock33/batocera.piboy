@@ -6,7 +6,7 @@ index a8cb676..4edcceb 100644
  			num_progress_bars = type.progress_bar_count;
  			if (num_progress_bars)
  			{
-+				if (source == msg_dialog_source::shader_loading)
++				if (source == msg_dialog_source::shader_loading || source == msg_dialog_source::sys_progress)
 +				{
 +					// Match the size of the main text. The default is hard to read on a TV.
 +					for (progress_bar& bar : progress_bars)
