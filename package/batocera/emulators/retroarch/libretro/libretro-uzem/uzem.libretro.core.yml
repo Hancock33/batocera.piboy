@@ -1,7 +1,6 @@
 features:
   - cheevos
 shared_features:
-  - rewind
   - autosave
 file_extensions:
   - uze
