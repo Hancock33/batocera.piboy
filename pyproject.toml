@@ -13,6 +13,8 @@ dev = [
     "aiointercept==1.0.0",
     "coverage[toml]==7.18.0",
     "pygobject-stubs @ git+https://github.com/pygobject/pygobject-stubs.git@16af78ff1ad0829f0a4cc53d931e7f92aafe9ea4",
+    # keep in sync with package/batocera/python/python-pygame2
+    "pygame-ce==2.5.9",
     "types-pyyaml==6.0.12.20261220",
     "types-qrcode==8.3.0.20261218",
 ]

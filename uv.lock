@@ -92,6 +92,7 @@ dev = [
     { name = "coverage", extras = ["toml"], specifier = "==7.18.0" },
     { name = "prek", specifier = "==0.6.2" },
     { name = "pyfakefs", specifier = "==6.3.2" },
+    { name = "pygame-ce", specifier = "==2.5.9" },
     { name = "pygobject-stubs", git = "https://github.com/pygobject/pygobject-stubs.git?rev=16af78ff1ad0829f0a4cc53d931e7f92aafe9ea4" },
     { name = "pyrefly", specifier = "==1.6.0.dev5" },
     { name = "pyright", extras = ["nodejs"], specifier = "==1.1.414" },
@@ -1182,6 +1183,21 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/56/8b/285a3ff923b81488a831536f8ca44305223df6d6169a0c58ba756de5e7e9/pyfakefs-6.3.2.tar.gz", hash = "sha256:7c67bdf4c11b42903c7cb6c74fa63432485afc697ad6f89ecce6fb0a4e4f24ed", size = 235667, upload-time = "2026-11-03T18:24:02.739Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b2/9e/429d92eeb61de5c726fd3a522b28553cd69139fa63ed789eaaa29e006c90/pyfakefs-6.3.2-py3-none-any.whl", hash = "sha256:20b9889981459dde1fe1548b0e6c298a72c373951f9bd81a3c397ddda8591c55", size = 247941, upload-time = "2026-11-03T18:24:01.007Z" },
+]
+
+[[package]]
+name = "pygame-ce"
+version = "2.5.9"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1f/13/2280636da97b21bba4affc29b924c4f1ca1700cf2e0b16d34946e3faefb3/pygame_ce-2.5.9.tar.gz", hash = "sha256:3c5fc2def54d7efa57cdbfb8ab00db8f36625d3fc24240aa25798bdaab04b1d0", size = 5303726, upload-time = "2026-12-24T06:20:02.156Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/40/3c/1ae28b4f1222397877a2ffdc99230afa2281dc8db6022cc116fbffc508ff/pygame_ce-2.5.9-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:8f02eac548f6e64f9fed237a52389e2ead53bcc654f878f54393b77543beb7f1", size = 16965306, upload-time = "2026-12-24T06:19:06.829Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/18/30d53f92c516196151e3053f6bf7ec8e517a15345301b39e937fa2ff728b/pygame_ce-2.5.9-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:fdb5d6566434c8320374650a23558f49280a3c6fa9cf64f7e00a362908df6e12", size = 12253467, upload-time = "2026-12-24T06:19:09.724Z" },
+    { url = "https://files.pythonhosted.org/packages/28/f4/4c6fbaa85e1c663c93847cb4fff4b77e775aff0538ca321c9b046fd451c3/pygame_ce-2.5.9-cp314-cp314-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:b1235bcef380239ef035e15c3097f65d917bd3abc4ea0a69f95780116c90f0a1", size = 12841751, upload-time = "2026-12-24T06:19:13.118Z" },
+    { url = "https://files.pythonhosted.org/packages/59/7f/c5f601d3790a1e689cadda26fb273dee4eae830a0e8f47b804000896fe28/pygame_ce-2.5.9-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:cede42ded455999e678ef7593e6baed6274d0010b66c64f40fd5c44db4951205", size = 12373102, upload-time = "2026-12-24T06:19:15.79Z" },
+    { url = "https://files.pythonhosted.org/packages/43/0a/eb272cd1068d61a576e2ccde83079413064e07e59ee643b2e6f1e7592074/pygame_ce-2.5.9-cp314-cp314-win32.whl", hash = "sha256:f37bd4628e98113f2f7ec2361eff61fa253abb409802537988cdf6cb9ffac541", size = 9325285, upload-time = "2026-12-24T06:19:18.353Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/29/deab82fac6d2f97d425aa2dbd6644d363a134b31ee8ecf749e9a30656634/pygame_ce-2.5.9-cp314-cp314-win_amd64.whl", hash = "sha256:9ae2f53d4da3131bbb826e10dcc8d4652fe133c74f83418be9d9cd353db6482a", size = 9913658, upload-time = "2026-12-24T06:19:21.042Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/dd/1a780b8680b35069257877db49b24a71e3cf31366749542ec17e941a4d10/pygame_ce-2.5.9-cp314-cp314-win_arm64.whl", hash = "sha256:bb708f9f18e8d5b0bfd0238289bb610d343c7701fbfddf3bb597721ef88e8f49", size = 10512175, upload-time = "2026-12-24T06:19:23.706Z" },
 ]
 
 [[package]]
