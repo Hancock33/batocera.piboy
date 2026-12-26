@@ -23,7 +23,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from batocera_common.dataclasses import cached_dataclass
-from batocera_launch_libretro import RACore
+from batocera_launch_libretro import GLCoreForceMixin, RACore
 
 if TYPE_CHECKING:
     from batocera_launch import LibretroConfig
@@ -33,7 +33,7 @@ _BATTERY_LEVELS = (5, 10, 20, 30, 50, 70, 90, 100)
 
 
 @cached_dataclass
-class Panda3ds(RACore):
+class Panda3ds(GLCoreForceMixin, RACore):
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # The core only accepts enabled/disabled; get_bool also maps the 1/0 an older ES switch menu saved.
         def set_switch(name: str, default: bool) -> None:

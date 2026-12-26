@@ -104,6 +104,10 @@ class Peel3DS(Azahar):
         # 'default' reads as unset, so the Default choice is any name the core doesn't know
         return self.config.get('3ds_screen_layout', 'top_bottom') != 'top_bottom'
 
+    def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
+        # built for OpenGL ES, so unlike Azahar it stays on the gl driver
+        return None
+
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         super().set_core_options(core_options)
 

@@ -2,7 +2,6 @@ features:
   - netplay
   - cheevos
 shared_features:
-  - rewind
   - autosave
   - use_guns
 custom_features:

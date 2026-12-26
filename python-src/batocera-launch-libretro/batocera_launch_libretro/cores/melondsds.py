@@ -31,6 +31,13 @@ if TYPE_CHECKING:
 
 @cached_dataclass
 class MelonDSDS(AssociatedMouseMixin, RACore):
+    def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
+        # the OpenGL renderer makes RetroArch switch to glcore, which draws black with a glslp shader
+        if default_gfx_backend == 'gl' and self.config.get_str('melondsds_render_mode', 'software') != 'software':
+            return 'glcore'
+
+        return super().force_gfx_backend(default_gfx_backend)
+
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # System Settings
         core_options.set_from_config('melonds_console_mode', 'melondsds_console_mode', default='auto')

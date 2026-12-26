@@ -3,7 +3,6 @@ features:
   - padtokeyboard
 shared_features:
   - autosave
-  - rewind
   - use_guns
   - use_wheels
   - wheel_rotation
