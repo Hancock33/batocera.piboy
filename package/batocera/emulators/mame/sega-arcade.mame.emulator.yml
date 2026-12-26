@@ -8,11 +8,46 @@ systems:
       values: *arcade
       remove:
         - 7z
+    custom_features: &arcade_features
+      altlayout:
+        prompt: SPECIAL CONTROL LAYOUTS
+        description: Controls for 5/6 button games and other unique controls
+        choices:
+          Default Only: default
+          SNES Style: snes
+          Genesis/Megadrive Style: megadrive
+          Modern Fightstick Style: fightstick
+          Neo Geo Mini Pad: neomini
+          Neo Geo CD Pad: neocd
+          Twin Stick with Triggers: twinstick
+          Rotated 4-Way Stick (Q*Bert): qbert
+      hiscoreplugin:
+        group: ADVANCED OPTIONS
+        prompt: HIGH SCORE PLUGIN
+        description: Enable or disable high score saving
+        choices:
+          Enabled (Default): 1
+          Disabled: 0
+      coindropplugin:
+        group: ADVANCED OPTIONS
+        prompt: COIN SOUND PLUGIN
+        description: Play a coin drop sound effect when an insert coin button is pressed
+        choices:
+          Enabled: 1
+          Disabled (Default): 0
+      coinlimit:
+        group: ADVANCED OPTIONS
+        prompt: COIN LIMIT PLUGIN
+        description: Maximum number of coins per player (or limit x slots for shared-credit boards)
+        preset: sliderauto
+        preset_parameters: 1 100 1
   - name: model2
     file_extensions:
       values: *arcade
       remove:
         - 7z
+    custom_features: *arcade_features
   - name: model3
     file_extensions:
       - zip
+    custom_features: *arcade_features
