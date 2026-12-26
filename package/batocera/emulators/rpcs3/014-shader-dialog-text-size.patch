@@ -1,0 +1,49 @@
+diff --git a/rpcs3/Emu/RSX/Overlays/overlay_message_dialog.cpp b/rpcs3/Emu/RSX/Overlays/overlay_message_dialog.cpp
+index a8cb676..4edcceb 100644
+--- a/rpcs3/Emu/RSX/Overlays/overlay_message_dialog.cpp
++++ b/rpcs3/Emu/RSX/Overlays/overlay_message_dialog.cpp
+@@ -301,6 +301,15 @@ namespace rsx
+ 			num_progress_bars = type.progress_bar_count;
+ 			if (num_progress_bars)
+ 			{
++				if (source == msg_dialog_source::shader_loading)
++				{
++					// Match the size of the main text. The default is hard to read on a TV.
++					for (progress_bar& bar : progress_bars)
++					{
++						bar.set_font(16);
++					}
++				}
++
+ 				s16 offset = 58;
+ 				::at32(progress_bars, 0).set_pos(240, 412);
+ 
+diff --git a/rpcs3/Emu/RSX/Overlays/overlay_progress_bar.cpp b/rpcs3/Emu/RSX/Overlays/overlay_progress_bar.cpp
+index b9140f2..bd597ea 100644
+--- a/rpcs3/Emu/RSX/Overlays/overlay_progress_bar.cpp
++++ b/rpcs3/Emu/RSX/Overlays/overlay_progress_bar.cpp
+@@ -71,6 +71,12 @@ namespace rsx
+ 			m_is_compiled = false;
+ 		}
+ 
++		void progress_bar::set_font(u16 font_size, std::string_view font_name)
++		{
++			text_view.set_font(font_size, font_name);
++			m_is_compiled = false;
++		}
++
+ 		compiled_resource& progress_bar::get_compiled()
+ 		{
+ 			if (!is_compiled())
+diff --git a/rpcs3/Emu/RSX/Overlays/overlay_progress_bar.hpp b/rpcs3/Emu/RSX/Overlays/overlay_progress_bar.hpp
+index d622796..2984a11 100644
+--- a/rpcs3/Emu/RSX/Overlays/overlay_progress_bar.hpp
++++ b/rpcs3/Emu/RSX/Overlays/overlay_progress_bar.hpp
+@@ -25,6 +25,7 @@ namespace rsx
+ 			void set_size(u16 _w, u16 _h) override;
+ 			void translate(s16 dx, s16 dy) override;
+ 			void set_text(std::string_view str) override;
++			void set_font(u16 font_size, std::string_view font_name = {}) override;
+ 
+ 			compiled_resource& get_compiled() override;
+ 		};
