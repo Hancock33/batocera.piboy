@@ -69,8 +69,6 @@ _BARS: Final = (
 _COLUMNS: Final = 40
 _ROWS: Final = 25
 _CELL: Final = 8
-# Rows at the bottom of the text screen for the logo of the game
-_LOGO_ROWS: Final = 8
 
 # 8x8 characters, one byte per line from the top, the high bit is on the left
 _GLYPHS: Final = {
@@ -200,20 +198,10 @@ def fit_text(text: str, columns: int, /) -> str:
     return f'{wrap(text, columns - 3)[0]}...'
 
 
-def load_image(path: str, /) -> pygame.Surface | None:
-    if not path:
-        return None
-    try:
-        return pygame.image.load(path)
-    except pygame.error, OSError:
-        return None
-
-
 class Screen:
-    def __init__(self, title: str, system: str, logo: str, /) -> None:
+    def __init__(self, title: str, system: str, /) -> None:
         self.title = to_c64(title).replace('"', "'")
         self.system = to_c64(system)
-        self.logo = load_image(logo)
         self.steps: list[str] = []
         self.resize(pygame.display.get_desktop_sizes()[0])
 
@@ -269,11 +257,7 @@ class Screen:
             lines += ['READY.', 'RUN']
 
         # the last row is for the cursor, the text scrolls once it is full
-        rows = self.rows - 1
-        if self.logo is not None and rows > _LOGO_ROWS * 2:
-            rows -= _LOGO_ROWS
-            self._draw_logo(self.logo)
-        lines = lines[-rows:]
+        lines = lines[-(self.rows - 1) :]
 
         for row, line in enumerate(lines):
             self._draw_line(line, row)
@@ -354,21 +338,10 @@ class Screen:
             glyph.blit(pygame.transform.smoothscale(image.convert_alpha(), fitted.size), fitted)
         return glyph
 
-    def _draw_logo(self, logo: pygame.Surface, /) -> None:
-        # one cell of margin around it
-        area = pygame.Rect(0, 0, self.columns - 2, _LOGO_ROWS - 2)
-        fitted = logo.get_rect().fit(pygame.Rect(0, 0, area.width * _CELL, area.height * _CELL))
-        # shrunk to the pixels of the C64, then enlarged without smoothing
-        size = (max(1, fitted.width), max(1, fitted.height))
-        image = pygame.transform.smoothscale(logo.convert_alpha(), size)
-        image = pygame.transform.scale(image, (size[0] * self.scale, size[1] * self.scale))
-        centre = (self.area.centerx, self.area.bottom - _LOGO_ROWS * self.cell // 2)
-        self.surface.blit(image, image.get_rect(center=centre))
-
 
 def main() -> None:
-    # the background of the theme is not used, a C64 has none
-    status_path, title, system, logo = sys.argv[1:5]
+    # the logo and the background are not used, a C64 has none
+    status_path, title, system = sys.argv[1:4]
     path = Path(status_path)
     parent = os.getppid()
 
@@ -381,7 +354,7 @@ def main() -> None:
     if status is None or status[0] == 'launch':
         return
 
-    screen = Screen(title, system, logo)
+    screen = Screen(title, system)
     pygame.display.set_caption('Loading')
     pygame.mouse.set_visible(False)
 
