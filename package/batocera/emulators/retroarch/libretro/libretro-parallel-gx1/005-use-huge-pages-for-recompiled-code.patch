@@ -1,0 +1,17 @@
+diff --git a/Source/Core/Common/MemoryUtil.c b/Source/Core/Common/MemoryUtil.c
+index cd3c02e..acb8425 100644
+--- a/Source/Core/Common/MemoryUtil.c
++++ b/Source/Core/Common/MemoryUtil.c
+@@ -113,6 +113,12 @@ void *common_allocate_executable_memory(size_t size)
+    ptr = mmap(NULL, size, map_prot, map_flags, -1, 0);
+    if (ptr == MAP_FAILED)
+       ptr = NULL;
++#if defined(__linux__) && defined(_M_ARM_64) && defined(MADV_HUGEPAGE)
++   /* The recompiled code jumps all over a region of hundreds of MB, which 4 KB pages put a load
++    * on the TLB for. Only a hint: where it is refused, the pages stay as they were. */
++   else
++      madvise(ptr, size, MADV_HUGEPAGE);
++#endif
+ #endif
+ 
+    if (!ptr)
