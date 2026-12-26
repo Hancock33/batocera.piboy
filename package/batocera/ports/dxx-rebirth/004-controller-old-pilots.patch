@@ -1,0 +1,21 @@
+Turn on the controller for pilots saved without one. The menus always accept it,
+but the game itself ignored it.
+
+diff --git a/similar/main/playsave.cpp b/similar/main/playsave.cpp
+index 356034e..9849db1 100644
+--- a/similar/main/playsave.cpp
++++ b/similar/main/playsave.cpp
+@@ -1313,6 +1313,13 @@ int read_player_file()
+ 	filename[plr_filename_length - 1] = 'x';
+ 	read_player_dxx(filename.data());
+ 	plyr_read_stats(std::span(filename).first(plr_filename_length));
++#if DXX_MAX_JOYSTICKS && SDL_MAJOR_VERSION == 2
++	if (num_controllers && !(PlayerCfg.ControlType & CONTROL_USING_JOYSTICK))
++	{
++		PlayerCfg.ControlType |= CONTROL_USING_JOYSTICK;
++		PlayerCfg.KeySettings.Joystick = DefaultKeySettingsGameController;
++	}
++#endif
+ 	kc_set_controls();
+ 
+ 	return EZERO;

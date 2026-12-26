@@ -45,7 +45,8 @@ class DXXRebirth(Emulator):
         return {
             'name': 'dxx_rebirth',
             'keys': {
-                'exit': ['KEY_LEFTALT', 'KEY_F4'],
+                # the game grabs the keyboard, so the window manager may not see Alt+F4
+                'exit': f'killall {self.rom_binary}',
                 'menu': 'KEY_F2',
                 'pause': 'KEY_F2',
                 'save_state': ['KEY_LEFTALT', 'KEY_F2'],
