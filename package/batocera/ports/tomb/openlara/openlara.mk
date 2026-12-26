@@ -3,8 +3,8 @@
 # openlara
 #
 ################################################################################
-# Version: Commits on Jul 26, 2026
-OPENLARA_VERSION = 3b268ca4bf986c380f44a26ffd9218bf6d376249
+# Version: Commits on Dec 26, 2026
+OPENLARA_VERSION = ccfe2502f32e33a4b85c2e6bf5a830714065322e
 OPENLARA_SITE = $(call github,XProger,OpenLara,$(OPENLARA_VERSION))
 OPENLARA_LICENSE = BSD-2-Clause
 OPENLARA_LICENSE_FILES = LICENSE
