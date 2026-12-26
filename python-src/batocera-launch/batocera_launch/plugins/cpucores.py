@@ -23,8 +23,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from batocera_common.cpucores import CpuCoresMode, apply_cpu_cores, cpu_cores_mode, idle_cpu_cores_mode
+from batocera_common.power import apply_power_mode, global_power_mode
 
 from ..plugin_manager import HookContext, Plugin
+from .power import resolve_power_mode
 
 if TYPE_CHECKING:
     from ..config.config import SystemConfig
@@ -47,7 +49,10 @@ def game_cpu_cores_mode(config: SystemConfig, /) -> CpuCoresMode:
 class CpuCoresPlugin(Plugin):
     def start(self, context: HookContext, /) -> None:
         apply_cpu_cores(game_cpu_cores_mode(context.config))
+        # plugins run together: the power mode plugin may have run while these cores were still offline
+        apply_power_mode(resolve_power_mode(context.config))
 
     def stop(self, context: HookContext, /) -> None:
         # also undoes a press of the cycle hotkey during the game
         apply_cpu_cores(idle_cpu_cores_mode(context.config.global_settings))
+        apply_power_mode(global_power_mode(context.config.global_settings))
