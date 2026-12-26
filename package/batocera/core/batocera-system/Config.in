@@ -1577,19 +1577,15 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
                                                                 BR2_PACKAGE_BATOCERA_TARGET_RK3576
 
     select BR2_PACKAGE_LIBRETRO_DOLPHIN                     if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY               || \
-                                                                BR2_PACKAGE_BATOCERA_BCM27XX                         || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_S922X                    || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_A3GEN2                   || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588                   || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_BCM2712                  || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_QUALCOMM_SMXXXX_PLATFORM || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588                   || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_RK3576
 
     select BR2_PACKAGE_LIBRETRO_PARALLEL_GX1                if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY               || \
-                                                                BR2_PACKAGE_BATOCERA_BCM27XX                         || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_S922X                    || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_A3GEN2                   || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588                   || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_BCM2712                  || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_QUALCOMM_SMXXXX_PLATFORM || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588                   || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_RK3576
 
     select BR2_PACKAGE_EDEN                                 if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
@@ -1624,7 +1620,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
     select BR2_PACKAGE_PCSX2                                if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_LIBRETRO_PS2                         if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_ARMSX2                               if  BR2_PACKAGE_BATOCERA_TARGET_QUALCOMM_ANY
-    select BR2_PACKAGE_LIBRETRO_ARMSX2                      if  BR2_PACKAGE_BATOCERA_BCM27XX
+    select BR2_PACKAGE_LIBRETRO_ARMSX2                      if  BR2_PACKAGE_BATOCERA_TARGET_QUALCOMM_ANY
 
     # Sony PS3
     select BR2_PACKAGE_RPCS3                                if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || \
@@ -1743,7 +1739,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
     select BR2_PACKAGE_LIBRETRO_FCEUMM                      # ALL
     select BR2_PACKAGE_LIBRETRO_NESTOPIA                    # ALL
     select BR2_PACKAGE_LIBRETRO_MESEN                       if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_TARGET_RK3399   || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588          || BR2_PACKAGE_BATOCERA_TARGET_S905GEN3 || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_RK358       || BR2_PACKAGE_BATOCERA_TARGET_S905GEN3 || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_S922X       || BR2_PACKAGE_BATOCERA_BCM27XX         || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_RK3288
 
@@ -1753,11 +1749,11 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
     select BR2_PACKAGE_LIBRETRO_POCKETSNES                  if  BR2_PACKAGE_BATOCERA_TARGET_H3          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_BCM2836     || BR2_PACKAGE_BATOCERA_BCM27XX
 
-    select BR2_PACKAGE_LIBRETRO_BSNES                       if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX         || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588          || BR2_PACKAGE_BATOCERA_TARGET_S922X    || BR2_PACKAGE_BATOCERA_TARGET_A3GEN2
+    select BR2_PACKAGE_LIBRETRO_BSNES                       if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_TARGET_RK3588   || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_S922X       || BR2_PACKAGE_BATOCERA_TARGET_A3GEN2
     select BR2_PACKAGE_LIBRETRO_BSNES_HD                    if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_LIBRETRO_MESENS                      if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_TARGET_S922X    || BR2_PACKAGE_BATOCERA_TARGET_BCM2712 || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588          || BR2_PACKAGE_BATOCERA_TARGET_RK3399   || BR2_PACKAGE_BATOCERA_TARGET_A3GEN2
+                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588      || BR2_PACKAGE_BATOCERA_TARGET_RK3399   || BR2_PACKAGE_BATOCERA_TARGET_A3GEN2
 
     # Atari 7800
     select BR2_PACKAGE_LIBRETRO_PROSYSTEM                   # ALL
@@ -1791,7 +1787,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
     select BR2_PACKAGE_LIBRETRO_UZEM                        if !BR2_PACKAGE_BATOCERA_TARGET_H3          # speed issue on weak SBCs
 
     # NUON
-    select BR2_PACKAGE_LIBRETRO_NUANCE                      if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_aarch64
+    select BR2_PACKAGE_LIBRETRO_NUANCE                      if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
 
     # GameTank
     select BR2_PACKAGE_GAMETANK_EMULATOR                    # ALL
@@ -1915,7 +1911,7 @@ config BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL
 
     # Symbian OS / Nokia N-Gage emulator
    #select BR2_PACKAGE_EKA2L1                               if  BR2_x86_64
-    select BR2_PACKAGE_LIBRETRO_EKA2L1                      if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || BR2_PACKAGE_BATOCERA_BCM27XX
+    select BR2_PACKAGE_LIBRETRO_EKA2L1                      if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
 
     # Apple 2
     select BR2_PACKAGE_APPLEWIN                             # ALL
