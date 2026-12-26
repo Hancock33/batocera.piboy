@@ -1,0 +1,23 @@
+Subject: [PATCH] naomi: look for the BIOS inside the game archive
+
+loadMameRom() opened the game with its full path but gave the BIOS
+loader only the file name, so the game and parent archives could not be
+opened there. A BIOS shipped in the game zip was never found and System
+SP games failed with "cannot load BIOS segasp". Pass the full path.
+---
+ core/hw/naomi/naomi_cart.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/core/hw/naomi/naomi_cart.cpp b/core/hw/naomi/naomi_cart.cpp
+index 85fda83..e594ae4 100644
+--- a/core/hw/naomi/naomi_cart.cpp
++++ b/core/hw/naomi/naomi_cart.cpp
+@@ -246,7 +246,7 @@ static void loadMameRom(const std::string& path, const std::string& fileName, Lo
+ 	}
+ 
+ 	// Load the BIOS
+-	naomi_cart_LoadBios(fileName.c_str());
++	naomi_cart_LoadBios(path.c_str());
+ 
+ 	// Now load the cartridge data
+ 	try {
