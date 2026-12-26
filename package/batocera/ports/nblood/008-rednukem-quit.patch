@@ -1,0 +1,47 @@
+Exit when the window is closed, instead of opening the menu.
+
+diff --git a/source/rr/src/game.cpp b/source/rr/src/game.cpp
+index 3a02e7b..aefc461 100644
+--- a/source/rr/src/game.cpp
++++ b/source/rr/src/game.cpp
+@@ -8693,11 +8693,9 @@ MAIN_LOOP_RESTART:
+ 
+     do //main loop
+     {
+-        if (handleevents() && quitevent)
+-        {
+-            KB_KeyDown[sc_Escape] = 1;
+-            quitevent = 0;
+-        }
++        handleevents();
++        if (quitevent)
++            G_GameExit("");
+ 
+         Net_GetPackets();
+ 
+diff --git a/source/rr/src/game.h b/source/rr/src/game.h
+index 35e42a6..f5de024 100644
+--- a/source/rr/src/game.h
++++ b/source/rr/src/game.h
+@@ -404,6 +404,8 @@ extern void G_MaybeAllocPlayer(int32_t pnum);
+ static inline void G_HandleAsync(void)
+ {
+     handleevents();
++    if (quitevent)
++        G_GameExit("");
+     Net_GetPackets();
+ }
+ 
+diff --git a/source/rr/src/playmve.cpp b/source/rr/src/playmve.cpp
+index 2161283..164ea8c 100644
+--- a/source/rr/src/playmve.cpp
++++ b/source/rr/src/playmve.cpp
+@@ -378,7 +378,7 @@ bool InterplayDecoder::Run()
+         {
+             handleevents();
+ 
+-            if (KB_KeyWaiting() || BUTTON(gamefunc_Fire)
++            if (quitevent || KB_KeyWaiting() || BUTTON(gamefunc_Fire)
+                 || (JOYSTICK_GetControllerButtons() & (1 << CONTROLLER_BUTTON_A))
+                 || (JOYSTICK_GetControllerButtons() & (1 << CONTROLLER_BUTTON_START)))
+             {

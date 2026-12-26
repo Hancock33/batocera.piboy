@@ -1,0 +1,91 @@
+Make the sticks reach full speed. The dead zones were up to half of the travel, full
+tilt was out of range, and movement was capped to a quarter of the walking speed per
+frame unless running. How far the stick is tilted now sets the speed.
+
+diff --git a/source/blood/src/_functio.h b/source/blood/src/_functio.h
+index 3775972..c5a61ad 100644
+--- a/source/blood/src/_functio.h
++++ b/source/blood/src/_functio.h
+@@ -343,28 +343,28 @@ static const char * joystickanalogdefaults[MAXJOYAXES] =
+ 
+ static const int32_t joystickanalogscaledefaults[MAXJOYAXES] =
+    {
+-   DEFAULTJOYSTICKANALOGUESCALE/2,
+-   DEFAULTJOYSTICKANALOGUESCALE,
+-   DEFAULTJOYSTICKANALOGUESCALE/3*2,
++   24576,
++   24576,
++   86016,
+    DEFAULTJOYSTICKANALOGUESCALE/4,
+    };
+ 
+ 
+ static const int32_t joystickanalogdeaddefaults[MAXJOYAXES] =
+    {
+-   DEFAULTJOYSTICKANALOGUEDEAD*5,
+-   DEFAULTJOYSTICKANALOGUEDEAD*4,
+-   DEFAULTJOYSTICKANALOGUEDEAD*2,
+-   DEFAULTJOYSTICKANALOGUEDEAD*2,
++   1500,
++   1500,
++   1500,
++   1500,
+    };
+ 
+ 
+ static const int32_t joystickanalogsaturatedefaults[MAXJOYAXES] =
+    {
+-   DEFAULTJOYSTICKANALOGUESATURATE*3,
+-   DEFAULTJOYSTICKANALOGUESATURATE*3,
+-   DEFAULTJOYSTICKANALOGUESATURATE*2,
+-   DEFAULTJOYSTICKANALOGUESATURATE*2,
++   DEFAULTJOYSTICKANALOGUESATURATE,
++   DEFAULTJOYSTICKANALOGUESATURATE,
++   DEFAULTJOYSTICKANALOGUESATURATE,
++   DEFAULTJOYSTICKANALOGUESATURATE,
+    };
+ 
+ 
+diff --git a/source/blood/src/config.cpp b/source/blood/src/config.cpp
+index a3df474..942c94a 100644
+--- a/source/blood/src/config.cpp
++++ b/source/blood/src/config.cpp
+@@ -671,6 +671,22 @@ void CONFIG_SetupJoystick(void)
+         JoystickAnalogueInvert[i] = scale;
+     }
+ 
++#if !defined(GEKKO)
++    // replace the slow defaults that older versions saved
++    static const int32_t oldscale[] = { 32768, 65536, 43690, 16384 };
++    static const int32_t olddead[] = { 5000, 4000, 2000, 2000 };
++    static const int32_t oldsaturate[] = { 28500, 28500, 19000, 19000 };
++    for (i=0; i<4; i++)
++    {
++        if (JoystickAnalogueScale[i] == oldscale[i] && JoystickAnalogueDead[i] == olddead[i] && JoystickAnalogueSaturate[i] == oldsaturate[i])
++        {
++            JoystickAnalogueScale[i] = joystickanalogscaledefaults[i];
++            JoystickAnalogueDead[i] = joystickanalogdeaddefaults[i];
++            JoystickAnalogueSaturate[i] = joystickanalogsaturatedefaults[i];
++        }
++    }
++#endif
++
+     for (i=0; i<MAXJOYBUTTONSANDHATS; i++)
+     {
+         CONTROL_MapButton(JoystickFunctions[i][0], i, 0, controldevice_joystick);
+diff --git a/source/blood/src/controls.cpp b/source/blood/src/controls.cpp
+index a5483bf..ce8b23a 100644
+--- a/source/blood/src/controls.cpp
++++ b/source/blood/src/controls.cpp
+@@ -535,11 +535,6 @@ void ctrlGetInput(void)
+         {
+             input.strafe -= int(scaleAdjustmentToInterval(info.dx) / 2.f);
+             input.forward -= int(scaleAdjustmentToInterval(info.dz) / 2.f);
+-            if (!run) // when autorun is off/run is not held, reduce overall speed for controller
+-            {
+-                input.strafe = clamp(input.strafe, -256, 256);
+-                input.forward = clamp(input.forward, -256, 256);
+-            }
+             if (info.mousey == 0)
+             {
+                 if (gMouseAim)
