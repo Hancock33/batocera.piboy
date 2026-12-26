@@ -40,6 +40,13 @@ custom_features:
     choices:
       Off (Default): 0
       "On": 1
+  autoframeskip:
+    group: ADVANCED OPTIONS
+    prompt: AUTO FRAMESKIP
+    description: Skip frames when the game can't run at full speed. Motion will be less smooth.
+    choices:
+      Off (Default): 0
+      "On": 1
   bgfxshaders:
     group: ADVANCED OPTIONS
     prompt: BGFX VIDEO FILTER

@@ -212,6 +212,10 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         if self.config.get_bool('lowlatency'):
             args.append('-lowlatency')
 
+        # Skip frames to keep the game at full speed
+        if self.config.get_bool('autoframeskip'):
+            args.append('-autoframeskip')
+
         # Rotation / TATE options
         if (rotation := self.config.get('rotation')) in ['autoror', 'autorol']:
             args.append(f'-{rotation}')
