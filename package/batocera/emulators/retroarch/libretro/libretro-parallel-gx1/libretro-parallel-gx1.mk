@@ -14,6 +14,11 @@ LIBRETRO_PARALLEL_GX1_EMULATOR_INFO = parallel_gx1.libretro.core.yml
 
 LIBRETRO_PARALLEL_GX1_EXTRA_ARGS = LINK_STATIC_LIBCPLUSPLUS=0
 
+# The Makefile drops the CFLAGS of the environment, and its -march stops the
+# toolchain wrapper from adding our cpu: LTO is the one variable it appends to
+# both the compiler and linker flags.
+LIBRETRO_PARALLEL_GX1_EXTRA_ARGS += LTO="-flto=auto $(call qstrip,$(BR2_TARGET_OPTIMIZATION))"
+
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
 LIBRETRO_PARALLEL_GX1_EXTRA_ARGS += HAVE_VULKAN=1
 else

@@ -45,6 +45,24 @@ custom_features:
       Exclusive Ubershaders: 1
       Hybrid Ubershaders: 2
       Skip Drawing: 3
+  wii_shader_cache:
+    group: ADVANCED OPTIONS
+    prompt: SHADER CACHE
+    description: Keep compiled shaders on disk. Reduces stutter in scenes already played.
+    choices:
+      'Off': disabled
+      'On': enabled
+  wii_cpu_clock:
+    group: ADVANCED OPTIONS
+    prompt: EMULATED CPU CLOCK
+    description: Lower values can speed up games on slow hardware, but may break or slow down others.
+    choices:
+      50%: '0.50'
+      60%: '0.60'
+      70%: '0.70'
+      80%: '0.80'
+      90%: '0.90'
+      100%: '1.00'
   wii_anisotropic:
     group: ADVANCED OPTIONS
     prompt: ANISOTROPIC FILTERING

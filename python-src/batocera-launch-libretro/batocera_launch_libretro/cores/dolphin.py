@@ -131,6 +131,13 @@ class Dolphin(Core):
         # Shader Compilation Mode
         core_options.set_from_config('dolphin_shader_compilation_mode', 'wii_shader_mode', default='0')
 
+        if self.config.core == 'parallel_gx1':
+            # Shader Cache
+            core_options.set_from_config('dolphin_shader_cache', 'wii_shader_cache', default='disabled')
+
+            # Emulated CPU Clock
+            core_options.set_from_config('dolphin_cpu_clock_rate', 'wii_cpu_clock', default='auto')
+
         # OSD
         core_options.set_from_config('dolphin_osd_enabled', 'wii_osd', default='enabled')
 

@@ -27,6 +27,7 @@ gamecube:
   core:     parallel_gx1
   options:
     videomode: max-480x240
+    wii_shader_cache: enabled
 model2:
   emulator: keisho
   core:     keisho
@@ -70,13 +71,16 @@ triforce:
   core:     parallel_gx1
   options:
     videomode: max-480x240
+    wii_shader_cache: enabled
 wii:
   emulator: libretro
   core:     parallel_gx1
   options:
     videomode: max-480x240
+    wii_shader_cache: enabled
 wiiware:
   emulator: libretro
   core:     parallel_gx1
   options:
     videomode: max-480x240
+    wii_shader_cache: enabled
