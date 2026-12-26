@@ -823,7 +823,7 @@ index e2cf3b08d4e9..aad22593027a 100644
  
  #ifdef CONFIG_CGROUP_CPUACCT
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 2f140b2f7691..140eda269709 100644
+index 51f4e8c302c5..3a48a398e6dc 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -99,6 +99,10 @@
@@ -861,7 +861,7 @@ index 2f140b2f7691..140eda269709 100644
  
  #ifdef CONFIG_FAIR_GROUP_SCHED
 diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
-index 3ad8e6e7cf11..9638db2879fa 100644
+index dcf9b1daf3d0..22c6193634d0 100644
 --- a/kernel/sched/debug.c
 +++ b/kernel/sched/debug.c
 @@ -170,6 +170,53 @@ static const struct file_operations sched_feat_fops = {
@@ -926,7 +926,7 @@ index 3ad8e6e7cf11..9638db2879fa 100644
  
  #ifdef CONFIG_SCHED_CACHE
  static ssize_t
-@@ -719,12 +767,19 @@ static __init int sched_init_debug(void)
+@@ -715,12 +763,19 @@ static __init int sched_init_debug(void)
  	debugfs_create_file("preempt", 0644, debugfs_sched, NULL, &sched_dynamic_fops);
  #endif
  
@@ -946,7 +946,7 @@ index 3ad8e6e7cf11..9638db2879fa 100644
  	debugfs_create_u32("migration_cost_ns", 0644, debugfs_sched, &sysctl_sched_migration_cost);
  	debugfs_create_u32("nr_migrate", 0644, debugfs_sched, &sysctl_sched_nr_migrate);
  
-@@ -990,6 +1045,9 @@ print_task(struct seq_file *m, struct rq *rq, struct task_struct *p)
+@@ -986,6 +1041,9 @@ print_task(struct seq_file *m, struct rq *rq, struct task_struct *p)
  		SPLIT_NS(schedstat_val_or_zero(p->stats.sum_sleep_runtime)),
  		SPLIT_NS(schedstat_val_or_zero(p->stats.sum_block_runtime)));
  
@@ -956,7 +956,7 @@ index 3ad8e6e7cf11..9638db2879fa 100644
  #ifdef CONFIG_NUMA_BALANCING
  	SEQ_printf(m, "   %d      %d", task_node(p), task_numa_group_id(p));
  #endif
-@@ -1481,6 +1539,9 @@ void proc_sched_show_task(struct task_struct *p, struct pid_namespace *ns,
+@@ -1477,6 +1535,9 @@ void proc_sched_show_task(struct task_struct *p, struct pid_namespace *ns,
  	__PS("nr_involuntary_switches", p->nivcsw);
  
  	P(se.load.weight);
@@ -967,7 +967,7 @@ index 3ad8e6e7cf11..9638db2879fa 100644
  	P(se.avg.runnable_sum);
  	P(se.avg.util_sum);
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index c6edc3c58d77..1de310de8dbb 100644
+index b2d68a211a78..0fd900490689 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
 @@ -61,6 +61,10 @@
@@ -1174,7 +1174,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  {
  	struct sched_entity *se = &p->se;
  	unsigned long weight = NICE_0_LOAD;
-@@ -6364,14 +6448,13 @@ void __setparam_fair(struct task_struct *p, const struct sched_attr *attr)
+@@ -6359,14 +6443,13 @@ void __setparam_fair(struct task_struct *p, const struct sched_attr *attr)
  static void
  place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  {
@@ -1190,7 +1190,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  
  	if (flags & ENQUEUE_QUEUED)
  		nr_queued -= 1;
-@@ -6494,7 +6577,18 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -6489,7 +6572,18 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  		se->rel_deadline = 0;
  		return;
  	}
@@ -1210,7 +1210,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  	/*
  	 * When joining the competition; the existing tasks will be,
  	 * on average, halfway through their slice, as such start tasks
-@@ -6503,10 +6597,25 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -6498,10 +6592,25 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  	if (sched_feat(PLACE_DEADLINE_INITIAL) && (flags & ENQUEUE_INITIAL))
  		vslice /= 2;
  
@@ -1236,7 +1236,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  }
  
  static void check_enqueue_throttle(struct cfs_rq *cfs_rq);
-@@ -8101,7 +8210,7 @@ static int choose_idle_cpu(int cpu, struct task_struct *p)
+@@ -8096,7 +8205,7 @@ static int choose_idle_cpu(int cpu, struct task_struct *p)
  }
  
  static void
@@ -1245,7 +1245,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  {
  	/*
  	 * se->sched_delayed should imply: se->on_rq == 1.
-@@ -8115,7 +8224,13 @@ requeue_delayed_task(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -8110,7 +8219,13 @@ requeue_delayed_task(struct cfs_rq *cfs_rq, struct sched_entity *se)
  		cfs_rq->h_nr_queued--;
  		if (se != cfs_rq->curr)
  			__dequeue_entity(cfs_rq, se);
@@ -1260,7 +1260,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  		if (se != cfs_rq->curr)
  			__enqueue_entity(cfs_rq, se);
  		cfs_rq->h_nr_queued++;
-@@ -8206,7 +8321,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -8201,7 +8316,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	update_curr_eevdf(cfs_rq);
  
  	if (flags & ENQUEUE_DELAYED) {
@@ -1269,7 +1269,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  		return;
  	}
  
-@@ -8401,6 +8516,25 @@ static bool dequeue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -8396,6 +8511,25 @@ static bool dequeue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	if (!p->se.sched_delayed)
  		util_est_dequeue(&rq->cfs, p);
  
@@ -1295,7 +1295,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  	if (!__dequeue_task(rq, p, flags))
  		return false;
  
-@@ -10240,6 +10374,18 @@ static void wakeup_preempt_fair(struct rq *rq, struct task_struct *p, int wake_f
+@@ -10235,6 +10369,18 @@ static void wakeup_preempt_fair(struct rq *rq, struct task_struct *p, int wake_f
  		goto pick;
  	}
  
@@ -1314,7 +1314,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  	/*
  	 * Ignore wakee preemption on WF_FORK as it is less likely that
  	 * there is shared data as exec often follow fork.
-@@ -10409,16 +10555,25 @@ static void yield_task_fair(struct rq *rq)
+@@ -10404,16 +10550,25 @@ static void yield_task_fair(struct rq *rq)
  	/*
  	 * Are we the only task in the tree?
  	 */
@@ -1340,7 +1340,7 @@ index c6edc3c58d77..1de310de8dbb 100644
  	/*
  	 * Tell update_rq_clock() that we've just updated,
  	 * so we don't do microscopic update in schedule()
-@@ -15575,6 +15730,10 @@ static void switched_to_fair(struct rq *rq, struct task_struct *p)
+@@ -15551,6 +15706,10 @@ static void switched_to_fair(struct rq *rq, struct task_struct *p)
  	WARN_ON_ONCE(p->se.sched_delayed);
  
  	attach_task_cfs_rq(p);
