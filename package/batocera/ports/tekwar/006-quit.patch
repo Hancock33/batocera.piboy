@@ -1,0 +1,151 @@
+Exit when asked to, from anywhere. Only some of the menus did.
+
+diff --git a/src/tekgame.c b/src/tekgame.c
+index 2273b57..9d306c9 100644
+--- a/src/tekgame.c
++++ b/src/tekgame.c
+@@ -564,7 +564,7 @@ app_main(int argc, char const * const argv[])
+ 
+ missionselection:
+      if( option[4] == 0 ) {
+-          if( choosemission() == 0 ) {
++          if( quitevent || choosemission() == 0 ) {
+                goto gameends;
+           }
+      }
+@@ -611,6 +611,10 @@ missionselection:
+      screenpeek=myconnectindex;
+      while( !gameover ) {
+         handleevents();
++        if( quitevent ) {
++             ready2send = 0;
++             goto gameends;
++        }
+         OSD_DispatchQueued();
+           while( movefifoplc != movefifoend ) {
+                domovethings();
+@@ -629,7 +633,7 @@ missionselection:
+ 
+ gameends:
+ 
+-     copyrightscreen();
++     if( !quitevent ) copyrightscreen();
+ 
+      sendlogoff();
+      uninitmultiplayers();
+diff --git a/src/tekmsc.c b/src/tekmsc.c
+index 98acb0d..20fe2b7 100644
+--- a/src/tekmsc.c
++++ b/src/tekmsc.c
+@@ -2359,7 +2359,7 @@ tekendscreen()
+           overwritesprite(0L,239L,ES1B_SVGA,0,0,0);
+           nextpage();
+           fadein(0,255,50);
+-          while( (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
++          while( !quitevent && (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
+               handleevents();
+           }
+           memset(keystatus, 0, sizeof(keystatus));
+@@ -2368,7 +2368,7 @@ tekendscreen()
+           loadtile(ES2B_SVGA);
+           overwritesprite(0L,239L,ES2B_SVGA,0,0,0);
+           nextpage();
+-          while( (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
++          while( !quitevent && (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
+               handleevents();
+           }
+      }
+@@ -2378,14 +2378,14 @@ tekendscreen()
+           overwritesprite(0L,0L,ES1_VGA,0,0,0);
+           nextpage();
+           fadein(0,255,50);
+-          while( (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
++          while( !quitevent && (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
+               handleevents();
+           }
+           memset(keystatus, 0, sizeof(keystatus));
+           loadtile(ES2_VGA);
+           overwritesprite(0L,0L,ES2_VGA,0,0,0);
+           nextpage();
+-          while( (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
++          while( !quitevent && (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
+               handleevents();
+           }
+      }
+@@ -2395,14 +2395,14 @@ tekendscreen()
+           overwritesprite(0,0,ES1_VGA,0,0x02,0);
+           nextpage();
+           fadein(0,255,50);
+-          while( (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
++          while( !quitevent && (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
+               handleevents();
+           }
+           memset(keystatus, 0, sizeof(keystatus));
+           loadtile(ES2_VGA);
+           overwritesprite(0,0,ES2_VGA,0,0x02,0);
+           nextpage();
+-          while( (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
++          while( !quitevent && (keystatus[1] == 0) && (keystatus[57] == 0) && (keystatus[28] == 0) ) {
+               handleevents();
+           }
+      }
+@@ -2544,7 +2544,7 @@ choosingmission:
+                keystatus[35]=1;
+           }
+          smkshowmenu();
+-         if (handleevents() && quitevent) {
++         if (handleevents(), quitevent) {
+              return 0;
+          }
+      };
+@@ -2628,7 +2628,7 @@ nextmissionright:
+                  (keystatus[57] == 0) ) {
+               smkshowmenu();
+               writestats();
+-              if (handleevents() && quitevent) {
++              if (handleevents(), quitevent) {
+                   return 0;
+               }
+           }
+@@ -2648,7 +2648,7 @@ nextmissionright:
+                  (keystatus[21] == 0) &&
+                  (keystatus[49] == 0) ) {
+               smkshowmenu();
+-              if (handleevents() && quitevent) {
++              if (handleevents(), quitevent) {
+                   return 0;
+               }
+           }
+@@ -2677,7 +2677,7 @@ nextmissionright:
+                     keystatus[1]=1;
+                  }
+               smkshowmenu();
+-              if (handleevents() && quitevent) {
++              if (handleevents(), quitevent) {
+                   return 0;
+               }
+           }
+@@ -2914,7 +2914,7 @@ copyrightscreen()
+             (keystatus[35]  == 0) &&
+             (keystatus[208] == 0)  ) {
+          smkshowmenu();
+-         if (handleevents() && quitevent) {
++         if (handleevents(), quitevent) {
+              break;
+          }
+      };
+diff --git a/src/teksmk.c b/src/teksmk.c
+index 9ffa4f2..525f8bb 100644
+--- a/src/teksmk.c
++++ b/src/teksmk.c
+@@ -173,6 +173,10 @@ smkplayseq(char *name)
+           nextpage();
+ 
+           handleevents();
++          if (quitevent) {
++               ret = 1;
++               break;
++          }
+           if (keystatus[0x1]|keystatus[0x1c]|keystatus[0x39]|keystatus[0x9c]) {
+                keystatus[0x1]=keystatus[0x1c]=keystatus[0x39]=keystatus[0x9c]=0;
+                ret = 1;
