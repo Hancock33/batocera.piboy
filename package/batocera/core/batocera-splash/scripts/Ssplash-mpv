@@ -107,6 +107,20 @@ EOF
     done
 }
 
+# the connector name when exactly one is connected, asking mpv is slower
+get_single_connector() {
+    local status connector=""
+
+    for status in /sys/class/drm/card*-*/status; do
+        [ "$(cat "$status" 2>/dev/null)" = "connected" ] || continue
+        [ -n "$connector" ] && return 1
+        connector=${status%/status}
+        connector=${connector##*/}
+        connector=${connector#*-}
+    done
+    [ -n "$connector" ] && echo "$connector"
+}
+
 get_connected_display() {
     local display_type="$1"
     local drm_connector=""
@@ -241,16 +255,17 @@ do_videostart ()
         fi
     else
         # we choose the first connected display
-        mpv_connector=$(mpv --drm-connector=help | grep "(connected)" | sed 's/ (connected)//' | sed 's/^[[:space:]]*//' | head -n1)
+        mpv_connector=$(get_single_connector) ||
+            mpv_connector=$(mpv --drm-connector=help | grep "(connected)" | sed 's/ (connected)//' | sed 's/^[[:space:]]*//' | head -n1)
         if [ -n "$mpv_connector" ]; then
             if [ "$DISPLAY_COMPOSITOR" = "labwc" ]; then
-                echo "Splash: No preferred display chosen, using the first MPV detected (connected) display: $mpv_connector" >> "$log"
+                echo "Splash: No preferred display chosen, using the first connected display: $mpv_connector" >> "$log"
             else
-                echo "Splash: No preferred display chosen, using the first MPV detected (connected) display: $mpv_connector" > "$log"
+                echo "Splash: No preferred display chosen, using the first connected display: $mpv_connector" > "$log"
             fi
 
             display_type=$(echo "$mpv_connector" | cut -d'-' -f1)
-            echo "Splash: MPV detected display Type = $display_type" >> "$log"
+            echo "Splash: Detected display Type = $display_type" >> "$log"
             read -r drm_connector card_path <<< "$(get_connected_display "$display_type")"
         else
             if [ "$DISPLAY_COMPOSITOR" = "labwc" ]; then
@@ -341,9 +356,10 @@ case "$1" in
     start)
         printf 'Starting %s: ' "$DAEMON"
         enable_splash_output
-        rm -f /var/run/system-splash.ready
         if grep -qE '^[ ]*splash.screen.enabled[ ]*=[ ]*1[ ]*$' "/boot/batocera-boot.conf"
         then
+            # S03system-splash must not redraw the boot logo from now on
+            touch /var/run/system-splash.stop
             do_start
             echo "OK"
         else

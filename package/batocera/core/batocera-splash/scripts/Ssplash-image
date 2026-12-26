@@ -45,9 +45,10 @@ do_imagestart ()
 case "$1" in
     start)
         printf 'Starting %s: ' "$DAEMON"
-        rm -f /var/run/system-splash.ready
         if grep -qE '^[ ]*splash.screen.enabled[ ]*=[ ]*1[ ]*$' "/boot/batocera-boot.conf"
         then
+            # S03system-splash must not redraw the boot logo from now on
+            touch /var/run/system-splash.stop
             do_start
             echo "OK"
         else

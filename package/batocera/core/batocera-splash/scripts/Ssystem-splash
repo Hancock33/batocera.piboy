@@ -45,22 +45,29 @@ draw_logo() {
     degrees="$(rotation_degrees "${rotation}")"
 
     src="${SPLASH_SRC}"
+    out="${SPLASH_TMP}"
     if [ -n "${degrees}" ]; then
         if ! convert "${SPLASH_SRC}" -rotate "${degrees}" -quality 75 "${SPLASH_TMP}.rot.png"; then
             echo "Error: failed to rotate logo."
             return 1
         fi
         src="${SPLASH_TMP}.rot.png"
+    elif [ -e "${SPLASH_SRC%.png}-${screen_x}x${screen_y}.png" ]; then
+        # already the size of the screen
+        out="${SPLASH_SRC%.png}-${screen_x}x${screen_y}.png"
+    elif [ "${screen_x}x${screen_y}" = "1920x1080" ]; then
+        # the size of the default logo
+        out="${SPLASH_SRC}"
     fi
 
-    if ! convert "${src}" -resize "${screen_x}x${screen_y}!" -quality 75 "${SPLASH_TMP}"; then
+    if [ "${out}" = "${SPLASH_TMP}" ] && ! convert "${src}" -resize "${screen_x}x${screen_y}!" -quality 75 "${SPLASH_TMP}"; then
         echo "Error: failed to resize logo."
         return 1
     fi
     rm -f "${SPLASH_TMP}.rot.png" 2>/dev/null
 
     if [ -e /dev/fb0 ]; then
-        fbv ${FBV_OPTS} "${SPLASH_TMP}"
+        fbv ${FBV_OPTS} "${out}"
     else
         echo "Error: /dev/fb0 not present at draw time."
         return 1
