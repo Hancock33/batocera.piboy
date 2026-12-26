@@ -34,3 +34,8 @@ BR2_CCACHE_INITIAL_SETUP="--max-size=20G"
 
 # Experimental, build cmake packages with clang
 BR2_CMAKE_USE_CLANG=y
+
+# Experimental PGO builds of host gcc and llvm/clang
+BR2_GCC_ENABLE_PGO=y
+BR2_PACKAGE_HOST_CLANG_PGO=y
+BR2_HOST_COMPILER_JEMALLOC=y
