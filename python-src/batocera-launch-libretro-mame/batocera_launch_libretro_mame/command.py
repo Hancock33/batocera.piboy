@@ -160,13 +160,12 @@ class MAMECommand(MAMEBase):
         # Art paths - lr-mame displays artwork in the game area and not in the bezel area,
         # so using regular MAME artwork + shaders is not recommended.
         # By default, will ignore standalone MAME's art paths.
-        if self.config.core != 'same_cdi':
-            if self.config.get_bool('sharemameart', True):
-                art_path = f'{MAME_BIN_DIR / "artwork"};{BIOS / "lr-mame" / "artwork"};{self.bios_dir / "artwork"};{USER_DECORATIONS}'
-            else:
-                art_path = f'{MAME_BIN_DIR / "artwork"};{BIOS / "lr-mame" / "artwork"}'
-            if self.system != 'ti99':
-                command_line.extend(['-artpath', _quote(art_path)])
+        if self.config.get_bool('sharemameart', True):
+            art_path = f'{MAME_BIN_DIR / "artwork"};{BIOS / "lr-mame" / "artwork"};{self.bios_dir / "artwork"};{USER_DECORATIONS}'
+        else:
+            art_path = f'{MAME_BIN_DIR / "artwork"};{BIOS / "lr-mame" / "artwork"}'
+        if self.system != 'ti99':
+            command_line.extend(['-artpath', _quote(art_path)])
 
         # Artwork crop - default to On for lr-mame
         if 'artworkcrop' not in self.config:
