@@ -1463,7 +1463,7 @@ systems:
       - netplay
       - padtokeyboard
     custom_features:
-      altlayout:
+      altlayout: &altlayout
         prompt: SPECIAL CONTROL LAYOUTS
         description: Controls for 5/6 button games and other unique controls
         choices:
@@ -1475,21 +1475,21 @@ systems:
           Neo Geo CD Pad: neocd
           Twin Stick with Triggers: twinstick
           Rotated 4-Way Stick (Q*Bert): qbert
-      hiscoreplugin:
+      hiscoreplugin: &hiscoreplugin
         group: ADVANCED OPTIONS
         prompt: HIGH SCORE PLUGIN
         description: Enable or disable high score saving
         choices:
           Enabled (Default): 1
           Disabled: 0
-      coindropplugin:
+      coindropplugin: &coindropplugin
         group: ADVANCED OPTIONS
         prompt: COIN SOUND PLUGIN
         description: Play a coin drop sound effect when an insert coin button is pressed
         choices:
           Enabled: 1
           Disabled (Default): 0
-      coinlimit:
+      coinlimit: &coinlimit
         group: ADVANCED OPTIONS
         prompt: COIN LIMIT PLUGIN
         description: Maximum number of coins per player (or limit x slots for shared-credit boards)
@@ -1506,39 +1506,11 @@ systems:
     file_extensions:
       - 7z
       - zip
-    custom_features:
-      altlayout:
-        prompt: SPECIAL CONTROL LAYOUTS
-        description: Controls for 5/6 button games and other unique controls
-        choices:
-          Default Only: default
-          SNES Style: snes
-          Genesis/Megadrive Style: megadrive
-          Modern Fightstick Style: fightstick
-          Neo Geo Mini Pad: neomini
-          Neo Geo CD Pad: neocd
-          Twin Stick with Triggers: twinstick
-          Rotated 4-Way Stick (Q*Bert): qbert
-      hiscoreplugin:
-        group: ADVANCED OPTIONS
-        prompt: HIGH SCORE PLUGIN
-        description: Enable or disable high score saving
-        choices:
-          Enabled (Default): 1
-          Disabled: 0
-      coindropplugin:
-        group: ADVANCED OPTIONS
-        prompt: COIN SOUND PLUGIN
-        description: Play a coin drop sound effect when an insert coin button is pressed
-        choices:
-          Enabled: 1
-          Disabled (Default): 0
-      coinlimit:
-        group: ADVANCED OPTIONS
-        prompt: COIN LIMIT PLUGIN
-        description: Maximum number of coins per player (or limit x slots for shared-credit boards)
-        preset: sliderauto
-        preset_parameters: 1 100 1
+    custom_features: &arcade_features
+      altlayout: *altlayout
+      hiscoreplugin: *hiscoreplugin
+      coindropplugin: *coindropplugin
+      coinlimit: *coinlimit
   - name: loopy
     file_extensions:
       add:
@@ -1555,54 +1527,67 @@ systems:
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: zn1
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: zn2
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: namco11
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: namco12
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: taitofx1
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: taitognet
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: tecmotps
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: konamigv
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: konamigq
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: namco10
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: konami573
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: konamitwinkle
     file_extensions:
       - zip
       - 7z
+    custom_features: *arcade_features
   - name: oricatmos
     file_extensions:
       - tap
@@ -1825,52 +1810,98 @@ systems:
           Don't Use (Default): none
           Mattel HyperScan CD-ROMs: hyperscan
       pergamecfg: *pergamecfg
-  - acclaim
-  - alphadenshi
-  - amcoe
-  - atari
-  - atlus
-  - banpresto
-  - cave
-  - cave3rd
-  - centurye
-  - cinematronics
-  - comad
-  - cps1
-  - cps2
-  - cps3
-  - dataeast
-  - dice
-  - dynax
-  - eighting
-  - exidy
-  - fbneo
-  - gottlieb
-  - igs
-  - incredibletech
-  - irem
-  - jaleco
-  - kaneko
-  - konami
-  - midway
-  - mitchell
-  - namco
-  - namco2x6
-  - nichibutsu
-  - nintendo
-  - nmk
-  - psikyo
-  - sammy
-  - sega
-  - semicom
-  - seta
-  - snk
-  - taito
-  - technos
-  - tecmo
-  - toaplan
-  - universal
-  - visco
+  - name: acclaim
+    custom_features: *arcade_features
+  - name: alphadenshi
+    custom_features: *arcade_features
+  - name: amcoe
+    custom_features: *arcade_features
+  - name: atari
+    custom_features: *arcade_features
+  - name: atlus
+    custom_features: *arcade_features
+  - name: banpresto
+    custom_features: *arcade_features
+  - name: cave
+    custom_features: *arcade_features
+  - name: cave3rd
+    custom_features: *arcade_features
+  - name: centurye
+    custom_features: *arcade_features
+  - name: cinematronics
+    custom_features: *arcade_features
+  - name: comad
+    custom_features: *arcade_features
+  - name: cps1
+    custom_features: *arcade_features
+  - name: cps2
+    custom_features: *arcade_features
+  - name: cps3
+    custom_features: *arcade_features
+  - name: dataeast
+    custom_features: *arcade_features
+  - name: dice
+    custom_features: *arcade_features
+  - name: dynax
+    custom_features: *arcade_features
+  - name: eighting
+    custom_features: *arcade_features
+  - name: exidy
+    custom_features: *arcade_features
+  - name: fbneo
+    custom_features: *arcade_features
+  - name: gottlieb
+    custom_features: *arcade_features
+  - name: igs
+    custom_features: *arcade_features
+  - name: incredibletech
+    custom_features: *arcade_features
+  - name: irem
+    custom_features: *arcade_features
+  - name: jaleco
+    custom_features: *arcade_features
+  - name: kaneko
+    custom_features: *arcade_features
+  - name: konami
+    custom_features: *arcade_features
+  - name: midway
+    custom_features: *arcade_features
+  - name: mitchell
+    custom_features: *arcade_features
+  - name: namco
+    custom_features: *arcade_features
+  - name: namco2x6
+    custom_features: *arcade_features
+  - name: nichibutsu
+    custom_features: *arcade_features
+  - name: nintendo
+    custom_features: *arcade_features
+  - name: nmk
+    custom_features: *arcade_features
+  - name: psikyo
+    custom_features: *arcade_features
+  - name: sammy
+    custom_features: *arcade_features
+  - name: sega
+    custom_features: *arcade_features
+  - name: semicom
+    custom_features: *arcade_features
+  - name: seta
+    custom_features: *arcade_features
+  - name: snk
+    custom_features: *arcade_features
+  - name: taito
+    custom_features: *arcade_features
+  - name: technos
+    custom_features: *arcade_features
+  - name: tecmo
+    custom_features: *arcade_features
+  - name: toaplan
+    custom_features: *arcade_features
+  - name: universal
+    custom_features: *arcade_features
+  - name: visco
+    custom_features: *arcade_features
 
 labwc:
   window_rules:
