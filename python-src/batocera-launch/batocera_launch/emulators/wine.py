@@ -41,6 +41,10 @@ class Wine(Emulator):
         }
 
     @property
+    def shows_loading_screen(self) -> bool:
+        return False  # batocera-wine has its own
+
+    @property
     def needs_mouse(self) -> bool:
         return self.config.get_bool('force_mouse')
 

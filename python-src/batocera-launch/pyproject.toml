@@ -18,6 +18,7 @@ dependencies = [
 
 [project.scripts]
 batocera-launch = "batocera_launch.cli.main:main"
+batocera-loading = "batocera_launch.loading_screen:main"
 batocera-joysticks-hotkeys = "batocera_launch.joysticks_hotkeys:main"
 batocera-guns = "batocera_launch.devices.gun:main"
 batocera-trackballs-spinners = "batocera_launch.devices.trackballspinner:main"

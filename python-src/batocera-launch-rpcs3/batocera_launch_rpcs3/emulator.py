@@ -997,6 +997,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
         async with firmware.Dialog() as dialog:
             if installed is None and available is None:
                 # nothing to boot with, so the game waits for the download
+                self.loading.stop()  # would hide the dialog
                 try:
                     if release := await firmware.check(self.client_session, self.config_dir, force=True):
                         await dialog.status(
@@ -1017,6 +1018,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
                     raise BatoceraException('PS3 firmware missing: add PS3UPDAT.PUP to the bios folder')
 
             if available is not None and (installed is None or available > installed):
+                self.loading.stop()
                 await dialog.status(f'Installing PS3 firmware {firmware.format_version(available)}...')
                 await dialog.progress(100)
                 installed = await firmware.install(_BIN_PATH, os.environ | env, self.config_dir)
