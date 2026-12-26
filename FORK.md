@@ -20,7 +20,7 @@ resolved by looking it up here.
 
 Add a line here whenever a change is made that upstream would not make.
 
-- `piboy4` builds its kernel from the `bcm2712` defconfig plus the fragments
+- `piboy4` builds its kernel from the `bcm2711` defconfig plus the fragments
   listed in `configs/batocera-piboy4.board`.
 - `x86_64` builds a CachyOS kernel with the full config in
   `board/batocera/x86/linux_x86_64-defconfig.config`.
