@@ -1,0 +1,92 @@
+diff --git a/Source/Core/DolphinLibretro/Common/Options.c b/Source/Core/DolphinLibretro/Common/Options.c
+index 7dca93c..d393e4e 100644
+--- a/Source/Core/DolphinLibretro/Common/Options.c
++++ b/Source/Core/DolphinLibretro/Common/Options.c
+@@ -68,6 +68,7 @@ static const struct retro_core_option_v2_category option_cats[] = {
+ /* The keys: one object each, the pointers callers pass and the table holds alike */
+ const char libretro_option_core_cpu_core[] = "dolphin_cpu_core";
+ const char libretro_option_core_cpu_clock_rate[] = "dolphin_cpu_clock_rate";
++const char libretro_option_core_accurate_fmadds[] = "dolphin_accurate_fmadds";
+ const char libretro_option_core_main_cpu_thread[] = "dolphin_main_cpu_thread";
+ const char libretro_option_core_main_sync_gpu[] = "dolphin_sync_gpu";
+ const char libretro_option_core_main_load_game_into_memory[] = "dolphin_main_load_game_into_memory";
+@@ -160,6 +161,7 @@ const char libretro_option_gfx_hacks_efb_emulate_format_changes[] =
+       "dolphin_efb_emulate_format_changes";
+ const char libretro_option_gfx_hacks_vertex_rounding[] = "dolphin_vertex_rounding";
+ const char libretro_option_gfx_hacks_fast_texture_sampling[] = "dolphin_fast_texture_sampling";
++const char libretro_option_gfx_hacks_cpu_cull[] = "dolphin_cpu_cull";
+ const char libretro_option_gfx_hacks_no_mipmapping[] = "dolphin_no_mipmapping";
+ const char libretro_option_gfx_gamespecific_gfx_perf_queries_enable[] =
+       "dolphin_per_queries_enable";
+@@ -227,6 +229,15 @@ static struct retro_core_option_v2_definition option_defs[] = {
+         {"3.00", "300%"},
+         {NULL, NULL}},
+        "auto"},
++      {libretro_option_core_accurate_fmadds,
++       "Core > Accurate Multiply-Add",
++       "Accurate Multiply-Add",
++       "Round single precision multiply-add results as the console does. Off is faster, but may "
++       "cause physics glitches and desync replays and netplay. Requires core RESTART.",
++       NULL,
++       CATEGORY_CORE,
++       {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}},
++       "enabled"},
+       {libretro_option_core_main_cpu_thread,
+        "Core > Dual Core Mode",
+        "Dual Core Mode",
+@@ -1013,6 +1024,15 @@ static struct retro_core_option_v2_definition option_defs[] = {
+        CATEGORY_GFX_HACKS,
+        {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}},
+        "disabled"},
++      {libretro_option_gfx_hacks_cpu_cull,
++       "Graphics > Hacks > Cull Vertices on the CPU",
++       "Cull Vertices on the CPU",
++       "Skip draws that are entirely off screen or facing away. Fewer draws for the GPU and its "
++       "driver, for some CPU time: faster in some games, slower in others.",
++       NULL,
++       CATEGORY_GFX_HACKS,
++       {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}},
++       "disabled"},
+       {libretro_option_gfx_hacks_fast_texture_sampling,
+        "Graphics > Hacks > Fast Texture Sampling",
+        "Fast Texture Sampling",
+diff --git a/Source/Core/DolphinLibretro/Common/OptionsC.h b/Source/Core/DolphinLibretro/Common/OptionsC.h
+index 779f5ff..f3b04d2 100644
+--- a/Source/Core/DolphinLibretro/Common/OptionsC.h
++++ b/Source/Core/DolphinLibretro/Common/OptionsC.h
+@@ -46,6 +46,7 @@ const char *libretro_options_get_string(const char *key, const char *def);
+ /* The keys */
+ extern const char libretro_option_core_cpu_core[];
+ extern const char libretro_option_core_cpu_clock_rate[];
++extern const char libretro_option_core_accurate_fmadds[];
+ extern const char libretro_option_core_main_cpu_thread[];
+ extern const char libretro_option_core_main_sync_gpu[];
+ extern const char libretro_option_core_main_load_game_into_memory[];
+@@ -127,6 +128,7 @@ extern const char libretro_option_gfx_hacks_efb_scaled_copy[];
+ extern const char libretro_option_gfx_hacks_efb_emulate_format_changes[];
+ extern const char libretro_option_gfx_hacks_vertex_rounding[];
+ extern const char libretro_option_gfx_hacks_fast_texture_sampling[];
++extern const char libretro_option_gfx_hacks_cpu_cull[];
+ extern const char libretro_option_gfx_hacks_no_mipmapping[];
+ extern const char libretro_option_gfx_gamespecific_gfx_perf_queries_enable[];
+ extern const char libretro_option_wiimote_default_device[];
+diff --git a/Source/Core/DolphinLibretro/Settings.c b/Source/Core/DolphinLibretro/Settings.c
+index f774464..49454b0 100644
+--- a/Source/Core/DolphinLibretro/Settings.c
++++ b/Source/Core/DolphinLibretro/Settings.c
+@@ -59,6 +59,7 @@ static const bool_option_t s_bool_options[] = {
+    { &MAIN_FASTMEM, libretro_option_core_fastmem, true, false },
+    { &MAIN_FASTMEM_ARENA, libretro_option_core_fastmem_arena, true, false },
+ #endif
++   { &MAIN_ACCURATE_FMADDS, libretro_option_core_accurate_fmadds, true, false },
+    { &MAIN_CPU_THREAD, libretro_option_core_main_cpu_thread, true, false },
+    /* dual core's GPU thread kept in step with the CPU thread */
+    { &MAIN_SYNC_GPU, libretro_option_core_main_sync_gpu, false, false },
+@@ -113,6 +114,7 @@ static const bool_option_t s_bool_options[] = {
+    { &GFX_HACK_EFB_EMULATE_FORMAT_CHANGES, libretro_option_gfx_hacks_efb_emulate_format_changes,
+      false, true },
+    { &GFX_HACK_VERTEX_ROUNDING, libretro_option_gfx_hacks_vertex_rounding, false, true },
++   { &GFX_CPU_CULL, libretro_option_gfx_hacks_cpu_cull, false, true },
+    { &GFX_HACK_FAST_TEXTURE_SAMPLING, libretro_option_gfx_hacks_fast_texture_sampling, true,
+      true },
+ #ifdef __APPLE__

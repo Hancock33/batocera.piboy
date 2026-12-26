@@ -26,6 +26,8 @@ from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch_libretro import Core
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from batocera_launch import Gun, LibretroConfig
 
 # Dolphin uses Wiimote/Nunchuk via RetroArch joypad, not RETRO_DEVICE_LIGHTGUN
@@ -93,6 +95,11 @@ _GUN_MBTN_KEYS: Final = (
 class Dolphin(Core):
     gun_mapping: ClassVar = {'default': {'device': 769, 'p1': 0, 'p2': 1, 'p3': 2, 'p4': 3}}
 
+    @property
+    def command_env(self) -> Mapping[str, str]:
+        # parallel_gx1 has no thread of its own for the OpenGL driver's work, as it has for Vulkan's
+        return {'mesa_glthread': 'true'} if self.config.core == 'parallel_gx1' else {}
+
     @cached_property
     def player1_device_type(self) -> str | None:
         return self.config.get_str('controller1_wii', '1')
@@ -137,6 +144,12 @@ class Dolphin(Core):
 
             # Emulated CPU Clock
             core_options.set_from_config('dolphin_cpu_clock_rate', 'wii_cpu_clock', default='auto')
+
+            # CPU Vertex Culling
+            core_options.set_from_config('dolphin_cpu_cull', 'wii_cpu_cull', default='disabled')
+
+            # Accurate Multiply-Add
+            core_options.set_from_config('dolphin_accurate_fmadds', 'wii_accurate_fmadds', default='enabled')
 
         # OSD
         core_options.set_from_config('dolphin_osd_enabled', 'wii_osd', default='enabled')
