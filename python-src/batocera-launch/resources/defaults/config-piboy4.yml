@@ -28,6 +28,9 @@ gamecube:
   options:
     videomode: max-480x240
     wii_shader_cache: enabled
+    wii_resolution: -1
+    wii_cpu_cull: disabled
+    wii_accurate_fmadds: disabled
 model2:
   emulator: keisho
   core:     keisho
@@ -72,15 +75,24 @@ triforce:
   options:
     videomode: max-480x240
     wii_shader_cache: enabled
+    wii_resolution: -1
+    wii_cpu_cull: disabled
+    wii_accurate_fmadds: disabled
 wii:
   emulator: libretro
   core:     parallel_gx1
   options:
     videomode: max-480x240
     wii_shader_cache: enabled
+    wii_resolution: -1
+    wii_cpu_cull: disabled
+    wii_accurate_fmadds: disabled
 wiiware:
   emulator: libretro
   core:     parallel_gx1
   options:
     videomode: max-480x240
     wii_shader_cache: enabled
+    wii_resolution: -1
+    wii_cpu_cull: disabled
+    wii_accurate_fmadds: disabled
