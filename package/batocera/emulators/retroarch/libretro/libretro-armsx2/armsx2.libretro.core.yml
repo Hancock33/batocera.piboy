@@ -77,16 +77,16 @@ custom_features:
       Full: Full
       Maximum: Maximum
 file_extensions:
-  - iso
-  - mdf
-  - nrg
   - bin
-  - img
+  - chd
+  - cso
   - dump
   - gz
-  - cso
-  - chd
-  - zso
+  - img
+  - iso
   - m3u
+  - mdf
+  - nrg
+  - zso
 systems:
   - name: ps2

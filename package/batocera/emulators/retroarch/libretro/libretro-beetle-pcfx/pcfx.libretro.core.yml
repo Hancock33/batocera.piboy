@@ -12,12 +12,12 @@ custom_features:
       'Off': disabled
       'On': enabled
 file_extensions:
-  - cue
-  - ccd
-  - toc
-  - chd
-  - zip
   - 7z
+  - ccd
+  - chd
+  - cue
   - m3u
+  - toc
+  - zip
 systems:
   - pcfx

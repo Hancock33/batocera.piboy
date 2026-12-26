@@ -330,8 +330,8 @@ custom_features:
       '8001': 8001
       '15124': 15124
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - model1
   - model2

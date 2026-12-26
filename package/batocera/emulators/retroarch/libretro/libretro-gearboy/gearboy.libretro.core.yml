@@ -160,17 +160,17 @@ custom_features:
       Screen 2: Screen 2
       Mix: Mix
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: gb
     file_extensions:
       add:
-        - gb
         - dmg
+        - gb
         - sgb
   - name: gbc
     file_extensions:
       add:
-        - gbc
         - cgb
+        - gbc

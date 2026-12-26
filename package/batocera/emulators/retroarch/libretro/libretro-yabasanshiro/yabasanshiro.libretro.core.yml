@@ -47,11 +47,11 @@ custom_features:
       Saturn Pad: 1
       Saturn 3D Pad: 261
 file_extensions:
-  - cue
   - ccd
   - chd
+  - cue
   - iso
-  - zip
   - mds
+  - zip
 systems:
   - saturn

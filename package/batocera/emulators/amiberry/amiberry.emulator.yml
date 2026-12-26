@@ -145,15 +145,15 @@ custom_features:
     preset_parameters: 0 100 5 60
 file_extensions:
   - adf
-  - uae
-  - ipf
-  - dms
   - adz
-  - lha
-  - hdf
+  - dms
   - exe
-  - zip
+  - hdf
+  - ipf
+  - lha
   - scp
+  - uae
+  - zip
 systems:
   - name: amiga500
     as_core:

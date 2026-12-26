@@ -19,10 +19,10 @@ custom_features:
       4320x2448: 4320x2448
       4800x2720: 4800x2720
 file_extensions:
-  - iso
-  - cso
-  - pbp
   - chd
+  - cso
+  - iso
+  - pbp
   - zip
 systems:
   - psp

@@ -25,7 +25,7 @@ custom_features:
       'Off': false
       'On': true
 file_extensions:
-  - cue
   - chd
+  - cue
 systems:
   - neogeocd

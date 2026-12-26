@@ -27,10 +27,10 @@ custom_features:
       Show (Default): 0
       Skip: 1
 file_extensions:
-  - wad
+  - gzdoom
   - iwad
   - pwad
-  - gzdoom
   - uzdoom
+  - wad
 systems:
   - prboom

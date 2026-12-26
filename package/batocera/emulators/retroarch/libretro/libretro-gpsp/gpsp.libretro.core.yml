@@ -151,8 +151,8 @@ custom_features:
       '9': '9'
       '10': '10'
 file_extensions:
+  - 7z
   - gba
   - zip
-  - 7z
 systems:
   - gba

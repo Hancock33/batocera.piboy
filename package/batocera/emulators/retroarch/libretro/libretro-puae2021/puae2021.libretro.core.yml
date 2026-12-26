@@ -114,18 +114,18 @@ custom_features:
       'On': jump
 file_extensions:
   - adf
-  - uae
-  - ipf
-  - dms
   - adz
-  - lha
+  - dms
+  - fdi
   - hdf
   - hdz
-  - fdi
-  - rp9
+  - ipf
+  - lha
   - m3u
-  - zip
   - raw
+  - rp9
+  - uae
+  - zip
 systems:
   - name: amiga500
     custom_features:
@@ -287,12 +287,12 @@ systems:
           Keyboard: 259
   - name: amigacd32
     file_extensions: &amigacd32
+      - ccd
+      - chd
       - cue
       - iso
-      - chd
-      - ccd
-      - nrg
       - mds
+      - nrg
     custom_features:
       puae_cd_startup_delayed_insert:
         group: ADVANCED OPTIONS

@@ -48,8 +48,8 @@ custom_features:
       12 px: '12'
       16 px: '16'
 file_extensions:
+  - m3u
   - p8
   - png
-  - m3u
 systems:
   - pico8

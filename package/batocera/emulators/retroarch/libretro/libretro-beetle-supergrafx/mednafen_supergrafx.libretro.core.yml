@@ -12,12 +12,12 @@ custom_features:
       'Off': disabled
       'On': enabled
 file_extensions:
-  - pce
-  - sgx
-  - cue
+  - 7z
   - ccd
   - chd
+  - cue
+  - pce
+  - sgx
   - zip
-  - 7z
 systems:
   - supergrafx

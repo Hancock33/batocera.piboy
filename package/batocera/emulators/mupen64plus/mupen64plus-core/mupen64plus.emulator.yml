@@ -271,8 +271,8 @@ custom_features:
       20%: 0.2
       25%: 0.25
 file_extensions:
-  - z64
   - n64
+  - z64
 systems:
   - name: n64
     as_core:

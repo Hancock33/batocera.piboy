@@ -115,11 +115,11 @@ custom_features:
       Detect: detect
       N64: n64
 file_extensions:
-  - z64
+  - 7z
+  - bin
   - n64
   - v64
-  - bin
+  - z64
   - zip
-  - 7z
 systems:
   - n64

@@ -17,11 +17,11 @@ shared_features:
 file_extensions:
   - cpm
   - dsk
-  - sad
   - mgt
+  - sad
+  - sbt
   - sdf
   - td0
-  - sbt
   - zip
 systems:
   - samcoupe

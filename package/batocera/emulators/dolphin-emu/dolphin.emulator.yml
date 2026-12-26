@@ -335,14 +335,14 @@ cores:
       - name: gamecube
         file_extensions: &gamecube
           add:
+            - ciso
+            - dol
+            - elf
             - gcm
             - gcz
-            - ciso
-            - wbfs
-            - elf
-            - dol
-            - m3u
             - json
+            - m3u
+            - wbfs
         custom_features:
           widescreen_hack:
             submenu: DISPLAY

@@ -73,11 +73,11 @@ custom_features:
       "Maximum (175)": "175"
       "255": "255"
 file_extensions:
-  - gba
-  - zip
   - 7z
-  - tar
+  - gba
   - rar
+  - tar
+  - zip
 systems:
   - gba
 

@@ -132,16 +132,16 @@ custom_features:
       Full: Full
       Maximum: Maximum
 file_extensions:
-  - iso
-  - mdf
-  - nrg
   - bin
-  - img
+  - chd
+  - cso
   - dump
   - gz
-  - cso
-  - chd
+  - img
+  - iso
   - m3u
+  - mdf
+  - nrg
   - zso
 systems:
   - ps2

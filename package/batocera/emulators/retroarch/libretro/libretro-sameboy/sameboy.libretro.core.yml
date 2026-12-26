@@ -116,8 +116,8 @@ custom_features:
       Rumble-Enabled Games Only (Default): rumble-enabled games
       Never: never
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: gb
     file_extensions:

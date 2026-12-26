@@ -162,10 +162,10 @@ custom_features:
       'Off (Default)': 'off'
       'On': 'on'
 file_extensions:
-  - smc
-  - sfc
-  - swc
-  - fig
   - bs
+  - fig
+  - sfc
+  - smc
+  - swc
 systems:
   - snes

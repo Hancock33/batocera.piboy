@@ -124,13 +124,13 @@ custom_features:
       Justifier: 516
       PlayStation Mouse: 258
 file_extensions:
-  - cue
-  - img
-  - pbp
-  - toc
-  - m3u
   - ccd
   - chd
+  - cue
+  - img
   - iso
+  - m3u
+  - pbp
+  - toc
 systems:
   - psx

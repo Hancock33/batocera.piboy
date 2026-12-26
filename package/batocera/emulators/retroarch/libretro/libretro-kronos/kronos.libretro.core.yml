@@ -54,13 +54,13 @@ custom_features:
       Disabled: disabled
       Enabled (Default): enabled
 file_extensions:
-  - cue
   - ccd
-  - m3u
   - chd
+  - cue
   - iso
-  - zip
+  - m3u
   - mds
+  - zip
 systems:
   - saturn
   - segastv

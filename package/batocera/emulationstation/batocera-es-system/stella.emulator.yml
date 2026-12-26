@@ -7,9 +7,9 @@ shared_features:
   - platformprofile
   - videomode
 file_extensions:
+  - 7z
   - a26
   - bin
   - zip
-  - 7z
 systems:
   - atari2600

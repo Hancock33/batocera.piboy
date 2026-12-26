@@ -140,8 +140,8 @@ custom_features:
       150%: 150
       200%: 200
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: hikaru
     custom_features:

@@ -499,9 +499,9 @@ systems:
   - name: ps3
     file_extensions:
       add:
+        - iso
         - ps3
         - psn
-        - iso
   - namco3xx
 
 savestates:

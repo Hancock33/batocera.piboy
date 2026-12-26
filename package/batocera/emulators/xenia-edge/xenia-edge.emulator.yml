@@ -389,8 +389,8 @@ file_extensions:
   - iso
   - squashfs
   - stfs
-  - xex
   - xbox360
+  - xex
   - zar
 systems:
   - xbox360

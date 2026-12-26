@@ -68,8 +68,8 @@ custom_features:
       On (Default): "1"
       'Off': "0"
 file_extensions:
+  - chd
   - iso
   - xiso
-  - chd
 systems:
   - xbox

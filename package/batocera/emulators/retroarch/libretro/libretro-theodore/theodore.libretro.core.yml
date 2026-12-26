@@ -70,11 +70,11 @@ custom_features:
       Enabled: enabled
 file_extensions:
   - fd
-  - sap
   - k7
-  - m7
   - m5
+  - m7
   - rom
+  - sap
   - zip
 systems:
   - thomson

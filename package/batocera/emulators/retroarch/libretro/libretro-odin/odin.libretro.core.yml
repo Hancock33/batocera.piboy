@@ -54,8 +54,8 @@ custom_features:
       Large Motor Only: large
       Disabled: disabled
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - hikaru
   - gaelco

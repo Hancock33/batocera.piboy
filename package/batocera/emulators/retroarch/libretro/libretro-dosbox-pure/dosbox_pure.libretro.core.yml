@@ -181,13 +181,13 @@ custom_features:
       Frontend MIDI driver: frontend
       Off (Default): disabled
 file_extensions:
-  - pc
-  - dos
-  - zip
-  - squashfs
-  - dosz
-  - m3u
-  - iso
   - cue
+  - dos
+  - dosz
+  - iso
+  - m3u
+  - pc
+  - squashfs
+  - zip
 systems:
   - dos

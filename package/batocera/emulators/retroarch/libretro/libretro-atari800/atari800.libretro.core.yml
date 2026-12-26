@@ -1,18 +1,18 @@
 features:
   - padtokeyboard
 file_extensions:
-  - rom
-  - xfd
+  - 7z
+  - a52
   - atr
   - atx
-  - dcm
-  - cas
-  - car
   - bin
-  - a52
+  - car
+  - cas
+  - dcm
+  - rom
   - xex
+  - xfd
   - zip
-  - 7z
 systems:
   - name: atari800
     file_extensions:

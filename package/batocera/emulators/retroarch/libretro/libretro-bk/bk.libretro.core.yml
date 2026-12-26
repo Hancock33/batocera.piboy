@@ -55,11 +55,11 @@ custom_features:
       Poll: poll
       Callback: callback
 file_extensions:
-  - bin
-  - img
-  - dsk
-  - bkd
-  - zip
   - 7z
+  - bin
+  - bkd
+  - dsk
+  - img
+  - zip
 systems:
   - bk

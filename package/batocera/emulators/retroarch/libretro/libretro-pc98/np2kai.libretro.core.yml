@@ -134,24 +134,24 @@ custom_features:
       Manual keyboard: Manual Keyboard
       Atari Joypad: Atari Joypad
 file_extensions:
-  - d98
-  - zip
-  - 98d
-  - fdi
-  - fdd
   - 2hd
-  - tfd
-  - d88
   - 88d
-  - hdm
-  - xdf
-  - dup
+  - 98d
   - cmd
-  - hdi
-  - thd
-  - nhd
+  - d88
+  - d98
+  - dup
+  - fdd
+  - fdi
   - hdd
+  - hdi
+  - hdm
   - hdn
   - m3u
+  - nhd
+  - tfd
+  - thd
+  - xdf
+  - zip
 systems:
   - pc98

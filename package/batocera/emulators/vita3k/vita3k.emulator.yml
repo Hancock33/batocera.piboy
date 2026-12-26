@@ -133,7 +133,7 @@ custom_features:
 # automatic install & run of pkg, zip & vpk is not working
 # vpk's don't seem to work with vita3k currently
 file_extensions:
-  - zip
   - psvita
+  - zip
 systems:
   - psvita

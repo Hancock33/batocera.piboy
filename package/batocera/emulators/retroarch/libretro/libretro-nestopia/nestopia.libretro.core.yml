@@ -67,8 +67,8 @@ custom_features:
       NTSC (NES): ntsc
       Famicom (FDS): famicom
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: fds
     file_extensions:
@@ -78,5 +78,5 @@ systems:
     file_extensions:
       add:
         - nes
-        - unif
         - unf
+        - unif

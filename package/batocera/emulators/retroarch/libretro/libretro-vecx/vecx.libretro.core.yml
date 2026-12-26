@@ -27,10 +27,10 @@ custom_features:
       1159x1440: 1159x1440
       1648x2048: 1648x2048
 file_extensions:
+  - 7z
   - bin
   - gam
   - vec
   - zip
-  - 7z
 systems:
   - vectrex

@@ -155,12 +155,12 @@ custom_features:
       10 - 5.4 MHz: '10'
       14 - 3.8 MHz: '14'
 file_extensions:
+  - 7z
   - bin
   - gen
   - md
   - sg
   - smd
   - zip
-  - 7z
 systems:
   - megadrive

@@ -279,10 +279,10 @@ custom_features:
       Screen 2: Screen 2
       Mix: Mix
 file_extensions:
+  - 7z
   - bin
   - sg
   - zip
-  - 7z
 systems:
   - name: gamegear
     file_extensions:

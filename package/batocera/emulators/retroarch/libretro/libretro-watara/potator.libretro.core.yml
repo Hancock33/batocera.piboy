@@ -50,8 +50,8 @@ custom_features:
       7 Frames: 7
       8 Frames: 8
 file_extensions:
+  - 7z
   - sv
   - zip
-  - 7z
 systems:
   - supervision

@@ -87,20 +87,20 @@ custom_features:
       S-Video: s-video
       Composite: composite
 file_extensions:
-  - smc
   - sfc
+  - smc
 systems:
   - name: snes
     file_extensions:
       add:
+        - 7z
+        - bsx
+        - dx2
         - fig
         - gd3
         - gd7
-        - dx2
-        - bsx
         - swc
         - zip
-        - 7z
   - name: snes-msu1
     file_extensions:
       add:
@@ -108,15 +108,15 @@ systems:
   - name: satellaview
     file_extensions:
       add:
-        - bs
-        - zip
         - 7z
+        - bs
         - squashfs
+        - zip
   - name: sufami
     file_extensions:
       add:
-        - st
-        - fig
-        - bs
-        - zip
         - 7z
+        - bs
+        - fig
+        - st
+        - zip

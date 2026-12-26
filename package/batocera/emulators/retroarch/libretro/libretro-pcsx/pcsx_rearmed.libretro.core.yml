@@ -80,15 +80,15 @@ custom_features:
       White: white
       Disabled: disabled
 file_extensions:
+  - cbn
+  - ccd
+  - chd
   - cue
   - img
+  - iso
+  - m3u
   - mdf
   - pbp
   - toc
-  - cbn
-  - m3u
-  - ccd
-  - chd
-  - iso
 systems:
   - psx

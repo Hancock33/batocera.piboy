@@ -88,10 +88,10 @@ custom_features:
       'Yes': 'YES'
       'No': 'NO'
 file_extensions:
+  - '0'
   - bin
   - cart
   - rom
   - zip
-  - '0'
 systems:
   - scv

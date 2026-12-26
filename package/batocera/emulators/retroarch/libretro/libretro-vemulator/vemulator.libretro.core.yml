@@ -8,8 +8,8 @@ custom_features:
       Enabled (Default): enabled
       Disabled: disabled
 file_extensions:
-  - vms
-  - dci
   - bin
+  - dci
+  - vms
 systems:
   - vemulator

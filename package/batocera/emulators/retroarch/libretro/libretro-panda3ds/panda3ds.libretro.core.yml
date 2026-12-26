@@ -113,11 +113,11 @@ custom_features:
 file_extensions:
   - 3ds
   - 3dsx
-  - elf
+  - app
   - axf
   - cci
   - cxi
-  - app
+  - elf
 systems:
   - 3ds
 

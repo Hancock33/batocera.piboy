@@ -204,36 +204,36 @@ custom_features:
       Disabled (Default): disabled
       Enabled: enabled
 file_extensions:
+  - 7z
   - adf
-  - uae
-  - ipf
+  - adz
   - dms
   - dmz
-  - adz
-  - lha
-  - hdf
   - exe
-  - zip
-  - raw
-  - scp
   - fdi
+  - hdf
   - hdz
+  - ipf
+  - lha
   - lzh
-  - 7z
-  - rp9
   - m3u
+  - raw
+  - rp9
+  - scp
+  - uae
+  - zip
 systems:
   - amiga500
   - amiga1200
   - name: amigacd32
     file_extensions: &amigacd32
       - bin
+      - ccd
+      - chd
       - cue
       - iso
-      - chd
-      - ccd
-      - nrg
       - mds
+      - nrg
   - name: amigacdtv
     file_extensions:
       values: *amigacd32

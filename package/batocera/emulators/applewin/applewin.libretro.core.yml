@@ -1,13 +1,13 @@
 file_extensions:
-  - nib
+  - 2mg
+  - 7z
   - do
-  - po
   - dsk
+  - hdv
+  - m3u
+  - nib
+  - po
   - woz
   - zip
-  - 7z
-  - hdv
-  - 2mg
-  - m3u
 systems:
   - apple2

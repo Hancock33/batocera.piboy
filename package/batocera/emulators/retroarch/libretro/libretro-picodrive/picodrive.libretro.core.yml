@@ -59,9 +59,9 @@ custom_features:
       Joypad 3 Button: 3 button pad
       Joypad 6 Button: 6 button pad
 file_extensions:
+  - 7z
   - bin
   - zip
-  - 7z
 systems:
   - name: gamegear
     file_extensions:
@@ -73,9 +73,9 @@ systems:
         - sms
   - name: megacd
     file_extensions:
+      - chd
       - cue
       - iso
-      - chd
       - m3u
   - name: megadrive
     file_extensions:
@@ -94,9 +94,9 @@ systems:
       add:
         - 32x
         - chd
-        - smd
-        - md
         - m3u
+        - md
+        - smd
     custom_features:
       picodrive-autowidescreen:
         prompt: AUTO WIDESCREEN

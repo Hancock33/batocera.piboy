@@ -69,21 +69,21 @@ custom_features:
       'Off': 'off'
 file_extensions:
   - adf
-  - uae
-  - ipf
-  - dms
   - adz
-  - lha
-  - hdf
+  - dms
   - exe
+  - hdf
+  - ipf
+  - lha
+  - uae
   - zip
 systems:
   - amiga1200
   - amiga500
   - name: amigacd32
     file_extensions: &amigacd32
+      - ccd
       - cue
       - iso
-      - ccd
   - name: amigacdtv
     file_extensions: *amigacd32

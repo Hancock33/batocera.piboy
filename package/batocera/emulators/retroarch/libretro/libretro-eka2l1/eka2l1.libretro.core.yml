@@ -1,13 +1,13 @@
 file_extensions:
-  - n-gage
-  - sisx
-  - sis
   - eka2l1
+  - n-gage
+  - sis
+  - sisx
 systems:
   - name: ngage
     file_extensions:
       add:
-        - zip
         - 7z
         - rar
+        - zip
   - symbian

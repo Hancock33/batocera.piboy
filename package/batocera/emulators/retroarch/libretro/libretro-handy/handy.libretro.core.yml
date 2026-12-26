@@ -80,11 +80,11 @@ custom_features:
       57%: '57'
       60%: '60'
 file_extensions:
+  - 7z
   - bll
   - lnx
   - lyx
   - o
   - zip
-  - 7z
 systems:
   - lynx

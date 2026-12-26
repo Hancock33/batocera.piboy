@@ -29,9 +29,9 @@ custom_features:
       Per Disc (Default): per_disc
       Global: global
 file_extensions:
+  - bin
   - chd
   - cue
-  - bin
   - iso
   - m3u
 systems:

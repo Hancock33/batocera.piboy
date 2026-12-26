@@ -35,10 +35,10 @@ custom_features:
       Saturn Pad: 1
       Saturn 3D Pad: 261
 file_extensions:
-  - cue
   - ccd
-  - m3u
   - chd
+  - cue
+  - m3u
   - toc
 systems:
   - saturn

@@ -14,8 +14,8 @@ custom_features:
       English (Default): english
       Japanese: japanese
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: ngp
     file_extensions:

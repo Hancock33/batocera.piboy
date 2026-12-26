@@ -75,18 +75,18 @@ custom_features:
       Disabled: disabled
       Enabled: enabled
 file_extensions:
-  - gcm
-  - iso
-  - gcz
   - ciso
-  - wbfs
-  - rvz
-  - wia
-  - tgc
-  - elf
   - dol
-  - m3u
+  - elf
+  - gcm
+  - gcz
+  - iso
   - json
+  - m3u
+  - rvz
+  - tgc
+  - wbfs
+  - wia
 systems:
   - gamecube
   - triforce

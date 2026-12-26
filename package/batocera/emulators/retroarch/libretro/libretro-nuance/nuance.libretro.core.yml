@@ -1,10 +1,10 @@
 file_extensions:
-  - iso
-  - img
-  - chd
   - cd
+  - chd
+  - cof
+  - img
+  - iso
   - nuon
   - run
-  - cof
 systems:
   - nuon

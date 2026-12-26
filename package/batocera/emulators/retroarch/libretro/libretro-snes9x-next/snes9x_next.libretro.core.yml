@@ -64,15 +64,15 @@ custom_features:
       S-Video: s-video
       Composite: composite
 file_extensions:
-  - smc
+  - 7z
+  - bsx
+  - dx2
   - fig
-  - sfc
   - gd3
   - gd7
-  - dx2
-  - bsx
+  - sfc
+  - smc
   - swc
   - zip
-  - 7z
 systems:
   - snes

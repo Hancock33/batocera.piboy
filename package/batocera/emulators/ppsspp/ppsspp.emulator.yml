@@ -233,10 +233,10 @@ custom_features:
       'Manual': "manual"
 
 file_extensions:
-  - iso
-  - cso
-  - pbp
   - chd
+  - cso
+  - iso
+  - pbp
   - zip
 systems:
   - psp

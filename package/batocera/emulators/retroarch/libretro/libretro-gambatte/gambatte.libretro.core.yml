@@ -18,8 +18,8 @@ custom_features:
       LCD Ghosting (Accurate): lcd_ghosting
       LCD Ghosting (Fast): lcd_ghosting_fast
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: gbc
     file_extensions:

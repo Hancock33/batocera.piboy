@@ -52,9 +52,9 @@ custom_features:
       Auto (Default): auto
       'Off': disabled
 file_extensions:
+  - 7z
   - bin
   - zip
-  - 7z
 systems:
   - name: gamegear
     file_extensions:

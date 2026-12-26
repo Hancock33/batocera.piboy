@@ -70,7 +70,7 @@ custom_features:
       '6': '6'
       '8': '8'
 file_extensions:
-  - wad
   - iwad
+  - wad
 systems:
   - prboom

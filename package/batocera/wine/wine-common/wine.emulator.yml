@@ -149,24 +149,24 @@ custom_features:
 systems:
   - name: bigfish
     file_extensions:
-      - pc
       - exe
+      - pc
       - squashfs
       - wine
       - wsquashfs
       - wtgz
   - name: popcap
     file_extensions:
-      - pc
       - exe
+      - pc
       - squashfs
       - wine
       - wsquashfs
       - wtgz
   - name: windows
     file_extensions:
-      - pc
       - exe
+      - pc
       - squashfs
       - wine
       - wsquashfs

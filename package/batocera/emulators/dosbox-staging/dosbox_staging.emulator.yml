@@ -15,13 +15,13 @@ shared_features:
   - bezel.tattoo_file
   - bezel.resize_tattoo
 file_extensions:
-  - pc
-  - dos
-  - squashfs
-  - dosz
-  - m3u
-  - iso
   - cue
+  - dos
+  - dosz
+  - iso
+  - m3u
+  - pc
+  - squashfs
 systems:
   - dos
 custom_features:

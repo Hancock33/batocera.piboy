@@ -180,8 +180,8 @@ custom_features:
       Right Joy-Con: 3
 file_extensions:
   - nsp
-  - xci
   - nx
+  - xci
 systems:
   - switch
   - switch2

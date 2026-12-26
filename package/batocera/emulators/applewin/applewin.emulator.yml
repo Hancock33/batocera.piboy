@@ -1,17 +1,17 @@
 file_extensions:
-  - nib
-  - do
-  - po
-  - dsk
-  - mfi
-  - dfi
-  - rti
-  - edd
-  - woz
-  - wav
-  - zip
-  - 7z
-  - hdv
   - 2mg
+  - 7z
+  - dfi
+  - do
+  - dsk
+  - edd
+  - hdv
+  - mfi
+  - nib
+  - po
+  - rti
+  - wav
+  - woz
+  - zip
 systems:
   - apple2

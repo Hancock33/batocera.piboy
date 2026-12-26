@@ -189,11 +189,11 @@ custom_features:
       DS: 0
       DSi (experimental): 1
 file_extensions:
-  - nds
+  - 7z
   - dsi
   - ids
+  - nds
   - zip
-  - 7z
 systems:
   - nds
 labwc:
