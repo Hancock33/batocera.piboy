@@ -1463,7 +1463,7 @@ systems:
       - zip
       - 7z
     custom_features:
-      coinlimit:
+      coinlimit: &coinlimit
         group: ADVANCED OPTIONS
         prompt: COIN LIMIT PLUGIN
         description: Maximum number of coins per player (or limit x slots for shared-credit boards)
@@ -1473,65 +1473,86 @@ systems:
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: zn1
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: zn2
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: namco11
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: namco12
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: taitofx1
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: taitognet
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: tecmotps
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: konamigv
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: konamigq
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: namco10
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: konami573
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: konamitwinkle
     file_extensions:
       - zip
       - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: neogeo
     file_extensions:
       - 7z
       - zip
     custom_features:
-      coinlimit:
-        group: ADVANCED OPTIONS
-        prompt: COIN LIMIT PLUGIN
-        description: Maximum number of coins per player (or limit x slots for shared-credit boards)
-        preset: sliderauto
-        preset_parameters: 1 100 1
+      coinlimit: *coinlimit
   - name: oricatmos
     file_extensions:
       - tap
@@ -1769,49 +1790,141 @@ systems:
           Don't Use (Default): none
           Mattel HyperScan CD-ROMs: hyperscan
       pergamecfg: *pergamecfg
-  - acclaim
-  - alphadenshi
-  - amcoe
-  - atari
-  - atlus
-  - banpresto
-  - cave
-  - cave3rd
-  - centurye
-  - cinematronics
-  - comad
-  - cps1
-  - cps2
-  - cps3
-  - dataeast
-  - dice
-  - dynax
-  - eighting
-  - exidy
-  - fbneo
-  - gottlieb
-  - igs
-  - incredibletech
-  - irem
-  - jaleco
-  - kaneko
-  - konami
-  - midway
-  - mitchell
-  - namco
-  - namco2x6
-  - nichibutsu
-  - nintendo
-  - nmk
-  - psikyo
-  - sammy
-  - sega
-  - semicom
-  - seta
-  - snk
-  - taito
-  - technos
-  - tecmo
-  - toaplan
-  - universal
-  - visco
+  - name: acclaim
+    custom_features:
+      coinlimit: *coinlimit
+  - name: alphadenshi
+    custom_features:
+      coinlimit: *coinlimit
+  - name: amcoe
+    custom_features:
+      coinlimit: *coinlimit
+  - name: atari
+    custom_features:
+      coinlimit: *coinlimit
+  - name: atlus
+    custom_features:
+      coinlimit: *coinlimit
+  - name: banpresto
+    custom_features:
+      coinlimit: *coinlimit
+  - name: cave
+    custom_features:
+      coinlimit: *coinlimit
+  - name: cave3rd
+    custom_features:
+      coinlimit: *coinlimit
+  - name: centurye
+    custom_features:
+      coinlimit: *coinlimit
+  - name: cinematronics
+    custom_features:
+      coinlimit: *coinlimit
+  - name: comad
+    custom_features:
+      coinlimit: *coinlimit
+  - name: cps1
+    custom_features:
+      coinlimit: *coinlimit
+  - name: cps2
+    custom_features:
+      coinlimit: *coinlimit
+  - name: cps3
+    custom_features:
+      coinlimit: *coinlimit
+  - name: dataeast
+    custom_features:
+      coinlimit: *coinlimit
+  - name: dice
+    custom_features:
+      coinlimit: *coinlimit
+  - name: dynax
+    custom_features:
+      coinlimit: *coinlimit
+  - name: eighting
+    custom_features:
+      coinlimit: *coinlimit
+  - name: exidy
+    custom_features:
+      coinlimit: *coinlimit
+  - name: fbneo
+    custom_features:
+      coinlimit: *coinlimit
+  - name: gottlieb
+    custom_features:
+      coinlimit: *coinlimit
+  - name: igs
+    custom_features:
+      coinlimit: *coinlimit
+  - name: incredibletech
+    custom_features:
+      coinlimit: *coinlimit
+  - name: irem
+    custom_features:
+      coinlimit: *coinlimit
+  - name: jaleco
+    custom_features:
+      coinlimit: *coinlimit
+  - name: kaneko
+    custom_features:
+      coinlimit: *coinlimit
+  - name: konami
+    custom_features:
+      coinlimit: *coinlimit
+  - name: midway
+    custom_features:
+      coinlimit: *coinlimit
+  - name: mitchell
+    custom_features:
+      coinlimit: *coinlimit
+  - name: namco
+    custom_features:
+      coinlimit: *coinlimit
+  - name: namco2x6
+    custom_features:
+      coinlimit: *coinlimit
+  - name: nichibutsu
+    custom_features:
+      coinlimit: *coinlimit
+  - name: nintendo
+    custom_features:
+      coinlimit: *coinlimit
+  - name: nmk
+    custom_features:
+      coinlimit: *coinlimit
+  - name: psikyo
+    custom_features:
+      coinlimit: *coinlimit
+  - name: sammy
+    custom_features:
+      coinlimit: *coinlimit
+  - name: sega
+    custom_features:
+      coinlimit: *coinlimit
+  - name: semicom
+    custom_features:
+      coinlimit: *coinlimit
+  - name: seta
+    custom_features:
+      coinlimit: *coinlimit
+  - name: snk
+    custom_features:
+      coinlimit: *coinlimit
+  - name: taito
+    custom_features:
+      coinlimit: *coinlimit
+  - name: technos
+    custom_features:
+      coinlimit: *coinlimit
+  - name: tecmo
+    custom_features:
+      coinlimit: *coinlimit
+  - name: toaplan
+    custom_features:
+      coinlimit: *coinlimit
+  - name: universal
+    custom_features:
+      coinlimit: *coinlimit
+  - name: visco
+    custom_features:
+      coinlimit: *coinlimit
