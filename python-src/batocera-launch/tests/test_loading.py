@@ -21,7 +21,6 @@
 from __future__ import annotations
 
 import sys
-import time
 from typing import TYPE_CHECKING
 
 from batocera_launch.loading import LoadingScreen
@@ -32,31 +31,13 @@ if TYPE_CHECKING:
 _SLEEP = (sys.executable, '-c', 'import time; time.sleep(30)')
 
 
-def _loading(tmp_path: Path, delay: float) -> LoadingScreen:
-    return LoadingScreen(delay=delay, command=_SLEEP, status_path=tmp_path / 'status')
+def _loading(tmp_path: Path) -> LoadingScreen:
+    return LoadingScreen(command=_SLEEP, status_path=tmp_path / 'status')
 
 
-def _wait_for_process(loading: LoadingScreen) -> None:
-    deadline = time.monotonic() + 5
-    while loading._proc is None and time.monotonic() < deadline:
-        time.sleep(0.01)
-    assert loading._proc is not None
-
-
-def test_fast_launch_never_opens(tmp_path: Path) -> None:
-    loading = _loading(tmp_path, 0.2)
+def test_stays_open_while_the_emulator_starts(tmp_path: Path) -> None:
+    loading = _loading(tmp_path)
     loading.start('Game', 'System')
-    loading.launch()
-    time.sleep(0.4)
-    assert loading._proc is None
-    loading.stop()
-    assert not loading.status_path.exists()
-
-
-def test_slow_launch(tmp_path: Path) -> None:
-    loading = _loading(tmp_path, 0)
-    loading.start('Game', 'System')
-    _wait_for_process(loading)
     proc = loading._proc
     assert proc is not None
 
@@ -72,7 +53,7 @@ def test_slow_launch(tmp_path: Path) -> None:
 
 
 def test_unused_screen_writes_nothing(tmp_path: Path) -> None:
-    loading = _loading(tmp_path, 0)
+    loading = _loading(tmp_path)
     loading.step('Configuring')
     loading.launch()
     loading.stop()
@@ -80,9 +61,8 @@ def test_unused_screen_writes_nothing(tmp_path: Path) -> None:
 
 
 def test_missing_command_does_not_fail_the_launch(tmp_path: Path) -> None:
-    loading = LoadingScreen(delay=0, command=(tmp_path / 'missing',), status_path=tmp_path / 'status')
+    loading = LoadingScreen(command=(tmp_path / 'missing',), status_path=tmp_path / 'status')
     loading.start('Game', 'System')
-    time.sleep(0.2)
     loading.launch()
     loading.stop()
     assert list(tmp_path.iterdir()) == []
