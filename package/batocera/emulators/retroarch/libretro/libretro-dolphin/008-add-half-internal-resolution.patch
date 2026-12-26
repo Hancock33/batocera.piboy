@@ -1,0 +1,343 @@
+diff --git a/Source/Core/DolphinLibretro/Common/Options.cpp b/Source/Core/DolphinLibretro/Common/Options.cpp
+index 365631d..18bd3ad 100644
+--- a/Source/Core/DolphinLibretro/Common/Options.cpp
++++ b/Source/Core/DolphinLibretro/Common/Options.cpp
+@@ -948,6 +948,7 @@ static struct retro_core_option_v2_definition option_defs[] = {
+     nullptr,
+     CATEGORY_GFX_SETTINGS,
+     {
++      { "-1", "0.5x Native (320x264), fastest" },
+       { "1", "1x Native (640x528)" },
+       { "2", "2x Native (1280x1056) for 720p" },
+       { "3", "3x Native (1920x1584) for 1080p" },
+diff --git a/Source/Core/DolphinLibretro/Main.cpp b/Source/Core/DolphinLibretro/Main.cpp
+index 8e08dd9..3e6f675 100644
+--- a/Source/Core/DolphinLibretro/Main.cpp
++++ b/Source/Core/DolphinLibretro/Main.cpp
+@@ -204,19 +204,18 @@ void retro_get_system_info(retro_system_info* info)
+ 
+ void retro_get_system_av_info(retro_system_av_info* info)
+ {
+-  int efbScale = Libretro::Options::GetCached<int>(
+-    Libretro::Options::gfx_settings::EFB_SCALE);
++  const float efbScale = Libretro::Video::GetFrameScale();
+ 
+   int base_height = Libretro::Video::GetAdjustedBaseHeight();
+ 
+   // Fixed max (>= any runtime height) so base can grow via SET_GEOMETRY alone.
+   int max_height = base_height > 576 ? base_height : 576;
+ 
+-  info->geometry.base_width  = Libretro::Video::GetAdjustedBaseWidth() * efbScale;
+-  info->geometry.base_height = base_height * efbScale;
++  info->geometry.base_width  = static_cast<unsigned>(Libretro::Video::GetAdjustedBaseWidth() * efbScale);
++  info->geometry.base_height = static_cast<unsigned>(base_height * efbScale);
+ 
+-  info->geometry.max_width   = Libretro::Video::GetAdjustedBaseWidth() * efbScale;
+-  info->geometry.max_height  = max_height * efbScale;
++  info->geometry.max_width   = static_cast<unsigned>(Libretro::Video::GetAdjustedBaseWidth() * efbScale);
++  info->geometry.max_height  = static_cast<unsigned>(max_height * efbScale);
+ 
+   if (g_widescreen)
+     Libretro::widescreen = g_widescreen->IsGameWidescreen() || g_Config.bWidescreenHack;
+diff --git a/Source/Core/DolphinLibretro/Video.cpp b/Source/Core/DolphinLibretro/Video.cpp
+index 83d1810..1e71066 100644
+--- a/Source/Core/DolphinLibretro/Video.cpp
++++ b/Source/Core/DolphinLibretro/Video.cpp
+@@ -72,6 +72,13 @@ static Common::DynamicLibrary d3d11_library;
+ static Common::DynamicLibrary d3d12_library;
+ #endif
+ 
++float GetFrameScale()
++{
++  const int scale = Libretro::Options::GetCached<int>(
++    Libretro::Options::gfx_settings::EFB_SCALE, 1);
++  return scale == EFB_SCALE_HALF ? 0.5f : static_cast<float>(scale);
++}
++
+ int GetAdjustedBaseWidth()
+ {
+   // VR packs both eyes side by side, each at the full width.
+@@ -295,10 +302,9 @@ void ContextReset(void)
+ 
+     Vk::SetHWRenderInterface(vulkan);
+ 
+-    int efbScale = Libretro::Options::GetCached<int>(
+-      Libretro::Options::gfx_settings::EFB_SCALE, 1);
+-    Vk::SetSurfaceSize(GetAdjustedBaseWidth() * efbScale,
+-                       GetAdjustedBaseHeight() * efbScale);
++    const float efbScale = GetFrameScale();
++    Vk::SetSurfaceSize(static_cast<uint32_t>(GetAdjustedBaseWidth() * efbScale),
++                       static_cast<uint32_t>(GetAdjustedBaseHeight() * efbScale));
+   }
+ #endif
+ 
+@@ -306,8 +312,7 @@ void ContextReset(void)
+   if (hw_render.context_type == RETRO_HW_CONTEXT_D3D11)
+   {
+     WindowSystemInfo wsi(WindowSystemType::Libretro, nullptr, nullptr, nullptr);
+-    int efbScale = Libretro::Options::GetCached<int>(
+-      Libretro::Options::gfx_settings::EFB_SCALE, 1);
++    const float efbScale = GetFrameScale();
+     wsi.render_surface_scale = efbScale;
+     g_video_backend->PrepareWindow(wsi);
+ 
+@@ -387,8 +392,7 @@ void ContextReset(void)
+   if (hw_render.context_type == RETRO_HW_CONTEXT_D3D12)
+   {
+     WindowSystemInfo wsi(WindowSystemType::Libretro, nullptr, nullptr, nullptr);
+-    int efbScale = Libretro::Options::GetCached<int>(
+-      Libretro::Options::gfx_settings::EFB_SCALE, 1);
++    const float efbScale = GetFrameScale();
+     wsi.render_surface_scale = efbScale;
+ 
+     retro_hw_render_interface_d3d12* d3d12;
+@@ -484,8 +488,7 @@ bool Video_InitializeBackend()
+   // If we don't do this, the ImGui overlay will be
+   // really small at high internal resolutions
+   // (at least in Vulkan and OpenGL).
+-  int efbScale = Libretro::Options::GetCached<int>(
+-    Libretro::Options::gfx_settings::EFB_SCALE, 1);
++  const float efbScale = GetFrameScale();
+   wsi.render_surface_scale = efbScale;
+ 
+   g_video_backend->PrepareWindow(wsi);
+diff --git a/Source/Core/DolphinLibretro/Video.h b/Source/Core/DolphinLibretro/Video.h
+index 190470d..413bb41 100644
+--- a/Source/Core/DolphinLibretro/Video.h
++++ b/Source/Core/DolphinLibretro/Video.h
+@@ -38,6 +38,8 @@ namespace Video
+ {
+ int GetAdjustedBaseWidth();
+ int GetAdjustedBaseHeight();
++// How many times the native size the picture handed over is: 0.5 for EFB_SCALE_HALF
++float GetFrameScale();
+ void Init(void);
+ bool Video_InitializeBackend();
+ bool SetHWRender(retro_hw_context_type type, const int version_major = -1, const int version_minor = -1);
+diff --git a/Source/Core/DolphinLibretro/VideoContexts/GLContextLR.cpp b/Source/Core/DolphinLibretro/VideoContexts/GLContextLR.cpp
+index a3f108e..22fb266 100644
+--- a/Source/Core/DolphinLibretro/VideoContexts/GLContextLR.cpp
++++ b/Source/Core/DolphinLibretro/VideoContexts/GLContextLR.cpp
+@@ -317,9 +317,9 @@ void* GLContextLR::GetFuncAddress(const std::string& name)
+ 
+ bool GLContextLR::Initialize(const WindowSystemInfo& wsi, bool stereo, bool core)
+ {
+-  const int efbScale = Libretro::Options::GetCached<int>(Libretro::Options::gfx_settings::EFB_SCALE, 1);
+-  m_backbuffer_width = Libretro::Video::GetAdjustedBaseWidth() * efbScale;
+-  m_backbuffer_height = Libretro::Video::GetAdjustedBaseHeight() * efbScale;
++  const float efbScale = Libretro::Video::GetFrameScale();
++  m_backbuffer_width = static_cast<u32>(Libretro::Video::GetAdjustedBaseWidth() * efbScale);
++  m_backbuffer_height = static_cast<u32>(Libretro::Video::GetAdjustedBaseHeight() * efbScale);
+ 
+   switch (Libretro::Video::hw_render.context_type)
+   {
+diff --git a/Source/Core/VideoCommon/FramebufferManager.cpp b/Source/Core/VideoCommon/FramebufferManager.cpp
+index 6277598..e9ba60a 100644
+--- a/Source/Core/VideoCommon/FramebufferManager.cpp
++++ b/Source/Core/VideoCommon/FramebufferManager.cpp
+@@ -182,21 +182,32 @@ FramebufferManager::ConvertEFBRectangle(const MathUtil::Rectangle<int>& rc) cons
+   result.top = EFBToScaledY(rc.top);
+   result.right = EFBToScaledX(rc.right);
+   result.bottom = EFBToScaledY(rc.bottom);
++  // A single row or column halved is still the pixel it is in.
++  if (result.left == result.right && rc.left < rc.right)
++    result.left--;
++  if (result.top == result.bottom && rc.top < rc.bottom)
++    result.top--;
+   return result;
+ }
+ 
+-unsigned int FramebufferManager::GetEFBScale() const
++float FramebufferManager::GetEFBScale() const
+ {
+   return m_efb_scale;
+ }
+ 
++// Halved, coordinates and sizes are rounded up, so that nothing there is has no size, and what is
++// side by side stays so.
+ int FramebufferManager::EFBToScaledX(int x) const
+ {
++  if (m_efb_scale < 1.0f)
++    return (x + 1) >> 1;
+   return x * static_cast<int>(m_efb_scale);
+ }
+ 
+ int FramebufferManager::EFBToScaledY(int y) const
+ {
++  if (m_efb_scale < 1.0f)
++    return (y + 1) >> 1;
+   return y * static_cast<int>(m_efb_scale);
+ }
+ 
+@@ -214,6 +225,8 @@ std::tuple<u32, u32> FramebufferManager::CalculateTargetSize(int efb_scale)
+ {
+   if (efb_scale == EFB_SCALE_AUTO_INTEGRAL)
+     m_efb_scale = g_presenter->AutoIntegralScale();
++  else if (efb_scale == EFB_SCALE_HALF)
++    m_efb_scale = 0.5f;
+   else
+     m_efb_scale = efb_scale;
+ 
+@@ -221,8 +234,8 @@ std::tuple<u32, u32> FramebufferManager::CalculateTargetSize(int efb_scale)
+   if (max_size < EFB_WIDTH * m_efb_scale)
+     m_efb_scale = max_size / EFB_WIDTH;
+ 
+-  u32 new_efb_width = std::max(EFB_WIDTH * static_cast<int>(m_efb_scale), 1u);
+-  u32 new_efb_height = std::max(EFB_HEIGHT * static_cast<int>(m_efb_scale), 1u);
++  u32 new_efb_width = std::max(static_cast<u32>(EFB_WIDTH * m_efb_scale), 1u);
++  u32 new_efb_height = std::max(static_cast<u32>(EFB_HEIGHT * m_efb_scale), 1u);
+ 
+   return std::make_tuple(new_efb_width, new_efb_height);
+ }
+@@ -823,7 +836,8 @@ void FramebufferManager::PopulateEFBCache(bool depth, u32 tile_index, bool async
+     g_gfx->SetViewportAndScissor(MathUtil::Rectangle<int>(0, 0, rect.GetWidth(), rect.GetHeight()));
+     g_gfx->SetPipeline(data.copy_pipeline.get());
+     g_gfx->SetTexture(0, src_texture);
+-    g_gfx->SetSamplerState(0, depth ? RenderState::GetPointSamplerState() :
++    g_gfx->SetSamplerState(0, depth || GetEFBScale() < 1.0f ?
++                                      RenderState::GetPointSamplerState() :
+                                       RenderState::GetLinearSamplerState());
+     g_gfx->Draw(0, 3);
+ 
+@@ -981,14 +995,22 @@ void FramebufferManager::PokeEFBDepth(u32 x, u32 y, float depth)
+ void FramebufferManager::CreatePokeVertices(std::vector<EFBPokeVertex>* destination_list, u32 x,
+                                             u32 y, float z, u32 color)
+ {
+-  const float cs_pixel_width = 1.0f / EFB_WIDTH * 2.0f;
+-  const float cs_pixel_height = 1.0f / EFB_HEIGHT * 2.0f;
++  float cs_pixel_width = 1.0f / EFB_WIDTH * 2.0f;
++  float cs_pixel_height = 1.0f / EFB_HEIGHT * 2.0f;
++  if (GetEFBScale() < 1.0f)
++  {
++    // All of the pixel it is in, or it could miss the center of that.
++    x /= 2;
++    y /= 2;
++    cs_pixel_width *= 2.0f;
++    cs_pixel_height *= 2.0f;
++  }
+   if (g_backend_info.bSupportsLargePoints)
+   {
+     // GPU will expand the point to a quad.
+     const float cs_x = (static_cast<float>(x) + 0.5f) * cs_pixel_width - 1.0f;
+     const float cs_y = 1.0f - (static_cast<float>(y) + 0.5f) * cs_pixel_height;
+-    const float point_size = static_cast<float>(GetEFBScale());
++    const float point_size = std::max(GetEFBScale(), 1.0f);
+     destination_list->push_back({{cs_x, cs_y, z, point_size}, color});
+     return;
+   }
+diff --git a/Source/Core/VideoCommon/FramebufferManager.h b/Source/Core/VideoCommon/FramebufferManager.h
+index 9f10918..dbfd9e0 100644
+--- a/Source/Core/VideoCommon/FramebufferManager.h
++++ b/Source/Core/VideoCommon/FramebufferManager.h
+@@ -74,7 +74,8 @@ public:
+   // Use this to convert a whole native EFB rect to backbuffer coordinates
+   MathUtil::Rectangle<int> ConvertEFBRectangle(const MathUtil::Rectangle<int>& rc) const;
+ 
+-  unsigned int GetEFBScale() const;
++  // Whole, or 0.5
++  float GetEFBScale() const;
+ 
+   // Use this to upscale native EFB coordinates to IDEAL internal resolution
+   int EFBToScaledX(int x) const;
+diff --git a/Source/Core/VideoCommon/PixelShaderGen.cpp b/Source/Core/VideoCommon/PixelShaderGen.cpp
+index 669d80e..48b864e 100644
+--- a/Source/Core/VideoCommon/PixelShaderGen.cpp
++++ b/Source/Core/VideoCommon/PixelShaderGen.cpp
+@@ -430,7 +430,7 @@ void UpdateBoundingBox(float2 rawpos) {{
+   // avoiding EFB copy buffer overflow in affected games.
+   //
+   // For a more detailed explanation, see https://dolp.in/pr9801
+-  int2 int_efb_scale = iround(1.0 / {efb_scale}.xy);
++  int2 int_efb_scale = max(iround(1.0 / {efb_scale}.xy), int2(1, 1));
+   if (int(rawpos.x) % int_efb_scale.x != int_efb_scale.x >> 1 ||
+       int(rawpos.y) % int_efb_scale.y != int_efb_scale.y >> 1)  // right shift for fast divide by two
+   {{
+diff --git a/Source/Core/VideoCommon/Present.cpp b/Source/Core/VideoCommon/Present.cpp
+index 9989001..f94c96b 100644
+--- a/Source/Core/VideoCommon/Present.cpp
++++ b/Source/Core/VideoCommon/Present.cpp
+@@ -86,7 +86,8 @@ static void TryToSnapToXFBSize(int& width, int& height, int xfb_width, int xfb_h
+   // The reason why the threshold is 1 pixel (per internal resolution multiplier) is because of
+   // minor inaccuracies of the VI aspect ratio (and because some resolutions are rounded
+   // while other are floored).
+-  const unsigned int efb_scale = g_framebuffer_manager->GetEFBScale();
++  const unsigned int efb_scale =
++      static_cast<unsigned int>(std::max(g_framebuffer_manager->GetEFBScale(), 1.0f));
+   const unsigned int pixel_difference_width = std::abs(width - xfb_width);
+   const unsigned int pixel_difference_height = std::abs(height - xfb_height);
+   // We ignore this if there's an offset on both hor and ver size,
+@@ -463,16 +464,17 @@ MathUtil::Rectangle<int> Presenter::GetCustomCrop(const MathUtil::Rectangle<int>
+ 
+   const int uncropped_source_width = rect.GetWidth();
+   const int uncropped_source_height = rect.GetHeight();
+-  const int efb_scale = g_framebuffer_manager->GetEFBScale();
++  const float efb_scale = g_framebuffer_manager->GetEFBScale();
++  const auto scaled = [efb_scale](int native) { return static_cast<int>(native * efb_scale); };
+ 
+   // Determine amount of pixels to crop from the source rect.
+   const int source_crop_left =
+-      std::min(g_ActiveConfig.iCropCustomLeft * efb_scale, uncropped_source_width);
+-  const int source_crop_right = std::min(g_ActiveConfig.iCropCustomRight * efb_scale,
++      std::min(scaled(g_ActiveConfig.iCropCustomLeft), uncropped_source_width);
++  const int source_crop_right = std::min(scaled(g_ActiveConfig.iCropCustomRight),
+                                          uncropped_source_width - source_crop_left);
+   const int source_crop_top =
+-      std::min(g_ActiveConfig.iCropCustomTop * efb_scale, uncropped_source_height);
+-  const int source_crop_bottom = std::min(g_ActiveConfig.iCropCustomBottom * efb_scale,
++      std::min(scaled(g_ActiveConfig.iCropCustomTop), uncropped_source_height);
++  const int source_crop_bottom = std::min(scaled(g_ActiveConfig.iCropCustomBottom),
+                                           uncropped_source_height - source_crop_top);
+ 
+   return MathUtil::Rectangle<int>(source_crop_left, source_crop_top, source_crop_right,
+diff --git a/Source/Core/VideoCommon/TextureCacheBase.cpp b/Source/Core/VideoCommon/TextureCacheBase.cpp
+index a9b689d..f5fb3de 100644
+--- a/Source/Core/VideoCommon/TextureCacheBase.cpp
++++ b/Source/Core/VideoCommon/TextureCacheBase.cpp
+@@ -3043,7 +3043,8 @@ void TextureCacheBase::ApplyMaterialToCacheEntry(const VideoCommon::MaterialReso
+   uniforms.source_layer = 0;
+   uniforms.time = 0;
+   uniforms.graphics_api = static_cast<s32>(g_backend_info.api_type);
+-  uniforms.efb_scale = g_framebuffer_manager->GetEFBScale();
++  uniforms.efb_scale =
++      static_cast<u32>(std::max(g_framebuffer_manager->GetEFBScale(), 1.0f));
+ 
+   Common::UniqueBuffer<u8> uniform_buffer(custom_uniforms.size() + sizeof(uniforms));
+   std::memcpy(uniform_buffer.data(), &uniforms, sizeof(uniforms));
+@@ -3224,6 +3225,12 @@ TextureCacheBase::ResolveFramebufferCopyData(const FramebufferCopyRawData& copy_
+     result.memory_height /= 2;
+     result.scaled_memory_width /= 2;
+     result.scaled_memory_height /= 2;
++    if (g_framebuffer_manager->GetEFBScale() < 1.0f)
++    {
++      // Rounded as any size is.
++      result.scaled_memory_width = g_framebuffer_manager->EFBToScaledX(result.memory_width);
++      result.scaled_memory_height = g_framebuffer_manager->EFBToScaledY(result.memory_height);
++    }
+   }
+ 
+   if (!result.is_xfb && !g_ActiveConfig.bCopyEFBScaled)
+diff --git a/Source/Core/VideoCommon/VideoConfig.h b/Source/Core/VideoCommon/VideoConfig.h
+index d686135..2822579 100644
+--- a/Source/Core/VideoCommon/VideoConfig.h
++++ b/Source/Core/VideoCommon/VideoConfig.h
+@@ -18,6 +18,8 @@
+ #include "VideoCommon/VideoCommon.h"
+ 
+ constexpr int EFB_SCALE_AUTO_INTEGRAL = 0;
++// Half the native resolution either way, for GPUs that are slow at that
++constexpr int EFB_SCALE_HALF = -1;
+ 
+ enum class AspectMode : int
+ {
+@@ -374,7 +376,10 @@ struct VideoConfig final
+     return g_backend_info.bSupportsGPUTextureDecoding && bEnableGPUTextureDecoding &&
+            !bArbitraryMipmapDetection;
+   }
+-  bool UseVertexRounding() const { return bVertexRounding && iEFBScale != 1; }
++  bool UseVertexRounding() const
++  {
++    return bVertexRounding && iEFBScale != 1 && iEFBScale != EFB_SCALE_HALF;
++  }
+   bool ManualTextureSamplingWithCustomTextureSizes() const
+   {
+     // If manual texture sampling is disabled, we don't need to do anything.

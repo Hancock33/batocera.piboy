@@ -97,8 +97,8 @@ class Dolphin(Core):
 
     @property
     def command_env(self) -> Mapping[str, str]:
-        # parallel_gx1 has no thread of its own for the OpenGL driver's work, as it has for Vulkan's
-        return {'mesa_glthread': 'true'} if self.config.core == 'parallel_gx1' else {}
+        # The cores have no thread of their own for the OpenGL driver's work, as they have for Vulkan's
+        return {'mesa_glthread': 'true'}
 
     @cached_property
     def player1_device_type(self) -> str | None:
@@ -142,17 +142,21 @@ class Dolphin(Core):
             # Shader Cache
             core_options.set_from_config('dolphin_shader_cache', 'wii_shader_cache', default='disabled')
 
-            # Emulated CPU Clock
-            core_options.set_from_config('dolphin_cpu_clock_rate', 'wii_cpu_clock', default='auto')
+        # Emulated CPU Clock
+        core_options.set_from_config(
+            'dolphin_cpu_clock_rate',
+            'wii_cpu_clock',
+            default='auto' if self.config.core == 'parallel_gx1' else '1.00',
+        )
 
-            # Frame Skip
-            core_options.set_from_config('dolphin_frame_skip', 'wii_frame_skip', default='0')
+        # Frame Skip
+        core_options.set_from_config('dolphin_frame_skip', 'wii_frame_skip', default='0')
 
-            # CPU Vertex Culling
-            core_options.set_from_config('dolphin_cpu_cull', 'wii_cpu_cull', default='disabled')
+        # CPU Vertex Culling
+        core_options.set_from_config('dolphin_cpu_cull', 'wii_cpu_cull', default='disabled')
 
-            # Accurate Multiply-Add
-            core_options.set_from_config('dolphin_accurate_fmadds', 'wii_accurate_fmadds', default='enabled')
+        # Accurate Multiply-Add
+        core_options.set_from_config('dolphin_accurate_fmadds', 'wii_accurate_fmadds', default='enabled')
 
         # OSD
         core_options.set_from_config('dolphin_osd_enabled', 'wii_osd', default='enabled')

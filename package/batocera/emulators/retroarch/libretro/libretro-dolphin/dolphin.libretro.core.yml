@@ -8,8 +8,9 @@ shared_features:
 custom_features:
   wii_resolution:
     prompt: RENDERING RESOLUTION
-    description: Enhancement. Increase the rendering resolution. Makes 3D objects clearer.
+    description: Higher makes 3D objects clearer. 0.5x is faster on slow GPUs, but blurry and may cause glitches.
     choices:
+      0.5x (320x264): -1
       1x native (640x528): 1
       2x 720p (1280x1056): 2
       3x 1080p (1920x1584): 3
@@ -45,6 +46,40 @@ custom_features:
       Exclusive Ubershaders: 1
       Hybrid Ubershaders: 2
       Skip Drawing: 3
+  wii_cpu_clock:
+    group: ADVANCED OPTIONS
+    prompt: EMULATED CPU CLOCK
+    description: Lower values can speed up games on slow hardware, but may break or slow down others.
+    choices:
+      50%: '0.50'
+      60%: '0.60'
+      70%: '0.70'
+      80%: '0.80'
+      90%: '0.90'
+      100%: '1.00'
+  wii_frame_skip:
+    group: ADVANCED OPTIONS
+    prompt: FRAME SKIP
+    description: Draw fewer frames so slow games run faster. Automatic only skips when the sound is about to break up. May cause flicker.
+    choices:
+      'Off': 0
+      Automatic: -1
+      Skip 1 of 2: 1
+      Skip 2 of 3: 2
+  wii_cpu_cull:
+    group: ADVANCED OPTIONS
+    prompt: CPU VERTEX CULLING
+    description: Skip drawing what is off screen. Faster in some games, slower in others.
+    choices:
+      'Off': disabled
+      'On': enabled
+  wii_accurate_fmadds:
+    group: ADVANCED OPTIONS
+    prompt: ACCURATE MULTIPLY-ADD
+    description: Turning it off can speed up games on slow CPUs, but may cause physics glitches.
+    choices:
+      'Off': disabled
+      'On': enabled
   wii_anisotropic:
     group: ADVANCED OPTIONS
     prompt: ANISOTROPIC FILTERING

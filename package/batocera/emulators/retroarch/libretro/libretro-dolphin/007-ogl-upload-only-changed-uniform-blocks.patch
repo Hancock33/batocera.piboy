@@ -1,0 +1,197 @@
+diff --git a/Source/Core/VideoBackends/OGL/OGLGfx.cpp b/Source/Core/VideoBackends/OGL/OGLGfx.cpp
+index b3547a3..93a47bb 100644
+--- a/Source/Core/VideoBackends/OGL/OGLGfx.cpp
++++ b/Source/Core/VideoBackends/OGL/OGLGfx.cpp
+@@ -453,6 +453,9 @@ void OGLGfx::PresentBackbuffer()
+ 
+   // Swap the back and front buffers, presenting the image.
+   m_main_gl_context->Swap();
++
++  // The frontend may have bound uniform buffers of its own.
++  ProgramShaderCache::InvalidateConstantBindings();
+ }
+ 
+ void OGLGfx::OnConfigChanged(u32 bits)
+diff --git a/Source/Core/VideoBackends/OGL/OGLStreamBuffer.cpp b/Source/Core/VideoBackends/OGL/OGLStreamBuffer.cpp
+index 2eec584..23bee5e 100644
+--- a/Source/Core/VideoBackends/OGL/OGLStreamBuffer.cpp
++++ b/Source/Core/VideoBackends/OGL/OGLStreamBuffer.cpp
+@@ -314,6 +314,7 @@ public:
+   }
+ 
+   ~BufferSubData() override { delete[] m_pointer; }
++  bool KeepsContents() const override { return false; }
+   std::pair<u8*, u32> Map(u32 size) override { return std::make_pair(m_pointer, 0); }
+   void Unmap(u32 used_size) override { glBufferSubData(m_buffertype, 0, used_size, m_pointer); }
+   u8* m_pointer;
+@@ -334,6 +335,7 @@ public:
+   }
+ 
+   ~BufferData() override { delete[] m_pointer; }
++  bool KeepsContents() const override { return false; }
+   std::pair<u8*, u32> Map(u32 size) override { return std::make_pair(m_pointer, 0); }
+   void Unmap(u32 used_size) override
+   {
+diff --git a/Source/Core/VideoBackends/OGL/OGLStreamBuffer.h b/Source/Core/VideoBackends/OGL/OGLStreamBuffer.h
+index efbb826..d8d7c87 100644
+--- a/Source/Core/VideoBackends/OGL/OGLStreamBuffer.h
++++ b/Source/Core/VideoBackends/OGL/OGLStreamBuffer.h
+@@ -43,6 +43,12 @@ public:
+     return Map(size);
+   }
+ 
++  // The part of the buffer an offset is in. What is in one part stays as it is while the buffer is
++  // written in that part; past it, its fence is set, and it may be written over later.
++  int GetSyncSlot(u32 offset) const { return Slot(offset); }
++  // Whether what was written before stays when more is
++  virtual bool KeepsContents() const { return true; }
++
+   const u32 m_buffer;
+ 
+ protected:
+diff --git a/Source/Core/VideoBackends/OGL/ProgramShaderCache.cpp b/Source/Core/VideoBackends/OGL/ProgramShaderCache.cpp
+index 1dfd026..4ea928f 100644
+--- a/Source/Core/VideoBackends/OGL/ProgramShaderCache.cpp
++++ b/Source/Core/VideoBackends/OGL/ProgramShaderCache.cpp
+@@ -46,6 +46,8 @@ GLuint ProgramShaderCache::s_attributeless_VAO = 0;
+ GLuint ProgramShaderCache::s_last_VAO = 0;
+ 
+ static std::unique_ptr<StreamBuffer> s_buffer;
++// The sync slot all of the blocks were last sent in, -1 to send them all
++static int s_constants_slot = -1;
+ static int num_failures = 0;
+ 
+ static GLuint CurrentProgram = 0;
+@@ -221,61 +223,60 @@ u32 ProgramShaderCache::GetUniformBufferAlignment()
+   return s_ubo_align;
+ }
+ 
++void ProgramShaderCache::InvalidateConstantBindings()
++{
++  s_constants_slot = -1;
++}
++
++// Only the blocks that changed are sent: the others stay bound to what they were last sent in. That
++// holds until the next sync point of the buffer, whose fence is what keeps it from being written
++// over; there, all are sent again.
+ void ProgramShaderCache::UploadConstants()
+ {
+   auto& system = Core::System::GetInstance();
+   auto& pixel_shader_manager = system.GetPixelShaderManager();
+   auto& vertex_shader_manager = system.GetVertexShaderManager();
+   auto& geometry_shader_manager = system.GetGeometryShaderManager();
+-  if (pixel_shader_manager.dirty || vertex_shader_manager.dirty || geometry_shader_manager.dirty ||
+-      pixel_shader_manager.custom_constants_dirty)
++  if (!pixel_shader_manager.dirty && !vertex_shader_manager.dirty &&
++      !geometry_shader_manager.dirty && !pixel_shader_manager.custom_constants_dirty)
+   {
+-    const u32 custom_constants_size = static_cast<u32>(
+-        Common::AlignUp(pixel_shader_manager.custom_constants.size(), s_ubo_align));
+-    auto buffer = s_buffer->Map(s_ubo_buffer_size + custom_constants_size, s_ubo_align);
+-
+-    memcpy(buffer.first, &pixel_shader_manager.constants, sizeof(PixelShaderConstants));
+-
+-    u64 size = Common::AlignUp(sizeof(PixelShaderConstants), s_ubo_align);
+-
+-    memcpy(buffer.first + size, &vertex_shader_manager.constants, sizeof(VertexShaderConstants));
+-    size += Common::AlignUp(sizeof(VertexShaderConstants), s_ubo_align);
+-
+-    if (!pixel_shader_manager.custom_constants.empty())
+-    {
+-      memcpy(buffer.first + size, pixel_shader_manager.custom_constants.data(),
+-             pixel_shader_manager.custom_constants.size());
+-      size += custom_constants_size;
+-    }
+-
+-    memcpy(buffer.first + size, &geometry_shader_manager.constants,
+-           sizeof(GeometryShaderConstants));
++    return;
++  }
+ 
+-    s_buffer->Unmap(s_ubo_buffer_size + custom_constants_size);
++  const auto& custom_constants = pixel_shader_manager.custom_constants;
++  const u32 custom_constants_size =
++      static_cast<u32>(Common::AlignUp(custom_constants.size(), s_ubo_align));
++  const auto [pointer, offset] =
++      s_buffer->Map(s_ubo_buffer_size + custom_constants_size, s_ubo_align);
++  const int slot = s_buffer->GetSyncSlot(offset);
++  const bool all = slot != s_constants_slot || !s_buffer->KeepsContents();
++  s_constants_slot = slot;
++
++  u32 used = 0;
++  const auto write = [&, pointer = pointer, offset = offset](GLuint binding, const void* data,
++                                                             size_t size) {
++    std::memcpy(pointer + used, data, size);
++    glBindBufferRange(GL_UNIFORM_BUFFER, binding, s_buffer->m_buffer, offset + used, size);
++    used += static_cast<u32>(Common::AlignUp(size, s_ubo_align));
++  };
+ 
+-    glBindBufferRange(GL_UNIFORM_BUFFER, 1, s_buffer->m_buffer, buffer.second,
+-                      sizeof(PixelShaderConstants));
+-    size = Common::AlignUp(sizeof(PixelShaderConstants), s_ubo_align);
+-    glBindBufferRange(GL_UNIFORM_BUFFER, 2, s_buffer->m_buffer, buffer.second + size,
+-                      sizeof(VertexShaderConstants));
+-    size += Common::AlignUp(sizeof(VertexShaderConstants), s_ubo_align);
++  if (all || pixel_shader_manager.dirty)
++    write(1, &pixel_shader_manager.constants, sizeof(PixelShaderConstants));
++  if (all || vertex_shader_manager.dirty)
++    write(2, &vertex_shader_manager.constants, sizeof(VertexShaderConstants));
++  if (!custom_constants.empty() && (all || pixel_shader_manager.custom_constants_dirty))
++    write(3, custom_constants.data(), custom_constants.size());
++  if (all || geometry_shader_manager.dirty)
++    write(4, &geometry_shader_manager.constants, sizeof(GeometryShaderConstants));
+ 
+-    if (!pixel_shader_manager.custom_constants.empty())
+-    {
+-      glBindBufferRange(GL_UNIFORM_BUFFER, 3, s_buffer->m_buffer, buffer.second + size,
+-                        pixel_shader_manager.custom_constants.size());
+-      size += Common::AlignUp(pixel_shader_manager.custom_constants.size(), s_ubo_align);
+-    }
+-    glBindBufferRange(GL_UNIFORM_BUFFER, 4, s_buffer->m_buffer, buffer.second + size,
+-                      sizeof(GeometryShaderConstants));
++  s_buffer->Unmap(used);
+ 
+-    pixel_shader_manager.dirty = false;
+-    vertex_shader_manager.dirty = false;
+-    geometry_shader_manager.dirty = false;
+-    pixel_shader_manager.custom_constants_dirty = false;
++  pixel_shader_manager.dirty = false;
++  vertex_shader_manager.dirty = false;
++  geometry_shader_manager.dirty = false;
++  pixel_shader_manager.custom_constants_dirty = false;
+ 
+-    ADDSTAT(g_stats.this_frame.bytes_uniform_streamed, s_ubo_buffer_size + custom_constants_size);
+-  }
++  ADDSTAT(g_stats.this_frame.bytes_uniform_streamed, used);
+ }
+ 
+ void ProgramShaderCache::UploadConstants(const void* data, u32 data_size)
+@@ -287,6 +288,7 @@ void ProgramShaderCache::UploadConstants(const void* data, u32 data_size)
+   s_buffer->Unmap(alloc_size);
+ 
+   // bind the same sub-buffer to all stages
++  InvalidateConstantBindings();
+   for (u32 index = 1; index <= 4; index++)
+     glBindBufferRange(GL_UNIFORM_BUFFER, index, s_buffer->m_buffer, buffer.second, data_size);
+ 
+@@ -470,6 +472,7 @@ void ProgramShaderCache::Init()
+   // So multiply by four to get how many floats we have from vec4s
+   // Then once more to get bytes
+   s_buffer = StreamBuffer::Create(GL_UNIFORM_BUFFER, VertexManagerBase::UNIFORM_STREAM_BUFFER_SIZE);
++  InvalidateConstantBindings();
+ 
+   CreateHeader();
+   CreateAttributelessVAO();
+diff --git a/Source/Core/VideoBackends/OGL/ProgramShaderCache.h b/Source/Core/VideoBackends/OGL/ProgramShaderCache.h
+index 1454385..c0f4383 100644
+--- a/Source/Core/VideoBackends/OGL/ProgramShaderCache.h
++++ b/Source/Core/VideoBackends/OGL/ProgramShaderCache.h
+@@ -83,6 +83,8 @@ public:
+   static u32 GetUniformBufferAlignment();
+   static void UploadConstants();
+   static void UploadConstants(const void* data, u32 data_size);
++  // The bindings of the uniform buffer may have been changed: all is sent with the next upload
++  static void InvalidateConstantBindings();
+ 
+   static void Init();
+   static void Shutdown();
