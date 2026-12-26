@@ -151,14 +151,14 @@ systems:
           Cartridge (Slot 2): cart2
           Cartridge (Slot 3): cart3
           Cartridge (Slot 4): cart4
-      enableui:
+      enableui: &enableui
         group: ADVANCED OPTIONS
         prompt: UI KEYS
         description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
         choices:
           Off at Start: 0
           On at Start: 1
-      pergamecfg:
+      pergamecfg: &pergamecfg
         group: ADVANCED OPTIONS
         prompt: CUSTOM GAME CONFIG
         description: Enable per-game custom configuration via MAME menu.
@@ -174,13 +174,7 @@ systems:
         choices:
           Don't Use (Default): none
           Entex AdventureVision cartridges: advision
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: apfm1000
     custom_features:
       softList:
@@ -190,13 +184,7 @@ systems:
         choices:
           Don't Use (Default): none
           APF M-1000 cartridges: apfm1000
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: apple2
     file_extensions:
       - nib
@@ -250,20 +238,8 @@ systems:
           Apple //e Enhanced (Default): apple2ee
           Apple //e: apple2e
           Apple ][ Plus: apple2p
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: apple2gs
     file_extensions:
       - 2mg
@@ -293,20 +269,8 @@ systems:
           5 1/4 Disk (Drive 2): flop2
           3 1/2 Disk (Drive 3): flop3
           3 1/2 Disk (Drive 4): flop4
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: arcadia
     custom_features:
       softList:
@@ -316,13 +280,7 @@ systems:
         choices:
           Don't Use (Default): none
           Emerson Arcadia 2001 cartridges: arcadia
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: archimedes
     file_extensions:
       - mfi
@@ -375,20 +333,8 @@ systems:
           BBC A3000: aa3000
           Archimedes 440/1 (Default): aa4401
           Archimedes 540: aa540
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: astrocade
     custom_features:
       softList:
@@ -398,13 +344,7 @@ systems:
         choices:
           Don't Use (Default): none
           Bally Professional Arcade cartridges: astrocde
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: atom
     file_extensions:
       add:
@@ -446,20 +386,8 @@ systems:
           Disk (Drive 1): flop1
           ROM: rom
           Quickload: quik
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: pcw
     file_extensions:
       - mfi
@@ -499,20 +427,8 @@ systems:
         description: Type of ROM file to load.
         choices:
           Disk (Drive A): flop1
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: bbcmicro
     file_extensions:
       add:
@@ -592,20 +508,8 @@ systems:
           BBC Micro/Master Disk (Drive 2): flop2
           BBC Master Cartridge (Slot 1): cart1
           BBC Master Cartridge (Slot 2): cart2
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: camplynx
     file_extensions:
       - wav
@@ -630,20 +534,8 @@ systems:
           Lynx 48k: lynx48k
           Lynx 96k: lynx96k
           Lynx 128k: lynx128k
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: cdi
     file_extensions:
       - chd
@@ -668,13 +560,7 @@ systems:
         choices:
           Standard (Default): standard
           Main Screen + LCD: lcd
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: coco
     file_extensions:
       - wav
@@ -709,20 +595,8 @@ systems:
           Cassette: cass
           Cartridge: cart
           Disk (Drive 1): flop1
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: dragon64
     file_extensions:
       add:
@@ -760,20 +634,8 @@ systems:
           Cartridge: cart
           Floppy Disk 1: flop1
           Floppy Disk 2: flop2
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: mc10
     file_extensions:
       add:
@@ -801,20 +663,8 @@ systems:
         choices:
           Cassette: cass
           Cartridge: cart
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: crvision
     file_extensions:
       add:
@@ -834,13 +684,7 @@ systems:
         choices:
           Cartridge: cart
           Cassette: cass
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: ctvboy
     custom_features:
       softList:
@@ -850,13 +694,7 @@ systems:
         choices:
           Don't Use (Default): none
           Gakken Compact Vision TV Boy cartridges: ctvboy
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: electron
     file_extensions:
       add:
@@ -910,20 +748,8 @@ systems:
           Cassette: cass
           Cartridge (Slot 1): cart1
           Cartridge (Slot 2): cart2
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: fm7
     file_extensions:
       - wav
@@ -966,20 +792,8 @@ systems:
           Cassette: cass
           Disk (Drive 1): flop1
           Disk (Drive 2): flop2
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: fmtowns
     file_extensions:
       add:
@@ -1043,20 +857,8 @@ systems:
           Floppy Disk (Drive 2 - Model 1/2 & II UX): flop2
           CD-ROM: cdrm
           Hard Drive (II UX): hard1
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: gamate
     custom_features:
       softList:
@@ -1066,13 +868,7 @@ systems:
         choices:
           Don't Use (Default): none
           Bit Corp Gamate cartridges: gamate
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: gamecom
     file_extensions:
       add:
@@ -1085,13 +881,7 @@ systems:
         choices:
           Don't Use (Default): none
           Tiger Game.com cartridges: gamecom
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: gamepock
     custom_features:
       softList:
@@ -1101,13 +891,7 @@ systems:
         choices:
           Don't Use (Default): none
           Epoch Game Pocket Computer cartridges: gamepock
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: gmaster
     custom_features:
       softList:
@@ -1117,13 +901,7 @@ systems:
         choices:
           Don't Use (Default): none
           Hartung Game Master cartridges: gmaster
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: gp32
     file_extensions:
       - smc
@@ -1137,13 +915,7 @@ systems:
         choices:
           Don't Use (Default): none
           GamePark GP32 SmartMedia cards: gp32
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: laser310
     file_extensions:
       - vz
@@ -1174,20 +946,8 @@ systems:
         choices:
           Cassette: cass
           Snapshot: dump
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: mz2000
     file_extensions:
       - mzf
@@ -1214,20 +974,8 @@ systems:
           Cassette: cass
           Disk (Drive 1): flop1
           Disk (Drive 2): flop2
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: mz2500
     file_extensions:
       - d88
@@ -1259,20 +1007,8 @@ systems:
         choices:
           Disk (Drive 1): flop1
           Disk (Drive 2): flop2
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: mz700
     file_extensions:
       - mzf
@@ -1289,20 +1025,8 @@ systems:
         choices:
           Don't Use (Default): none
           Sharp MZ-700 cassettes: mz700_cass
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: mz800
     file_extensions:
       - mzf
@@ -1319,20 +1043,8 @@ systems:
         choices:
           Don't Use (Default): none
           Sharp MZ-800 cassettes: mz800_cass
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: mz80k
     file_extensions:
       - mzf
@@ -1349,20 +1061,8 @@ systems:
         choices:
           Don't Use (Default): none
           Sharp MZ-80K cassettes: mz80k_cass
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: macintosh
     file_extensions:
       - dsk
@@ -1466,20 +1166,8 @@ systems:
           System 6.0.8 (Hard Drive): mac608
           System 7.0.1 (Hard Drive): mac701
           System 7.5.5 (Hard Drive): mac755
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: megaduck
     custom_features:
       softList:
@@ -1489,13 +1177,7 @@ systems:
         choices:
           Don't Use (Default): none
           Creatronic Mega Duck cartridges: megaduck
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: pdp1
     file_extensions:
       - zip
@@ -1511,20 +1193,8 @@ systems:
         choices:
           Don't Use (Default): none
           PDP-1 Paper Tape Reader Images: pdp1_ptp
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: sc3000
     file_extensions:
       add:
@@ -1554,20 +1224,8 @@ systems:
         choices:
           Cartridge: cart
           Cassette: cass
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: segaai
     file_extensions:
       add:
@@ -1589,20 +1247,8 @@ systems:
         choices:
           Card: card
           Cassette: cass
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: beena
     custom_features:
       softList:
@@ -1612,20 +1258,8 @@ systems:
         choices:
           Don't Use (Default): none
           Beena cartridges: sega_beena_cart
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: pv1000
     custom_features:
       softList:
@@ -1635,13 +1269,7 @@ systems:
         choices:
           Don't Use (Default): none
           Casio PV-1000 cartridges: pv1000
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: socrates
     custom_features:
       softList:
@@ -1651,20 +1279,8 @@ systems:
         choices:
           Don't Use (Default): none
           Video Technology Socrates cartridges: socrates
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: rx78
     custom_features:
       softList:
@@ -1675,13 +1291,7 @@ systems:
           Don't Use (Default): none
           Bandai RX-78 cartridges: rx78_cart
           Bandai RX-78 cassettes: rx78_cass
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: sv8000
     custom_features:
       softList:
@@ -1691,13 +1301,7 @@ systems:
         choices:
           Don't Use (Default): none
           Bandai Super Vision 8000 cartridges: sv8000
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: supracan
     custom_features:
       softList:
@@ -1707,13 +1311,7 @@ systems:
         choices:
           Don't Use (Default): none
           Funtech Super A'Can cartridges: supracan
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: ti99
     file_extensions:
       - rpk
@@ -1750,20 +1348,8 @@ systems:
           Cassette 1: cass1
           Cassette 2: cass2
           Cartridge: cart
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: tutor
     file_extensions:
       add:
@@ -1783,20 +1369,8 @@ systems:
         choices:
           Cassette: cass
           Cartridge: cart
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: vectrex
     file_extensions:
       add:
@@ -1810,13 +1384,7 @@ systems:
         choices:
           Don't Use (Default): none
           GCE Vectrex cartridges: vectrex
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: vgmplay
     file_extensions:
       - vgm
@@ -1831,13 +1399,7 @@ systems:
         choices:
           Don't Use (Default): none
           Video Game Music Files: vgmplay
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: vsmile
     file_extensions:
       add:
@@ -1852,13 +1414,7 @@ systems:
           Don't Use (Default): none
           VTech V.Smile cartridges: vsmile_cart
           VTech V.Smile Motion cartridges: vsmilem_cart
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: xegs
     file_extensions:
       add:
@@ -1886,20 +1442,8 @@ systems:
           Disk (Drive 2): flop2
           Disk (Drive 3): flop3
           Disk (Drive 4): flop4
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: gameandwatch
     file_extensions:
       - mgw
@@ -2051,20 +1595,8 @@ systems:
         choices:
           Cassette: cass
           Floppy Disk 1: flop1
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: enterprise
     file_extensions:
       - bas
@@ -2099,13 +1631,7 @@ systems:
           PC-8001 N-BASIC disk images: pc8001_flop
           PC-8001mkII N80 disk images: pc8001mk2_flop
           PC-8001mkIISR N80SR disk images: pc8001mk2sr_flop
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: pv2000
     file_extensions:
       add:
@@ -2118,13 +1644,7 @@ systems:
         choices:
           Don't Use (Default): none
           Casio PV-2000 cartridges: pv2000
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - name: trs80
     file_extensions:
       - cmd
@@ -2165,20 +1685,8 @@ systems:
           Quickload (.cmd): quik
           Floppy Disk 1: flop1
           Floppy Disk 2: flop2
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: tvc
     file_extensions:
       - cas
@@ -2241,20 +1749,8 @@ systems:
           Cassette: dump
           Floppy 1 (SR): flop1
           Floppy 2 (SR): flop2
-      enableui:
-        group: ADVANCED OPTIONS
-        prompt: UI KEYS
-        description: Toggle with hotkey + D-pad up or Scroll Lock in-game.
-        choices:
-          Off at Start: 0
-          On at Start: 1
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      enableui: *enableui
+      pergamecfg: *pergamecfg
   - name: hyprscan
     file_extensions:
       add:
@@ -2272,13 +1768,7 @@ systems:
         choices:
           Don't Use (Default): none
           Mattel HyperScan CD-ROMs: hyperscan
-      pergamecfg:
-        group: ADVANCED OPTIONS
-        prompt: CUSTOM GAME CONFIG
-        description: Enable per-game custom configuration via MAME menu.
-        choices:
-          "On": 1
-          "Off": 0
+      pergamecfg: *pergamecfg
   - acclaim
   - alphadenshi
   - amcoe
