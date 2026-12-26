@@ -1,0 +1,31 @@
+#!/bin/sh
+#
+# Audio settings for the Steam Deck
+#
+# Run before S20audio, which starts PipeWire and WirePlumber. The settings
+# prevent crackle on the Steam Deck but add delay, so other PCs must not get
+# them.
+#
+
+SRC=/usr/share/steamdeck-dsp
+WIREPLUMBER_DEST=/etc/wireplumber/wireplumber.conf.d
+PIPEWIRE_DEST=/etc/pipewire/pipewire.conf.d
+
+case "$1" in
+    start)
+        case "$(batocera-model)" in
+            Jupiter|Galileo)
+                mkdir -p "$WIREPLUMBER_DEST" "$PIPEWIRE_DEST"
+                cp -f "$SRC/51-steamdeck-alsa.conf" "$WIREPLUMBER_DEST/"
+                cp -f "$SRC/10-steamdeck-min-quantum.conf" "$PIPEWIRE_DEST/"
+            ;;
+            *)
+                # may come from an overlay saved on a Steam Deck
+                rm -f "$WIREPLUMBER_DEST/51-steamdeck-alsa.conf"
+                rm -f "$PIPEWIRE_DEST/10-steamdeck-min-quantum.conf"
+            ;;
+        esac
+    ;;
+esac
+
+exit 0
