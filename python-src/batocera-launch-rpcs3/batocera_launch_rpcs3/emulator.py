@@ -868,7 +868,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
             'Miscellaneous': {
                 'Exit RPCS3 when process finishes': True,
                 'Start games in fullscreen mode': True,
-                'Show shader compilation hint': False,
+                'Show shader compilation hint': True,
                 'Prevent display sleep while running games': True,
                 'Show trophy popups': False,
             },
