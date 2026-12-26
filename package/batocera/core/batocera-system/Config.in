@@ -1517,14 +1517,15 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
                                                                 BR2_PACKAGE_BATOCERA_TARGET_RK3128      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_S905GEN2    || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_S905GEN3    || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588          || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_S922X       || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_A3GEN2      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_BCM2712     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM7675      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM7750      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8250
-    select BR2_PACKAGE_GOPHER64                             if  BR2_PACKAGE_BATOCERA_TARGET_ZEN3        || \
+
+    select BR2_PACKAGE_GOPHER64                             if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || \
                                                                ((BR2_PACKAGE_BATOCERA_TARGET_RK3588     || \
                                                                  BR2_PACKAGE_BATOCERA_TARGET_QUALCOMM_ANY) && \
                                                                 BR2_PACKAGE_BATOCERA_ARMV8_2A)
@@ -1644,13 +1645,13 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8750
 
     # Pinball
-    select BR2_PACKAGE_VPINBALL                             if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY      || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588          || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675          || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7750          || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_SM8250          || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_SM8550          || \
-                                                                BR2_PACKAGE_BATOCERA_TARGET_SM8650          || \
+    select BR2_PACKAGE_VPINBALL                             if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_RK3588     || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7675     || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM7750     || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM8250     || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM8550     || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_SM8650     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM8750
 
     # Panasonic 3DO
