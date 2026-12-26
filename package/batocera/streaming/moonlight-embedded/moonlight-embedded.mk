@@ -3,8 +3,8 @@
 # moonlight-embedded
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-MOONLIGHT_EMBEDDED_VERSION = 4211b71b6b1e27a6922699694b75f7d87def6e6f
+# Version: Commits on Dec 26, 2026
+MOONLIGHT_EMBEDDED_VERSION = 4757408b531af0ac85e0a9f02a9968c47374e431
 MOONLIGHT_EMBEDDED_SITE = https://github.com/moonlight-stream/moonlight-embedded.git
 MOONLIGHT_EMBEDDED_SITE_METHOD = git
 MOONLIGHT_EMBEDDED_GIT_SUBMODULES = YES

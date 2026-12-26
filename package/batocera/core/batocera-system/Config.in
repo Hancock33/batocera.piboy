@@ -1080,6 +1080,7 @@ config BR2_PACKAGE_BATOCERA_SEGADC
                                                                !BR2_PACKAGE_BATOCERA_TARGET_H3          && \
                                                                !BR2_PACKAGE_BATOCERA_TARGET_H5          && \
                                                                !BR2_PACKAGE_BATOCERA_TARGET_X86         && \
+                                                               !BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  && \
                                                                !BR2_riscv
 
    #select BR2_PACKAGE_REDREAM                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
@@ -1157,7 +1158,7 @@ config BR2_PACKAGE_BATOCERA_HANDHELD_SYSTEMS
     # GBA
     select BR2_PACKAGE_LIBRETRO_MGBA                        # ALL
     select BR2_PACKAGE_LIBRETRO_VBA_M                       if !BR2_PACKAGE_BATOCERA_TARGET_H3
-    select BR2_PACKAGE_LIBRETRO_GPSP
+    select BR2_PACKAGE_LIBRETRO_GPSP                        if !BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_NANOBOYADVANCE                       if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
 
     # NDS
@@ -1746,7 +1747,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
 
     # Super Nintendo / Super Famicom
     select BR2_PACKAGE_LIBRETRO_SNES9X
-    select BR2_PACKAGE_LIBRETRO_SNES9X_NEXT
+    select BR2_PACKAGE_LIBRETRO_SNES9X_NEXT                 if !BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_LIBRETRO_POCKETSNES                  if  BR2_PACKAGE_BATOCERA_TARGET_H3          || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_BCM2836     || BR2_PACKAGE_BATOCERA_BCM27XX
 
@@ -1849,7 +1850,7 @@ config BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL
     #Extra libretro-cores
     select BR2_PACKAGE_LIBRETRO_2048
     select BR2_PACKAGE_LIBRETRO_ANYGM
-    select BR2_PACKAGE_LIBRETRO_BSNES_JG                    if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
+   #select BR2_PACKAGE_LIBRETRO_BSNES_JG                    if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_LIBRETRO_CANNONBALL
     select BR2_PACKAGE_LIBRETRO_FREEJ2ME                    if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
     select BR2_PACKAGE_LIBRETRO_GONG
@@ -1859,15 +1860,15 @@ config BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL
     select BR2_PACKAGE_LIBRETRO_MU
     select BR2_PACKAGE_LIBRETRO_NOODS                       if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_LIBRETRO_P2000T                      # Philips P2000
-    select BR2_PACKAGE_LIBRETRO_QUICKNES
-    select BR2_PACKAGE_LIBRETRO_RACE                        # Neo Geo Pocket
+    select BR2_PACKAGE_LIBRETRO_QUICKNES                    if !BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
+    select BR2_PACKAGE_LIBRETRO_RACE                        if !BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  # Neo Geo Pocket
     select BR2_PACKAGE_LIBRETRO_SAMEBOY                     # Gameboy
     select BR2_PACKAGE_LIBRETRO_SKYEMU                      if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
-    select BR2_PACKAGE_LIBRETRO_SUPAFAUST
+    select BR2_PACKAGE_LIBRETRO_SUPAFAUST                   if !BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_LIBRETRO_TAMALIBRETRO                # Tamagotchi
     select BR2_PACKAGE_LIBRETRO_VAPORSPEC
     select BR2_PACKAGE_LIBRETRO_VEMULATOR                   # Dreamcast VMU
-    select BR2_PACKAGE_LIBRETRO_YABAUSE                     if  BR2_PACKAGE_BATOCERA_TARGET_X86_ANY
+    select BR2_PACKAGE_LIBRETRO_YABAUSE                     if  BR2_PACKAGE_BATOCERA_TARGET_X86
 
     #Extra Ports
     select BR2_PACKAGE_BOX64                                if  BR2_PACKAGE_BATOCERA_BCM27XX

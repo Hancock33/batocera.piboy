@@ -15,8 +15,8 @@
 # openjkdf2
 #
 ################################################################################
-# Version: Commits on Dec 21, 2026
-OPENJKDF2_VERSION = 11bc28af8353baa160cbf2947700b4ab552a2af1
+# Version: Commits on Dec 26, 2026
+OPENJKDF2_VERSION = c2bacb4fd4ec8df390c3080ba879764a53c0d403
 OPENJKDF2_SITE = https://github.com/shinyquagsire23/OpenJKDF2.git
 OPENJKDF2_SITE_METHOD = git
 OPENJKDF2_GIT_SUBMODULES = YES
