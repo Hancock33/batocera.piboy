@@ -672,6 +672,7 @@ menu "batocera.linux"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/sonic/srb2kart/Config.in"
     endmenu
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/spacecadetpinball/Config.in"
+    source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/spacecadetpinball-hd/Config.in"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/stalker/Config.in"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/stk/Config.in"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/stuntcar/Config.in"

@@ -1898,7 +1898,8 @@ config BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL
     select BR2_PACKAGE_RAPTORCOTS                           if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Raptor Call of the Shadows
     select BR2_PACKAGE_SERIOUSSAM                           if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Serious Sam - The First / Second Encounter
     select BR2_PACKAGE_SM64PORT                             if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Super Mario 64
-    select BR2_PACKAGE_SPACECADETPINBALL                    if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Space Cadet Pinball
+    select BR2_PACKAGE_SPACECADETPINBALL                    if  BR2_PACKAGE_BATOCERA_BCM27XX                                               # Space Cadet Pinball
+    select BR2_PACKAGE_SPACECADETPINBALL_HD                 if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY                                     # Space Cadet Pinball HD Remastered
     select BR2_PACKAGE_SRB2                                 if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Sonic Robo Blast 2
     select BR2_PACKAGE_SRB2KART                             if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Sonic Robo Blast 2 Kart
    #select BR2_PACKAGE_STALKER                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY                                     # S.T.A.L.K.E.R.

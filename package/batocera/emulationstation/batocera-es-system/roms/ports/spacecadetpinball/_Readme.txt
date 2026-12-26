@@ -65,3 +65,14 @@ SOUND827.WAV
 SOUND999.WAV
 table.bmp
 FONT.DAT
+
+
+On x86_64 the HD Remastered version is used. For the HD artwork and the extra
+music, download SpaceCadetHD-v7.6.2-Windows-x64.zip from
+https://github.com/Abzac/Space-Cadet-HD-Remastered/releases
+and copy these folders from it to this folder, keeping their names:
+
+HD
+Music (optional)
+
+Without the HD folder the game uses the original graphics.

@@ -1,0 +1,17 @@
+config BR2_PACKAGE_SPACECADETPINBALL_HD
+	bool "spacecadetpinball-hd"
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on !BR2_PACKAGE_SPACECADETPINBALL
+	select BR2_PACKAGE_FLUIDSYNTH
+	select BR2_PACKAGE_FLUID_SOUNDFONT
+	select BR2_PACKAGE_LIBVORBIS
+	select BR2_PACKAGE_SDL2
+	select BR2_PACKAGE_SDL2_MIXER
+
+	help
+	  HD remaster of 3D Pinball for Windows Space Cadet
+
+	  https://github.com/Abzac/Space-Cadet-HD-Remastered
+
+comment "spacecadetpinball-hd needs a toolchain w/ C++"
+	depends on !BR2_INSTALL_LIBSTDCPP
