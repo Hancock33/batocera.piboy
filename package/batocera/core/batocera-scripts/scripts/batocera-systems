@@ -1710,6 +1710,8 @@ systems = {
     ] },
 
     "systemsp": { "name": "Sega System SP", "biosFiles": [
+        { "md5": "", "file": "bios/dc/segasp.zip" },
+        { "md5": "aef037496d56f73960ecad2751bd78a9", "zippedFile": "epr-24328a.ic50", "file": "bios/dc/segasp.zip" },
         { "md5": "e10c53c2f8b90bab96ead2d368858623", "file": "bios/dc/dc_boot.bin", "emulator": "libretro" },
         { "md5": [ "eb4099aeb42ef089cfe94f8fe95e51f6", "526eda1e2a7920c92c88178789d71d84" ], "file": "bios/dc/naomi.zip", "emulator": "libretro" },
         { "md5": "9a48d78654e2058b409a1bfbda0e0219", "file": "bios/dc/naomi2.zip", "emulator": "libretro" },
