@@ -30,4 +30,4 @@ class Tyrian(Emulator):
         if '2000' in self.rom.name:
             return Command(['opentyrian2000', f'-t{_TYRIAN2000_DATA}/'])
 
-        return Command(['opentyrian', f'-t{_TYRIAN_DATA}/', '-j'])
+        return Command(['opentyrian', f'-t{_TYRIAN_DATA}/'])
