@@ -473,6 +473,15 @@ systems:
           Acorn Bitstik: bitstik1
           Robo Bitstik 2: bitstik2
           Voltmace Delta 3b Twin Joysticks: voltmace3b
+      altmodel:
+        group: ADVANCED OPTIONS
+        prompt: BBC MODEL
+        description: Select model to emulate
+        choices:
+          BBC Micro Model B (Default): bbcb
+          BBC Master 128: bbcm
+          BBC Master 512: bbcm512
+          BBC Master Compact: bbcmc
       softList:
         group: ADVANCED OPTIONS
         prompt: SOFTWARE LIST
