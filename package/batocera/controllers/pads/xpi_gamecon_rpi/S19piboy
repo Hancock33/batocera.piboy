@@ -22,6 +22,9 @@ case "$1" in
 			echo madvise > /sys/kernel/mm/transparent_hugepage/enabled
 		else
 			echo always > /sys/kernel/mm/transparent_hugepage/enabled
+			# 64K blocks take a single TLB entry on the Cortex-A72
+			mthp=/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled
+			[ -e "$mthp" ] && echo always > "$mthp"
 		fi
 		echo advise > /sys/kernel/mm/transparent_hugepage/shmem_enabled
 		echo 0 > /proc/sys/vm/compaction_proactiveness
