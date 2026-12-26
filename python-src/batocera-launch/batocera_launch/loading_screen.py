@@ -19,7 +19,7 @@
 # REDISTRIBUTED VERSION OF THIS FILE.
 
 # Loading screen of batocera-launch, see loading.py
-# usage: batocera-loading <status file> <title> <system> <logo>
+# usage: batocera-loading <status file> <title> <system> <logo> <background>
 
 from __future__ import annotations
 
@@ -38,6 +38,8 @@ _TEXT: Final = (235, 235, 240)
 _DIMMED: Final = (150, 155, 165)
 _TRACK: Final = (45, 49, 60)
 _ACCENT: Final = (80, 160, 255)
+# multiplied with the background image, so that the text stays readable
+_BACKGROUND_TINT: Final = (90, 90, 90)
 
 # The default font of pygame has no Asian characters
 _FONTS: Final = 'nanumgothic,notosanscjkjp,notosansjp,dejavusans'
@@ -66,7 +68,7 @@ def fit_text(font: pygame.font.Font, text: str, width: int, /) -> str:
     return f'{text}...'
 
 
-def load_logo(path: str, /) -> pygame.Surface | None:
+def load_image(path: str, /) -> pygame.Surface | None:
     if not path:
         return None
     try:
@@ -76,10 +78,11 @@ def load_logo(path: str, /) -> pygame.Surface | None:
 
 
 class Screen:
-    def __init__(self, title: str, system: str, logo: str, /) -> None:
+    def __init__(self, title: str, system: str, logo: str, background: str, /) -> None:
         self.title = title
         self.system = system
-        self.logo = load_logo(logo)
+        self.logo = load_image(logo)
+        self.background = load_image(background)
         self.resize(pygame.display.get_desktop_sizes()[0])
 
     def resize(self, size: tuple[int, int], /) -> None:
@@ -90,11 +93,12 @@ class Screen:
         unit = min(width, height)
         self.title_font = pygame.font.SysFont(_FONTS, max(22, unit // 18), bold=True)
         self.font = pygame.font.SysFont(_FONTS, max(16, unit // 32))
+        self.backdrop = self._make_backdrop()
         self.bar = pygame.Rect(width // 4, height * 3 // 5, width // 2, max(4, unit // 120))
 
     def draw(self, text: str, /) -> None:
         width, _ = self.size
-        self.surface.fill(_BACKGROUND)
+        self.surface.blit(self.backdrop, (0, 0))
 
         gap = self.font.get_height()
         bottom = self.bar.top - gap * 2
@@ -118,6 +122,22 @@ class Screen:
         self._draw_bar(elapsed)
         pygame.display.update(self.bar)
 
+    def _make_backdrop(self) -> pygame.Surface:
+        backdrop = pygame.Surface(self.size)
+        backdrop.fill(_BACKGROUND)
+
+        if self.background is not None:
+            # cover the whole screen and crop what is left over, as the themes do
+            width, height = self.background.get_size()
+            scale = max(self.size[0] / width, self.size[1] / height)
+            image = pygame.transform.smoothscale(
+                self.background.convert(), (round(width * scale), round(height * scale))
+            )
+            backdrop.blit(image, image.get_rect(center=backdrop.get_rect().center))
+            backdrop.fill(_BACKGROUND_TINT, special_flags=pygame.BLEND_RGB_MULT)
+
+        return backdrop
+
     def _draw_text(self, font: pygame.font.Font, text: str, colour: tuple[int, int, int], bottom: int, /) -> int:
         width, _ = self.size
         image = font.render(fit_text(font, text, width * 9 // 10), True, colour)
@@ -136,7 +156,7 @@ class Screen:
 
 
 def main() -> None:
-    status_path, title, system, logo = sys.argv[1:5]
+    status_path, title, system, logo, background = sys.argv[1:6]
     path = Path(status_path)
     parent = os.getppid()
 
@@ -149,7 +169,7 @@ def main() -> None:
     if status is None or status[0] == 'launch':
         return
 
-    screen = Screen(title, system, logo)
+    screen = Screen(title, system, logo, background)
     pygame.display.set_caption('Loading')
     pygame.mouse.set_visible(False)
 

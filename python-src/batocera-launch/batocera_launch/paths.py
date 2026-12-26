@@ -44,6 +44,10 @@ ES_SETTINGS: Final = USER_ES_DIR / 'es_settings.cfg'
 # written by ES at each launch with the configs it resolved for the players
 ES_PLAYERS_INPUT: Final = Path('/tmp/es_input_players.cfg')
 
+ES_SYSTEMS: Final = SYSTEM_ES_DIR / 'es_systems.cfg'
+# themes of the user first, as in ES
+ES_THEMES_DIRS: Final = (USERDATA / 'themes', SYSTEM_ES_DIR / 'themes')
+
 ES_RESOURCES_DIR: Final = SYSTEM_ES_DIR / 'resources'
 
 ES_GUNS_METADATA: Final = ES_RESOURCES_DIR / 'gungames.xml'

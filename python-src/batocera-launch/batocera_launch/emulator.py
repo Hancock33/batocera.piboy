@@ -39,6 +39,7 @@ from batocera_common.paths import BIOS, CONFIGS, ROMS, SAVES
 
 from .asyncio import script_caller
 from .config.config import SystemConfig
+from .config.es_theme import find_theme_background
 from .config.metadata import get_games_meta_data
 from .cpu import resolve_cpu_cluster
 from .devices.controller import Controller, generate_sdl_game_controller_config
@@ -432,6 +433,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
             self.game_info.get('name') or self.config.rom.stem,
             self.fancy_system_name or self.system,
             logo if logo is not None and logo.is_file() else None,
+            find_theme_background(self.system, self.es_settings),
         )
 
     @cached_property

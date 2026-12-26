@@ -51,12 +51,12 @@ class LoadingScreen:
 
     _proc: subprocess.Popen[bytes] | None = field(init=False, default=None)
 
-    def start(self, title: str, system: str, logo: Path | None = None) -> None:
+    def start(self, title: str, system: str, logo: Path | None = None, background: Path | None = None) -> None:
         try:
             self._write('step', 'Preparing the game')
             # no inherited stdio, ES waits for the end of the pipes of the launcher
             self._proc = subprocess.Popen(
-                [*self.command, self.status_path, title, system, logo or ''],
+                [*self.command, self.status_path, title, system, logo or '', background or ''],
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
