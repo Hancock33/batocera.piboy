@@ -202,7 +202,8 @@ def get_autorun_command(
         if not autorun_cmd and (
             alt_rom_type == 'cass'
             or (soft_list and (soft_list == 'mc10' or soft_list.endswith('cass')))
-            or rom.suffix.casefold() == '.cas'
+            # anything but a .rom is loaded as a cassette, archives included
+            or (not alt_rom_type and not soft_list and rom.suffix.casefold() != '.rom')
         ):
             rom_type = 'cass'
             autorun_cmd = r'CLOAD\n'

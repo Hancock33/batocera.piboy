@@ -143,14 +143,12 @@ def test_control_config(tmp_path: Path) -> None:
 
     config = ControlConfig(path)
     config.initialize_crosshairs('enabled')
-    config.add_port(
-        _PAD, 1, 'BUTTON2', 'a', _PAD.inputs['a'], False, 'default', {'BUTTON2': 'BUTTON2'}, {}, False, False, 'c'
-    )
+    config.add_gun_port(1, 'BUTTON2', {'BUTTON2': 'BUTTON2'}, 'c')
     config.save()
 
     root = ET.parse(path).getroot()
     assert [port.get('type') for port in root.iter('port')] == ['P1_BUTTON2']
-    assert [seq.text for seq in root.iter('newseq')] == ['JOYCODE_2_BUTTON2 OR GUNCODE_1_BUTTON2 OR KEYCODE_C']
+    assert [seq.text for seq in root.iter('newseq')] == ['GUNCODE_1_BUTTON2 OR KEYCODE_C']
     assert [crosshair.get('mode') for crosshair in root.iter('crosshair')] == ['1'] * 4
     assert root.find('system/video/kept') is not None
 

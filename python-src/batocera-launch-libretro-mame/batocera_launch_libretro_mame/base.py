@@ -20,17 +20,19 @@
 
 from __future__ import annotations
 
-import logging
 from pathlib import Path
 from typing import ClassVar, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CONFIGS
 from batocera_launch_libretro import Core
-from batocera_launch_mame_common import MameControlScheme, MessSystemInfo, load_mame_control_scheme
+from batocera_launch_mame_common import (
+    MameControlScheme,
+    MessSystemInfo,
+    get_mess_control_type,
+    load_mame_control_scheme,
+)
 from batocera_launch_mame_common.paths import MAMEPathsMixin
-
-_logger = logging.getLogger(__name__)
 
 _CORE_CONFIG: Final = CONFIGS / 'lr-mame'
 
@@ -105,13 +107,4 @@ class MAMEBase(MAMEPathsMixin, Core):
 
     @cached_property
     def control_type(self) -> str:
-        if self.system == 'bbcmicro' and (stick_type := self.config.get('sticktype', 'none')) != 'none':
-            return stick_type
-
-        if self.system == 'apple2' and (game_io := self.config.get('gameio', 'none')) != 'none':
-            if game_io == 'joyport' and self.mess_model != 'apple2p':
-                _logger.debug('Joyport joystick is only compatible with Apple II Plus')
-            else:
-                return game_io
-
-        return 'none'
+        return get_mess_control_type(self.config, self.system, self.mess_model)

@@ -22,18 +22,22 @@ from __future__ import annotations
 
 import logging
 import shutil
-import zipfile
 from pathlib import Path
-from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass
-from batocera_common.paths import BIOS, ROMS
+from batocera_common.paths import BIOS
 from batocera_launch.paths import USER_DECORATIONS
 from batocera_launch_mame_common import (
+    SOFT_LIST_DIR,
     MessSystemInfo,
     get_atom_autorun_command,
     get_autorun_command,
+    get_blank_disk_args,
+    get_mess_media_args,
+    get_mess_system_args,
+    get_soft_list,
     set_up_coin_limit,
+    set_up_soft_list,
 )
 from batocera_launch_mame_common.paths import MAME_BIN_DIR
 
@@ -41,25 +45,14 @@ from .base import MAMEBase
 
 _logger = logging.getLogger(__name__)
 
-_SUBDIR_SOFT_LIST: Final = ['mac_hdd', 'bbc_hdd', 'cdi', 'archimedes_hdd', 'fmtowns_cd']
-_SOFT_DIR: Final = Path('/var/run/mame_software')
-_MAC_FLOPPY_DISKS: Final = {'macos3', 'macos608', 'macos701', 'macos75'}
-
 
 def _quote(value: str | Path, /) -> str:
     return f'"{value}"'
 
 
-def _prep_software_list(bios_dir: Path, soft_list: str, rom_parent: Path, /) -> None:
+def _set_up_hash_file(bios_dir: Path, soft_list: str, /) -> None:
     hash_dir = bios_dir / 'hash'
-    _SOFT_DIR.mkdir(parents=True, exist_ok=True)
     hash_dir.mkdir(parents=True, exist_ok=True)
-
-    for check_file in _SOFT_DIR.iterdir():
-        if check_file.is_symlink():
-            check_file.unlink()
-        if check_file.is_dir():
-            shutil.rmtree(check_file)
 
     for file in hash_dir.iterdir():
         if file.suffix == '.xml':
@@ -67,157 +60,9 @@ def _prep_software_list(bios_dir: Path, soft_list: str, rom_parent: Path, /) -> 
 
     shutil.copy2(MAME_BIN_DIR / 'hash' / f'{soft_list}.xml', hash_dir / f'{soft_list}.xml')
 
-    if soft_list in _SUBDIR_SOFT_LIST:
-        (_SOFT_DIR / soft_list).symlink_to(rom_parent.parent, target_is_directory=True)
-    else:
-        (_SOFT_DIR / soft_list).symlink_to(rom_parent, target_is_directory=True)
-
-
-def _apple2gs_flop_type(rom: Path, /) -> str:
-    rom_extension = rom.suffix.lower()
-    if rom_extension == '.zip':
-        with zipfile.ZipFile(rom, 'r') as zip_file:
-            file_list = zip_file.namelist()
-            if len(file_list) == 1:
-                rom_extension = Path(file_list[0]).suffix.lower()
-
-    # 5.25" images are at most 140 KB, anything bigger is a 3.5" disk
-    if rom_extension in {'.2mg', '.2img', '.img', '.image'} or (
-        rom.suffix.lower() != '.zip' and rom.stat().st_size > 143360
-    ):
-        return '-flop3'
-
-    return '-flop1'
-
 
 @cached_dataclass
 class MAMECommand(MAMEBase):
-    def __mess_media_args(self) -> list[str | Path]:
-        args: list[str | Path] = []
-        alt_rom_type = self.config.get_str('altromtype')
-        boot_disk = self.config.get('bootdisk')
-        rom_extension = self.rom.suffix.lower()
-
-        if self.system != 'macintosh':
-            if alt_rom_type:
-                if alt_rom_type == 'flop1' and self.mess_model == 'fmtmarty':
-                    args.append('-flop')
-                else:
-                    args.append(f'-{alt_rom_type}')
-            elif self.system == 'adam':
-                if rom_extension == '.ddp':
-                    args.append('-cass1')
-                elif rom_extension == '.dsk':
-                    args.append('-flop1')
-                else:
-                    args.append('-cart1')
-            elif self.system in {'coco', 'dragon64'}:
-                if rom_extension == '.cas':
-                    args.append('-cass')
-                elif rom_extension == '.dsk':
-                    args.append('-flop1')
-                else:
-                    args.append('-cart')
-            elif self.system == 'sc3000':
-                args.append('-cass' if rom_extension in {'.cas', '.wav', '.bit'} else '-cart')
-            elif self.system == 'segaai':
-                args.append('-cass' if rom_extension in {'.wav', '.flac', '.cas'} else '-card')
-            elif self.system == 'mc10':
-                args.append('-cart' if rom_extension == '.rom' else '-cass')
-            elif self.system == 'apple2gs':
-                args.append(_apple2gs_flop_type(self.rom))
-            elif self.mess_system_info is not None:
-                args.append(f'-{self.mess_system_info.rom_type}')
-        elif boot_disk:
-            if (alt_rom_type == 'flop1' or not alt_rom_type) and boot_disk in _MAC_FLOPPY_DISKS:
-                args.append('-flop2')
-            elif alt_rom_type:
-                args.append(f'-{alt_rom_type}')
-            elif self.mess_system_info is not None:
-                args.append(f'-{self.mess_system_info.rom_type}')
-        elif alt_rom_type:
-            args.append(f'-{alt_rom_type}')
-        elif self.mess_system_info is not None:
-            args.append(f'-{self.mess_system_info.rom_type}')
-
-        args.extend([_quote(self.rom), '-rompath', _quote(f'{self.rom.parent};{BIOS}')])
-
-        if self.system == 'macintosh' and boot_disk:
-            if boot_disk in _MAC_FLOPPY_DISKS:
-                args.extend(['-flop1', _quote(BIOS / f'{boot_disk}.img')])
-            else:
-                args.extend(['-hard', _quote(BIOS / f'{boot_disk}.chd')])
-
-        if self.config.get_bool('addblankdisk'):
-            if self.system == 'fmtowns':
-                blank_disk = Path('/usr/share/mame/blank.fmtowns')
-                target_disk = self.saves_dir / self.system / f'{self.rom.stem}.fmtowns'
-            else:
-                blank_disk = Path('/usr/share/mame/blank.default')
-                target_disk = self.saves_dir / self.system / f'{self.rom.stem}.default'
-
-            target_disk.parent.mkdir(parents=True, exist_ok=True)
-            if not target_disk.exists():
-                shutil.copy2(blank_disk, target_disk)
-
-            if self.mess_model == 'fmtmarty':
-                args.extend(['-flop', _quote(target_disk)])
-            elif alt_rom_type == 'flop2':
-                args.extend(['-flop1', _quote(target_disk)])
-            else:
-                args.extend(['-flop2', _quote(target_disk)])
-
-        return args
-
-    def __system_args(self) -> list[str | Path]:
-        args: list[str | Path] = []
-
-        if self.system == 'ti99':
-            args.extend(['-ioport', 'peb'])
-            if self.config.get_bool('ti99_32kram'):
-                args.extend(['-ioport:peb:slot2', '32kmem'])
-            if self.config.get_bool('ti99_speech', True):
-                args.extend(['-ioport:peb:slot3', 'speechadapter'])
-
-        if self.system == 'laser310':
-            args.extend(['-io', 'joystick', '-mem', self.config.get('memslot', 'laser_64k')])
-
-        if self.system == 'cgenie' and (
-            self.config.get_str('altromtype', '').startswith('flop') or self.config.get('softList') == 'cgenie_flop_rom'
-        ):
-            args.extend(['-exp', 'floppy'])
-
-        if self.system == 'bbcmicro' and (stick_type := self.config.get('sticktype', 'none')) != 'none':
-            args.extend(['-analogue', stick_type])
-
-        if self.system == 'apple2':
-            if self.rom.suffix.lower() in {'.hdv', '.2mg', '.chd', '.iso', '.bin', '.cue'}:
-                args.extend(['-sl7', 'cffa202'])
-            if (gameio := self.config.get('gameio', 'none')) != 'none' and (
-                gameio != 'joyport' or self.mess_model == 'apple2p'
-            ):
-                args.extend(['-gameio', gameio])
-
-        ram_size = self.config.get_int('ramsize')
-        if self.system != 'macintosh' and ram_size:
-            args.extend(['-ramsize', f'{ram_size}M'])
-
-        if self.system == 'macintosh' and ram_size:
-            if self.mess_model in {'maciix', 'maclc3'}:
-                if self.mess_model == 'maclc3' and ram_size == 2:
-                    ram_size = 4
-                if self.mess_model == 'maclc3' and ram_size > 80:
-                    ram_size = 80
-                if self.mess_model == 'maciix' and ram_size == 48:
-                    ram_size = 64
-                args.extend(['-ramsize', f'{ram_size}M'])
-            if self.mess_model == 'maciix':
-                image_slot = self.config.get('imagereader', 'nba')
-                if image_slot != 'disabled':
-                    args.extend([f'-{image_slot}', 'image'])
-
-        return args
-
     def __get_autorun_command(
         self,
         mess_system: MessSystemInfo,
@@ -227,10 +72,6 @@ class MAMECommand(MAMEBase):
     ) -> tuple[str, int]:
         if self.system == 'atom':
             return get_atom_autorun_command(self.rom, mess_system, alt_rom_type, soft_list, autorun_delay=2)
-
-        # anything but a .rom is loaded as a cassette, archives included
-        if self.system == 'mc10' and not alt_rom_type and not soft_list and self.rom.suffix.lower() != '.rom':
-            alt_rom_type = 'cass'
 
         return get_autorun_command(self.config_dir, self.system, self.rom, mess_system, alt_rom_type, soft_list)
 
@@ -264,30 +105,34 @@ class MAMECommand(MAMEBase):
 
             mess_system = self.mess_system_info
 
-            soft_list = self.config.get_str('softList', 'none')
-            soft_list = '' if soft_list == 'none' else (soft_list or '')
+            soft_list = get_soft_list(self.config, self.system, self.rom)
 
             command_line.append(self.mess_model)
 
-            if (
-                self.system == 'fmtowns'
-                and not soft_list
-                and (ROMS / 'fmtowns' / f'{self.rom.parent.name}.zip').exists()
-            ):
-                soft_list = 'fmtowns_cd'
-
-            command_line.extend(self.__system_args())
+            command_line.extend(
+                get_mess_system_args(self.config, self.system, self.rom, self.mess_model, soft_list, ti99_32kram=False)
+            )
 
             alt_rom_type = self.config.get_str('altromtype')
 
             if soft_list:
-                _prep_software_list(self.bios_dir, soft_list, self.rom.parent)
-                command_line.append(self.rom.parent.name if soft_list in _SUBDIR_SOFT_LIST else self.rom.stem)
-                command_line.extend(['-rompath', _quote(f'{_SOFT_DIR};{BIOS}')])
-                command_line.extend(['-swpath', _quote(_SOFT_DIR)])
+                _set_up_hash_file(self.bios_dir, soft_list)
+                command_line.append(set_up_soft_list(soft_list, self.rom))
+                command_line.extend(['-rompath', _quote(f'{SOFT_LIST_DIR};{BIOS}')])
+                command_line.extend(['-swpath', _quote(SOFT_LIST_DIR)])
                 command_line.append('-verbose')
             else:
-                command_line.extend(self.__mess_media_args())
+                media_args = get_mess_media_args(self.config, self.system, self.rom, mess_system, self.mess_model)
+                media_args.extend(
+                    get_blank_disk_args(
+                        self.config,
+                        self.system,
+                        self.mess_model,
+                        self.saves_dir / self.system / f'{self.rom.stem}.fmtowns',
+                    )
+                )
+                command_line.extend(_quote(arg) if isinstance(arg, Path) else arg for arg in media_args)
+                command_line.extend(['-rompath', _quote(f'{self.rom.parent};{BIOS}')])
 
             if self.config.get_bool('enableui', True):
                 command_line.append('-ui_active')

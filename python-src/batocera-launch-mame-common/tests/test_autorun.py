@@ -54,6 +54,8 @@ def _autorun(
         ('coco', 'game.bas.cas', None, '', (r'CLOAD:RUN\n', 2)),
         ('dragon64', 'GAME.DSK', None, '', (r'LOADM "GAME":EXEC\n', 2)),
         ('mc10', 'game.zip', None, 'mc10', (r'CLOAD\n', 2)),
+        ('mc10', 'game.wav', None, '', (r'CLOAD\n', 2)),
+        ('mc10', 'game.rom', None, '', ('', 2)),
         ('other', 'game.zip', None, '', (r'RUN\n', 0)),
     ],
 )
