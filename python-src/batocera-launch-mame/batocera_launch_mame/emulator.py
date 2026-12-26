@@ -208,6 +208,10 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         if self.config.get_bool('syncrefresh'):
             args.append('-syncrefresh')
 
+        # Draw the frame before throttling instead of after it
+        if self.config.get_bool('lowlatency'):
+            args.append('-lowlatency')
+
         # Rotation / TATE options
         if (rotation := self.config.get('rotation')) in ['autoror', 'autorol']:
             args.append(f'-{rotation}')
