@@ -42,7 +42,7 @@ def _theme_name(system: str, /) -> str:
         for node in ET.parse(ES_SYSTEMS).iterfind('system'):
             if node.findtext('name') == system:
                 return node.findtext('theme') or system
-    except (OSError, ET.ParseError):
+    except OSError, ET.ParseError:
         _logger.debug('Failed to read %s', ES_SYSTEMS)
 
     return system
