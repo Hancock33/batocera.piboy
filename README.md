@@ -124,6 +124,7 @@ Built with ![love](.github/love.png)
 
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261227|Dec 27, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|1e06d0931ca6e1fdbbf200577464958a8e13af5d|Dec 27, 2026
 Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|58ac1ee585708e6f24da21399f2b2e85d89bd344|Dec 26, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261226|Dec 26, 2026
@@ -143,7 +144,6 @@ Ports|[taradino](http://github.com/fabiangreffrath/taradino)|25cb1f688aeb0307200
 Sources|[libretro-mame-src](http://github.com/hancock33/lr-mame)|201692b36c4c4e61f1d430595d3c63a025a1dfd6|Dec 26, 2026
 Streaming|[moonlight-embedded](https://github.com/moonlight-stream/moonlight-embedded.git)|4b0ba0d57c445446361a80575957ff3af2cb409c|Dec 26, 2026
 Streaming|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|fa930624d8d9e4cc32d42665d5ccf5ce2a1d95db|Dec 26, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261226|Dec 26, 2026
 Controllers|[sdl2-gamecontrollerdb](http://github.com/mdqinc/SDL_GameControllerDB)|70f82c2cf9390c3f0add552eb36b60d360c4f91d|Dec 26, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|489c2f632f0c9bccb97aa422c05e66197471395b|Dec 26, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|0c1836aa0fe80f952d7e13d9b3f2c85d741dc1f4|Dec 26, 2026
