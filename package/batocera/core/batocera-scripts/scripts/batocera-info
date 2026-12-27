@@ -86,6 +86,12 @@ if [ -z "${BATT}" ]; then
     fi
 fi
 
+# PiBoy: the controller's own figure, only if the driver has no BAT0
+PIBOY_DIR=/sys/kernel/xpi_gamecon
+if [ -z "${BATT}" ]; then
+    BATT=$(cat "${PIBOY_DIR}/percent" 2>/dev/null)
+fi
+
 # ---------------------------------------------------------------------------
 # Battery time-remaining
 # ---------------------------------------------------------------------------
@@ -102,6 +108,10 @@ if [ -n "${BATTERY_DIR}" ]; then
     else
         BATTREMAINING_CURRENT=$(cat "${BATTERY_DIR}/current_now" 2>/dev/null)
         BATTREMAINING_CHARGE=$(cat "${BATTERY_DIR}/charge_now" 2>/dev/null)
+        # PiBoy: negative while discharging, positive while charging
+        if [ -d "${PIBOY_DIR}" ] && [ -n "${BATTREMAINING_CURRENT}" ]; then
+            BATTREMAINING_CURRENT=$(( -BATTREMAINING_CURRENT ))
+        fi
         if [ -n "${BATTREMAINING_CURRENT}" ] && [ -n "${BATTREMAINING_CHARGE}" ] \
            && [ "${BATTREMAINING_CURRENT}" -gt 0 ]; then
             TIME_TO_EMPTY=$(( BATTREMAINING_CHARGE * 3600 / BATTREMAINING_CURRENT ))
@@ -127,6 +137,8 @@ if test "$1" = "--short"; then
     else
         echo "${DT}"
     fi
+    # PiBoy: one line, the screen is small
+    test -d "${PIBOY_DIR}" && exit 0
     if test -n "${TEMPE}"; then
         echo "Temperature: ${TEMPE}°C"
     fi
@@ -317,6 +329,12 @@ fi
 CPU_TEMP=$(batocera-temp --cpu 2>/dev/null)
 if [ -n "${CPU_TEMP}" ] && [ "${CPU_TEMP}" != "0" ]; then
     echo "CPU Temperature: $(format_temp "${CPU_TEMP}")"
+fi
+
+# PiBoy fan, a 0-255 duty
+FAN_DUTY=$(cat "${PIBOY_DIR}/fan" 2>/dev/null)
+if [ -n "${FAN_DUTY}" ]; then
+    echo "Fan speed: $(( (FAN_DUTY * 100 + 127) / 255 ))%"
 fi
 
 # ---------------------------------------------------------------------------
@@ -595,6 +613,12 @@ fi
 if test -n "${BATT}"; then
     echo "Battery: ${BATT}%${BATTREMAINING}"
 fi
+
+# PiBoy: the current is positive while charging, negative while discharging
+BATT_MV=$(cat "${PIBOY_DIR}/battery" 2>/dev/null)
+test -n "${BATT_MV}" && echo "Battery voltage: ${BATT_MV}mV"
+BATT_MA=$(cat "${PIBOY_DIR}/amps" 2>/dev/null)
+test -n "${BATT_MA}" && echo "Battery current: ${BATT_MA}mA"
 
 # ---------------------------------------------------------------------------
 # Battery health - iterate all BAT* devices, handle energy_full and charge_full
