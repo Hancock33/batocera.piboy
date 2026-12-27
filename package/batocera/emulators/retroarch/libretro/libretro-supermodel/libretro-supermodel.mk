@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 27, 2026
-LIBRETRO_SUPERMODEL_VERSION = 83e8c3858f6f28a794e94f6a7f05bfb5e644302a
+LIBRETRO_SUPERMODEL_VERSION = 8286b07af3d5c5705989e4b5040b292ada981f47
 LIBRETRO_SUPERMODEL_SITE = $(call github,libretro,Libretro-Supermodel,$(LIBRETRO_SUPERMODEL_VERSION))
 LIBRETRO_SUPERMODEL_LICENSE = GPL-3.0
 LIBRETRO_SUPERMODEL_EMULATOR_INFO = supermodel.libretro.core.yml

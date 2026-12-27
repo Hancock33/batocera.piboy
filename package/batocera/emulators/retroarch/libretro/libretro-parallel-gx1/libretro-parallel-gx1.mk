@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 27, 2026
-LIBRETRO_PARALLEL_GX1_VERSION = 0b518074a84c136f971bb73c1d6fa03042253289
+LIBRETRO_PARALLEL_GX1_VERSION = 7faf627b77aa1360ec9e644bca849f79b3af0f14
 LIBRETRO_PARALLEL_GX1_SITE = $(call github,libretro,parallel-gx1,$(LIBRETRO_PARALLEL_GX1_VERSION))
 LIBRETRO_PARALLEL_GX1_LICENSE = GPL-2.0+
 LIBRETRO_PARALLEL_GX1_LICENSE_FILES = COPYING

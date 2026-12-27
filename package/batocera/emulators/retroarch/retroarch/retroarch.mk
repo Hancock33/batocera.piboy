@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 27, 2026
-RETROARCH_VERSION = 6b1d8aef16b64177ee54944f9b6a7792c07fc95d
+RETROARCH_VERSION = 7c51684bd5f37f29afd43a759ae1f34b3267dd38
 RETROARCH_SITE = $(call github,libretro,RetroArch,$(RETROARCH_VERSION))
 RETROARCH_LICENSE = GPL-3.0+
 RETROARCH_DEPENDENCIES = batocera-launch-libretro dejavu flac noto-cjk-fonts retroarch-assets
