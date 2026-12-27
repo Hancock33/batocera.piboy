@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 27, 2026
-XONE_VERSION = 4589815b99e0fcb308d446fe84a50b4467fedf2d
+XONE_VERSION = fbabef5c168d4de2d0e6212d60e7279e1a71220b
 XONE_SITE = $(call github,dlundqvist,xone,$(XONE_VERSION))
 XONE_LICENSE = GPL-2.0
 XONE_LICENSE_FILES = LICENSE

@@ -3,8 +3,8 @@
 # xpi_gamecon_rpi
 #
 ################################################################################
-# Version: Commits on Aug 07, 2022
-XPI_GAMECON_RPI_VERSION = f30cea1a30e4e9ad8fcf3b7da48f2770b4ea3368
+# Version: Commits on Dec 27, 2026
+XPI_GAMECON_RPI_VERSION = 8b2ec9b36c0c7aee7a51edd88388b145594ae0d7
 XPI_GAMECON_RPI_SITE = $(call github,hancock33,piboycontrols,$(XPI_GAMECON_RPI_VERSION))
 XPI_GAMECON_RPI_LICENSE = GPL-2.0
 XPI_GAMECON_RPI_DEPENDENCIES = linux
