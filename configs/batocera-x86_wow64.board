@@ -42,6 +42,3 @@ BR2_PACKAGE_GAELCO_LOADER=y
 # gamescope pacing for 32-bit Vulkan games
 BR2_PACKAGE_GAMESCOPE=y
 BR2_PACKAGE_GAMESCOPE_WSI_LAYER_ONLY=y
-
-# Enables ccache
-BR2_CCACHE_DIR="$(HOME)/build-dir/ccache/x86_wow64"

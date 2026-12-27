@@ -46,6 +46,3 @@ BR2_PACKAGE_BATOCERA_SPLASH_MPV=y
 # OpenRaven: threaded OpenBLAS leaves FMOD without sound
 # BR2_PACKAGE_OPENBLAS_USE_THREAD is not set
 BR2_PACKAGE_TSLIB=y
-
-# Enables ccache
-BR2_CCACHE_DIR="$(HOME)/build-dir/ccache/x86_64"
