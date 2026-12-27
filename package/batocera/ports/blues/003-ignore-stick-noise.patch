@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 12:00:00 +0000
+Subject: [PATCH] sdl2: do not let stick noise release held buttons
+
+The sticks share the direction flags with the d-pad and the jump button.
+Every axis event near the centre cleared them, so the constant noise of
+the Steam Deck sticks cut jumps and d-pad presses short. Only change the
+flags when the direction of the stick itself changes.
+---
+ sys_sdl2.h | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/sys_sdl2.h b/sys_sdl2.h
+index f9b67a0..40b9fe9 100644
+--- a/sys_sdl2.h
++++ b/sys_sdl2.h
+@@ -933,33 +933,33 @@ static void handle_keyevent(const SDL_Keysym *keysym, bool keydown, struct input
+ 
+ static void handle_controlleraxis(int axis, int value, struct input_t *input) {
+ 	static const int THRESHOLD = 3200;
++	static uint8_t axis_direction[SDL_CONTROLLER_AXIS_MAX];
++	uint8_t direction = 0;
+ 	switch (axis) {
+ 	case SDL_CONTROLLER_AXIS_LEFTX:
+ 	case SDL_CONTROLLER_AXIS_RIGHTX:
+ 		if (value < -THRESHOLD) {
+-			input->direction |= INPUT_DIRECTION_LEFT;
+-		} else {
+-			input->direction &= ~INPUT_DIRECTION_LEFT;
+-		}
+-		if (value > THRESHOLD) {
+-			input->direction |= INPUT_DIRECTION_RIGHT;
+-		} else {
+-			input->direction &= ~INPUT_DIRECTION_RIGHT;
++			direction = INPUT_DIRECTION_LEFT;
++		} else if (value > THRESHOLD) {
++			direction = INPUT_DIRECTION_RIGHT;
+ 		}
+ 		break;
+ 	case SDL_CONTROLLER_AXIS_LEFTY:
+ 	case SDL_CONTROLLER_AXIS_RIGHTY:
+ 		if (value < -THRESHOLD) {
+-			input->direction |= INPUT_DIRECTION_UP;
+-		} else {
+-			input->direction &= ~INPUT_DIRECTION_UP;
+-		}
+-		if (value > THRESHOLD) {
+-			input->direction |= INPUT_DIRECTION_DOWN;
+-		} else {
+-			input->direction &= ~INPUT_DIRECTION_DOWN;
++			direction = INPUT_DIRECTION_UP;
++		} else if (value > THRESHOLD) {
++			direction = INPUT_DIRECTION_DOWN;
+ 		}
+ 		break;
++	default:
++		return;
++	}
++	// a noisy stick at rest must not release the buttons that are held
++	if (direction != axis_direction[axis]) {
++		input->direction &= ~axis_direction[axis];
++		input->direction |= direction;
++		axis_direction[axis] = direction;
+ 	}
+ }
+ 
