@@ -1,0 +1,50 @@
+Use an Xbox 360 style controller layout, and make the built-in defaults match
+the configuration file written on first launch.
+
+A jump/up, B use/down, X and RT fire, Y special2 (bullet time), LT special,
+LB/RB previous/next weapon, stick clicks quick save/load.
+
+--- a/src/sdlport/setup.cpp
++++ b/src/sdlport/setup.cpp
+@@ -159,16 +159,16 @@
+ 	// controller buttons
+ 	this->ctr_a = "up";
+ 	this->ctr_b = "down";
+-	this->ctr_x = "b3";
+-	this->ctr_y = "b4";
++	this->ctr_x = "b2";
++	this->ctr_y = "bt";
+ 	//
+ 	this->ctr_lst = "b1";
+ 	this->ctr_rst = "down";
+ 	//
+-	this->ctr_lsr = "b2";
+-	this->ctr_rsr = "b3";
++	this->ctr_lsr = "b3";
++	this->ctr_rsr = "b4";
+ 	//
+-	this->ctr_ltg = "bt";
++	this->ctr_ltg = "b1";
+ 	this->ctr_rtg = "b2";
+ 	//
+ 	this->ctr_f5 = SDL_CONTROLLER_BUTTON_LEFTSTICK;
+@@ -284,14 +284,14 @@
+ 	fprintf(out, "; Button mappings (don't use buttons for left/right movement)\n");
+ 	fprintf(out, "up=ctr_a\n");
+ 	fprintf(out, "down=ctr_b\n");
+-	fprintf(out, "special=ctr_left_shoulder\n");
++	fprintf(out, "special=ctr_left_trigger\n");
+ 	fprintf(out, "special=ctr_left_stick\n");
+-	fprintf(out, "special2=ctr_left_trigger\n");
+-	fprintf(out, "fire=ctr_right_shoulder\n");
++	fprintf(out, "special2=ctr_y\n");
++	fprintf(out, "fire=ctr_x\n");
+ 	fprintf(out, "fire=ctr_right_trigger\n");
+ 	fprintf(out, "fire=ctr_right_stick\n");
+-	fprintf(out, "weapon_prev=ctr_x\n");
+-	fprintf(out, "weapon_next=ctr_y\n");
++	fprintf(out, "weapon_prev=ctr_left_shoulder\n");
++	fprintf(out, "weapon_next=ctr_right_shoulder\n");
+ 	fprintf(out, "quick_save=ctr_left_stick\n");
+ 	fprintf(out, "quick_load=ctr_right_stick\n");
+ 
