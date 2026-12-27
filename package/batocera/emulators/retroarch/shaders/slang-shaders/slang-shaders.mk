@@ -3,8 +3,8 @@
 # slang-shaders
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-SLANG_SHADERS_VERSION = 3f4b8a3570d77de3f954effe053f62e855350885
+# Version: Commits on Dec 27, 2026
+SLANG_SHADERS_VERSION = 16d0b66f03744185bdeb674e068f7702047942e6
 SLANG_SHADERS_SITE = $(call github,libretro,slang-shaders,$(SLANG_SHADERS_VERSION))
 SLANG_SHADERS_LICENSE = GPL
 

@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 27, 2026
-LIBRETRO_QUICKNES_VERSION = a7e696d3972b57ea5d2b5c60fb2654635b2e57df
+LIBRETRO_QUICKNES_VERSION = db555ecefc456e179614dd73bbc658b79f7cc687
 LIBRETRO_QUICKNES_SITE = $(call github,libretro,QuickNES_Core,$(LIBRETRO_QUICKNES_VERSION))
 LIBRETRO_QUICKNES_LICENSE = GPL
 LIBRETRO_QUICKNES_EMULATOR_INFO = quicknes.libretro.core.yml
