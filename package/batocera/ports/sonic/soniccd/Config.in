@@ -8,6 +8,7 @@ config BR2_PACKAGE_SONICCD
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_SDL2_MIXER
 	select BR2_PACKAGE_SDL2_NET
+	select BR2_PACKAGE_TINYXML2
 
 	help
 	  The Sonic CD 2011 decompilation is for
