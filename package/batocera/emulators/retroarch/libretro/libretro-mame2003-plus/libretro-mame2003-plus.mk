@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 27, 2026
-LIBRETRO_MAME2003_PLUS_VERSION = 9e74356fd33b0c1a9a291bdba0323235cb299337
+LIBRETRO_MAME2003_PLUS_VERSION = 1f122870bf48a1eb97128584f4c2ea96a723296a
 LIBRETRO_MAME2003_PLUS_SITE = $(call github,libretro,mame2003-plus-libretro,$(LIBRETRO_MAME2003_PLUS_VERSION))
 LIBRETRO_MAME2003_PLUS_LICENSE = MAME
 LIBRETRO_MAME2003_PLUS_EMULATOR_INFO = mame078plus.libretro.core.yml
