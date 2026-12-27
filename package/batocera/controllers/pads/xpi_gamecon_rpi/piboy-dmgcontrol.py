@@ -3,8 +3,7 @@
 
 Based upon https://github.com/Sblawx/piboy-dmg-batocera.git (credits to Sblawx)
 
-Sits on top of the xpi_gamecon (DMG) or xpi_gamecon_xrs (XRS) kernel module,
-which both use /sys/kernel/xpi_gamecon/.
+Sits on top of the xpi_gamecon kernel module (/sys/kernel/xpi_gamecon/).
 
   battery - estimates the charge for the driver's BAT0
   fan     - temperature curve (the `fan` node is a 0-255 PWM duty)
