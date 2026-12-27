@@ -63,9 +63,9 @@ define BATOCERA_SYSTEM_PYBOY_INSTALL
 endef
 BATOCERA_SYSTEM_POST_INSTALL_IMAGES_HOOKS += BATOCERA_SYSTEM_PYBOY_INSTALL
 
-# performance governor by default, on charge and on battery
+# performance governor on charge, balanced on battery
 define BATOCERA_SYSTEM_PIBOY_POWER_MODE
-	printf '\n## Power mode on charge and on battery\n%s\n%s\n' global.powermode=highperformance global.batterymode=highperformance \
+	printf '\n## Power mode on charge and on battery\n%s\n%s\n' global.powermode=highperformance global.batterymode=balanced \
 		>> $(TARGET_DIR)/usr/share/batocera/datainit/system/batocera.conf
 endef
 BATOCERA_SYSTEM_POST_INSTALL_TARGET_HOOKS += BATOCERA_SYSTEM_PIBOY_POWER_MODE
