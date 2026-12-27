@@ -3,9 +3,10 @@
 # uboot-amlogic-s4t7
 #
 ################################################################################
-# Version: Commits on Mar 25, 2026 (branch khadas-vims-v2019.01-mainline)
+# Version: Commits on Mar 06, 2026
 UBOOT_AMLOGIC_S4T7_VERSION = a7b06ca0498f2da0faf14e75148b5075c84d7381
 UBOOT_AMLOGIC_S4T7_SITE = $(call github,khadas,u-boot,$(UBOOT_AMLOGIC_S4T7_VERSION))
+UBOOT_AMLOGIC_S4T7_BRANCH = khadas-vims-v2019.01-mainline
 UBOOT_AMLOGIC_S4T7_LICENSE = GPL-2.0+
 
 UBOOT_AMLOGIC_S4T7_BOARDS = kvim4
