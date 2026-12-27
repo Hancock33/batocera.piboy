@@ -32,7 +32,7 @@ BR2_TARGET_ROOTFS_TAR=n
 BR2_CCACHE=y
 # one cache for all targets, so that they can share the host tools
 BR2_CCACHE_DIR="$(HOME)/build-dir/ccache/shared"
-BR2_CCACHE_INITIAL_SETUP="--max-size=60G"
+BR2_CCACHE_INITIAL_SETUP="--max-size=100G"
 
 # Experimental, build cmake packages with clang
 BR2_CMAKE_USE_CLANG=y
