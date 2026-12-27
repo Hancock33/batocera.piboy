@@ -1,5 +1,6 @@
 config BR2_PACKAGE_SONIC2013
 	bool "sonic2013"
+	select BR2_PACKAGE_ASIO
 	select BR2_PACKAGE_LIBGLEW    if BR2_PACKAGE_HAS_LIBGL
 	select BR2_PACKAGE_LIBGLU     if BR2_PACKAGE_HAS_LIBGL
 	select BR2_PACKAGE_LIBOGG
@@ -7,6 +8,8 @@ config BR2_PACKAGE_SONIC2013
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_SDL2_MIXER
 	select BR2_PACKAGE_SDL2_NET
+	select BR2_PACKAGE_STB
+	select BR2_PACKAGE_TINYXML2
 
 	help
 	  The Sonic 2013 decompilation is for the
