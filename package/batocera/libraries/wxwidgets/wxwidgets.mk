@@ -17,6 +17,8 @@ WXWIDGETS_DEPENDENCIES += host-libgtk3
 WXWIDGETS_SUPPORTS_IN_SOURCE_BUILD = NO
 WXWIDGETS_INSTALL_STAGING = YES
 
+WXWIDGETS_CONF_OPTS += -DwxBUILD_PRECOMP=OFF
+
 # Cemu is the only user. Anything it does not need is off, so that the result
 # does not depend on which libraries happen to be in staging.
 WXWIDGETS_CONF_OPTS += -DwxUSE_APPINDICATOR=OFF
