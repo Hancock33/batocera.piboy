@@ -136,14 +136,16 @@ _GLYPHS: Final = {
     '_': 0x00000000000000FF,
 }
 
-_PUNCTUATION: Final = str.maketrans({
-    '\u2018': "'",
-    '\u2019': "'",
-    '\u201c': '"',
-    '\u201d': '"',
-    '\u2013': '-',
-    '\u2014': '-',
-})
+_PUNCTUATION: Final = str.maketrans(
+    {
+        '\u2018': "'",
+        '\u2019': "'",
+        '\u201c': '"',
+        '\u201d': '"',
+        '\u2013': '-',
+        '\u2014': '-',
+    }
+)
 
 # For what is not in _GLYPHS, the default font of pygame has no Asian characters
 _FONTS: Final = 'nanumgothic,notosanscjkjp,notosansjp,dejavusans'

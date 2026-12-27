@@ -15,7 +15,7 @@ config BR2_PACKAGE_RTKIT
 	  It is intended to be used as a secure mechanism to allow
 	  real-time scheduling to be used by normal user processes.
 
-	  Project Website: https://github.com/heftig/rtkit
+	  https://github.com/heftig/rtkit
 
 comment "rtkit needs a toolchain w/ dynamic library"
 	depends on BR2_STATIC_LIBS

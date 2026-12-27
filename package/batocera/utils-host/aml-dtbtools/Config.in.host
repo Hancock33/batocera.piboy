@@ -7,3 +7,5 @@ config BR2_PACKAGE_HOST_AML_DTBTOOLS
 	  formats. The format is deduced from the AmLogic u-boot code
 	  The dtbTool is based on dtbTool source from the CyanogenMod
 	  project.
+
+	  https://github.com/Wilhansen/aml-dtbtools

@@ -6,4 +6,4 @@ config BR2_PACKAGE_MERGERFS
 	  directories to be merged and presented as a single directory
 	  tree.
 
-	  Homepage: https://github.com/trapexit/mergerfs
+	  https://github.com/trapexit/mergerfs
