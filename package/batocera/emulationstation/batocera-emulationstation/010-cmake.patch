@@ -1,4 +1,12 @@
-Let the toolchain pick the optimisation level in release builds
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 2 Aug 2025 23:13:23 +0100
+Subject: [PATCH] Let the toolchain pick the optimisation level in release builds
+
+Remove the -O3 option.
+---
+ CMakeLists.txt |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 2d826f1..cf593d5 100644

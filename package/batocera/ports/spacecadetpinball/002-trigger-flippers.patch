@@ -1,4 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Use the triggers as flippers
+
 Use the triggers as flippers too.
+---
+ SpaceCadetPinball/winmain.cpp |   22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/SpaceCadetPinball/winmain.cpp b/SpaceCadetPinball/winmain.cpp
 index 836556f..beb3e8c 100644

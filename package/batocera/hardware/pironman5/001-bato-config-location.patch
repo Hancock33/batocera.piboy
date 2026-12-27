@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 18 Dec 2026 20:05:44 +0000
+Subject: [PATCH] constants: use the Batocera configuration folder
+
+Store the data in /userdata/system/configs instead of /opt.
+---
+ pironman5/_constants.py |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/pironman5/_constants.py b/pironman5/_constants.py
 index d34e098..715408c 100644
 --- a/pironman5/_constants.py

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 6 May 2022 20:33:59 +0000
+Subject: [PATCH] configuration: load a common remap file
+
+Read common/common.rmp from the remap folder as well.
+---
+ configuration.c |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
 diff --git a/configuration.c b/configuration.c
 index 07d4e88..eaa5154 100644
 --- a/configuration.c

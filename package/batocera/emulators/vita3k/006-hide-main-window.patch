@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 25 Jun 2026 07:40:39 +1000
+Subject: [PATCH] main_window: hide the main window during a game
+
+Show it again when the game stops, and quit when it is closed.
+---
+ vita3k/gui-qt/src/main_window.cpp |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
 index 084d008..a1dd36b 100644
 --- a/vita3k/gui-qt/src/main_window.cpp

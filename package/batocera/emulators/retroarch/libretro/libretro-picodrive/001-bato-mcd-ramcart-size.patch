@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 3 Oct 2026 08:19:38 +1000
+Subject: [PATCH] mcd: allocate a RAM cartridge of the right size
+
+Cartridge detection may have left a smaller buffer.
+---
+ pico/cd/mcd.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
 --- a/pico/cd/mcd.c
 +++ b/pico/cd/mcd.c
 @@ -111,8 +111,12 @@

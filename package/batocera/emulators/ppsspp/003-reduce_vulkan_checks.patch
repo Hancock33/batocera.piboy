@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 13 Jun 2022 21:31:00 +1000
+Subject: [PATCH] VulkanLoader: skip the availability check
+
+Assume that Vulkan is available, to avoid a long loading time.
+---
+ Common/GPU/Vulkan/VulkanLoader.cpp |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
 diff --git a/Common/GPU/Vulkan/VulkanLoader.cpp b/Common/GPU/Vulkan/VulkanLoader.cpp
 index 3d89a3c9f7..3bac9ef3d4 100644
 --- a/Common/GPU/Vulkan/VulkanLoader.cpp

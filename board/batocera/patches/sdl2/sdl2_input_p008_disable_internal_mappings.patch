@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 21 Feb 2021 19:30:13 +0000
+Subject: [PATCH] gamecontroller: do not load the built-in mappings
+
+Comment out the loop which registers them, as Batocera supplies its own.
+---
+ src/joystick/SDL_gamecontroller.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
 diff --git a/src/joystick/SDL_gamecontroller.c b/src/joystick/SDL_gamecontroller.c
 index 021d0afc4..be6795c65 100644
 --- a/src/joystick/SDL_gamecontroller.c

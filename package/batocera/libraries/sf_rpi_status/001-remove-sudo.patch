@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 20 Jun 2025 19:05:41 +1000
+Subject: [PATCH] status: do not use sudo or systemctl
+
+Call shutdown directly, as Batocera runs as root without systemd.
+---
+ sf_rpi_status/status.py |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/sf_rpi_status/status.py b/sf_rpi_status/status.py
 index 073a569..a4d4ba3 100644
 --- a/sf_rpi_status/status.py

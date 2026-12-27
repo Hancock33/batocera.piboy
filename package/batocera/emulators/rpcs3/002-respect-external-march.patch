@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 8 Aug 2026 15:22:17 +1000
+Subject: [PATCH] cmake: respect the -march option of the toolchain
+
+Do not override it when it is already set.
+---
+ buildfiles/cmake/ConfigureCompiler.cmake |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/buildfiles/cmake/ConfigureCompiler.cmake b/buildfiles/cmake/ConfigureCompiler.cmake
 index 2e200e25c..ef07946ba 100644
 --- a/buildfiles/cmake/ConfigureCompiler.cmake

@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 20 Jan 2022 07:21:43 +0000
+Subject: [PATCH] Makefile: adapt to Buildroot
+
+Use pkg-config for SDL2, do not build the editor and set the data
+folder.
+---
+ Makefile                   |    9 +++++----
+ jfaudiolib/Makefile        |    2 +-
+ jfaudiolib/Makefile.shared |    2 +-
+ jfbuild/Makefile.shared    |    4 ++--
+ 4 files changed, 9 insertions(+), 8 deletions(-)
+
 diff --git a/Makefile b/Makefile
 index 6d026ff..6a14df3 100644
 --- a/Makefile

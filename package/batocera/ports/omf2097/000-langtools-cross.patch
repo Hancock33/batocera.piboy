@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 23 Nov 2024 09:44:48 +0000
+Subject: [PATCH] cmake: allow languagetool to be replaced
+
+Use a tool from the build machine when cross-compiling.
+---
+ cmake-scripts/BuildLanguages.cmake |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
 diff --git a/cmake-scripts/BuildLanguages.cmake b/cmake-scripts/BuildLanguages.cmake
 index 7cde27d4..47674ac5 100644
 --- a/cmake-scripts/BuildLanguages.cmake

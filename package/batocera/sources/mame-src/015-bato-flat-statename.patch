@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 26 Nov 2026 06:44:15 +1000
+Subject: [PATCH] machine: keep the save states in one folder
+
+A plain state name now gives files such as name.slot.sta.
+---
+ src/emu/machine.h              |    1 +
+ src/emu/machine.cpp            |   28 +++++++++++++++++++++++++---
+ src/frontend/mame/ui/state.cpp |   14 +++++++++++---
+ 3 files changed, 37 insertions(+), 6 deletions(-)
+
 diff --git a/src/emu/machine.h b/src/emu/machine.h
 --- a/src/emu/machine.h
 +++ b/src/emu/machine.h

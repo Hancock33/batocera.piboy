@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 5 Nov 2025 22:44:28 +0000
+Subject: [PATCH] xpad: add the Lenovo Legion Go
+
+Recognise its controllers as an Xbox 360 pad.
+---
+ xpad.c |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/xpad.c b/xpad.c
 index 1bd3ac0..6f3270b 100644
 --- a/xpad.c

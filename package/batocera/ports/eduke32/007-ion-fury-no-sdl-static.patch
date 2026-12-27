@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 20 Mar 2025 21:14:54 +0000
+Subject: [PATCH] GNUmakefile: do not link SDL statically for Ion Fury
+
+Use the shared library of the system.
+---
+ GNUmakefile |    1 -
+ 1 file changed, 1 deletion(-)
+
 diff --git a/GNUmakefile b/GNUmakefile
 index d10bc0e0e..36f75aaf7 100644
 --- a/GNUmakefile

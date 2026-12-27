@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis-lamarre@gmail.com>
+Date: Tue, 12 Jan 2016 20:58:27 +0100
+Subject: [PATCH] usbmount: mount through batocera-mount
+
+Use the Batocera helper so that NTFS and other file systems are mounted
+with the right driver and options.
+---
+ usbmount |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/usbmount b/usbmount
 index c09a865..7d89dbf 100755
 --- a/usbmount

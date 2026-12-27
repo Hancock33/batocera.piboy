@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 30 Aug 2026 11:42:00 +0100
+Subject: [PATCH] input: change the default controls
+
+Adjust the keyboard, mouse and joystick mapping.
+---
+ src/input.c |   28 +++++++++++++++-------------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
+
 diff --git a/src/input.c b/src/input.c
 index 53a916aa..5d52c858 100644
 --- a/src/input.c

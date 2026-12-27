@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+Date: Tue, 27 Oct 2020 20:55:46 +0100
+Subject: [PATCH] cmake: do not build the SDL 1 version
+
+Turn off BUILD_SDL_JSTEST by default.
+---
+ CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 8df3d37..594c91b 100644
 --- a/CMakeLists.txt

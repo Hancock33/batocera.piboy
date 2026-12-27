@@ -1,4 +1,12 @@
-Find wayland-protocols in the sysroot, not on the host
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 24 Jan 2025 14:05:42 +1000
+Subject: [PATCH] Find wayland-protocols in the sysroot, not on the host
+
+The path returned by pkg-config is not valid when cross-compiling.
+---
+ cmake/FindWaylandProtocols.cmake |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/cmake/FindWaylandProtocols.cmake b/cmake/FindWaylandProtocols.cmake
 index a444988..c916408 100644

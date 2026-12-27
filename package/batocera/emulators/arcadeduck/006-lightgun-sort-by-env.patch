@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 10:28:02 +0000
+Subject: [PATCH] evdev: order the light guns with LIGHTGUN variables
+
+Let LIGHTGUN1, LIGHTGUN2 and so on name the device to use for each
+player.
+---
+ src/util/evdev_raw_input_source.cpp |   45 +++++++++++++++++++++++++++++++++--
+ src/util/evdev_raw_input_source.h   |    3 ++
+ 2 files changed, 46 insertions(+), 2 deletions(-)
+
 diff --git a/src/util/evdev_raw_input_source.cpp b/src/util/evdev_raw_input_source.cpp
 index c63a094..1c6e344 100644
 --- a/src/util/evdev_raw_input_source.cpp

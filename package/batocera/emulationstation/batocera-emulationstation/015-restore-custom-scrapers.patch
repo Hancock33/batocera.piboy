@@ -1,3 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 11 Jul 2026 08:59:37 +0100
+Subject: [PATCH] scrapers: restore the custom scrapers
+
+Bring back the HowLongToBeat, ProtonDB, PCGamingWiki, Steam and other
+additional scrapers.
+---
+ es-app/CMakeLists.txt                              |   12 +
+ es-app/src/FileData.cpp                            |  108 +++++
+ es-app/src/MetaData.cpp                            |   64 +++
+ es-app/src/MetaData.h                              |   30 ++
+ es-app/src/components/ScraperSearchComponent.cpp   |   15 +
+ es-app/src/guis/GuiScraperStart.cpp                |   23 +
+ es-app/src/scrapers/HowLongToBeatScraper.cpp       |  302 +++++++++++++++
+ es-app/src/scrapers/HowLongToBeatScraper.h         |   49 ++
+ .../src/scrapers/LocalLauncherMetadataScraper.cpp  |  398 ++++++++++++++++++++
+ es-app/src/scrapers/LocalLauncherMetadataScraper.h |   28 +
+ es-app/src/scrapers/MixedScraper.cpp               |  328 ++++++++++++++++
+ es-app/src/scrapers/MixedScraper.h                 |   46 ++
+ es-app/src/scrapers/PCGamingWikiScraper.cpp        |  358 ++++++++++++++++++
+ es-app/src/scrapers/PCGamingWikiScraper.h          |   51 +++
+ es-app/src/scrapers/ProtonDBScraper.cpp            |  177 +++++++++
+ es-app/src/scrapers/ProtonDBScraper.h              |   41 ++
+ es-app/src/scrapers/Scraper.cpp                    |   48 ++
+ es-app/src/scrapers/Scraper.h                      |    3 
+ es-app/src/scrapers/SteamGridDBScraper.cpp         |  386 +++++++++++++++++++
+ es-app/src/scrapers/SteamGridDBScraper.h           |   61 +++
+ es-app/src/views/gamelist/DetailedContainer.cpp    |  169 ++++++++
+ es-app/src/views/gamelist/DetailedContainer.h      |    5 
+ 22 files changed, 2688 insertions(+), 14 deletions(-)
+ create mode 100644 es-app/src/scrapers/HowLongToBeatScraper.cpp
+ create mode 100644 es-app/src/scrapers/HowLongToBeatScraper.h
+ create mode 100644 es-app/src/scrapers/LocalLauncherMetadataScraper.cpp
+ create mode 100644 es-app/src/scrapers/LocalLauncherMetadataScraper.h
+ create mode 100644 es-app/src/scrapers/MixedScraper.cpp
+ create mode 100644 es-app/src/scrapers/MixedScraper.h
+ create mode 100644 es-app/src/scrapers/PCGamingWikiScraper.cpp
+ create mode 100644 es-app/src/scrapers/PCGamingWikiScraper.h
+ create mode 100644 es-app/src/scrapers/ProtonDBScraper.cpp
+ create mode 100644 es-app/src/scrapers/ProtonDBScraper.h
+ create mode 100644 es-app/src/scrapers/SteamGridDBScraper.cpp
+ create mode 100644 es-app/src/scrapers/SteamGridDBScraper.h
+
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
 index 6623c094..a1644941 100644
 --- a/es-app/CMakeLists.txt

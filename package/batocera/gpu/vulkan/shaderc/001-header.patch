@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 10 May 2024 18:43:28 +0100
+Subject: [PATCH] compiler: fix the glslang include path
+
+Use glslang/SPIRV/GlslangToSpv.h.
+---
+ libshaderc_util/src/compiler.cc |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/libshaderc_util/src/compiler.cc b/libshaderc_util/src/compiler.cc
 index 390b5d9..871cfa9 100644
 --- a/libshaderc_util/src/compiler.cc

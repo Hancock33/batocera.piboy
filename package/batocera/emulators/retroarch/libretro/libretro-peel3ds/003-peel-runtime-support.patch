@@ -1,10 +1,25 @@
-Peel-3DS v0.3.0: runtime-support
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: runtime-support
 
 Runtime support shared by the other patches: the public API header, metrics, the
 exit record, load diagnostics and the scope markers of the stall log.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/01-runtime-support.patch
 GPL-3.0-or-later, as the core.
+---
+ src/citra_libretro/citra_libretro.cpp |  104 ++++++++++
+ src/citra_libretro/peel_api.h         |  361 +++++++++++++++++++++++++++++++++
+ src/citra_libretro/peel_metrics.inc   |  189 +++++++++++++++++
+ src/common/logging/backend.cpp        |   21 ++
+ src/common/peel_runtime.h             |  186 +++++++++++++++++
+ src/common/peel_stall.h               |  155 ++++++++++++++
+ 6 files changed, 1016 insertions(+)
+ create mode 100644 src/citra_libretro/peel_api.h
+ create mode 100644 src/citra_libretro/peel_metrics.inc
+ create mode 100644 src/common/peel_runtime.h
+ create mode 100644 src/common/peel_stall.h
 
 diff --git a/src/citra_libretro/citra_libretro.cpp b/src/citra_libretro/citra_libretro.cpp
 index 68297cc..9ac72e0 100644

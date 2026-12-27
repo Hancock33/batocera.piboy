@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 7 Jul 2026 19:26:27 +1000
+Subject: [PATCH] cmake: allow the system SDL2 to be used
+
+Add the USE_SYSTEM_SDL option.
+---
+ Oxygen/sonic3air/build/_cmake/CMakeLists.txt |   70 +++++++++++++++++++++-----
+ 1 file changed, 57 insertions(+), 13 deletions(-)
+
 diff --git a/Oxygen/sonic3air/build/_cmake/CMakeLists.txt b/Oxygen/sonic3air/build/_cmake/CMakeLists.txt
 --- a/Oxygen/sonic3air/build/_cmake/CMakeLists.txt
 +++ b/Oxygen/sonic3air/build/_cmake/CMakeLists.txt

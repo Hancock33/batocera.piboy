@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 29 Jan 2024 19:15:45 +1000
+Subject: [PATCH] cmake: always detect Linux
+
+Remove the CMake version check.
+---
+ cmake/Pcsx2Utils.cmake |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/cmake/Pcsx2Utils.cmake b/cmake/Pcsx2Utils.cmake
 index dfbb96e91..77cacfdc7 100644
 --- a/cmake/Pcsx2Utils.cmake

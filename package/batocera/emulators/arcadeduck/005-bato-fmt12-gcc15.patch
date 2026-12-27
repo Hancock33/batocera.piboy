@@ -1,3 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 30 Nov 2026 20:36:10 +0000
+Subject: [PATCH] Fix the build with fmt 12 and GCC 15
+
+Include fmt/format.h instead of fmt/core.h, and add missing standard
+headers.
+---
+ src/common/error.h                  |    2 +-
+ src/common/log.h                    |    2 +-
+ src/common/progress_callback.h      |    2 +-
+ src/common/small_string.h           |    2 +-
+ src/common/thirdparty/SmallVector.h |    1 +
+ src/util/imgui_fullscreen.cpp       |    2 +-
+ src/util/input_manager.cpp          |    2 +-
+ src/util/pch.h                      |    2 +-
+ 8 files changed, 8 insertions(+), 7 deletions(-)
+
 diff --git a/src/common/error.h b/src/common/error.h
 index 23c2351..a20fd4d 100644
 --- a/src/common/error.h

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lbrpdx <lionel.bringuier@gmail.com>
+Date: Sun, 6 Dec 2020 15:17:13 -0800
+Subject: [PATCH] util: always run as root
+
+Do not look up the user in the password database.
+---
+ evmapy/util.py |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff -uri evmapy-bd65338c236cd30b4f2d7835733ea5d6b108b75d/evmapy/util.py evmapy-new/evmapy/util.py
 --- evmapy-bd65338c236cd30b4f2d7835733ea5d6b108b75d/evmapy/util.py      2020-12-07 00:13:13.385533322 +0100
 +++ evmapy-new/evmapy/util.py   2020-12-07 00:10:48.101534334 +0100

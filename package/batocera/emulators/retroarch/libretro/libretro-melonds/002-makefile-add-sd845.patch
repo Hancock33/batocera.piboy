@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 22 May 2026 21:16:43 +1000
+Subject: [PATCH] Makefile: add the SDM845
+
+Set the build options, with OpenGL ES 3 and the AArch64 recompiler.
+---
+ Makefile |   14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile

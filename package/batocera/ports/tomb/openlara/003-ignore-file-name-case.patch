@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:22:02 +0000
+Subject: [PATCH] main: ignore the case of the file names
+
+Look again for each part of the path which cannot be found.
+---
+ src/platform/sdl2/main.cpp |   55 ++++++++++++++++++++++++++++++++++++++++++++
+ src/utils.h                |   12 +++++++---
+ 2 files changed, 64 insertions(+), 3 deletions(-)
+
 diff --git a/src/platform/sdl2/main.cpp b/src/platform/sdl2/main.cpp
 index 066164f..3139544 100644
 --- a/src/platform/sdl2/main.cpp

@@ -1,11 +1,13 @@
-Description: Fixing null pointer crash
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] Description: Fixing null pointer crash
 
 Origin: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=773713
 Bug-Ubuntu: https://launchpad.net/bugs/1415880
 Last-Update: 2015-08-18
-
 ---
- src/wl/sys/wl_linux.c | 2 +-
+ src/wl/sys/wl_linux.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/wl/sys/wl_linux.c b/src/wl/sys/wl_linux.c

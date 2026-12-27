@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 16 Aug 2026 11:07:44 +0100
+Subject: [PATCH] libretro: fix the build after the video changes
+
+Include video.h and use the new way to detect vector screens.
+---
+ src/osd/libretro/libretro-internal/libretro.cpp |    1 +
+ src/osd/libretro/window.cpp                     |    5 +++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
 diff --git a/src/osd/libretro/libretro-internal/libretro.cpp b/src/osd/libretro/libretro-internal/libretro.cpp
 index b0b2c13cd3d..7bd5f50099e 100644
 --- a/src/osd/libretro/libretro-internal/libretro.cpp

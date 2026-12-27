@@ -1,3 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 7 Apr 2022 16:14:14 +0000
+Subject: [PATCH] Add a command to set the ROM file name
+
+Name the save states after the ROM file instead of the internal name.
+---
+ src/api/frontend.c    |    3 +++
+ src/api/m64p_types.h  |    1 +
+ src/main/main.c       |    1 +
+ src/main/main.h       |    1 +
+ src/main/savestates.c |   17 ++++++++++++++---
+ src/main/screenshot.c |    8 ++++++--
+ src/main/screenshot.h |    1 +
+ 7 files changed, 27 insertions(+), 5 deletions(-)
+
 diff --git a/src/api/frontend.c b/src/api/frontend.c
 index d9cc152..97d0ed3 100644
 --- a/src/api/frontend.c

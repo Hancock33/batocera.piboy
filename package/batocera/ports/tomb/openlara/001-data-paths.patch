@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 4 Dec 2021 16:31:18 +0000
+Subject: [PATCH] main: use /userdata/system/configs/openlara
+
+Set a fixed folder for the cache.
+---
+ src/platform/sdl2/main.cpp |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
 diff --git a/src/platform/sdl2/main.cpp b/src/platform/sdl2/main.cpp
 index 7ba7b7f..f9963e3 100644
 --- a/src/platform/sdl2/main.cpp

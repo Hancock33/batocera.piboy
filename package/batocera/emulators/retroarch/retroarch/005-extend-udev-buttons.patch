@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis-lamarre@gmail.com>
+Date: Tue, 8 Dec 2015 21:24:25 +0100
+Subject: [PATCH] udev_joypad: number the buttons in key code order
+
+Scan all the keys from 0 upwards.
+---
+ input/drivers_joypad/udev_joypad.c |   11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
+
 diff --git a/input/drivers_joypad/udev_joypad.c b/input/drivers_joypad/udev_joypad.c
 index 07cf103..c73a9e9 100644
 --- a/input/drivers_joypad/udev_joypad.c

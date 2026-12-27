@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix kernel warnings
+
+Check for errors when the information elements are copied, and correct
+the return values.
+---
+ src/wl/sys/wl_cfg80211_hybrid.c |   87 +++++++++++++++++++++++++++------------
+ 1 file changed, 60 insertions(+), 27 deletions(-)
+
 --- a/src/wl/sys/wl_cfg80211_hybrid.c
 +++ b/src/wl/sys/wl_cfg80211_hybrid.c
 @@ -1968,7 +1968,7 @@

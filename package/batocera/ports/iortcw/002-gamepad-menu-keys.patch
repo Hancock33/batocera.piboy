@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 19 Dec 2026 17:34:35 +0000
+Subject: [PATCH] sdl_input: make the menus work with a gamepad
+
+Translate the buttons to keys that the menus understand.
+---
+ MP/code/sdl/sdl_input.c |   28 +++++++++++++++++++++++++++-
+ SP/code/sdl/sdl_input.c |   28 +++++++++++++++++++++++++++-
+ 2 files changed, 54 insertions(+), 2 deletions(-)
+
 diff --git a/MP/code/sdl/sdl_input.c b/MP/code/sdl/sdl_input.c
 index 3bd4f23..2509800 100644
 --- a/MP/code/sdl/sdl_input.c

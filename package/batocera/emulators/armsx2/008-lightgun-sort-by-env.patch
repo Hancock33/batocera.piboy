@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 21:19:50 +0000
+Subject: [PATCH] guncon2: order the light guns with LIGHTGUN variables
+
+Let LIGHTGUN1, LIGHTGUN2 and so on name the device to use for each
+player.
+---
+ pcsx2/USB/usb-lightgun/guncon2.cpp |   24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
 diff --git a/pcsx2/USB/usb-lightgun/guncon2.cpp b/pcsx2/USB/usb-lightgun/guncon2.cpp
 index 2d3bc22..36fda00 100644
 --- a/pcsx2/USB/usb-lightgun/guncon2.cpp

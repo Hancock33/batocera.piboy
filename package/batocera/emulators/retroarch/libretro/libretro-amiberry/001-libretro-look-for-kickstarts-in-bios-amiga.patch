@@ -1,9 +1,16 @@
-libretro: look for the Kickstarts in the system directory's amiga/ folder
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 2 Nov 2026 19:59:48 +0000
+Subject: [PATCH] libretro: look for the Kickstarts in the system directory's amiga/ folder
 
 Batocera keeps them in bios/amiga/. Search it before the system directory
 itself, for the model's Kickstart and for the CD32 and CDTV extended ROMs,
 add it to the ROM paths, and accept the file names batocera-systems checks
 (kick34005.A500, kick40060.CD32.ext...) as well as the usual ones.
+---
+ libretro/libretro.cpp |   51 +++++++++++++++++++++++++++++++------------------
+ 1 file changed, 32 insertions(+), 19 deletions(-)
+
 diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
 --- a/libretro/libretro.cpp
 +++ b/libretro/libretro.cpp

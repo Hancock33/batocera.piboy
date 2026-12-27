@@ -1,8 +1,14 @@
-lib/replace: skip reflink when FICLONERANGE is missing
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 12 Oct 2026 15:50:43 +1000
+Subject: [PATCH] lib/replace: skip reflink when FICLONERANGE is missing
 
 struct file_clone_range and FICLONERANGE arrived in linux 4.5, but
 HAVE_LINUX_IOCTL only checks for FS_IOC_GETFLAGS, so older kernel
 headers fail to build. Fall back to ENOSYS there.
+---
+ lib/replace/replace.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/lib/replace/replace.c
 +++ b/lib/replace/replace.c

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 28 Dec 2022 14:22:33 +0000
+Subject: [PATCH] voidsw: enable the controller by default
+
+Set UseJoystick to 1.
+---
+ source/sw/src/config.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/source/sw/src/config.h b/source/sw/src/config.h
 index 7eeda452b..5875db374 100644
 --- a/source/sw/src/config.h

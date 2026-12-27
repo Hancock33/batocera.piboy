@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 24 Feb 2026 06:57:33 +0000
+Subject: [PATCH] ACPI: osl: align the object caches to the hardware cache line
+
+Create the ACPI caches with SLAB_HWCACHE_ALIGN.
+---
+ drivers/acpi/osl.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/drivers/acpi/osl.c b/drivers/acpi/osl.c
 index 5b7aefb48eeb..e8f6c6a7750f 100644
 --- a/drivers/acpi/osl.c

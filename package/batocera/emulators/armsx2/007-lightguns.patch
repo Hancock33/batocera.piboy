@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 21:19:50 +0000
+Subject: [PATCH] guncon2: support light guns
+
+Read the guns through udev and evdev, with one software cursor for each
+of them.
+---
+ pcsx2/ImGui/ImGuiManager.cpp       |    4 -
+ pcsx2/USB/usb-lightgun/guncon2.cpp |  162 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 163 insertions(+), 3 deletions(-)
+
 diff --git a/pcsx2/ImGui/ImGuiManager.cpp b/pcsx2/ImGui/ImGuiManager.cpp
 index 307b00e..6e70508 100644
 --- a/pcsx2/ImGui/ImGuiManager.cpp

@@ -1,4 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:22:20 +0000
+Subject: [PATCH] Exit when asked to from anywhere
+
 Exit when asked to, from anywhere. Only some of the menus did.
+---
+ src/tekgame.c |    8 ++++++--
+ src/tekmsc.c  |   22 +++++++++++-----------
+ src/teksmk.c  |    4 ++++
+ 3 files changed, 21 insertions(+), 13 deletions(-)
 
 diff --git a/src/tekgame.c b/src/tekgame.c
 index 2273b57..9d306c9 100644

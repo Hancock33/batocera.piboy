@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 22 Oct 2022 16:43:23 +0100
+Subject: [PATCH] VCMIDirs: use /userdata/roms/ports/vcmi
+
+Set a fixed folder for the data and settings.
+---
+ lib/VCMIDirs.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/lib/VCMIDirs.cpp b/lib/VCMIDirs.cpp
 --- a/lib/VCMIDirs.cpp
 +++ b/lib/VCMIDirs.cpp

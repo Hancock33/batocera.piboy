@@ -1,10 +1,25 @@
-Peel-3DS v0.3.0: shaders
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: shaders
 
 Shaders: background writes of the disk caches, reuse of vertex shaders, spot light
 bounds, the disabled shadow texture and the shader wait log.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/06-shaders.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/gl_peel_switches.h  |    4 
+ src/video_core/renderer_opengl/gl_rasterizer.cpp   |   14 +
+ .../renderer_opengl/gl_shader_disk_cache.cpp       |  328 +++++++++++++++++---
+ .../renderer_opengl/gl_shader_disk_cache.h         |   14 +
+ .../renderer_opengl/gl_shader_manager.cpp          |  228 +++++++++++++-
+ src/video_core/renderer_opengl/gl_shader_util.cpp  |    3 
+ .../shader/generator/glsl_fs_shader_gen.cpp        |   49 +++
+ src/video_core/shader/generator/pica_fs_config.cpp |    8 
+ src/video_core/shader/generator/profile.h          |    2 
+ src/video_core/shader/generator/shader_uniforms.h  |    3 
+ 10 files changed, 570 insertions(+), 83 deletions(-)
 
 diff --git a/src/video_core/renderer_opengl/gl_peel_switches.h b/src/video_core/renderer_opengl/gl_peel_switches.h
 index f2a511c..2a562b7 100644

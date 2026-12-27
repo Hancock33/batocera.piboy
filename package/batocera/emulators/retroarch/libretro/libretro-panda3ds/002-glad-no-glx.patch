@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 22 Mar 2025 15:21:27 +0000
+Subject: [PATCH] cmake: do not build the GLX loader
+
+It needs X11, which is not available on every board.
+---
+ third_party/glad/CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/third_party/glad/CMakeLists.txt b/third_party/glad/CMakeLists.txt
 index b6311342..d2188697 100644
 --- a/third_party/glad/CMakeLists.txt

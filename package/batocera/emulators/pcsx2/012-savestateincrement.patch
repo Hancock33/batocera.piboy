@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Tue, 27 Aug 2024 19:12:38 +0000
+Subject: [PATCH] Add an option to increment the save state slot
+
+Select the next slot before saving when AutoIncrementSlot is set.
+---
+ pcsx2/Config.h        |    1 +
+ pcsx2/Pcsx2Config.cpp |    2 ++
+ pcsx2/VMManager.cpp   |    6 ++++++
+ 3 files changed, 9 insertions(+)
+
 diff --git a/pcsx2/Config.h b/pcsx2/Config.h
 index 21adcf1f1..0853b28f0 100644
 --- a/pcsx2/Config.h

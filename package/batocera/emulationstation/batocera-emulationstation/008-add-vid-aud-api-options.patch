@@ -1,4 +1,14 @@
-Add fps/framecount, gfx backend and audio driver features
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 6 May 2022 00:31:50 +0100
+Subject: [PATCH] Add fps/framecount, gfx backend and audio driver features
+
+Allow the emulators to declare these options in the features file.
+---
+ es-app/src/CustomFeatures.cpp |    4 ++++
+ es-app/src/CustomFeatures.h   |    5 ++++-
+ es-app/src/guis/GuiMenu.cpp   |   39 ++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 46 insertions(+), 2 deletions(-)
 
 diff --git a/es-app/src/CustomFeatures.cpp b/es-app/src/CustomFeatures.cpp
 index a7a0287..94c924c 100644

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Steve Hay <me@stevenhay.com>
+Date: Sun, 12 Mar 2023 04:31:41 +0100
+Subject: [PATCH] DialogButtonMenu: rename the exit entry to "Exit to Batocera"
+
+Make it clear that leaving Kodi returns to Batocera.
+---
+ addons/skin.estuary/xml/DialogButtonMenu.xml |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/addons/skin.estuary/xml/DialogButtonMenu.xml b/addons/skin.estuary/xml/DialogButtonMenu.xml
 index a02833352d..946df0fbb2 100644
 --- a/addons/skin.estuary/xml/DialogButtonMenu.xml

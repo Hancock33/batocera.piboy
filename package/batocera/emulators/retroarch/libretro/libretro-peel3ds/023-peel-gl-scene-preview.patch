@@ -1,10 +1,16 @@
-Peel-3DS v0.3.0: gl-scene-preview
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-scene-preview
 
 Prepare the complementary projection for an observed 2D shadow stage during idle frames.
 Only matching programs are used. Count readiness at first actual use.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/19-gl-scene-preview.patch
 GPL-3.0-or-later, as the core.
+---
+ .../renderer_opengl/gl_shader_manager.cpp          |   73 ++++++++++++++++++++
+ 1 file changed, 72 insertions(+), 1 deletion(-)
 
 diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
 index bb77499..6a7b9d9 100644

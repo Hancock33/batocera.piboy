@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 13 Aug 2022 18:46:47 +0000
+Subject: [PATCH] udev_input: accept mice which also have keys
+
+Trust the device type reported by udev instead of guessing it from the
+buttons.
+---
+ input/drivers/udev_input.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
 diff --git a/input/drivers/udev_input.c b/input/drivers/udev_input.c
 index d6059de..a131d00 100644
 --- a/input/drivers/udev_input.c

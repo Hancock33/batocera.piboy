@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 31 Mar 2025 20:07:08 +1000
+Subject: [PATCH] cmake: fix the Linux target
+
+Link with the shared PhysFS and remove unneeded steps.
+---
+ cmake_modules/target_linux_all.cmake |   13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
 diff --git a/cmake_modules/target_linux_all.cmake b/cmake_modules/target_linux_all.cmake
 index ea373e3d..ec91b9ec 100644
 --- a/cmake_modules/target_linux_all.cmake

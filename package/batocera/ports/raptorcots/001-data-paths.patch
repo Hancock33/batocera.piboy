@@ -1,6 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 3 Jun 2022 10:44:56 +0100
+Subject: [PATCH] Use the Batocera folders
+
 Keep the game data in /userdata/roms/ports/raptor and the saved pilots in
 /userdata/saves/raptor, and do not show the ordering screen when leaving the
 game.
+---
+ src/loadsave.cpp |   16 ++++++++++------
+ src/rap.cpp      |   16 ++++++++--------
+ 2 files changed, 18 insertions(+), 14 deletions(-)
 
 diff --git a/src/loadsave.cpp b/src/loadsave.cpp
 index 2b819aa..6a12ad7 100644

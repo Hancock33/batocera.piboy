@@ -1,3 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 17:57:09 +0000
+Subject: [PATCH] libretro: add half internal resolution
+
+Allow rendering at 320x264 on slower boards.
+---
+ Source/Core/DolphinLibretro/Common/Options.cpp     |    1 +
+ Source/Core/DolphinLibretro/Main.cpp               |   11 +++---
+ Source/Core/DolphinLibretro/Video.cpp              |   23 +++++++------
+ Source/Core/DolphinLibretro/Video.h                |    2 +
+ .../DolphinLibretro/VideoContexts/GLContextLR.cpp  |    6 ++-
+ Source/Core/VideoCommon/FramebufferManager.cpp     |   36 ++++++++++++++++----
+ Source/Core/VideoCommon/FramebufferManager.h       |    3 +-
+ Source/Core/VideoCommon/PixelShaderGen.cpp         |    2 +
+ Source/Core/VideoCommon/Present.cpp                |   14 ++++----
+ Source/Core/VideoCommon/TextureCacheBase.cpp       |    9 ++++-
+ Source/Core/VideoCommon/VideoConfig.h              |    7 +++-
+ 11 files changed, 78 insertions(+), 36 deletions(-)
+
 diff --git a/Source/Core/DolphinLibretro/Common/Options.cpp b/Source/Core/DolphinLibretro/Common/Options.cpp
 index 365631d..18bd3ad 100644
 --- a/Source/Core/DolphinLibretro/Common/Options.cpp

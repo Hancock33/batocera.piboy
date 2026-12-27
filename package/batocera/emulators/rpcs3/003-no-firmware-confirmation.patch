@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 1 Jan 2022 22:56:47 +0000
+Subject: [PATCH] main_window: install the firmware without asking
+
+Skip the confirmation so that it can be done automatically.
+---
+ rpcs3/rpcs3qt/main_window.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/rpcs3/rpcs3qt/main_window.cpp b/rpcs3/rpcs3qt/main_window.cpp
 index 1e854d56f..8475cbc96 100644
 --- a/rpcs3/rpcs3qt/main_window.cpp

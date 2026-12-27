@@ -1,9 +1,15 @@
-Peel-3DS v0.3.0: gl-stand-in-budget
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-stand-in-budget
 
 Age unused GL fallback vertex programs in stages under RAM pressure. Preserve fragment stages.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/25-gl-stand-in-budget.patch
 GPL-3.0-or-later, as the core.
+---
+ .../renderer_opengl/gl_shader_manager.cpp          |   28 ++++++++++++++++----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
 
 diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
 index 7038578..086febd 100644

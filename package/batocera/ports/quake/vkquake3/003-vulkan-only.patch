@@ -1,4 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:44:10 +0000
+Subject: [PATCH] Only use the Vulkan renderer
+
 Only build the Vulkan renderer and use it by default.
+---
+ Makefile              |    2 +-
+ code/client/cl_main.c |    4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/Makefile b/Makefile
 index 1cbb527a..157982f8 100644

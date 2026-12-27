@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 20 Dec 2021 09:56:06 -0400
+Subject: [PATCH] oga_gfx: include the RGA header
+
+Fix the build with the Rockchip library.
+---
+ gfx/drivers/oga_gfx.c |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/gfx/drivers/oga_gfx.c b/gfx/drivers/oga_gfx.c
 index d38f88e526..5add845cec 100644
 --- a/gfx/drivers/oga_gfx.c

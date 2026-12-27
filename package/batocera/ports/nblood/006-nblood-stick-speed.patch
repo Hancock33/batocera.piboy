@@ -1,6 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:22:20 +0000
+Subject: [PATCH] nblood: let the sticks reach full speed
+
 Make the sticks reach full speed. The dead zones were up to half of the travel, full
 tilt was out of range, and movement was capped to a quarter of the walking speed per
 frame unless running. How far the stick is tilted now sets the speed.
+---
+ source/blood/src/_functio.h   |   22 +++++++++++-----------
+ source/blood/src/config.cpp   |   16 ++++++++++++++++
+ source/blood/src/controls.cpp |    5 -----
+ 3 files changed, 27 insertions(+), 16 deletions(-)
 
 diff --git a/source/blood/src/_functio.h b/source/blood/src/_functio.h
 index 3775972..c5a61ad 100644

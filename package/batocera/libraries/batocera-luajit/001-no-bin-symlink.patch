@@ -1,6 +1,12 @@
-Do not use a symlink for the binary, simply name it luajit
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+Date: Fri, 18 Aug 2023 20:15:23 +0200
+Subject: [PATCH] Do not use a symlink for the binary, simply name it luajit
 
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+---
+ Makefile |    4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 Index: b/Makefile
 ===================================================================

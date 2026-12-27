@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Sat, 24 Oct 2026 11:00:44 -0400
+Subject: [PATCH] udev_joypad: use the full travel of pedals
+
+Detect axes which rest at one end and scale their values.
+---
+ input/drivers_joypad/udev_joypad.c |   17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
 diff --git a/input/drivers_joypad/udev_joypad.c b/input/drivers_joypad/udev_joypad.c
 index 44ec9a9..ef30365 100644
 --- a/input/drivers_joypad/udev_joypad.c

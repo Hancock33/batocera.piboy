@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: cjom <55603581+cjom@users.noreply.github.com>
+Date: Sun, 24 Mar 2024 18:36:52 +0000
+Subject: [PATCH] Use configs instead of .config
+
+Change the configuration folder to match Batocera.
+---
+ docs/retroarch.6                         |    4 ++--
+ file_path_special.c                      |    4 ++--
+ frontend/drivers/platform_unix.c         |    4 ++--
+ pkg/sailfishos/retroarch-sailfishos.spec |    4 ++--
+ retroarch.c                              |    2 +-
+ 5 files changed, 9 insertions(+), 9 deletions(-)
+
 diff --git a/docs/retroarch.6 b/docs/retroarch.6
 index 9e3162f..2c1d443 100644
 --- a/docs/retroarch.6

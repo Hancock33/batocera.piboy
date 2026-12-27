@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 6 Apr 2025 22:24:34 +1000
+Subject: [PATCH] Fix the build with kernel 6.12
+
+Include the device tree header explicitly and make a local function
+static.
+---
+ gamecon_gpio_rpi.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/gamecon_gpio_rpi.c b/gamecon_gpio_rpi.c
 index 95f63b9..687d639 100644
 --- a/gamecon_gpio_rpi.c

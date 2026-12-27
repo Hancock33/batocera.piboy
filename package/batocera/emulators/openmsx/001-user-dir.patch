@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: liberodark <liberodark@gmail.com>
+Date: Mon, 25 Oct 2021 15:42:14 +0200
+Subject: [PATCH] FileOperations: use /userdata/system/configs/openmsx
+
+Set a fixed user folder.
+---
+ src/file/FileOperations.cc |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/file/FileOperations.cc b/src/file/FileOperations.cc
 index 9d243ec..f4bb87e 100644
 --- a/src/file/FileOperations.cc

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 21:23:11 +0000
+Subject: [PATCH] pm_auto: do not load the power button add-on
+
+Triggerhappy handles the button, and the add-on would grab it.
+---
+ pm_auto/addons/__init__.py |    4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
 diff --git a/pm_auto/addons/__init__.py b/pm_auto/addons/__init__.py
 index 361243a..d7b3d41 100644
 --- a/pm_auto/addons/__init__.py

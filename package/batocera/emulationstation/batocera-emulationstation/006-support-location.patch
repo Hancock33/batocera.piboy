@@ -1,4 +1,12 @@
-Support file comes from the saves folder, not system
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 8 Dec 2023 22:27:40 +0000
+Subject: [PATCH] Support file comes from the saves folder, not system
+
+Correct the message shown before the file is created.
+---
+ es-app/src/guis/GuiMenu.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
 index f76d814..33ab2c5 100644

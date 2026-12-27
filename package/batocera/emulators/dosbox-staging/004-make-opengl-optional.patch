@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 20 Sep 2026 19:53:06 +1000
+Subject: [PATCH] cmake: make OpenGL optional
+
+Allow a build without OpenGL on boards which only support OpenGL ES.
+---
+ CMakeLists.txt            |    4 +++-
+ src/gui/CMakeLists.txt    |    4 ++--
+ src/gui/render/shader.cpp |    7 +++++++
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt

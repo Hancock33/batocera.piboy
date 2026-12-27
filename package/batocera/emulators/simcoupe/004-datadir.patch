@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 4 May 2022 15:37:14 +0100
+Subject: [PATCH] OSD: use /userdata/system/configs/simcoupe
+
+Set a fixed data folder.
+---
+ SDL/OSD.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/SDL/OSD.cpp b/SDL/OSD.cpp
 index 806df6e..71bb413 100644
 --- a/SDL/OSD.cpp

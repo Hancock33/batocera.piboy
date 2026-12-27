@@ -1,3 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 22 Oct 2022 10:44:07 +0100
+Subject: [PATCH] Render at 60 frames per second
+
+Interpolate the positions, angles and animations between two game
+frames.
+---
+ include/types.h                 |   19 ++
+ src/engine/graph_node.h         |   16 +
+ src/engine/surface_collision.c  |   62 +++++
+ src/engine/surface_load.c       |    7 +
+ src/game/camera.c               |   17 +
+ src/game/camera.h               |    2 
+ src/game/envfx_bubbles.c        |   60 +++++
+ src/game/envfx_snow.c           |   45 ++++
+ src/game/envfx_snow.h           |    3 
+ src/game/hud.c                  |   25 ++
+ src/game/ingame_menu.c          |   52 ++++
+ src/game/level_geo.c            |    4 
+ src/game/object_helpers.c       |    1 
+ src/game/paintings.c            |   45 ++++
+ src/game/rendering_graph_node.c |  465 +++++++++++++++++++++++++++++++++++----
+ src/game/screen_transition.c    |   82 +++++++
+ src/menu/intro_geo.c            |   23 ++
+ src/pc/gfx/gfx_dxgi.cpp         |    4 
+ src/pc/gfx/gfx_sdl2.c           |    2 
+ src/pc/pc_main.c                |   24 ++
+ 20 files changed, 897 insertions(+), 61 deletions(-)
+
 diff --git a/include/types.h b/include/types.h
 index b3dc27e..c46bdf0 100644
 --- a/include/types.h

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 1 Dec 2026 22:49:19 +1000
+Subject: [PATCH] build: allow the compilers to be set
+
+Use the CC and CXX variables for cross-compilation.
+---
+ openraven/build.sh           |   10 +++++-----
+ openraven/fsr2/build_fsr2.sh |    4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
 diff --git a/openraven/build.sh b/openraven/build.sh
 index 6f68ec9..3bd3fa9 100755
 --- a/openraven/build.sh

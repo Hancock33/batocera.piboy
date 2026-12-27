@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 21 Jun 2026 17:00:34 +1000
+Subject: [PATCH] ayaneo-platform: control each joystick LED
+
+Register eight multicolour LEDs instead of a single one for all of them.
+---
+ ayaneo-platform.c |  271 ++++++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 196 insertions(+), 75 deletions(-)
+
 diff --git a/ayaneo-platform.c b/ayaneo-platform.c
 index 3f53b4d..76b0ca9 100644
 --- a/ayaneo-platform.c

@@ -1,9 +1,24 @@
-Show the bottom screen on a second display
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 19 Dec 2026 12:25:02 +1000
+Subject: [PATCH] Show the bottom screen on a second display
 
 A Separate Windows layout for the libretro core: the bottom screen goes to a Wayland
 window of its own, drawn into dma-bufs the compositor shows as they are, with its
 touches on the emulated touchscreen. Without a second display the core keeps the
 default layout.
+---
+ src/citra_libretro/CMakeLists.txt                  |   28 +
+ src/citra_libretro/citra_libretro.cpp              |   42 ++
+ src/citra_libretro/core_settings.cpp               |    3 
+ src/citra_libretro/emu_window/bottom_window.cpp    |  493 ++++++++++++++++++++
+ src/citra_libretro/emu_window/bottom_window.h      |  117 +++++
+ src/citra_libretro/emu_window/libretro_window.cpp  |    1 
+ src/video_core/renderer_opengl/renderer_opengl.cpp |   17 +
+ src/video_core/renderer_opengl/renderer_opengl.h   |    2 
+ 8 files changed, 701 insertions(+), 2 deletions(-)
+ create mode 100644 src/citra_libretro/emu_window/bottom_window.cpp
+ create mode 100644 src/citra_libretro/emu_window/bottom_window.h
 
 diff --git a/src/citra_libretro/CMakeLists.txt b/src/citra_libretro/CMakeLists.txt
 index 36ee31e..563098a 100644

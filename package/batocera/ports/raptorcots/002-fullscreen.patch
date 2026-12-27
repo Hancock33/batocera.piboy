@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 20 Dec 2022 10:02:31 +0000
+Subject: [PATCH] Start in full screen
+
+Ignore the full screen setting of the configuration file.
+---
+ SETUP(ADLIB).INI |    3 +--
+ src/i_video.cpp  |    8 ++++----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
 diff --git a/SETUP(ADLIB).INI b/SETUP(ADLIB).INI
 --- a/SETUP(ADLIB).INI
 +++ b/SETUP(ADLIB).INI

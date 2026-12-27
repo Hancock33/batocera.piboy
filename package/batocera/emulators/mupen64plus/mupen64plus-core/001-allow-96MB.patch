@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 25 Dec 2023 22:49:08 +1000
+Subject: [PATCH] cart_rom: allow 96 MB ROMs
+
+Change the address mask so that larger ROM hacks can run.
+---
+ src/device/cart/cart_rom.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/device/cart/cart_rom.c b/src/device/cart/cart_rom.c
 index 395b4941..66694485 100644
 --- a/src/device/cart/cart_rom.c

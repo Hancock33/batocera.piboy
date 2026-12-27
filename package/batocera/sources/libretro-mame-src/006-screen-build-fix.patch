@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 16 Aug 2026 11:07:44 +0100
+Subject: [PATCH] screen: fix the frame period comparison
+
+Convert the values to attoseconds explicitly.
+---
+ src/emu/screen.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/emu/screen.cpp b/src/emu/screen.cpp
 index aa46ce8001c..11329e6b01c 100644
 --- a/src/emu/screen.cpp

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 11 Nov 2020 13:57:49 +0000
+Subject: [PATCH] evdev: identify the controllers by device path
+
+Two controllers with the same name can then be told apart.
+---
+ rpcs3/Input/evdev_joystick_handler.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/rpcs3/Input/evdev_joystick_handler.cpp b/rpcs3/Input/evdev_joystick_handler.cpp
 index 4ea0422ba..555b8d69f 100644
 --- a/rpcs3/Input/evdev_joystick_handler.cpp

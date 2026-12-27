@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 20 Nov 2026 17:42:19 +1000
+Subject: [PATCH] glb_parser: build with stable Rust
+
+Replace map_or_default(), which is only available in nightly versions.
+---
+ crates/pyxel-core/src/cube/glb_parser.rs |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 --- a/crates/pyxel-core/src/cube/glb_parser.rs
 +++ b/crates/pyxel-core/src/cube/glb_parser.rs
 @@ -1070,7 +1070,8 @@

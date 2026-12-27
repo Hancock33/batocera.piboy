@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 19 Jul 2022 20:38:15 +0100
+Subject: [PATCH] FindFile: use the Batocera folders
+
+Look for the games in /userdata/roms/ports/cgenius.
+---
+ GsKit/base/interface/FindFile.cpp |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/GsKit/base/interface/FindFile.cpp b/GsKit/base/interface/FindFile.cpp
 --- a/GsKit/base/interface/FindFile.cpp
 +++ b/GsKit/base/interface/FindFile.cpp

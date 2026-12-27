@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 28 Dec 2022 14:22:33 +0000
+Subject: [PATCH] voidsw: start in full screen
+
+Force the full screen mode.
+---
+ source/sw/src/draw.cpp |    2 +-
+ source/sw/src/game.cpp |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/source/sw/src/draw.cpp b/source/sw/src/draw.cpp
 index ca7f5bf1f..4271ab8ac 100644
 --- a/source/sw/src/draw.cpp

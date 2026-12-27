@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:22:19 +0000
+Subject: [PATCH] Enable the controller for old pilots
+
 Turn on the controller for pilots saved without one. The menus always accept it,
 but the game itself ignored it.
+---
+ similar/main/playsave.cpp |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/similar/main/playsave.cpp b/similar/main/playsave.cpp
 index 356034e..9849db1 100644

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 29 Jan 2021 08:57:51 -0300
+Subject: [PATCH] makefile: detect AArch64 from the target platform
+
+Do not use the architecture of the build machine.
+---
+ makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/makefile b/makefile
 index e3d39e34f22..7b40108df57 100644
 --- a/makefile

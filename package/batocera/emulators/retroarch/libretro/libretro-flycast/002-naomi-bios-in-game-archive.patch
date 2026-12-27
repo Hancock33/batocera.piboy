@@ -1,3 +1,6 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 14:14:01 +0000
 Subject: [PATCH] naomi: look for the BIOS inside the game archive
 
 loadMameRom() opened the game with its full path but gave the BIOS
@@ -5,7 +8,7 @@ loader only the file name, so the game and parent archives could not be
 opened there. A BIOS shipped in the game zip was never found and System
 SP games failed with "cannot load BIOS segasp". Pass the full path.
 ---
- core/hw/naomi/naomi_cart.cpp | 2 +-
+ core/hw/naomi/naomi_cart.cpp |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/core/hw/naomi/naomi_cart.cpp b/core/hw/naomi/naomi_cart.cpp

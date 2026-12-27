@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 21 Jun 2025 15:55:23 +1000
+Subject: [PATCH] video: draw the Sinden border around the whole output
+
+Use the output size instead of the game area.
+---
+ src/video/video.cpp |   34 +++++++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
+
 diff --git a/src/video/video.cpp b/src/video/video.cpp
 index c72d094..9bd7af0 100644
 --- a/src/video/video.cpp

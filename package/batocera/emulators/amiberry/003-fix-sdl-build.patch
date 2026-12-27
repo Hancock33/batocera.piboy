@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 17 Mar 2026 20:40:39 +1000
+Subject: [PATCH] drawing: fix missing includes
+
+Include the headers needed by the SDL build.
+---
+ src/include/drawing.h                  |    1 +
+ src/osdep/gfx_platform_internal_host.h |    1 +
+ 2 files changed, 2 insertions(+)
+
 diff --git a/src/include/drawing.h b/src/include/drawing.h
 index d4d6c00..ad28b00 100644
 --- a/src/include/drawing.h

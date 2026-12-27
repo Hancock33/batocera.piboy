@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix the build with Linux 5.6
+
+Replace ioremap_nocache() with ioremap().
+---
+ src/shared/linux_osl.c |    2 +-
+ src/wl/sys/wl_linux.c  |   11 +++++++++--
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
 diff --git a/src/shared/linux_osl.c b/src/shared/linux_osl.c
 index 9adc392..78af77a 100644
 --- a/src/shared/linux_osl.c

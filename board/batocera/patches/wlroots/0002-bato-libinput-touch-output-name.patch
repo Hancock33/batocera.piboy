@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 4 Dec 2026 10:40:42 +1000
+Subject: [PATCH] libinput: set the output name of touch devices
+
 Fill wlr_touch.output_name from the udev WL_OUTPUT property so
 compositors map a touchscreen to its own output.
+---
+ backend/libinput/touch.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
 --- a/backend/libinput/touch.c
 +++ b/backend/libinput/touch.c

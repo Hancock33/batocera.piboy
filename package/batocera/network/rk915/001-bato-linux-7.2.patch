@@ -1,4 +1,17 @@
-rk915: build against linux 7.2
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 27 Sep 2026 23:50:27 +1000
+Subject: [PATCH] rk915: build against linux 7.2
+
+Use the new syscore structure and functions.
+---
+ inc/wow.h      |    2 +-
+ src/hal.c      |    6 +++---
+ src/platform.c |    2 +-
+ src/procfs.c   |    4 ++--
+ src/umac_if.c  |    2 +-
+ src/wow.c      |   10 +++++++---
+ 6 files changed, 15 insertions(+), 11 deletions(-)
 
 diff --git a/inc/wow.h b/inc/wow.h
 index a6cf8e0..0b8a486 100755

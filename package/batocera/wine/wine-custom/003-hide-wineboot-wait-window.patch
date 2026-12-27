@@ -1,6 +1,12 @@
-wineboot: keep the "configuration is being updated" window hidden
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 19:18:33 +0000
+Subject: [PATCH] wineboot: keep the "configuration is being updated" window hidden
 
 batocera-wine shows its own loading screen meanwhile.
+---
+ programs/wineboot/wineboot.c |    1 -
+ 1 file changed, 1 deletion(-)
 
 --- a/programs/wineboot/wineboot.c
 +++ b/programs/wineboot/wineboot.c

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc <dmanlfc@gmail.com>
+Date: Sat, 17 Sep 2022 13:27:01 +1000
+Subject: [PATCH] savestate_utils: use /userdata/saves/ps3
+
+Store the save states in the Batocera saves folder.
+---
+ rpcs3/Emu/savestate_utils.cpp |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/rpcs3/Emu/savestate_utils.cpp b/rpcs3/Emu/savestate_utils.cpp
 index 2d6d8571a..89b251384 100644
 --- a/rpcs3/Emu/savestate_utils.cpp

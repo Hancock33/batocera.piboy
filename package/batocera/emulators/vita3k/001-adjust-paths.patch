@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 8 May 2024 11:05:22 +1000
+Subject: [PATCH] app_init: use the Batocera folders
+
+Store the data in /userdata/saves/psvita.
+---
+ vita3k/app/src/app_init.cpp |   10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
 diff --git a/vita3k/app/src/app_init.cpp b/vita3k/app/src/app_init.cpp
 index cc476dadd..a391cd74d 100644
 --- a/vita3k/app/src/app_init.cpp

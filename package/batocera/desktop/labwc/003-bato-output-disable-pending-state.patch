@@ -1,8 +1,14 @@
-output: clear the pending state before disabling an output
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 18 Oct 2026 15:25:52 +1000
+Subject: [PATCH] output: clear the pending state before disabling an output
 
 After an output is enabled labwc queues the HDR image description for its
 next frame. When nothing renders before the output is disabled again, the
 disable commit carries it and wlroots rejects the commit.
+---
+ src/output.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/src/output.c b/src/output.c
 index 1308f56..6b98206 100644

@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] config: use the SDL gamepad layout by default
+
 Default controls for pads SDL knows the layout of, instead of raw button
 numbers that differ between pads.
+---
+ src/joystick.c |   94 ++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 90 insertions(+), 4 deletions(-)
 
 diff --git a/src/joystick.c b/src/joystick.c
 index 25a853f..b5605fb 100644

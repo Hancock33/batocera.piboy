@@ -1,7 +1,17 @@
-libretro: decode FLAC sounds and music via libFLAC
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 19 Dec 2026 17:34:35 +0000
+Subject: [PATCH] libretro: decode FLAC sounds and music via libFLAC
 
 HD music packs such as wolf3d_hdmus_3do.pk3 ship FLAC tracks, which the
 core skipped because it only decoded Ogg Vorbis. Built with HAVE_FLAC=1.
+---
+ src/libretro/Makefile.common |    6 +
+ src/libretro/id_sd.cpp       |   14 ++-
+ src/libretro/id_sd_adlib.cpp |    6 +
+ src/libretro/id_sd_ogg.c     |  188 ++++++++++++++++++++++++++++++++++++++++++
+ src/libretro/id_sd_ogg.h     |   17 ++++
+ 5 files changed, 221 insertions(+), 10 deletions(-)
 
 diff --git a/src/libretro/Makefile.common b/src/libretro/Makefile.common
 index ffab604..50c2365 100644

@@ -1,6 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:28:05 +0000
+Subject: [PATCH] cmake: link the engine library with SDL2 and zlib
+
 Link the engine library to SDL2 and zlib, which it uses. Upstream only links them
 to the executables on Linux, and --as-needed drops zlib there, so the game stops
 with "undefined symbol: inflateInit2_".
+---
+ SamTFE/Sources/CMakeLists.txt |    1 +
+ SamTSE/Sources/CMakeLists.txt |    1 +
+ 2 files changed, 2 insertions(+)
 
 diff --git a/SamTFE/Sources/CMakeLists.txt b/SamTFE/Sources/CMakeLists.txt
 index 6c52663..af75204 100644

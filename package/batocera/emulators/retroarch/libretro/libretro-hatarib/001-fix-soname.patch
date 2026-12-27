@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Wed, 13 Sep 2023 20:56:58 +1000
+Subject: [PATCH] floppy_ipf: use the system CAPS library
+
+Load libcapsimage.so.5 instead of capsimg.so.
+---
+ hatari/src/floppy_ipf.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/hatari/src/floppy_ipf.c b/hatari/src/floppy_ipf.c
 index 77de160..5155c6e 100644
 --- a/hatari/src/floppy_ipf.c

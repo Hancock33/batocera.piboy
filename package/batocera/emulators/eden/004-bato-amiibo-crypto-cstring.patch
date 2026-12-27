@@ -1,4 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 16 Dec 2026 21:07:33 +0000
+Subject: [PATCH] amiibo_crypto: include cstring
+
 amiibo_crypto.cpp uses memcpy/memccpy without including <cstring>.
+---
+ src/core/hle/service/nfc/common/amiibo_crypto.cpp |    1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/src/core/hle/service/nfc/common/amiibo_crypto.cpp b/src/core/hle/service/nfc/common/amiibo_crypto.cpp
 --- a/src/core/hle/service/nfc/common/amiibo_crypto.cpp

@@ -1,6 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Add gamepad support
+
 Make an Xbox style pad work without any configuration. It presses the default
 keys and mouse buttons, the menu keys in the menus, and the right stick is the
 mouse.
+---
+ SamTFE/Sources/Engine/Base/SDL/SDLInput.cpp |  212 +++++++++++++++++++++++++++
+ SamTSE/Sources/Engine/Base/SDL/SDLInput.cpp |  212 +++++++++++++++++++++++++++
+ 2 files changed, 422 insertions(+), 2 deletions(-)
 
 diff --git a/SamTFE/Sources/Engine/Base/SDL/SDLInput.cpp b/SamTFE/Sources/Engine/Base/SDL/SDLInput.cpp
 index d8bba52..246cdec 100644

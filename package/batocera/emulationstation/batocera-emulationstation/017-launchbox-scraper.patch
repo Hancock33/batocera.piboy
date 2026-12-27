@@ -1,3 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 19 Dec 2026 22:05:12 +0000
+Subject: [PATCH] scrapers: add LaunchBox
+
+Download game details and media from the LaunchBox games database.
+---
+ es-app/CMakeLists.txt                    |    2 
+ es-app/src/scrapers/LaunchBoxScraper.cpp |  966 ++++++++++++++++++++++++++++++
+ es-app/src/scrapers/LaunchBoxScraper.h   |   50 ++
+ es-app/src/scrapers/Scraper.cpp          |    2 
+ 4 files changed, 1020 insertions(+)
+ create mode 100644 es-app/src/scrapers/LaunchBoxScraper.cpp
+ create mode 100644 es-app/src/scrapers/LaunchBoxScraper.h
+
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
 index 23ea1f1..88a239e 100644
 --- a/es-app/CMakeLists.txt

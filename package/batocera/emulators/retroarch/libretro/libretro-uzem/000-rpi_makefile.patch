@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Fri, 22 Oct 2021 09:25:49 -0400
+Subject: [PATCH] Makefile: add the Raspberry Pi targets
+
+Set the compiler options for each Raspberry Pi model.
+---
+ Makefile.libretro |   21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
 diff --git a/Makefile.libretro b/Makefile.libretro
 index 9bd365d..e516365 100644
 --- a/Makefile.libretro

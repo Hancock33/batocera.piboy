@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 4 Mar 2022 21:52:30 +0000
+Subject: [PATCH] Makefile: use pkg-config for SDL2
+
+The sdl2-config script does not suit cross-compilation.
+---
+ Makefile |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/Makefile b/Makefile
 index 1036f7e..e53390d 100644
 --- a/Makefile

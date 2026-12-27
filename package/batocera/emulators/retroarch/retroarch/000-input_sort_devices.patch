@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 6 Dec 2019 18:45:47 +0000
+Subject: [PATCH] udev_joypad: sort the controllers by device number
+
+List the devices in numerical order of their event node so that the
+controller order is stable.
+---
+ input/drivers_joypad/udev_joypad.c |   84 ++++++++++++++++++++++++++++++++++--
+ 1 file changed, 79 insertions(+), 5 deletions(-)
+
 diff --git a/input/drivers_joypad/udev_joypad.c b/input/drivers_joypad/udev_joypad.c
 index 57af9d0..07cf103 100644
 --- a/input/drivers_joypad/udev_joypad.c

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 18 Nov 2026 18:47:19 +1000
+Subject: [PATCH] meson: use the system glm and stb
+
+Do not download the subprojects.
+---
+ meson.build |    6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
 diff --git a/meson.build b/meson.build
 --- a/meson.build
 +++ b/meson.build

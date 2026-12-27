@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix the build with Linux 6.17
+
+Add the radio index argument to the wiphy functions.
+---
+ src/wl/sys/wl_cfg80211_hybrid.c |   28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
+
 diff -Nurp a/src/wl/sys/wl_cfg80211_hybrid.c b/src/wl/sys/wl_cfg80211_hybrid.c
 --- a/src/wl/sys/wl_cfg80211_hybrid.c	2025-10-03 03:51:20.992964139 +0200
 +++ b/src/wl/sys/wl_cfg80211_hybrid.c	2025-10-03 04:03:06.124451834 +0200

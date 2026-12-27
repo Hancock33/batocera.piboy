@@ -1,7 +1,13 @@
-Drop nghttp3 and ngtcp2 from the about window
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 19:25:00 +0000
+Subject: [PATCH] Drop nghttp3 and ngtcp2 from the about window
 
 They are only included to show their versions. Our curl is built without
 HTTP/3, so neither library is used.
+---
+ apps/ymir-sdl3/src/app/ui/windows/about_window.cpp |    4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/apps/ymir-sdl3/src/app/ui/windows/about_window.cpp b/apps/ymir-sdl3/src/app/ui/windows/about_window.cpp
 index 044a8fc..c854c3e 100644

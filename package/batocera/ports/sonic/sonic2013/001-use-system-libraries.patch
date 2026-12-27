@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 12:20:13 +0000
+Subject: [PATCH] cmake: use the system stb and tinyxml2
+
+Do not build the copies supplied with the source.
+---
+ CMakeLists.txt        |   13 +++++--------
+ RSDKv4/Networking.cpp |    2 +-
+ 2 files changed, 6 insertions(+), 9 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index d32dcc2..16a10af 100644
 --- a/CMakeLists.txt

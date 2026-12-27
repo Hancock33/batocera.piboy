@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Sun, 27 Aug 2023 21:43:13 +1000
+Subject: [PATCH] MainSettings: look for the BIOS in /userdata/bios/GC
+
+Use the Batocera BIOS folder for the GameCube IPL.
+---
+ Source/Core/Core/Config/MainSettings.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/Source/Core/Core/Config/MainSettings.cpp b/Source/Core/Core/Config/MainSettings.cpp
 index 279dbe1e25..7d44880a26 100644
 --- a/Source/Core/Core/Config/MainSettings.cpp

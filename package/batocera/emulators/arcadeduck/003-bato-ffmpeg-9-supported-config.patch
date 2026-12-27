@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 15 Dec 2026 08:07:39 +1000
+Subject: [PATCH] Fix the build with FFmpeg 9
+
 FFmpeg 9 removed AVCodec.pix_fmts and AVCodec.sample_fmts; read them
 with avcodec_get_supported_config() as upstream DuckStation does.
+---
+ src/util/media_capture.cpp |   24 ++++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
 --- a/src/util/media_capture.cpp
 +++ b/src/util/media_capture.cpp

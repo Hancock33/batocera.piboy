@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 30 Oct 2021 23:03:09 +0100
+Subject: [PATCH] Add a CMake build
+
+Build the game with the system libraries.
+---
+ CMakeLists.txt |   23 +++++++++++++++++++++++
+ Makefile       |    4 ++--
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+ create mode 100644 CMakeLists.txt
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 new file mode 100644
 index 0000000..14d9b88

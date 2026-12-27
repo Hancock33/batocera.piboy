@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 7 Jan 2023 22:56:47 +0000
+Subject: [PATCH] files: use the configs folder
+
+Store the settings in configs/avp instead of .avp.
+---
+ src/engine/core/files.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/src/engine/core/files.c b/src/engine/core/files.c
 index 74c14ec..b62c398 100644
 --- a/src/engine/core/files.c

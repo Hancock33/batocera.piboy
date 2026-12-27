@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 17 Oct 2018 22:21:32 +0200
+Subject: [PATCH] shared: turn controllers off after 10 minutes
+
+Lower the default idle timeout from 30 minutes.
+---
+ sixad/shared.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/sixad/shared.cpp b/sixad/shared.cpp
 index 5fea91c..b2aa4fe 100644
 --- a/sixad/shared.cpp

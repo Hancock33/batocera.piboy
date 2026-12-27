@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 00:13:30 +1000
+Subject: [PATCH] wl: fix the build with Linux 7.4
+
+Use the nl80211 key type instead of a flag for pairwise keys.
+---
+ src/wl/sys/wl_cfg80211_hybrid.c |   17 +++++++++++------
+ src/wl/sys/wl_linux.c           |    4 ++++
+ 2 files changed, 15 insertions(+), 6 deletions(-)
+
 diff --git a/src/wl/sys/wl_cfg80211_hybrid.c b/src/wl/sys/wl_cfg80211_hybrid.c
 --- a/src/wl/sys/wl_cfg80211_hybrid.c
 +++ b/src/wl/sys/wl_cfg80211_hybrid.c

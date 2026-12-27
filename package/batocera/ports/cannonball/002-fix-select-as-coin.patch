@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 27 Jun 2026 00:00:22 +1000
+Subject: [PATCH] input: use Select to insert a coin
+
+Swap the actions of the Back and Y buttons.
+---
+ src/main/sdl2/input.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/src/main/sdl2/input.cpp b/src/main/sdl2/input.cpp
 --- a/src/main/sdl2/input.cpp
 +++ b/src/main/sdl2/input.cpp

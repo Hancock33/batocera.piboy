@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 17 Apr 2023 23:10:09 +0100
+Subject: [PATCH] InputManager: remove the default keyboard mapping
+
+Do not bind the keyboard to the controller automatically.
+---
+ src/util/input_manager.cpp |   48 ++++++++++++++++++++++----------------------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
+
 diff --git a/src/util/input_manager.cpp b/src/util/input_manager.cpp
 index f7182a3..d5ed551 100644
 --- a/src/util/input_manager.cpp

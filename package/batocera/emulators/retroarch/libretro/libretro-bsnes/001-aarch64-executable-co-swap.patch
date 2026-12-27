@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 22:16:06 +0000
+Subject: [PATCH] libco: make the stack swap code executable on AArch64
+
+Apply the same setting as on the Switch.
+---
+ libco/settings.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/libco/settings.h b/libco/settings.h
 index 7c5d9b9..5360430 100644
 --- a/libco/settings.h

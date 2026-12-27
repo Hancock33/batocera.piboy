@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 30 Mar 2025 20:08:59 +1000
+Subject: [PATCH] 3d_menu: exit without asking
+
+Do not show the confirmation prompt.
+---
+ src/bstone/src/3d_menu.cpp |   10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
 diff --git a/src/bstone/src/3d_menu.cpp b/src/bstone/src/3d_menu.cpp
 --- a/src/bstone/src/3d_menu.cpp
 +++ b/src/bstone/src/3d_menu.cpp

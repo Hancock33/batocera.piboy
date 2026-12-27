@@ -1,9 +1,28 @@
-Peel-3DS v0.3.0: gpu-geometry-shaders
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gpu-geometry-shaders
 
 Geometry shaders on the GPU with background compilation.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/07-gpu-geometry-shaders.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/CMakeLists.txt                      |    3 
+ src/video_core/pica/pica_core.cpp                  |  164 ++
+ src/video_core/pica/pica_core.h                    |    7 
+ src/video_core/rasterizer_interface.h              |   11 
+ src/video_core/renderer_opengl/gl_peel_gpu_gs.cpp  | 1841 ++++++++++++++++++++
+ src/video_core/renderer_opengl/gl_rasterizer.cpp   |   15 
+ src/video_core/renderer_opengl/gl_rasterizer.h     |   18 
+ .../shader/generator/glsl_shader_decompiler.cpp    |   95 +
+ .../shader/generator/glsl_shader_decompiler.h      |   15 
+ src/video_core/shader/generator/peel_gpu_gs.cpp    | 1744 +++++++++++++++++++
+ src/video_core/shader/generator/peel_gpu_gs.h      |  237 +++
+ 11 files changed, 4135 insertions(+), 15 deletions(-)
+ create mode 100644 src/video_core/renderer_opengl/gl_peel_gpu_gs.cpp
+ create mode 100644 src/video_core/shader/generator/peel_gpu_gs.cpp
+ create mode 100644 src/video_core/shader/generator/peel_gpu_gs.h
 
 diff --git a/src/video_core/CMakeLists.txt b/src/video_core/CMakeLists.txt
 index 9d0ebf9..cdb084d 100644

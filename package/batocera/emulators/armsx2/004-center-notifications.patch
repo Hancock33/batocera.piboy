@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 7 Sep 2026 15:59:56 -0700
+Subject: [PATCH] ImGuiFullscreen: centre the notifications
+
+Show the messages in the middle of the screen instead of at the side.
+---
+ pcsx2/ImGui/ImGuiFullscreen.cpp |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
 diff --git a/pcsx2/ImGui/ImGuiFullscreen.cpp b/pcsx2/ImGui/ImGuiFullscreen.cpp
 index ffd1571..6912c3d 100644
 --- a/pcsx2/ImGui/ImGuiFullscreen.cpp

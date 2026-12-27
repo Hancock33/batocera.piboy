@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 22 May 2022 18:23:18 +0100
+Subject: [PATCH] Use the Batocera folders
+
+Change the configuration, BIOS and backup memory paths.
+---
+ yabause/src/retro_arena/Preference.cpp |    2 +-
+ yabause/src/retro_arena/main.cpp       |    8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
 diff --git a/yabause/src/retro_arena/Preference.cpp b/yabause/src/retro_arena/Preference.cpp
 index 6231dde..efe5504 100644
 --- a/yabause/src/retro_arena/Preference.cpp

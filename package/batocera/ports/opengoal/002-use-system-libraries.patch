@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 20 Sep 2026 13:12:07 +1000
+Subject: [PATCH] cmake: allow the system libraries to be used
+
+Add the USE_SYSTEM_LIBS option for curl, SQLite and others.
+---
+ CMakeLists.txt |   20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt

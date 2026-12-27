@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 30 Nov 2026 12:19:00 +1000
+Subject: [PATCH] nv2a/vk: reduce the size of the inline vertex buffer
+
+Allocate one full batch, as the buffer is flushed and restarted when it
+is full.
+---
+ hw/xbox/nv2a/pgraph/vk/buffer.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/hw/xbox/nv2a/pgraph/vk/buffer.c b/hw/xbox/nv2a/pgraph/vk/buffer.c
 index 7f63f0a..bcd7e28 100644
 --- a/hw/xbox/nv2a/pgraph/vk/buffer.c

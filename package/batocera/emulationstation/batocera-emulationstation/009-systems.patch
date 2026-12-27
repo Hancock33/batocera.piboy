@@ -1,4 +1,17 @@
-Extend the platform id list and scraper mappings
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 22 Jan 2023 16:06:52 +0000
+Subject: [PATCH] Extend the platform id list and scraper mappings
+
+Recognise more systems, such as the Acorn computers.
+---
+ es-app/src/PlatformId.cpp                  |  380 +++++++++++++++++-----------
+ es-app/src/PlatformId.h                    |  317 +++++++++++++++--------
+ es-app/src/scrapers/GamesDBJSONScraper.cpp |   22 +-
+ es-app/src/scrapers/HfsDBScraper.cpp       |    5 
+ es-app/src/scrapers/IGDBScraper.cpp        |    2 
+ es-app/src/scrapers/ScreenScraper.cpp      |  327 +++++++++++++++---------
+ 6 files changed, 651 insertions(+), 402 deletions(-)
 
 diff --git a/es-app/src/PlatformId.cpp b/es-app/src/PlatformId.cpp
 index 7471ddb..cb07446 100644

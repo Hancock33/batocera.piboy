@@ -1,5 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:57 +0000
+Subject: [PATCH] Save the high scores
+
 Save the high scores. SaveScores() read the file instead of writing it, and
 the names were never read back.
+---
+ Engine.cpp     |   49 ++++++++++++++++++-------------------------------
+ FrontEnd.cpp   |    1 +
+ Serializer.cpp |   12 ++++++++----
+ 3 files changed, 27 insertions(+), 35 deletions(-)
 
 diff --git a/Engine.cpp b/Engine.cpp
 index ebd6628..2d3c54b 100644

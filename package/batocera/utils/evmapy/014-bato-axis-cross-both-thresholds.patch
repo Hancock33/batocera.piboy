@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 28 Nov 2026 05:28:07 +1000
+Subject: [PATCH] source: handle an axis which crosses both thresholds
+
+Release one direction before pressing the other when a single event
+jumps between them.
+---
+ evmapy/source.py |   49 ++++++++++++++++++++++++-------------------------
+ 1 file changed, 24 insertions(+), 25 deletions(-)
+
 diff --git a/evmapy/source.py b/evmapy/source.py
 index a6c5218..d221977 100644
 --- a/evmapy/source.py

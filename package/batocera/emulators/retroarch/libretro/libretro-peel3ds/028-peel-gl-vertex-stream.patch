@@ -1,9 +1,16 @@
-Peel-3DS v0.3.0: gl-vertex-stream
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-vertex-stream
 
 Commit only the used part of the GL stream after vertex cache hits and fills.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/24-gl-vertex-stream.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/gl_rasterizer.cpp |   22 ++++++++++++++++++----
+ src/video_core/renderer_opengl/gl_rasterizer.h   |    3 ++-
+ 2 files changed, 20 insertions(+), 5 deletions(-)
 
 diff --git a/src/video_core/renderer_opengl/gl_rasterizer.cpp b/src/video_core/renderer_opengl/gl_rasterizer.cpp
 index 01a1628..d4851db 100644

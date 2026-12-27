@@ -1,4 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:22:20 +0000
+Subject: [PATCH] rednukem: exit when the window is closed
+
 Exit when the window is closed, instead of opening the menu.
+---
+ source/rr/src/game.cpp    |    8 +++-----
+ source/rr/src/game.h      |    2 ++
+ source/rr/src/playmve.cpp |    2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/source/rr/src/game.cpp b/source/rr/src/game.cpp
 index 3a02e7b..aefc461 100644

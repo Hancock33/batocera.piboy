@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 3 Sep 2025 14:56:55 +0000
+Subject: [PATCH] joystick: disable the automatic gamepad mapping on Linux
+
+Opening and closing the device temporarily to build the mapping is
+unreliable, so return early.
+---
+ src/joystick/linux/SDL_sysjoystick.c |    3 +++
+ 1 file changed, 3 insertions(+)
+
 diff --git a/src/joystick/linux/SDL_sysjoystick.c b/src/joystick/linux/SDL_sysjoystick.c
 index 8895b5bdb..ee2a53e28 100644
 --- a/src/joystick/linux/SDL_sysjoystick.c

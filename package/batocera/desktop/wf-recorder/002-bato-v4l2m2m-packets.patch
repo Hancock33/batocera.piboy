@@ -1,7 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 23 Oct 2026 23:00:12 +1000
+Subject: [PATCH] frame-writer: fix the packets of v4l2m2m encoders
+
 v4l2m2m encoders return the parameter sets as a packet of their own,
 which repeats the next timestamp and breaks hardware decode of the
 recording, and some flag every packet as a keyframe. Merge the header
 into the next packet and set the keyframe flag from the bitstream.
+---
+ src/frame-writer.cpp |   46 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
 
 diff --git a/src/frame-writer.cpp b/src/frame-writer.cpp
 --- a/src/frame-writer.cpp

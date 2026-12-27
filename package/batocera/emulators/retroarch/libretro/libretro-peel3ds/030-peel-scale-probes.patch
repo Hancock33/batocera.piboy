@@ -1,9 +1,15 @@
-Peel-3DS v0.3.0: scale-probes
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: scale-probes
 
 Gate OpenGL fences on eligible scale targets and report probe activity.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/scale-probes.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/gl_rasterizer.cpp |   22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
 diff --git a/src/video_core/renderer_opengl/gl_rasterizer.cpp b/src/video_core/renderer_opengl/gl_rasterizer.cpp
 index d4851db..dc5d2d0 100644

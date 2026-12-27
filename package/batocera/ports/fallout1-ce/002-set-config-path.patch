@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Fri, 3 Nov 2023 14:37:12 +1000
+Subject: [PATCH] gconfig: use the Batocera configuration folder
+
+Read fallout.cfg from /userdata/system/configs/fallout1.
+---
+ src/game/gconfig.cc |    9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
 diff --git a/src/game/gconfig.cc b/src/game/gconfig.cc
 index 98226b5..cc81931 100644
 --- a/src/game/gconfig.cc

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 14 Sep 2026 17:54:31 +1000
+Subject: [PATCH] zmbv: use the standard zlib
+
+Link with zlib instead of requiring zlib-ng.
+---
+ src/libs/zmbv/CMakeLists.txt |    4 ++--
+ src/libs/zmbv/zmbv.h         |    2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/src/libs/zmbv/CMakeLists.txt b/src/libs/zmbv/CMakeLists.txt
 --- a/src/libs/zmbv/CMakeLists.txt
 +++ b/src/libs/zmbv/CMakeLists.txt

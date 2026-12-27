@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 23 Dec 2026 01:01:33 +0000
+Subject: [PATCH] launcher: start an .fs-uae file from the command line
+
+Load the given configuration and start the emulator directly.
+---
+ od-fs/Python/app/app_init.py |    3 +++
+ od-fs/Python/app/launch.py   |   23 ++++++++++++++++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
 diff --git a/od-fs/Python/app/app_init.py b/od-fs/Python/app/app_init.py
 index 353a3a6..d12afcb 100644
 --- a/od-fs/Python/app/app_init.py

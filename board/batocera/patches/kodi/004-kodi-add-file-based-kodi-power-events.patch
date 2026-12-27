@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 12 Mar 2023 04:31:41 +0100
+Subject: [PATCH] ApplicationMessenger: write power events to a file
+
+Record exit, restart and shutdown requests in /var/run/kodi.msg so that
+the launcher can act on them.
+---
+ xbmc/messaging/ApplicationMessenger.cpp |   17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
 diff --git a/xbmc/messaging/ApplicationMessenger.cpp b/xbmc/messaging/ApplicationMessenger.cpp
 index 6e5d0a2fa9..c027bfe706 100644
 --- a/xbmc/messaging/ApplicationMessenger.cpp

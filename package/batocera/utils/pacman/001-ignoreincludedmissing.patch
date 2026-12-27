@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 8 Jun 2020 20:17:23 +0000
+Subject: [PATCH] conf: ignore missing included files
+
+Do not stop when an Include entry points to a file that does not exist.
+---
+ src/pacman/conf.c |    3 +++
+ 1 file changed, 3 insertions(+)
+
 diff --git a/src/pacman/conf.c b/src/pacman/conf.c
 index f964283d..e00c001f 100644
 --- a/src/pacman/conf.c

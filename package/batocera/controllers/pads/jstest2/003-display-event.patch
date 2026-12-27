@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Subs <frog2wah@gmail.com>
+Date: Thu, 22 Sep 2016 16:23:53 +0200
+Subject: [PATCH] sdl2-jstest: show the device path
+
+Print the evdev path of the joystick.
+---
+ src/sdl2-jstest.c |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/src/sdl2-jstest.c b/src/sdl2-jstest.c
 index 6c8598c..8153263 100644
 --- a/src/sdl2-jstest.c

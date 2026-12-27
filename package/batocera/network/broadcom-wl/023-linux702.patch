@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix the build with Linux 7.2
+
+Replace the removed string functions with strscpy().
+---
+ src/shared/linux_osl.c |    9 +++++++++
+ src/wl/sys/wl_linux.c  |   12 ++++++++++++
+ 2 files changed, 21 insertions(+)
+
 --- a/src/shared/linux_osl.c
 +++ b/src/shared/linux_osl.c
 @@ -471,8 +471,12 @@ osl_debug_malloc(osl_t *osh, uint size, int line, const char* file)

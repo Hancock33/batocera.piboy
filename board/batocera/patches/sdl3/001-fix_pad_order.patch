@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 1 Sep 2025 11:39:27 +1000
+Subject: [PATCH] udev: sort the joysticks by device number
+
+List the devices in numerical order of their event node so that the
+controller order is stable.
+---
+ src/core/linux/SDL_udev.c |  104 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 102 insertions(+), 2 deletions(-)
+
 diff --git a/src/core/linux/SDL_udev.c b/src/core/linux/SDL_udev.c
 --- a/src/core/linux/SDL_udev.c
 +++ b/src/core/linux/SDL_udev.c

@@ -1,10 +1,32 @@
-Peel-3DS v0.3.0: memory
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: memory
 
 Memory use: empty pages go back to the system, released cache nodes are trimmed,
 objects of a replaced session are let go and recompiled code of unloaded modules is reclaimed.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/03-memory.patch
 GPL-3.0-or-later, as the core.
+---
+ .../dynarmic/backend/arm64/a32_address_space.cpp   |   35 +++++++++
+ .../src/dynarmic/backend/arm64/a32_address_space.h |    8 ++
+ .../backend/arm64/a32_translated_ahead.cpp         |    2 +
+ .../dynarmic/backend/arm64/a32_translated_ahead.h  |    2 -
+ .../src/dynarmic/backend/arm64/entry_table.cpp     |    8 ++
+ .../src/dynarmic/backend/arm64/entry_table.h       |    3 +
+ .../src/dynarmic/interface/A32/translated_ahead.h  |    4 +
+ src/common/bounded_threadsafe_queue.h              |    9 ++
+ src/common/memory_view.cpp                         |   18 ++++-
+ src/common/memory_view.h                           |    4 +
+ src/core/arm/dynarmic/ahead_translation.cpp        |    6 ++
+ src/core/hle/kernel/kernel.cpp                     |   26 +++++++
+ src/core/hle/kernel/process.cpp                    |    7 ++
+ src/core/hle/kernel/vm_manager.cpp                 |    8 ++
+ src/core/memory.cpp                                |   64 ++++++++++++++--
+ src/core/memory.h                                  |   15 +++-
+ src/video_core/rasterizer_cache/node_pool.h        |   79 +++++++++++++++++++-
+ 17 files changed, 271 insertions(+), 27 deletions(-)
 
 diff --git a/externals/dynarmic/src/dynarmic/backend/arm64/a32_address_space.cpp b/externals/dynarmic/src/dynarmic/backend/arm64/a32_address_space.cpp
 index 4fdd5e7..902c212 100644

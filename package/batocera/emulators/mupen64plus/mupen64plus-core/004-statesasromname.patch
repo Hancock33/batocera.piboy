@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 8 Jul 2023 08:01:37 +0000
+Subject: [PATCH] main: name the save files after the ROM
+
+Add a file name format which uses the ROM file name.
+---
+ src/main/main.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 diff --git a/src/main/main.c b/src/main/main.c
 index bca52bea..76daf8ea 100644
 --- a/src/main/main.c

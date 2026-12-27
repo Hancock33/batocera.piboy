@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 16 Apr 2022 10:40:46 +0100
+Subject: [PATCH] Makefile: add the Raspberry Pi targets
+
+Set the compiler options for each Raspberry Pi model.
+---
+ Makefile |   48 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
 diff --git a/Makefile b/Makefile
 index fd59c6c..3b8736d 100644
 --- a/Makefile

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 10 Oct 2026 08:38:49 +0100
+Subject: [PATCH] cmake: set the libzip version
+
+Use a fixed version as it cannot be detected here.
+---
+ src/io/CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/io/CMakeLists.txt b/src/io/CMakeLists.txt
 index 4c03473..55202f9 100644
 --- a/src/io/CMakeLists.txt

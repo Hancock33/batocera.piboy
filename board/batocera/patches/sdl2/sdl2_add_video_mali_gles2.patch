@@ -1,3 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 3 Jan 2022 21:59:45 +0000
+Subject: [PATCH] video: add a Mali GLES2 driver option
+
+Add the --enable-video-mali configure option and the matching video
+driver entry.
+---
+ configure                             |    5 +++++
+ configure.ac                          |   13 ++++++++++++-
+ include/SDL_config.h.in               |    1 +
+ src/video/SDL_egl.c                   |   18 ++++++++++++++++++
+ src/video/kmsdrm/SDL_kmsdrmopengles.c |    2 +-
+ 5 files changed, 37 insertions(+), 2 deletions(-)
+
 diff --git a/configure b/configure
 index 01888dd6f..0246e2e59 100755
 --- a/configure

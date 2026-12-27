@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Steve Hay <me@stevenhay.com>
+Date: Sun, 12 Mar 2023 04:31:41 +0100
+Subject: [PATCH] DRMUtils: select the connector from /var/run/drmConn
+
+Use the display connector chosen by Batocera instead of the first one
+that is connected.
+---
+ xbmc/windowing/gbm/drm/DRMUtils.cpp |   33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
 diff --git a/xbmc/windowing/gbm/drm/DRMUtils.cpp b/xbmc/windowing/gbm/drm/DRMUtils.cpp
 index 796410af3b..09fd8e6e19 100644
 --- a/xbmc/windowing/gbm/drm/DRMUtils.cpp

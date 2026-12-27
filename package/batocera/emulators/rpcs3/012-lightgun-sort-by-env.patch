@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 5 Dec 2026 16:17:36 +0100
+Subject: [PATCH] evdev_gun: order the light guns with LIGHTGUN variables
+
+Let LIGHTGUN1, LIGHTGUN2 and so on name the device to use for each
+player.
+---
+ rpcs3/Emu/Io/evdev_gun_handler.cpp |   44 ++++++++++++++++++++++++++++++++++++
+ rpcs3/Emu/Io/evdev_gun_handler.h   |    4 +++
+ 2 files changed, 48 insertions(+)
+
 diff --git a/rpcs3/Emu/Io/evdev_gun_handler.cpp b/rpcs3/Emu/Io/evdev_gun_handler.cpp
 index c6b8aa5a6..54f464191 100644
 --- a/rpcs3/Emu/Io/evdev_gun_handler.cpp

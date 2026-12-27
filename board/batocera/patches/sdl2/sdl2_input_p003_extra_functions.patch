@@ -1,3 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis-lamarre@gmail.com>
+Date: Sat, 28 Nov 2015 13:50:20 +0100
+Subject: [PATCH] joystick: add functions to read the device path and event codes
+
+Export the evdev path and the button, axis and hat event codes of a
+joystick, as used by EmulationStation and the launcher.
+---
+ include/SDL_joystick.h                 |    5 +++
+ src/dynapi/SDL_dynapi_overrides.h      |    6 +++
+ src/dynapi/SDL_dynapi_procs.h          |    6 +++
+ src/joystick/SDL_joystick.c            |   21 +++++++++++
+ src/joystick/SDL_sysjoystick.h         |    5 +++
+ src/joystick/linux/SDL_sysjoystick.c   |   60 ++++++++++++++++++++++++++++++++
+ src/joystick/linux/SDL_sysjoystick_c.h |    1 +
+ 7 files changed, 104 insertions(+)
+
 diff --git a/include/SDL_joystick.h b/include/SDL_joystick.h
 index 1d4843fcb..5bf5ee5dc 100644
 --- a/include/SDL_joystick.h

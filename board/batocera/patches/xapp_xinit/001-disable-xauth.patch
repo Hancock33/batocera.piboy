@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Tue, 31 Mar 2020 20:46:30 +0000
+Subject: [PATCH] startx: disable xauth
+
+Set enable_xauth to 0 as the X server is only used locally.
+---
+ startx.in |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/startx.in b/startx.in
 index 9b224af..c8cd327 100644
 --- a/startx.in

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 5 Nov 2022 15:49:27 +0000
+Subject: [PATCH] evdev: support light guns
+
+Correct the aspect ratio of the gun position and keep the full names of
+the event codes.
+---
+ .../ControllerInterface/evdev/evdev.cpp            |   70 +++++++-------------
+ 1 file changed, 26 insertions(+), 44 deletions(-)
+
 diff --git a/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp b/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp
 index 51cfafe..c4513c6 100644
 --- a/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp

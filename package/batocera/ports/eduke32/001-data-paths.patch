@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jonathan Pettinger <jonathanpettinger@protonmail.com>
+Date: Wed, 6 Jul 2022 00:25:56 -0700
+Subject: [PATCH] Use the Batocera folders
+
+Change the save, configuration and log paths.
+---
+ source/build/src/vfs.cpp            |    2 +-
+ source/duke3d/src/common.cpp        |   10 +---------
+ source/duke3d/src/game.cpp          |    4 ++--
+ source/duke3d/src/startgtk.game.cpp |    2 +-
+ source/sw/src/game.cpp              |    2 +-
+ 5 files changed, 6 insertions(+), 14 deletions(-)
+
 diff --git a/source/build/src/vfs.cpp b/source/build/src/vfs.cpp
 index a6b36170f..f868f57fa 100644
 --- a/source/build/src/vfs.cpp

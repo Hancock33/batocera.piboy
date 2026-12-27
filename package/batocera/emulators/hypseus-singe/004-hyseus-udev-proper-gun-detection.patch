@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 25 May 2024 20:06:14 +0000
+Subject: [PATCH] input: detect light guns with udev
+
+Find the guns and read them through evdev, so that each one is handled
+separately.
+---
+ src/CMakeLists.txt               |    3 -
+ src/cmake/modules/FindUdev.cmake |   15 +++
+ src/manymouse/linux_evdev.c      |  174 ++++++++++++++++++++++++++++++++------
+ 3 files changed, 165 insertions(+), 27 deletions(-)
+ create mode 100644 src/cmake/modules/FindUdev.cmake
+
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 index 9e0abb9..09ba481 100644
 --- a/src/CMakeLists.txt

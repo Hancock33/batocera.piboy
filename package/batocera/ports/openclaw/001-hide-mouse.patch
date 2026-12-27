@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 27 Dec 2021 23:13:54 +0000
+Subject: [PATCH] BaseGameApp: hide the mouse cursor
+
+It is not needed during the game.
+---
+ OpenClaw/Engine/GameApp/BaseGameApp.cpp |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/OpenClaw/Engine/GameApp/BaseGameApp.cpp b/OpenClaw/Engine/GameApp/BaseGameApp.cpp
 index f8c118c..ef299d4 100644
 --- a/OpenClaw/Engine/GameApp/BaseGameApp.cpp

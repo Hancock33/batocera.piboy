@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 6 Mar 2022 17:28:50 +0000
+Subject: [PATCH] Makefile: add ARM64 and disable OpenGL
+
+Set the options for the boards supported by Batocera.
+---
+ desmume/src/frontend/libretro/Makefile.libretro |   19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
 diff --git a/desmume/src/frontend/libretro/Makefile.libretro b/desmume/src/frontend/libretro/Makefile.libretro
 index d082895c..d16db375 100644
 --- a/desmume/src/frontend/libretro/Makefile.libretro

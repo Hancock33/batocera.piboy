@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 20 Nov 2020 18:55:34 +0000
+Subject: [PATCH] config: name the configuration files after the event node
+
+Two controllers with the same name can then have different settings.
+---
+ evmapy/config.py |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/evmapy/config.py b/evmapy/config.py
 index 2f7197a..3300764 100644
 --- a/evmapy/config.py

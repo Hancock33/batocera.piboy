@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 17 Apr 2023 23:10:09 +0100
+Subject: [PATCH] settings: use the Batocera folders
+
+Change the default BIOS, save, cache and other data folders.
+---
+ src/core/settings.cpp |   49 ++++++++++++++++++++++++-------------------------
+ 1 file changed, 24 insertions(+), 25 deletions(-)
+
 diff --git a/src/core/settings.cpp b/src/core/settings.cpp
 index 1835822..f1853b2 100644
 --- a/src/core/settings.cpp

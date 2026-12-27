@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Tue, 20 Apr 2021 21:12:31 +0000
+Subject: [PATCH] MainWindow: hide the interface at launch
+
+Hide the menu bar, tool bar and game list while a game is started.
+---
+ Source/Core/DolphinQt/MainWindow.cpp |    5 +++++
+ 1 file changed, 5 insertions(+)
+
 diff --git a/Source/Core/DolphinQt/MainWindow.cpp b/Source/Core/DolphinQt/MainWindow.cpp
 index 64a166efba..5f8a64bf55 100644
 --- a/Source/Core/DolphinQt/MainWindow.cpp

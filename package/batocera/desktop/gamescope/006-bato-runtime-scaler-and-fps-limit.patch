@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 25 Nov 2026 18:37:06 +1000
+Subject: [PATCH] steamcompmgr: change the scaler and frame rate limit at run time
+
+Add console commands such as scaling_scaler.
+---
+ src/steamcompmgr.cpp |   52 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 1 deletion(-)
+
 --- a/src/steamcompmgr.cpp
 +++ b/src/steamcompmgr.cpp
 @@ -1210,6 +1210,38 @@ static gamescope::ConCommand cc_scaling_sharpness( "scaling_sharpness", "Set the

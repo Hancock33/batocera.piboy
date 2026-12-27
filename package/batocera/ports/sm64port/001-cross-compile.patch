@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 22 Oct 2022 10:44:07 +0100
+Subject: [PATCH] Makefile: fix cross-compilation
+
+Use pkg-config for SDL2 and do not force the target architecture.
+---
+ Makefile |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
 diff --git a/Makefile b/Makefile
 index 9012456..1cad153 100644
 --- a/Makefile

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 19 May 2017 23:56:56 +0200
+Subject: [PATCH] usbmount: handle SD cards
+
+Add udev rules for mmcblk block devices.
+---
+ usbmount.rules |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/usbmount.rules b/usbmount.rules
 index 81d657b..ba49970 100644
 --- a/usbmount.rules

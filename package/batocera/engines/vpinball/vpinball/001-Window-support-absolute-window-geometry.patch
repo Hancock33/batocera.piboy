@@ -1,4 +1,7 @@
-Window: support absolute window geometry
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 21 Nov 2026 20:23:55 +0000
+Subject: [PATCH] Window: support absolute window geometry
 
 Batocera's configgen sets <Window>Display to "absolute" and gives WndX,
 WndY, Width and Height in desktop pixel coordinates, so that the
@@ -8,6 +11,9 @@ outputs (see batocera_launch/emulators/vpinball/windowing.py).
 For such a window, use the primary display and apply the configured
 geometry as is, instead of constraining it to and centering it on the
 selected display.
+---
+ src/renderer/Window.cpp |   17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
 --- a/src/renderer/Window.cpp
 +++ b/src/renderer/Window.cpp

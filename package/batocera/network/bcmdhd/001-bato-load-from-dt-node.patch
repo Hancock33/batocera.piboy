@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 19 Nov 2026 10:27:24 +1000
+Subject: [PATCH] bcmdhd: load from the device tree node
+
 Autoload from the android,bcmdhd_wlan DT node instead of the SDIO id table,
 which also matches every Broadcom and class 0 SDIO card on shared images.
+---
+ src/bcmsdh_sdmmc_linux.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 --- a/src/bcmsdh_sdmmc_linux.c
 +++ b/src/bcmsdh_sdmmc_linux.c

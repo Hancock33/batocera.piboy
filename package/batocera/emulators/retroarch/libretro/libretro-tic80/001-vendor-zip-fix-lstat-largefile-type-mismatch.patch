@@ -1,4 +1,7 @@
-vendor/zip: use the largefile-aware stat in zip_mkpath()
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 13 Sep 2026 20:41:40 +1000
+Subject: [PATCH] vendor/zip: use the largefile-aware stat in zip_mkpath()
 
 zip_mkpath() declares st as struct MZ_FILE_STAT_STRUCT, which is
 struct stat64 under -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 (always
@@ -9,6 +12,10 @@ Use MZ_FILE_STAT(), as the stat() call at the top of the same function
 already does.
 
 Submodule vendor/zip contains modified content
+---
+ vendor/zip/src/zip.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/vendor/zip/src/zip.c b/vendor/zip/src/zip.c
 index e4d228a..7b83c99 100644
 --- a/vendor/zip/src/zip.c

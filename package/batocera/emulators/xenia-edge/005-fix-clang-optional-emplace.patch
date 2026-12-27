@@ -1,3 +1,6 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 07:22:24 +0000
 Subject: [PATCH] Fix optional emplace() of nested structs with clang
 
 Status and Hosting are nested in Frpg2Server and have default member
@@ -6,7 +9,7 @@ constructible before Frpg2Server is complete and remembers that they
 are not, so emplace() without arguments finds no match. Pass a value
 instead, which only needs the move constructor.
 ---
- src/xenia/net/title_servers/frpg2_server.cc | 4 ++--
+ src/xenia/net/title_servers/frpg2_server.cc |    4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/xenia/net/title_servers/frpg2_server.cc b/src/xenia/net/title_servers/frpg2_server.cc

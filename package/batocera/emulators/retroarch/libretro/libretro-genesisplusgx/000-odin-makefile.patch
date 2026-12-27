@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 17 Jun 2022 06:00:07 +0700
+Subject: [PATCH] Makefile: add the SDM845
+
+Set the compiler options for the AYN Odin and similar devices.
+---
+ Makefile.libretro |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
 --- a/Makefile.libretro
 +++ b/Makefile.libretro
 @@ -77,6 +77,13 @@

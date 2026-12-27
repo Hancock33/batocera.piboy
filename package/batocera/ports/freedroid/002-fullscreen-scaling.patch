@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 11:32:43 +0000
+Subject: [PATCH] Scale the picture in full screen
+
+Draw into a fixed size surface which is scaled to the window, and
+convert the mouse position to match.
+---
+ src/input.c      |    3 +
+ src/sdl_compat.c |  120 +++++++++++++++++++++++++++++++++++++++++++++++-------
+ src/sdl_compat.h |    7 +++
+ src/ship.c       |    4 +-
+ 4 files changed, 117 insertions(+), 17 deletions(-)
+
 diff --git a/src/input.c b/src/input.c
 index 9588d29..0292d66 100644
 --- a/src/input.c

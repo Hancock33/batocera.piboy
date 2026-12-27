@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 17:57:09 +0000
+Subject: [PATCH] libretro: add CPU culling and multiply-add options
+
+Expose two settings which trade accuracy for speed.
+---
+ Source/Core/DolphinLibretro/Boot.cpp           |    4 +++
+ Source/Core/DolphinLibretro/Common/Options.cpp |   28 ++++++++++++++++++++++++
+ Source/Core/DolphinLibretro/Common/Options.h   |    2 ++
+ Source/Core/DolphinLibretro/Main.cpp           |    3 +++
+ 4 files changed, 37 insertions(+)
+
 diff --git a/Source/Core/DolphinLibretro/Boot.cpp b/Source/Core/DolphinLibretro/Boot.cpp
 index 1940d4a..ef8bdf5 100644
 --- a/Source/Core/DolphinLibretro/Boot.cpp

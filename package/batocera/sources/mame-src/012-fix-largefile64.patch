@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 13 Jun 2026 13:04:34 +1000
+Subject: [PATCH] lfs: do not define _LARGEFILE64_SOURCE twice
+
+Check whether it is already set.
+---
+ 3rdparty/luafilesystem/src/lfs.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/3rdparty/luafilesystem/src/lfs.c b/3rdparty/luafilesystem/src/lfs.c
 index 1b4ef09bfea..8ff32eac9e8 100644
 --- a/3rdparty/luafilesystem/src/lfs.c

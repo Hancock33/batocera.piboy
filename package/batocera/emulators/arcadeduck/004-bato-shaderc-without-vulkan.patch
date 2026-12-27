@@ -1,6 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 25 Dec 2026 08:01:19 +1000
+Subject: [PATCH] cmake: find shaderc without Vulkan
+
 The OpenGL renderer also compiles its shaders through shaderc and
 SPIRV-Cross, so detect them, and the stock shaderc API, when only
 OpenGL is enabled.
+---
+ CMakeModules/ArcadeDuckDependencies.cmake |    2 +-
+ src/util/CMakeLists.txt                   |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 --- a/CMakeModules/ArcadeDuckDependencies.cmake
 +++ b/CMakeModules/ArcadeDuckDependencies.cmake

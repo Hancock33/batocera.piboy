@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 4 Oct 2026 14:46:51 +1000
+Subject: [PATCH] id_in: allow the quick exit key everywhere
+
+Check it for every key press and not only during a game.
+---
+ src/bstone/src/id_in.cpp |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
 diff --git a/src/bstone/src/id_in.cpp b/src/bstone/src/id_in.cpp
 --- a/src/bstone/src/id_in.cpp
 +++ b/src/bstone/src/id_in.cpp

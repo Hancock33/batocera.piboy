@@ -1,3 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 5 Apr 2026 00:00:57 +0100
+Subject: [PATCH] VideoCommon: allow a half native internal resolution
+
+Store the EFB scale in half steps so that games can be rendered at 240p
+on slower boards.
+---
+ Source/Core/VideoCommon/FramebufferManager.cpp |   28 +++++++++++++++---------
+ Source/Core/VideoCommon/FramebufferManager.h   |    6 +++--
+ Source/Core/VideoCommon/Present.cpp            |    4 ++-
+ Source/Core/VideoCommon/TextureCacheBase.cpp   |    8 +++----
+ Source/Core/VideoCommon/VideoConfig.cpp        |    4 ++-
+ 5 files changed, 30 insertions(+), 20 deletions(-)
+
 diff --git a/Source/Core/VideoCommon/FramebufferManager.cpp b/Source/Core/VideoCommon/FramebufferManager.cpp
 index 6277598..9cf5c1d 100644
 --- a/Source/Core/VideoCommon/FramebufferManager.cpp

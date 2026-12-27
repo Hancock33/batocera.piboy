@@ -1,5 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Add gamepad support
+
 Control the game and its menus with an Xbox style pad, whatever its raw button
 numbers are.
+---
+ Engine.cpp   |   81 +++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ Engine.h     |    5 ++++
+ UTIL_SDL.cpp |   14 ++++++++++
+ 3 files changed, 96 insertions(+), 4 deletions(-)
 
 diff --git a/Engine.cpp b/Engine.cpp
 index 2d3c54b..a912fab 100755

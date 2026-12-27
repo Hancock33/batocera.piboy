@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 23 Dec 2026 12:00:47 +0000
+Subject: [PATCH] Write the logs to /userdata/system/logs
+
+Use the Batocera log folder.
+---
+ source/blood/src/blood.cpp     |    2 +-
+ source/exhumed/src/exhumed.cpp |    2 +-
+ source/rr/src/game.cpp         |    2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/source/blood/src/blood.cpp b/source/blood/src/blood.cpp
 --- a/source/blood/src/blood.cpp
 +++ b/source/blood/src/blood.cpp

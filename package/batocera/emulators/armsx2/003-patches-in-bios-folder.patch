@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 7 Sep 2026 15:59:56 -0700
+Subject: [PATCH] Patch: load the patches archive from the BIOS folder
+
+This lets the archive be updated without changing the system image.
+---
+ pcsx2/Patch.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/pcsx2/Patch.cpp b/pcsx2/Patch.cpp
 --- a/pcsx2/Patch.cpp
 +++ b/pcsx2/Patch.cpp

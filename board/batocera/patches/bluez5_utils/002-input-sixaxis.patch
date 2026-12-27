@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Melvis <32555798+melviserpa@users.noreply.github.com>
+Date: Fri, 6 Feb 2026 09:28:21 -0300
+Subject: [PATCH] sixaxis: add the GUO HUA PS3 GamePad
+
+Support cable pairing with this PS3 controller clone.
+---
+ profiles/input/sixaxis.h |    0 
+ profiles/input/sixaxis.h |    8 ++++++++
+ 2 files changed, 8 insertions(+)
+
 diff --git a/profiles/input/sixaxis.h b/profiles/input/sixaxis.h
 index 44e43b483..a069a13d6 100644
 # credits to GramThanos, https://github.com/bluez/bluez/pull/617/files

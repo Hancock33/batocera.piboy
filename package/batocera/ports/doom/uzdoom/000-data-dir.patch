@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 14 Sep 2026 12:00:23 +0100
+Subject: [PATCH] Use the Batocera folders
+
+Change the data, configuration, save and log paths.
+---
+ bin/windows/vpx/src/backtrace.c                   |    2 -
+ src/common/platform/posix/sdl/i_main.cpp          |   18 --------
+ src/common/platform/posix/unix/i_specialpaths.cpp |   50 +++------------------
+ src/gameconfigfile.cpp                            |    2 -
+ 4 files changed, 10 insertions(+), 62 deletions(-)
+
 diff --git a/bin/windows/vpx/src/backtrace.c b/bin/windows/vpx/src/backtrace.c
 --- a/bin/windows/vpx/src/backtrace.c
 +++ b/bin/windows/vpx/src/backtrace.c

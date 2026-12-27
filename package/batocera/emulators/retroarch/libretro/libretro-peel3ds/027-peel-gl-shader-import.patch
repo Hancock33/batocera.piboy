@@ -1,9 +1,15 @@
-Peel-3DS v0.3.0: gl-shader-import
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-shader-import
 
 Prioritize completed GL binaries by demand while keeping the existing import interval.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/23-gl-shader-import.patch
 GPL-3.0-or-later, as the core.
+---
+ .../renderer_opengl/gl_shader_manager.cpp          |   34 ++++++++++++++++++--
+ 1 file changed, 31 insertions(+), 3 deletions(-)
 
 diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
 index 6a7b9d9..7038578 100644

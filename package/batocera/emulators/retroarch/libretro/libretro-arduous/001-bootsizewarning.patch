@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Tue, 27 Dec 2022 20:31:51 +0000
+Subject: [PATCH] arduous: initialise the boot variables
+
+Fix a compiler warning about values which may not be set.
+---
+ src/arduous/arduous.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/src/arduous/arduous.cpp b/src/arduous/arduous.cpp
 index 607adfa..7c36ff4 100644
 --- a/src/arduous/arduous.cpp

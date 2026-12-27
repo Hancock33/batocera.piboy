@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 29 Jul 2019 12:47:01 +0000
+Subject: [PATCH] libusb: build position independent code
+
+Needed to link it into the program.
+---
+ 3rdparty/libusb/libusb.cmake |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/3rdparty/libusb/libusb.cmake b/3rdparty/libusb/libusb.cmake
 index 6de23c352..0fbe523d1 100644
 --- a/3rdparty/libusb/libusb.cmake

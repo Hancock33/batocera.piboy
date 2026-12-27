@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 6 Dec 2026 07:05:53 +0000
+Subject: [PATCH] jfbuild: fix a race when building bin2c
+
 Under make -j, "make -C jfbuild bin2c" and "make -C jfbuild libengine.a" can
 run at the same time and race on bin2c, leaving a truncated shader source.
+---
+ Makefile |    2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/Makefile b/Makefile
 index 6a14df3..8653c3c 100644

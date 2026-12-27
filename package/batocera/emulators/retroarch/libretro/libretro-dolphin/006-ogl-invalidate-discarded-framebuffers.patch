@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 17:57:09 +0000
+Subject: [PATCH] OGL: invalidate discarded frame buffers
+
+Tell the driver when the old contents are not needed, which saves
+bandwidth on tile-based GPUs.
+---
+ .../Core/Common/GL/GLExtensions/GLExtensions.cpp   |    2 +-
+ Source/Core/VideoBackends/OGL/OGLGfx.cpp           |   23 +++++++++++++++++++-
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
 diff --git a/Source/Core/Common/GL/GLExtensions/GLExtensions.cpp b/Source/Core/Common/GL/GLExtensions/GLExtensions.cpp
 index f1453bc..a01f73c 100644
 --- a/Source/Core/Common/GL/GLExtensions/GLExtensions.cpp

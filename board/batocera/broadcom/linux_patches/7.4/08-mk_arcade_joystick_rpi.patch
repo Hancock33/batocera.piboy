@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 3 Apr 2026 08:21:40 +0100
+Subject: [PATCH] input: joystick: add the mk_arcade_joystick_rpi driver
+
+Add the driver for arcade joysticks and buttons wired directly to the
+Raspberry Pi GPIO pins.
+---
+ drivers/gpio/Kconfig                  |    8 
+ drivers/gpio/Makefile                 |    4 
+ drivers/gpio/mk_arcade_joystick_rpi.c |  710 +++++++++++++++++++++++++++++++++
+ 3 files changed, 721 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/gpio/mk_arcade_joystick_rpi.c
+
 diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
 index 5eb685bcb5e3..6fd60083ba4a 100644
 --- a/drivers/gpio/Kconfig

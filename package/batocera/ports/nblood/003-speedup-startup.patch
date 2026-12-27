@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 30 Oct 2022 12:56:53 +0000
+Subject: [PATCH] tilepacker: build the heap as the tiles are added
+
+Shorten the loading time.
+---
+ source/build/src/tilepacker.cpp |   14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
+
 diff --git a/source/build/src/tilepacker.cpp b/source/build/src/tilepacker.cpp
 index daf0b07dd..09adce4f8 100644
 --- a/source/build/src/tilepacker.cpp

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 5 Oct 2025 00:21:31 +0100
+Subject: [PATCH] overlay_params: change the default hotkeys
+
+Avoid clashes with the keys used by Batocera and the emulators.
+---
+ src/overlay_params.cpp |   18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
 diff --git a/src/overlay_params.cpp b/src/overlay_params.cpp
 index c0cd5f8..554862a 100644
 --- a/src/overlay_params.cpp

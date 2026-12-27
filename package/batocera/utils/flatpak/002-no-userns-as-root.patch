@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 18 Sep 2026 21:00:02 +1000
+Subject: [PATCH] run: do not create a user namespace as root
+
+It only maps user 0, so programs could no longer change to another user.
+---
+ common/flatpak-run.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
 --- a/common/flatpak-run.c
 +++ b/common/flatpak-run.c
 @@ -2388,8 +2388,11 @@ flatpak_run_setup_base_argv (FlatpakBwrap   *bwrap,

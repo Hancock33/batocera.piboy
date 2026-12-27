@@ -1,4 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 21 Nov 2026 10:01:12 +1000
+Subject: [PATCH] cmake: do not build the YaPB bots
+
 Drop the YaPB bots, ReGameDLL's own bots are used instead.
+---
+ CMakeLists.txt |   32 ++------------------------------
+ 1 file changed, 2 insertions(+), 30 deletions(-)
 
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt

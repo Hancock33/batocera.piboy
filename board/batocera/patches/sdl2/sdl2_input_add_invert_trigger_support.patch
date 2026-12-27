@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alexandre Derumier <aderumier@gmail.com>
+Date: Sat, 15 Feb 2025 09:23:55 +0100
+Subject: [PATCH] gamecontroller: support inverted triggers
+
+Swap the axis limits of a trigger when its mapping uses the '~' prefix.
+---
+ src/joystick/SDL_gamecontroller.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
 diff --git a/src/joystick/SDL_gamecontroller.c b/src/joystick/SDL_gamecontroller.c
 index efaea373d..021d0afc4 100644
 --- a/src/joystick/SDL_gamecontroller.c

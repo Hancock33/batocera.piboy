@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 13 Feb 2022 12:09:40 +0000
+Subject: [PATCH] Makefile: add the Raspberry Pi 4
+
+Set the compiler options for the Cortex-A72.
+---
+ yabause/src/libretro/Makefile |   12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
 diff --git a/yabause/src/libretro/Makefile b/yabause/src/libretro/Makefile
 index 5e33d7f92..d2092d3f4 100644
 --- a/yabause/src/libretro/Makefile

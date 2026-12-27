@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 21:23:11 +0000
+Subject: [PATCH] pin: use gpiozero instead of RPi.GPIO
+
+RPi.GPIO does not support the Raspberry Pi 5.
+---
+ pm_auto/libs/pin.py |   72 +++++++++++++--------------------------------------
+ 1 file changed, 18 insertions(+), 54 deletions(-)
+
 diff --git a/pm_auto/libs/pin.py b/pm_auto/libs/pin.py
 index 2c3c6e7..4c131c6 100644
 --- a/pm_auto/libs/pin.py

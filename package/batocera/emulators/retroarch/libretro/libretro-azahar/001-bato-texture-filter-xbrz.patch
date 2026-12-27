@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 13 Oct 2026 08:40:34 +1000
+Subject: [PATCH] core_settings: fix the xBRZ filter name
+
+Match the name used in the core options.
+---
+ src/citra_libretro/core_settings.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/citra_libretro/core_settings.cpp b/src/citra_libretro/core_settings.cpp
 index b001d716d..16d77fb30 100644
 --- a/src/citra_libretro/core_settings.cpp

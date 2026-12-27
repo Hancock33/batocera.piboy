@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 31 Jan 2024 20:22:42 +0000
+Subject: [PATCH] wired: leave Thrustmaster devices to xpad
+
+Remove the vendor ID so that the xpad driver handles them.
+---
+ transport/wired.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/transport/wired.c b/transport/wired.c
 index 9c572a6..ad701b0 100644
 --- a/transport/wired.c

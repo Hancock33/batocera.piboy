@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis-lamarre@gmail.com>
+Date: Wed, 4 Nov 2015 18:33:09 +0100
+Subject: [PATCH] joystick: number the buttons in key code order
+
+Scan the keys from 0 upwards, as the RetroArch udev driver does, so that
+button numbers match.
+---
+ src/joystick/linux/SDL_sysjoystick.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/joystick/linux/SDL_sysjoystick.c b/src/joystick/linux/SDL_sysjoystick.c
 index 1f0e441f7..2a0d13d93 100644
 --- a/src/joystick/linux/SDL_sysjoystick.c

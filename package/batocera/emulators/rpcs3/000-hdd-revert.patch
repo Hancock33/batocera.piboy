@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 14 Sep 2026 17:02:28 +0100
+Subject: [PATCH] System: go back to the previous HDD game handling
+
+Undo upstream changes to the detection of the game folder.
+---
+ rpcs3/Emu/System.cpp |   36 ++++++++++++------------------------
+ 1 file changed, 12 insertions(+), 24 deletions(-)
+
 diff --git a/rpcs3/Emu/System.cpp b/rpcs3/Emu/System.cpp
 index 4deb093ee..92a0a0ba7 100644
 --- a/rpcs3/Emu/System.cpp

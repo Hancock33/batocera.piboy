@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 22 Sep 2022 19:13:58 +0000
+Subject: [PATCH] Common: do not set an rpath
+
+Use the standard library paths.
+---
+ Common.mak |    3 ---
+ 1 file changed, 3 deletions(-)
+
 diff --git a/Common.mak b/Common.mak
 index 38fd460bb..9159ab657 100644
 --- a/Common.mak

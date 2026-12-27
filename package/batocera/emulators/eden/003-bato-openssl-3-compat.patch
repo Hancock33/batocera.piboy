@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 5 Dec 2026 19:53:24 +0000
+Subject: [PATCH] ssl: support OpenSSL 3
+
 SSL_set1_dnsname() and SSL_set1_ipaddr() are new in OpenSSL 4.0; fall back
 to SSL_set1_host() on older versions, as before eden commit 7a14df1abc.
+---
+ src/core/hle/service/ssl/ssl_backend_openssl.cpp |    5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/src/core/hle/service/ssl/ssl_backend_openssl.cpp b/src/core/hle/service/ssl/ssl_backend_openssl.cpp
 index 5717239..a74e057 100644

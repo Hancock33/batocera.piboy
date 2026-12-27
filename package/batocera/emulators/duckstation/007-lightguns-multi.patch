@@ -1,3 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 23 Dec 2026 09:59:14 +0000
+Subject: [PATCH] Support several light guns on Linux
+
+Read each gun as a raw input device through evdev, and ignore the clicks
+which it also sends to the system pointer.
+---
+ src/duckstation-qt/qthost.cpp       |    6 +
+ src/util/CMakeLists.txt             |    2 
+ src/util/input_manager.cpp          |   30 +++
+ src/util/input_manager.h            |    2 
+ src/util/input_source.h             |    2 
+ src/util/linux_gun_input_source.cpp |  331 +++++++++++++++++++++++++++++++++++
+ src/util/linux_gun_input_source.h   |   67 +++++++
+ 7 files changed, 435 insertions(+), 5 deletions(-)
+ create mode 100644 src/util/linux_gun_input_source.cpp
+ create mode 100644 src/util/linux_gun_input_source.h
+
 diff --git a/src/duckstation-qt/qthost.cpp b/src/duckstation-qt/qthost.cpp
 index 0bb328d..81ac1c8 100644
 --- a/src/duckstation-qt/qthost.cpp

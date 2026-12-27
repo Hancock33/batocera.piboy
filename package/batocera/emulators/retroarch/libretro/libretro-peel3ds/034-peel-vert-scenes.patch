@@ -1,7 +1,16 @@
-Peel-3DS v0.3.0: vert-scenes
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: vert-scenes
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/vert-scenes.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/peel_vert.h                       |   92 ++++++++++++++++++++--
+ src/video_core/pica/pica_core.cpp                |   10 +-
+ src/video_core/pica/pica_core.h                  |    6 +
+ src/video_core/renderer_opengl/gl_rasterizer.cpp |   13 +++
+ 4 files changed, 105 insertions(+), 16 deletions(-)
 
 diff --git a/src/video_core/peel_vert.h b/src/video_core/peel_vert.h
 index 6e7832f..6ee8367 100644

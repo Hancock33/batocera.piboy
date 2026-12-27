@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 10:28:02 +0000
+Subject: [PATCH] linux_evdev: order the light guns with LIGHTGUN variables
+
+Let LIGHTGUN1, LIGHTGUN2 and so on name the device to use for each
+player.
+---
+ src/manymouse/linux_evdev.c |   53 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 50 insertions(+), 3 deletions(-)
+
 diff --git a/src/manymouse/linux_evdev.c b/src/manymouse/linux_evdev.c
 --- a/src/manymouse/linux_evdev.c
 +++ b/src/manymouse/linux_evdev.c

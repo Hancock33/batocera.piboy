@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain Tisserand <romain.tisserand@gmail.com>
+Date: Fri, 4 Aug 2023 19:22:31 +0200
+Subject: [PATCH] toolchain: do not use precompiled headers on Linux
+
+Add the NoPCH flag.
+---
+ scripts/toolchain.lua |    5 +++++
+ 1 file changed, 5 insertions(+)
+
 diff --git a/scripts/toolchain.lua b/scripts/toolchain.lua
 index bb5e32b9a33..66e6a6665ae 100644
 --- a/scripts/toolchain.lua

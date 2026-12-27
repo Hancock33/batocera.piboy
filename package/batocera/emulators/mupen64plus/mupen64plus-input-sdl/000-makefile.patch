@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 7 Dec 2015 14:35:42 +0100
+Subject: [PATCH] Makefile: do not install InputAutoCfg.ini
+
+Batocera provides its own controller configuration.
+---
+ projects/unix/Makefile |    2 --
+ 1 file changed, 2 deletions(-)
+
 diff --git a/projects/unix/Makefile b/projects/unix/Makefile
 index 916e1f4..ac5a1b0 100644
 --- a/projects/unix/Makefile

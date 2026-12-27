@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 7 Mar 2021 10:11:21 +0000
+Subject: [PATCH] xemu-settings: store the EEPROM in the saves folder
+
+Use /userdata/saves/xbox/xemu_eeprom.bin.
+---
+ ui/xemu-settings.cc |    3 +++
+ 1 file changed, 3 insertions(+)
+
 diff --git a/ui/xemu-settings.cc b/ui/xemu-settings.cc
 index 5f9148af8a..ecccbd1822 100644
 --- a/ui/xemu-settings.cc

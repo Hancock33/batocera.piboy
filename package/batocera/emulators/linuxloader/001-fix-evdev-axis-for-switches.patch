@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 29 Aug 2026 07:55:10 +1000
+Subject: [PATCH] evdevInput: fix the axis and switch detection
+
+Use ABS_MAX for the axes and stop when the maximum number of inputs is
+reached.
+---
+ src/loader/input/evdevInput.c |   73 ++++++++++++++++++++++++++++-------------
+ src/loader/input/evdevInput.h |    4 +-
+ 2 files changed, 51 insertions(+), 26 deletions(-)
+
 diff --git a/src/loader/input/evdevInput.c b/src/loader/input/evdevInput.c
 index ed0807d..2e3e1ba 100644
 --- a/src/loader/input/evdevInput.c

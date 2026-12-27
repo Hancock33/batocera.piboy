@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 23:50:27 +1000
+Subject: [PATCH] Fix the build with newer compilers and OpenSSL
+
+Avoid redefining unreachable() and fix the image signing code of the
+host tools.
+---
+ include/linux/compiler-gcc.h |    2 ++
+ include/u-boot/rsa.h         |    2 +-
+ lib/rsa/rsa-sign.c           |    2 +-
+ tools/Makefile               |   15 +++++++++------
+ 4 files changed, 13 insertions(+), 8 deletions(-)
+
 --- a/include/linux/compiler-gcc.h
 +++ b/include/linux/compiler-gcc.h
 @@ -196,7 +196,9 @@

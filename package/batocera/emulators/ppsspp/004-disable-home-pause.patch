@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mikhailzrick <90733003+Mikhailzrick@users.noreply.github.com>
+Date: Fri, 31 Jul 2026 09:21:23 -0500
+Subject: [PATCH] SDLJoystick: do not open the pause menu with the home button
+
+Batocera uses this button for its hotkeys.
+---
+ SDL/SDLJoystick.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/SDL/SDLJoystick.cpp b/SDL/SDLJoystick.cpp
 index 1dee449566..b7f5dd63e1 100644
 --- a/SDL/SDLJoystick.cpp

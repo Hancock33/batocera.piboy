@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix the build with Linux 7.1
+
+Use the wireless device argument in the station and key functions.
+---
+ src/wl/sys/wl_cfg80211_hybrid.c |   56 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 50 insertions(+), 6 deletions(-)
+
 diff -Nurp a/src/wl/sys/wl_cfg80211_hybrid.c b/src/wl/sys/wl_cfg80211_hybrid.c
 --- a/src/wl/sys/wl_cfg80211_hybrid.c	2026-06-28 02:32:50.984336486 +0000
 +++ b/src/wl/sys/wl_cfg80211_hybrid.c	2026-06-28 02:51:21.830686876 +0000

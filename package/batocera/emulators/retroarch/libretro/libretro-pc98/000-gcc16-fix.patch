@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 2 May 2026 09:46:47 +0100
+Subject: [PATCH] Makefile: fix the build with GCC 16
+
+Build without the video filters (SUPPORT_VIDEOFILTER).
+---
+ sdl/Makefile.common |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/sdl/Makefile.common b/sdl/Makefile.common
 index d667b73..3a4eb05 100644
 --- a/sdl/Makefile.common

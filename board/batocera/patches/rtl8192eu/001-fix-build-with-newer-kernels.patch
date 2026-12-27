@@ -1,4 +1,7 @@
-Fix build with newer kernels
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 21 Dec 2026 14:02:31 +0000
+Subject: [PATCH] Fix build with newer kernels
 
 - ndo_do_ioctl was removed: use ndo_siocdevprivate (>= 5.15)
 - cfg80211 add/get/del_key now take enum nl80211_key_type instead of
@@ -6,6 +9,10 @@ Fix build with newer kernels
 
 Signed-off-by: Hancock33
 ---
+ os_dep/linux/ioctl_cfg80211.c |   21 +++++++++++++++++++++
+ os_dep/linux/os_intfs.c       |   21 +++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+
 diff -ruN a/os_dep/linux/ioctl_cfg80211.c b/os_dep/linux/ioctl_cfg80211.c
 --- a/os_dep/linux/ioctl_cfg80211.c	2026-12-21 13:59:14.281905300 +0000
 +++ b/os_dep/linux/ioctl_cfg80211.c	2026-12-21 13:59:14.642643600 +0000

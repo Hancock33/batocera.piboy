@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 13 Jan 2021 21:02:00 +0000
+Subject: [PATCH] cmake: do not treat warnings as errors
+
+Replace -Werror with -Wno-error.
+---
+ cmake/AddCompilationFlags.cmake |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/cmake/AddCompilationFlags.cmake b/cmake/AddCompilationFlags.cmake
 index 5afd80c..0852cf8 100644
 --- a/cmake/AddCompilationFlags.cmake

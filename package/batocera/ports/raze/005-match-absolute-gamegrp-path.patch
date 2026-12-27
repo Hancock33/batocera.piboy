@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:58 +0000
+Subject: [PATCH] gamecontrol: match absolute paths to the game file
+
+Do not add a second slash, which would never match.
+---
+ source/core/gamecontrol.cpp |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/source/core/gamecontrol.cpp b/source/core/gamecontrol.cpp
 --- a/source/core/gamecontrol.cpp
 +++ b/source/core/gamecontrol.cpp

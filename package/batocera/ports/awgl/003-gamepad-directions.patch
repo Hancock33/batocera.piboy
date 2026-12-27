@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 12:04:10 +0000
+Subject: [PATCH] Combine the D-pad and both sticks
+
 Combine the D-pad and both sticks. A resting stick cleared the direction held
 on the D-pad or on the other stick.
+---
+ systemstub_sdl.cpp |   82 ++++++++++++++++++++--------------------------------
+ 1 file changed, 31 insertions(+), 51 deletions(-)
 
 diff --git a/systemstub_sdl.cpp b/systemstub_sdl.cpp
 index 5b19532..09c77b5 100644

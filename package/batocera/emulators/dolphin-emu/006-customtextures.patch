@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 9 Nov 2022 19:33:47 +0000
+Subject: [PATCH] Allow the custom textures folder to be configured
+
+Add the CustomTexturesPath setting.
+---
+ Source/Core/Core/Config/MainSettings.cpp |    1 +
+ Source/Core/Core/Config/MainSettings.h   |    1 +
+ Source/Core/UICommon/UICommon.cpp        |    7 +++++++
+ 3 files changed, 9 insertions(+)
+
 diff --git a/Source/Core/Core/Config/MainSettings.cpp b/Source/Core/Core/Config/MainSettings.cpp
 index b25f614..279dbe1 100644
 --- a/Source/Core/Core/Config/MainSettings.cpp

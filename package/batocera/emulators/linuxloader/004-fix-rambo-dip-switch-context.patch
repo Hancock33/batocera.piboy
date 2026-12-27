@@ -1,10 +1,16 @@
-Fix the dip switch context address of Rambo
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Thu, 29 Oct 2026 08:20:16 -0400
+Subject: [PATCH] Fix the dip switch context address of Rambo
 
 The context address of Rambo (SBQL) was the address of the game's amDipswInit
 itself, so the detoured amDipswInit wrote into the game's read-only code. The
 segfault handler then skipped the faulting bytes one by one and the game ran
 whatever was left, which crashes it depending on the build. Use the context
 variable the game's own amDipsw functions read.
+---
+ src/loader/patching/patch.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/src/loader/patching/patch.c
 +++ b/src/loader/patching/patch.c

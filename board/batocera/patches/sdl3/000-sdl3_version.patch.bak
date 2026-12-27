@@ -1,3 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 30 Oct 2026 18:16:38 +0000
+Subject: [PATCH] Update the version to 3.4.20
+
+Set the version reported by SDL3.
+---
+ CMakeLists.txt                                     |    2 +-
+ Xcode/SDL/Info-Framework.plist                     |    4 ++--
+ Xcode/SDL/SDL.xcodeproj/project.pbxproj            |    8 ++++----
+ Xcode/SDL/pkg-support/SDL.info                     |    2 +-
+ .../src/main/java/org/libsdl/app/SDLActivity.java  |    2 +-
+ include/SDL3/SDL.h                                 |    2 +-
+ include/SDL3/SDL_version.h                         |    2 +-
+ src/core/windows/version.rc                        |    8 ++++----
+ 8 files changed, 15 insertions(+), 15 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index c74bd9ee6cd22..90b368d829148 100644
 --- a/CMakeLists.txt

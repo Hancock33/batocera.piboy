@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 25 May 2024 23:00:57 +1000
+Subject: [PATCH] video: draw the Sinden border last
+
+Keep the border visible above the other graphics.
+---
+ src/video/video.cpp |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
 diff --git a/src/video/video.cpp b/src/video/video.cpp
 index 4054a0f..c72d094 100644
 --- a/src/video/video.cpp

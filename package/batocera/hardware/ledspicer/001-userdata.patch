@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MizterB <5458030+MizterB@users.noreply.github.com>
+Date: Thu, 7 Sep 2023 20:37:57 -0400
+Subject: [PATCH] cmake: use the Batocera configuration folder
+
+Read the settings and data from /userdata/system/configs/ledspicer.
+---
+ CMakeLists.txt |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 918515a..0805deb 100644
 --- a/CMakeLists.txt

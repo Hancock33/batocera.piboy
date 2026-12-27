@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 17 May 2026 00:20:07 +0100
+Subject: [PATCH] cmake: install efx-creative.h
+
+Add the missing header to the list of installed files.
+---
+ CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index c925aa870..22debcc96 100644
 --- a/CMakeLists.txt

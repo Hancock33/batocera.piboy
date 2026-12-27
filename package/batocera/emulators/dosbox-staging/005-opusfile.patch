@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 26 Aug 2026 20:52:20 +0100
+Subject: [PATCH] meson: accept any opusfile version
+
+Remove the version limits.
+---
+ meson.build |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/meson.build b/meson.build
 index c1a9b55..4c1900e 100644
 --- a/meson.build

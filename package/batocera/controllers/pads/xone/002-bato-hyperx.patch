@@ -1,4 +1,12 @@
-Match the HyperX Xbox pads, xpad-noone leaves Xbox One pads to xone
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 7 Dec 2026 08:44:33 +1000
+Subject: [PATCH] Match the HyperX Xbox pads, xpad-noone leaves Xbox One pads to xone
+
+Add the HyperX vendor ID to the list of wired controllers.
+---
+ transport/wired.c |    1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/transport/wired.c b/transport/wired.c
 index ad701b0..8b3597f 100644

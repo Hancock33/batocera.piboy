@@ -1,3 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 12 Nov 2022 20:07:32 +0000
+Subject: [PATCH] cellGem: allow the gun buttons to be configured
+
+Add a configuration for the light gun buttons used as a PlayStation
+Move.
+---
+ rpcs3/Emu/Cell/Modules/cellGem.cpp |   52 ++++++++++++++++++++++++++++--------
+ rpcs3/Emu/Io/evdev_gun_handler.cpp |    2 +
+ rpcs3/Emu/Io/gem_config.h          |   20 ++++++++++++++
+ rpcs3/Emu/Io/pad_types.cpp         |   33 +++++++++++++++++++++++
+ rpcs3/Emu/Io/pad_types.h           |   15 ++++++++++
+ 5 files changed, 108 insertions(+), 14 deletions(-)
+
 diff --git a/rpcs3/Emu/Cell/Modules/cellGem.cpp b/rpcs3/Emu/Cell/Modules/cellGem.cpp
 index 3170c4298..addcb771c 100644
 --- a/rpcs3/Emu/Cell/Modules/cellGem.cpp

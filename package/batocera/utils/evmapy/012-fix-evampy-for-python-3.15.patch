@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 18 Oct 2026 12:52:22 +0100
+Subject: [PATCH] Fix the device path attribute
+
+Use device.path, as evdev removed the old fn name.
+---
+ evmapy/__main__.py   |    2 +-
+ tests/test_config.py |    2 +-
+ tests/test_source.py |    2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
 --- a/evmapy/__main__.py	2026-10-18 12:39:06.276003608 +0100
 +++ b/evmapy/__main__.py	2026-10-18 12:39:06.278133181 +0100
 @@ -93,7 +93,7 @@

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 4 Dec 2026 11:55:59 +1000
+Subject: [PATCH] rsp-hle: send the Castlevania graphics to the plug-in
+
+Rice and gln64 cannot draw the streaming RDP output used by this
+microcode.
+---
+ mupen64plus-rsp-hle/src/hle.c |    4 ++++
+ 1 file changed, 4 insertions(+)
+
 diff --git a/mupen64plus-rsp-hle/src/hle.c b/mupen64plus-rsp-hle/src/hle.c
 index 403df74..5a459a4 100644
 --- a/mupen64plus-rsp-hle/src/hle.c

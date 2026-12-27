@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 5 Apr 2026 00:00:57 +0100
+Subject: [PATCH] GraphicsSettings: change the defaults for the Raspberry Pi
+
+Skip rendering while shaders compile and change the EFB hacks and other
+graphics defaults to favour speed.
+---
+ Source/Core/Core/Config/GraphicsSettings.cpp |    6 +++---
+ Source/Core/Core/Config/MainSettings.cpp     |    8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
 diff --git a/Source/Core/Core/Config/GraphicsSettings.cpp b/Source/Core/Core/Config/GraphicsSettings.cpp
 index 497adf0..78ce017 100644
 --- a/Source/Core/Core/Config/GraphicsSettings.cpp

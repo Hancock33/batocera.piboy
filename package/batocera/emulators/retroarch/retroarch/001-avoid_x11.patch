@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 18 Oct 2022 11:22:22 -0400
+Subject: [PATCH] x11_common: do not look up strings with the X input context
+
+Remove the UTF-8 text input code.
+---
+ gfx/common/x11_common.c |   21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
+
 diff --git a/gfx/common/x11_common.c b/gfx/common/x11_common.c
 index f04be02..ebd7ed7 100644
 --- a/gfx/common/x11_common.c

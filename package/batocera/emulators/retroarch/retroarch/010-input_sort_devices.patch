@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 21 May 2022 20:46:05 +0200
+Subject: [PATCH] udev_input: sort the mice by device number
+
+List the devices in numerical order of their event node so that their
+order is stable.
+---
+ input/drivers/udev_input.c |   87 +++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 85 insertions(+), 2 deletions(-)
+
 diff --git a/input/drivers/udev_input.c b/input/drivers/udev_input.c
 index 22723b3..e0c4c44 100644
 --- a/input/drivers/udev_input.c

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 18 Nov 2026 18:47:19 +1000
+Subject: [PATCH] steamcompmgr: keep the frame rate limit option
+
+The limit given at start-up was lost on the first refresh cycle update,
+so store it as an override.
+---
+ src/steamcompmgr.cpp |    6 ++++++
+ 1 file changed, 6 insertions(+)
+
 --- a/src/steamcompmgr.cpp
 +++ b/src/steamcompmgr.cpp
 @@ -10353,6 +10353,12 @@ void update_vrr_atoms(xwayland_ctx_t *root_ctx, bool force, bool* needs_flush =

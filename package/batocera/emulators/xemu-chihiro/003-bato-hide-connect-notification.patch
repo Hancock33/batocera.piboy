@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 29 Sep 2026 14:58:15 +1000
+Subject: [PATCH] xemu-input: hide the controller messages
+
+Do not show a notification when a controller is connected.
+---
+ ui/xemu-input.c |    8 --------
+ 1 file changed, 8 deletions(-)
+
 diff --git a/ui/xemu-input.c b/ui/xemu-input.c
 index 48109707c6..65f234fc5c 100644
 --- a/ui/xemu-input.c

@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 4 May 2022 15:37:14 +0100
+Subject: [PATCH] Use the Batocera folders
+
+Change the save and configuration paths.
+---
+ src/game.c |    2 +-
+ src/ini.c  |   12 ++++++------
+ src/main.c |    4 ++--
+ 3 files changed, 9 insertions(+), 9 deletions(-)
+
 diff --git a/src/game.c b/src/game.c
 index 89df254..952421a 100644
 --- a/src/game.c

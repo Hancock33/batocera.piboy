@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 18 Apr 2021 11:33:50 +0000
+Subject: [PATCH] libdrm: always enable universal planes
+
+Force the universal planes capability so that every program sees the
+same plane indexes.
+---
+ xf86drm.c     |    4 ++++
+ xf86drmMode.c |    4 ++++
+ 2 files changed, 8 insertions(+)
+
 diff --git a/xf86drm.c b/xf86drm.c
 index edfeb34..d983b14 100644
 --- a/xf86drm.c

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 3 Apr 2026 08:21:40 +0100
+Subject: [PATCH] HID: input: clamp out-of-range values
+
+Clamp values to the logical range instead of dropping the event, as
+needed by the Retro-Bit Atari USB adapter.
+---
+ drivers/hid/hid-input.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
 diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
 index 89b98090d2fe..497b359767ce 100644
 --- a/drivers/hid/hid-input.c

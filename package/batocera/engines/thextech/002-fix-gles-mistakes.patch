@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain Tisserand <romain.tisserand@gmail.com>
+Date: Sun, 24 Sep 2023 12:36:10 +0200
+Subject: [PATCH] render_gl: fix the OpenGL ES builds
+
+Define GL_STREAM_DRAW when it is missing and only use shader code when
+shaders are available.
+---
+ src/core/opengl/render_gl_backend.cpp  |    4 ++++
+ src/core/opengl/render_gl_frontend.cpp |    3 ++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
 diff --git a/src/core/opengl/render_gl_backend.cpp b/src/core/opengl/render_gl_backend.cpp
 index 4c36c34..beaf179 100644
 --- a/src/core/opengl/render_gl_backend.cpp

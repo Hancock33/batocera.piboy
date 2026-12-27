@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 11 Jun 2020 16:49:34 +0000
+Subject: [PATCH] Add an XML output option
+
+Print the package list in a format which EmulationStation can read.
+---
+ src/pacman/conf.h    |    5 ++
+ src/pacman/package.c |  103 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ src/pacman/pacman.c  |    5 ++
+ src/pacman/sync.c    |    9 ++++
+ 4 files changed, 118 insertions(+), 4 deletions(-)
+
 diff --git a/src/pacman/conf.h b/src/pacman/conf.h
 index d954e637..4f84e7bd 100644
 --- a/src/pacman/conf.h

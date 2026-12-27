@@ -1,4 +1,13 @@
-Firefly ROC-RK3588S-PC: U-Boot dtsi for the upstream roc-pc-rk3588s defconfig
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 19 Nov 2026 14:05:52 +1000
+Subject: [PATCH] Firefly ROC-RK3588S-PC: U-Boot dtsi for the upstream roc-pc-rk3588s defconfig
+
+Include the common RK3588S settings.
+---
+ arch/arm/dts/rk3588s-roc-pc-u-boot.dtsi |    3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 arch/arm/dts/rk3588s-roc-pc-u-boot.dtsi
 
 diff --git a/arch/arm/dts/rk3588s-roc-pc-u-boot.dtsi b/arch/arm/dts/rk3588s-roc-pc-u-boot.dtsi
 new file mode 100644

@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 8 Mar 2026 11:12:44 +0000
+Subject: [PATCH] cmake: use the system libraries
+
+Do not require the prebuilt dependencies of DuckStation.
+---
+ CMakeModules/DuckStationDependencies.cmake |   99 ++++++----------------------
+ CMakeModules/FindLibbacktrace.cmake        |    2 -
+ dep/imgui/CMakeLists.txt                   |    4 +
+ src/core/CMakeLists.txt                    |    6 +-
+ src/util/CMakeLists.txt                    |   14 ++--
+ 5 files changed, 35 insertions(+), 90 deletions(-)
+
 diff --git a/CMakeModules/DuckStationDependencies.cmake b/CMakeModules/DuckStationDependencies.cmake
 index 460fb3ab9..aaee84249 100644
 --- a/CMakeModules/DuckStationDependencies.cmake

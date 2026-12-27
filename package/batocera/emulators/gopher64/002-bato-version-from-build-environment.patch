@@ -1,7 +1,13 @@
-Accept release version metadata from the build environment
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Bryan Forbes <bryan@reigndropsfall.net>
+Date: Sun, 20 Dec 2026 19:57:24 -0600
+Subject: [PATCH] Accept release version metadata from the build environment
 
 Buildroot extracts a source archive without the upstream Git metadata.
 Allow the package to supply its release tag as GIT_DESCRIBE.
+---
+ build.rs |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/build.rs b/build.rs
 --- a/build.rs

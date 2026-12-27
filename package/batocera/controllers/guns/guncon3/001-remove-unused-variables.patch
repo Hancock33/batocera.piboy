@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Fri, 1 Sep 2023 17:16:26 +1000
+Subject: [PATCH] guncon3: remove unused variables
+
+Comment out variables which cause a compiler warning.
+---
+ src/guncon3.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/guncon3.c b/src/guncon3.c
 index 12c7e2d682..ee3b6d0e45 100644
 --- a/src/guncon3.c

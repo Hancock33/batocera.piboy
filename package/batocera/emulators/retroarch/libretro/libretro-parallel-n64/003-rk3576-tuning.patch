@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 3 Jul 2026 10:25:51 +1000
+Subject: [PATCH] Makefile: add the RK3576
+
+Set the build options, with OpenGL ES and the AArch64 recompiler.
+---
+ Makefile |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile

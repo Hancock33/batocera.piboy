@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 31 Dec 2023 09:39:18 +1000
+Subject: [PATCH] Makefile: add the Raspberry Pi 5
+
+Set the compiler options for the Cortex-A76.
+---
+ Makefile |    3 +++
+ 1 file changed, 3 insertions(+)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile

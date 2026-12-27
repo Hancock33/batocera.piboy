@@ -1,5 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Use an Xbox style controller layout
+
 Make an Xbox style pad press the default keys, which works in the menus and in
 the game. The game itself ignores pads.
+---
+ src/bstone/src/bstone_sys_event_mgr_sdl2.cpp  |  176 +++++++++++++++++++++++++
+ src/bstone/src/bstone_sys_system_mgr_sdl2.cpp |   23 ++-
+ 2 files changed, 188 insertions(+), 11 deletions(-)
 
 diff --git a/src/bstone/src/bstone_sys_event_mgr_sdl2.cpp b/src/bstone/src/bstone_sys_event_mgr_sdl2.cpp
 index e6b27bf..572f900 100644

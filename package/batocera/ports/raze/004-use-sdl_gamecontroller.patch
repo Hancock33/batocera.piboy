@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 27 Jun 2026 10:27:53 +1000
+Subject: [PATCH] i_joystick: use the SDL game controller functions
+
+Get the same button and axis layout with every controller.
+---
+ source/common/platform/posix/sdl/i_joystick.cpp |  259 ++++++++++++++++-------
+ source/common/platform/posix/sdl/i_input.cpp    |    5 
+ 2 files changed, 188 insertions(+), 76 deletions(-)
+
 diff --git a/source/common/platform/posix/sdl/i_joystick.cpp b/source/common/platform/posix/sdl/i_joystick.cpp
 index 42837ec..a759578 100644
 --- a/source/common/platform/posix/sdl/i_joystick.cpp

@@ -1,3 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 17:38:05 +0000
+Subject: [PATCH] libretro: add frame skipping
+
+Skip frames when the audio buffer of the frontend runs low.
+---
+ Makefile.common                               |    1 
+ Source/Core/Core/Config/GraphicsSettings.c    |    1 
+ Source/Core/Core/Config/GraphicsSettings.h    |    1 
+ Source/Core/DolphinLibretro/Boot.c            |   11 ++
+ Source/Core/DolphinLibretro/Common/Options.c  |   14 +++
+ Source/Core/DolphinLibretro/Common/OptionsC.h |    1 
+ Source/Core/DolphinLibretro/Settings.c        |    1 
+ Source/Core/VideoCommon/BPStructs.c           |   22 ++++-
+ Source/Core/VideoCommon/FrameSkip.c           |  112 +++++++++++++++++++++++++
+ Source/Core/VideoCommon/FrameSkip.h           |   40 +++++++++
+ Source/Core/VideoCommon/Present.c             |   15 +++
+ Source/Core/VideoCommon/VertexLoaderManager.c |    5 +
+ Source/Core/VideoCommon/VideoConfig.c         |    1 
+ Source/Core/VideoCommon/VideoConfigC.h        |    1 
+ 14 files changed, 221 insertions(+), 5 deletions(-)
+ create mode 100644 Source/Core/VideoCommon/FrameSkip.c
+ create mode 100644 Source/Core/VideoCommon/FrameSkip.h
+
 diff --git a/Makefile.common b/Makefile.common
 index ccdbf1c..925cc90 100644
 --- a/Makefile.common

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 15 Sep 2023 16:48:09 +0200
+Subject: [PATCH] cmake: allow OpenGL ES to be selected
+
+Offer SA2_OPENGL on every system and link with the matching libraries.
+---
+ source/frontends/sdl/CMakeLists.txt |   25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+
 diff --git a/source/frontends/sdl/CMakeLists.txt b/source/frontends/sdl/CMakeLists.txt
 index b2764c2..c3ae312 100644
 --- a/source/frontends/sdl/CMakeLists.txt

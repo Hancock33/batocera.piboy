@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: TrickoUK <reg.github@tricko.co.uk>
+Date: Sun, 25 Oct 2026 15:11:12 +0000
+Subject: [PATCH] frontio: fix light guns with the hardware renderers
+
+Use a white pixel when there is no software frame, so that the gun
+position is still detected.
+---
+ mednafen/psx/frontio.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
 diff --git a/mednafen/psx/frontio.c b/mednafen/psx/frontio.c
 --- a/mednafen/psx/frontio.c
 +++ b/mednafen/psx/frontio.c

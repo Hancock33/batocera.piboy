@@ -1,4 +1,7 @@
-kernel: use LDFLAGS when linking modules
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "Yann E. MORIN" <yann.morin.1998@free.fr>
+Date: Tue, 23 Aug 2016 18:26:35 +0200
+Subject: [PATCH] kernel: use LDFLAGS when linking modules
 
 Currently, linking module objects is simply using $(LD), assuming that
 the default emulation is correct for the current architecture.
@@ -18,9 +21,12 @@ proper emulation in those.
 
 Signed-off-by: "Yann E. MORIN" <yann.morin.1998@free.fr>
 
----
 Issue reported upstream:
     https://devtalk.nvidia.com/default/topic/958653/
+---
+ kernel/nvidia/nvidia.Kbuild                 |    2 +-
+ kernel/nvidia-modeset/nvidia-modeset.Kbuild |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 --- a/kernel/nvidia/nvidia.Kbuild
 +++ b/kernel/nvidia/nvidia.Kbuild

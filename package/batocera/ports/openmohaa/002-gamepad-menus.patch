@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Control the menus with a pad
+
 Control the menus with a pad: the sticks move the cursor, A clicks and B goes
 back. Start opens the menu.
+---
+ code/sdl/sdl_input.c |   69 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 1 deletion(-)
 
 diff --git a/code/sdl/sdl_input.c b/code/sdl/sdl_input.c
 index 5abfa2c..d0884d6 100644

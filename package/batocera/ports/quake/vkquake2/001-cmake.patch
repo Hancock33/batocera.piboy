@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 14 Sep 2026 18:46:28 +0100
+Subject: [PATCH] cmake: build the CTF and other game libraries
+
+Add the missing targets.
+---
+ CMakeLists.txt |  328 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 328 insertions(+)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 1020763..8a23e83 100644
 --- a/CMakeLists.txt

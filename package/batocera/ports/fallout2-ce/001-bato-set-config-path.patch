@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 13 Oct 2026 08:33:27 +1000
+Subject: [PATCH] game_config: use the Batocera configuration folder
+
+Do not look for the settings next to the program.
+---
+ src/game_config.cc |   26 +-------------------------
+ 1 file changed, 1 insertion(+), 25 deletions(-)
+
 diff --git a/src/game_config.cc b/src/game_config.cc
 index 89f6b782..84a851cf 100644
 --- a/src/game_config.cc

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 12 Jul 2023 10:05:27 +0200
+Subject: [PATCH] cmake: add an option to only build the tools
+
+Used for the host package needed by cross-compilation.
+---
+ CMakeLists.txt |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt

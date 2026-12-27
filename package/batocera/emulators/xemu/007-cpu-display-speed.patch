@@ -1,3 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 10 Apr 2026 09:31:41 +0100
+Subject: [PATCH] Add CPU clock and display rate settings
+
+Allow the speed of the emulated CPU and the refresh rate to be scaled.
+---
+ config_spec.yml     |   13 +++++++++++++
+ hw/i386/x86-cpu.c   |   10 +++++++++-
+ ui/xemu.c           |   15 +++++++++++----
+ ui/xui/compat.cc    |   13 ++++++++++++-
+ ui/xui/main-menu.cc |   24 ++++++++++++++++++++++++
+ ui/xui/widgets.cc   |   18 ++++++++++++------
+ ui/xui/widgets.hh   |    2 +-
+ 7 files changed, 82 insertions(+), 13 deletions(-)
+
 diff --git a/config_spec.yml b/config_spec.yml
 index 656b359b6a..5370bc169c 100644
 --- a/config_spec.yml

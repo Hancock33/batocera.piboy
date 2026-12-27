@@ -1,8 +1,14 @@
-output: set up a returning output the way it was before it went away
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 18 Oct 2026 15:25:52 +1000
+Subject: [PATCH] output: set up a returning output the way it was before it went away
 
 An output that is unplugged, or a screen that drops its hotplug signal in
 standby, comes back in its preferred mode and at an automatic position.
 Remember its state and apply it again when the same screen returns.
+---
+ src/output.c |  111 +++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 106 insertions(+), 5 deletions(-)
 
 diff --git a/src/output.c b/src/output.c
 index 67d4e6a..5babc74 100644

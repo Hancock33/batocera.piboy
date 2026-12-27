@@ -1,5 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] pcexhumed: add gamepad support
+
 Give PCExhumed default controls for an Xbox style pad, like NBlood and Rednukem
 have, and let the pad control its menus, which only read the keyboard.
+---
+ source/exhumed/src/config.cpp  |   58 +++++++++++++++++++++++++++++++++++++
+ source/exhumed/src/exhumed.cpp |    1 +
+ source/exhumed/src/input.cpp   |   62 ++++++++++++++++++++++++++++++++++++++++
+ source/exhumed/src/input.h     |   10 ++++++
+ source/exhumed/src/menu.cpp    |    4 +++
+ 5 files changed, 135 insertions(+)
 
 diff --git a/source/exhumed/src/config.cpp b/source/exhumed/src/config.cpp
 index 951f399..5af32cc 100644

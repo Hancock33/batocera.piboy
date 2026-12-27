@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 18 Nov 2026 18:47:19 +1000
+Subject: [PATCH] WaylandBackend: take the nested refresh rate from the output
+
+Some compositors never send presentation feedback, so use the output
+refresh rate until one is known.
+---
+ src/Backends/WaylandBackend.cpp |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
 --- a/src/Backends/WaylandBackend.cpp
 +++ b/src/Backends/WaylandBackend.cpp
 @@ -229,6 +229,7 @@ namespace gamescope

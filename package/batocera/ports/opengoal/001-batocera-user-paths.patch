@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 20 Sep 2026 13:12:07 +1000
+Subject: [PATCH] FileUtil: allow the save and screenshot folders to be set
+
+Add overrides so that the Batocera folders can be used.
+---
+ common/util/FileUtil.cpp |   16 ++++++++++++++++
+ common/util/FileUtil.h   |    2 ++
+ game/main.cpp            |   14 ++++++++++++++
+ 3 files changed, 32 insertions(+)
+
 diff --git a/common/util/FileUtil.cpp b/common/util/FileUtil.cpp
 index 252fddf..1d49081 100644
 --- a/common/util/FileUtil.cpp

@@ -1,9 +1,25 @@
-Peel-3DS v0.3.0: speed-audio
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: speed-audio
 
 Fast-forward, the video clock control during it, and normal-speed audio.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/04-speed-audio.patch
 GPL-3.0-or-later, as the core.
+---
+ src/audio_core/dsp_interface.cpp      |  203 +++++++++++++++++++++++++++++++++
+ src/audio_core/dsp_interface.h        |   24 ++++
+ src/citra_libretro/citra_libretro.cpp |   43 +++++++
+ src/citra_libretro/environment.cpp    |    9 +
+ src/citra_libretro/environment.h      |    4 +
+ src/core/core.cpp                     |   11 ++
+ src/core/core_timing.cpp              |   12 ++
+ src/core/core_timing.h                |    4 +
+ src/core/perf_stats.cpp               |   18 +++
+ src/core/perf_stats.h                 |   17 +++
+ src/video_core/renderer_base.cpp      |    3 
+ 11 files changed, 338 insertions(+), 10 deletions(-)
 
 diff --git a/src/audio_core/dsp_interface.cpp b/src/audio_core/dsp_interface.cpp
 index c5dd5d8..9c2166b 100644

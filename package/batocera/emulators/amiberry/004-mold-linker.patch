@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 21 Nov 2025 17:47:14 +0000
+Subject: [PATCH] cmake: remove the --sort-common linker option
+
+The mold linker does not support it.
+---
+ cmake/StandardProjectSettings.cmake |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/cmake/StandardProjectSettings.cmake b/cmake/StandardProjectSettings.cmake
 index 806e8e3..c1ae0f1 100644
 --- a/cmake/StandardProjectSettings.cmake

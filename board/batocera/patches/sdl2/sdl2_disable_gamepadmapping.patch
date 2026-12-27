@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 15 Mar 2021 21:23:09 +0000
+Subject: [PATCH] joystick: disable the automatic gamepad mapping on Linux
+
+Opening and closing the device temporarily to build the mapping is
+unreliable, so return early.
+---
+ src/joystick/linux/SDL_sysjoystick.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
 diff --git a/src/joystick/linux/SDL_sysjoystick.c b/src/joystick/linux/SDL_sysjoystick.c
 index 779190421..503e66dfa 100644
 --- a/src/joystick/linux/SDL_sysjoystick.c

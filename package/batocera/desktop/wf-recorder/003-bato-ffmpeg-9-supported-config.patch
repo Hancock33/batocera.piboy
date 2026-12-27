@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 15 Dec 2026 08:07:39 +1000
+Subject: [PATCH] Fix the build with FFmpeg 9
+
 FFmpeg 9 removed the AVCodec pix_fmts, sample_fmts and ch_layouts
 lists; read them with avcodec_get_supported_config() (FFmpeg 7.1+).
+---
+ src/frame-writer.cpp |   51 ++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 35 insertions(+), 16 deletions(-)
 
 diff --git a/src/frame-writer.cpp b/src/frame-writer.cpp
 --- a/src/frame-writer.cpp

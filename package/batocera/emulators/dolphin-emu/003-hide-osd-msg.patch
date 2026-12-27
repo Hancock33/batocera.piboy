@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 20 Nov 2020 21:00:58 +0000
+Subject: [PATCH] OGLMain: hide the video information message
+
+Do not show the driver details when a game starts.
+---
+ Source/Core/VideoBackends/OGL/OGLMain.cpp |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/Source/Core/VideoBackends/OGL/OGLMain.cpp b/Source/Core/VideoBackends/OGL/OGLMain.cpp
 index 0595afee17..4146454d53 100644
 --- a/Source/Core/VideoBackends/OGL/OGLMain.cpp

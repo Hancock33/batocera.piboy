@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 5 Aug 2024 22:24:22 +1000
+Subject: [PATCH] OnScreenDisplay: centre the messages
+
+Show the messages in the middle of the screen instead of at the side.
+---
+ Source/Core/VideoCommon/OnScreenDisplay.cpp |   17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
 diff --git a/Source/Core/VideoCommon/OnScreenDisplay.cpp b/Source/Core/VideoCommon/OnScreenDisplay.cpp
 index 8ab5463d3d..55be7082eb 100644
 --- a/Source/Core/VideoCommon/OnScreenDisplay.cpp

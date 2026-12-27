@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 19 Jul 2026 14:09:43 +1000
+Subject: [PATCH] VMManager: name the save states after the game file
+
+Use the ROM file name instead of the serial number, as elsewhere in
+Batocera.
+---
+ pcsx2/VMManager.cpp |   23 +++++++++--------------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
+
 diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
 index c1e92e1..670d9df 100644
 --- a/pcsx2/VMManager.cpp

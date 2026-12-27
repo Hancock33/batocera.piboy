@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 20 Jun 2025 19:05:41 +1000
+Subject: [PATCH] utils: retry the gpiochip link
+
+Wait for the device to appear, and do nothing if the link is already
+right.
+---
+ pm_auto/libs/utils.py |   26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
 diff --git a/pm_auto/libs/utils.py b/pm_auto/libs/utils.py
 index f3abf29..612b249 100644
 --- a/pm_auto/libs/utils.py

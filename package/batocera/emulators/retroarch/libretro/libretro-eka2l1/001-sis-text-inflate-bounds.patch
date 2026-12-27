@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 23 Dec 2026 22:43:26 +0000
+Subject: [PATCH] sis_script_interpreter: limit the inflated text size
+
+Tell zlib the real size of the buffer to avoid writing past its end.
+---
+ src/emu/package/src/sis_script_interpreter.cpp |   13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
 diff --git a/src/emu/package/src/sis_script_interpreter.cpp b/src/emu/package/src/sis_script_interpreter.cpp
 index 1d3bae1..57872e3 100644
 --- a/src/emu/package/src/sis_script_interpreter.cpp

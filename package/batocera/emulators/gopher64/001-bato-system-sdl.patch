@@ -1,8 +1,15 @@
-Use the system SDL3 and SDL3_ttf on Linux
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Bryan Forbes <bryan@reigndropsfall.net>
+Date: Sun, 20 Dec 2026 19:57:24 -0600
+Subject: [PATCH] Use the system SDL3 and SDL3_ttf on Linux
 
 Link against Batocera's SDL3 and SDL3_ttf packages. The system headers
 are available in the target sysroot. Add the Cargo build output
 include directories on platforms that still build SDL from source.
+---
+ Cargo.toml |    6 ++++++
+ build.rs   |   15 +++++++--------
+ 2 files changed, 13 insertions(+), 8 deletions(-)
 
 diff --git a/Cargo.toml b/Cargo.toml
 --- a/Cargo.toml

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jonathan Roehm <jonroehm@gmail.com>
+Date: Wed, 21 Oct 2026 19:24:27 -0400
+Subject: [PATCH] multiplexer: skip devices which disappear
+
+A controller can be gone by the time it is opened, so do not stop the
+whole program.
+---
+ evmapy/multiplexer.py |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
 diff --git a/evmapy/multiplexer.py b/evmapy/multiplexer.py
 index 44d5902..d6ff1c4 100644
 --- a/evmapy/multiplexer.py

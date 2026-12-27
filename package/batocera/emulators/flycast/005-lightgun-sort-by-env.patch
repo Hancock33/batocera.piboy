@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 5 Dec 2026 16:17:36 +0100
+Subject: [PATCH] evdev_lightgun: order the guns with LIGHTGUN variables
+
+Let LIGHTGUN1, LIGHTGUN2 and so on name the device to use for each
+player.
+---
+ core/sdl/evdev_lightgun.cpp |   46 +++++++++++++++++++++++++++++++++++++++++++
+ core/sdl/evdev_lightgun.h   |    2 ++
+ 2 files changed, 48 insertions(+)
+
 diff --git a/core/sdl/evdev_lightgun.cpp b/core/sdl/evdev_lightgun.cpp
 index 689fd861..b8570ac6 100644
 --- a/core/sdl/evdev_lightgun.cpp

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 2 Jan 2023 13:36:09 +0000
+Subject: [PATCH] main: start in full screen
+
+Switch to full screen after the window is created.
+---
+ src/platform/sdl2/main.cpp |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/src/platform/sdl2/main.cpp b/src/platform/sdl2/main.cpp
 --- a/src/platform/sdl2/main.cpp
 +++ b/src/platform/sdl2/main.cpp

@@ -1,4 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 25 Sep 2026 21:46:55 +1000
+Subject: [PATCH] gameforce-ace: boot from the SD card first
+
 Always prefer the SD card for the next stage, eMMC recovery is not easy on this handheld, and select the board target.
+---
+ configs/gameforce-ace-rk3588s_defconfig        |    1 +
+ arch/arm/dts/rk3588s-gameforce-ace-u-boot.dtsi |    9 +++++++++
+ 2 files changed, 10 insertions(+)
+ create arch/arm/dts/rk3588s-gameforce-ace-u-boot.dtsi
 
 --- a/configs/gameforce-ace-rk3588s_defconfig
 +++ b/configs/gameforce-ace-rk3588s_defconfig

@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 18 Nov 2026 18:47:19 +1000
+Subject: [PATCH] Fix the build without the DRM backend
+
+Provide the symbols that the core expects from the DRM backend.
+---
+ src/Backends/WaylandBackend.cpp |    7 +++++++
+ src/hdmi.h                      |    2 +-
+ src/meson.build                 |    3 ++-
+ src/rendervulkan.cpp            |    6 +++---
+ src/wlserver.cpp                |    2 ++
+ 5 files changed, 15 insertions(+), 5 deletions(-)
+
 diff --git a/src/Backends/WaylandBackend.cpp b/src/Backends/WaylandBackend.cpp
 --- a/src/Backends/WaylandBackend.cpp
 +++ b/src/Backends/WaylandBackend.cpp

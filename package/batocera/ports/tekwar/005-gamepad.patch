@@ -1,5 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Add gamepad support
+
 Give every button of an Xbox style pad a function. The game only knows four, and
 its menu keys can not be reached with a pad. The shoulder buttons change weapon.
+---
+ src/tekgame.c          |   17 +++++++++++++++
+ jfbuild/src/sdlayer2.c |   56 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+)
 
 diff --git a/src/tekgame.c b/src/tekgame.c
 index 5c0d108..87fdb6b 100644

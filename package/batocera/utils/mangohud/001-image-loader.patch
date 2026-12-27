@@ -1,3 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 4 Sep 2025 19:33:10 +0100
+Subject: [PATCH] Add image support
+
+Display images in the HUD or on the whole screen, as used for the
+Batocera bezels.
+---
+ README.md               |    3 
+ data/MangoHud.conf      |    7 
+ meson.build             |    7 
+ meson_options.txt       |    1 
+ src/gl/gl_renderer.cpp  |   12 
+ src/gl/inject_egl.cpp   |    1 
+ src/hud_elements.cpp    |   79 
+ src/hud_elements.h      |   21 
+ src/load_textures.cpp   |   64 
+ src/load_textures.h     |    4 
+ src/meson.build         |    9 
+ src/overlay.frag        |    5 
+ src/overlay.h           |    1 
+ src/overlay_params.cpp  |    4 
+ src/overlay_params.h    |    6 
+ src/stb_image.h         | 7988 ++++++++++++++++++++++++++++++++++++
+ src/stb_image_resize2.h |10366 +++++++++++++++++++++++++++++++++++++++++++++++
+ src/vulkan.cpp          |  236 +
+ 18 files changed, 18769 insertions(+), 45 deletions(-)
+ create mode 100644 src/load_textures.cpp
+ create mode 100644 src/load_textures.h
+ create mode 100644 src/stb_image.h
+ create mode 100644 src/stb_image_resize2.h
+
 diff --git a/README.md b/README.md
 index d5e6d8a..4f2f7e3 100644
 --- a/README.md

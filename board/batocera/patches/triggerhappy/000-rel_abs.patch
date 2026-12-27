@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 22 Oct 2025 07:05:36 +0100
+Subject: [PATCH] devices: accept devices with only relative or absolute axes
+
+Also open devices which report EV_REL or EV_ABS events, not only keys
+and switches.
+---
+ devices.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/devices.c b/devices.c
 index 92c7704..c2ff053 100644
 --- a/devices.c

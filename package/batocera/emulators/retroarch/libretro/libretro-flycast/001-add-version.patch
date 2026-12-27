@@ -1,10 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Oct 2024 16:03:08 +1000
 Subject: [PATCH] Allow GIT_VERSION and GIT_HASH to be set on the command line
 
 Buildroot builds from a tarball with no .git directory, so the version
 would always be reported as v0.0.0. Only fall back to the placeholder
 when the values were not passed with -D.
 ---
- CMakeLists.txt | 8 ++++++--
+ CMakeLists.txt |    8 ++++++--
  1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 5 Apr 2026 16:31:46 +0100
+Subject: [PATCH] cmake: always build fpattern as a static library
+
+Avoid a shared library which is not installed.
+---
+ third_party/fpattern/CMakeLists.txt |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/third_party/fpattern/CMakeLists.txt b/third_party/fpattern/CMakeLists.txt
 index b7d1d225..a0663c84 100644
 --- a/third_party/fpattern/CMakeLists.txt

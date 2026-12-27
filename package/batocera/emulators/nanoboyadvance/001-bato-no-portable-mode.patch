@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 3 Oct 2026 07:06:47 +1000
+Subject: [PATCH] cmake: make portable mode a plain option
+
+Leave it off by default so that the configuration folder is used.
+---
+ src/platform/qt/CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 --- a/src/platform/qt/CMakeLists.txt
 +++ b/src/platform/qt/CMakeLists.txt
 @@ -6,7 +6,7 @@

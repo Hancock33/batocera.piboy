@@ -1,7 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 22 Nov 2026 22:23:34 +1000
+Subject: [PATCH] Detect the board from the device tree
+
 Derive the board when neither /etc/orangepi-release nor /etc/armbian-release
 exists, from the first device-tree compatible, e.g. xunlong,orangepi-4a.
 
 Submodule wiringOP contains modified content
+---
+ wiringOP/wiringPi/wiringPi.c |   41 +++++++++++++++++++++++++++++++++++------
+ 1 file changed, 35 insertions(+), 6 deletions(-)
+
 diff --git a/wiringOP/wiringPi/wiringPi.c b/wiringOP/wiringPi/wiringPi.c
 index 5218bd8..6ec1e0d 100644
 --- a/wiringOP/wiringPi/wiringPi.c

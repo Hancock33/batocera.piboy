@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 23 Sep 2024 08:30:45 +0100
+Subject: [PATCH] ConfigurationState: change the default settings
+
+Use Vulkan and turn off most of the logging.
+---
+ .../Configuration/ConfigurationState.cs            |   20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
 diff --git a/src/Ryujinx.UI.Common/Configuration/ConfigurationState.cs b/src/Ryujinx.UI.Common/Configuration/ConfigurationState.cs
 index fbdda7ebb..d9c922f19 100644
 --- a/src/Ryujinx.UI.Common/Configuration/ConfigurationState.cs

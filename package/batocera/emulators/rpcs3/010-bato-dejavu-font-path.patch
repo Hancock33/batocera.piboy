@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 1 Oct 2026 09:10:16 +1000
+Subject: [PATCH] overlay_fonts: use the DejaVu font
+
+Add the path of the font installed by Batocera.
+---
+ rpcs3/Emu/RSX/Overlays/overlay_fonts.cpp |    6 ++++++
+ 1 file changed, 6 insertions(+)
+
 diff --git a/rpcs3/Emu/RSX/Overlays/overlay_fonts.cpp b/rpcs3/Emu/RSX/Overlays/overlay_fonts.cpp
 index 41fecd359..196abdf43 100644
 --- a/rpcs3/Emu/RSX/Overlays/overlay_fonts.cpp

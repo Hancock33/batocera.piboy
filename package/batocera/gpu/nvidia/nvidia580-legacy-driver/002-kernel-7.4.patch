@@ -1,9 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 13:08:08 +0000
 Subject: [PATCH] Fix build for kernel 7.4
 
 Port the atomic_create_state plane and crtc hooks and the
 drm/clients/drm_fbdev_helper.h include from the 620.85.02 open kernel
 modules. 7.4 removed the plane and crtc reset hooks and moved the fbdev
 helper header.
+---
+ kernel/conftest.sh                      |   77 +++++++++++++++++++++++++++++++
+ kernel/header-presence-tests.mk         |    1 
+ kernel/nvidia-drm/nvidia-drm-crtc.c     |   59 ++++++++++++++++++++++++
+ kernel/nvidia-drm/nvidia-drm-drv.c      |    4 ++
+ kernel/nvidia-drm/nvidia-drm-sources.mk |    4 ++
+ 5 files changed, 145 insertions(+)
 
 diff --git a/kernel/conftest.sh b/kernel/conftest.sh
 --- a/kernel/conftest.sh

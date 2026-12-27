@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 1 Dec 2026 18:22:27 +1000
+Subject: [PATCH] MainWindow: wait for the memory card before stopping
+
+Delay the shutdown while the card is busy so that saves are not lost.
+---
+ pcsx2-qt/MainWindow.cpp |   62 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+
 --- a/pcsx2-qt/MainWindow.cpp
 +++ b/pcsx2-qt/MainWindow.cpp
 @@ -54,6 +54,8 @@

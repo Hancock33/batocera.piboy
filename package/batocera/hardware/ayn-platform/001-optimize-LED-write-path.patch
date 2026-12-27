@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 21 Jun 2026 19:22:27 +1000
+Subject: [PATCH] ayn-platform: write the LED colours faster
+
+Do not read the mode from the embedded controller before each change.
+---
+ ayn-platform.c |   15 ---------------
+ 1 file changed, 15 deletions(-)
+
 diff --git a/ayn-platform.c b/ayn-platform.c
 index ab50e5d..a823512 100644
 --- a/ayn-platform.c

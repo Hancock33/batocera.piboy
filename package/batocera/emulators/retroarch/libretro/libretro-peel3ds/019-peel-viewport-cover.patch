@@ -1,10 +1,16 @@
-Peel-3DS v0.3.0: viewport-cover
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: viewport-cover
 
 Clip extreme vertices and check pixel centres at seams (rfandango/azahar-rf af34792).
 No diagnostic counters or per-title logic.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/15-viewport-cover.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/pica/pica_core.cpp |   21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/src/video_core/pica/pica_core.cpp b/src/video_core/pica/pica_core.cpp
 index ae83bb4..063e2f4 100644

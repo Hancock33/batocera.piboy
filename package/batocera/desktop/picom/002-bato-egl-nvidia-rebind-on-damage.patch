@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 3 Dec 2026 11:23:16 +1000
+Subject: [PATCH] egl: rebind the window pixmaps on damage with NVIDIA
+
 Rebind window pixmaps on damage with the egl backend on NVIDIA, else
 windows drawn by some EGL clients (Dolphin) stay frozen on their first frame.
+---
+ src/event.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 --- a/src/event.c
 +++ b/src/event.c

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 16 Dec 2024 19:07:49 +0100
+Subject: [PATCH] evdev: do not read udev properties from parent devices
+
+Only look at the device itself, so properties of a parent device do not
+leak into its children.
+---
+ src/evdev.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/src/evdev.c b/src/evdev.c
 index cd92067..e35ad1c 100644
 --- a/src/evdev.c

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 2 Nov 2026 20:45:49 +1000
+Subject: [PATCH] picom: fall back to xrender when the backend fails
+
+If the configured backend cannot be initialised, log a warning and try the
+xrender backend instead of exiting.
+---
+ src/picom.c |    5 +++++
+ 1 file changed, 5 insertions(+)
+
 diff --git a/src/picom.c b/src/picom.c
 index 71a77b19..9e3df17b 100644
 --- a/src/picom.c

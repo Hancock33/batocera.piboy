@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Sat, 2 Dec 2023 17:33:57 +1000
+Subject: [PATCH] Makefile: add the Raspberry Pi 5
+
+Set the build and compiler options for the Cortex-A76.
+---
+ Makefile |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 diff --git a/Makefile b/Makefile
 index c5bb9810f2..d75dca9f1c 100644
 --- a/Makefile

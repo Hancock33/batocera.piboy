@@ -1,5 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Add gamepad support
+
 Make an Xbox style pad press the default keys, which works in the menus and in
 the game. The game itself ignores pads.
+---
+ OpenClaw/Engine/GameApp/BaseGameApp.cpp |   96 +++++++++++++++++++++++++++++++
+ OpenClaw/Engine/GameApp/BaseGameApp.h   |    2 +
+ 2 files changed, 97 insertions(+), 1 deletion(-)
 
 diff --git a/OpenClaw/Engine/GameApp/BaseGameApp.cpp b/OpenClaw/Engine/GameApp/BaseGameApp.cpp
 index 64533c3..02b7240 100644

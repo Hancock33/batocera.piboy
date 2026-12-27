@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 2 Nov 2017 23:35:34 +0100
+Subject: [PATCH] usbmount: name mount points after the volume label
+
+Mount drives as /media/LABEL, or NO_LABEL when there is no usable label,
+instead of using a fixed list.
+---
+ usbmount      |   42 +++++++++++++++++++++++++++++++-----------
+ usbmount.conf |    7 -------
+ 2 files changed, 31 insertions(+), 18 deletions(-)
+
 diff --git a/usbmount b/usbmount
 index 06102cd..27193f6 100755
 --- a/usbmount

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 7 Feb 2022 21:47:16 +1000
+Subject: [PATCH] x11: go back to the SDL 2.0.14 mode handling
+
+Restore the older SDL_x11modes.c code, without the later DPI and display
+handling changes.
+---
+ src/video/x11/SDL_x11modes.c |   87 +-----------------------------------------
+ 1 file changed, 3 insertions(+), 84 deletions(-)
+
 diff --git a/src/video/x11/SDL_x11modes.c b/src/video/x11/SDL_x11modes.c
 index 0077da9c2..324176c2f 100644
 --- a/src/video/x11/SDL_x11modes.c

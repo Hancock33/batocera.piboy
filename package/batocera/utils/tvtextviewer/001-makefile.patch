@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 6 Feb 2023 21:13:53 +0000
+Subject: [PATCH] Makefile: adapt to Buildroot
+
+Keep the compiler flags of the toolchain and use pkg-config for SDL2.
+---
+ Makefile |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
 diff --git a/Makefile b/Makefile
 index 915ed88..7bab5c9 100644
 --- a/Makefile

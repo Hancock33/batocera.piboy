@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 14 Nov 2026 17:01:52 +0000
+Subject: [PATCH] dyn_libs: match the installed library versions
+
+Change the version numbers used to load SoundTouch, SQLite and the other
+libraries.
+---
+ src/util/dyn_libs.cpp |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
 diff --git a/src/util/dyn_libs.cpp b/src/util/dyn_libs.cpp
 --- a/src/util/dyn_libs.cpp
 +++ b/src/util/dyn_libs.cpp

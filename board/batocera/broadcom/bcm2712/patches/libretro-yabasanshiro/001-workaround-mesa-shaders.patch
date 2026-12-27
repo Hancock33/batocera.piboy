@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+Date: Wed, 9 Sep 2020 16:00:48 +0200
+Subject: [PATCH] yglshaders: round texture index values
+
+Round the values read back from the index texture before converting them
+to integers, to work around precision problems with the Mesa V3D driver.
+---
+ yabause/src/yglshaderes.c |   42 +++++++++++++++++++++---------------------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
+
 --- a/yabause/src/yglshaderes.c	2020-09-09 14:36:46.111779788 +0200
 +++ b/yabause/src/yglshaderes.c	2020-09-09 14:39:01.142478640 +0200
 @@ -297,7 +297,7 @@

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Tue, 7 Jul 2020 17:02:39 +0000
+Subject: [PATCH] kmsdrm: set the resolution from /var/run/drmMode
+
+Use the display mode chosen by Batocera when it is present.
+---
+ src/video/kmsdrm/SDL_kmsdrmvideo.c |   39 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 38 insertions(+), 1 deletion(-)
+
 diff --git a/src/video/kmsdrm/SDL_kmsdrmvideo.c b/src/video/kmsdrm/SDL_kmsdrmvideo.c
 index c0fc106c3..6818c21c7 100644
 --- a/src/video/kmsdrm/SDL_kmsdrmvideo.c

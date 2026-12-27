@@ -1,10 +1,36 @@
-Peel-3DS v0.3.0: rendering
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: rendering
 
 Rendering: frame skipping, half-scale targets, narrow texture copies, bounded fence
 waits, stale texture bindings and present timing.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/05-rendering.patch
 GPL-3.0-or-later, as the core.
+---
+ src/core/memory.cpp                                |   92 ++++++++
+ src/core/memory.h                                  |    5 
+ src/video_core/gl_render_thread.cpp                |    5 
+ src/video_core/gpu.cpp                             |   35 +++
+ src/video_core/peel_frameskip.h                    |   63 +++++-
+ src/video_core/pica/pica_core.cpp                  |  106 +++++++++-
+ src/video_core/pica/pica_core.h                    |    8 +
+ src/video_core/rasterizer_cache/rasterizer_cache.h |  120 ++++++++++-
+ .../rasterizer_cache/rasterizer_cache_base.h       |   34 +++
+ src/video_core/renderer_opengl/gl_blit_helper.cpp  |    2 
+ src/video_core/renderer_opengl/gl_fence_wait.h     |   87 ++++++++
+ .../renderer_opengl/gl_resource_manager.cpp        |    2 
+ src/video_core/renderer_opengl/gl_state.cpp        |   69 ++++++
+ src/video_core/renderer_opengl/gl_state.h          |    5 
+ .../renderer_opengl/gl_stream_buffer.cpp           |   16 +
+ .../renderer_opengl/gl_texture_runtime.cpp         |    3 
+ src/video_core/renderer_opengl/peel_render_check.h |  221 ++++++++++++++++++++
+ src/video_core/renderer_opengl/renderer_opengl.cpp |   46 ++++
+ src/video_core/renderer_opengl/renderer_opengl.h   |    2 
+ 19 files changed, 870 insertions(+), 51 deletions(-)
+ create mode 100644 src/video_core/renderer_opengl/gl_fence_wait.h
+ create mode 100644 src/video_core/renderer_opengl/peel_render_check.h
 
 diff --git a/src/core/memory.cpp b/src/core/memory.cpp
 index 3ef248c..5f2a734 100644

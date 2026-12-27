@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 1 Aug 2026 00:12:42 +0100
+Subject: [PATCH] InputManager: remove the default keyboard mapping
+
+Do not bind the keyboard to the controller automatically.
+---
+ pcsx2/Input/InputManager.cpp |   48 +++++++++++++++++++++---------------------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
+
 diff --git a/pcsx2/Input/InputManager.cpp b/pcsx2/Input/InputManager.cpp
 index 282790771..e11178dc8 100644
 --- a/pcsx2/Input/InputManager.cpp

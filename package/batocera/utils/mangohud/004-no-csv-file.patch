@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lbrpdx <lionel.bringuier@gmail.com>
+Date: Fri, 16 Jan 2026 16:43:20 -0800
+Subject: [PATCH] logging: do not write the summary file
+
+Only keep the main log.
+---
+ src/logging.cpp |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/src/logging.cpp b/src/logging.cpp
 index de82fa4..b78aa40 100644
 --- a/src/logging.cpp

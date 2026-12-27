@@ -1,3 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 19 Dec 2026 22:05:12 +0000
+Subject: [PATCH] scrapers: add libretro thumbnails
+
+Download the game images from the libretro thumbnail server.
+---
+ es-app/CMakeLists.txt                             |    2 
+ es-app/src/scrapers/LibretroThumbnailsScraper.cpp |  204 +++++++++++++++++++++
+ es-app/src/scrapers/LibretroThumbnailsScraper.h   |   43 ++++
+ es-app/src/scrapers/Scraper.cpp                   |    2 
+ 4 files changed, 251 insertions(+)
+ create mode 100644 es-app/src/scrapers/LibretroThumbnailsScraper.cpp
+ create mode 100644 es-app/src/scrapers/LibretroThumbnailsScraper.h
+
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
 index a164494..23ea1f1 100644
 --- a/es-app/CMakeLists.txt

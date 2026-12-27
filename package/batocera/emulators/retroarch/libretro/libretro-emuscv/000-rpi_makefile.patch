@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Tue, 26 Oct 2021 09:00:20 -0400
+Subject: [PATCH] Makefile: fix the Raspberry Pi options
+
+Only use the -marm flag for the 32-bit targets.
+---
+ Makefile.libretro |   14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
 diff --git a/Makefile.libretro b/Makefile.libretro
 --- a/Makefile.libretro
 +++ b/Makefile.libretro

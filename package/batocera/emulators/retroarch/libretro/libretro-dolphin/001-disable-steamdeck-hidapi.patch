@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 1 Jan 2026 12:37:31 +0000
+Subject: [PATCH] ControllerInterface: disable the Steam Deck HIDAPI input
+
+Use the standard evdev input instead.
+---
+ .../ControllerInterface/ControllerInterface.h      |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/Source/Core/InputCommon/ControllerInterface/ControllerInterface.h b/Source/Core/InputCommon/ControllerInterface/ControllerInterface.h
 index 8e97573894..ca5193b484 100644
 --- a/Source/Core/InputCommon/ControllerInterface/ControllerInterface.h

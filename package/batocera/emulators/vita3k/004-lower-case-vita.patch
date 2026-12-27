@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 8 May 2024 11:05:22 +1000
+Subject: [PATCH] cmake: use a lower case program name
+
+Name the application "vita3k".
+---
+ cmake/version.cmake |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/cmake/version.cmake b/cmake/version.cmake
 index 8cfdfe94a..b0c1d526c 100644
 --- a/cmake/version.cmake

@@ -1,7 +1,13 @@
-Require storage-buffer support during Vulkan device selection
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Bryan Forbes <bryan@reigndropsfall.net>
+Date: Sun, 20 Dec 2026 19:57:24 -0600
+Subject: [PATCH] Require storage-buffer support during Vulkan device selection
 
 Check paraLLEl-RDP requirements in the same Vulkan instance that will
 present the game. Keep an explicit GPU index if that device is compatible.
+---
+ .../parallel-rdp-standalone/vulkan/context.cpp     |   60 ++++++++++++++++++--
+ 1 file changed, 53 insertions(+), 7 deletions(-)
 
 diff --git a/parallel-rdp/parallel-rdp-standalone/vulkan/context.cpp b/parallel-rdp/parallel-rdp-standalone/vulkan/context.cpp
 --- a/parallel-rdp/parallel-rdp-standalone/vulkan/context.cpp

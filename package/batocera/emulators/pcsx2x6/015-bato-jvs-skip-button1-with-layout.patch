@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 30 Nov 2026 08:40:05 +1000
+Subject: [PATCH] InputManager: skip JVS button 1 when a layout is loaded
+
+A game layout owns the action buttons, so only keep this button as the
+Enter switch without one.
+---
+ pcsx2/Input/InputManager.cpp |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
 diff --git a/pcsx2/Input/InputManager.cpp b/pcsx2/Input/InputManager.cpp
 --- a/pcsx2/Input/InputManager.cpp
 +++ b/pcsx2/Input/InputManager.cpp

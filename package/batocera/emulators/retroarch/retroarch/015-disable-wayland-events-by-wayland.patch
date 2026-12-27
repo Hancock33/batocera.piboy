@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 16 Feb 2023 21:43:36 +0000
+Subject: [PATCH] wayland: do not use the Wayland input driver
+
+Leave the input to the configured driver, such as udev.
+---
+ gfx/drivers_context/wayland_ctx.c    |    4 ++++
+ gfx/drivers_context/wayland_vk_ctx.c |    4 ++++
+ 2 files changed, 8 insertions(+)
+
 diff --git a/gfx/drivers_context/wayland_ctx.c b/gfx/drivers_context/wayland_ctx.c
 index f587894..d76ffd8 100644
 --- a/gfx/drivers_context/wayland_ctx.c

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 8 Aug 2026 23:03:16 +0100
+Subject: [PATCH] cmake: use a sol2 version which supports Lua 5.5
+
+Change the download address and checksum.
+---
+ 3rdParty/sol2/CMakeLists.txt |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/3rdParty/sol2/CMakeLists.txt b/3rdParty/sol2/CMakeLists.txt
 index 4775fdc26..966fce637 100644
 --- a/3rdParty/sol2/CMakeLists.txt

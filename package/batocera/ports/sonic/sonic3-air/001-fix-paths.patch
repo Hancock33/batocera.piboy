@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Tue, 14 Nov 2023 23:00:25 +1000
+Subject: [PATCH] Use the Batocera folders
+
+Read the configuration from the application data folder and the game
+from /userdata/roms/ports/sonic3-air.
+---
+ .../source/oxygen/application/EngineMain.cpp       |    2 +-
+ .../source/oxygen/resources/ResourcesCache.cpp     |    2 +-
+ .../source/oxygenserver/main_server.cpp            |    2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/Oxygen/oxygenengine/source/oxygen/application/EngineMain.cpp b/Oxygen/oxygenengine/source/oxygen/application/EngineMain.cpp
 --- a/Oxygen/oxygenengine/source/oxygen/application/EngineMain.cpp
 +++ b/Oxygen/oxygenengine/source/oxygen/application/EngineMain.cpp

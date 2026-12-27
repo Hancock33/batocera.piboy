@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:49 +0000
+Subject: [PATCH] unpack: ignore the case of the file names
+
+The original DOS files have upper case names.
+---
+ ja/unpack.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
 diff --git a/ja/unpack.c b/ja/unpack.c
 index 67c51be..d2a98e2 100644
 --- a/ja/unpack.c

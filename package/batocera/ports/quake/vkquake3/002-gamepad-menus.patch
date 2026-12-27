@@ -1,4 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] sdl_input: control the menus with a gamepad
+
 Control the menus with a pad: d-pad, A to select and B or Start to go back.
+---
+ code/sdl/sdl_input.c |   28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/code/sdl/sdl_input.c b/code/sdl/sdl_input.c
 index 4d50239..1761e6a 100644

@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 31 Aug 2024 20:27:44 +0000
+Subject: [PATCH] Add an option to increment the save state slot
+
+Select the next slot automatically with the AutoIncrementSlot setting.
+---
+ Source/Core/Core/Config/MainSettings.cpp |    2 ++
+ Source/Core/Core/Config/MainSettings.h   |    2 ++
+ Source/Core/DolphinQt/MainWindow.cpp     |    4 ++++
+ 3 files changed, 8 insertions(+)
+
 diff --git a/Source/Core/Core/Config/MainSettings.cpp b/Source/Core/Core/Config/MainSettings.cpp
 index 7d44880..88c20b3 100644
 --- a/Source/Core/Core/Config/MainSettings.cpp

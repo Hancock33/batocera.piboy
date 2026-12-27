@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 8 Feb 2022 21:17:21 +0000
+Subject: [PATCH] Gameplay: use the joystick by default
+
+Select it for player 1 instead of the keyboard.
+---
+ Hurrican/src/Gameplay.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/Hurrican/src/Gameplay.cpp b/Hurrican/src/Gameplay.cpp
 --- a/Hurrican/src/Gameplay.cpp
 +++ b/Hurrican/src/Gameplay.cpp

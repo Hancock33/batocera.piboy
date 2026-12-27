@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 4 Feb 2026 07:43:46 -0800
+Subject: [PATCH] layout: fix the special characters
+
+Replace the emoji layout and complete the lists of accented characters.
+---
+ layout.mobintl.h |  280 +++++++++++++++++++++++-------------------------------
+ 1 file changed, 121 insertions(+), 159 deletions(-)
+
 diff --git a/layout.mobintl.h b/layout.mobintl.h
 index d42c19f..e04a8f3 100644
 --- a/layout.mobintl.h

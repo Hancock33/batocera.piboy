@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 26 May 2024 20:03:59 +0000
+Subject: [PATCH] input: poll the guns when there is no SDL event
+
+Process the udev events even if SDL has nothing to report.
+---
+ src/io/input.cpp |    9 +++++++++
+ 1 file changed, 9 insertions(+)
+
 diff --git a/src/io/input.cpp b/src/io/input.cpp
 index f61d9ce..ed65132 100644
 --- a/src/io/input.cpp

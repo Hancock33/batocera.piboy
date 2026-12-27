@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 21 Nov 2026 10:02:15 +0000
+Subject: [PATCH] q_shared: use the rtcw folder
+
+Match the folder name used by Batocera.
+---
+ SP/code/qcommon/q_shared.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/SP/code/qcommon/q_shared.h b/SP/code/qcommon/q_shared.h
 index c2888d36..fc67eaea 100644
 --- a/SP/code/qcommon/q_shared.h

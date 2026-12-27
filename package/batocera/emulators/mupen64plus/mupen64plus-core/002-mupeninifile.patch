@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 17 Feb 2019 18:54:20 +0100
+Subject: [PATCH] rom: use a fixed path for mupen64plus.ini
+
+Read it from /usr/share/mupen64plus.
+---
+ src/main/rom.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/src/main/rom.c b/src/main/rom.c
 index 445610a9..150a4d9f 100644
 --- a/src/main/rom.c

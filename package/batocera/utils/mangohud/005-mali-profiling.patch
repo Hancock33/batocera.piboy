@@ -1,6 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 25 Sep 2026 16:35:29 +1000
+Subject: [PATCH] gpu: switch on the Mali profiling
+
 panfrost and panthor only report per-job GPU time in fdinfo while the
 sysfs profiling switch is on, so the GPU load reads 0. Switch it on when
 MangoHud creates the GPU backend.
+---
+ mangohud-next/server/metrics/gpu/panfrost.cpp |   18 ++++++++++++++++++
+ mangohud-next/server/metrics/gpu/panfrost.hpp |    3 +++
+ mangohud-next/server/metrics/gpu/panthor.cpp  |    2 ++
+ 3 files changed, 23 insertions(+)
 
 diff --git a/mangohud-next/server/metrics/gpu/panfrost.cpp b/mangohud-next/server/metrics/gpu/panfrost.cpp
 index 182658d..ac27f5d 100644

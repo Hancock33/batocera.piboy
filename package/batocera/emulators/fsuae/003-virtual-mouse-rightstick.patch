@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Thu, 12 Feb 2026 23:59:28 -0500
+Subject: [PATCH] mainloop: move the mouse with the right stick
+
+Emulate the Amiga mouse with a gamepad, with the stick press as the left
+button.
+---
+ od-fs/fs/emu/mainloop.cpp |  104 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+
 diff --git a/od-fs/fs/emu/mainloop.cpp b/od-fs/fs/emu/mainloop.cpp
 index 7d88417..df47fd0 100644
 --- a/od-fs/fs/emu/mainloop.cpp

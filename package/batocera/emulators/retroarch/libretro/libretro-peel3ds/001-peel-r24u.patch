@@ -1,7 +1,164 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 19 Dec 2026 12:25:02 +1000
+Subject: [PATCH] Peel-3DS r24u: port the RG DS Plus changes of Azahar RF
+
 Peel-3DS r24u: Noctil Patchworks' RG DS Plus port of Azahar RF (GLES renderer, AArch64 PICA JIT and Dynarmic backports, geometry shader fast emit, general fragment shaders, shader lookahead).
 
 From the core of https://github.com/ievy3/Peel-3DS/releases/download/v0.1.4/Peel-3DS-v0.1.4-source.tar.gz
 GPL-3.0-or-later, as the core. The comment wording follows the base of Peel-3DS v0.3.0.
+---
+ CMakeModules/GenerateSCMRev.cmake                  |    9 
+ .../dynarmic/backend/arm64/a32_address_space.cpp   |   61 
+ .../src/dynarmic/backend/arm64/a32_address_space.h |    2 
+ .../backend/arm64/a32_direct_translator.cpp        |  158 +
+ .../dynarmic/backend/arm64/a32_direct_translator.h |   10 
+ .../dynarmic/src/dynarmic/interface/A32/config.h   |   13 
+ src/citra_libretro/CMakeLists.txt                  |    8 
+ src/citra_libretro/citra_libretro.cpp              |  122 +
+ src/citra_libretro/core_settings.cpp               |  117 -
+ src/citra_libretro/emu_window/libretro_window.cpp  |   77 
+ src/citra_libretro/emu_window/libretro_window.h    |    8 
+ src/citra_libretro/environment.cpp                 |   28 
+ src/citra_libretro/environment.h                   |    4 
+ src/citra_libretro/libretro_vk.cpp                 |  115 +
+ src/citra_libretro/vk_gl_bridge.cpp                |  571 +++
+ src/citra_libretro/vk_gl_bridge.h                  |   60 
+ src/common/CMakeLists.txt                          |    2 
+ src/common/file_util.cpp                           |   98 +
+ src/common/file_util.h                             |   20 
+ src/common/frame_trace.cpp                         |  350 ++
+ src/common/frame_trace.h                           |  115 +
+ src/common/memory_view.cpp                         |   24 
+ src/common/memory_view.h                           |    6 
+ src/core/core.cpp                                  |   45 
+ src/core/core_timing.h                             |    3 
+ src/core/file_sys/archive_source_sd_savedata.cpp   |   28 
+ src/core/file_sys/disk_archive.cpp                 |   35 
+ src/core/file_sys/ncch_container.cpp               |   50 
+ src/core/file_sys/peel_mods.h                      |  111 +
+ src/core/file_sys/savedata_archive.cpp             |    9 
+ src/core/hle/kernel/hle_ipc.cpp                    |   25 
+ src/core/hle/kernel/hle_ipc.h                      |   36 
+ src/core/hle/kernel/process.cpp                    |    7 
+ src/core/hle/kernel/shared_page.cpp                |   15 
+ src/core/hle/kernel/thread.cpp                     |   16 
+ src/core/hle/service/cam/y2r_u.cpp                 |    1 
+ src/core/hle/service/fs/file.cpp                   |   22 
+ src/core/hle/service/ldr_ro/cro_helper.cpp         |   63 
+ src/core/hle/service/ldr_ro/cro_helper.h           |    6 
+ src/core/hle/service/ldr_ro/ldr_ro.cpp             |   28 
+ src/core/memory.cpp                                |  410 ++
+ src/core/memory.h                                  |   40 
+ src/core/perf_stats.cpp                            |   26 
+ src/core/perf_stats.h                              |   10 
+ src/video_core/CMakeLists.txt                      |    4 
+ src/video_core/frame_liveness.cpp                  |  365 ++
+ src/video_core/frame_liveness.h                    |   39 
+ src/video_core/gl_render_thread.cpp                |  350 ++
+ src/video_core/gl_render_thread.h                  |   88 
+ src/video_core/gl_timeline.h                       |  800 ++++
+ src/video_core/gpu.cpp                             |  665 ++++
+ src/video_core/gpu.h                               |   29 
+ src/video_core/gpu_impl.h                          |   30 
+ src/video_core/host_shaders/CMakeLists.txt         |    2 
+ .../host_shaders/opengl_present_sgsr1.frag         |  140 +
+ .../texture_filtering/box_downscale_rgba8.frag     |   30 
+ src/video_core/peel_frameskip.h                    | 1165 ++++++
+ src/video_core/peel_gles.h                         |   82 
+ src/video_core/pica/geometry_pipeline.cpp          |   13 
+ src/video_core/pica/peel_gs_fast.h                 |  258 +
+ src/video_core/pica/peel_sw_vertex.h               |  394 ++
+ src/video_core/pica/pica_core.cpp                  | 1027 ++++++
+ src/video_core/pica/pica_core.h                    |   86 
+ src/video_core/pica/primitive_assembly.h           |   47 
+ src/video_core/pica/shader_setup.cpp               |  138 +
+ src/video_core/pica/shader_setup.h                 |   55 
+ src/video_core/pica/shader_unit.cpp                |   24 
+ src/video_core/pica/shader_unit.h                  |   11 
+ src/video_core/rasterizer_accelerated.cpp          |   72 
+ src/video_core/rasterizer_accelerated.h            |   24 
+ src/video_core/rasterizer_cache/framebuffer_base.h |   12 
+ src/video_core/rasterizer_cache/node_pool.h        |    2 
+ src/video_core/rasterizer_cache/peel_bottom.h      |  110 +
+ src/video_core/rasterizer_cache/rasterizer_cache.h |  880 +++++
+ .../rasterizer_cache/rasterizer_cache_base.h       |  156 +
+ src/video_core/rasterizer_cache/surface_base.cpp   |   16 
+ src/video_core/rasterizer_cache/surface_params.h   |   11 
+ src/video_core/rasterizer_cache/surface_scale.h    |   19 
+ src/video_core/rasterizer_cache/utils.h            |    3 
+ src/video_core/rasterizer_interface.h              |   14 
+ src/video_core/renderer_base.cpp                   |    3 
+ src/video_core/renderer_base.h                     |    5 
+ src/video_core/renderer_opengl/gl_blit_helper.cpp  |  241 +
+ src/video_core/renderer_opengl/gl_blit_helper.h    |   14 
+ src/video_core/renderer_opengl/gl_draw_memo.h      |  194 +
+ src/video_core/renderer_opengl/gl_driver.cpp       |    3 
+ src/video_core/renderer_opengl/gl_driver.h         |    6 
+ src/video_core/renderer_opengl/gl_pass_stats.cpp   |  174 +
+ src/video_core/renderer_opengl/gl_pass_stats.h     |   50 
+ src/video_core/renderer_opengl/gl_peel_switches.h  |  172 +
+ src/video_core/renderer_opengl/gl_present_skip.h   |   82 
+ src/video_core/renderer_opengl/gl_rasterizer.cpp   | 2138 ++++++++++++
+ src/video_core/renderer_opengl/gl_rasterizer.h     |  196 +
+ .../renderer_opengl/gl_resource_manager.cpp        |   10 
+ .../renderer_opengl/gl_resource_manager.h          |    4 
+ .../renderer_opengl/gl_shader_disk_cache.cpp       |  290 +-
+ .../renderer_opengl/gl_shader_disk_cache.h         |   23 
+ .../renderer_opengl/gl_shader_manager.cpp          | 3599 ++++++++++++++++++++
+ src/video_core/renderer_opengl/gl_shader_manager.h |   82 
+ src/video_core/renderer_opengl/gl_shader_util.cpp  |   29 
+ src/video_core/renderer_opengl/gl_state.cpp        |  215 +
+ src/video_core/renderer_opengl/gl_state.h          |   15 
+ .../renderer_opengl/gl_stream_buffer.cpp           |  483 +++
+ src/video_core/renderer_opengl/gl_stream_buffer.h  |   65 
+ .../renderer_opengl/gl_texture_runtime.cpp         |  131 +
+ .../renderer_opengl/gl_texture_runtime.h           |   45 
+ src/video_core/renderer_opengl/renderer_opengl.cpp |  492 +++
+ src/video_core/renderer_opengl/renderer_opengl.h   |   81 
+ src/video_core/renderer_vulkan/vk_rasterizer.cpp   |    1 
+ src/video_core/renderer_vulkan/vk_scheduler.cpp    |   48 
+ .../renderer_vulkan/vk_texture_runtime.h           |   15 
+ .../shader/generator/glsl_fs_shader_gen.cpp        |  882 +++++
+ .../shader/generator/glsl_fs_shader_gen.h          |   34 
+ .../shader/generator/glsl_shader_decompiler.cpp    |  220 +
+ .../shader/generator/glsl_shader_decompiler.h      |    7 
+ .../shader/generator/glsl_shader_gen.cpp           |   78 
+ src/video_core/shader/generator/pica_fs_config.cpp |    4 
+ src/video_core/shader/generator/profile.h          |   10 
+ src/video_core/shader/generator/shader_gen.cpp     |   38 
+ src/video_core/shader/generator/shader_gen.h       |   13 
+ src/video_core/shader/generator/shader_uniforms.h  |    7 
+ src/video_core/shader/shader_jit_a64_compiler.cpp  |   24 
+ src/video_core/work_rules.cpp                      |   73 
+ src/video_core/work_rules.h                        |   28 
+ src/video_core/work_rules/repeated_eye_rule.cpp    |   27 
+ src/video_core/work_rules/repeated_eye_rule.h      |    2 
+ src/video_core/work_rules/repeated_run_rule.cpp    |   29 
+ src/video_core/work_rules/repeated_run_rule.h      |    3 
+ src/video_core/work_rules/twin_pass_rule.cpp       |   45 
+ src/video_core/work_rules/twin_pass_rule.h         |    3 
+ 130 files changed, 19916 insertions(+), 642 deletions(-)
+ create mode 100755 src/citra_libretro/vk_gl_bridge.cpp
+ create mode 100755 src/citra_libretro/vk_gl_bridge.h
+ create mode 100644 src/common/frame_trace.cpp
+ create mode 100644 src/common/frame_trace.h
+ create mode 100644 src/core/file_sys/peel_mods.h
+ create mode 100644 src/video_core/gl_render_thread.cpp
+ create mode 100644 src/video_core/gl_render_thread.h
+ create mode 100755 src/video_core/gl_timeline.h
+ create mode 100644 src/video_core/host_shaders/opengl_present_sgsr1.frag
+ create mode 100644 src/video_core/host_shaders/texture_filtering/box_downscale_rgba8.frag
+ create mode 100755 src/video_core/peel_frameskip.h
+ create mode 100644 src/video_core/peel_gles.h
+ create mode 100644 src/video_core/pica/peel_gs_fast.h
+ create mode 100644 src/video_core/pica/peel_sw_vertex.h
+ create mode 100644 src/video_core/rasterizer_cache/peel_bottom.h
+ create mode 100644 src/video_core/renderer_opengl/gl_draw_memo.h
+ create mode 100644 src/video_core/renderer_opengl/gl_pass_stats.cpp
+ create mode 100644 src/video_core/renderer_opengl/gl_pass_stats.h
+ create mode 100644 src/video_core/renderer_opengl/gl_peel_switches.h
+ create mode 100644 src/video_core/renderer_opengl/gl_present_skip.h
 
 diff --git a/CMakeModules/GenerateSCMRev.cmake b/CMakeModules/GenerateSCMRev.cmake
 index b9a93649..c0a44456 100644

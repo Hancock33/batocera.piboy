@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 19 Jul 2026 14:09:43 +1000
+Subject: [PATCH] SDLInputSource: fix the InputBindingKey initialisation
+
+Set the fields in a way that the compiler accepts when a controller is
+disconnected.
+---
+ pcsx2/Input/SDLInputSource.cpp |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
 diff --git a/pcsx2/Input/SDLInputSource.cpp b/pcsx2/Input/SDLInputSource.cpp
 index 487755351..4896e4d69 100644
 --- a/pcsx2/Input/SDLInputSource.cpp

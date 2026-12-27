@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 8 Jun 2026 22:52:06 +1000
+Subject: [PATCH] main_window: add a shortcut to exit
+
+Quit the emulator from the keyboard without waiting for the guest
+threads, which can hang.
+---
+ vita3k/gui-qt/src/main_window.cpp |   19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
 index e392980..084d008 100644
 --- a/vita3k/gui-qt/src/main_window.cpp

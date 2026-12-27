@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 7 Sep 2026 15:59:56 -0700
+Subject: [PATCH] BuildVersion: use a fixed version
+
+RetroAchievements needs a valid version number, which cannot be read
+from git here.
+---
+ pcsx2/BuildVersion.cpp |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
 diff --git a/pcsx2/BuildVersion.cpp b/pcsx2/BuildVersion.cpp
 index 6e7e36c..5d49338 100644
 --- a/pcsx2/BuildVersion.cpp

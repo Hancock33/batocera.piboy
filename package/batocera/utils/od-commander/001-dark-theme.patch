@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 9 Aug 2025 10:57:33 +0100
+Subject: [PATCH] palette: use a dark theme
+
+Change the colours of the panels, text and icons.
+---
+ palette.cpp |   20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
 diff --git a/palette.cpp b/palette.cpp
 index 237d105..229ef8c 100644
 --- a/palette.cpp

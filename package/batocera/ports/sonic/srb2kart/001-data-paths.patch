@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 19 Sep 2022 18:14:45 +0100
+Subject: [PATCH] d_main: use /userdata/system/configs
+
+Set a fixed configuration folder.
+---
+ src/d_main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/d_main.c b/src/d_main.c
 --- a/src/d_main.c
 +++ b/src/d_main.c

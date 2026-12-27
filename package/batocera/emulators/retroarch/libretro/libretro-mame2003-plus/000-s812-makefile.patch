@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Demetris Ierokipides <ierokipides.dem@gmail.com>
+Date: Tue, 19 Jan 2021 00:05:16 +0200
+Subject: [PATCH] Makefile: add the Amlogic S812
+
+Set the compiler options for this SoC.
+---
+ Makefile |   23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 30 Apr 2022 14:17:15 +0100
+Subject: [PATCH] baselayer: limit the frame rate to 240
+
+Set a default maximum instead of none.
+---
+ source/build/src/baselayer.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/source/build/src/baselayer.cpp b/source/build/src/baselayer.cpp
 index d1fa14e5f..b49a60984 100644
 --- a/source/build/src/baselayer.cpp

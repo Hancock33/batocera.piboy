@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 29 Aug 2025 16:57:34 +0100
+Subject: [PATCH] Remove the warnings shown at start-up
+
+Hide the texture cache, environment and unofficial build messages.
+---
+ src/core/system.cpp           |    7 -------
+ src/duckstation-qt/qthost.cpp |    8 +-------
+ src/util/imgui_manager.cpp    |    2 +-
+ 3 files changed, 2 insertions(+), 15 deletions(-)
+
 diff --git a/src/core/system.cpp b/src/core/system.cpp
 index 74dc187..16bd238 100644
 --- a/src/core/system.cpp

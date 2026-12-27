@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 3 Oct 2024 18:13:31 +1000
+Subject: [PATCH] rt_datadir: do not add a games subfolder
+
+Use the data folder as it is given.
+---
+ rott/rt_datadir.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/rott/rt_datadir.c b/rott/rt_datadir.c
 --- a/rott/rt_datadir.c
 +++ b/rott/rt_datadir.c

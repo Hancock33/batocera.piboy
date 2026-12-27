@@ -1,3 +1,6 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Tue, 3 Feb 2026 00:36:38 -0500
 Subject: [PATCH] Add evdev lightgun support
 
 Open up to four light guns tagged ID_INPUT_GUN by udev, grab them and
@@ -5,10 +8,10 @@ feed their absolute position and buttons to emulated ports 0-3. The
 devices are read from a thread that sleeps in poll() and drops a gun
 that goes away. Linux only; links libudev explicitly.
 ---
- core/sdl/CMakeLists.txt     |   7 ++
- core/sdl/evdev_lightgun.cpp | 215 ++++++++++++++++++++++++++++++++++++
- core/sdl/evdev_lightgun.h   |  37 +++++++
- core/sdl/sdl.cpp            |   9 ++
+ core/sdl/CMakeLists.txt     |    7 +
+ core/sdl/evdev_lightgun.cpp |  215 +++++++++++++++++++++++++++++++++++++++++++
+ core/sdl/evdev_lightgun.h   |   37 +++++++
+ core/sdl/sdl.cpp            |    9 ++
  4 files changed, 268 insertions(+)
  create mode 100644 core/sdl/evdev_lightgun.cpp
  create mode 100644 core/sdl/evdev_lightgun.h

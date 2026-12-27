@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Aug 2023 22:42:49 +0200
+Subject: [PATCH] SConstruct: accept SDL with OpenGL ES only
+
+Do not require desktop OpenGL in the SDL check.
+---
+ SConstruct |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/SConstruct b/SConstruct
 --- a/SConstruct
 +++ b/SConstruct

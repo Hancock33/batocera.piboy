@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix the build with Linux 5.18
+
+Use the generic DMA functions instead of the PCI ones.
+---
+ src/shared/linux_osl.c |   21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
 diff -u -r a/src/shared/linux_osl.c b/src/shared/linux_osl.c
 --- a/src/shared/linux_osl.c	2022-05-24 20:51:15.662604980 +0000
 +++ b/src/shared/linux_osl.c	2022-05-24 21:13:38.264472425 +0000

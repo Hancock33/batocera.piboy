@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 13 Jan 2024 10:31:52 +0000
+Subject: [PATCH] info: use the zc210 sound fonts
+
+Share the files between both versions of the core.
+---
+ info/zc250x_libretro.info |   44 ++++++++++++++++++++++----------------------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
+
 diff --git a/info/zc250x_libretro.info b/info/zc250x_libretro.info
 index 4351728..06b498f 100644
 --- a/info/zc250x_libretro.info

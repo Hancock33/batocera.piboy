@@ -1,4 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:22:19 +0000
+Subject: [PATCH] inferno: quit without asking
+
 Quit without asking, so the exit hotkey works during a game.
+---
+ similar/main/inferno.cpp |    8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/similar/main/inferno.cpp b/similar/main/inferno.cpp
 index a398b85..7a871cd 100644

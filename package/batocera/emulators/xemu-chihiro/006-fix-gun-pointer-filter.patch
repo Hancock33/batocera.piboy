@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Thu, 8 Oct 2026 08:14:39 -0400
+Subject: [PATCH] xemu-pointer-evdev: accept guns with joystick buttons
+
+A device with a left mouse button is a pointer, even if it has joystick
+buttons too.
+---
+ ui/xemu-pointer-evdev.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
 diff --git a/ui/xemu-pointer-evdev.c b/ui/xemu-pointer-evdev.c
 index 434db8ea54..46be197d8a 100644
 --- a/ui/xemu-pointer-evdev.c

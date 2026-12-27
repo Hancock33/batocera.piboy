@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 2 Nov 2020 18:31:18 +0000
+Subject: [PATCH] Add mouse actions
+
+Allow a stick to move the mouse pointer.
+---
+ evmapy/config.py      |    4 +-
+ evmapy/multiplexer.py |   79 +++++++++++++++++++++++++++++++++++++++++++++----
+ evmapy/source.py      |   31 +++++++++++--------
+ 3 files changed, 92 insertions(+), 22 deletions(-)
+
 diff --git a/evmapy/config.py b/evmapy/config.py
 index d9494d0..cf0d8f4 100644
 --- a/evmapy/config.py

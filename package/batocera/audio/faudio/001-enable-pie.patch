@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain Tisserand <romain.tisserand@gmail.com>
+Date: Sat, 1 Aug 2020 10:33:02 +0200
+Subject: [PATCH] cmake: build position independent code
+
+Enable CMAKE_POSITION_INDEPENDENT_CODE.
+---
+ CMakeLists.txt |    3 +++
+ 1 file changed, 3 insertions(+)
+
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -42,6 +42,9 @@

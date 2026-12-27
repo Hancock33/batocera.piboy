@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 3 Aug 2016 23:31:20 +0200
+Subject: [PATCH] grub: remove the boot messages
+
+Do not print the welcome and "Booting" messages, for a cleaner boot.
+---
+ grub-core/kern/main.c   |    4 ++--
+ grub-core/normal/menu.c |    6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
 diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c
 index 3262444..3e37133 100644
 --- a/grub-core/kern/main.c

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 29 Apr 2020 20:48:33 +0000
+Subject: [PATCH] evdev: sort the controllers by device number
+
+List the devices in numerical order of their event node so that the
+controller order is stable.
+---
+ .../ControllerInterface/evdev/evdev.cpp            |   85 +++++++++++++++++++-
+ 1 file changed, 81 insertions(+), 4 deletions(-)
+
 diff --git a/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp b/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp
 index a72f07a..51cfafe 100644
 --- a/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp

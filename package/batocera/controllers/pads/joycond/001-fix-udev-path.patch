@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc <dmanlfc@gmail.com>
+Date: Fri, 23 Dec 2022 13:58:36 +1000
+Subject: [PATCH] udev: give the input group access to the controllers
+
+Use group permissions instead of setfacl, which is not available.
+---
+ udev/89-joycond.rules |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/udev/89-joycond.rules b/udev/89-joycond.rules
 index 85195b9..24ef09f 100644
 --- a/udev/89-joycond.rules

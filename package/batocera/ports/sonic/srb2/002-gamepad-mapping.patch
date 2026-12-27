@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 23 Dec 2026 12:08:20 +0000
+Subject: [PATCH] g_game: change the default controller mapping
+
+Set the axes and buttons for an Xbox style controller.
+---
+ src/g_game.c      |    4 +-
+ src/sdl/i_video.c |  128 +++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 126 insertions(+), 6 deletions(-)
+
 diff --git a/src/g_game.c b/src/g_game.c
 --- a/src/g_game.c
 +++ b/src/g_game.c

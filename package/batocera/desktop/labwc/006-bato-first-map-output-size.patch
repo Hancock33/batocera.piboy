@@ -1,7 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 21 Nov 2026 12:55:36 +1000
+Subject: [PATCH] view: use the client size in the first-map rules
+
 A new view is constrained to the output under the cursor before the
 first-map window rules run, so MoveToOutput placed it on its output with
 that output's size. Restore the client's size and constrain it to the
 output the rule picked.
+---
+ include/view.h |    2 ++
+ src/view.c     |   13 +++++++++++++
+ 2 files changed, 15 insertions(+)
 
 diff --git a/include/view.h b/include/view.h
 index 46943ab..d8b4bc0 100644

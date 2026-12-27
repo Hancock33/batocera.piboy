@@ -1,9 +1,16 @@
-Peel-3DS v0.3.0: gl-copy-budget
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-copy-budget
 
 Balance the cost of two successive GPU waits under sustained pressure.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/21-gl-copy-budget.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/renderer_opengl.cpp |   27 ++++++++++++++++----
+ src/video_core/renderer_opengl/renderer_opengl.h   |    2 +
+ 2 files changed, 24 insertions(+), 5 deletions(-)
 
 diff --git a/src/video_core/renderer_opengl/renderer_opengl.cpp b/src/video_core/renderer_opengl/renderer_opengl.cpp
 index 08fd45d..eec8949 100644

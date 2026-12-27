@@ -1,4 +1,7 @@
-Make the menus usable with a controller.
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 17:13:13 +0000
+Subject: [PATCH] Make the menus usable with a controller
 
 In the menus A selects and B goes back, instead of moving the cursor up and
 down like the in-game bindings. The left stick moves one step per push, it
@@ -10,6 +13,13 @@ left/right change the value and A accepts it.
 
 Forget the held keys when leaving a menu, the game doesn't see a button that
 is released inside it.
+---
+ src/dev.cpp           |    7 ++++--
+ src/gamma.cpp         |   32 +++++++++++++++++++++++++
+ src/loadgame.cpp      |   12 ++++++---
+ src/menu.cpp          |   39 +++++++++++++++++++++++++++++--
+ src/sdlport/event.cpp |   62 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 143 insertions(+), 9 deletions(-)
 
 --- a/src/dev.cpp
 +++ b/src/dev.cpp

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 25 Mar 2021 21:10:56 +0000
+Subject: [PATCH] main: set the home folder
+
+Store the data in /userdata/saves/flatpak/data.
+---
+ app/flatpak-main.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
 --- a/app/flatpak-main.c
 +++ b/app/flatpak-main.c
 @@ -939,6 +939,8 @@

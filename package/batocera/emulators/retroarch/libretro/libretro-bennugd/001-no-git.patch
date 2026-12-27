@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 18 Jan 2025 23:55:44 +0000
+Subject: [PATCH] Build without git
+
+Do not download the git version tracking module.
+---
+ core/CMakeLists.txt       |    5 ++---
+ core/common/bgd_version.c |    2 +-
+ core/include/git.h        |    4 ++++
+ 3 files changed, 7 insertions(+), 4 deletions(-)
+ create mode 100644 core/include/git.h
+
 diff --git a/core/CMakeLists.txt b/core/CMakeLists.txt
 index 1508239..1580620 100644
 --- a/core/CMakeLists.txt

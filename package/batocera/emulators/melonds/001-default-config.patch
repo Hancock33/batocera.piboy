@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain Tisserand <romain.tisserand@gmail.com>
+Date: Fri, 31 Jul 2020 19:13:26 +0200
+Subject: [PATCH] Config: use /userdata/system/configs/melonDS
+
+Set fixed paths for the current and older configuration files.
+---
+ src/frontend/qt_sdl/Config.cpp |   16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
 diff --git a/src/frontend/qt_sdl/Config.cpp b/src/frontend/qt_sdl/Config.cpp
 index f767fcc9..09a9ca1a 100644
 --- a/src/frontend/qt_sdl/Config.cpp

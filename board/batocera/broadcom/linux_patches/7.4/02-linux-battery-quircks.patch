@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 22 Apr 2021 07:20:57 +0000
+Subject: [PATCH] HID: input: ignore the battery of the 8BitDo SN30 Pro+
+
+Add HID_BATTERY_QUIRK_IGNORE for this controller when it is connected
+over Bluetooth.
+---
+ drivers/hid/hid-input.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
 index a4d3536c7af2..89b98090d2fe 100644
 --- a/drivers/hid/hid-input.c

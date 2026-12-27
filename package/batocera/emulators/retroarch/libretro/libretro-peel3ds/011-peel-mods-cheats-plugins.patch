@@ -1,9 +1,28 @@
-Peel-3DS v0.3.0: mods-cheats-plugins
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: mods-cheats-plugins
 
 Mod profiles, cheats and 3GX plugins, with checks of their files.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/09-mods-cheats-plugins.patch
 GPL-3.0-or-later, as the core.
+---
+ src/citra_libretro/citra_libretro.cpp  |   35 +++++++
+ src/core/cheats/gateway_cheat.cpp      |   40 +++++++-
+ src/core/core.cpp                      |   13 +++
+ src/core/file_sys/ncch_container.cpp   |  158 ++++++++++++++++++++++++++++++--
+ src/core/file_sys/ncch_container.h     |    2 
+ src/core/file_sys/patch.cpp            |   69 +++++++++++---
+ src/core/file_sys/peel_mods.h          |   55 +++++++++++
+ src/core/file_sys/peel_plugin.h        |  127 ++++++++++++++++++++++++++
+ src/core/file_sys/plugin_3gx.cpp       |  104 ++++++++++++++++++---
+ src/core/file_sys/plugin_3gx.h         |    3 +
+ src/core/hle/service/plgldr/plgldr.cpp |   89 ++++++++++--------
+ src/core/hle/service/plgldr/plgldr.h   |    6 +
+ src/core/loader/ncch.cpp               |   22 ++++
+ 13 files changed, 641 insertions(+), 82 deletions(-)
+ create mode 100644 src/core/file_sys/peel_plugin.h
 
 diff --git a/src/citra_libretro/citra_libretro.cpp b/src/citra_libretro/citra_libretro.cpp
 index 88e3ad6..43dd5cc 100644

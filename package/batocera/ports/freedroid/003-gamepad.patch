@@ -1,3 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 18:33:58 +0000
+Subject: [PATCH] Add gamepad support
+
+Support all the buttons, and aim and fire with the right stick.
+---
+ src/defs.h  |    8 +
+ src/influ.c |   14 ++-
+ src/input.c |  324 +++++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ src/menu.c  |    9 +-
+ src/misc.c  |   14 +++
+ src/proto.h |    2 
+ src/text.c  |    4 -
+ 7 files changed, 346 insertions(+), 29 deletions(-)
+
 diff --git a/src/defs.h b/src/defs.h
 index 10caf1b..3c1e59f 100644
 --- a/src/defs.h

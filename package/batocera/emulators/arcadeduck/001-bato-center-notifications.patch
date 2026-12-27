@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 30 Nov 2026 19:21:56 +1000
+Subject: [PATCH] imgui_fullscreen: centre the notifications
+
+Show the messages in the middle of the screen instead of at the side.
+---
+ src/util/imgui_fullscreen.cpp |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/src/util/imgui_fullscreen.cpp b/src/util/imgui_fullscreen.cpp
 index f9fe0ef..52c548d 100644
 --- a/src/util/imgui_fullscreen.cpp

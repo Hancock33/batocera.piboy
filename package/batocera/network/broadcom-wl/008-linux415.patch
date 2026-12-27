@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix the build with Linux 4.15
+
+Use the new timer functions.
+---
+ src/wl/sys/wl_linux.c |   15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
 --- a/src/wl/sys/wl_linux.c	2017-07-17 00:11:24.000000000 +0100
 +++ b/src/wl/sys/wl_linux.c	2018-01-27 09:49:47.057799596 +0000
 @@ -93,7 +93,11 @@

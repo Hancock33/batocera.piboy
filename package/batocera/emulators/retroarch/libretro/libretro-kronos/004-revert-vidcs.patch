@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 23 Apr 2026 20:01:31 +0100
+Subject: [PATCH] vidcs: go back to the previous version
+
+Undo upstream changes to the compute shader renderer.
+---
+ .../core/video/opengl/compute_shader/src/vidcs.c   | 2711 ++++++++------------
+ 1 file changed, 1086 insertions(+), 1625 deletions(-)
+
 diff --git a/yabause/src/core/video/opengl/compute_shader/src/vidcs.c b/yabause/src/core/video/opengl/compute_shader/src/vidcs.c
 index b29b32032..7b1e05c5a 100644
 --- a/yabause/src/core/video/opengl/compute_shader/src/vidcs.c

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 7 Apr 2022 16:14:14 +0000
+Subject: [PATCH] SaveState: name the save states after the game file
+
+Use the ROM file name as elsewhere in Batocera.
+---
+ Core/SaveState.cpp |    5 +++++
+ 1 file changed, 5 insertions(+)
+
 diff --git a/Core/SaveState.cpp b/Core/SaveState.cpp
 index de0454bb87..cf1ee9b1c2 100644
 --- a/Core/SaveState.cpp

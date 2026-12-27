@@ -1,7 +1,16 @@
-Peel-3DS v0.3.0: stable-targets
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: stable-targets
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/stable-targets.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/peel_dynamic.h                      |   20 +++++++++++++++++---
+ src/video_core/rasterizer_cache/peel_bottom.h      |    9 +++++++++
+ src/video_core/rasterizer_cache/rasterizer_cache.h |   18 ++++++++++++++++--
+ .../rasterizer_cache/rasterizer_cache_base.h       |    2 +-
+ 4 files changed, 43 insertions(+), 6 deletions(-)
 
 diff --git a/src/video_core/peel_dynamic.h b/src/video_core/peel_dynamic.h
 index de2f620..84827b4 100644

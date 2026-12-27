@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 30 Apr 2020 09:12:36 -0400
+Subject: [PATCH] Makefile: add RISC-V and fix the Raspberry Pi options
+
+Add a generic 64-bit RISC-V target and correct the ARM flags.
+---
+ Makefile.libretro |   27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
 diff --git a/Makefile.libretro b/Makefile.libretro
 --- a/Makefile.libretro
 +++ b/Makefile.libretro

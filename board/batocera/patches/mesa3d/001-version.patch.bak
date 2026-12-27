@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 10 Nov 2025 23:57:04 +0000
+Subject: [PATCH] Update the version to 26.3.2
+
+Set the reported Mesa version.
+---
+ VERSION |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/VERSION b/VERSION
 index 5c8be010ca6..c11bccaf97a 100644
 --- a/VERSION

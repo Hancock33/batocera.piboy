@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 9 Aug 2025 10:37:23 +0100
+Subject: [PATCH] cmake: always build Recast and Detour as static libraries
+
+Avoid shared libraries which are not installed.
+---
+ .../recastnavigation/Detour/CMakeLists.txt         |    2 +-
+ .../recastnavigation/DetourCrowd/CMakeLists.txt    |    2 +-
+ .../recastnavigation/Recast/CMakeLists.txt         |    2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/code/thirdparty/recastnavigation/Detour/CMakeLists.txt b/code/thirdparty/recastnavigation/Detour/CMakeLists.txt
 index c8eb858f..fad1d80b 100644
 --- a/code/thirdparty/recastnavigation/Detour/CMakeLists.txt

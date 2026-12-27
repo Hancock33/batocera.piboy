@@ -1,11 +1,14 @@
-Subject: [PATCH 3/3] Hide the menu bar in fullscreen
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 29 Jun 2026 12:00:56 +1000
+Subject: [PATCH] Hide the menu bar in fullscreen
 
 Remove the wx menu bar when entering fullscreen and restore it when
 leaving, so it does not cover the top of the picture. When deciding
 whether to size the render surface, check the window's own fullscreen
 state rather than the wx frame's, which may not have switched yet.
 ---
- src/xenia/ui/window_wx.cc | 12 +++++++++++-
+ src/xenia/ui/window_wx.cc |   12 +++++++++++-
  1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/src/xenia/ui/window_wx.cc b/src/xenia/ui/window_wx.cc

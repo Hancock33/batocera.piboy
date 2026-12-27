@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Subs <frog2wah@gmail.com>
+Date: Mon, 11 Jul 2016 13:45:22 +0200
+Subject: [PATCH] joystick: ignore the axes from ABS_MISC onwards
+
+Limit the axis scan so that multi-touch and miscellaneous axes are not
+counted as joystick axes.
+---
+ src/joystick/linux/SDL_sysjoystick.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
 diff --git a/src/joystick/linux/SDL_sysjoystick.c b/src/joystick/linux/SDL_sysjoystick.c
 index e790d633d..418ebc98b 100644
 --- a/src/joystick/linux/SDL_sysjoystick.c

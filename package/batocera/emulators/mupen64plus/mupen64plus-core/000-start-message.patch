@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Tue, 13 Feb 2018 09:08:46 +0100
+Subject: [PATCH] main: hide the "Mupen64Plus Started" message
+
+Do not show it when a game starts.
+---
+ src/main/main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/main/main.c b/src/main/main.c
 index 3296ac7..63512b5 100644
 --- a/src/main/main.c

@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Add gamepad support
+
 Make an Xbox style pad work without any configuration. It presses the default
 keys, the right stick is the mouse, and the sticks move the menu cursor.
+---
+ shared/sdl/sdl_input.cpp |  177 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 177 insertions(+)
 
 diff --git a/shared/sdl/sdl_input.cpp b/shared/sdl/sdl_input.cpp
 index 4987bd7..781d629 100644

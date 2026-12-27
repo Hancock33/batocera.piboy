@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mikhailzrick <90733003+Mikhailzrick@users.noreply.github.com>
+Date: Tue, 26 May 2026 18:00:51 -0500
+Subject: [PATCH] pad_thread: do not open the home menu with the PS button
+
+Batocera uses this button for its hotkeys.
+---
+ rpcs3/Input/pad_thread.cpp |   28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
 diff --git a/rpcs3/Input/pad_thread.cpp b/rpcs3/Input/pad_thread.cpp
 index c5eadc23c..b2d37312b 100644
 --- a/rpcs3/Input/pad_thread.cpp

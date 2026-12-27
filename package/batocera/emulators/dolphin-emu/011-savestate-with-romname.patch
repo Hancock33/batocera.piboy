@@ -1,3 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 8 Jul 2023 12:45:50 +0000
+Subject: [PATCH] Name the save states after the game file
+
+Use the ROM file name instead of the game ID, as elsewhere in Batocera.
+---
+ Source/Core/Core/BootManager.cpp   |    5 +++
+ Source/Core/Core/ConfigManager.cpp |    4 +++
+ Source/Core/Core/ConfigManager.h   |    4 +++
+ Source/Core/Core/Core.cpp          |    8 ++++-
+ Source/Core/Core/Core.h            |    1 +
+ Source/Core/Core/State.cpp         |   55 ++++++++++++++++++++++++++++--------
+ 6 files changed, 63 insertions(+), 14 deletions(-)
+
 diff --git a/Source/Core/Core/BootManager.cpp b/Source/Core/Core/BootManager.cpp
 index 7dbef55..916d9cd 100644
 --- a/Source/Core/Core/BootManager.cpp

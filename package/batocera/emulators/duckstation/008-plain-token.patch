@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 07:47:36 +0000
+Subject: [PATCH] achievements: accept a plain login token
+
+Use the token written by the launcher as it is when it cannot be
+decrypted.
+---
+ src/core/achievements.cpp |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
 diff --git a/src/core/achievements.cpp b/src/core/achievements.cpp
 index 876cf41..986ab95 100644
 --- a/src/core/achievements.cpp

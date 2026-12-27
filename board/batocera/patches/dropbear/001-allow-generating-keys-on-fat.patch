@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 28 Mar 2018 21:55:22 +0200
+Subject: [PATCH] dropbear: allow host keys to be generated on FAT
+
+Write the key file directly instead of using a temporary file and a hard
+link, which FAT does not support.
+---
+ src/gensignkey.c |   52 ++++++++++++++++++++++++++--------------------------
+ 1 file changed, 26 insertions(+), 26 deletions(-)
+
 diff --git a/src/gensignkey.c b/src/gensignkey.c
 index 295211d..4c18089 100644
 --- a/src/gensignkey.c

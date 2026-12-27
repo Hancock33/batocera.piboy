@@ -1,5 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Read the pads with the SDL game controller functions
+
 Read pads through SDL's game controller API, so that the buttons are the same on
 every pad, and add the triggers.
+---
+ Hurrican/src/DX8Joystick.cpp |  138 ++++++++++++++++++++++--------------------
+ Hurrican/src/DX8Joystick.hpp |    5 ++
+ 2 files changed, 76 insertions(+), 67 deletions(-)
 
 diff --git a/Hurrican/src/DX8Joystick.cpp b/Hurrican/src/DX8Joystick.cpp
 index 4bf9f26..e76c915 100644

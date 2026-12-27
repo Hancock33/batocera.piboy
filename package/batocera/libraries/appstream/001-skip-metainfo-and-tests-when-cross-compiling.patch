@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 18 Sep 2026 21:00:02 +1000
+Subject: [PATCH] meson: skip the metainfo and tests when cross-compiling
+
+They need appstreamcli and itstool on the build machine.
+---
+ data/meson.build |   11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
 diff --git a/data/meson.build b/data/meson.build
 index 3c9d6e76..078b3957 100644
 --- a/data/meson.build

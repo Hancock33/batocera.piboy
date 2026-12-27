@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 20 Dec 2026 20:57:12 +0000
+Subject: [PATCH] mp3_drmp3: open the files through the libretro VFS
+
+Map fopen64 to fopen, which is already redirected.
+---
+ platform/common/mp3_drmp3.c |    3 +++
+ 1 file changed, 3 insertions(+)
+
 diff --git a/platform/common/mp3_drmp3.c b/platform/common/mp3_drmp3.c
 --- a/platform/common/mp3_drmp3.c
 +++ b/platform/common/mp3_drmp3.c

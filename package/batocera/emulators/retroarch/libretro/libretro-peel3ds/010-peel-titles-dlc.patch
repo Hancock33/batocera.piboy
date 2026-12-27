@@ -1,9 +1,19 @@
-Peel-3DS v0.3.0: titles-dlc
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: titles-dlc
 
 Installation of CIA titles, updates and DLC.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/08-titles-dlc.patch
 GPL-3.0-or-later, as the core.
+---
+ src/citra_libretro/CMakeLists.txt     |    2 
+ src/citra_libretro/citra_libretro.cpp |    6 
+ src/citra_libretro/peel_titles.inc    | 1244 +++++++++++++++++++++++++++++++++
+ src/core/hle/service/am/am.cpp        |   18 
+ 4 files changed, 1259 insertions(+), 11 deletions(-)
+ create mode 100644 src/citra_libretro/peel_titles.inc
 
 diff --git a/src/citra_libretro/CMakeLists.txt b/src/citra_libretro/CMakeLists.txt
 index 83b20da..3dcac66 100644

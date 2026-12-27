@@ -1,5 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Control the menus and cutscenes with a gamepad
+
 Skip cutscenes with Start or B, and open the menu with Start. The guide button
 is the hotkey.
+---
+ TheForceEngine/TFE_Asset/ogvPlayer.cpp             |    3 ++-
+ TheForceEngine/TFE_DarkForces/Landru/cutscene.cpp  |    3 ++-
+ .../TFE_DarkForces/Landru/cutscene_player.cpp      |    4 ++--
+ TheForceEngine/TFE_Input/inputMapping.cpp          |    2 +-
+ 4 files changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/TheForceEngine/TFE_Asset/ogvPlayer.cpp b/TheForceEngine/TFE_Asset/ogvPlayer.cpp
 index e56b26e..0807f8a 100644

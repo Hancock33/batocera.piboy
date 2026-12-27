@@ -1,5 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:22:20 +0000
+Subject: [PATCH] Use an Xbox style controller layout
+
 Use an Xbox style layout: A jump, X shoot, B grenade, Y change weapon, RT lightning,
 LB power line, RB smart bomb. The left stick works as well as the D-pad.
+---
+ Hurrican/src/DX8Joystick.cpp |   14 ++++++++++----
+ Hurrican/src/Gameplay.cpp    |   29 +++++++++++++++++++----------
+ 2 files changed, 29 insertions(+), 14 deletions(-)
 
 diff --git a/Hurrican/src/DX8Joystick.cpp b/Hurrican/src/DX8Joystick.cpp
 index e76c915..ae96185 100644

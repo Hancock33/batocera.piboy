@@ -1,3 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 3 Oct 2021 23:35:22 +0100
+Subject: [PATCH] Use the installed data folder
+
+Read the files from /usr/share/prototype.
+---
+ Boss.cpp      |    2 
+ Demo.cpp      |    4 -
+ Engine.cpp    |  246 +++++++++++++++++++++++++++++----------------------------
+ FrontEnd.cpp  |    8 +-
+ Game.cpp      |    4 -
+ Log.cpp       |    4 -
+ ProtoType.cpp |    2 
+ 7 files changed, 135 insertions(+), 135 deletions(-)
+
 diff --git a/Boss.cpp b/Boss.cpp
 index 70952b2..14afee8 100644
 --- a/Boss.cpp

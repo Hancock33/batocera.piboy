@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 19 Jul 2026 14:09:43 +1000
+Subject: [PATCH] Fix the GS.h include path
+
+Use a relative path so that the right header is found on Linux.
+---
+ pcsx2/CDVD/CDVD.cpp                 |    2 +-
+ pcsx2/DebugTools/DebugInterface.cpp |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/pcsx2/CDVD/CDVD.cpp b/pcsx2/CDVD/CDVD.cpp
 index aa21baea9..8272ba48a 100644
 --- a/pcsx2/CDVD/CDVD.cpp

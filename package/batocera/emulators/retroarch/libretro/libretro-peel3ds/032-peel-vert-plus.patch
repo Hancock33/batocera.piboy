@@ -1,9 +1,25 @@
-Peel-3DS v0.3.0: vert-plus
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: vert-plus
 
 Expand the vertical view on recognized OpenGL top-screen passes.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/vert-plus.patch
 GPL-3.0-or-later, as the core.
+---
+ src/video_core/peel_vert.h                         |   48 ++++++++++++++++++++
+ src/video_core/pica/pica_core.cpp                  |   31 +++++++++++--
+ src/video_core/pica/pica_core.h                    |    4 ++
+ src/video_core/rasterizer_accelerated.cpp          |    3 +
+ src/video_core/rasterizer_cache/peel_bottom.h      |   10 +++-
+ src/video_core/rasterizer_cache/rasterizer_cache.h |   12 +++++
+ .../rasterizer_cache/rasterizer_cache_base.h       |   19 ++++++++
+ src/video_core/renderer_opengl/gl_rasterizer.cpp   |   35 +++++++++++++++
+ .../renderer_opengl/gl_shader_manager.cpp          |    8 ++-
+ .../shader/generator/glsl_shader_gen.cpp           |   20 ++++++++
+ 10 files changed, 175 insertions(+), 15 deletions(-)
+ create mode 100644 src/video_core/peel_vert.h
 
 diff --git a/src/video_core/peel_vert.h b/src/video_core/peel_vert.h
 new file mode 100644

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 1 Oct 2024 01:02:08 +0700
+Subject: [PATCH] Makefile: add the SM8250
+
+Set the compiler options for the Cortex-A77.
+---
+ Makefile |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
 diff --git a/Makefile b/Makefile
 index e1fa9a8..3d827ca 100644
 --- a/Makefile

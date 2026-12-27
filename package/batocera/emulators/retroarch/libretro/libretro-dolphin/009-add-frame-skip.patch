@@ -1,3 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 17:57:09 +0000
+Subject: [PATCH] libretro: add frame skipping
+
+Skip frames when the audio buffer of the frontend runs low.
+---
+ Source/Core/Core/Config/GraphicsSettings.cpp    |    1 
+ Source/Core/Core/Config/GraphicsSettings.h      |    1 
+ Source/Core/DolphinLibretro/Audio.cpp           |   32 ++++---
+ Source/Core/DolphinLibretro/Boot.cpp            |    2 
+ Source/Core/DolphinLibretro/Common/Options.cpp  |   16 +++
+ Source/Core/DolphinLibretro/Common/Options.h    |    1 
+ Source/Core/DolphinLibretro/Main.cpp            |    3 +
+ Source/Core/VideoCommon/BPStructs.cpp           |   32 +++++--
+ Source/Core/VideoCommon/CMakeLists.txt          |    2 
+ Source/Core/VideoCommon/FrameSkip.cpp           |  111 +++++++++++++++++++++++
+ Source/Core/VideoCommon/FrameSkip.h             |   33 +++++++
+ Source/Core/VideoCommon/Present.cpp             |    8 +-
+ Source/Core/VideoCommon/VertexLoaderManager.cpp |    5 +
+ Source/Core/VideoCommon/VideoConfig.cpp         |    1 
+ Source/Core/VideoCommon/VideoConfig.h           |    1 
+ 15 files changed, 227 insertions(+), 22 deletions(-)
+ create mode 100644 Source/Core/VideoCommon/FrameSkip.cpp
+ create mode 100644 Source/Core/VideoCommon/FrameSkip.h
+
 diff --git a/Source/Core/Core/Config/GraphicsSettings.cpp b/Source/Core/Core/Config/GraphicsSettings.cpp
 index 497adf0..bfb4df6 100644
 --- a/Source/Core/Core/Config/GraphicsSettings.cpp

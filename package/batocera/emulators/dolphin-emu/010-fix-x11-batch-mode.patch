@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 11 Jan 2026 10:27:54 +1000
+Subject: [PATCH] MainWindow: use full screen in batch mode
+
+Fix the rendering window under X11 when a game is started from the
+command line.
+---
+ Source/Core/DolphinQt/MainWindow.cpp |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
 diff --git a/Source/Core/DolphinQt/MainWindow.cpp b/Source/Core/DolphinQt/MainWindow.cpp
 index 5f8a64bf55..e8dba0dd22 100644
 --- a/Source/Core/DolphinQt/MainWindow.cpp

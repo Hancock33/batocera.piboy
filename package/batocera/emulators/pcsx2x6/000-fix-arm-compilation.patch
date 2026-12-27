@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 19 Jul 2026 14:09:43 +1000
+Subject: [PATCH] cmake: fix the build for ARM
+
+Check the target processor instead of the host one.
+---
+ cmake/BuildParameters.cmake |   35 ++++++++++++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
+
 diff --git a/cmake/BuildParameters.cmake b/cmake/BuildParameters.cmake
 index 80c44694b..7551ca4c5 100644
 --- a/cmake/BuildParameters.cmake

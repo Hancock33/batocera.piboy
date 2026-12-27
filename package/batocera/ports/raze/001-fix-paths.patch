@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jonathan Pettinger <jonathanpettinger@protonmail.com>
+Date: Tue, 28 Jun 2022 03:06:19 -0700
+Subject: [PATCH] Use the Batocera folders
+
+Change the data, configuration, save and log paths.
+---
+ source/common/platform/posix/sdl/i_main.cpp        |   18 -----
+ .../common/platform/posix/unix/i_specialpaths.cpp  |   68 ++------------------
+ source/core/gameconfigfile.cpp                     |    1 
+ source/core/gamecontrol.cpp                        |    2 -
+ 4 files changed, 11 insertions(+), 78 deletions(-)
+
 diff --git a/source/common/platform/posix/sdl/i_main.cpp b/source/common/platform/posix/sdl/i_main.cpp
 index 4f29bb76e..e780af5d2 100644
 --- a/source/common/platform/posix/sdl/i_main.cpp

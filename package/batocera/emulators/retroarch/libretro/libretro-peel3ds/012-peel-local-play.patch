@@ -1,9 +1,29 @@
-Peel-3DS v0.3.0: local-play
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: local-play
 
 Local wireless rooms, Download Play and the optional wireless log.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/10-local-play.patch
 GPL-3.0-or-later, as the core.
+---
+ src/citra_libretro/citra_libretro.cpp   |   26 +
+ src/citra_libretro/peel_net.cpp         | 1247 +++++++++++++++++++++++++++++++
+ src/core/CMakeLists.txt                 |    2 
+ src/core/file_sys/archive_ncch.cpp      |   12 
+ src/core/hle/service/dlp/dlp_srvr.cpp   |   18 
+ src/core/hle/service/nwm/nwm_uds.cpp    |  528 +++++++++++++
+ src/core/hle/service/nwm/uds_beacon.cpp |   14 
+ src/core/hle/service/nwm/uds_beacon.h   |    8 
+ src/network/packet.cpp                  |    4 
+ src/network/packet.h                    |   10 
+ src/network/peel_net_diag.h             |  199 +++++
+ src/network/room.cpp                    |  122 +++
+ src/network/room_member.cpp             |  168 ++++
+ 13 files changed, 2311 insertions(+), 47 deletions(-)
+ create mode 100644 src/citra_libretro/peel_net.cpp
+ create mode 100644 src/network/peel_net_diag.h
 
 diff --git a/src/citra_libretro/citra_libretro.cpp b/src/citra_libretro/citra_libretro.cpp
 index 43dd5cc..5b5cc4d 100644

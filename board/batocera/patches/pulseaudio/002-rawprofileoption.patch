@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 9 Sep 2021 11:54:51 +0000
+Subject: [PATCH] pactl: add a raw card profile command
+
+Print the card profiles in a simple format that scripts can parse.
+---
+ src/utils/pactl.c |   42 +++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
+
 diff --git a/src/utils/pactl.c b/src/utils/pactl.c
 index 9db1d6a..2de5257 100644
 --- a/src/utils/pactl.c

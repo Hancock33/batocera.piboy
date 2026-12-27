@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 12 Dec 2026 07:26:38 +0000
+Subject: [PATCH] input_udev: order the light guns with LIGHTGUN variables
+
+Let LIGHTGUN1, LIGHTGUN2 and so on name the device to use for each
+player.
+---
+ src/osd/modules/input/input_udev.cpp |   51 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 49 insertions(+), 2 deletions(-)
+
 diff --git a/src/osd/modules/input/input_udev.cpp b/src/osd/modules/input/input_udev.cpp
 index 2d54e66..538b1c9 100644
 --- a/src/osd/modules/input/input_udev.cpp

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 24 Feb 2024 11:55:14 +1000
+Subject: [PATCH] pironman: do not use sudo
+
+Batocera runs as root and does not include it.
+---
+ pironman/main.py |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/pironman/main.py b/pironman/main.py
 index c219f17..2e18aa3 100644
 --- a/pironman/main.py

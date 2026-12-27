@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 4 May 2025 21:55:24 +1000
+Subject: [PATCH] cross: use /userdata/system/configs/dosbox
+
+Set a fixed configuration folder.
+---
+ src/misc/cross.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/misc/cross.cpp b/src/misc/cross.cpp
 --- a/src/misc/cross.cpp
 +++ b/src/misc/cross.cpp

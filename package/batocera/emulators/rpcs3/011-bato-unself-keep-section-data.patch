@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 30 Nov 2026 16:17:51 +1000
+Subject: [PATCH] unself: keep the section data
+
+Do not overwrite section data with the program header table where they
+overlap, as in Deadstorm Pirates.
+---
+ rpcs3/Crypto/unself.h |   27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
 diff --git a/rpcs3/Crypto/unself.h b/rpcs3/Crypto/unself.h
 index 42b77a15a..e2026013d 100644
 --- a/rpcs3/Crypto/unself.h

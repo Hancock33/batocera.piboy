@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 27 Jul 2021 18:05:09 +0100
+Subject: [PATCH] Joystick: use the controller settings
+
+Apply the configured buttons, including the hotkey to exit.
+---
+ Base/Joystick.cpp |   50 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+
 diff --git a/Base/Joystick.cpp b/Base/Joystick.cpp
 index 4a08854..ceae0e7 100644
 --- a/Base/Joystick.cpp

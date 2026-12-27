@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 20 Dec 2022 23:17:49 +0000
+Subject: [PATCH] main: start in full screen by default
+
+Set _fullscreen to true.
+---
+ main.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/main.cpp b/main.cpp
 index 71e0ee1..ac3ef6b 100644
 --- a/main.cpp

@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 24 Aug 2024 20:25:47 +0000
+Subject: [PATCH] Add the -stateindex option
+
+Select the save state slot when a game starts.
+---
+ pcsx2-qt/QtHost.cpp |    5 +++++
+ pcsx2/VMManager.cpp |    6 ++++++
+ pcsx2/VMManager.h   |    1 +
+ 3 files changed, 12 insertions(+)
+
 diff --git a/pcsx2-qt/QtHost.cpp b/pcsx2-qt/QtHost.cpp
 index 55b10d4..aeb2ee2 100644
 --- a/pcsx2-qt/QtHost.cpp

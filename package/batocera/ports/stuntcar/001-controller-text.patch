@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 9 Oct 2021 11:55:15 +0100
+Subject: [PATCH] StuntCarRacer: describe the gamepad buttons
+
+Update the help text of the menus.
+---
+ StuntCarRacer.cpp |   26 ++++++++------------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
 diff --git a/StuntCarRacer.cpp b/StuntCarRacer.cpp
 index ab648ea..1cef650 100644
 --- a/StuntCarRacer.cpp

@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 9 Jan 2026 11:40:18 +1000
+Subject: [PATCH] labwc: allow the mouse cursor to be hidden for good
+
+Make HideCursor permanent and add a ShowCursor action to bring it back.
+---
+ src/action.c           |    6 +++++-
+ include/labwc.h        |    1 +
+ src/input/cursor.c     |   12 ++++++++++++
+ include/input/cursor.h |    2 ++
+ 4 files changed, 20 insertions(+), 1 deletion(-)
+
 diff --git a/src/action.c b/src/action.c
 index 4a1bd11..1ce5349 100644
 --- a/src/action.c

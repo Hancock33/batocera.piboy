@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 8 Jun 2020 20:17:23 +0000
+Subject: [PATCH] conf: create the database folder
+
+Make the missing parent folders at start-up.
+---
+ src/pacman/conf.c |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
 diff --git a/src/pacman/conf.c b/src/pacman/conf.c
 index e00c001f..e82ceb9f 100644
 --- a/src/pacman/conf.c

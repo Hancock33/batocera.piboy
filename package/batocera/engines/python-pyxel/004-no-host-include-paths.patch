@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 19 Dec 2026 05:26:33 +0000
+Subject: [PATCH] build: do not add the include paths of the build machine
+
+They break cross-compilation.
+---
+ crates/pyxel-core/build.rs |    9 ---------
+ 1 file changed, 9 deletions(-)
+
 diff --git a/crates/pyxel-core/build.rs b/crates/pyxel-core/build.rs
 --- a/crates/pyxel-core/build.rs
 +++ b/crates/pyxel-core/build.rs

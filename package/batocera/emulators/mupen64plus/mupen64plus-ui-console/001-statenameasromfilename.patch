@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 7 Apr 2022 16:14:14 +0000
+Subject: [PATCH] main: pass the ROM file name to the core
+
+Used to name the save states after the ROM file.
+---
+ src/main.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
+
 diff --git a/src/main.c b/src/main.c
 index 678fa1c..74f8472 100644
 --- a/src/main.c

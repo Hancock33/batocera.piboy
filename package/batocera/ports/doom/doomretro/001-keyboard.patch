@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 1 May 2022 22:40:46 +0100
+Subject: [PATCH] m_config: change the default controller mapping
+
+Use the D-pad for the movements and add a jump button.
+---
+ src/m_config.h |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
 diff --git a/src/m_config.h b/src/m_config.h
 --- a/src/m_config.h
 +++ b/src/m_config.h

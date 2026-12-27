@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 7 Jan 2021 18:53:41 +0000
+Subject: [PATCH] Savegame: load the controller settings from a file
+
+Read the mapping from /userdata/system/configs/solarus/pads.ini.
+---
+ include/solarus/core/Savegame.h |    1 +
+ src/core/Savegame.cpp           |   43 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+
 diff --git a/include/solarus/core/Savegame.h b/include/solarus/core/Savegame.h
 index f668b47..cd61eec 100644
 --- a/include/solarus/core/Savegame.h

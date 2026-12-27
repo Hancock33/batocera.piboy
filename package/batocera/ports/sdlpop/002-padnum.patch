@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 8 Jan 2021 20:27:00 +0000
+Subject: [PATCH] Add a joynum option
+
+Choose which controller to use on the command line.
+---
+ src/proto.h  |    2 +-
+ src/seg000.c |   11 +++++++++--
+ src/seg009.c |   11 ++++++-----
+ 3 files changed, 16 insertions(+), 8 deletions(-)
+
 diff --git a/src/proto.h b/src/proto.h
 index 4af7d68..9f90848 100644
 --- a/src/proto.h

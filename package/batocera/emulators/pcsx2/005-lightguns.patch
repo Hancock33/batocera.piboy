@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 10 May 2023 11:05:55 +0000
+Subject: [PATCH] Support light guns on Linux
+
+Read the guns through evdev, with one software cursor for each of them.
+---
+ pcsx2/ImGui/ImGuiManager.cpp       |    8 +
+ pcsx2/Input/InputManager.h         |    2 
+ pcsx2/USB/usb-lightgun/guncon2.cpp |  266 ++++++++++++++++++++++++++++++++++++
+ pcsx2/USB/usb-lightgun/guncon2.h   |    5 +
+ 4 files changed, 276 insertions(+), 5 deletions(-)
+
 diff --git a/pcsx2/ImGui/ImGuiManager.cpp b/pcsx2/ImGui/ImGuiManager.cpp
 index 53abe0f3f..66be5af8b 100644
 --- a/pcsx2/ImGui/ImGuiManager.cpp

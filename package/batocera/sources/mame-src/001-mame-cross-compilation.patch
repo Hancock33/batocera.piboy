@@ -1,3 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 9 Nov 2020 20:44:09 +0100
+Subject: [PATCH] makefile: fix cross-compilation
+
+Allow the architecture and tools to be set, and turn off SSE in minimp3.
+---
+ 3rdparty/minimp3/minimp3.h  |    8 ++++++++
+ makefile                    |   23 +++++++++++++++++++++++
+ scripts/genie.lua           |   15 +++++++++++++++
+ scripts/src/3rdparty.lua    |    9 +++++++--
+ scripts/src/osd/modules.lua |    7 ++++++-
+ scripts/toolchain.lua       |   25 ++++++++++++++++++++++++-
+ 6 files changed, 83 insertions(+), 4 deletions(-)
+
 diff --git a/3rdparty/minimp3/minimp3.h b/3rdparty/minimp3/minimp3.h
 index 3220ae1a85b..66858415c36 100644
 --- a/3rdparty/minimp3/minimp3.h

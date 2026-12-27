@@ -1,3 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 9 Jun 2022 17:04:31 +0000
+Subject: [PATCH] Support all the mouse buttons
+
+Handle buttons 1 to 5 in the configuration and the input drivers.
+---
+ configuration.c                    |   48 ++++++++++++++++++++++++++++++++++--
+ input/drivers/udev_input.c         |   43 ++++++++++++++++++++++++++++++++
+ input/input_driver.c               |   11 +++++++-
+ libretro-common/include/libretro.h |   11 +++++++-
+ menu/menu_driver.c                 |    7 +++++
+ runahead.c                         |    2 +-
+ 6 files changed, 113 insertions(+), 9 deletions(-)
+
 diff --git a/configuration.c b/configuration.c
 index eaa5154..1effc5d 100644
 --- a/configuration.c

@@ -1,10 +1,28 @@
-Peel-3DS v0.3.0: stability
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: stability
 
 Stability: the stall watch, synced save writes, checks of game files and a limit on
 repeated error reports.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/12-stability.patch
 GPL-3.0-or-later, as the core.
+---
+ src/citra_libretro/citra_libretro.cpp  |   21 +
+ src/citra_libretro/environment.cpp     |    3 
+ src/citra_libretro/peel_stall.inc      |  466 ++++++++++++++++++++++++++++++++
+ src/common/file_derived.cpp            |   18 +
+ src/common/peel_save_sync.h            |  271 +++++++++++++++++++
+ src/core/arm/dynarmic/arm_dynarmic.cpp |    8 +
+ src/core/core.cpp                      |    2 
+ src/core/file_sys/disk_archive.cpp     |   29 ++
+ src/core/file_sys/disk_archive.h       |    8 -
+ src/core/loader/3dsx.cpp               |    8 +
+ src/core/memory.cpp                    |   16 +
+ 11 files changed, 843 insertions(+), 7 deletions(-)
+ create mode 100644 src/citra_libretro/peel_stall.inc
+ create mode 100644 src/common/peel_save_sync.h
 
 diff --git a/src/citra_libretro/citra_libretro.cpp b/src/citra_libretro/citra_libretro.cpp
 index 5b5cc4d..e9b5388 100644

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 16 Sep 2026 19:50:29 +0000
+Subject: [PATCH] xrandr: add a --geometry option
+
+Print the geometry of each output.
+---
+ xrandr.c |   39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
 diff --git a/xrandr.c b/xrandr.c
 index 4787981..aaee2b7 100644
 --- a/xrandr.c

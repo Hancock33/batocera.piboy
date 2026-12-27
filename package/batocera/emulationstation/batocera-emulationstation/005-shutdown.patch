@@ -1,4 +1,12 @@
-Use 'shutdown -t1 now' for poweroff and reboot
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 7 Oct 2023 22:33:13 +0100
+Subject: [PATCH] Use 'shutdown -t1 now' for poweroff and reboot
+
+Shorten the delay given to the running programs.
+---
+ es-core/src/utils/Platform.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/es-core/src/utils/Platform.cpp b/es-core/src/utils/Platform.cpp
 index 16b1278..cfb3dc1 100644

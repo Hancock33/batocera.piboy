@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 19 Sep 2022 10:01:55 +0100
+Subject: [PATCH] main: do not check for a new version
+
+Batocera manages the updates.
+---
+ src/supertux/main.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/src/supertux/main.cpp b/src/supertux/main.cpp
 --- a/src/supertux/main.cpp
 +++ b/src/supertux/main.cpp

@@ -1,4 +1,13 @@
-Do not auto-start games on the next free savestate slot
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 28 Aug 2024 20:03:35 +0000
+Subject: [PATCH] Do not auto-start games on the next free savestate slot
+
+Keep the slot chosen by the user instead of looking for a new one.
+---
+ es-app/src/SaveState.cpp    |   32 ++++++++++----------------------
+ es-app/src/guis/GuiMenu.cpp |    1 -
+ 2 files changed, 10 insertions(+), 23 deletions(-)
 
 diff --git a/es-app/src/SaveState.cpp b/es-app/src/SaveState.cpp
 index aef374d..ac2f337 100644

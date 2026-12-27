@@ -1,3 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 2 Oct 2026 20:33:18 +0100
+Subject: [PATCH] Add APNG support
+
+Add support for reading and writing animated PNG files to libpng 1.6.59.
+---
+ png.h               |   97 +++++++++++++++++
+ pngget.c            |  162 ++++++++++++++++++++++++++++
+ pnginfo.h           |   13 ++
+ pngpread.c          |  198 ++++++++++++++++++++++++++++++++++
+ pngpriv.h           |   73 +++++++++++++
+ pngread.c           |   79 ++++++++++++++
+ pngrutil.c          |  297 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ pngset.c            |  146 +++++++++++++++++++++++++
+ pngstruct.h         |   21 ++++
+ pngtest.c           |  125 +++++++++++++++++++++
+ pngwrite.c          |   46 ++++++++
+ pngwutil.c          |  134 +++++++++++++++++++++++
+ scripts/symbols.def |   20 +++
+ 13 files changed, 1410 insertions(+), 1 deletion(-)
+
 diff --git a/png.h b/png.h
 index 70e6eaebf..ba6ca6da2 100644
 --- a/png.h

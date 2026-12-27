@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 3 Sep 2025 14:56:55 +0000
+Subject: [PATCH] joystick: never ignore events
+
+Make the "should ignore event" check always return false so that input
+is also handled when the window has no focus.
+---
+ src/joystick/SDL_joystick.c |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/src/joystick/SDL_joystick.c b/src/joystick/SDL_joystick.c
 index cc340292c..98799a51a 100644
 --- a/src/joystick/SDL_joystick.c

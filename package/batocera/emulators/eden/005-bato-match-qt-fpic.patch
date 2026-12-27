@@ -1,6 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 16 Dec 2026 22:26:54 +0000
+Subject: [PATCH] cmake: build every target with -fPIC
+
 Qt forces -fPIC onto its consumers on Linux. Add it to every target so
 qt_common is built with the same flags as the module targets it imports;
 otherwise CMake gives it conflicting module maps and clang crashes.
+---
+ src/CMakeLists.txt |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt

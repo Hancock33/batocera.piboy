@@ -1,9 +1,27 @@
-Peel-3DS v0.3.0: system-services
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: system-services
 
 System services: image camera, amiibo, language, shared fonts, sockets and HTTP.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/11-system-services.patch
 GPL-3.0-or-later, as the core.
+---
+ src/citra_libretro/CMakeLists.txt              |    2 
+ src/citra_libretro/peel_devices.cpp            |   97 +++++++
+ src/core/frontend/camera/peel_image_camera.cpp |  218 ++++++++++++++++
+ src/core/frontend/camera/peel_image_camera.h   |   55 ++++
+ src/core/hle/service/apt/apt.cpp               |   32 +-
+ src/core/hle/service/cfg/cfg.cpp               |  103 +++++++
+ src/core/hle/service/cfg/cfg.h                 |    3 
+ src/core/hle/service/http/http_c.cpp           |  113 +++++++-
+ src/core/hle/service/nfc/nfc_device.cpp        |  108 ++++++--
+ src/core/hle/service/soc/soc_u.cpp             |  333 +++++++++++++++++++-----
+ 10 files changed, 929 insertions(+), 135 deletions(-)
+ create mode 100644 src/citra_libretro/peel_devices.cpp
+ create mode 100644 src/core/frontend/camera/peel_image_camera.cpp
+ create mode 100644 src/core/frontend/camera/peel_image_camera.h
 
 diff --git a/src/citra_libretro/CMakeLists.txt b/src/citra_libretro/CMakeLists.txt
 index 3dcac66..36ee31e 100644

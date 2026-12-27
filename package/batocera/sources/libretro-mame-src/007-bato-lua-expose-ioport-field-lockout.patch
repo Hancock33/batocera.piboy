@@ -1,6 +1,12 @@
-Expose the coin lockout to Lua, for the coinlimit plugin.
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 14 Dec 2026 21:12:02 +0000
+Subject: [PATCH] Expose the coin lockout to Lua, for the coinlimit plugin
 
 Upstream: https://github.com/mamedev/mame/pull/17135
+---
+ src/frontend/mame/luaengine_input.cpp |    1 +
+ 1 file changed, 1 insertion(+)
 
 --- a/src/frontend/mame/luaengine_input.cpp
 +++ b/src/frontend/mame/luaengine_input.cpp

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 17 Dec 2016 12:53:30 +0100
+Subject: [PATCH] HID: wiimote: report the extension D-pad and sticks on standard axes
+
+Change the axes used by the Wii extension controllers so they are
+detected as normal joystick axes rather than extra hats.
+---
+ drivers/hid/hid-wiimote-modules.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
 diff --git a/drivers/hid/hid-wiimote-modules.c b/drivers/hid/hid-wiimote-modules.c
 index 16f3e6ca3b03..ff1b95e3794b 100644
 --- a/drivers/hid/hid-wiimote-modules.c

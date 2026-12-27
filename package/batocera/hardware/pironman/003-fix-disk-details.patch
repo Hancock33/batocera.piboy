@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 7 Nov 2024 21:16:43 +1000
+Subject: [PATCH] system_status: show the disk usage of /userdata
+
+The root file system does not tell the user how much space is left.
+---
+ pironman/system_status.py |   15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
 diff --git a/pironman/system_status.py b/pironman/system_status.py
 index a993c35..4aaf4b0 100644
 --- a/pironman/system_status.py

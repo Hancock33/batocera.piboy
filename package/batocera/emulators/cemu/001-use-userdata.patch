@@ -1,4 +1,15 @@
-Keep logs, saves, configs, cache and screenshots under /userdata
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc <dmanlfc@gmail.com>
+Date: Thu, 13 Oct 2022 21:54:40 +1000
+Subject: [PATCH] Keep logs, saves, configs, cache and screenshots under /userdata
+
+Use the Batocera folders instead of the ones in the home folder.
+---
+ src/Cemu/Logging/CemuLogging.cpp                   |    2 +-
+ .../ExceptionHandler/ExceptionHandler_win32.cpp    |    2 +-
+ src/gui/wxgui/CemuApp.cpp                          |    7 +++----
+ src/gui/wxgui/input/HotkeySettings.cpp             |    2 +-
+ 4 files changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/src/Cemu/Logging/CemuLogging.cpp b/src/Cemu/Logging/CemuLogging.cpp
 index 1776551..556ec7b 100644

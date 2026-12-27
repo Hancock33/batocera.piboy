@@ -1,3 +1,6 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 12 Apr 2026 09:32:30 +0100
 Subject: [PATCH] Generate version.h at configure time
 
 Upstream writes version.h with xenia-build.py, which a plain CMake build
@@ -6,9 +9,9 @@ with -DXE_BUILD_COMMIT, and git is only asked when the source tree is a
 git checkout, so a build from a tarball does not pick up the commit of
 whatever repository it was extracted into.
 ---
- CMakeLists.txt        |  4 ++++
- cmake/version_h.cmake | 54 +++++++++++++++++++++++++++++++++++++++++++
- src/version.h.in      |  9 ++++++++
+ CMakeLists.txt        |    4 ++++
+ cmake/version_h.cmake |   54 +++++++++++++++++++++++++++++++++++++++++++++++++
+ src/version.h.in      |    9 ++++++++
  3 files changed, 67 insertions(+)
  create mode 100644 cmake/version_h.cmake
  create mode 100644 src/version.h.in

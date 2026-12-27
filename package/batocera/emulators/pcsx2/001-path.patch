@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 9 Sep 2018 07:23:23 +0200
+Subject: [PATCH] Pcsx2Config: use the Batocera folders
+
+Change the default BIOS, save state, memory card and other data folders.
+---
+ pcsx2/Pcsx2Config.cpp |   46 +++++++++++++++++++++++-----------------------
+ 1 file changed, 23 insertions(+), 23 deletions(-)
+
 diff --git a/pcsx2/Pcsx2Config.cpp b/pcsx2/Pcsx2Config.cpp
 index 51c34b978..26fefa7c0 100644
 --- a/pcsx2/Pcsx2Config.cpp

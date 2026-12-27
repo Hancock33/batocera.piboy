@@ -1,10 +1,18 @@
-Peel-3DS v0.3.0: gl-shader-jobs
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-shader-jobs
 
 Promote blocking shader jobs above speculative work. Decode packed shader text
 into its final buffer. Retain plain text if packing would cost more memory.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/17-gl-shader-jobs.patch
 GPL-3.0-or-later, as the core.
+---
+ src/common/zstd_compression.cpp                    |   13 ++++++
+ src/common/zstd_compression.h                      |    4 ++
+ .../renderer_opengl/gl_shader_manager.cpp          |   41 +++++++++++---------
+ 3 files changed, 40 insertions(+), 18 deletions(-)
 
 diff --git a/src/common/zstd_compression.cpp b/src/common/zstd_compression.cpp
 index 24ff0ae..67fb2d6 100644

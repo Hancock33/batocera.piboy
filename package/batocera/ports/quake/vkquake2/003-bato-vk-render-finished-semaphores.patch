@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 3 Oct 2026 10:52:58 +1000
+Subject: [PATCH] vk: use one semaphore per swapchain image
+
+A semaphore could still be in use by the display when it was signalled
+again.
+---
+ ref_vk/qvk.h       |    2 ++
+ ref_vk/vk_common.c |   12 ++++++++++--
+ 2 files changed, 12 insertions(+), 2 deletions(-)
+
 diff --git a/ref_vk/qvk.h b/ref_vk/qvk.h
 --- a/ref_vk/qvk.h
 +++ b/ref_vk/qvk.h

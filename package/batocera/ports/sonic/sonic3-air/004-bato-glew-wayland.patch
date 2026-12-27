@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 20 Oct 2026 14:57:00 +1000
+Subject: [PATCH] Fix the OpenGL start-up under Wayland
+
+Ignore the missing GLX display, as the functions are loaded anyway.
+---
+ .../source/oxygen/drawing/opengl/OpenGLDrawer.cpp  |    3 ++-
+ librmx/source/rmxmedia/framework/VideoManager.cpp  |    3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
 diff --git a/Oxygen/oxygenengine/source/oxygen/drawing/opengl/OpenGLDrawer.cpp b/Oxygen/oxygenengine/source/oxygen/drawing/opengl/OpenGLDrawer.cpp
 --- a/Oxygen/oxygenengine/source/oxygen/drawing/opengl/OpenGLDrawer.cpp
 +++ b/Oxygen/oxygenengine/source/oxygen/drawing/opengl/OpenGLDrawer.cpp

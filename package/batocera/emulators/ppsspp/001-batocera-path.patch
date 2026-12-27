@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: AlexxandreFS <alexxandre.freire@gmail.com>
+Date: Mon, 9 Mar 2020 22:03:03 +0000
+Subject: [PATCH] PathUtil: use the Batocera folders
+
+Change the save, configuration, cheat and other data folders.
+---
+ Core/Util/PathUtil.cpp |   26 +++++++++++++-------------
+ SDL/SDLJoystick.cpp    |    2 +-
+ UI/NativeApp.cpp       |    6 +++---
+ 3 files changed, 17 insertions(+), 17 deletions(-)
+
 diff --git a/Core/Util/PathUtil.cpp b/Core/Util/PathUtil.cpp
 index caa91ba..6495f7e 100644
 --- a/Core/Util/PathUtil.cpp

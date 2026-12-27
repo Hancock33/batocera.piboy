@@ -1,9 +1,15 @@
-Keep the cabinet's network setup off the host
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 10 Oct 2026 12:14:46 +1000
+Subject: [PATCH] Keep the cabinet's network setup off the host
 
 Games such as Harley Davidson run the Lindbergh network init as root: they set
 the interface address, flush the routes and rewrite /etc/resolv.conf, which
 leaves the host without DNS or its LAN address. Ignore the interface and route
 ioctls and keep the resolver file inside the game directory.
+---
+ src/loader/redirections/filesystemShared.c |   34 ++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 --- a/src/loader/redirections/filesystemShared.c
 +++ b/src/loader/redirections/filesystemShared.c

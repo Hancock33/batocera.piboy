@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:49 +0000
+Subject: [PATCH] config: update the default keys for SDL2
+
+Use the SDL2 key codes.
+---
+ src/main/frontend/config.cpp |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
 diff --git a/src/main/frontend/config.cpp b/src/main/frontend/config.cpp
 index ee21251..c451257 100644
 --- a/src/main/frontend/config.cpp

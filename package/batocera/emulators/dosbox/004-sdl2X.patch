@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 22 Sep 2022 06:05:50 +0000
+Subject: [PATCH] configure: accept every SDL 2 version
+
+The check only allowed a minor version of 0.
+---
+ configure.ac |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/configure.ac b/configure.ac
 index e15473b..cbef6f1 100644
 --- a/configure.ac

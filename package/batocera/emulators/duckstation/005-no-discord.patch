@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 28 Jul 2024 19:27:50 +1000
+Subject: [PATCH] discord_presence: allow a build without Discord
+
+Provide empty functions when the support is not built.
+---
+ src/core/discord_presence.cpp |   28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
 diff --git a/src/core/discord_presence.cpp b/src/core/discord_presence.cpp
 index fc85c1db6..5f3df2e88 100644
 --- a/src/core/discord_presence.cpp

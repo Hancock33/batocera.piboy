@@ -1,9 +1,15 @@
-BlueprintExport: fix the standalone build
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 18:07:44 +0000
+Subject: [PATCH] BlueprintExport: fix the standalone build
 
 libwinevbs' wingdi.h already defines RGBQUAD, RGBTRIPLE, BITMAPINFOHEADER
 and BITMAPINFO. Define _WINDOWS_ before including FreeImage.h so that it
 does not define them again, as Texture.cpp, TableAudit.cpp and
 TournamentFile.cpp already do.
+---
+ src/ui/live/editor/BlueprintExport.cpp |    3 +++
+ 1 file changed, 3 insertions(+)
 
 --- a/src/ui/live/editor/BlueprintExport.cpp
 +++ b/src/ui/live/editor/BlueprintExport.cpp

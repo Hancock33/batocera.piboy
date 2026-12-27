@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain Tisserand <romain.tisserand@gmail.com>
+Date: Tue, 29 Aug 2023 18:02:13 +0200
+Subject: [PATCH] cmake: fix the OpenGL ES builds
+
+Link with EGL and the matching GLES library.
+---
+ CMakeLists.txt |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index cbabb7b..a102b6d 100644
 --- a/CMakeLists.txt

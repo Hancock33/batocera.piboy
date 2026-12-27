@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 9 Aug 2025 20:34:25 +1000
+Subject: [PATCH] Makefile: add the 64-bit Raspberry Pi 3
+
+Set the compiler options for the Cortex-A53.
+---
+ Makefile.libretro |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/Makefile.libretro b/Makefile.libretro
 index a5f3eb8f42..487fc48520 100644
 --- a/Makefile.libretro

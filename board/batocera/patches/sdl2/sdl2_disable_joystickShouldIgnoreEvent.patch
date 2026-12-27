@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 27 Jan 2023 22:22:39 +0000
+Subject: [PATCH] joystick: never ignore events
+
+Make the "should ignore event" check always return false so that input
+is also handled when the window has no focus.
+---
+ src/joystick/SDL_joystick.c |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/src/joystick/SDL_joystick.c b/src/joystick/SDL_joystick.c
 index 8e2ff293f..717b49a72 100644
 --- a/src/joystick/SDL_joystick.c

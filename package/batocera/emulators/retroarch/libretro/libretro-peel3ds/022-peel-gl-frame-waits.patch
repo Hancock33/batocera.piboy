@@ -1,4 +1,7 @@
-Peel-3DS v0.3.0: gl-frame-waits
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-frame-waits
 
 Warm lighting and shadow stages while idle. Prioritize both reusable
 GL stages together before waking workers.
@@ -7,6 +10,9 @@ unpacked binaries and reserve headroom for required compilations.
 
 From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/18-gl-frame-waits.patch
 GPL-3.0-or-later, as the core.
+---
+ .../renderer_opengl/gl_shader_manager.cpp          |  165 ++++++++++++++++----
+ 1 file changed, 135 insertions(+), 30 deletions(-)
 
 diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
 index a92385f..bb77499 100644
