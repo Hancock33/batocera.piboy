@@ -6,7 +6,8 @@ Based upon https://github.com/Sblawx/piboy-dmg-batocera.git (credits to Sblawx)
 Sits on top of the xpi_gamecon kernel module (/sys/kernel/xpi_gamecon/), or on
 xpi-user/xpi_user.py (/run/xpi_gamecon/) for the PiBoy XRS.
 
-  battery - mirrors the MCU into /sys/class/power_supply/BAT0 for ES
+  battery - estimates the charge for the driver's BAT0; publishes a BAT0 itself
+            for the user-space XRS driver
   fan     - temperature curve (the `fan` node is a 0-255 PWM duty)
   volume  - volume wheel -> system volume
   power   - power switch / low battery -> clean shutdown
@@ -25,7 +26,7 @@ import time
 # ---------------------------------------------------------------- config ----
 POLL_S = 0.25             # main loop period
 BATT_PUBLISH_S = 1.0      # battery sample/integrate period
-BATT_NODE_S = 2.0         # BAT0 rewrite period (ES reads every 5s)
+BATT_NODE_S = 2.0         # charge rewrite period (the driver drops it after 10s)
 NICE = 5                  # CPU priority, so games win under load
 FAN_UPDATE_S = 2.0        # fan curve / config reload period
 SWITCH_DEBOUNCE_S = 1.5   # power switch must be off this long to trigger
@@ -291,7 +292,17 @@ def apply_led(red, green):
 
 # -------------------------------------------------------------- battery ----
 def power_supply_ready():
-    """Overmount the (empty) PSDIR with a writable tmpfs and create BAT0."""
+    """True if BAT0 can be published.
+
+    The kernel drivers register BAT0 and take the charge through their
+    `capacity` node. The user-space driver can't: overmount the (empty) PSDIR
+    with a writable tmpfs and create BAT0 there.
+    """
+    if XPI == XPI_KERNEL:
+        if os.path.exists(xpi("capacity")):
+            return True
+        log("battery: %s missing, not publishing" % xpi("capacity"))
+        return False
     if os.path.isdir(BAT):
         return True
     try:
@@ -324,14 +335,24 @@ _bat_key = None           # (capacity, status) last written to BAT0
 _bat_nodes_at = 0.0       # monotonic time of the last full BAT0 write
 
 
-def _bat_update(now, **nodes):
-    """Write BAT0 only when capacity/status change or BATT_NODE_S has passed."""
+def _bat_publish(now, soc, status, millivolts, milliamps):
+    """Publish when capacity/status change or BATT_NODE_S has passed."""
     global _bat_key, _bat_nodes_at
-    key = (nodes["capacity"], nodes["status"])
+    capacity = int(round(soc))
+    key = (capacity, status)
     if key == _bat_key and now - _bat_nodes_at < BATT_NODE_S:
         return
     _bat_key, _bat_nodes_at = key, now
-    _bat_write(**nodes)
+    if XPI == XPI_KERNEL:
+        # The driver has the rest. Cut, not rounded: it rounds to a percent.
+        write_str(xpi("capacity"), "%d.%d" % divmod(int(soc * 10), 10))
+        return
+    _bat_write(capacity=capacity, status=status,
+               voltage_now=millivolts * 1000,
+               current_now=milliamps * 1000,
+               current_avg=milliamps * 1000,
+               charge_full=int(BATT_CAPACITY_MAH * 1000),
+               charge_now=int(BATT_CAPACITY_MAH * 1000 * soc / 100.0))
 
 
 _soc = None               # integrator: charge left, percent
@@ -452,7 +473,7 @@ def _seed_soc(median, millivolts, milliamps, on_charger):
 
 
 def publish_battery():
-    """Refresh BAT0. Returns (percent, charging); percent is None until seeded."""
+    """Update the gauge. Returns (percent, charging); percent is None until seeded."""
     global _soc, _seed, _batt_last, _full_since, _last_charge
     global _bracket_logged, _bracket_since
 
@@ -482,11 +503,10 @@ def publish_battery():
         median = sorted(_seed[1])[len(_seed[1]) // 2]
         if now < _seed[0]:
             # Publish for ES but return None: one sample must not trip shutdown.
-            _bat_write(capacity=int(round(median)),
-                       status=("Discharging" if not on_charger
-                               else "Charging" if charging else "Not charging"),
-                       voltage_now=millivolts * 1000,
-                       current_now=milliamps * 1000)
+            _bat_publish(now, median,
+                         "Discharging" if not on_charger
+                         else "Charging" if charging else "Not charging",
+                         millivolts, milliamps)
             return None, charging
         _seed = None
         _soc = _seed_soc(median, millivolts, milliamps, on_charger)
@@ -544,12 +564,7 @@ def publish_battery():
     else:
         state = "Not charging"
 
-    _bat_update(now, capacity=percent, status=state,
-                voltage_now=millivolts * 1000,
-                current_now=milliamps * 1000,
-                current_avg=milliamps * 1000,
-                charge_full=int(BATT_CAPACITY_MAH * 1000),
-                charge_now=int(BATT_CAPACITY_MAH * 1000 * _soc / 100.0))
+    _bat_publish(now, _soc, state, millivolts, milliamps)
     return percent, charging
 
 
@@ -730,7 +745,8 @@ def main():
                 break
 
         # --- battery ---
-        if have_battery and now >= next_battery_publish:
+        # Not tied to have_battery: the low-battery shutdown must always work.
+        if now >= next_battery_publish:
             next_battery_publish = now + BATT_PUBLISH_S
             percent, charging = publish_battery()
             bat_percent, bat_charging = percent, charging

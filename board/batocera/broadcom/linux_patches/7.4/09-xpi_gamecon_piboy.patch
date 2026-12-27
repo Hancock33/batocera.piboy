@@ -2,13 +2,14 @@ diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
 index 6fd60083ba4a..f853ea48f2d4 100644
 --- a/drivers/gpio/Kconfig
 +++ b/drivers/gpio/Kconfig
-@@ -2,6 +2,12 @@
+@@ -2,6 +2,13 @@
  #
  # GPIO infrastructure and drivers
  #
 +config XPI_GAMECON
 +	tristate "XPI Gamecon module"
-+	depends on ARM64
++	depends on ARM64 && POWER_SUPPLY
++	select CRC_ITU_T
 +	help
 +	  Select this configuration to enable XPI Gamecon module to allow
 +	  safe shutdown and volume controls.
@@ -29,661 +30,757 @@ index 2417538460c1..0361a547eb33 100644
  obj-$(CONFIG_GPIO_REGMAP)	+= gpio-regmap.o
 diff --git a/drivers/gpio/xpi_gamecon.c b/drivers/gpio/xpi_gamecon.c
 new file mode 100644
-index 000000000000..0ec914da8786
+index 000000000000..a2fd6b894579
 --- /dev/null
 +++ b/drivers/gpio/xpi_gamecon.c
-@@ -0,0 +1,655 @@
+@@ -0,0 +1,751 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Experimental Pi PiBoy DMG controls driver
++ *
++ * The controls, battery gauge and fan sit behind a microcontroller on a
++ * two-wire link (GPIO26 clock, GPIO27 data) that is bit-banged from a thread.
++ */
++#include <linux/bits.h>
++#include <linux/crc-itu-t.h>
 +#include <linux/delay.h>
++#include <linux/err.h>
 +#include <linux/input.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_fdt.h>
-+#include <linux/of_irq.h>
-+#include <linux/of_platform.h>
++#include <linux/io.h>
++#include <linux/jiffies.h>
++#include <linux/kernel.h>
++#include <linux/kobject.h>
++#include <linux/kthread.h>
 +#include <linux/module.h>
++#include <linux/math.h>
++#include <linux/of.h>
++#include <linux/power_supply.h>
++#include <linux/sched.h>
 +#include <linux/slab.h>
-+
-+#include <asm/io.h>
++#include <linux/sysfs.h>
 +
 +MODULE_AUTHOR("Nathan Scherdin");
 +MODULE_DESCRIPTION("PiBoy DMG Controls driver");
 +MODULE_LICENSE("GPL");
 +
-+static struct gc *gc_base;
-+static const int gc_gpio_clk = 26;
-+static const int gc_gpio_data = 27;
-+static const int gc_clk_bit = 1<<26;
-+static const int gc_data_bit = 1<<27;
++#define GC_GPIO_CLK	26
++#define GC_GPIO_DATA	27
 +
-+static unsigned long lastgood=0;
-+static unsigned long lasterror=0;
++/* BCM GPIO registers. GPSET and GPCLR are write-only: never read them back. */
++#define GC_GPFSEL(pin)	(((pin) / 10) * 4)
++#define GC_GPSET0	0x1c
++#define GC_GPCLR0	0x28
++#define GC_GPLEV0	0x34
 +
-+static uint8_t index;
-+static uint8_t running=0;
-+union {
-+	struct {
-+		int flags_val;
-+		int fan_val;
-+		int red_val;
-+		int green_val;
-+	};
-+	int data[4];
-+}volatile values;
++#define GC_REFRESH_MS	8	/* pause between polls */
++#define GC_HALF_BIT_US	7	/* half a clock period */
 +
-+volatile int version_val = 0;
-+volatile int cur_val = 0;
-+volatile int batt_val = 0;
-+volatile int percent_val = 0;
-+volatile int stat_val = 0;
-+volatile int vol_val = 0;
++#define GC_RX_LEN	12	/* 10 bytes of data and a CRC16, low byte first */
++#define GC_TX_LEN	4	/* command, value and a CRC16, high byte first */
 +
-+struct kobject *kobj_ref;
++/* data[0] of the first two firmware versions, later ones send their version */
++#define GC_ID_V1_0	0xa5	/* takes 2 byte replies with only fan and flags */
++#define GC_ID_V1_1	0x5a
 +
-+#define GC_LENGTH 12
++#define GC_STATUS_MASK		0xc6	/* VBus, power switch, VSTAT2, VSTAT1 */
++#define GC_STATUS_SWITCH_ON	BIT(6)
 +
-+#define GPIO_SET *(gpio+7)
-+#define GPIO_CLR *(gpio+10)
-+#define GPIO_STATUS (*(gpio+13))
++#define GC_STICK_CENTRE		127
++#define GC_STICK_DEADZONE	20
 +
-+#define GC_REFRESH_TIME	(HZ/120)
++#define GC_STATUS_VBUS		BIT(7)
 +
-+#define BITRATE 7
++#define GC_BAT_UPDATE_MS	1000
++#define GC_BAT_STALE_MS		10000	/* the daemon writes every 2 s */
++#define GC_BAT_RELAX_MS		600000
++#define GC_BAT_FULL_UAH		4000000
 +
-+static volatile unsigned *gpio;
++/* Values sent to the microcontroller, one per poll. The order is the protocol's */
++enum { GC_OUT_FLAGS, GC_OUT_FAN, GC_OUT_RED, GC_OUT_GREEN, GC_OUT_COUNT };
 +
-+static const short gc_btn[] = { BTN_A, 
-+                BTN_B, 
-+                BTN_Y,
-+                BTN_X,
-+                BTN_TL,             //BTN Z
-+                BTN_TR,             //BTN C
-+                BTN_SELECT,
-+                BTN_START,
-+                BTN_MODE,           //Left Thumb
-+                BTN_TL2,            //Left Trigger
-+                BTN_TR2,            //Right Trigger     
-+                -1			        /* terminating entry */
-+			};
-+int gc_btn_size = sizeof(gc_btn)/sizeof(gc_btn[0]);
++static int gc_out[GC_OUT_COUNT] = {
++	[GC_OUT_FLAGS]	= 1,
++	[GC_OUT_FAN]	= 10,
++	[GC_OUT_RED]	= 2,
++	[GC_OUT_GREEN]	= 2,
++};
++
++/* Values read from the microcontroller */
++static int gc_version;
++static int gc_amps;
++static int gc_battery;
++static int gc_percent;
++static int gc_status;
++static int gc_volume;
++
++/* Charge estimated by piboy-dmgcontrol, in tenths of a percent, -1 for none */
++static int gc_charge = -1;
++static unsigned long gc_charge_at;
 +
 +struct gc {
++	void __iomem *gpio;
 +	struct input_dev *dev;
 +	struct input_dev *volume_dev;
 +	struct input_dev *power_dev;
-+	struct timer_list timer;
-+	int used;
-+	struct mutex mutex;
++	struct task_struct *task;
++	struct kobject *kobj;
++	struct power_supply *psy;
++	unsigned long bat_next;		/* next update, in jiffies */
++	unsigned long bat_charged_at;	/* last time that current went in */
++	bool bat_charged;
++	bool bat_valid;			/* a frame has been received */
++	int bat_status;
++	int bat_charge;			/* tenths of a percent */
++	unsigned int next_out;
++	unsigned long good;
++	unsigned long errors;
 +};
 +
-+static ssize_t version_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", version_val); }
-+static ssize_t version_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&version_val); return count; }
++static struct gc *gc_base;
 +
-+static ssize_t flags_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", values.flags_val); }
-+static ssize_t flags_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&values.flags_val); return count; }
++/* Button bits in data[4] << 8 | data[3] */
++#define GC_BTN_ACTIVE_LOW	0x003f
 +
-+static ssize_t red_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", values.red_val); }
-+static ssize_t red_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&values.red_val); return count; }
++static const struct {
++	unsigned short code;
++	u16 mask;
++} gc_btn[] = {
++	{ BTN_A,	0x0001 },
++	{ BTN_B,	0x0002 },
++	{ BTN_Y,	0x0010 },
++	{ BTN_X,	0x0008 },
++	{ BTN_TL,	0x0020 },	/* Z */
++	{ BTN_TR,	0x0004 },	/* C */
++	{ BTN_SELECT,	0x0040 },
++	{ BTN_START,	0x0080 },
++	{ BTN_MODE,	0x4000 },	/* left thumb */
++	{ BTN_TL2,	0x2000 },
++	{ BTN_TR2,	0x1000 },
++};
 +
-+static ssize_t green_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", values.green_val); }
-+static ssize_t green_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&values.green_val); return count; }
++/* sysfs nodes in /sys/kernel/xpi_gamecon */
 +
-+static ssize_t fan_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", values.fan_val); }
-+static ssize_t fan_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&values.fan_val); return count; }
++#define GC_ATTR(_name, _mode, _var)					\
++static ssize_t _name##_show(struct kobject *kobj,			\
++			    struct kobj_attribute *attr, char *buf)	\
++{									\
++	return sysfs_emit(buf, "%d", READ_ONCE(_var));			\
++}									\
++static ssize_t _name##_store(struct kobject *kobj,			\
++			     struct kobj_attribute *attr,		\
++			     const char *buf, size_t count)		\
++{									\
++	int val;							\
++									\
++	if (sscanf(buf, "%d", &val) != 1)				\
++		return -EINVAL;						\
++	WRITE_ONCE(_var, val);						\
++	return count;							\
++}									\
++static struct kobj_attribute gc_attr_##_name =				\
++	__ATTR(_name, _mode, _name##_show, _name##_store)
 +
-+static ssize_t cur_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", cur_val); }
-+static ssize_t cur_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&cur_val); return count; }
++GC_ATTR(version, 0440, gc_version);
++GC_ATTR(flags, 0660, gc_out[GC_OUT_FLAGS]);
++GC_ATTR(red, 0660, gc_out[GC_OUT_RED]);
++GC_ATTR(green, 0660, gc_out[GC_OUT_GREEN]);
++GC_ATTR(fan, 0660, gc_out[GC_OUT_FAN]);
++GC_ATTR(amps, 0660, gc_amps);
++GC_ATTR(battery, 0660, gc_battery);
++GC_ATTR(percent, 0660, gc_percent);
++GC_ATTR(status, 0660, gc_status);
++GC_ATTR(volume, 0660, gc_volume);
 +
-+static ssize_t batt_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", batt_val); }
-+static ssize_t batt_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&batt_val); return count; }
-+
-+static ssize_t percent_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", percent_val); }
-+static ssize_t percent_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&percent_val); return count; }
-+
-+static ssize_t stat_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", stat_val); }
-+static ssize_t stat_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&stat_val); return count; }
-+
-+static ssize_t vol_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf){ return sprintf(buf, "%d", vol_val); }
-+static ssize_t vol_store(struct kobject *kobj, struct kobj_attribute *attr,const char *buf, size_t count) { sscanf(buf,"%d",&vol_val); return count; }
-+
-+struct kobj_attribute version = __ATTR(version, 0440, version_show, version_store);
-+struct kobj_attribute flags = __ATTR(flags, 0660, flags_show, flags_store);
-+struct kobj_attribute red = __ATTR(red, 0660, red_show, red_store);
-+struct kobj_attribute green = __ATTR(green, 0660, green_show, green_store);
-+struct kobj_attribute fan = __ATTR(fan, 0660, fan_show, fan_store);
-+struct kobj_attribute cur = __ATTR(amps, 0660, cur_show, cur_store);
-+struct kobj_attribute batt = __ATTR(battery, 0660, batt_show, batt_store);
-+struct kobj_attribute per = __ATTR(percent, 0660, percent_show, percent_store);
-+struct kobj_attribute stat = __ATTR(status, 0660, stat_show, stat_store);
-+struct kobj_attribute vol = __ATTR(volume, 0660, vol_show, vol_store);
-+
-+void gpio_func(int pin, int state)
++/* The daemon's estimate while it is fresh, else the microcontroller's */
++static int gc_get_charge(void)
 +{
-+	volatile unsigned *tgpio = gpio;
-+	tgpio += (pin/10);
-+	if(state){*tgpio &= ~(0x7<<(pin%10)*3);	}
-+	else{*tgpio |= (0x1<<(pin%10)*3);}
++	int charge = READ_ONCE(gc_charge);
++
++	if (charge >= 0 && time_before(jiffies, READ_ONCE(gc_charge_at) +
++				       msecs_to_jiffies(GC_BAT_STALE_MS)))
++		return charge;
++
++	return clamp(READ_ONCE(gc_percent), 0, 100) * 10;
 +}
 +
-+uint16_t check_crc16(uint8_t data[])
++static ssize_t capacity_show(struct kobject *kobj,
++			     struct kobj_attribute *attr, char *buf)
 +{
-+	int len = GC_LENGTH-2;
-+	uint16_t crc=0;
-+	uint16_t ccrc = (data[GC_LENGTH-1]<<8) | data[GC_LENGTH-2];
-+	int i,j;
++	int charge = gc_get_charge();
 +
-+	for(i = 0;i<len;i++){
-+		crc = (uint16_t)(crc ^ ((uint16_t)data[i] << 8));
-+		for (j=0; j<8; j++){
-+			if ((crc & 0x8000)!=0) crc = (uint16_t)((crc << 1) ^ 0x1021);
-+			else crc <<= 1;
-+		}
-+	}
-+
-+	return crc==ccrc ? 0 : 1;
++	return sysfs_emit(buf, "%d.%d", charge / 10, charge % 10);
 +}
 +
-+uint16_t crc=0;
-+void calc_crc16(uint8_t *data, uint8_t len)
++/* Takes a percentage with an optional decimal, like 57 or 57.3 */
++static ssize_t capacity_store(struct kobject *kobj,
++			      struct kobj_attribute *attr,
++			      const char *buf, size_t count)
 +{
-+	int i,j;
++	unsigned int percent, tenths = 0;
 +
-+	crc=0;
++	if (sscanf(buf, "%u.%1u", &percent, &tenths) < 1)
++		return -EINVAL;
++	if (percent > 100 || percent * 10 + tenths > 1000)
++		return -EINVAL;
 +
-+	for(i = 0;i<len;i++){
-+		crc = (uint16_t)(crc ^ ((uint16_t)data[i] << 8));
-+		for (j=0; j<8; j++){
-+			if ((crc & 0x8000)!=0) crc = (uint16_t)((crc << 1) ^ 0x1021);
-+			else crc <<= 1;
-+		}
-+	}
-+	data[len] = crc>>8;
-+	data[len+1] = crc&0xFF;
++	WRITE_ONCE(gc_charge_at, jiffies);
++	WRITE_ONCE(gc_charge, percent * 10 + tenths);
++	return count;
 +}
 +
-+static void gc_timer(struct timer_list *t)
++static struct kobj_attribute gc_attr_capacity =
++	__ATTR(capacity, 0660, capacity_show, capacity_store);
++
++static struct attribute *gc_attrs[] = {
++	&gc_attr_version.attr,
++	&gc_attr_flags.attr,
++	&gc_attr_red.attr,
++	&gc_attr_green.attr,
++	&gc_attr_fan.attr,
++	&gc_attr_amps.attr,
++	&gc_attr_battery.attr,
++	&gc_attr_percent.attr,
++	&gc_attr_status.attr,
++	&gc_attr_volume.attr,
++	&gc_attr_capacity.attr,
++	NULL
++};
++
++static const struct attribute_group gc_attr_group = {
++	.attrs = gc_attrs,
++};
++
++/* Battery, /sys/class/power_supply/BAT0 */
++
++static const enum power_supply_property gc_bat_props[] = {
++	POWER_SUPPLY_PROP_STATUS,
++	POWER_SUPPLY_PROP_PRESENT,
++	POWER_SUPPLY_PROP_TECHNOLOGY,
++	POWER_SUPPLY_PROP_CAPACITY,
++	POWER_SUPPLY_PROP_VOLTAGE_NOW,
++	POWER_SUPPLY_PROP_CURRENT_NOW,
++	POWER_SUPPLY_PROP_CURRENT_AVG,
++	POWER_SUPPLY_PROP_CHARGE_FULL,
++	POWER_SUPPLY_PROP_CHARGE_NOW,
++};
++
++static int gc_bat_get_property(struct power_supply *psy,
++			       enum power_supply_property psp,
++			       union power_supply_propval *val)
 +{
-+	struct gc *gc = timer_container_of(gc, t, timer);
++	struct gc *gc = power_supply_get_drvdata(psy);
 +
-+	unsigned char data[32];
-+	struct input_dev *dev = gc->dev;
-+	struct input_dev *volume_dev = gc->volume_dev;
-+	struct input_dev *power_dev = gc->power_dev;
-+
-+	int byteindex;
-+	long bitindex;
-+	//Set Dead Zone
-+	int nAX = 0, nAY = 0;
-+	int dzone = 20;
-+
-+	gpio_func(gc_gpio_data,1);	//input
-+
-+	for(byteindex=0;byteindex<GC_LENGTH;byteindex++){
-+		data[byteindex]=0;
-+		for(bitindex=0;bitindex<8;bitindex++){
-+			data[byteindex]<<=1;
-+
-+			//set clock pin
-+			GPIO_SET |= gc_clk_bit;
-+			udelay(BITRATE);
-+			GPIO_CLR |= gc_clk_bit;
-+			udelay(BITRATE);
-+			data[byteindex] |= GPIO_STATUS & gc_data_bit ? 1 : 0;
-+		}
++	switch (psp) {
++	case POWER_SUPPLY_PROP_PRESENT:
++		val->intval = 1;
++		return 0;
++	case POWER_SUPPLY_PROP_TECHNOLOGY:
++		val->intval = POWER_SUPPLY_TECHNOLOGY_LION;
++		return 0;
++	case POWER_SUPPLY_PROP_CHARGE_FULL:
++		val->intval = GC_BAT_FULL_UAH;
++		return 0;
++	default:
++		break;
 +	}
 +
-+	gpio_func(gc_gpio_data,0);	//output
++	if (!smp_load_acquire(&gc->bat_valid))
++		return -ENODATA;
 +
-+	GPIO_SET |= gc_clk_bit;
-+	udelay(BITRATE);
-+	GPIO_CLR |= gc_clk_bit;
-+	udelay(BITRATE);
-+
-+	if(data[0] && !check_crc16(data)){
-+		uint8_t len = 0;
-+		if(data[0]==0xA5){
-+			unsigned char val;
-+			len = 2;
-+			version_val = 0x0100;
-+			val = values.fan_val | (values.flags_val&0x1 ? 0x00 : 0x80);
-+			data[GC_LENGTH] = val;
-+			data[GC_LENGTH+1] = ~val;
-+			data[GC_LENGTH+2] = 0;
-+			data[GC_LENGTH+3] = 0;
-+		}
-+		else
-+		if(data[0]==0x5A){
-+			len = 4;
-+			version_val = 0x0101;
-+			data[GC_LENGTH+0] = 0xC0 | (index&0x3);
-+			data[GC_LENGTH+1] = values.data[index&0x3];
-+			calc_crc16(&data[GC_LENGTH],2);
-+			index++;
-+		}
-+		else{
-+			len = 4;
-+			version_val = ((data[0]&0xC0)<<2) | (data[0]&0x3F);
-+			data[GC_LENGTH+0] = 0xC0 | (index&0x3);
-+			data[GC_LENGTH+1] = values.data[index&0x3];
-+			calc_crc16(&data[GC_LENGTH],2);
-+			index++;
-+		}
-+
-+		for(byteindex=GC_LENGTH;byteindex<GC_LENGTH+len;byteindex++){
-+			for(bitindex=0;bitindex<8;bitindex++){
-+				if(data[byteindex]&(0x80>>bitindex))
-+					GPIO_SET |= gc_data_bit;
-+				else
-+					GPIO_CLR |= gc_data_bit;
-+				//set clock pin
-+				GPIO_SET |= gc_clk_bit;
-+				udelay(BITRATE);
-+				GPIO_CLR |= gc_clk_bit;
-+				udelay(BITRATE);
-+			}
-+		}
-+
-+		lastgood++;
-+
-+		
-+    	/* start/back buttons */
-+    	input_report_key(dev, BTN_START,  data[3] & 0x80);
-+    	input_report_key(dev, BTN_SELECT, data[3] & 0x40);
-+
-+    	/* triggers left/right */
-+		input_report_key(dev, BTN_TL2, data[4]&0x20);
-+		input_report_key(dev, BTN_TR2, data[4]&0x10);
-+
-+
-+    	/* buttons A,B,X,Y,TL,TR and MODE */
-+    	input_report_key(dev, BTN_A,	!(data[3]&0x01));
-+    	input_report_key(dev, BTN_B,	!(data[3]&0x02));
-+    	input_report_key(dev, BTN_X,	!(data[3]&0x08));
-+    	input_report_key(dev, BTN_Y,	!(data[3]&0x10));
-+    	input_report_key(dev, BTN_TL,	!(data[3]&0x20));
-+    	input_report_key(dev, BTN_TR,	!(data[3]&0x04));
-+    	input_report_key(dev, BTN_MODE, data[4]&0x40);	
-+    	
-+    	/* Stick press left/right */
-+    	//input_report_key(dev, BTN_THUMBL, null);
-+    	//input_report_key(dev, BTN_THUMBR, null);			
-+
-+        /* DPAD as buttons (up, down, left, right) */
-+		input_report_abs(dev, ABS_HAT0X, !(data[4]&0x04) - !(data[4]&0x08));
-+		input_report_abs(dev, ABS_HAT0Y, !(data[4]&0x02) - !(data[4]&0x01));
-+		
-+		/* Left Analogue Stick */
-+	    nAX = (int16_t)data[1];
-+		nAY = (int16_t)data[2];
-+		if ( nAX > (127 - dzone) && nAX < (127 + dzone) ) nAX = 127;
-+		if ( nAY > (127 - dzone) && nAY < (127 + dzone) ) nAY = 127;
-+		input_report_abs(dev, ABS_X, nAX);
-+		input_report_abs(dev, ABS_Y, nAY);
-+		input_sync(dev);
-+
-+		/* Volume Wheel */
-+		input_report_abs(volume_dev, ABS_VOLUME, data[6]);
-+		input_sync(volume_dev);
-+
-+		/* Power Switch */
-+		input_report_key(power_dev, KEY_POWER, !(data[5]&0x40));
-+		input_sync(power_dev);
-+
-+		batt_val = (int)(data[7]*5)+2950;            //Battery Voltage
-+		cur_val = (int)((signed char)data[8])*50;    //Current
-+		percent_val = data[9];                       //battery percentage
-+		stat_val = data[5]&0xC6;                     //VBus,Shutdown,VSTAT2,VSTAT1
-+		vol_val = data[6];                           //Volume
-+
-+		lasterror = 0;
++	switch (psp) {
++	case POWER_SUPPLY_PROP_STATUS:
++		val->intval = READ_ONCE(gc->bat_status);
++		return 0;
++	case POWER_SUPPLY_PROP_CAPACITY:
++		val->intval = DIV_ROUND_CLOSEST(READ_ONCE(gc->bat_charge), 10);
++		return 0;
++	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
++		val->intval = READ_ONCE(gc_battery) * 1000;
++		return 0;
++	case POWER_SUPPLY_PROP_CURRENT_NOW:
++	case POWER_SUPPLY_PROP_CURRENT_AVG:
++		val->intval = READ_ONCE(gc_amps) * 1000;
++		return 0;
++	case POWER_SUPPLY_PROP_CHARGE_NOW:
++		val->intval = READ_ONCE(gc->bat_charge) * (GC_BAT_FULL_UAH / 1000);
++		return 0;
++	default:
++		return -EINVAL;
 +	}
-+	else{
-+		lasterror++;
-+		printk(KERN_INFO "XPi Gamecon CRC Error: %4.4lu %4.4lu",lastgood,lasterror);
-+		lastgood=0;
++}
++
++static const struct power_supply_desc gc_bat_desc = {
++	.name		= "BAT0",
++	.type		= POWER_SUPPLY_TYPE_BATTERY,
++	.properties	= gc_bat_props,
++	.num_properties	= ARRAY_SIZE(gc_bat_props),
++	.get_property	= gc_bat_get_property,
++};
++
++/*
++ * VBus can stay set with nothing plugged in, so a pack that is draining and
++ * has not been charged for a while is discharging whatever VBus says.
++ */
++static int gc_bat_get_status(struct gc *gc, int charge)
++{
++	int amps = READ_ONCE(gc_amps);
++	bool relaxed;
++
++	if (amps > 0) {
++		gc->bat_charged = true;
++		gc->bat_charged_at = jiffies;
++	} else if (gc->bat_charged &&
++		   time_after_eq(jiffies, gc->bat_charged_at +
++				 msecs_to_jiffies(GC_BAT_RELAX_MS))) {
++		gc->bat_charged = false;
++	}
++	relaxed = !gc->bat_charged;
++
++	if (!(READ_ONCE(gc_status) & GC_STATUS_VBUS) || (relaxed && amps < 0))
++		return POWER_SUPPLY_STATUS_DISCHARGING;
++	if (DIV_ROUND_CLOSEST(charge, 10) >= 100)
++		return POWER_SUPPLY_STATUS_FULL;
++	if (amps >= 0)
++		return POWER_SUPPLY_STATUS_CHARGING;
++	return POWER_SUPPLY_STATUS_NOT_CHARGING;
++}
++
++/* Called after every valid frame, tells userspace when something changed */
++static void gc_bat_update(struct gc *gc)
++{
++	int charge, status;
++	bool changed;
++
++	if (!gc->psy || (gc->bat_valid && time_before(jiffies, gc->bat_next)))
++		return;
++	gc->bat_next = jiffies + msecs_to_jiffies(GC_BAT_UPDATE_MS);
++
++	charge = gc_get_charge();
++	status = gc_bat_get_status(gc, charge);
++	changed = !gc->bat_valid || status != gc->bat_status ||
++		  DIV_ROUND_CLOSEST(charge, 10) != DIV_ROUND_CLOSEST(gc->bat_charge, 10);
++
++	WRITE_ONCE(gc->bat_charge, charge);
++	WRITE_ONCE(gc->bat_status, status);
++	smp_store_release(&gc->bat_valid, true);
++
++	if (changed)
++		power_supply_changed(gc->psy);
++}
++
++/* Two-wire link */
++
++static void gc_gpio_dir(struct gc *gc, unsigned int pin, bool output)
++{
++	void __iomem *reg = gc->gpio + GC_GPFSEL(pin);
++	unsigned int shift = (pin % 10) * 3;
++	u32 val = readl(reg) & ~(0x7u << shift);
++
++	if (output)
++		val |= 0x1u << shift;
++	writel(val, reg);
++}
++
++static void gc_clock(struct gc *gc)
++{
++	writel(BIT(GC_GPIO_CLK), gc->gpio + GC_GPSET0);
++	udelay(GC_HALF_BIT_US);
++	writel(BIT(GC_GPIO_CLK), gc->gpio + GC_GPCLR0);
++	udelay(GC_HALF_BIT_US);
++}
++
++static u8 gc_read_byte(struct gc *gc)
++{
++	u8 val = 0;
++	int bit;
++
++	for (bit = 0; bit < 8; bit++) {
++		gc_clock(gc);
++		val <<= 1;
++		if (readl(gc->gpio + GC_GPLEV0) & BIT(GC_GPIO_DATA))
++			val |= 1;
 +	}
 +
-+	gpio_func(gc_gpio_data,1);	//input
++	return val;
++}
 +
-+	if(running)
-+		mod_timer(&gc->timer, jiffies + GC_REFRESH_TIME);
++static void gc_write_byte(struct gc *gc, u8 val)
++{
++	int bit;
++
++	for (bit = 7; bit >= 0; bit--) {
++		writel(BIT(GC_GPIO_DATA),
++		       gc->gpio + (val & BIT(bit) ? GC_GPSET0 : GC_GPCLR0));
++		gc_clock(gc);
++	}
++}
++
++/* Fill tx with the reply that the firmware expects and return its length */
++static int gc_build_reply(u8 id, u8 *tx, unsigned int out)
++{
++	u16 crc;
++
++	if (id == GC_ID_V1_0) {
++		tx[0] = READ_ONCE(gc_out[GC_OUT_FAN]);
++		if (!(READ_ONCE(gc_out[GC_OUT_FLAGS]) & 0x1))
++			tx[0] |= 0x80;
++		tx[1] = ~tx[0];
++		return 2;
++	}
++
++	tx[0] = 0xc0 | out;
++	tx[1] = READ_ONCE(gc_out[out]);
++	crc = crc_itu_t(0, tx, 2);
++	tx[2] = crc >> 8;
++	tx[3] = crc & 0xff;
++	return GC_TX_LEN;
++}
++
++/*
++ * Read one frame into data and, if it is valid, answer with the output value
++ * selected by out. Returns false on a bad frame, when nothing has been sent.
++ */
++static bool gc_transfer(struct gc *gc, u8 *data, unsigned int out)
++{
++	u8 tx[GC_TX_LEN];
++	bool valid;
++	int i, len;
++	u16 crc;
++
++	gc_gpio_dir(gc, GC_GPIO_DATA, false);
++	for (i = 0; i < GC_RX_LEN; i++)
++		data[i] = gc_read_byte(gc);
++
++	gc_gpio_dir(gc, GC_GPIO_DATA, true);
++	gc_clock(gc);
++
++	crc = data[GC_RX_LEN - 1] << 8 | data[GC_RX_LEN - 2];
++	valid = data[0] && crc_itu_t(0, data, GC_RX_LEN - 2) == crc;
++	if (valid) {
++		len = gc_build_reply(data[0], tx, out);
++		for (i = 0; i < len; i++)
++			gc_write_byte(gc, tx[i]);
++	}
++
++	gc_gpio_dir(gc, GC_GPIO_DATA, false);
++
++	return valid;
++}
++
++static int gc_version_of(u8 id)
++{
++	if (id == GC_ID_V1_0)
++		return 0x0100;
++	if (id == GC_ID_V1_1)
++		return 0x0101;
++	return (id & 0xc0) << 2 | (id & 0x3f);
++}
++
++static int gc_stick(u8 val)
++{
++	return abs(val - GC_STICK_CENTRE) < GC_STICK_DEADZONE ? GC_STICK_CENTRE : val;
++}
++
++static void gc_report(struct gc *gc, const u8 *data)
++{
++	unsigned int btns = (data[4] << 8 | data[3]) ^ GC_BTN_ACTIVE_LOW;
++	u8 pad = ~data[4];	/* active low */
++	int i;
++
++	input_report_abs(gc->dev, ABS_X, gc_stick(data[1]));
++	input_report_abs(gc->dev, ABS_Y, gc_stick(data[2]));
++	input_report_abs(gc->dev, ABS_HAT0X, !!(pad & BIT(2)) - !!(pad & BIT(3)));
++	input_report_abs(gc->dev, ABS_HAT0Y, !!(pad & BIT(1)) - !!(pad & BIT(0)));
++	for (i = 0; i < ARRAY_SIZE(gc_btn); i++)
++		input_report_key(gc->dev, gc_btn[i].code, btns & gc_btn[i].mask);
++	input_sync(gc->dev);
++
++	input_report_abs(gc->volume_dev, ABS_VOLUME, data[6]);
++	input_sync(gc->volume_dev);
++
++	input_report_key(gc->power_dev, KEY_POWER, !(data[5] & GC_STATUS_SWITCH_ON));
++	input_sync(gc->power_dev);
++
++	WRITE_ONCE(gc_version, gc_version_of(data[0]));
++	WRITE_ONCE(gc_status, data[5] & GC_STATUS_MASK);
++	WRITE_ONCE(gc_volume, data[6]);
++	WRITE_ONCE(gc_battery, data[7] * 5 + 2950);	/* mV */
++	WRITE_ONCE(gc_amps, (s8)data[8] * 50);
++	WRITE_ONCE(gc_percent, data[9]);
++}
++
++static void gc_poll(struct gc *gc)
++{
++	u8 data[GC_RX_LEN];
++
++	if (gc_transfer(gc, data, gc->next_out)) {
++		gc->next_out = (gc->next_out + 1) % GC_OUT_COUNT;
++		gc->good++;
++		gc->errors = 0;
++		gc_report(gc, data);
++		gc_bat_update(gc);
++	} else {
++		gc->errors++;
++		pr_info_ratelimited("XPi Gamecon CRC Error: %4.4lu %4.4lu\n",
++				    gc->good, gc->errors);
++		gc->good = 0;
++	}
++}
++
++/*
++ * A transfer busy-waits for about 1.8 ms. Doing that in a thread rather than a
++ * timer lets the scheduler run it on an idle core and preempt it if needed.
++ */
++static int gc_thread(void *arg)
++{
++	struct gc *gc = arg;
++
++	/* a long preemption mid-frame costs a CRC error, so make it unlikely */
++	set_user_nice(current, MIN_NICE);
++
++	while (!kthread_should_stop()) {
++		gc_poll(gc);
++
++		set_current_state(TASK_INTERRUPTIBLE);
++		if (!kthread_should_stop())
++			schedule_timeout(msecs_to_jiffies(GC_REFRESH_MS));
++		__set_current_state(TASK_RUNNING);
++	}
++
++	return 0;
++}
++
++/*
++ * The shutdown script writes flags right before it unloads the module, and
++ * flags=0 is what makes the microcontroller cut the power. Polling only sends
++ * it every fourth time, so make sure that it gets there.
++ */
++static void gc_send_flags(struct gc *gc)
++{
++	u8 data[GC_RX_LEN];
++	int tries;
++
++	for (tries = 0; tries < 10; tries++) {
++		msleep(GC_REFRESH_MS);
++		if (gc_transfer(gc, data, GC_OUT_FLAGS))
++			return;
++	}
++	pr_warn("xpi_gamecon: could not send the final flags\n");
++}
++
++/* Setup */
++
++static struct input_dev * __init gc_alloc_input(const char *name, const char *phys)
++{
++	struct input_dev *dev = input_allocate_device();
++
++	if (!dev)
++		return NULL;
++
++	dev->name = name;
++	dev->phys = phys;
++	dev->id.bustype = BUS_PARPORT;
++	dev->id.vendor = 0x0001;
++	dev->id.product = 1;
++	dev->id.version = 0x0100;
++
++	return dev;
 +}
 +
 +static int __init gc_setup_pad(struct gc *gc)
 +{
-+	struct input_dev *input_dev;
-+	int i;
-+	int err;
++	struct input_dev *dev;
++	int i, err;
 +
-+	gc->dev = input_dev = input_allocate_device();
-+	if (!input_dev) {
-+		printk(KERN_INFO "Not enough memory for input device\n");
++	dev = gc_alloc_input("PiBoy DMG Controller", "input0");
++	if (!dev)
 +		return -ENOMEM;
++
++	input_set_abs_params(dev, ABS_X, 0, 255, 0, 0);
++	input_set_abs_params(dev, ABS_Y, 0, 255, 0, 0);
++	input_set_abs_params(dev, ABS_HAT0X, -1, 1, 0, 0);
++	input_set_abs_params(dev, ABS_HAT0Y, -1, 1, 0, 0);
++
++	for (i = 0; i < ARRAY_SIZE(gc_btn); i++)
++		input_set_capability(dev, EV_KEY, gc_btn[i].code);
++
++	err = input_register_device(dev);
++	if (err) {
++		input_free_device(dev);
++		return err;
 +	}
 +
-+	input_dev->name = "PiBoy DMG Controller";
-+	input_dev->phys = "input0";
-+	input_dev->id.bustype = BUS_PARPORT;
-+	input_dev->id.vendor = 0x0001;
-+	input_dev->id.product = 1;
-+	input_dev->id.version = 0x0100;
-+
-+	input_set_drvdata(input_dev, gc);
-+
-+	input_dev->evbit[0] = BIT_MASK(EV_KEY) | BIT_MASK(EV_ABS);
-+
-+	for (i = 0; i < gc_btn_size; i++){
-+		__set_bit(gc_btn[i], input_dev->keybit);
-+	}
-+
-+	input_set_abs_params(input_dev, ABS_X, 0, 255, 0, 0);
-+	input_set_abs_params(input_dev, ABS_Y, 0, 255, 0, 0);
-+	input_set_abs_params(input_dev, ABS_HAT0X, -1, 1, 0, 0);
-+	input_set_abs_params(input_dev, ABS_HAT0Y, -1, 1, 0, 0);
-+
-+	err = input_register_device(input_dev);
-+	if (err)
-+		goto err_free_dev;
-+
-+	/* set data pin to input */
-+	gpio_func(gc_gpio_clk,0);	//output
-+	gpio_func(gc_gpio_data,1);	//input
-+
-+	printk(KERN_INFO "GPIO%i and GPIO%i configured for Piboy DMG controller pins\n",gc_gpio_clk,gc_gpio_data);
-+	printk(KERN_INFO "PiBoy DMG Controls module loaded");
-+
++	gc->dev = dev;
 +	return 0;
-+
-+err_free_dev:
-+	input_free_device(gc->dev);
-+	gc->dev = NULL;
-+	return err;
 +}
 +
-+/* volume device
-+ */
 +static int __init gc_setup_volume(struct gc *gc)
 +{
-+	struct input_dev *input_dev;
++	struct input_dev *dev;
 +	int err;
 +
-+	gc->volume_dev = input_dev = input_allocate_device();
-+	if (!input_dev) {
-+		printk(KERN_INFO "Not enough memory for volume input device\n");
++	dev = gc_alloc_input("PiBoy Volume wheel", "input1");
++	if (!dev)
 +		return -ENOMEM;
++
++	input_set_abs_params(dev, ABS_VOLUME, 0, 100, 0, 0);
++
++	err = input_register_device(dev);
++	if (err) {
++		input_free_device(dev);
++		return err;
 +	}
 +
-+	input_dev->name = "PiBoy Volume wheel";
-+	input_dev->phys = "input1";
-+	input_dev->id.bustype = BUS_PARPORT;
-+	input_dev->id.vendor = 0x0001;
-+	input_dev->id.product = 1;
-+	input_dev->id.version = 0x0100;
-+
-+	input_set_drvdata(input_dev, gc);
-+
-+	__set_bit(EV_ABS, input_dev->evbit);
-+	__set_bit(ABS_VOLUME, input_dev->absbit);
-+
-+	input_set_abs_params(input_dev, ABS_VOLUME, 0, 100, 0, 0);
-+
-+	err = input_register_device(input_dev);
-+	if (err)
-+		goto err_free_dev;
-+
++	gc->volume_dev = dev;
 +	return 0;
-+
-+err_free_dev:
-+	input_free_device(gc->volume_dev);
-+	gc->volume_dev = NULL;
-+	return err;
 +}
 +
-+/* power device
-+ */
 +static int __init gc_setup_power(struct gc *gc)
 +{
-+	struct input_dev *input_dev;
++	struct input_dev *dev;
 +	int err;
 +
-+	gc->power_dev = input_dev = input_allocate_device();
-+	if (!input_dev) {
-+		printk(KERN_INFO "Not enough memory for power input device\n");
++	dev = gc_alloc_input("PiBoy Power switch", "input2");
++	if (!dev)
 +		return -ENOMEM;
++
++	input_set_capability(dev, EV_KEY, KEY_POWER);
++
++	err = input_register_device(dev);
++	if (err) {
++		input_free_device(dev);
++		return err;
 +	}
 +
-+	input_dev->name = "PiBoy Power switch";
-+	input_dev->phys = "input2";
-+	input_dev->id.bustype = BUS_PARPORT;
-+	input_dev->id.vendor = 0x0001;
-+	input_dev->id.product = 1;
-+	input_dev->id.version = 0x0100;
-+
-+	input_set_drvdata(input_dev, gc);
-+
-+	__set_bit(EV_KEY, input_dev->evbit);
-+	__set_bit(KEY_POWER, input_dev->keybit);
-+
-+	err = input_register_device(input_dev);
-+	if (err)
-+		goto err_free_dev;
-+
++	gc->power_dev = dev;
 +	return 0;
-+
-+err_free_dev:
-+	input_free_device(gc->power_dev);
-+	gc->power_dev = NULL;
-+	return err;
 +}
 +
-+static struct gc __init *gc_probe(void)
++/* The controls are worth having without a battery, so failing is not fatal */
++static void __init gc_setup_battery(struct gc *gc)
 +{
-+	struct gc *gc;
-+	int err;
++	struct power_supply_config cfg = {
++		.drv_data = gc,
++		.no_wakeup_source = true,
++	};
++	struct power_supply *psy;
 +
-+	gc = kzalloc(sizeof(struct gc), GFP_KERNEL);
-+	if (!gc) {
-+		printk(KERN_INFO "Not enough memory\n");
-+		err = -ENOMEM;
-+		goto err_out;
++	psy = power_supply_register(NULL, &gc_bat_desc, &cfg);
++	if (IS_ERR(psy)) {
++		pr_warn("xpi_gamecon: could not register the battery: %ld\n", PTR_ERR(psy));
++		return;
 +	}
 +
-+	mutex_init(&gc->mutex);
-+
-+	timer_setup(&gc->timer, gc_timer, 0);
-+
-+	err = gc_setup_pad(gc);
-+	if (err) goto err_unreg_devs;
-+	err = gc_setup_volume(gc);
-+	if (err) goto err_unreg_devs;
-+	err = gc_setup_power(gc);
-+	if (err) goto err_unreg_devs;
-+	return gc;
-+
-+ err_unreg_devs:
-+	if (gc->dev) input_unregister_device(gc->dev);
-+	if (gc->volume_dev) input_unregister_device(gc->volume_dev);
-+	if (gc->power_dev) input_unregister_device(gc->power_dev);
-+	kfree(gc);
-+ err_out:
-+	return ERR_PTR(err);
++	gc->psy = psy;
 +}
 +
-+static void gc_remove(struct gc *gc)
++/* Undo whatever part of the setup has been done. The thread must be stopped */
++static void gc_free(struct gc *gc)
 +{
-+	if (gc->dev)
-+		input_unregister_device(gc->dev);
-+	if (gc->volume_dev)
-+		input_unregister_device(gc->volume_dev);
++	kobject_put(gc->kobj);
++	if (gc->psy)
++		power_supply_unregister(gc->psy);
 +	if (gc->power_dev)
 +		input_unregister_device(gc->power_dev);
++	if (gc->volume_dev)
++		input_unregister_device(gc->volume_dev);
++	if (gc->dev)
++		input_unregister_device(gc->dev);
++	if (gc->gpio)
++		iounmap(gc->gpio);
 +	kfree(gc);
 +}
 +
-+/**
-+ * gc_bcm_peri_base_probe - Find the peripherals address base for
-+ * the running Raspberry Pi model. It needs a kernel with runtime Device-Tree
-+ * overlay support.
-+ *
-+ * Based on the userland 'bcm_host' library code from
-+ * https://github.com/raspberrypi/userland/blob/2549c149d8aa7f18ff201a1c0429cb26f9e2535a/host_applications/linux/libs/bcm_host/bcm_host.c#L150
-+ *
-+ * Reference: https://www.raspberrypi.org/documentation/hardware/raspberrypi/peripheral_addresses.md
-+ *
-+ * If any error occurs reading the device tree nodes/properties, then return 0.
++/*
++ * Find the peripherals base address of the running Raspberry Pi model in the
++ * device tree, like bcm_host_get_peripheral_address() does in userland.
++ * Returns 0 if it can't be read.
 + */
-+static u32 __init gc_bcm_peri_base_probe(void) {
++static u32 __init gc_bcm_peri_base_probe(void)
++{
++	struct device_node *np;
++	u32 base = 0;
 +
-+	char *path = "/soc";
-+	struct device_node *dt_node;
-+	u32 base_address = 1;
-+
-+	dt_node = of_find_node_by_path(path);
-+	if (!dt_node) {
-+		printk(KERN_INFO "failed to find device-tree node: %s\n", path);
++	np = of_find_node_by_path("/soc");
++	if (!np)
 +		return 0;
-+	}
 +
-+	if (of_property_read_u32_index(dt_node, "ranges", 1, &base_address)) {
-+		printk(KERN_INFO "failed to read range index 1\n");
-+		return 0;
-+	}
++	/* the BCM2711 has a 64-bit parent address, with the low cell second */
++	if (!of_property_read_u32_index(np, "ranges", 1, &base) && !base)
++		of_property_read_u32_index(np, "ranges", 2, &base);
++	of_node_put(np);
 +
-+	if (base_address == 0) {
-+		if (of_property_read_u32_index(dt_node, "ranges", 2, &base_address)) {
-+			printk(KERN_INFO "failed to read range index 2\n");
-+			return 0;
-+		}
-+	}
-+
-+	return base_address == 1 ? 0x02000000 : base_address;
++	return base;
 +}
 +
 +static int __init gc_init(void)
 +{
-+	/* BCM board peripherals address base */
-+	static u32 gc_bcm2708_peri_base;
++	struct gc *gc;
++	u32 peri_base;
++	int err;
 +
-+	values.flags_val = 1;
-+	values.fan_val = 10;
-+	values.red_val = 2;
-+	values.green_val = 2;
-+
-+	/* Get the BCM2708 peripheral address */
-+	gc_bcm2708_peri_base = gc_bcm_peri_base_probe();
-+	if (!gc_bcm2708_peri_base) {
-+		printk(KERN_INFO "failed to find peripherals address base via device-tree\n");
++	peri_base = gc_bcm_peri_base_probe();
++	if (!peri_base) {
++		pr_err("xpi_gamecon: no peripherals base address in the device tree\n");
 +		return -ENODEV;
 +	}
 +
-+	printk(KERN_INFO "peripherals address base at 0x%08x\n", gc_bcm2708_peri_base);
++	gc = kzalloc(sizeof(*gc), GFP_KERNEL);
++	if (!gc)
++		return -ENOMEM;
 +
-+	/* Set up gpio pointer for direct register access */
-+   	if ((gpio = ioremap((gc_bcm2708_peri_base + 0x200000), 0xB0)) == NULL) {
-+   	   	printk(KERN_INFO "io remap failed\n");
-+   	   	return -EBUSY;
-+   	}
-+
-+	gc_base = gc_probe();
-+	if (IS_ERR(gc_base))
-+		return -ENODEV;
-+
-+	/*Creating a directory in /sys/kernel/ */
-+	kobj_ref = kobject_create_and_add("xpi_gamecon",kernel_kobj);
-+
-+	if(sysfs_create_file(kobj_ref,&version.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&flags.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&red.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&green.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&fan.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&cur.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&batt.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&per.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&stat.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
-+	}
-+	if(sysfs_create_file(kobj_ref,&vol.attr)){
-+		printk(KERN_INFO "Cannot create sysfs file......\n");
-+		goto r_sysfs;
++	gc->gpio = ioremap(peri_base + 0x200000, 0xb0);
++	if (!gc->gpio) {
++		err = -ENOMEM;
++		goto err_free;
 +	}
 +
-+	printk(KERN_INFO "Device Driver Insert...Done!!!\n");
++	err = gc_setup_pad(gc);
++	if (err)
++		goto err_free;
++	err = gc_setup_volume(gc);
++	if (err)
++		goto err_free;
++	err = gc_setup_power(gc);
++	if (err)
++		goto err_free;
 +
-+	running = 1;
-+	mod_timer(&gc_base->timer, jiffies + GC_REFRESH_TIME);
++	gc->kobj = kobject_create_and_add("xpi_gamecon", kernel_kobj);
++	if (!gc->kobj) {
++		err = -ENOMEM;
++		goto err_free;
++	}
++	err = sysfs_create_group(gc->kobj, &gc_attr_group);
++	if (err)
++		goto err_free;
++
++	gc_gpio_dir(gc, GC_GPIO_CLK, true);
++	gc_gpio_dir(gc, GC_GPIO_DATA, false);
++
++	gc_setup_battery(gc);
++
++	gc->task = kthread_run(gc_thread, gc, "xpi_gamecon");
++	if (IS_ERR(gc->task)) {
++		err = PTR_ERR(gc->task);
++		goto err_free;
++	}
++
++	gc_base = gc;
++	pr_info("PiBoy DMG Controls module loaded, clock GPIO%d data GPIO%d\n",
++		GC_GPIO_CLK, GC_GPIO_DATA);
 +
 +	return 0;
 +
-+r_sysfs:
-+	kobject_put(kobj_ref);
-+	sysfs_remove_file(kernel_kobj, &vol.attr);
-+	sysfs_remove_file(kernel_kobj, &stat.attr);
-+	sysfs_remove_file(kernel_kobj, &per.attr);
-+	sysfs_remove_file(kernel_kobj, &batt.attr);
-+	sysfs_remove_file(kernel_kobj, &cur.attr);
-+	sysfs_remove_file(kernel_kobj, &fan.attr);
-+	sysfs_remove_file(kernel_kobj, &green.attr);
-+	sysfs_remove_file(kernel_kobj, &red.attr);
-+	sysfs_remove_file(kernel_kobj, &flags.attr);
-+	sysfs_remove_file(kernel_kobj, &version.attr);
-+
-+	if (gc_base)
-+		gc_remove(gc_base);
-+
-+	iounmap(gpio);
-+
-+        return -1;
++err_free:
++	gc_free(gc);
++	return err;
 +}
 +
 +static void __exit gc_exit(void)
 +{
-+	running = 0;
-+
-+	if (gc_base){
-+	  //del_timer_sync(&gc_base->timer);
-+        gc_timer(&gc_base->timer);
-+		gc_remove(gc_base);
-+	}
-+
-+	iounmap(gpio);
-+
-+	kobject_put(kobj_ref);
-+	sysfs_remove_file(kernel_kobj, &vol.attr);
-+	sysfs_remove_file(kernel_kobj, &stat.attr);
-+	sysfs_remove_file(kernel_kobj, &per.attr);
-+	sysfs_remove_file(kernel_kobj, &batt.attr);
-+	sysfs_remove_file(kernel_kobj, &cur.attr);
-+	sysfs_remove_file(kernel_kobj, &fan.attr);
-+	sysfs_remove_file(kernel_kobj, &green.attr);
-+	sysfs_remove_file(kernel_kobj, &red.attr);
-+	sysfs_remove_file(kernel_kobj, &flags.attr);
-+	sysfs_remove_file(kernel_kobj, &version.attr);
-+
-+	printk(KERN_INFO "PiBoy DMG Controls module unloaded");
++	kthread_stop(gc_base->task);
++	gc_send_flags(gc_base);
++	gc_free(gc_base);
 +}
 +
 +module_init(gc_init);
