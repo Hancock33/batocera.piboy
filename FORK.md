@@ -24,6 +24,8 @@ Add a line here whenever a change is made that upstream would not make.
   listed in `configs/batocera-piboy4.board`.
 - `x86_64` builds a CachyOS kernel with the full config in
   `board/batocera/x86/linux_x86_64-defconfig.config`.
+- The common kernel fragment enables the `ntfs` driver (`CONFIG_NTFS_FS`)
+  instead of `ntfs3`.
 - `piboy4` ships PiBoy emulator defaults from
   `python-src/batocera-launch/resources/defaults/config-piboy4.yml`.
 - `x86_64-lite` includes `configs/batocera-x86_64.board` and turns the
