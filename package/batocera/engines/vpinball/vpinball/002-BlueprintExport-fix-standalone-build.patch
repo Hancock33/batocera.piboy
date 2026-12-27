@@ -1,0 +1,19 @@
+BlueprintExport: fix the standalone build
+
+libwinevbs' wingdi.h already defines RGBQUAD, RGBTRIPLE, BITMAPINFOHEADER
+and BITMAPINFO. Define _WINDOWS_ before including FreeImage.h so that it
+does not define them again, as Texture.cpp, TableAudit.cpp and
+TournamentFile.cpp already do.
+
+--- a/src/ui/live/editor/BlueprintExport.cpp
++++ b/src/ui/live/editor/BlueprintExport.cpp
+@@ -26,6 +26,9 @@
+ #include "renderer/ViewSetup.h"
+ #include "utils/color.h"
+ 
++#ifdef __STANDALONE__
++#define _WINDOWS_
++#endif
+ #include "FreeImage.h"
+ 
+ #include <charconv>
