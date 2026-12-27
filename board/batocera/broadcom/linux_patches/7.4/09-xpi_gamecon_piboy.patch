@@ -8,8 +8,8 @@ PiBoy XRS.
 ---
  drivers/gpio/Kconfig       |    7 
  drivers/gpio/Makefile      |    1 
- drivers/gpio/xpi_gamecon.c |  854 ++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 862 insertions(+)
+ drivers/gpio/xpi_gamecon.c |  856 ++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 864 insertions(+)
  create mode 100644 drivers/gpio/xpi_gamecon.c
 
 diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
@@ -44,10 +44,10 @@ index 2417538460c1..0361a547eb33 100644
  obj-$(CONFIG_GPIO_REGMAP)	+= gpio-regmap.o
 diff --git a/drivers/gpio/xpi_gamecon.c b/drivers/gpio/xpi_gamecon.c
 new file mode 100644
-index 000000000000..29a8a91a7d13
+index 000000000000..4674e9fcadb9
 --- /dev/null
 +++ b/drivers/gpio/xpi_gamecon.c
-@@ -0,0 +1,854 @@
+@@ -0,0 +1,856 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Experimental Pi PiBoy DMG and PiBoy XRS controls driver
@@ -615,15 +615,17 @@ index 000000000000..29a8a91a7d13
 +
 +	if (gc_transfer(gc, data, gc->next_out)) {
 +		gc->next_out = (gc->next_out + 1) % GC_OUT_COUNT;
++		if (gc->errors)
++			gc->good = 0;
 +		gc->good++;
 +		gc->errors = 0;
 +		gc_report(gc, data);
 +		gc_bat_update(gc);
 +	} else {
-+		gc->errors++;
-+		pr_info_ratelimited("XPi Gamecon CRC Error: %4.4lu %4.4lu\n",
-+				    gc->good, gc->errors);
-+		gc->good = 0;
++		/* a single bad frame now and then is normal, the next poll makes up for it */
++		if (++gc->errors > 1)
++			pr_info_ratelimited("XPi Gamecon CRC Error: %4.4lu %4.4lu\n",
++					    gc->good, gc->errors);
 +	}
 +}
 +
