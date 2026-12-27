@@ -5,8 +5,7 @@
 ################################################################################
 # Version: Commits on Nov 24, 2026
 LIBRETRO_HATARIB_VERSION = 793b4e009125c2549a27b6c63ef43d0d929b6494
-LIBRETRO_HATARIB_SITE = https://github.com/bbbradsmith/hatariB
-LIBRETRO_HATARIB_SITE_METHOD = git
+LIBRETRO_HATARIB_SITE = $(call github,bbbradsmith,hatariB,$(LIBRETRO_HATARIB_VERSION))
 LIBRETRO_HATARIB_LICENSE = GPL-2.0
 LIBRETRO_HATARIB_DEPENDENCIES = zlib
 LIBRETRO_HATARIB_EMULATOR_INFO = hatarib.libretro.core.yml

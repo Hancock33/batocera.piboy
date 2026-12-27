@@ -5,9 +5,7 @@
 ################################################################################
 # Version: Commits on Oct 30, 2026
 JSTEST2_VERSION = fb44667c08aeca839a63bef6464aeade2c2d4e27
-JSTEST2_SITE = https://github.com/Grumbel/sdl-jstest
-JSTEST2_SITE_METHOD = git
-JSTEST2_GIT_SUBMODULES = YES
+JSTEST2_SITE = $(call github,Grumbel,sdl-jstest,$(JSTEST2_VERSION))
 JSTEST2_LICENSE = GPL-3.0+
 JSTEST2_DEPENDENCIES = ncurses sdl2 sdl3
 

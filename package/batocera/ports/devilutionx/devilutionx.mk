@@ -5,8 +5,7 @@
 ################################################################################
 # Version: Commits on Dec 10, 2026
 DEVILUTIONX_VERSION = 7215ce74272650e14a5250b7ab42360d8629c010
-DEVILUTIONX_SITE = https://github.com/diasurgical/devilutionX.git
-DEVILUTIONX_SITE_METHOD = git
+DEVILUTIONX_SITE = $(call github,diasurgical,devilutionX,$(DEVILUTIONX_VERSION))
 DEVILUTIONX_LICENSE = Sustainable Use License
 DEVILUTIONX_LICENSE_FILES = LICENSE.md
 DEVILUTIONX_DEPENDENCIES += bzip2 libpng libsodium lua sdl3 sdl3_image sdl3_mixer zlib

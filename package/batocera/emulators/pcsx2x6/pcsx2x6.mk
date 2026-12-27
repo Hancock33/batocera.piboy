@@ -6,9 +6,7 @@
 # Version: Commits on Dec 22, 2026
 PCSX2X6_VERSION = v0.4.2
 PCSX2X6_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2X6_VERSION)))
-PCSX2X6_SITE = https://github.com/PS2Homebrew-arcade/pcsx2x6.git
-PCSX2X6_SITE_METHOD = git
-PCSX2X6_GIT_SUBMODULES = YES
+PCSX2X6_SITE = $(call github,PS2Homebrew-arcade,pcsx2x6,$(PCSX2X6_VERSION))
 PCSX2X6_LICENSE = GPL-3.0
 PCSX2X6_LICENSE_FILES = COPYING.GPLv3
 PCSX2X6_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl

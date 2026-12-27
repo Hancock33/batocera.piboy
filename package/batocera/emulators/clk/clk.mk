@@ -5,8 +5,7 @@
 ################################################################################
 # Version: Commits on Dec 17, 2026
 CLK_VERSION = 2026-12-17
-CLK_SITE = https://github.com/TomHarte/CLK
-CLK_SITE_METHOD = git
+CLK_SITE = $(call github,TomHarte,CLK,$(CLK_VERSION))
 CLK_LICENSE = MIT
 CLK_DEPENDENCIES = libgl sdl2 zlib
 CLK_EMULATOR_INFO = clk.emulator.yml
