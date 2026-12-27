@@ -1,6 +1,3 @@
-# TEST CONFIG: PiBoy DMG with the full KMS driver instead of fkms.
-# See README!.txt for how to switch to it and back.
-
 # 64-bit mode
 arm_64bit=1
 kernel=boot/linux
@@ -31,7 +28,7 @@ dtparam=krnbt=on
 
 # Display driver
 # It picks the HDMI mode itself; firmware hdmi_* and dpi_* settings are ignored.
-dtoverlay=vc4-kms-v3d,cma-512
+dtoverlay=vc4-kms-v3d-pi4,cma-512
 
 ### DPI LCD settings
 # Same 640x480 60Hz timing as dpi_timings in config_piboy.txt.
@@ -42,13 +39,6 @@ dtparam=hactive=640,hfp=130,hsync=130,hbp=130
 dtparam=vactive=480,vfp=13,vsync=13,vbp=13
 dtparam=width-mm=112,height-mm=84
 dtparam=rgb666-padhi
-# Signal polarity: if the picture is shifted, rolling or missing, comment these out
-dtparam=hsync-invert
-dtparam=vsync-invert
-# If there is still no picture, try this too
-#dtparam=de-invert
-# If the colours sparkle, try this
-#dtparam=pixclk-invert
 # End of the LCD parameters, keep this line
 dtoverlay=
 

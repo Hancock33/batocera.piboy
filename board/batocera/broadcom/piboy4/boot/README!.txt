@@ -33,7 +33,7 @@ If you have changed "config.txt" yourself, keep a copy of it under another name 
 TESTING THE KMS DISPLAY DRIVER (DMG case, Raspberry Pi 4)
 ----------------------------------------------------------
 
-"config_kms.txt" runs the DMG case with the full KMS display driver. It is experimental.
+"config_kms.txt" runs the DMG case with the full KMS display driver.
 
 1. Copy "config_kms.txt" over "config.txt". Leave "piboy.enabled=1".
 2. If the screen stays black, put the card in a PC and copy "config_piboy.txt" over "config.txt".
