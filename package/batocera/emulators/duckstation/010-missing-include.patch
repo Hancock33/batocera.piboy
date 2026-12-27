@@ -1,0 +1,11 @@
+diff --git a/src/util/page_fault_handler.cpp b/src/util/page_fault_handler.cpp
+--- a/src/util/page_fault_handler.cpp
++++ b/src/util/page_fault_handler.cpp
+@@ -9,6 +9,7 @@
+ #include "common/log.h"
+ 
+ #include <cstring>
++#include <optional>
+ 
+ #if defined(_WIN32)
+ #include "common/windows_headers.h"
