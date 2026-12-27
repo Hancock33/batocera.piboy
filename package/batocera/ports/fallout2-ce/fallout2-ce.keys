@@ -1,0 +1,129 @@
+{
+    "actions_player1": [
+        {
+            "trigger": "joystick1",
+            "type": "mouse",
+            "description": "Move the cursor"
+        },
+        {
+            "trigger": "joystick2up",
+            "type": "key",
+            "target": "KEY_UP",
+            "description": "Scroll up"
+        },
+        {
+            "trigger": "joystick2down",
+            "type": "key",
+            "target": "KEY_DOWN",
+            "description": "Scroll down"
+        },
+        {
+            "trigger": "joystick2left",
+            "type": "key",
+            "target": "KEY_LEFT",
+            "description": "Scroll left"
+        },
+        {
+            "trigger": "joystick2right",
+            "type": "key",
+            "target": "KEY_RIGHT",
+            "description": "Scroll right"
+        },
+        {
+            "trigger": "b",
+            "type": "key",
+            "target": "BTN_LEFT",
+            "description": "Select / move / attack"
+        },
+        {
+            "trigger": "a",
+            "type": "key",
+            "target": "KEY_ESC",
+            "description": "Back"
+        },
+        {
+            "trigger": "y",
+            "type": "key",
+            "target": "BTN_RIGHT",
+            "description": "Change the cursor mode"
+        },
+        {
+            "trigger": "x",
+            "type": "key",
+            "target": "KEY_I",
+            "description": "Inventory"
+        },
+        {
+            "trigger": "pageup",
+            "type": "key",
+            "target": "KEY_S",
+            "description": "Skilldex"
+        },
+        {
+            "trigger": "pagedown",
+            "type": "key",
+            "target": "KEY_B",
+            "description": "Switch the active item"
+        },
+        {
+            "trigger": "l2",
+            "type": "key",
+            "target": "KEY_LEFTSHIFT",
+            "description": "Hold to walk or run"
+        },
+        {
+            "trigger": "r2",
+            "type": "key",
+            "target": "KEY_A",
+            "description": "Start combat / take all"
+        },
+        {
+            "trigger": "up",
+            "type": "key",
+            "target": "KEY_C",
+            "description": "Character screen"
+        },
+        {
+            "trigger": "down",
+            "type": "key",
+            "target": "KEY_P",
+            "description": "Pip-Boy"
+        },
+        {
+            "trigger": "left",
+            "type": "key",
+            "target": "KEY_SPACE",
+            "description": "End turn"
+        },
+        {
+            "trigger": "right",
+            "type": "key",
+            "target": "KEY_ENTER",
+            "description": "End combat / confirm"
+        },
+        {
+            "trigger": "l3",
+            "type": "key",
+            "target": "KEY_HOME",
+            "description": "Center on the player"
+        },
+        {
+            "trigger": "r3",
+            "type": "key",
+            "target": "KEY_N",
+            "description": "Change the attack mode"
+        },
+        {
+            "trigger": "start",
+            "type": "key",
+            "target": "KEY_ESC",
+            "description": "Options menu"
+        },
+        {
+            "trigger": "select",
+            "type": "key",
+            "target": "KEY_TAB",
+            "description": "Map"
+        }
+    ]
+}

@@ -19,5 +19,12 @@ define FALLOUT2_CE_INSTALL_TARGET_CMDS
 	cp -r $(@D)/files/ce.dat $(TARGET_DIR)/usr/share/fallout2-ce
 endef
 
+define FALLOUT2_CE_INSTALL_EVMAPY
+	# evmap config
+	$(INSTALL) -D -m 0644 $(FALLOUT2_CE_PKGDIR)/fallout2-ce.keys $(TARGET_DIR)/usr/share/evmapy/fallout2-ce.keys
+endef
+
+FALLOUT2_CE_POST_INSTALL_TARGET_HOOKS += FALLOUT2_CE_INSTALL_EVMAPY
+
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

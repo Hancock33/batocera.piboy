@@ -3242,7 +3242,7 @@ fallout1-ce:
 
                         Create a blank file called `Fallout.game` this allows for scraping & helps launch the game via EmulationStation.
 
-                        Note: This game currently requires a mouse and keyboard to play.
+                        Note: The left stick moves the cursor and A selects. A mouse and keyboard also work.
 
                         For more info: https://wiki.batocera.org/systems:fallout1-ce
   comment_fr:           |
@@ -3269,7 +3269,7 @@ fallout2-ce:
 
                         Create a blank file called `Fallout 2.game` this allows for scraping & helps launch the game via EmulationStation.
 
-                        Note: This game currently requires a mouse and keyboard to play.
+                        Note: The left stick moves the cursor and A selects. A mouse and keyboard also work.
 
                         For more info: https://wiki.batocera.org/systems:fallout2-ce
   comment_fr:           |
