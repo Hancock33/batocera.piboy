@@ -8,6 +8,14 @@ XENIA_EDGE_VERSION = 10e9d7ec299f80de62db17a299b00eb744bdee9c
 XENIA_EDGE_SITE = https://github.com/has207/xenia-edge.git
 XENIA_EDGE_SITE_METHOD = git
 XENIA_EDGE_GIT_SUBMODULES = YES
+# Skip the FidelityFX sample submodules (1.6GB), only the headers are used
+XENIA_EDGE_DL_ENV = GIT_CONFIG_COUNT=3
+XENIA_EDGE_DL_ENV += GIT_CONFIG_KEY_0=submodule.sample/media/Cauldron-Media.update
+XENIA_EDGE_DL_ENV += GIT_CONFIG_VALUE_0=none
+XENIA_EDGE_DL_ENV += GIT_CONFIG_KEY_1=submodule.sample/libs/Cauldron.update
+XENIA_EDGE_DL_ENV += GIT_CONFIG_VALUE_1=none
+XENIA_EDGE_DL_ENV += GIT_CONFIG_KEY_2=submodule.sample/libs/cauldron.update
+XENIA_EDGE_DL_ENV += GIT_CONFIG_VALUE_2=none
 XENIA_EDGE_LICENSE = BSD-3-Clause
 XENIA_EDGE_LICENSE_FILES = LICENSE
 XENIA_EDGE_DEPENDENCIES += at-spi2-core cairo expat fontconfig gdk-pixbuf libcurl libgl
