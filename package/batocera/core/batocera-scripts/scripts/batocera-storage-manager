@@ -218,19 +218,9 @@ mount_partition() {
         mkdir -p "$MOUNT_POINT"
 
         if [[ "$FSTYPE" == "ntfs" ]]; then
-            log_msg "NTFS: Running ntfsfix on $PART_DEV..."
-            ntfsfix -d "$PART_DEV" >> "$LOG_FILE" 2>&1
-
-            # Try NTFS3 (Modern Kernel Driver)
-            log_msg "MOUNT: [$PART_DEV] Attempting mount with 'ntfs3' driver..."
-            if ! mount -t ntfs3 -o "noatime,uid=1000,gid=1000,umask=000" "$PART_DEV" "$MOUNT_POINT" >> "$LOG_FILE" 2>&1; then
-                log_msg "WARNING: 'ntfs3' failed. Trying 'ntfs-3g' fallback..."
-
-                # Try NTFS-3G (FUSE Driver)
-                if ! mount -t ntfs-3g -o "noatime,nosuid,nodev,allow_other,default_permissions,umask=000" "$PART_DEV" "$MOUNT_POINT" >> "$LOG_FILE" 2>&1; then
-                    log_msg "ERROR: All NTFS drivers failed."
-                fi
-            fi
+            # kernel driver first, then ntfs-3g; repairs the volume if needed
+            log_msg "MOUNT: [$PART_DEV] Attempting ntfs mount..."
+            batocera-mount ntfs 0 "$PART_DEV" "$MOUNT_POINT" "uid=1000,gid=1000" >> "$LOG_FILE" 2>&1
         else
             log_msg "MOUNT: [$PART_DEV] Attempting $FSTYPE mount..."
             mount -o noatime "$PART_DEV" "$MOUNT_POINT" >> "$LOG_FILE" 2>&1

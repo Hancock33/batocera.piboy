@@ -12,6 +12,11 @@ NTFS_PLUS_LICENSE_FILES = COPYING COPYING.LIB
 NTFS_PLUS_DEPENDENCIES = libgcrypt
 NTFS_PLUS_DEPENDENCIES += host-pkgconf
 
+# both install mkntfs, ntfsresize and others, ours must be installed last
+ifeq ($(BR2_PACKAGE_NTFS_3G_NTFSPROGS),y)
+NTFS_PLUS_DEPENDENCIES += ntfs-3g
+endif
+
 NTFS_PLUS_CONF_OPTS += --disable-ldconfig
 NTFS_PLUS_AUTORECONF = YES
 

@@ -93,8 +93,10 @@ mountPartByTag() {
 
     case "${FSTYPE}" in
         "ntfs")
-            # Force use of the FUSE ntfs-3g driver
-            FSTYPE=ntfs-3g
+            # picks the driver and repairs the volume if needed
+            DEVICE="$(blkid -l -t "${TAG}" -o device)" || return 1
+            batocera-mount ntfs 0 "${DEVICE}" "${DIR}"
+            return $?
             ;;
     esac
 
