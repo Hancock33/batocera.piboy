@@ -44,6 +44,6 @@ define BATOCERA_PACMAN_INSTALL_CONF
 	$(SED) 's+/usr/bin/bash+/bin/bash+' $(TARGET_DIR)/usr/bin/repo-add $(TARGET_DIR)/usr/bin/pacman-key $(TARGET_DIR)/usr/bin/pacman-db-upgrade
 endef
 
-PACMAN_POST_INSTALL_TARGET_HOOKS = BATOCERA_PACMAN_INSTALL_CONF
+PACMAN_POST_INSTALL_TARGET_HOOKS += BATOCERA_PACMAN_INSTALL_CONF
 
 $(eval $(meson-package))

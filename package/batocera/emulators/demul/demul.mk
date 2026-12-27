@@ -10,8 +10,7 @@ DEMUL_SITE = $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/emulators/demul
 DEMUL_SITE_METHOD = file
 DEMUL_LICENSE = PROPRIETARY
 DEMUL_DEPENDENCIES = xdotool
-
-$(eval $(call register,demul.emulator.yml))
+DEMUL_EMULATOR_INFO = demul.emulator.yml
 
 define DEMUL_EXTRACT_CMDS
 	$(INSTALL) -d $(@D) && cd $(@D) && 7zr x -y $(DL_DIR)/$(DEMUL_DL_SUBDIR)/$(DEMUL_SOURCE)

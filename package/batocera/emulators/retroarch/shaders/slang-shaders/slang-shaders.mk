@@ -34,7 +34,7 @@ define SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/scalehq/*.slangp 	$(TARGET_DIR)/usr/share/batocera/shaders/scalehq/
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/xbr/*.slangp $(TARGET_DIR)/usr/share/batocera/shaders/xbr/
 endef
-SLANG_SHADERS_POST_INSTALL_TARGET_HOOKS = SLANG_SHADERS_BATOCERA_SHADERS_SLANG
+SLANG_SHADERS_POST_INSTALL_TARGET_HOOKS += SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 endif
 
 $(eval $(generic-package))

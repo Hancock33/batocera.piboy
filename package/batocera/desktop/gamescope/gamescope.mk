@@ -10,6 +10,7 @@ GAMESCOPE_SITE_METHOD = git
 GAMESCOPE_GIT_SUBMODULES = YES
 GAMESCOPE_LICENSE = BSD-2-Clause
 GAMESCOPE_LICENSE_FILES = LICENSE
+GAMESCOPE_EMULATOR_INFO = gamescope._shared.emulator.yml gamescope._emulators.emulator.yml
 
 ifeq ($(BR2_PACKAGE_GAMESCOPE_WSI_LAYER_ONLY),y)
 GAMESCOPE_DEPENDENCIES += glm libxcb stb vulkan-headers vulkan-loader wayland wayland-protocols
@@ -47,8 +48,6 @@ define GAMESCOPE_INSTALL_CONTROL_SCRIPT
 endef
 GAMESCOPE_POST_INSTALL_TARGET_HOOKS += GAMESCOPE_INSTALL_CONTROL_SCRIPT
 endif
-
-$(eval $(call register,gamescope._shared.emulator.yml gamescope._emulators.emulator.yml))
 
 $(eval $(meson-package))
 $(eval $(emulator-info-package))

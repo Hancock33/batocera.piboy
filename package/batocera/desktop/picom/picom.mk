@@ -48,6 +48,6 @@ define PICOM_CONFIG_FILE
 	$(INSTALL) -D -m 0644 $(PICOM_PKGDIR)/picom.conf $(TARGET_DIR)/etc/xdg/picom/picom.conf
 endef
 
-PICOM_POST_INSTALL_TARGET_HOOKS = PICOM_CONFIG_FILE
+PICOM_POST_INSTALL_TARGET_HOOKS += PICOM_CONFIG_FILE
 
 $(eval $(meson-package))

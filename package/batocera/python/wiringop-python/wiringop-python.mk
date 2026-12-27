@@ -34,6 +34,6 @@ define WIRINGOP_PYTHON_BINDINGS
 	cd $(@D) && $(HOST_DIR)/bin/python3 generate-bindings.py > $(@D)/bindings.i
 endef
 
-WIRINGOP_PYTHON_PRE_BUILD_HOOKS = WIRINGOP_PYTHON_BINDINGS
+WIRINGOP_PYTHON_PRE_BUILD_HOOKS += WIRINGOP_PYTHON_BINDINGS
 
 $(eval $(python-package))

@@ -63,7 +63,7 @@ define AMIBERRY_EVMAP
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(AMIBERRY_PKGDIR)/controllers/*.amiberry.keys
 endef
 
-AMIBERRY_POST_INSTALL_TARGET_HOOKS = AMIBERRY_EVMAP
+AMIBERRY_POST_INSTALL_TARGET_HOOKS += AMIBERRY_EVMAP
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

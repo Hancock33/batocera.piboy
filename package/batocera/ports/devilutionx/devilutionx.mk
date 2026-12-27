@@ -30,7 +30,7 @@ define DEVILUTIONX_INSTALL_TARGET_ASSETS
 	cp -a $(@D)/buildroot-build/assets		$(TARGET_DIR)/usr/bin/diablo
 endef
 
-DEVILUTIONX_POST_INSTALL_TARGET_HOOKS = DEVILUTIONX_INSTALL_TARGET_ASSETS
+DEVILUTIONX_POST_INSTALL_TARGET_HOOKS += DEVILUTIONX_INSTALL_TARGET_ASSETS
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

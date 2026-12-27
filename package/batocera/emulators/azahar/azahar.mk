@@ -63,7 +63,7 @@ define AZAHAR_EVMAPY
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(AZAHAR_PKGDIR)/3ds.azahar.keys
 endef
 
-AZAHAR_POST_INSTALL_TARGET_HOOKS = AZAHAR_EVMAPY
+AZAHAR_POST_INSTALL_TARGET_HOOKS += AZAHAR_EVMAPY
 
 # the git download has no .git: without these the revision is UNKNOWN and no savestate loads
 define AZAHAR_GIT_VER
