@@ -14,4 +14,12 @@ To run it on a standalone Raspberry Pi 4 or 5 (not in the DMG case), follow thes
 
 To go back to the DMG case, reverse the steps: restore your backed-up "config.txt" and set "piboy.enabled=1".
 
+TESTING THE KMS DISPLAY DRIVER (DMG case, Raspberry Pi 4)
+----------------------------------------------------------
+
+"config_kms.txt" runs the DMG case with the full KMS display driver. It is experimental.
+
+1. Copy "config_kms.txt" over "config.txt". Leave "piboy.enabled=1".
+2. If the screen stays black, put the card in a PC and copy "config_piboy.txt" over "config.txt".
+
 Have fun!
