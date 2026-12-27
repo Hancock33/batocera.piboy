@@ -41,6 +41,13 @@ ifeq ($(BR2_PACKAGE_ALSA_LIB),y)
 TIC80_DEPENDENCIES += alsa-lib
 endif
 
+ifeq ($(BR2_CMAKE_USE_CLANG),y)
+define TIC80_USE_THINLTO
+	$(SED) 's/"-flto \$${/"-flto=thin $${/' $(@D)/CMakeLists.txt
+endef
+TIC80_POST_PATCH_HOOKS += TIC80_USE_THINLTO
+endif
+
 define TIC80_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/tic80 $(TARGET_DIR)/usr/bin/tic80
 endef
