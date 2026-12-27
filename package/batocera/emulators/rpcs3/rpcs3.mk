@@ -8,6 +8,10 @@ RPCS3_VERSION = 127867be7ace3eb40b2bdc0ac0b2e75bfedce18b
 RPCS3_SITE = https://github.com/RPCS3/rpcs3.git
 RPCS3_SITE_METHOD = git
 RPCS3_GIT_SUBMODULES = YES
+# Skip the llvm submodule (5GB of history), the system llvm is used
+RPCS3_DL_ENV = GIT_CONFIG_COUNT=1
+RPCS3_DL_ENV += GIT_CONFIG_KEY_0=submodule.3rdparty/llvm/llvm.update
+RPCS3_DL_ENV += GIT_CONFIG_VALUE_0=none
 RPCS3_LICENSE = GPL-2.0
 RPCS3_DEPENDENCIES += alsa-lib cubeb faudio ffmpeg libcurl libevdev libglew libglu
 RPCS3_DEPENDENCIES += libpng libusb llvm mesa3d openal protobuf pugixml
