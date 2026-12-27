@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 18:00:00 +0000
+Subject: [PATCH] drm/v3d: grow the binner overflow memory in 1 MB steps
+
+The binner stalls each time it runs out of memory, until the driver has
+added another buffer. Add 1 MB instead of 256 KB at a time, so scenes
+with a lot of geometry stall less often. 1 MB also fits a single V3D
+superpage.
+---
+ drivers/gpu/drm/v3d/v3d_irq.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/v3d/v3d_irq.c b/drivers/gpu/drm/v3d/v3d_irq.c
+index 963d711..4fa4360 100644
+--- a/drivers/gpu/drm/v3d/v3d_irq.c
++++ b/drivers/gpu/drm/v3d/v3d_irq.c
+@@ -15,6 +15,7 @@
+ 
+ #include <linux/platform_device.h>
+ #include <linux/sched/clock.h>
++#include <linux/sizes.h>
+ 
+ #include <drm/drm_print.h>
+ 
+@@ -43,7 +44,7 @@ v3d_overflow_mem_work(struct work_struct *work)
+ 	struct v3d_dev *v3d =
+ 		container_of(work, struct v3d_dev, overflow_mem_work);
+ 	struct drm_device *dev = &v3d->drm;
+-	struct v3d_bo *bo = v3d_bo_create(dev, NULL /* XXX: GMP */, 256 * 1024);
++	struct v3d_bo *bo = v3d_bo_create(dev, NULL /* XXX: GMP */, SZ_1M);
+ 	struct v3d_queue_state *queue = &v3d->queue[V3D_BIN];
+ 	struct v3d_bin_job *bin_job;
+ 	struct drm_gem_object *obj;
