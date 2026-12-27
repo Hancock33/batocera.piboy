@@ -7,7 +7,7 @@
 XEMU_VERSION = v0.8.141
 XEMU_SITE = https://github.com/xemu-project/xemu.git
 XEMU_SITE_METHOD = git
-XEMU_GIT_SUBMODULES = YES
+# No GIT_SUBMODULES: they are only firmware sources (2.4GB) and CI scripts
 XEMU_LICENSE = GPL-2.0
 XEMU_DEPENDENCIES = dsp56300 glslang json-for-modern-cpp libcurl libepoxy libglib2 libgtk3
 XEMU_DEPENDENCIES += libpcap libsamplerate libusb pixman sdl3 slirp vulkan-headers

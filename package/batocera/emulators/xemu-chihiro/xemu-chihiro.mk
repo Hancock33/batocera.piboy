@@ -7,7 +7,7 @@
 XEMU_CHIHIRO_VERSION = e66fe47cdaa781966ffd9a7112200ade04c1a531
 XEMU_CHIHIRO_SITE = https://github.com/Tovarichtch/xemu.git
 XEMU_CHIHIRO_SITE_METHOD = git
-XEMU_CHIHIRO_GIT_SUBMODULES = YES
+# No GIT_SUBMODULES: they are only firmware sources (2.4GB) and CI scripts
 XEMU_CHIHIRO_LICENSE = GPL-2.0
 XEMU_CHIHIRO_DEPENDENCIES = glslang json-for-modern-cpp libcurl libepoxy libglib2 libgtk3 libpcap
 XEMU_CHIHIRO_DEPENDENCIES += libsamplerate libusb pixman sdl3 slirp vulkan-headers

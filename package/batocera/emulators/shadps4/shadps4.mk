@@ -8,6 +8,12 @@ SHADPS4_VERSION = v.0.22.0
 SHADPS4_SITE = https://github.com/shadps4-emu/shadPS4.git
 SHADPS4_SITE_METHOD = git
 SHADPS4_GIT_SUBMODULES = YES
+# Skip the macOS vulkan driver (1GB) and the toml11 test data (300MB)
+SHADPS4_DL_ENV = GIT_CONFIG_COUNT=2
+SHADPS4_DL_ENV += GIT_CONFIG_KEY_0=submodule.externals/mesa-kosmickrisp.update
+SHADPS4_DL_ENV += GIT_CONFIG_VALUE_0=none
+SHADPS4_DL_ENV += GIT_CONFIG_KEY_1=submodule.tests/extlib/json.update
+SHADPS4_DL_ENV += GIT_CONFIG_VALUE_1=none
 SHADPS4_LICENSE = GPL-2.0+
 SHADPS4_LICENSE_FILES = LICENSE
 SHADPS4_DEPENDENCIES += alsa-lib boost cli11 ffmpeg fmt freetype glslang json-for-modern-cpp
