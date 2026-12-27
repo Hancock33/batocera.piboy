@@ -178,6 +178,33 @@ Name patches `NNN-short-description.patch`, e.g.
 `001-find-active-slot.patch`. Numbering may start at `000`.
 Patch in this fork only; nothing is sent upstream.
 
+New patches should start with a git-style header and a short description:
+
+```
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 2 May 2026 09:46:47 +0100
+Subject: [PATCH] Makefile: fix the build with GCC 16
+
+Build without the video filters (SUPPORT_VIDEOFILTER).
+---
+ sdl/Makefile.common |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sdl/Makefile.common b/sdl/Makefile.common
+```
+
+- The header is recommended, not enforced. Do not report or fix a patch
+  because its header is missing or incomplete.
+- `From:` is the author named in the patch, or for a patch written for
+  Batocera, whoever first added it. Use
+  `Cyberdyne Systems <model101@skynet.com>` when the author is unknown, and
+  for patches by the maintainer of this fork.
+- `Date:` is when the patch was first added to this repository.
+- Keep a full header that a patch already has, as well as any links, licences
+  and sign-offs.
+- The list of changed files under `---` is optional.
+
 ## `Config.in` files
 
 ```kconfig
