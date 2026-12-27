@@ -3,9 +3,9 @@
 # tarvos
 #
 ################################################################################
-# Version: Commits on Dec 22, 2026
-TARVOS_VERSION = 2.0.2
-TARVOS_GIT_SHA1 = 53b49a3
+# Version: Commits on Dec 27, 2026
+TARVOS_VERSION = 2.0.3
+TARVOS_GIT_SHA1 = e97a7f2
 TARVOS_SITE = $(call github,Hancock33,tarvos,$(TARVOS_VERSION))
 TARVOS_LICENSE = GPL-3.0
 TARVOS_LICENSE_FILES = LICENSE yabause/COPYING.txt

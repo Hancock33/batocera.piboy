@@ -85,19 +85,21 @@ custom_features:
     prompt: CONTROLLER LAYOUT
     description: Choose which shoulder buttons are the Saturn C and Z buttons.
     choices:
-      "LB = C, RB = Z (Default)": default
-      "RB = C, LB = Z (RetroArch style)": retroarch
+      "RB = C, LB = Z (RetroArch style) (Default)": retroarch
+      "LB = C, RB = Z": default
   yaba_player1:
     prompt: CONTROLLER 1 TYPE
-    description: Analog is the Saturn 3D Control Pad. Choose Digital for games that do not respond to it.
+    description: Analog is the Saturn 3D Control Pad. Auto uses it for games whose disc lists it, and Digital for the rest.
     choices:
-      "Analog (Default)": 1
+      "Auto (match the game) (Default)": auto
+      "Analog": 1
       "Digital": 0
   yaba_player2:
     prompt: CONTROLLER 2 TYPE
-    description: Analog is the Saturn 3D Control Pad. Choose Digital for games that do not respond to it.
+    description: Analog is the Saturn 3D Control Pad. Auto uses it for games whose disc lists it, and Digital for the rest.
     choices:
-      "Analog (Default)": 1
+      "Auto (match the game) (Default)": auto
+      "Analog": 1
       "Digital": 0
 file_extensions:
   - chd

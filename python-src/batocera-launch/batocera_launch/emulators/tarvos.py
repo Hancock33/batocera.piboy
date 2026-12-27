@@ -38,6 +38,12 @@ _CONTROLLER_MAPPING: Final[dict[str, str]] = {
     'joystick1left': 'analogx',
 }
 
+_PAD_TYPES: Final[dict[str, str]] = {
+    'auto': 'auto',
+    '1': 'analog',
+    '0': 'digital',
+}
+
 # RetroArch's Saturn cores have C and Z on the opposite shoulder buttons
 _RETROARCH_MAPPING: Final[dict[str, str]] = {
     **_CONTROLLER_MAPPING,
@@ -88,31 +94,30 @@ class Tarvos(Emulator):
             json.dump(config, f, indent=2)
 
         mapping = (
-            _RETROARCH_MAPPING
-            if self.config.get_str('yaba_controller_layout', 'default') == 'retroarch'
-            else _CONTROLLER_MAPPING
+            _CONTROLLER_MAPPING
+            if self.config.get_str('yaba_controller_layout', 'retroarch') == 'default'
+            else _RETROARCH_MAPPING
         )
 
         # Configure the first two controllers
         data: dict[str, Any] = {}
-        analog_args: list[str] = []
+        pad_args: list[str] = []
         for pad in self.controllers[:2]:
             ctrl_id = f'{pad.index}_{pad.real_name}_{pad.guid}'
             if ctrl_id not in data:
                 data[ctrl_id] = {}
 
             player_index = int(pad.index) + 1
-            # The emulator starts with digital pads unless told otherwise
-            pad_mode = self.config.get_int(f'yaba_player{player_index}', 1)
-            if pad_mode:
-                analog_args.append(f'--analog{player_index}')
+            # auto uses the analog pad for the games whose disc lists it
+            pad_type = _PAD_TYPES.get(self.config.get_str(f'yaba_player{player_index}', 'auto'), 'auto')
+            pad_args += [f'--pad{player_index}', pad_type]
 
             player_key = f'player{player_index}'
             data[player_key] = {
                 'DeviceID': int(pad.index),
                 'deviceGUID': pad.guid,
                 'deviceName': pad.real_name,
-                'padmode': pad_mode,
+                'padmode': int(pad_type == 'analog'),
             }
 
             for input_name, inp in pad.inputs.items():
@@ -128,7 +133,7 @@ class Tarvos(Emulator):
         with ctrl_config_file.open('w') as f:
             json.dump(data, f, indent=2)
 
-        args: list[str | Path] = [_TARVOS_BIN, '-i', self.rom, *analog_args]
+        args: list[str | Path] = [_TARVOS_BIN, '-i', self.rom, *pad_args]
 
         # The emulator falls back to OpenGL without a Vulkan driver
         args += ['--renderer', self.config.get_str('yaba_renderer', 'opengl')]
