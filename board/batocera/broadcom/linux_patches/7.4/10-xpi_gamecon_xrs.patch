@@ -489,8 +489,8 @@ index 000000000000..3f0b4214d279
 +	unsigned long next;
 +	long delay;
 +
-+	/* a long preemption mid-frame costs a CRC error, so make it unlikely */
-+	set_user_nice(current, MIN_NICE);
++	/* normal tasks must not preempt a frame, a long gap in it is a CRC error */
++	sched_set_fifo_low(current);
 +
 +	while (!kthread_should_stop()) {
 +		next = jiffies + msecs_to_jiffies(GC_REFRESH_MS);
