@@ -5,9 +5,7 @@
 ################################################################################
 # Version: Commits on Dec 25, 2026
 BATOCERA_EMULATIONSTATION_VERSION = 5604c2db789ee6255311d21a47884b143108956f
-BATOCERA_EMULATIONSTATION_SITE = https://github.com/batocera-linux/batocera-emulationstation
-BATOCERA_EMULATIONSTATION_SITE_METHOD = git
-BATOCERA_EMULATIONSTATION_GIT_SUBMODULES = YES
+BATOCERA_EMULATIONSTATION_SITE = $(call github,batocera-linux,batocera-emulationstation,$(BATOCERA_EMULATIONSTATION_VERSION))
 BATOCERA_EMULATIONSTATION_LICENSE = MIT, Apache-2.0, BSD-3-Clause
 BATOCERA_EMULATIONSTATION_DEPENDENCIES = alsa-lib batocera-es-system freetype libcurl libfribidi
 BATOCERA_EMULATIONSTATION_DEPENDENCIES += pugixml rapidjson sdl2 sdl2_mixer vlc zlib
@@ -122,6 +120,12 @@ endef
 BATOCERA_EMULATIONSTATION_SHARE = $(TARGET_DIR)/usr/share/emulationstation
 BATOCERA_EMULATIONSTATION_RESOURCES_DIRS = . help flags battery shaders shaders/kawase
 
+# The tarball has no pugixml submodule, so include the header of the pugixml package
+define BATOCERA_EMULATIONSTATION_SYSTEM_PUGIXML
+	grep -rl "pugixml/src/pugixml.hpp" $(@D)/es-app $(@D)/es-core | \
+		xargs $(SED) "s|pugixml/src/pugixml.hpp|pugixml.hpp|"
+endef
+
 define BATOCERA_EMULATIONSTATION_RESOURCES
 	$(foreach d,$(BATOCERA_EMULATIONSTATION_RESOURCES_DIRS),\
 		$(INSTALL) -D -m 0644 -t $(BATOCERA_EMULATIONSTATION_SHARE)/resources/$(d) $(@D)/resources/$(d)/*.*$(sep))
@@ -195,6 +199,7 @@ define BATOCERA_EMULATIONSTATION_BOOT
 		$(TARGET_DIR)/etc/init.d/S31emulationstation
 endef
 
+BATOCERA_EMULATIONSTATION_POST_PATCH_HOOKS += BATOCERA_EMULATIONSTATION_SYSTEM_PUGIXML
 BATOCERA_EMULATIONSTATION_PRE_CONFIGURE_HOOKS += BATOCERA_EMULATIONSTATION_EXTERNAL_POS
 BATOCERA_EMULATIONSTATION_POST_INSTALL_TARGET_HOOKS += BATOCERA_EMULATIONSTATION_RESOURCES
 BATOCERA_EMULATIONSTATION_POST_INSTALL_TARGET_HOOKS += BATOCERA_EMULATIONSTATION_BOOT
