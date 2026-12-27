@@ -8,8 +8,8 @@ PiBoy XRS.
 ---
  drivers/gpio/Kconfig       |    7 
  drivers/gpio/Makefile      |    1 
- drivers/gpio/xpi_gamecon.c |  844 ++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 852 insertions(+)
+ drivers/gpio/xpi_gamecon.c |  854 ++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 862 insertions(+)
  create mode 100644 drivers/gpio/xpi_gamecon.c
 
 diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
@@ -44,10 +44,10 @@ index 2417538460c1..0361a547eb33 100644
  obj-$(CONFIG_GPIO_REGMAP)	+= gpio-regmap.o
 diff --git a/drivers/gpio/xpi_gamecon.c b/drivers/gpio/xpi_gamecon.c
 new file mode 100644
-index 000000000000..271b31369cf1
+index 000000000000..29a8a91a7d13
 --- /dev/null
 +++ b/drivers/gpio/xpi_gamecon.c
-@@ -0,0 +1,844 @@
+@@ -0,0 +1,854 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Experimental Pi PiBoy DMG and PiBoy XRS controls driver
@@ -60,6 +60,7 @@ index 000000000000..271b31369cf1
 +#include <linux/bits.h>
 +#include <linux/crc-itu-t.h>
 +#include <linux/delay.h>
++#include <linux/device/faux.h>
 +#include <linux/err.h>
 +#include <linux/input.h>
 +#include <linux/io.h>
@@ -168,6 +169,7 @@ index 000000000000..271b31369cf1
 +	struct input_dev *power_dev;
 +	struct task_struct *task;
 +	struct kobject *kobj;
++	struct faux_device *bat_parent;
 +	struct power_supply *psy;
 +	unsigned long bat_next;		/* next update, in jiffies */
 +	unsigned long bat_charged_at;	/* last time that current went in */
@@ -771,7 +773,14 @@ index 000000000000..271b31369cf1
 +	};
 +	struct power_supply *psy;
 +
-+	psy = power_supply_register(NULL, &gc_bat_desc, &cfg);
++	/* a power supply is expected to have a parent, but there is no real one */
++	gc->bat_parent = faux_device_create("xpi_gamecon", NULL, NULL);
++	if (!gc->bat_parent) {
++		pr_warn("xpi_gamecon: could not create the battery's parent device\n");
++		return;
++	}
++
++	psy = power_supply_register(&gc->bat_parent->dev, &gc_bat_desc, &cfg);
 +	if (IS_ERR(psy)) {
 +		pr_warn("xpi_gamecon: could not register the battery: %ld\n", PTR_ERR(psy));
 +		return;
@@ -786,6 +795,7 @@ index 000000000000..271b31369cf1
 +	kobject_put(gc->kobj);
 +	if (gc->psy)
 +		power_supply_unregister(gc->psy);
++	faux_device_destroy(gc->bat_parent);
 +	if (gc->power_dev)
 +		input_unregister_device(gc->power_dev);
 +	if (gc->volume_dev)
