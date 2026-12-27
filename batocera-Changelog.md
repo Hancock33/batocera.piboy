@@ -19,6 +19,7 @@
 - Initial support for the Retroid Pocket Duo Lite Plus
 - Initial support for the Avaota A1
 - Initial support for the Radxa Cubie A5E
+- Initial support for the Orange Pi 6 and Orange Pi 6 Plus (Needs user testing). Boots through the factory UEFI firmware, which must be set to ACPI with Secure Boot disabled
 ### Added
 - Amlogic A311D2 Vulkan support through PanVK
 - Vulkan 1.4 on Mali-G52 and G31 (Bifrost) devices through PanVK
@@ -48,6 +49,7 @@
 - Install Batocera to the internal Android storage from the install menu
 - Loading screen for games that take a while to start, with an option to turn it off
 - Internet radio, Plex, Jellyfin and Audius as EmulationStation music sources, with the option to keep the music playing in games at its own volume
+- Keisho game setting options: difficulty, country, rounds to win, race length, special play mode and blood colour
 - Keisho Model 3 emulation, with surround sound and cabinet outputs options
 - KICKPI K3B Wi-Fi and Bluetooth
 - Libretro core options: MelonDS-DS rumble, PS2 multitap, EyeToy, system memory and analog button combo, Hatari floppy sound, drive LEDs and virtual keyboard, Cap32 tape loading speed and 464 DDI / 664 models, PUAE A500 ECS and A600 models, Gearsystem Game Gear link cable, Opera CEL engine speed, PCSX ReARMed width or height only enhanced resolution
@@ -200,7 +202,7 @@
 - Xemu menu only opens with the hotkey
 ### Updated
 - Amiberry to v8.6.0
-- AnyBOR to v0.3.0 with 34 more engine profiles and automatic vertical CRT orientation
+- AnyBOR to v0.3.138 with arcade mode, DIP switches, in-place ZIP reading, optimizations and automatic vertical CRT orientation
 - AppleWin to Nov 8, 2026 build
 - Armsx2 to 3.0.4
 - Azahar to 2127.1.1
@@ -221,7 +223,7 @@
 - Ikemen GO to v1.0.0
 - IOQuake3 to Nov 4, 2026 build
 - Jazz2 to 3.9.0
-- Keisho (formerly SM2-Emu) to v0.9.64
+- Keisho (formerly SM2-Emu) to v0.9.65
 - Libretro-Arduous to Sep 20, 2026 build
 - Libretro-Atari800 to Nov 28, 2026 build
 - Libretro-Beetle-PCE to Nov 22, 2026 build
@@ -351,7 +353,7 @@
 - Picom to v13
 - PipeWire to 1.6.6
 - Qt6 to 6.11.3
-- Qualcomm QCS6490 device kernel updated to 7.3.7
+- Qualcomm QCS6490 device kernel updated to 7.4
 - Qualcomm SDM845 device kernel updated to 7.4
 - Qualcomm SM4450 device kernel updated to 7.4
 - Qualcomm SM6115 device kernel updated to 7.4
