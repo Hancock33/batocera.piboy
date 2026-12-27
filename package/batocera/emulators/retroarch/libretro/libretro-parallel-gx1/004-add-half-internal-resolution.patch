@@ -1,5 +1,5 @@
 diff --git a/Source/Core/DolphinLibretro/Common/Options.c b/Source/Core/DolphinLibretro/Common/Options.c
-index d393e4e..0c53b8c 100644
+index 895ccec..5686380 100644
 --- a/Source/Core/DolphinLibretro/Common/Options.c
 +++ b/Source/Core/DolphinLibretro/Common/Options.c
 @@ -702,7 +702,8 @@ static struct retro_core_option_v2_definition option_defs[] = {
@@ -13,10 +13,10 @@ index d393e4e..0c53b8c 100644
          {"3", "3x Native (1920x1584) for 1080p"},
          {"4", "4x Native (2560x2112) for 1440p"},
 diff --git a/Source/Core/DolphinLibretro/Main.c b/Source/Core/DolphinLibretro/Main.c
-index 4ed1bba..78ba799 100644
+index e38f04f..32a3929 100644
 --- a/Source/Core/DolphinLibretro/Main.c
 +++ b/Source/Core/DolphinLibretro/Main.c
-@@ -164,7 +164,7 @@ static double frame_rate(void)
+@@ -176,7 +176,7 @@ static double frame_rate(void)
  void retro_get_system_av_info(struct retro_system_av_info *info)
  {
     unsigned width, height, max_height;
@@ -25,7 +25,7 @@ index 4ed1bba..78ba799 100644
  
     if (gbp_hle_active())
     {
-@@ -172,22 +172,22 @@ void retro_get_system_av_info(struct retro_system_av_info *info)
+@@ -184,22 +184,22 @@ void retro_get_system_av_info(struct retro_system_av_info *info)
        return;
     }
  
@@ -117,10 +117,10 @@ index 64f37b0..a13f84a 100644
     dx12_context_destroy();
     return false;
 diff --git a/Source/Core/DolphinLibretro/Video.c b/Source/Core/DolphinLibretro/Video.c
-index 13345d3..cd1a4d7 100644
+index 325da0b..284ad3b 100644
 --- a/Source/Core/DolphinLibretro/Video.c
 +++ b/Source/Core/DolphinLibretro/Video.c
-@@ -75,6 +75,12 @@ int libretro_video_efb_scale(void)
+@@ -78,6 +78,12 @@ int libretro_video_efb_scale(void)
     return libretro_options_get_cached_int(libretro_option_gfx_settings_efb_scale, 1);
  }
  
@@ -133,7 +133,7 @@ index 13345d3..cd1a4d7 100644
  void libretro_video_set_upscaler_scale(int scale)
  {
     s_upscaler_scale = scale;
-@@ -166,7 +172,7 @@ static void context_destroy(void)
+@@ -169,7 +175,7 @@ static void context_destroy(void)
  
  #ifdef HAVE_DEKO3D
  /* The deko3d backend on the frontend's device, on a queue of its own */
@@ -142,7 +142,7 @@ index 13345d3..cd1a4d7 100644
  {
     const struct retro_hw_render_interface_deko3d *iface = NULL;
     struct deko_gfx_links links;
-@@ -206,7 +212,7 @@ static bool start_backend(void)
+@@ -209,7 +215,7 @@ static bool start_backend(void)
           if (!libretro_vulkan_take_interface())
              return false;
           libretro_video_attach_upscaler();
@@ -151,16 +151,16 @@ index 13345d3..cd1a4d7 100644
  #endif
  #ifdef _WIN32
        case RETRO_HW_CONTEXT_D3D11:
-@@ -216,7 +222,7 @@ static bool start_backend(void)
+@@ -219,7 +225,7 @@ static bool start_backend(void)
  #endif
  #ifdef HAVE_DEKO3D
        case RETRO_HW_CONTEXT_DEKO3D:
 -         return start_deko3d(libretro_video_efb_scale());
 +         return start_deko3d(libretro_video_frame_scale());
  #endif
-       default:
-          break;
-@@ -224,7 +230,7 @@ static bool start_backend(void)
+ #ifdef HAVE_METAL
+       case RETRO_HW_CONTEXT_METAL:
+@@ -231,7 +237,7 @@ static bool start_backend(void)
     /* the backend fills its info and brings itself up, where it needs no device of the
      * frontend's */
     return g_video_backend && g_video_backend->init
@@ -169,7 +169,7 @@ index 13345d3..cd1a4d7 100644
  }
  
  void libretro_video_context_reset(void)
-@@ -407,13 +413,13 @@ void libretro_video_init(void)
+@@ -422,13 +428,13 @@ void libretro_video_init(void)
  
  bool libretro_gl_context(gl_context_t *context)
  {
@@ -200,10 +200,10 @@ index 4f4fa29..4aa7ade 100644
  void libretro_video_set_upscaler_scale(int scale);
  /* Lets the video code know the frontend's temporal upscaler for the context just made, if it has
 diff --git a/Source/Core/VideoCommon/FramebufferManager.c b/Source/Core/VideoCommon/FramebufferManager.c
-index 1339fbc..d85c0d6 100644
+index 8c5330a..69475a1 100644
 --- a/Source/Core/VideoCommon/FramebufferManager.c
 +++ b/Source/Core/VideoCommon/FramebufferManager.c
-@@ -128,8 +128,14 @@ float fbm_scale_yf(float y)
+@@ -129,8 +129,14 @@ float fbm_scale_yf(float y)
  
  struct gfx_rect fbm_scale_rect(const struct gfx_rect *rect)
  {
@@ -220,7 +220,7 @@ index 1339fbc..d85c0d6 100644
  }
  
  /* What utility drawing over the EFB, or over a texture of a format, is done with */
-@@ -180,9 +186,9 @@ static void set_scale(int efb_scale, u32 *width, u32 *height)
+@@ -181,9 +187,9 @@ static void set_scale(int efb_scale, u32 *width, u32 *height)
     const u32 scale = efb_scale == EFB_SCALE_AUTO_INTEGRAL
        ? presenter_auto_integral_scale() : (u32)MAX(efb_scale, 1);
  
@@ -233,7 +233,7 @@ index 1339fbc..d85c0d6 100644
  }
  
  /* The ring the depth and motion vectors are lent from: the EFB's own pair its first, and as many
-@@ -736,7 +742,7 @@ static bool create_cache(struct fbm_cache *cache, u32 format, bool drawn,
+@@ -737,7 +743,7 @@ static bool create_cache(struct fbm_cache *cache, u32 format, bool drawn,
  
  static bool create_caches(void)
  {
@@ -242,7 +242,7 @@ index 1339fbc..d85c0d6 100644
  
     g_fbm.tiles_wide = 1;
     g_fbm.num_tiles = 1;
-@@ -825,7 +831,8 @@ static void populate_tile(struct fbm_cache *cache, u32 tile, bool async)
+@@ -826,7 +832,8 @@ static void populate_tile(struct fbm_cache *cache, u32 tile, bool async)
        gfx_set_viewport_and_scissor(drawn);
        gfx_set_pipeline(cache->copy_pipeline);
        gfx_set_texture(0, src);
@@ -252,7 +252,7 @@ index 1339fbc..d85c0d6 100644
        gfx_draw(0, 3);
  
        /* The copy makes the texture ready to be read itself. */
-@@ -1003,10 +1010,19 @@ static void set_poke_vertex(struct fbm_poke_vertex *vertex, float x, float y, fl
+@@ -1004,10 +1011,19 @@ static void set_poke_vertex(struct fbm_poke_vertex *vertex, float x, float y, fl
  static void add_poke(struct fbm_pokes *pokes, u32 x, u32 y, float z, u32 color)
  {
     /* a texel in clip space */
@@ -274,7 +274,7 @@ index 1339fbc..d85c0d6 100644
     if (pokes->count + 6 > MAX_POKE_VERTICES)
        fbm_flush_pokes();
  
-@@ -1023,7 +1039,7 @@ static void add_poke(struct fbm_pokes *pokes, u32 x, u32 y, float z, u32 color)
+@@ -1024,7 +1040,7 @@ static void add_poke(struct fbm_pokes *pokes, u32 x, u32 y, float z, u32 color)
     {
        /* GPU will expand the point to a quad. */
        set_poke_vertex(out, ((float)x + 0.5f) * width - 1.0f, 1.0f - ((float)y + 0.5f) * height, z,
@@ -284,7 +284,7 @@ index 1339fbc..d85c0d6 100644
     }
     else
 diff --git a/Source/Core/VideoCommon/FramebufferManager.h b/Source/Core/VideoCommon/FramebufferManager.h
-index bd82130..79a0e6d 100644
+index 1c3b8df..f596220 100644
 --- a/Source/Core/VideoCommon/FramebufferManager.h
 +++ b/Source/Core/VideoCommon/FramebufferManager.h
 @@ -67,7 +67,7 @@ struct framebuffer_manager
@@ -296,7 +296,7 @@ index bd82130..79a0e6d 100644
     /* the EFB's format as the game last set it */
     PixelFormat             pixel_format;
  
-@@ -144,9 +144,12 @@ static INLINE u32 fbm_layers(void)
+@@ -142,9 +142,12 @@ static INLINE u32 fbm_layers(void)
  /* A framebuffer state for what draws into it */
  FramebufferState fbm_framebuffer_state(void);
  
@@ -311,10 +311,10 @@ index bd82130..79a0e6d 100644
  }
  
 diff --git a/Source/Core/VideoCommon/PixelShaderGen.c b/Source/Core/VideoCommon/PixelShaderGen.c
-index f070e11..b2146eb 100644
+index 8280315..3f8fe4c 100644
 --- a/Source/Core/VideoCommon/PixelShaderGen.c
 +++ b/Source/Core/VideoCommon/PixelShaderGen.c
-@@ -387,8 +387,11 @@ static void pc_bounding_box(const struct shader_build *sb, struct ps_common *c)
+@@ -399,8 +399,11 @@ static void pc_bounding_box(const struct shader_build *sb, struct ps_common *c)
      * For a more detailed explanation, see https://dolp.in/pr9801 */
     scale = rslc_b_local(sb->b, "int_efb_scale", sb->i[2],
           pc_call(sb, c->iround[2], 1,
@@ -329,10 +329,10 @@ index f070e11..b2146eb 100644
  #define PC_OFF_CENTER(axis)                                                                        \
     sb_bin(sb, RSLC_B_NE,                                                                           \
 diff --git a/Source/Core/VideoCommon/Present.c b/Source/Core/VideoCommon/Present.c
-index 07b7f79..f368098 100644
+index d47792b..d0c5e4d 100644
 --- a/Source/Core/VideoCommon/Present.c
 +++ b/Source/Core/VideoCommon/Present.c
-@@ -139,7 +139,7 @@ static void closest_integer_size(
+@@ -145,7 +145,7 @@ static void closest_integer_size(
   * the aspect ratio would change too much. */
  static void snap_to_xfb_size(int *width, int *height, int xfb_width, int xfb_height)
  {
@@ -341,7 +341,7 @@ index 07b7f79..f368098 100644
     const unsigned difference_x = abs(*width - xfb_width);
     const unsigned difference_y = abs(*height - xfb_height);
  
-@@ -158,15 +158,15 @@ static struct gfx_rect custom_crop(const struct gfx_rect *rect)
+@@ -164,15 +164,15 @@ static struct gfx_rect custom_crop(const struct gfx_rect *rect)
  {
     const int width = gfx_rect_width(rect);
     const int height = gfx_rect_height(rect);
@@ -363,10 +363,10 @@ index 07b7f79..f368098 100644
           rect->left + left, rect->top + top, rect->right - right, rect->bottom - bottom);
  }
 diff --git a/Source/Core/VideoCommon/TextureCache.c b/Source/Core/VideoCommon/TextureCache.c
-index 9e8a8f5..6cf74a1 100644
+index ffc73a8..240bfb5 100644
 --- a/Source/Core/VideoCommon/TextureCache.c
 +++ b/Source/Core/VideoCommon/TextureCache.c
-@@ -2328,7 +2328,7 @@ static void get_copy_source(struct copy_source *source, const struct efb_copy *c
+@@ -2374,7 +2374,7 @@ static void get_copy_source(struct copy_source *source, const struct efb_copy *c
      * TODO: This only produces perfect downsampling for 2x IR, other resolutions will need more
      *       complex down filtering to average all pixels and produce the correct result. */
     source->linear = !copy->is_depth
@@ -375,7 +375,7 @@ index 9e8a8f5..6cf74a1 100644
  
     /* Without the clamp bits the hardware reads on beyond the EFB, and gets random garbage from the
      * empty bus (confirmed by hardware tests). Here the garbage just so happens to be the top or
-@@ -2602,6 +2602,12 @@ void texture_cache_copy_efb(const struct efb_copy *copy)
+@@ -2648,6 +2648,12 @@ void texture_cache_copy_efb(const struct efb_copy *copy)
        height /= 2;
        scaled_width /= 2;
        scaled_height /= 2;

@@ -1,5 +1,5 @@
 diff --git a/pcsx2-libretro/Main.cpp b/pcsx2-libretro/Main.cpp
-index 8fca24a..d7cb299 100644
+index ea303bd..ce03543 100644
 --- a/pcsx2-libretro/Main.cpp
 +++ b/pcsx2-libretro/Main.cpp
 @@ -230,7 +230,7 @@ bool LibretroCore::InitializeConfig()
@@ -11,7 +11,7 @@ index 8fca24a..d7cb299 100644
  	EmuFolders::Resources = Path::Combine(EmuFolders::AppRoot, "resources");
  	EmuFolders::DataRoot = EmuFolders::AppRoot;
  	// Normally derived inside SetDataDirectory(), which the libretro path
-@@ -1147,7 +1147,7 @@ static struct retro_core_option_v2_definition kOptionDefinitions[] = {
+@@ -1151,7 +1151,7 @@ static struct retro_core_option_v2_definition kOptionDefinitions[] = {
  		nullptr, "performance",
  		{{"enabled", nullptr}, {"disabled", nullptr}, {nullptr, nullptr}}, "enabled"},
  	{"armsx2_bios", "BIOS (restart)", "BIOS (restart)",
@@ -21,10 +21,10 @@ index 8fca24a..d7cb299 100644
  		{{"auto", "Auto (first valid image)"}, {nullptr, nullptr}}, "auto"},
  	{"armsx2_fast_boot", "Fast Boot", "Fast Boot",
 diff --git a/pcsx2/Pcsx2Config.cpp b/pcsx2/Pcsx2Config.cpp
-index ef0721f..1c75dd2 100644
+index 54a7783..578ffc6 100644
 --- a/pcsx2/Pcsx2Config.cpp
 +++ b/pcsx2/Pcsx2Config.cpp
-@@ -2651,7 +2651,7 @@ bool EmuFolders::SetDataDirectory(Error* error)
+@@ -2655,7 +2655,7 @@ bool EmuFolders::SetDataDirectory(Error* error)
  
  void EmuFolders::SetDefaults(SettingsInterface& si)
  {

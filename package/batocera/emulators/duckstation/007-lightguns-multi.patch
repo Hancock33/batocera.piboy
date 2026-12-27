@@ -1,8 +1,8 @@
 diff --git a/src/duckstation-qt/qthost.cpp b/src/duckstation-qt/qthost.cpp
-index b427732..a17d333 100644
+index 0bb328d..81ac1c8 100644
 --- a/src/duckstation-qt/qthost.cpp
 +++ b/src/duckstation-qt/qthost.cpp
-@@ -1285,6 +1285,12 @@ void CoreThread::onRenderWindowMouseButtonEvent(int button, bool pressed)
+@@ -1284,6 +1284,12 @@ void CoreThread::onRenderWindowMouseButtonEvent(int button, bool pressed)
  {
    DebugAssert(isCurrentThread());
  

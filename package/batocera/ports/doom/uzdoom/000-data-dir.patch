@@ -13,7 +13,7 @@ diff --git a/bin/windows/vpx/src/backtrace.c b/bin/windows/vpx/src/backtrace.c
 diff --git a/src/common/platform/posix/sdl/i_main.cpp b/src/common/platform/posix/sdl/i_main.cpp
 --- a/src/common/platform/posix/sdl/i_main.cpp
 +++ b/src/common/platform/posix/sdl/i_main.cpp
-@@ -210,23 +210,7 @@ int main (int argc, char **argv)
+@@ -207,23 +207,7 @@ int main (int argc, char **argv)
  
  	Args = new FArgs(argc, argv);
  

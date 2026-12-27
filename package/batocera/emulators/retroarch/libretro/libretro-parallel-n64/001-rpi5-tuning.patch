@@ -1,7 +1,7 @@
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -247,6 +247,15 @@ else ifneq (,$(findstring unix,$(platform)))
+@@ -252,6 +252,15 @@ else ifneq (,$(findstring unix,$(platform)))
           HAVE_NEON = 0
           HAVE_OPENGL = 0
           GLES = 0

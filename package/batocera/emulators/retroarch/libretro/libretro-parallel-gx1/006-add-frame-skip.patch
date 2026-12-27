@@ -1,8 +1,8 @@
 diff --git a/Makefile.common b/Makefile.common
-index c820780..b2a0de4 100644
+index ccdbf1c..925cc90 100644
 --- a/Makefile.common
 +++ b/Makefile.common
-@@ -425,6 +425,7 @@ DOLPHIN_SOURCES_C += \
+@@ -420,6 +420,7 @@ DOLPHIN_SOURCES_C += \
  	$(CORE_DIR)/Source/Core/VideoCommon/BPFunctions.c \
  	$(CORE_DIR)/Source/Core/VideoCommon/BPStructs.c \
  	$(CORE_DIR)/Source/Core/VideoCommon/EFBInterface.c \
@@ -73,7 +73,7 @@ index bc7dba9..0961dcf 100644
     set_up_directories();
     libretro_log_init();
 diff --git a/Source/Core/DolphinLibretro/Common/Options.c b/Source/Core/DolphinLibretro/Common/Options.c
-index 0c53b8c..9e8ec16 100644
+index 5686380..4ec4f39 100644
 --- a/Source/Core/DolphinLibretro/Common/Options.c
 +++ b/Source/Core/DolphinLibretro/Common/Options.c
 @@ -155,6 +155,7 @@ const char libretro_option_gfx_hacks_efb_to_vram[] = "dolphin_efb_to_vram";
@@ -105,10 +105,10 @@ index 0c53b8c..9e8ec16 100644
         "Graphics > Hacks > Early XFB Output",
         "Early XFB Output",
 diff --git a/Source/Core/DolphinLibretro/Common/OptionsC.h b/Source/Core/DolphinLibretro/Common/OptionsC.h
-index f3b04d2..b40919b 100644
+index ab20c35..442b696 100644
 --- a/Source/Core/DolphinLibretro/Common/OptionsC.h
 +++ b/Source/Core/DolphinLibretro/Common/OptionsC.h
-@@ -123,6 +123,7 @@ extern const char libretro_option_gfx_hacks_efb_to_vram[];
+@@ -122,6 +122,7 @@ extern const char libretro_option_gfx_hacks_efb_to_vram[];
  extern const char libretro_option_gfx_hacks_defer_efb_copies[];
  extern const char libretro_option_gfx_hacks_immediate_xfb[];
  extern const char libretro_option_gfx_hacks_skip_dupe_frames[];
@@ -129,7 +129,7 @@ index 49454b0..bf6f974 100644
  
  #define COUNT(array) (sizeof(array) / sizeof((array)[0]))
 diff --git a/Source/Core/VideoCommon/BPStructs.c b/Source/Core/VideoCommon/BPStructs.c
-index a89c72e..ca1cdc0 100644
+index 3f56e77..c113fd3 100644
 --- a/Source/Core/VideoCommon/BPStructs.c
 +++ b/Source/Core/VideoCommon/BPStructs.c
 @@ -20,6 +20,7 @@
@@ -364,7 +364,7 @@ index 0000000..f91a8ff
 +
 +#endif
 diff --git a/Source/Core/VideoCommon/Present.c b/Source/Core/VideoCommon/Present.c
-index f368098..3d90628 100644
+index d0c5e4d..32ddcd8 100644
 --- a/Source/Core/VideoCommon/Present.c
 +++ b/Source/Core/VideoCommon/Present.c
 @@ -17,6 +17,7 @@
@@ -375,7 +375,7 @@ index f368098..3d90628 100644
  #include "VideoCommon/FramebufferManager.h"
  #include "VideoCommon/GBAScreens.h"
  #include "VideoCommon/Gfx.h"
-@@ -444,6 +445,7 @@ bool presenter_init(void)
+@@ -450,6 +451,7 @@ bool presenter_init(void)
        s_present.backbuffer_format = info.format;
     }
     update_target_rect();
@@ -383,7 +383,7 @@ index f368098..3d90628 100644
     return gfx_is_headless() || post_processing_init(s_present.backbuffer_format);
  }
  
-@@ -728,8 +730,17 @@ static void present(void)
+@@ -734,8 +736,17 @@ static void present(void)
  
  void presenter_vi_swap(u32 xfb_addr, u32 fb_width, u32 fb_stride, u32 fb_height, u64 ticks)
  {
@@ -402,7 +402,7 @@ index f368098..3d90628 100644
     info.present_count = s_present.present_count++;
     info.emulated_timestamp = ticks;
     info.frame_buffer_width = fb_width;
-@@ -820,6 +831,8 @@ void presenter_do_state(struct pointer_wrap *p)
+@@ -831,6 +842,8 @@ void presenter_do_state(struct pointer_wrap *p)
     if (!pointer_wrap_is_read(p) || s_present.last_xfb_stride == 0)
        return;
  
@@ -412,7 +412,7 @@ index f368098..3d90628 100644
     hookable_event_trigger(&video_events_get()->after_frame_event, NULL);
  
 diff --git a/Source/Core/VideoCommon/VertexLoaderManager.c b/Source/Core/VideoCommon/VertexLoaderManager.c
-index 91f222f..ee53307 100644
+index 3c1076d..2b3983e 100644
 --- a/Source/Core/VideoCommon/VertexLoaderManager.c
 +++ b/Source/Core/VideoCommon/VertexLoaderManager.c
 @@ -13,6 +13,7 @@
@@ -423,7 +423,7 @@ index 91f222f..ee53307 100644
  #include "VideoCommon/Gfx.h"
  #include "VideoCommon/IndexGenerator.h"
  #include "VideoCommon/UidTable.h"
-@@ -342,6 +343,10 @@ void vlm_run_vertices(
+@@ -346,6 +347,10 @@ void vlm_run_vertices(
     if (!loader || !count)
        return;
  
@@ -435,10 +435,10 @@ index 91f222f..ee53307 100644
     {
        check_cp_configuration(vtx_attr_group);
 diff --git a/Source/Core/VideoCommon/VideoConfig.c b/Source/Core/VideoCommon/VideoConfig.c
-index 0681a42..63a81c0 100644
+index 82c04ca..fd5b7e0 100644
 --- a/Source/Core/VideoCommon/VideoConfig.c
 +++ b/Source/Core/VideoCommon/VideoConfig.c
-@@ -180,6 +180,7 @@ void video_config_refresh(video_config_t *config)
+@@ -182,6 +182,7 @@ void video_config_refresh(video_config_t *config)
     config->bDeferEFBCopies = config_get_bool(&GFX_HACK_DEFER_EFB_COPIES);
     config->bImmediateXFB = config_get_bool(&GFX_HACK_IMMEDIATE_XFB);
     config->bSkipPresentingDuplicateXFBs = config_get_bool(&GFX_HACK_SKIP_DUPLICATE_XFBS);

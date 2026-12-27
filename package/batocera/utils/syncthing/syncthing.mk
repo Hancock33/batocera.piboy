@@ -3,8 +3,8 @@
 # syncthing
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-SYNCTHING_VERSION = v2.2.1-rc.1
+# Version: Commits on Dec 27, 2026
+SYNCTHING_VERSION = v2.2.1-rc.2
 SYNCTHING_SITE = $(call github,syncthing,syncthing,$(SYNCTHING_VERSION))
 SYNCTHING_LICENSE = MPL-2.0
 SYNCTHING_LICENSE_FILES = LICENSE

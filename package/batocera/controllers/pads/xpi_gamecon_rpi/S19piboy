@@ -48,6 +48,10 @@ case "$1" in
 			# disable LCD display if HDMI is connected
 			if grep -q -E '^connected' /sys/class/drm/card?-HDMI-A-*/status; then
 				echo 0 >/sys/kernel/xpi_gamecon/flags
+				# KMS keeps the LCD connected, so drop it as an output too
+				for status in /sys/class/drm/card?-DPI-*/status; do
+					[ -e "$status" ] && echo off > "$status"
+				done
 			fi > /dev/null 2>&1
 		fi
 		;;

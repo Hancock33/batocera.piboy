@@ -1,8 +1,8 @@
 diff --git a/src/d_iwad.c b/src/d_iwad.c
-index 41c3669..4417a06 100644
+index bf011e0..6e4d577 100644
 --- a/src/d_iwad.c
 +++ b/src/d_iwad.c
-@@ -918,8 +918,7 @@ void D_SetSaveGameFolder(bool output)
+@@ -916,8 +916,7 @@ void D_SetSaveGameFolder(bool output)
  
          M_MakeDirectory(appdatafolder);
  

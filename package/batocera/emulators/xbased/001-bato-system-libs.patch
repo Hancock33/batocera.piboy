@@ -15,10 +15,10 @@ Subject: [PATCH] cmake: build against the system's libraries
  7 files changed, 148 insertions(+), 87 deletions(-)
 
 diff --git a/hw/xbox/hle/pb/pbdraw.c b/hw/xbox/hle/pb/pbdraw.c
-index 4c55c23..afce00c 100644
+index 70d0dc4..c4e6346 100644
 --- a/hw/xbox/hle/pb/pbdraw.c
 +++ b/hw/xbox/hle/pb/pbdraw.c
-@@ -28,7 +28,7 @@
+@@ -32,7 +32,7 @@
  #include "hw/xbox/hle/shader/vsh.h"
  
  #include "native/core/devenv.h"
@@ -28,7 +28,7 @@ index 4c55c23..afce00c 100644
  #define XXH_INLINE_ALL
  #include "xxhash.h"                     /* span_hash */
 diff --git a/hw/xbox/hle/shader/uber.c b/hw/xbox/hle/shader/uber.c
-index 39a6ccf..fbd02c9 100644
+index b62a4bd..14e34e8 100644
 --- a/hw/xbox/hle/shader/uber.c
 +++ b/hw/xbox/hle/shader/uber.c
 @@ -17,7 +17,7 @@
@@ -41,7 +41,7 @@ index 39a6ccf..fbd02c9 100644
  typedef struct Buf {
      char *p;
 diff --git a/hw/xbox/hle/shader/vsh.c b/hw/xbox/hle/shader/vsh.c
-index b96ab6f..c28cee1 100644
+index a05cb12..e7a815f 100644
 --- a/hw/xbox/hle/shader/vsh.c
 +++ b/hw/xbox/hle/shader/vsh.c
 @@ -18,7 +18,7 @@
@@ -54,7 +54,7 @@ index b96ab6f..c28cee1 100644
  typedef struct Buf {
      char *p;
 diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
-index 9bc8249..47b8a9c 100644
+index 620f5f1..6a1eb9c 100644
 --- a/native/CMakeLists.txt
 +++ b/native/CMakeLists.txt
 @@ -16,6 +16,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -67,8 +67,8 @@ index 9bc8249..47b8a9c 100644
  # The dev tools' control of a run (app/win_devctl.c, hw/xbox/hle/vk/devcap.h;
  # a local tool drives it): off, and never in a release.
  option(XBASED_DEVCTL "the dev tools' control of a run (not for releases)" OFF)
-@@ -107,47 +110,54 @@ else()
- endif()
+@@ -110,47 +113,54 @@ get_filename_component(nc_deps_abs "${NC_DEPS}" ABSOLUTE)
+ add_compile_options("-fmacro-prefix-map=${nc_deps_abs}/=" "-fmacro-prefix-map=${NC_REPO}/=")
  include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/hle.cmake")
  
 -# libslirp (NC_DEPS/libslirp, 4.7.0, unmodified): the NAT backend's TCP/IP
@@ -162,7 +162,7 @@ index 9bc8249..47b8a9c 100644
  endif()
  
  # NC_INTERP_SOURCES: the interpreter as another back end's fallback (interp.h);
-@@ -265,7 +275,7 @@ add_library(xbased_native STATIC
+@@ -268,7 +278,7 @@ add_library(xbased_native STATIC
  )
  target_include_directories(xbased_native PUBLIC "${NC_REPO}")
  # xxhash (single header): the savestates' blob store (state/cache.c)
@@ -171,7 +171,7 @@ index 9bc8249..47b8a9c 100644
  # hw/xbox/hle/core/xbe.c here as in the host tests (hle_pure.h: the C library alone)
  target_compile_definitions(xbased_native PRIVATE HLE_HOST_TEST)
  # Zydis: the translator's, and the guest code the mods fit (app/mod_fit.c) on every host
-@@ -276,7 +286,12 @@ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold
+@@ -279,7 +289,12 @@ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold
  # libchdr (NC_DEPS/libchdr, BSD-3, unmodified): CHD disc images
  # (core/chd_image.c), with its own LZMA, Zstandard and FLAC decoders and the
  # system's zlib. Without it, CHD files aren't read.
@@ -185,7 +185,7 @@ index 9bc8249..47b8a9c 100644
    set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
    set(WITH_SYSTEM_ZLIB ON CACHE BOOL "" FORCE)
    set(CHDR_WANT_TESTS OFF CACHE BOOL "" FORCE)
-@@ -379,7 +394,9 @@ target_sources(xbased_native PRIVATE arcade/gdrom.c arcade/des.c arcade/pic.c ar
+@@ -382,7 +397,9 @@ target_sources(xbased_native PRIVATE arcade/gdrom.c arcade/des.c arcade/pic.c ar
                                       arcade/arcstate.c)
  
  target_link_libraries(xbased_hle PUBLIC xbased_native)
@@ -196,7 +196,7 @@ index 9bc8249..47b8a9c 100644
  
  # The xbased executable (native/app/win_main.c, cmake/app_win.cmake).
  include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/app_win.cmake")
-@@ -470,7 +487,10 @@ if(WIN32)
+@@ -473,7 +490,10 @@ if(WIN32)
      nc_win_compat(a64diff)
    endif()
  elseif(NC_LINUX)
@@ -209,7 +209,7 @@ index 9bc8249..47b8a9c 100644
    nc_macos_compat(xbased_native xbased_hle xbased_apu nc_glib nc_slirp xbased a64diff nettest dsptest)
  endif()
 diff --git a/native/cmake/hle.cmake b/native/cmake/hle.cmake
-index 1bc01f0..c8440a4 100644
+index 8aeeba8..a5d5f4a 100644
 --- a/native/cmake/hle.cmake
 +++ b/native/cmake/hle.cmake
 @@ -5,8 +5,14 @@
@@ -288,9 +288,9 @@ index 1bc01f0..c8440a4 100644
  
  # Every HLE GPU source.
  add_library(xbased_hle STATIC
-@@ -94,20 +123,19 @@ add_library(xbased_hle STATIC
-   ${NC_HLE}/vk/timeline.c
+@@ -96,20 +125,19 @@ add_library(xbased_hle STATIC
    ${NC_HLE}/vk/vkdev.c
+   ${NC_HLE}/vk/zcheck.c
    ${NC_HLE}/vk/zread.c
 -  ${NC_VSH}/nv2a_vsh_disassembler.c
 -  ${NC_VSH}/nv2a_vsh_cpu.c
@@ -390,7 +390,7 @@ index 7ffd3e6..b465e2a 100644
 +  add_subdirectory("${NC_DEPS}/SDL3" sdl3 EXCLUDE_FROM_ALL)
 +endif()
 diff --git a/tests/hle/CMakeLists.txt b/tests/hle/CMakeLists.txt
-index 8e185fe..e7a01ed 100644
+index b040557..a3c34e8 100644
 --- a/tests/hle/CMakeLists.txt
 +++ b/tests/hle/CMakeLists.txt
 @@ -7,7 +7,7 @@ get_filename_component(REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)

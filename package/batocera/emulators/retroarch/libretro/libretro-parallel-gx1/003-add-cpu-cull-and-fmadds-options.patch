@@ -1,5 +1,5 @@
 diff --git a/Source/Core/DolphinLibretro/Common/Options.c b/Source/Core/DolphinLibretro/Common/Options.c
-index 7dca93c..d393e4e 100644
+index dbd3f7a..895ccec 100644
 --- a/Source/Core/DolphinLibretro/Common/Options.c
 +++ b/Source/Core/DolphinLibretro/Common/Options.c
 @@ -68,6 +68,7 @@ static const struct retro_core_option_v2_category option_cats[] = {
@@ -51,10 +51,10 @@ index 7dca93c..d393e4e 100644
         "Graphics > Hacks > Fast Texture Sampling",
         "Fast Texture Sampling",
 diff --git a/Source/Core/DolphinLibretro/Common/OptionsC.h b/Source/Core/DolphinLibretro/Common/OptionsC.h
-index 779f5ff..f3b04d2 100644
+index 678a215..ab20c35 100644
 --- a/Source/Core/DolphinLibretro/Common/OptionsC.h
 +++ b/Source/Core/DolphinLibretro/Common/OptionsC.h
-@@ -46,6 +46,7 @@ const char *libretro_options_get_string(const char *key, const char *def);
+@@ -45,6 +45,7 @@ const char *libretro_options_get_string(const char *key, const char *def);
  /* The keys */
  extern const char libretro_option_core_cpu_core[];
  extern const char libretro_option_core_cpu_clock_rate[];
@@ -62,7 +62,7 @@ index 779f5ff..f3b04d2 100644
  extern const char libretro_option_core_main_cpu_thread[];
  extern const char libretro_option_core_main_sync_gpu[];
  extern const char libretro_option_core_main_load_game_into_memory[];
-@@ -127,6 +128,7 @@ extern const char libretro_option_gfx_hacks_efb_scaled_copy[];
+@@ -126,6 +127,7 @@ extern const char libretro_option_gfx_hacks_efb_scaled_copy[];
  extern const char libretro_option_gfx_hacks_efb_emulate_format_changes[];
  extern const char libretro_option_gfx_hacks_vertex_rounding[];
  extern const char libretro_option_gfx_hacks_fast_texture_sampling[];

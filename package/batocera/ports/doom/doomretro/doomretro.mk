@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 27, 2026
-DOOMRETRO_VERSION = 1e06d0931ca6e1fdbbf200577464958a8e13af5d
+DOOMRETRO_VERSION = 3827deafcca68e0ce1ab7e29f5b032cb3365f0d5
 DOOMRETRO_SITE = $(call github,bradharding,doomretro,$(DOOMRETRO_VERSION))
 DOOMRETRO_LICENSE = GPL-3.0+
 DOOMRETRO_DEPENDENCIES = sdl2 sdl2_mixer

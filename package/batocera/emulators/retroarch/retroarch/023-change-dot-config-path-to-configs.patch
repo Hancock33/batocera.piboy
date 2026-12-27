@@ -80,10 +80,10 @@ index bbdc9ac..42992c5 100644
     s|^# video_fullscreen =.*|video_fullscreen = "true"|;
     s|^# menu_driver =.*|menu_driver = "glui"|;
 diff --git a/retroarch.c b/retroarch.c
-index 772d1ab..9c7c8a0 100644
+index 75f8f53..f38cb2d 100644
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -8479,7 +8479,7 @@ static void retroarch_print_help(const char *arg0)
+@@ -8483,7 +8483,7 @@ static void retroarch_print_help(const char *arg0)
           "                                 "
           "  $XDG_CONFIG_HOME/retroarch/retroarch.cfg,\n"
           "                                 "

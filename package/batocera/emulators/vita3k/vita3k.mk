@@ -3,8 +3,8 @@
 # vita3k
 #
 ################################################################################
-# Version: Commits on Dec 26, 2026
-VITA3K_VERSION = c34a034f9fe34cc37b9c1ecacf01e0eb16da6d95
+# Version: Commits on Dec 27, 2026
+VITA3K_VERSION = 14389cd060a72f7f963701be1d0798d2652fd5e5
 VITA3K_SITE = https://github.com/vita3k/vita3k
 VITA3K_SITE_METHOD = git
 VITA3K_GIT_SUBMODULES = YES

@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 26, 2026
-LIBRETRO_GEARLYNX_VERSION = 667fc7c1c4358d271c77beb2e7e804d0ba3212c3
+LIBRETRO_GEARLYNX_VERSION = 142b5004f65d1f2125afaec78a7b4e6f74f328e1
 LIBRETRO_GEARLYNX_SITE = $(call github,drhelius,Gearlynx,$(LIBRETRO_GEARLYNX_VERSION))
 LIBRETRO_GEARLYNX_LICENSE = GPL-3.0
 LIBRETRO_GEARLYNX_EMULATOR_INFO = gearlynx.libretro.core.yml

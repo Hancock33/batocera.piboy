@@ -1,8 +1,8 @@
 diff --git a/audio/audio_driver.c b/audio/audio_driver.c
-index e4df83e..340049d 100644
+index af42ebf..5f4d886 100644
 --- a/audio/audio_driver.c
 +++ b/audio/audio_driver.c
-@@ -16292,10 +16292,9 @@ static struct audio_device_list *audio_sound_paths_new(const char *dir)
+@@ -16348,10 +16348,9 @@ static struct audio_device_list *audio_sound_paths_new(const char *dir)
  void audio_driver_load_system_sounds(void)
  {
     char basename_noext[NAME_MAX_LENGTH];
@@ -15,7 +15,7 @@ index e4df83e..340049d 100644
     const bool audio_enable_menu          = settings->bools.audio_enable_menu;
     const bool audio_enable_menu_ok       = audio_enable_menu && settings->bools.audio_enable_menu_ok;
     const bool audio_enable_menu_cancel   = audio_enable_menu && settings->bools.audio_enable_menu_cancel;
-@@ -16320,19 +16319,6 @@ void audio_driver_load_system_sounds(void)
+@@ -16376,19 +16375,6 @@ void audio_driver_load_system_sounds(void)
     if (!audio_enable_menu && !audio_enable_cheevo_unlock)
        return;
  
@@ -35,7 +35,7 @@ index e4df83e..340049d 100644
     list = audio_sound_paths_new(sounds_path);
     if (list)
     {
-@@ -16375,7 +16361,9 @@ void audio_driver_load_system_sounds(void)
+@@ -16431,7 +16417,9 @@ void audio_driver_load_system_sounds(void)
           else if (string_is_equal_noncase(basename_noext, "bgm"))
              slot = &path_bgm;
  #endif
@@ -47,10 +47,10 @@ index e4df83e..340049d 100644
           else if (string_is_equal_noncase(basename_noext, "up"))
              slot = &path_up;
 diff --git a/configuration.c b/configuration.c
-index c71024e..01a0058 100644
+index fd58426..07d4e88 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -2271,6 +2271,7 @@ static struct config_array_setting *populate_settings_array_into(
+@@ -2283,6 +2283,7 @@ static struct config_array_setting *populate_settings_array_into(
     SETTING_ARRAY_SENSITIVE("cheevos_username",            settings->arrays.cheevos_username, false, NULL, true);
     SETTING_ARRAY_SENSITIVE("cheevos_password",            settings->arrays.cheevos_password, false, NULL, true);
     SETTING_ARRAY_SENSITIVE("cheevos_token",               settings->arrays.cheevos_token, false, NULL, true);
@@ -58,7 +58,7 @@ index c71024e..01a0058 100644
     SETTING_ARRAY("cheevos_leaderboards_enable",           settings->arrays.cheevos_leaderboards_enable, true, "", true); /* deprecated */
  #endif
  
-@@ -6686,6 +6687,7 @@ static void config_set_defaults_with_rows(settings_t *target,
+@@ -6754,6 +6755,7 @@ static void config_set_defaults_with_rows(settings_t *target,
  #ifdef HAVE_CHEEVOS
     *settings->arrays.cheevos_username                 = '\0';
     *settings->arrays.cheevos_password                 = '\0';
@@ -67,10 +67,10 @@ index c71024e..01a0058 100644
  #endif
  
 diff --git a/configuration.h b/configuration.h
-index ebb2824..35820e6 100644
+index 252a1e8..73c0370 100644
 --- a/configuration.h
 +++ b/configuration.h
-@@ -1441,6 +1441,7 @@ typedef struct settings
+@@ -1474,6 +1474,7 @@ typedef struct settings
        char menu_driver[32];
        char menu_ozone_color_theme[32];
        char cheevos_username[32];
