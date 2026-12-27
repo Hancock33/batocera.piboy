@@ -16,6 +16,9 @@ c20:
 cplus4:
   emulator: libretro
   core:     vice_xplus4
+doom3:
+  options:
+    doom_resolution: 640x480
 flash:
   emulator: lightspark
   core:     lightspark
