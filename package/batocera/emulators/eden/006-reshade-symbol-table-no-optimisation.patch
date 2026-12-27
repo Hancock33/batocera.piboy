@@ -1,0 +1,14 @@
+diff --git a/externals/CMakeLists.txt b/externals/CMakeLists.txt
+index 4fee51d..7add6e2 100644
+--- a/externals/CMakeLists.txt
++++ b/externals/CMakeLists.txt
+@@ -230,6 +230,9 @@ if (ENABLE_RESHADE)
+ 
+     if (NOT MSVC)
+         target_compile_options(reshadefx PRIVATE -w -fno-char8_t)
++        # Batocera: clang needs minutes to optimise the intrinsics table in this file
++        set_source_files_properties(${reshade_SOURCE_DIR}/source/effect_symbol_table.cpp
++                                    PROPERTIES COMPILE_OPTIONS -O0)
+     else()
+         target_compile_options(reshadefx PRIVATE /w /Zc:char8_t-)
+     endif()
