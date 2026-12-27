@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# sysctl.conf keeps the dirty limits low for sd cards. With /userdata on a
+# usb ssd, raise them so that large copies are not throttled so early.
+# Usb sticks are as slow as sd cards, they report themselves as removable.
+
+[ "$1" = "start" ] || exit 0
+
+DEV="$(awk '$2 == "/userdata" { dev = $1 } END { print dev }' /proc/mounts)"
+
+case "$DEV" in
+    /dev/sd*) ;;
+    *) exit 0 ;;
+esac
+
+# a partition is a subdirectory of its disk in sysfs
+SYSDEV="$(readlink -f "/sys/class/block/${DEV#/dev/}")"
+[ -e "$SYSDEV/partition" ] && SYSDEV="${SYSDEV%/*}"
+
+if [ "$(cat "$SYSDEV/removable" 2>/dev/null)" = "0" ]; then
+    printf "Raising dirty limits for usb ssd: "
+    echo 201326592 > /proc/sys/vm/dirty_bytes
+    echo 67108864 > /proc/sys/vm/dirty_background_bytes
+    echo "done."
+fi
+
+exit 0
