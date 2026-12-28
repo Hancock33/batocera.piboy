@@ -2,7 +2,6 @@
 aic8800.mk
 alllinuxfirmwares.mk
 alsa-topology.mk
-alsa-ucm-conf.mk
 appstream.mk
 ares.mk
 asio.mk

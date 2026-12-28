@@ -102,7 +102,6 @@ menu "batocera.linux"
 
   menu "Audio"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/audio/alsa-topology/Config.in"
-    source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/audio/alsa-ucm-conf/Config.in"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/audio/chromebook-linux-audio/Config.in"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/audio/chromebook-ucm-conf/Config.in"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/audio/cubeb/Config.in"
