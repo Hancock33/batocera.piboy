@@ -61,16 +61,12 @@ class Sonic3AIR(Emulator):
 
     async def configure(self) -> Command:
         config_file = _SYSTEM_DIR / 'config.json'
-        oxygen_file = _SYSTEM_DIR / 'oxygenproject.json'
         config_dest_file = self.config_dir / 'config.json'
-        oxygen_dest_file = self.config_dir / 'oxygenproject.json'
         settings_file = self.config_dir / 'settings.json'
 
         self.config_dir.mkdir(parents=True, exist_ok=True)
         if not config_dest_file.exists():
             shutil.copy(config_file, config_dest_file)
-        if not oxygen_dest_file.exists():
-            shutil.copy(oxygen_file, oxygen_dest_file)
 
         # can't use json as the file is not compliant
         json_text = config_dest_file.read_text()
@@ -83,7 +79,8 @@ class Sonic3AIR(Emulator):
 
         if settings_file.exists():
             settings_data = json.loads(settings_file.read_text())
-            settings_data['Fullscreen'] = 1
+            # The game keeps this in a Display object, and only reads the old flat layout without one
+            settings_data.get('Display', settings_data)['Fullscreen'] = 1
         else:
             settings_data = {'Fullscreen': 1}
 

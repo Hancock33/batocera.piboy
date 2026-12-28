@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 17:57:09 +0000
+Subject: [PATCH] OGL: invalidate discarded frame buffers
+
+Tell the driver when the old contents are not needed, which saves
+bandwidth on tile-based GPUs.
+---
+ .../Core/Common/GL/GLExtensions/GLExtensions.cpp   |    2 +-
+ Source/Core/VideoBackends/OGL/OGLGfx.cpp           |   23 +++++++++++++++++++-
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/Source/Core/Common/GL/GLExtensions/GLExtensions.cpp b/Source/Core/Common/GL/GLExtensions/GLExtensions.cpp
+index f1453bc..a01f73c 100644
+--- a/Source/Core/Common/GL/GLExtensions/GLExtensions.cpp
++++ b/Source/Core/Common/GL/GLExtensions/GLExtensions.cpp
+@@ -1679,7 +1679,7 @@ const GLFunc gl_function_array[] = {
+     GLFUNC_REQUIRES(glInvalidateTexImage, "VERSION_4_3"),
+     GLFUNC_REQUIRES(glInvalidateBufferSubData, "VERSION_4_3"),
+     GLFUNC_REQUIRES(glInvalidateBufferData, "VERSION_4_3"),
+-    GLFUNC_REQUIRES(glInvalidateFramebuffer, "VERSION_4_3"),
++    GLFUNC_REQUIRES(glInvalidateFramebuffer, "GL_ARB_invalidate_subdata |VERSION_GLES_3"),
+     GLFUNC_REQUIRES(glInvalidateSubFramebuffer, "VERSION_4_3"),
+     GLFUNC_REQUIRES(glMultiDrawArraysIndirect, "VERSION_4_3"),
+     GLFUNC_REQUIRES(glMultiDrawElementsIndirect, "VERSION_4_3"),
+diff --git a/Source/Core/VideoBackends/OGL/OGLGfx.cpp b/Source/Core/VideoBackends/OGL/OGLGfx.cpp
+index ff5402b..b3547a3 100644
+--- a/Source/Core/VideoBackends/OGL/OGLGfx.cpp
++++ b/Source/Core/VideoBackends/OGL/OGLGfx.cpp
+@@ -21,6 +21,7 @@
+ #include "VideoCommon/VideoConfig.h"
+ 
+ #include <algorithm>
++#include <array>
+ #include <string_view>
+ 
+ namespace OGL
+@@ -337,8 +338,28 @@ void OGLGfx::SetFramebuffer(AbstractFramebuffer* framebuffer)
+ 
+ void OGLGfx::SetAndDiscardFramebuffer(AbstractFramebuffer* framebuffer)
+ {
+-  // EXT_discard_framebuffer could be used here to save bandwidth on tilers.
++  if (m_current_framebuffer == framebuffer)
++    return;
++
+   SetFramebuffer(framebuffer);
++
++  // All of it is drawn over, or nothing else of it is read: a tiler need not load what it held.
++  // The frontend's may be the default one, whose attachments have other names.
++  if (!glInvalidateFramebuffer || framebuffer == m_system_framebuffer.get())
++    return;
++
++  std::array<GLenum, 2> attachments;
++  GLsizei count = 0;
++  if (framebuffer->HasColorBuffer())
++    attachments[count++] = GL_COLOR_ATTACHMENT0;
++  if (framebuffer->HasDepthBuffer())
++  {
++    attachments[count++] = AbstractTexture::IsStencilFormat(framebuffer->GetDepthFormat()) ?
++                               GL_DEPTH_STENCIL_ATTACHMENT :
++                               GL_DEPTH_ATTACHMENT;
++  }
++  if (count != 0)
++    glInvalidateFramebuffer(GL_FRAMEBUFFER, count, attachments.data());
+ }
+ 
+ void OGLGfx::SetAndClearFramebuffer(AbstractFramebuffer* framebuffer, const ClearColor& color_value,

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 25 Oct 2024 19:14:29 +1000
+Subject: [PATCH] Makefile: add the SM8250
+
+Set the build options, with OpenGL ES and the AArch64 recompiler.
+---
+ Makefile |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
@@ -10,7 +20,7 @@ diff --git a/Makefile b/Makefile
  else ifneq (,$(findstring n2,$(platform)))
     override platform += unix
     else ifneq (,$(findstring h5,$(platform)))
-@@ -269,6 +271,16 @@ else ifneq (,$(findstring unix,$(platform)))
+@@ -307,6 +309,16 @@ else ifneq (,$(findstring unix,$(platform)))
        WITH_DYNAREC=aarch64
        CPUFLAGS += -D__NEON_OPT -march=armv8-a+crc -mcpu=cortex-a53 -mtune=cortex-a53
     endif

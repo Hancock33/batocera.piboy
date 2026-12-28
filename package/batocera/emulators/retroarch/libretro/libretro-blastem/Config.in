@@ -3,7 +3,7 @@ config BR2_PACKAGE_LIBRETRO_BLASTEM
 	depends on BR2_INSTALL_LIBSTDCPP
 
 	help
-	  A libretro SEGA 16 bits emulator core for x86.
+	  A libretro SEGA 16-bit emulator core for x86.
 
 	  http://www.libretro.com
 

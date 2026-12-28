@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix the build with Linux 4.11
+
+Include linux/sched/signal.h.
+---
+ src/wl/sys/wl_cfg80211_hybrid.c |    4 ++++
+ src/wl/sys/wl_linux.c           |    2 ++
+ 2 files changed, 6 insertions(+)
+
 diff -u sys0/wl_cfg80211_hybrid.c sys/wl_cfg80211_hybrid.c
 --- a/src/wl/sys/wl_cfg80211_hybrid.c
 +++ b/src/wl/sys/wl_cfg80211_hybrid.c

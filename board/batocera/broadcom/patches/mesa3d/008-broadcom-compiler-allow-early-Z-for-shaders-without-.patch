@@ -1,0 +1,58 @@
+From c15e338400898a8c3456af8da9e967b8bbb1cc8d Mon Sep 17 00:00:00 2001
+From: Dom Cobley <popcornmix@gmail.com>
+Date: Sun, 29 Nov 2026 09:27:22 +0000
+Subject: [PATCH] broadcom/compiler: allow early Z for shaders without colour
+ writes
+
+Depth-only shaders, such as those used for shadow maps, were never
+promoted to early fragment tests because they have no TLB colour
+write.
+
+Fragment shaders always need a TLB write, so we still emit a
+passthrough Z write for them, but there is no need to also flag them
+as discarding when early fragment tests are enabled.
+
+Generated-by: LLM
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46892>
+(cherry picked from commit becd7d175819317c499b75eaa742529b4fb7a092)
+
+Upstream: https://gitlab.freedesktop.org/mesa/mesa/-/commit/becd7d175819317c499b75eaa742529b4fb7a092
+---
+ src/broadcom/compiler/nir_to_vir.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/src/broadcom/compiler/nir_to_vir.c b/src/broadcom/compiler/nir_to_vir.c
+index 7834d41e..84e0dd96 100644
+--- a/src/broadcom/compiler/nir_to_vir.c
++++ b/src/broadcom/compiler/nir_to_vir.c
+@@ -2177,8 +2177,7 @@ emit_frag_end(struct v3d_compile *c)
+         if (c->output_position_index == -1 &&
+             !c->s->info.writes_memory &&
+             !c->fs_key->sample_alpha_to_coverage &&
+-            c->output_sample_mask_index == -1 &&
+-            has_any_tlb_color_write) {
++            c->output_sample_mask_index == -1) {
+                 c->s->info.fs.early_fragment_tests =
+                         !c->s->info.fs.uses_discard ||
+                         c->fs_key->can_earlyz_with_discard;
+@@ -2200,7 +2199,8 @@ emit_frag_end(struct v3d_compile *c)
+          * So if c->reads_z is set we always need to write Z, even if it is
+          * a passthrough from the Z value produced from FEP.
+          */
+-        bool has_z_write = (!c->s->info.fs.early_fragment_tests || c->reads_z);
++        bool has_z_write = !c->s->info.fs.early_fragment_tests ||
++                           c->reads_z || !has_any_tlb_color_write;
+         uint8_t z_specifier = TLB_TYPE_DEPTH;
+ 
+         if (has_z_write) {
+@@ -2222,7 +2222,8 @@ emit_frag_end(struct v3d_compile *c)
+                          * passthrouh Z and flag us as potentially discarding,
+                          * so that we can use Z as the required TLB write.
+                          */
+-                        if (!has_any_tlb_color_write)
++                        if (!has_any_tlb_color_write &&
++                            !c->s->info.fs.early_fragment_tests)
+                                 c->s->info.fs.uses_discard = true;
+                 }
+         }

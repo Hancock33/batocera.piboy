@@ -15,7 +15,7 @@ readonly VERSION="20210130"
 readonly TITLE="index generator for the BezelProject"
 # Paths for LOGS_DIR, SYSTEMS_LIST and INDEX_DIR
 # are for a local Batocera machine. Please change them
-# if this scripts runs on a build machine
+# if this script runs on a build machine
 readonly LOGS_DIR="${PWD}/logs" # absolute path for logs file
 readonly SYSTEMS_LIST="${PWD}/tbp_systems.txt" # absolute path for file /upgrades/tbp_systems.txt
 readonly INDEX_DIR="${PWD}/thebezelproject" # absolute path for directory /upgrades/thebezelproject
@@ -91,7 +91,7 @@ function list() {
 		# read systems list from configuration file
 		while IFS=$'  \t' read system_name url path file ; do
 				[ -z "$system_name" ] && continue
-				# Is this line a comment ?
+				# Is this line a comment?
 				[ "$system_name" = "#" ] && continue
 				let systems_count+=1
 				record "System #$systems_count $system_name"
@@ -101,7 +101,7 @@ function list() {
 				[ "$ia" != "[A]" ] && continue
 				record "$systems_available $system_name - $url" "1"
 		done < "$SYSTEMS_LIST"
-		record "There are $systems_count systems ($systems_available availables)"
+		record "There are $systems_count systems ($systems_available available)"
 }
 
 ###############################
@@ -126,7 +126,7 @@ function gen_index {
 		# (Mac for debug purposes, Web Server runs on Linux)
 		OS=`uname`
 
-		# does the path contains arcade bezels ?
+		# does the path contain arcade bezels?
 		if [ "$path" = "ArcadeBezels" ]; then
 				git_path="/retroarch/overlay/ArcadeBezels"
 		else
@@ -161,7 +161,7 @@ function gen_index {
 				mv "$git_name-master" "$git_name"
 				rm "$git_name.zip"
 
-				# loop for generate the MD5 and store filename of bezels
+				# loop to generate the MD5 and store filename of bezels
 				record "Generating md5 and index files..." "1"
 
 				# if it doesn't already exist, create the index file directory
@@ -227,10 +227,10 @@ function generate() {
 		# read systems list from configuration file
 		while IFS=$'  \t' read system_name url path file ; do
 				[ -z "$system_name" ] && continue
-				# Is this line a comment ?
+				# Is this line a comment?
 				[ "$system_name" = "#" ] && continue
 				let systems_count+=1
-				# we want system specific ?
+				# do we want a specific system?
 				if [ "$system_to_install" != "all" ]; then
 						[ "$system_name" != "$system_to_install" ] && continue
 						# check if url is valid and return [A] else [?]
@@ -249,7 +249,7 @@ function generate() {
 						fi
 				else
 						# all systems
-						# Is this line a comment ?
+						# Is this line a comment?
 						[ "$system_name" = "?" ] && continue
 						# check if url is valid and returns [A] or [?]
 						ia=$(check_url "$url")

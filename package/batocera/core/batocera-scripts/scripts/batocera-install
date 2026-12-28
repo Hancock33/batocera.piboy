@@ -4,7 +4,7 @@ export LC_ALL=C
 
 updateurl="https://updates.batocera.org"
 
-# customizable upgrade url website
+# customisable upgrade url website
 settingsupdateurl="$(/usr/bin/batocera-settings-get updates.url)"
 test -n "${settingsupdateurl}" && updateurl="${settingsupdateurl}"
 
@@ -240,7 +240,7 @@ do_install() {
     then
 	return 1
     fi
-    echo "synchronizing..."
+    echo "synchronising..."
     sync
     echo "done"
     return 0

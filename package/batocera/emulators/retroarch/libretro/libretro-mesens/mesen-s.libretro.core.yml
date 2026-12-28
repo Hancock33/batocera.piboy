@@ -1,6 +1,7 @@
 features:
   - netplay
   - padtokeyboard
+  - cheevos
 shared_features:
   - rewind
   - autosave
@@ -67,8 +68,8 @@ custom_features:
       500%: 500%
       1000%: 1000%
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: gb
     file_extensions:
@@ -82,8 +83,8 @@ systems:
     file_extensions:
       add:
         - bs
-        - smc
         - sfc
+        - smc
         - squashfs
   - name: sgb
     file_extensions:
@@ -101,11 +102,11 @@ systems:
   - name: snes
     file_extensions:
       add:
-        - smc
+        - bsx
+        - dx2
         - fig
-        - sfc
         - gd3
         - gd7
-        - dx2
-        - bsx
+        - sfc
+        - smc
         - swc

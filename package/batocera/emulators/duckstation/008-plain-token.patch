@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 07:47:36 +0000
+Subject: [PATCH] achievements: accept a plain login token
+
+Use the token written by the launcher as it is when it cannot be
+decrypted.
+---
+ src/core/achievements.cpp |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/core/achievements.cpp b/src/core/achievements.cpp
+index 876cf41..986ab95 100644
+--- a/src/core/achievements.cpp
++++ b/src/core/achievements.cpp
+@@ -702,8 +702,13 @@ bool Achievements::TryLoggingInWithToken()
+ 
+   INFO_LOG("Attempting token login with user '{}'...", username);
+ 
++  // Batocera: the launcher writes the plain token, use it as is when it can't be decrypted.
++  TinyString decrypted_api_token = DecryptLoginToken(api_token, username);
++  if (decrypted_api_token.empty())
++    decrypted_api_token = api_token;
++
+   // If we can't decrypt the token, it was an old config and we need to re-login.
+-  if (const TinyString decrypted_api_token = DecryptLoginToken(api_token, username); !decrypted_api_token.empty())
++  if (!decrypted_api_token.empty())
+   {
+     s_state.login_request =
+       rc_client_begin_login_with_token(s_state.client, username.c_str(), decrypted_api_token.c_str(),

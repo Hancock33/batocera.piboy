@@ -89,7 +89,7 @@ def create_gun_border_image(
 
     from PIL import Image, ImageDraw
 
-    from .pil import get_image_size
+    from .pil import PNG_COMPRESS_LEVEL, get_image_size
 
     w, h = get_image_size(input_png)
     inner_percent, outer_percent = border_dimensions
@@ -106,7 +106,7 @@ def create_gun_border_image(
     offset_x = (w - new_w) // 2
 
     # outer border
-    outer_border_size = w * outer_percent // 100  # use only h to have homogen border size
+    outer_border_size = w * outer_percent // 100  # use only h to have homogeneous border size
     if outer_border_size < 1:  # minimal size
         outer_border_size = 0
     outer_shapes = [
@@ -117,7 +117,7 @@ def create_gun_border_image(
     ]
 
     # inner border
-    inner_border_size = w * inner_percent // 100  # use only h to have homogen border size
+    inner_border_size = w * inner_percent // 100  # use only h to have homogeneous border size
     if inner_border_size < 1:  # minimal size
         inner_border_size = 1
     inner_shapes = [
@@ -152,7 +152,7 @@ def create_gun_border_image(
     for shape in inner_shapes:
         new_image_draw.rectangle(shape, fill=_BORDER_COLOR_RGB.get(inner_color, _BORDER_COLOR_RGB['white']))
 
-    new_image.save(output_path, mode='RGBA', format='PNG')
+    new_image.save(output_path, mode='RGBA', format='PNG', compress_level=PNG_COMPRESS_LEVEL)
 
 
 def _create_click_through_rectangle(display: Display, x: int, y: int, width: int, height: int, color: int, /) -> None:

@@ -300,8 +300,6 @@ custom_features:
       Disabled (Default): disabled
       Enabled: enabled
 file_extensions:
-  - 7z
-  - chd
   - zip
 systems:
   - model3

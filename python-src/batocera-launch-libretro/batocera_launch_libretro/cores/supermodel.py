@@ -31,6 +31,13 @@ if TYPE_CHECKING:
 
 @cached_dataclass
 class Supermodel(RACore):
+    def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
+        # New3D makes RetroArch switch to glcore, which draws black with a glslp shader
+        if default_gfx_backend == 'gl' and self.config.get_str('supermodel_renderer_3d', 'new3d') != 'legacy3d':
+            return 'glcore'
+
+        return super().force_gfx_backend(default_gfx_backend)
+
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # System
         core_options.set_from_config('supermodel_initial_nvram_setup', default='enabled')

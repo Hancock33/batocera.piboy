@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 3 Apr 2026 08:21:40 +0100
+Subject: [PATCH] HID: input: clamp out-of-range values
+
+Clamp values to the logical range instead of dropping the event, as
+needed by the Retro-Bit Atari USB adapter.
+---
+ drivers/hid/hid-input.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+index 89b98090d2fe..497b359767ce 100644
+--- a/drivers/hid/hid-input.c
++++ b/drivers/hid/hid-input.c
+@@ -1629,8 +1629,10 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct
+ 		if (field->flags & HID_MAIN_ITEM_NULL_STATE &&
+ 		    (value < field->logical_minimum ||
+ 		     value > field->logical_maximum)) {
+-			dbg_hid("Ignoring out-of-range value %x\n", value);
+-			return;
++		  if(value < field->logical_minimum)
++		    value = field->logical_minimum;
++		  else
++		    value = field->logical_maximum;
+ 		}
+ 		value = clamp(value,
+ 			      field->logical_minimum,

@@ -12,7 +12,7 @@ config BR2_PACKAGE_FAUDIO
 	  libraries for the FNA project, including XAudio2, X3DAudio,
 	  XAPO, and XACT3.
 
-	  Project Website: http://fna-xna.github.io/
+	  http://fna-xna.github.io/
 
-comment "dxvk needs a toolchain w/ dynamic library"
+comment "faudio needs a toolchain w/ dynamic library"
 	depends on BR2_STATIC_LIBS

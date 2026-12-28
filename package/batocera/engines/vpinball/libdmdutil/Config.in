@@ -14,4 +14,3 @@ config BR2_PACKAGE_LIBDMDUTIL
 	  A cross platform library for performing DMD tasks.
 
 	  https://github.com/vpinball/libdmdutil
-	  www.vpforums.org

@@ -1,6 +1,7 @@
 config BR2_PACKAGE_SF_RPI_STATUS
 	bool "sf_rpi_status"
 	select BR2_PACKAGE_PYTHON_PSUTIL
+	select BR2_PACKAGE_PYTHON_PYUDEV
 	select BR2_PACKAGE_PYTHON_REQUESTS
 
 	help

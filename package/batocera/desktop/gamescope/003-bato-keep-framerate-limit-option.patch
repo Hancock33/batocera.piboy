@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 18 Nov 2026 18:47:19 +1000
+Subject: [PATCH] steamcompmgr: keep the frame rate limit option
+
+The limit given at start-up was lost on the first refresh cycle update,
+so store it as an override.
+---
+ src/steamcompmgr.cpp |    6 ++++++
+ 1 file changed, 6 insertions(+)
+
+--- a/src/steamcompmgr.cpp
++++ b/src/steamcompmgr.cpp
+@@ -10353,6 +10353,12 @@ void update_vrr_atoms(xwayland_ctx_t *root_ctx, bool force, bool* needs_flush =
+ 	bool capable = GetBackend()->GetCurrentConnector() && GetBackend()->GetCurrentConnector()->SupportsVRR();
+ 	if ( capable != g_bVRRCapable_CachedValue || force )
+ 	{
++					// the refresh cycle update on every frame keeps only an override
++					for ( int i = 0; i < gamescope::GAMESCOPE_SCREEN_TYPE_COUNT; i++ )
++					{
++						g_nCombinedAppRefreshCycleOverride[i] = g_nSteamCompMgrTargetFPS;
++						g_nCombinedAppRefreshCycleChangeRefresh[i] = false;
++					}
+ 		uint32_t capable_value = capable ? 1 : 0;
+ 		XChangeProperty(root_ctx->dpy, root_ctx->root, root_ctx->atoms.gamescopeVRRCapable, XA_CARDINAL, 32, PropModeReplace,
+ 			(unsigned char *)&capable_value, 1 );

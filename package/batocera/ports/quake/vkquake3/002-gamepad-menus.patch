@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] sdl_input: control the menus with a gamepad
+
+Control the menus with a pad: d-pad, A to select and B or Start to go back.
+---
+ code/sdl/sdl_input.c |   28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/code/sdl/sdl_input.c b/code/sdl/sdl_input.c
+index 4d50239..1761e6a 100644
+--- a/code/sdl/sdl_input.c
++++ b/code/sdl/sdl_input.c
+@@ -653,7 +653,33 @@ static void IN_GamepadMove( void )
+ 		qboolean pressed = SDL_GameControllerGetButton(gamepad, SDL_CONTROLLER_BUTTON_A + i);
+ 		if (pressed != stick_state.buttons[i])
+ 		{
+-			Com_QueueEvent(in_eventTime, SE_KEY, K_PAD0_A + i, pressed, 0, NULL);
++			// Batocera: the menus only understand keyboard keys, so
++			// translate gamepad buttons while a menu has key focus
++			static int menuKey[SDL_CONTROLLER_BUTTON_MAX];
++			int key = K_PAD0_A + i;
++
++			if (pressed)
++			{
++				// START always opens/closes the menu like ESC
++				menuKey[i] = (i == SDL_CONTROLLER_BUTTON_START) ? K_ESCAPE : 0;
++				if (Key_GetCatcher() & KEYCATCH_UI)
++				{
++					switch (i)
++					{
++						case SDL_CONTROLLER_BUTTON_A:          menuKey[i] = K_ENTER; break;
++						case SDL_CONTROLLER_BUTTON_B:          menuKey[i] = K_ESCAPE; break;
++						case SDL_CONTROLLER_BUTTON_DPAD_UP:    menuKey[i] = K_UPARROW; break;
++						case SDL_CONTROLLER_BUTTON_DPAD_DOWN:  menuKey[i] = K_DOWNARROW; break;
++						case SDL_CONTROLLER_BUTTON_DPAD_LEFT:  menuKey[i] = K_LEFTARROW; break;
++						case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: menuKey[i] = K_RIGHTARROW; break;
++						default: break;
++					}
++				}
++			}
++			if (menuKey[i])
++				key = menuKey[i];
++
++			Com_QueueEvent(in_eventTime, SE_KEY, key, pressed, 0, NULL);
+ 			stick_state.buttons[i] = pressed;
+ 		}
+ 	}

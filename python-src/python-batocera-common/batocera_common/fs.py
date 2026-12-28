@@ -274,7 +274,7 @@ async def manage_mount(
         except UnmountFailedError as unmount_error:
             if raise_on_unmount_failure:
                 if body_error is not None:
-                    # In order to avoid losing either of the original exception or the unmount exception,
+                    # In order to avoid losing either the original exception or the unmount exception,
                     # we raise an ExceptionGroup that contains both the body error and the unmount error.
                     # This allows both exceptions to end up in the Python logging output.
                     raise ExceptionGroup(

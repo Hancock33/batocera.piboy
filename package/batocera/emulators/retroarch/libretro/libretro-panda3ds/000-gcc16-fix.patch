@@ -1,4 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 2 May 2026 09:46:47 +0100
+Subject: [PATCH] elfio: fix the build with GCC 16
+
+Include <cstdint>.
+
 Submodule third_party/elfio contains modified content
+---
+ third_party/elfio/elfio/elfio.hpp |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/third_party/elfio/elfio/elfio.hpp b/third_party/elfio/elfio/elfio.hpp
 index 61cb485..96e85d4 100644
 --- a/third_party/elfio/elfio/elfio.hpp

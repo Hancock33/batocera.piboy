@@ -3,10 +3,9 @@
 
 Based upon https://github.com/Sblawx/piboy-dmg-batocera.git (credits to Sblawx)
 
-Sits on top of the xpi_gamecon kernel module (/sys/kernel/xpi_gamecon/), or on
-xpi-user/xpi_user.py (/run/xpi_gamecon/) for the PiBoy XRS.
+Sits on top of the xpi_gamecon kernel module (/sys/kernel/xpi_gamecon/).
 
-  battery - mirrors the MCU into /sys/class/power_supply/BAT0 for ES
+  battery - estimates the charge for the driver's BAT0
   fan     - temperature curve (the `fan` node is a 0-255 PWM duty)
   volume  - volume wheel -> system volume
   power   - power switch / low battery -> clean shutdown
@@ -25,16 +24,14 @@ import time
 # ---------------------------------------------------------------- config ----
 POLL_S = 0.25             # main loop period
 BATT_PUBLISH_S = 1.0      # battery sample/integrate period
-BATT_NODE_S = 2.0         # BAT0 rewrite period (ES reads every 5s)
+BATT_NODE_S = 2.0         # charge rewrite period (the driver drops it after 10s)
 NICE = 5                  # CPU priority, so games win under load
 FAN_UPDATE_S = 2.0        # fan curve / config reload period
 SWITCH_DEBOUNCE_S = 1.5   # power switch must be off this long to trigger
 SINK_PIN_S = 30.0         # re-pin the built-in sink at most this often
 LOW_BATT_PCT = 5          # clean shutdown below this charge
 LOW_BATT_MV = 3150        # terminal-voltage floor, protects the cell
-POWER_CONF = "/userdata/system/piboy-power.conf"
-# low_battery_warning in piboy-power.conf -> warning levels while discharging
-LOW_BATT_WARN_LEVELS = {"10": (10, 7), "15": (15, 10), "20": (20, 10), "0": ()}
+LOW_BATT_MV_HOLD_S = 5.0  # must stay below the floor this long: ignores load sag
 
 # --------------------------------------------------------------- battery ----
 # The MCU percent is a linear map of terminal voltage (sags under load), so the
@@ -111,11 +108,7 @@ FAN_PROFILES = {
 }
 
 # ----------------------------------------------------------------- paths ----
-XPI_KERNEL = "/sys/kernel/xpi_gamecon"
-XPI_USER = "/run/xpi_gamecon"            # PiBoy XRS
-XPI = XPI_USER if not os.path.isdir(XPI_KERNEL) and os.path.isdir(XPI_USER) else XPI_KERNEL
-PSDIR = "/sys/class/power_supply"
-BAT = os.path.join(PSDIR, "BAT0")
+XPI = "/sys/kernel/xpi_gamecon"
 THERMAL = "/sys/class/thermal/thermal_zone0/temp"
 ES_INIT = "/etc/init.d/S31emulationstation"
 
@@ -289,48 +282,22 @@ def apply_led(red, green):
 
 
 # -------------------------------------------------------------- battery ----
-def power_supply_ready():
-    """Overmount the (empty) PSDIR with a writable tmpfs and create BAT0."""
-    if os.path.isdir(BAT):
-        return True
-    try:
-        existing = os.listdir(PSDIR)
-    except OSError:
-        log("battery: %s missing, not publishing" % PSDIR)
-        return False
-    if existing:
-        log("battery: %s not empty (%s), not publishing" % (PSDIR, existing))
-        return False
-    rc = subprocess.run(
-        ["mount", "-t", "tmpfs", "-o", "size=64k", "tmpfs", PSDIR],
-        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-    )
-    if rc.returncode != 0:
-        log("battery: tmpfs mount failed: %s" % rc.stderr.decode().strip())
-        return False
-    os.makedirs(BAT, exist_ok=True)
-    _bat_write(type="Battery", present=1, technology="Li-ion")
-    log("battery: publishing at %s" % BAT)
-    return True
+_bat_key = None           # (percent, status) at the last write
+_bat_nodes_at = 0.0       # monotonic time of the last write
 
 
-def _bat_write(**nodes):
-    for name, value in nodes.items():
-        write_str(os.path.join(BAT, name), "%s\n" % value)
+def _bat_publish(now, soc, status):
+    """Pass the charge to the driver's BAT0, which has the rest.
 
-
-_bat_key = None           # (capacity, status) last written to BAT0
-_bat_nodes_at = 0.0       # monotonic time of the last full BAT0 write
-
-
-def _bat_update(now, **nodes):
-    """Write BAT0 only when capacity/status change or BATT_NODE_S has passed."""
+    Written when percent/status change or BATT_NODE_S has passed.
+    """
     global _bat_key, _bat_nodes_at
-    key = (nodes["capacity"], nodes["status"])
+    key = (int(round(soc)), status)
     if key == _bat_key and now - _bat_nodes_at < BATT_NODE_S:
         return
     _bat_key, _bat_nodes_at = key, now
-    _bat_write(**nodes)
+    # Cut, not rounded: the driver rounds to a percent.
+    write_str(xpi("capacity"), "%d.%d" % divmod(int(soc * 10), 10))
 
 
 _soc = None               # integrator: charge left, percent
@@ -451,7 +418,7 @@ def _seed_soc(median, millivolts, milliamps, on_charger):
 
 
 def publish_battery():
-    """Refresh BAT0. Returns (percent, charging); percent is None until seeded."""
+    """Update the gauge. Returns (percent, charging); percent is None until seeded."""
     global _soc, _seed, _batt_last, _full_since, _last_charge
     global _bracket_logged, _bracket_since
 
@@ -481,11 +448,9 @@ def publish_battery():
         median = sorted(_seed[1])[len(_seed[1]) // 2]
         if now < _seed[0]:
             # Publish for ES but return None: one sample must not trip shutdown.
-            _bat_write(capacity=int(round(median)),
-                       status=("Discharging" if not on_charger
-                               else "Charging" if charging else "Not charging"),
-                       voltage_now=millivolts * 1000,
-                       current_now=milliamps * 1000)
+            _bat_publish(now, median,
+                         "Discharging" if not on_charger
+                         else "Charging" if charging else "Not charging")
             return None, charging
         _seed = None
         _soc = _seed_soc(median, millivolts, milliamps, on_charger)
@@ -543,12 +508,7 @@ def publish_battery():
     else:
         state = "Not charging"
 
-    _bat_update(now, capacity=percent, status=state,
-                voltage_now=millivolts * 1000,
-                current_now=milliamps * 1000,
-                current_avg=milliamps * 1000,
-                charge_full=int(BATT_CAPACITY_MAH * 1000),
-                charge_now=int(BATT_CAPACITY_MAH * 1000 * _soc / 100.0))
+    _bat_publish(now, _soc, state)
     return percent, charging
 
 
@@ -608,34 +568,6 @@ def charge_hold():
     return "exit"
 
 
-def load_power_config():
-    """Read piboy-power.conf (also set from the System Settings menu).
-
-    Options: save_on_shutdown (1/0), low_battery_warning (10/15/20/0).
-    Returns (save_on_shutdown, warn_levels).
-    """
-    cfg = {"save_on_shutdown": "1", "low_battery_warning": "10"}
-    try:
-        with open(POWER_CONF) as f:
-            for line in f:
-                m = re.match(r"\s*(save_on_shutdown|low_battery_warning)\s*=\s*(\S+)", line)
-                if m:
-                    cfg[m.group(1)] = m.group(2)
-    except OSError:
-        pass
-    return (cfg["save_on_shutdown"] != "0",
-            LOW_BATT_WARN_LEVELS.get(cfg["low_battery_warning"], (10, 7)))
-
-
-# (English, French); the font renders plain ASCII only.
-MESSAGES = {
-    "low": ("Battery low: %d%%", "Batterie faible : %d%%"),
-    "empty": ("Battery empty: saving", "Batterie vide : sauvegarde"),
-    "shutdown": ("Shutting down...", "Extinction..."),
-    "saved": ("Game saved", "Partie sauvegardee"),
-}
-
-
 def shutdown(reason):
     """Stop ES, then let the MCU cut power (flags=0 must come last).
 
@@ -659,9 +591,6 @@ def shutdown(reason):
     if action == "exit":
         return
     stop_es()
-    if XPI == XPI_USER:
-        # Tells the user-space driver this is a real poweroff.
-        write_str(xpi("poweroff"), "")
     write_str(xpi("flags"), "0")
     subprocess.run(["poweroff"])
     time.sleep(30)
@@ -685,9 +614,6 @@ def main():
     if not os.path.isdir(XPI):
         log("FATAL: %s missing - is xpi_gamecon loaded?" % XPI)
         return 1
-    if XPI == XPI_USER:
-        # This pid claims fan/volume/power handling from the user-space driver.
-        write_str(xpi("managed"), "%d" % os.getpid())
 
     fan_profile, fan_idle, fan_curve = load_fan_config()
     fan_conf_mtime = _mtime(FAN_CONF_PATH)
@@ -695,7 +621,7 @@ def main():
     led_conf_mtime = _mtime(LED_CONF_PATH)
     apply_led(led_red, led_green)
     bat_percent, bat_charging = None, False
-    have_battery = power_supply_ready()
+    have_battery = os.path.exists(xpi("capacity"))
     status_node = xpi("status")
     volume_node = xpi("volume")
 
@@ -704,10 +630,8 @@ def main():
     seen_volume = None        # previous poll's reading, to detect a moving wheel
     next_sink_pin = 0.0
     switch_held_since = None
+    low_mv_since = None
     next_battery_publish = next_fan_update = next_state_save = next_led = 0.0
-    warned = set()
-    _save, warn_levels = load_power_config()
-    power_conf_mtime = _mtime(POWER_CONF)
 
     log("started on %s (fan profile=%s idle=%d curve=%s, battery=%s, led=%s %d/%d)"
         % (XPI, fan_profile, fan_idle, fan_curve, "yes" if have_battery else "no",
@@ -728,24 +652,29 @@ def main():
                 break
 
         # --- battery ---
-        if have_battery and now >= next_battery_publish:
+        # Not tied to have_battery: the low-battery shutdown must always work.
+        if now >= next_battery_publish:
             next_battery_publish = now + BATT_PUBLISH_S
             percent, charging = publish_battery()
             bat_percent, bat_charging = percent, charging
-            if percent is not None:
-                if not warn_levels or charging or percent > max(warn_levels) + 2:
-                    warned.clear()
-                elif any(percent <= lvl and lvl not in warned for lvl in warn_levels):
-                    warned.update(lvl for lvl in warn_levels if percent <= lvl)
             if percent is not None and not charging:
                 if percent <= LOW_BATT_PCT:
                     shutdown("battery %d%%" % percent)
                     break
                 # Backstop on measured voltage: the percentage is inferred.
                 millivolts = read_int(xpi("battery"))
-                if millivolts is not None and millivolts < LOW_BATT_MV:
-                    shutdown("battery terminal %dmV" % millivolts)
+                if millivolts is None or millivolts >= LOW_BATT_MV:
+                    low_mv_since = None
+                elif low_mv_since is None:
+                    low_mv_since = now
+                    log("battery: %dmV is below the %dmV floor, holding %.0fs"
+                        % (millivolts, LOW_BATT_MV, LOW_BATT_MV_HOLD_S))
+                elif now - low_mv_since >= LOW_BATT_MV_HOLD_S:
+                    shutdown("battery terminal %dmV for %.0fs"
+                             % (millivolts, now - low_mv_since))
                     break
+            else:
+                low_mv_since = None
 
         if now >= next_state_save:
             next_state_save = now + BATT_STATE_SAVE_S
@@ -776,11 +705,6 @@ def main():
                 led_mode, led_red, led_green = load_led_config()
                 log("led reloaded: mode=%s red=%d green=%d"
                     % (led_mode, led_red, led_green))
-            m = _mtime(POWER_CONF)
-            if m != power_conf_mtime:
-                power_conf_mtime = m
-                _save, warn_levels = load_power_config()
-                log("power options reloaded: warn levels %s" % (warn_levels,))
             m = _mtime(FAN_CONF_PATH)
             if m != fan_conf_mtime:
                 fan_conf_mtime = m

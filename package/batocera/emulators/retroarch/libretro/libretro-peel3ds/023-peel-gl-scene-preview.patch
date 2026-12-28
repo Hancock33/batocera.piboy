@@ -1,0 +1,133 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-scene-preview
+
+Prepare the complementary projection for an observed 2D shadow stage during idle frames.
+Only matching programs are used. Count readiness at first actual use.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/19-gl-scene-preview.patch
+GPL-3.0-or-later, as the core.
+---
+ .../renderer_opengl/gl_shader_manager.cpp          |   73 ++++++++++++++++++++
+ 1 file changed, 72 insertions(+), 1 deletion(-)
+
+diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+index bb77499..6a7b9d9 100644
+--- a/src/video_core/renderer_opengl/gl_shader_manager.cpp
++++ b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+@@ -1706,6 +1706,7 @@ public:
+         if (PeelGL::Metrics()) {
+             std::fprintf(stderr, "peel-gl mode=%d reach=%d w=%d vs_keys=%llu vs_sources=%llu "
+                          "waits=%llu blocked_us=%llu max_us=%llu over16ms=%llu skipped_draws=%llu "
++                         "shadow_queued_at=%llu shadow_requested_at=%llu shadow_ready=%u "
+                          "lit_prefetch=%u lit_hit=%u "
+                          "ahead_looks=%llu ahead_queued=%llu ahead_draws=%llu ahead_us=%llu "
+                          "general_draws=%llu general_waits=%llu general_shaders=%llu "
+@@ -1714,7 +1715,9 @@ public:
+                          (unsigned long long)new_vs_keys, (unsigned long long)new_vs_sources,
+                          (unsigned long long)wait_count, (unsigned long long)blocked_us,
+                          (unsigned long long)worst_us, (unsigned long long)long_waits,
+-                         (unsigned long long)skipped_total, prefetch_count, prefetch_hits,
++                         (unsigned long long)skipped_total, (unsigned long long)shadow_queued_at,
++                         (unsigned long long)shadow_requested_at, (unsigned)shadow_ready,
++                         prefetch_count, prefetch_hits,
+                          (unsigned long long)ahead_looks,
+                          (unsigned long long)ahead_queued, (unsigned long long)ahead_draws,
+                          (unsigned long long)ahead_us, (unsigned long long)general_draws,
+@@ -2258,6 +2261,69 @@ public:
+     unsigned prefetch_hits = 0;
+     unsigned quiet_frames = 0;
+ 
++    // A game already drawing projected shadows may switch the projection
++    // for the next room. Prepare only the complementary 2D stage. Keep all
++    // other material settings and the same alpha fallback as GeneralStage.
++    std::optional<LightingHint> shadow_hint;
++    unsigned shadow_idle = 0;
++    bool shadow_done = false;
++    std::optional<u64> shadow_stage;
++    u64 shadow_queued_at = 0;
++    u64 shadow_requested_at = 0;
++    bool shadow_ready = false;
++
++    void ObserveShadow(const FSConfig& config, const Pica::Shader::UserConfig& user) {
++        if (shadow_done || shadow_hint || !config.lighting.enable_shadow ||
++            !config.lighting.enable || config.framebuffer.shadow_rendering ||
++            config.texture.texture0_type != Pica::TexturingRegs::TextureConfig::Shadow2D) {
++            return;
++        }
++        shadow_hint.emplace(config, user);
++    }
++
++    void WarmShadow() {
++        if (!shadow_hint || !async_compiler) {
++            return;
++        }
++        if (!async_pending.empty()) {
++            shadow_idle = 0;
++            return;
++        }
++        if (++shadow_idle < 120) {
++            return;
++        }
++        shadow_idle = 0;
++        const u32 available = AsyncMemAvailableKb();
++        if (available == ~0u || available < 280 * 1024) {
++            return;
++        }
++        auto [config, user] = *shadow_hint;
++        shadow_hint.reset();
++        shadow_done = true;
++        auto& texture = config.texture;
++        texture.shadow_texture_orthographic.Assign(!texture.shadow_texture_orthographic);
++        if (config.framebuffer.alpha_test_func == Pica::FramebufferRegs::CompareFunc::Always) {
++            config.framebuffer.alpha_test_func.Assign(Pica::FramebufferRegs::CompareFunc::NotEqual);
++        }
++        const auto source = GeneralSource(config, user);
++        const u64 id = StageId(source);
++        if (stage_programs.contains(id) || async_failed.contains(id) ||
++            !async_pending.insert(id).second) {
++            return;
++        }
++        shadow_stage = id;
++        shadow_queued_at = frame_count;
++        async_compiler->Queue(id, nullptr, StageSource(source, false), false, false, true);
++    }
++
++    void NoteShadow(u64 id) {
++        if (shadow_stage && id == *shadow_stage) {
++            shadow_stage.reset();
++            shadow_requested_at = frame_count;
++            shadow_ready = stage_programs.contains(id);
++        }
++    }
++
+     void WarmLighting() {
+         if (!lighting_hint || lighting_done || !async_compiler ||
+             prefetch_count >= prefetched_stages.size()) {
+@@ -2320,6 +2386,9 @@ public:
+                      config.lighting.src_num.Value(), stages);
+             return;
+         }
++        if (async_look_ahead && !PeelGL::GeneralFsCheck() && !PeelGL::GeneralFsAlways()) {
++            ObserveShadow(general->first, user);
++        }
+         if (general->first.lighting.enable) {
+             lighting_done = true;
+             lighting_hint.reset();
+@@ -2524,6 +2593,7 @@ public:
+         const u64 vs = StageId(async_current_vs);
+         const AsyncCompiler::Source& fs_source = GeneralStage(general, true);
+         const u64 fs = StageId(fs_source);
++        NoteShadow(fs);
+         if (prefetch_count && prefetch_hits < prefetch_count) {
+             for (auto& id : prefetched_stages) {
+                 if (id && id == fs) {
+@@ -3617,6 +3687,7 @@ void ShaderProgramManager::BeginFrame() {
+         impl->frame_count++;
+         impl->DropStandIns();
+         impl->WarmLighting();
++        impl->WarmShadow();
+     }
+     if (impl->async_mode == 3) {
+         impl->BeginFrame();

@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 20 Jun 2025 19:05:41 +1000
+Subject: [PATCH] utils: retry the gpiochip link
+
+Wait for the device to appear, and do nothing if the link is already
+right.
+---
+ pm_auto/libs/utils.py |   26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pm_auto/libs/utils.py b/pm_auto/libs/utils.py
+index f3abf29..612b249 100644
+--- a/pm_auto/libs/utils.py
++++ b/pm_auto/libs/utils.py
+@@ -106,15 +106,29 @@ class DebounceRunner():
+     def __call__(self):
+         return self.run()
+ 
+-def softlink_gpiochip0_to_gpiochip4():
+-    ''' Softlink gpiochip0 device to gpiochip4. '''
++def softlink_gpiochip0_to_gpiochip4(retries=30, delay=1):
++    ''' Softlink /dev/gpiochip0 to /dev/gpiochip4 with retries. '''
+     import os
++
+     if not os.path.exists('/dev/gpiochip0'):
+-        raise Exception('gpiochip0 device not found')
++        raise FileNotFoundError('gpiochip0 device not found')
++
++    # If already correctly linked, do nothing
++    if os.path.islink('/dev/gpiochip4') and os.readlink('/dev/gpiochip4') == '/dev/gpiochip0':
++        return
++
+     if not os.path.exists('/dev/gpiochip4'):
+-        status, result = run_command('ln -s /dev/gpiochip0 /dev/gpiochip4')
+-        if status != 0:
+-            raise Exception(f'Failed to softlink gpiochip0 to gpiochip4: {result}')
++        for attempt in range(1, retries + 1):
++            status, result = run_command('ln -sf /dev/gpiochip0 /dev/gpiochip4')
++            if status == 0:
++                try:
++                    if os.path.islink('/dev/gpiochip4') and os.readlink('/dev/gpiochip4') == '/dev/gpiochip0':
++                        return
++                except OSError:
++                    pass
++            time.sleep(delay)
++
++        raise RuntimeError(f'Failed to create symlink /dev/gpiochip4 -> /dev/gpiochip0 after {retries} attempts: {result}')
+ 
+ def hex_to_rgb(hex):
+     ''' str or hex, eg: 'ffffff', '#ffffff', '#FFFFFF' '''

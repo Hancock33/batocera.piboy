@@ -179,7 +179,7 @@ def _generate_combo_port_element(
     reversed: bool = False,
     mask: int | None = None,
     default: int | None = None,
-):
+) -> None:
     # Maps a keycode + button - for important keyboard keys when available
     config.add_sequence_port(
         mapping,
@@ -207,7 +207,7 @@ def _generate_analog_port_element(
     default: int,
     delta: int,
     axis: str = '',
-):
+) -> None:
     # Mapping analog to digital (mouse, etc)
     config.add_sequence_port(
         mapping,
@@ -428,7 +428,7 @@ class MAMEControllers(MAMEBase):
 
         # save the config file
         # mameXml = open(configFile, "w")
-        # TODO: python 3 - workawround to encode files in utf-8
+        # TODO: python 3 - workaround to encode files in utf-8
         if overwrite_mame:
             default_control_config.save()
 

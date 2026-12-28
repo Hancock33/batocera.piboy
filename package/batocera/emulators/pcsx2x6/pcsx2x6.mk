@@ -3,18 +3,15 @@
 # pcsx2x6
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-PCSX2X6_VERSION = v0.4.0
+# Version: Commits on Dec 22, 2026
+PCSX2X6_VERSION = v0.4.2
 PCSX2X6_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2X6_VERSION)))
-PCSX2X6_SITE = https://github.com/PS2Homebrew-arcade/pcsx2x6.git
-PCSX2X6_SITE_METHOD = git
-PCSX2X6_GIT_SUBMODULES = YES
+PCSX2X6_SITE = $(call github,PS2Homebrew-arcade,pcsx2x6,$(PCSX2X6_VERSION))
 PCSX2X6_LICENSE = GPL-3.0
 PCSX2X6_LICENSE_FILES = COPYING.GPLv3
 PCSX2X6_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
-PCSX2X6_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
+PCSX2X6_DEPENDENCIES += libpcap libpng lz4 pcsx2x6-patches plutosvg plutovg qt6base qt6svg
 PCSX2X6_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
-PCSX2X6_DEPENDENCIES += host-clang
 PCSX2X6_EMULATOR_INFO = pcsx2x6.emulator.yml
 
 PCSX2X6_HASH = 64f063a6351549b0de9c97971636b23360dbcdab
@@ -42,7 +39,7 @@ PCSX2X6_CONF_OPTS += -DUSE_BACKTRACE=ON
 PCSX2X6_CONF_OPTS += -DDISABLE_ADVANCE_SIMD=ON
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-PCSX2X6_DEPENDENCIES += xlib_libX11 xlib_libXrandr
+PCSX2X6_DEPENDENCIES += xlib_libX11 xlib_libXi xlib_libXrandr
 PCSX2X6_CONF_OPTS += -DX11_API=ON
 else
 PCSX2X6_CONF_OPTS += -DX11_API=OFF
@@ -97,15 +94,6 @@ define PCSX2X6_INSTALL_TARGET_CMDS
 	# use our SDL config
 	rm -f $(TARGET_DIR)/usr/bin/pcsx2x6/resources/game_controller_db.txt
 endef
-
-# Game patches, shipped in the bios folder. -f makes a failed download fail the
-# build instead of saving the error page as patches.zip.
-define PCSX2X6_INSTALL_PATCHES
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6
-	curl -fsSL --retry 3 -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/namco2x6/patches.zip \
-		https://github.com/PS2Homebrew-arcade/pcsx2x6_patches/releases/download/latest/patches.zip
-endef
-PCSX2X6_POST_INSTALL_TARGET_HOOKS += PCSX2X6_INSTALL_PATCHES
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

@@ -8,17 +8,15 @@ always be kept untouched and distributed along any modified version of this file
 This script processes .vpx files in /userdata/roms/vpinball, matches them with
 the VPS database, downloads media files, and updates gamelist.xml.
 
-Thanks to superhac for maintening a database of VPX metadata.
+Thanks to superhac for maintaining a database of VPX metadata.
 """
 import os
-import json
 import re
 import csv
 import requests
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from difflib import SequenceMatcher
-from urllib.parse import urljoin
 from typing import Dict, List, Optional, Tuple
 from io import StringIO
 
@@ -423,19 +421,19 @@ class VPXProcessor:
         try:
             wheel_response = requests.head(wheel_url, timeout=10)
             wheel_exists = wheel_response.status_code == 200
-        except:
+        except Exception:
             wheel_exists = False
 
         try:
             cab_response = requests.head(cab_url, timeout=10)
             cab_exists = cab_response.status_code == 200
-        except:
+        except Exception:
             cab_exists = False
 
         try:
             fss_response = requests.head(fss_url, timeout=10)
             fss_exists = fss_response.status_code == 200
-        except:
+        except Exception:
             fss_exists = False
 
         return wheel_exists, cab_exists, fss_exists

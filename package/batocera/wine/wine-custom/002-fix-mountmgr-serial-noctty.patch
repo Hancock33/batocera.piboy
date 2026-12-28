@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 25 Feb 2026 18:16:01 +0000
+Subject: [PATCH] mountmgr: do not open the serial ports
+
+Remove the check made on each port when the drives are listed.
+---
+ dlls/mountmgr.sys/unixlib.c |   20 --------------------
+ 1 file changed, 20 deletions(-)
+
 diff --git a/dlls/mountmgr.sys/unixlib.c b/dlls/mountmgr.sys/unixlib.c
 index 30c037c..30edda5 100644
 --- a/dlls/mountmgr.sys/unixlib.c

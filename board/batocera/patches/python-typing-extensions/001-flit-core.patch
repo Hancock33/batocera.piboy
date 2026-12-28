@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 7 Aug 2026 19:16:10 +0100
+Subject: [PATCH] pyproject: allow flit_core 4
+
+Raise the upper version limit so that the packaged flit_core is
+accepted.
+---
+ pyproject.toml |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/pyproject.toml b/pyproject.toml
 index ed826f8..6dde016 100644
 --- a/pyproject.toml

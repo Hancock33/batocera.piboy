@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 13 Dec 2026 15:51:49 +0000
+Subject: [PATCH] libretro: only use the system Java
+
 Use the system java only and skip the bundled runtime lookup, which
 Batocera never ships, so no 'runtime not found' popup on every launch.
+---
+ src/libretro/freej2me_libretro.c |   33 +--------------------------------
+ 1 file changed, 1 insertion(+), 32 deletions(-)
 
 --- a/src/libretro/freej2me_libretro.c
 +++ b/src/libretro/freej2me_libretro.c

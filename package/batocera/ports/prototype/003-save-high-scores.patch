@@ -1,0 +1,121 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:57 +0000
+Subject: [PATCH] Save the high scores
+
+Save the high scores. SaveScores() read the file instead of writing it, and
+the names were never read back.
+---
+ Engine.cpp     |   49 ++++++++++++++++++-------------------------------
+ FrontEnd.cpp   |    1 +
+ Serializer.cpp |   12 ++++++++----
+ 3 files changed, 27 insertions(+), 35 deletions(-)
+
+diff --git a/Engine.cpp b/Engine.cpp
+index ebd6628..2d3c54b 100644
+--- a/Engine.cpp
++++ b/Engine.cpp
+@@ -1404,16 +1404,16 @@ void Engine::LoadScores()
+ 		});
+ 	);
+ #endif
+-	strcpy(szHiScore[0],s1.c_str());
+-	strcpy(szHiScore[1],s2.c_str());
+-	strcpy(szHiScore[2],s3.c_str());
+-	strcpy(szHiScore[3],s4.c_str());
+-	strcpy(szHiScore[4],s5.c_str());
+-	strcpy(szHiScore[5],s6.c_str());
+-	strcpy(szHiScore[6],s7.c_str());
+-	strcpy(szHiScore[7],s8.c_str());
+-	strcpy(szHiScore[8],s9.c_str());
+-	strcpy(szHiScore[9],s10.c_str());
++	snprintf(szHiScore[0],sizeof(szHiScore[0]),"%s",s1.c_str());
++	snprintf(szHiScore[1],sizeof(szHiScore[1]),"%s",s2.c_str());
++	snprintf(szHiScore[2],sizeof(szHiScore[2]),"%s",s3.c_str());
++	snprintf(szHiScore[3],sizeof(szHiScore[3]),"%s",s4.c_str());
++	snprintf(szHiScore[4],sizeof(szHiScore[4]),"%s",s5.c_str());
++	snprintf(szHiScore[5],sizeof(szHiScore[5]),"%s",s6.c_str());
++	snprintf(szHiScore[6],sizeof(szHiScore[6]),"%s",s7.c_str());
++	snprintf(szHiScore[7],sizeof(szHiScore[7]),"%s",s8.c_str());
++	snprintf(szHiScore[8],sizeof(szHiScore[8]),"%s",s9.c_str());
++	snprintf(szHiScore[9],sizeof(szHiScore[9]),"%s",s10.c_str());
+ }
+ void Engine::SaveScores()
+ {
+@@ -1426,27 +1426,14 @@ void Engine::SaveScores()
+ 	snprintf(scorepath, PATH_MAX, "%s/prototype/score.dat", "/userdata/system/configs");
+ #endif
+ 
+-//	DeleteFile("score.dat");
+-	gSerializer.ReadVariable(scorepath,"1a",iHiScore[0]);
+-	gSerializer.ReadVariable(scorepath,"1b",iHiScore[0]);
+-	gSerializer.ReadVariable(scorepath,"2a",iHiScore[1]);
+-	gSerializer.ReadVariable(scorepath,"2b",iHiScore[1]);
+-	gSerializer.ReadVariable(scorepath,"3a",iHiScore[2]);
+-	gSerializer.ReadVariable(scorepath,"3b",iHiScore[2]);
+-	gSerializer.ReadVariable(scorepath,"4a",iHiScore[3]);
+-	gSerializer.ReadVariable(scorepath,"4b",iHiScore[3]);
+-	gSerializer.ReadVariable(scorepath,"5a",iHiScore[4]);
+-	gSerializer.ReadVariable(scorepath,"5b",iHiScore[4]);
+-	gSerializer.ReadVariable(scorepath,"6a",iHiScore[5]);
+-	gSerializer.ReadVariable(scorepath,"6b",iHiScore[5]);
+-	gSerializer.ReadVariable(scorepath,"7a",iHiScore[6]);
+-	gSerializer.ReadVariable(scorepath,"7b",iHiScore[6]);
+-	gSerializer.ReadVariable(scorepath,"8a",iHiScore[7]);
+-	gSerializer.ReadVariable(scorepath,"8b",iHiScore[7]);
+-	gSerializer.ReadVariable(scorepath,"9a",iHiScore[8]);
+-	gSerializer.ReadVariable(scorepath,"9b",iHiScore[8]);
+-	gSerializer.ReadVariable(scorepath,"10a",iHiScore[9]);
+-	gSerializer.ReadVariable(scorepath,"10b",iHiScore[9]);
++	//replace the whole file, ReadVariable only ever writes a file that doesn't exist yet
++	ofstream f(scorepath,ios::trunc);
++	for(int n=0; n<10; n++)
++	{
++		f << n+1 << "a	= " << iHiScore[n] << endl;
++		f << n+1 << "b	= " << szHiScore[n] << endl;
++	}
++	f.close();
+ #ifdef __EMSCRIPTEN__
+ 	EM_ASM(
+ 		FS.syncfs(false,function () {
+diff --git a/FrontEnd.cpp b/FrontEnd.cpp
+index 6f4ec82..6828569 100644
+--- a/FrontEnd.cpp
++++ b/FrontEnd.cpp
+@@ -1098,6 +1098,7 @@ void Engine::UpdateEnterHiScore(float delta)
+ 					bBossFight = !bBossFight;
+ 					SND_LARGEEXPLODE2;
+ 				}
++				SaveScores();
+ 				return;
+ 			}
+ 			szHiScore[iHiScoreOverWrite][iScoreEntryDigit] = iScoreEntryCharacter;
+diff --git a/Serializer.cpp b/Serializer.cpp
+index b330592..2d63bf2 100644
+--- a/Serializer.cpp
++++ b/Serializer.cpp
+@@ -159,16 +159,20 @@ void Serializer::ReadVariable(string file, string varname, string& value)
+ 		ifstream f;
+ 		f.open(file.c_str());
+ 		string s;
+-		value.clear();
+ 		while(!f.eof())
+ 		{
+ 			getline(f,s);
+ 			string tok;
+-//			stringstream(s) >> tok;
++			size_t p = s.find('=');
++			if(p!=string::npos) {
++				tok = s.substr(0, p);
++				tok.erase(tok.find_last_not_of(" \t")+1);
++			}
+ 			if(tok == varname)
+ 			{
+-				string tok2;
+-//				stringstream(s) >> tok >> tok2 >> value;
++				size_t start = s.find_first_not_of(" \t", p+1);
++				if(start!=string::npos)
++					value = s.substr(start);
+ #ifdef PRINT_SERIAL
+ 				printf("%s read from file %s\n",tok.c_str(),file.c_str());
+ #endif

@@ -1,17 +1,13 @@
 config BR2_PACKAGE_DEVILUTIONX
 	bool "devilutionx"
 	select BR2_PACKAGE_BZIP2
-	select BR2_PACKAGE_FMT
 	select BR2_PACKAGE_LIBPNG
 	select BR2_PACKAGE_LIBSODIUM
-	select BR2_PACKAGE_LPEG
 	select BR2_PACKAGE_LUA
-	select BR2_PACKAGE_LUAFILESYSTEM
-	select BR2_PACKAGE_LUASEC
-	select BR2_PACKAGE_LUA_LPEG_PATTERNS
 	select BR2_PACKAGE_SDL3
 	select BR2_PACKAGE_SDL3_IMAGE
 	select BR2_PACKAGE_SDL3_MIXER
+	select BR2_PACKAGE_ZLIB
 
 	help
 	  A Diablo 1 port for modern operating systems.

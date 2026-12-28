@@ -19,11 +19,11 @@ start() {
 	# create config directory if not present
 	if [ ! -d $SYNCTHING_CONFIG ]
 	then
-		mkdir /userdata/system/configs/syncthing/
+		mkdir -p $SYNCTHING_CONFIG
 	fi
 
 	echo -n "Starting syncthing service: "
-	start-stop-daemon -S -b -q -x /usr/bin/syncthing -- serve --no-upgrade --no-browser --logflags=2 --logfile=$SYNCTHING_LOG --home=$SYNCTHING_CONFIG --gui-address=$SYNCTHING_GUI
+	start-stop-daemon -S -b -q -x /usr/bin/syncthing -- serve --no-upgrade --no-browser --logfile=$SYNCTHING_LOG --home=$SYNCTHING_CONFIG --gui-address=$SYNCTHING_GUI
 	RETVAL=$?
 	echo "done"
 
@@ -32,7 +32,8 @@ start() {
 
 stop() {
 	echo -n "Shutting down syncthing service: "
-	start-stop-daemon -K -q -n syncthing
+	# match the program, not the name: this script is called syncthing too
+	start-stop-daemon -K -q -x /usr/bin/syncthing -R 30
 	RETVAL=$?
 	echo "done"
 
@@ -46,7 +47,7 @@ restart() {
 
 reload() {
 	echo -n "Reloading syncthing service: "
-	kill -HUP $(pidof syncthing)
+	start-stop-daemon -K -q -x /usr/bin/syncthing -s HUP
 	RETVAL=$?
 	echo "done"
 

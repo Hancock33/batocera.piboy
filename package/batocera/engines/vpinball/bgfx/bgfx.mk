@@ -5,9 +5,7 @@
 ################################################################################
 # Version: Commits on Dec 17, 2026
 BGFX_VERSION = v1.178.9699-627
-BGFX_SITE = https://github.com/bkaradzic/bgfx.cmake.git
-BGFX_SITE_METHOD = git
-BGFX_GIT_SUBMODULES = YES
+BGFX_SITE = $(call github,bkaradzic,bgfx.cmake,$(BGFX_VERSION))
 BGFX_LICENSE = CC0-1.0 (bgfx.cmake), BSD-2-Clause (bgfx, bx, bimg)
 BGFX_LICENSE_FILES = LICENSE bgfx/LICENSE
 BGFX_DEPENDENCIES = xlib_libX11

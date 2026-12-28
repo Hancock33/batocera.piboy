@@ -1,4 +1,7 @@
-Fix a 64-bit underflow in toDecode that memsets past decoded_audio.
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 1 Sep 2026 17:43:01 +1000
+Subject: [PATCH] Fix a 64-bit underflow in toDecode that memsets past decoded_audio
 
 FAudio_INTERNAL_MixSource() computes the number of samples still to decode as
 
@@ -12,6 +15,9 @@ Nothing catches it downstream.
 Fix the subtraction so it cannot wrap - callers already handle toDecode == 0 -
 and clamp in DecodeBuffers() as well, so the buffer bound holds in release
 builds where the assert is gone.
+---
+ src/FAudio_internal.c |   23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
 --- a/src/FAudio_internal.c
 +++ b/src/FAudio_internal.c

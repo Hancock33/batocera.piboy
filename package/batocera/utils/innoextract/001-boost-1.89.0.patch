@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 15 Aug 2025 20:12:53 +0100
+Subject: [PATCH] cmake: fix the build with Boost 1.89
+
+Remove the system library, which no longer exists.
+---
+ CMakeLists.txt |    1 -
+ 1 file changed, 1 deletion(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 6995610..65520a2 100644
 --- a/CMakeLists.txt

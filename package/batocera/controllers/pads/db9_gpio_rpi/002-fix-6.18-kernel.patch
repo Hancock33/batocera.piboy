@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 17 Jul 2026 07:55:47 +1000
+Subject: [PATCH] Fix the build with kernel 6.18
+
+Map the old timer functions to their new names on recent kernels.
+---
+ db9_gpio_rpi.c |   14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
 diff --git a/db9_gpio_rpi.c b/db9_gpio_rpi.c
 index b9ccc71..52015c2 100644
 --- a/db9_gpio_rpi.c

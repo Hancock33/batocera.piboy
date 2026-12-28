@@ -1,9 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 23 Dec 2021 16:21:48 +0000
+Subject: [PATCH] Add a CMake build
+
+Build the game with the system libraries.
+---
+ CMakeLists.txt |   24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 CMakeLists.txt
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 new file mode 100644
 index 0000000..8659607
 --- /dev/null
 +++ b/CMakeLists.txt
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,24 @@
 +cmake_minimum_required(VERSION 3.0)
 +project("f2bgl")
 +add_executable(f2bgl
@@ -13,13 +24,12 @@ index 0000000..8659607
 +    cutscenecin.cpp  decoder.cpp      font.cpp   input.cpp  main.cpp       menu.cpp       random.h     resource.cpp  scaler.h      spritecache.cpp  texturecache.cpp  util.cpp
 +)
 +
-+target_compile_options(f2bgl PRIVATE -g -O -MMD -Wall -Wpedantic)
++target_compile_options(f2bgl PRIVATE -Wall -Wpedantic)
 +set_property(TARGET f2bgl PROPERTY CXX_STANDARD 11)
 +
 +include(FindPkgConfig)
 +
 +pkg_search_module(SDL2 REQUIRED IMPORTED_TARGET sdl2)
-+pkg_search_module(SDL2MIXER REQUIRED IMPORTED_TARGET SDL2_mixer)
 +
 +find_library(GL OpenGL)
 +find_library(ZLIB z)
@@ -27,5 +37,5 @@ index 0000000..8659607
 +find_library(FLUIDSYNTH fluidsynth)
 +
 +target_include_directories(f2bgl PUBLIC PkgConfig::SDL2)
-+target_link_libraries(f2bgl PkgConfig::SDL2 PkgConfig::SDL2MIXER ${GL} ${ZLIB} ${WILDMIDI} ${FLUIDSYNTH})
++target_link_libraries(f2bgl PkgConfig::SDL2 ${GL} ${ZLIB} ${WILDMIDI} ${FLUIDSYNTH})
 +

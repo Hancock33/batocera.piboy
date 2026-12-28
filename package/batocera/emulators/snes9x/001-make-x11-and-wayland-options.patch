@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 9 Feb 2025 15:01:15 +1000
+Subject: [PATCH] cmake: make X11 and Wayland optional
+
+Add the USE_X11 and USE_WAYLAND options.
+---
+ qt/CMakeLists.txt          |   67 ++++++++++++++++++++++++++++----------------
+ qt/src/EmuCanvasOpenGL.cpp |   20 +++++++++++--
+ qt/src/EmuCanvasVulkan.cpp |   15 +++++++++-
+ qt/src/EmuCanvasVulkan.hpp |    4 +++
+ qt/src/EmuMainWindow.cpp   |    2 +
+ 5 files changed, 78 insertions(+), 30 deletions(-)
+
 --- a/qt/CMakeLists.txt
 +++ b/qt/CMakeLists.txt
 @@ -1,6 +1,9 @@

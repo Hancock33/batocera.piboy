@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 7 Dec 2026 12:25:46 +1000
+Subject: [PATCH] gen_scmversion: work without a git checkout
+
+Only call git when the source is in a repository.
+---
+ src/scmversion/gen_scmversion.sh |   12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
 diff --git a/src/scmversion/gen_scmversion.sh b/src/scmversion/gen_scmversion.sh
 index b41f317..c0e9650 100755
 --- a/src/scmversion/gen_scmversion.sh

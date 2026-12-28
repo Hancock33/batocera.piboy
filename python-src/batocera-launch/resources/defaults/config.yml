@@ -2,17 +2,12 @@ default:
   emulator:
   core:
   options:
-    batterymode:            highperformance
     bezel:                  none
     forceNoBezel:           false
-    framecount:             false
-    gamemode_enable:        false
     hud_support:            true
-    powermode:              highperformance
     ratio:                  auto
     rewind:                 false
     shaderset:              sharp-bilinear-simple
-    showFPS:                false
     smooth:                 true
     video_threaded:         false
     videomode:              default
@@ -58,19 +53,19 @@ amcoe:
   core:     mame078plus
 amiga1200:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amiga500:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amigacd32:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amigacdtv:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amigademo:
   emulator: libretro
-  core:     puae
+  core:     puae2021
 amstradcpc:
   emulator: libretro
   core:     cap32
@@ -203,6 +198,9 @@ cdogs:
 centurye:
   emulator: libretro
   core:     mame078plus
+cgenie:
+  emulator: libretro
+  core:     mame
 cgenius:
   emulator: cgenius
   core:     cgenius
@@ -420,9 +418,6 @@ halflife:
   core:     xash3d_fwgs
   options:
     hud_support: false
-halflife2:
-  emulator: halflife2
-  core:     halflife2
 hcl:
   emulator: hcl
   core:     hcl
@@ -563,6 +558,9 @@ megadrive:
 megadrive-msu:
   emulator: libretro
   core:     genesisplusgx
+megaduck:
+  emulator: libretro
+  core:     sameduck
 midway:
   emulator: libretro
   core:     mame078plus
@@ -587,9 +585,6 @@ moonlight:
   options:
     bezel: none
     hud_support: false
-mplayer:
-  emulator: mplayer
-  core:     mplayer
 mrboom:
   emulator: libretro
   core:     mrboom
@@ -689,10 +684,10 @@ nes:
   emulator: libretro
   core:     fceumm
 ngage:
-  emulator: eka2l1
+  emulator: libretro
   core:     eka2l1
 symbian:
-  emulator: eka2l1
+  emulator: libretro
   core:     eka2l1
 ngp:
   emulator: libretro
@@ -789,9 +784,6 @@ pet:
 pgm:
   emulator: libretro
   core:     mame078plus
-piboy:
-  emulator: libretro
-  core:     mame
 pico:
   emulator: libretro
   core:     genesisplusgx
@@ -823,8 +815,6 @@ prototype:
 ps2:
   emulator: pcsx2
   core:     pcsx2
-  options:
-    fullboot: true
 ps3:
   emulator: rpcs3
   core:     rpcs3
@@ -1051,6 +1041,9 @@ switch:
   options:
     forceNoBezel: true
     hud_support: false
+switch2:
+  emulator: lichii
+  core:     lichii
 systemsp:
   emulator: flycast
   core:     flycast
@@ -1128,15 +1121,15 @@ trs80:
 tutor:
   emulator: libretro
   core:     mame
+tvc:
+  emulator: libretro
+  core:     ep128emu
 tvgames:
   emulator: libretro
   core:     mame
 twentyfourtyeight:
   emulator: libretro
   core:     '2048'
-tyrian:
-  emulator: tyrian
-  core:     tyrian
 unico:
   emulator: libretro
   core:     mame078plus
@@ -1152,12 +1145,6 @@ uzdoom:
 uzebox:
   emulator: libretro
   core:     uzem
-vanillara:
-  emulator: vanillara
-  core:     vanillara
-vanillatd:
-  emulator: vanillatd
-  core:     vanillatd
 vaporspec:
   emulator: libretro
   core:     vaporspec

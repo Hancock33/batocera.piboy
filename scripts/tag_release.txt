@@ -23,6 +23,7 @@ firmware-radxa.mk
 flatpak.mk
 fsuae.mk
 glslang.mk
+gopher64.mk
 gtk-layer-shell.mk
 hcl.mk
 ikemen.mk
@@ -47,8 +48,6 @@ logitech-trueforce.mk
 mangohud.mk
 mergerfs.mk
 munt.mk
-nghttp3.mk
-ngtcp2.mk
 ntfs-plus.mk
 odin-bezels.mk
 odin.mk
@@ -63,6 +62,7 @@ pigpio-rpi.mk
 pironman5.mk
 plutosvg.mk
 plutovg.mk
+pm_auto.mk
 ppsspp.mk
 python-cog.mk
 python-ndeflib.mk
@@ -87,6 +87,7 @@ spirv-cross.mk
 spirv-llvm-translator.mk
 spirv-reflect.mk
 swh-plugins.mk
+tarvos.mk
 tekwar.mk
 theforceengine.mk
 tomlplusplus.mk

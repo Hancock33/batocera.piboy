@@ -43,7 +43,7 @@ max_framebuffers=2                # Ensure only one display output can be used o
 #dtparam=eth_led0=4
 #dtparam=eth_led1=4
 
-[rpi4]
+[pi4]
 start_file=start4.elf
 fixup_file=fixup4.dat
 dtoverlay=vc4-kms-v3d,cma-512
@@ -58,7 +58,7 @@ arm_freq=1950
 v3d_freq=650
 initial_turbo=60                  # run at turbo clocks for the first 60s of boot
 
-[rpi5]
+[pi5]
 start_file=start.elf
 fixup_file=fixup.dat
 dtoverlay=vc4-kms-v3d-pi5

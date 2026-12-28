@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 21 Feb 2025 21:19:40 +1000
+Subject: [PATCH] menu: quit without asking
+
+Do not show the confirmation screen.
+---
+ client/menu.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/client/menu.c b/client/menu.c
 index 8b97142a07..005b3a5d6d 100644
 --- a/client/menu.c

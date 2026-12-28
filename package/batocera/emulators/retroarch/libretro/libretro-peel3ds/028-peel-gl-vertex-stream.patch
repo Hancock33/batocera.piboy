@@ -1,0 +1,83 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-vertex-stream
+
+Commit only the used part of the GL stream after vertex cache hits and fills.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/24-gl-vertex-stream.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/gl_rasterizer.cpp |   22 ++++++++++++++++++----
+ src/video_core/renderer_opengl/gl_rasterizer.h   |    3 ++-
+ 2 files changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/src/video_core/renderer_opengl/gl_rasterizer.cpp b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+index 01a1628..d4851db 100644
+--- a/src/video_core/renderer_opengl/gl_rasterizer.cpp
++++ b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+@@ -702,6 +702,11 @@ extern "C" unsigned peel_dynamic_status() {
+     return PeelGL::scaleReport.load(std::memory_order_relaxed);
+ }
+ RasterizerOpenGL::~RasterizerOpenGL() {
++    if (vertex_reserved) {
++        std::fprintf(stderr, "Peel GL vertex stream reserved=%llu committed=%llu\n",
++                     static_cast<unsigned long long>(vertex_reserved),
++                     static_cast<unsigned long long>(vertex_committed));
++    }
+     probe.clear();
+     probe = {};
+     PeelGL::dynamicScale = {};
+@@ -1092,8 +1097,9 @@ void RasterizerOpenGL::NoteVertexRead(PAddr addr, u32 size) {
+     memory.NoteGpuReference(addr, size, Memory::GpuReference::VertexData);
+ }
+ 
+-void RasterizerOpenGL::SetupVertexArray(u8* array_ptr, GLintptr buffer_offset,
++GLsizeiptr RasterizerOpenGL::SetupVertexArray(u8* array_ptr, GLintptr buffer_offset,
+                                         GLuint vs_input_index_min, GLuint vs_input_index_max) {
++    const GLintptr first_offset = buffer_offset;
+     MICROPROFILE_SCOPE(OpenGL_VAO);
+     const auto& vertex_attributes = regs.pipeline.vertex_attributes;
+     if (VertexCacheMode() == 3) {
+@@ -1491,6 +1497,7 @@ void RasterizerOpenGL::SetupVertexArray(u8* array_ptr, GLintptr buffer_offset,
+         }
+     }
+     VideoCore::Timeline::SubLap(VideoCore::Timeline::SvAttr);
++    return buffer_offset - first_offset;
+ }
+ 
+ void RasterizerOpenGL::VbSetFormat(u32 reg, GLint size, GLenum type, GLuint offset,
+@@ -1788,9 +1795,16 @@ bool RasterizerOpenGL::AccelerateDrawBatchInternal(bool is_indexed) {
+         vertex_buffer.Map(vertex_array_info.vs_input_size, 4);
+     VideoCore::Timeline::SubLap(VideoCore::Timeline::SvMap);
+     VideoCore::Timeline::SubCountAdd(VideoCore::Timeline::CVBytes, vertex_array_info.vs_input_size);
+-    SetupVertexArray(buffer_ptr, buffer_offset, vertex_array_info.vs_input_index_min,
+-                     vertex_array_info.vs_input_index_max);
+-    vertex_buffer.Unmap(vertex_array_info.vs_input_size);
++    // Reserve for a complete miss. Cached loaders bind their own buffer
++    // and do not advance the contiguous range written into this stream.
++    const auto uploaded = SetupVertexArray(buffer_ptr, buffer_offset,
++                                           vertex_array_info.vs_input_index_min,
++                                           vertex_array_info.vs_input_index_max);
++    vertex_buffer.Unmap(uploaded);
++    if (PeelGL::Metrics()) [[unlikely]] {
++        vertex_reserved += vertex_array_info.vs_input_size;
++        vertex_committed += uploaded;
++    }
+     VideoCore::Timeline::SubLap(VideoCore::Timeline::SvMap);
+     VideoCore::Timeline::DrawMark(VideoCore::Timeline::DVtx);
+ 
+diff --git a/src/video_core/renderer_opengl/gl_rasterizer.h b/src/video_core/renderer_opengl/gl_rasterizer.h
+index 461ace4..afa731a 100644
+--- a/src/video_core/renderer_opengl/gl_rasterizer.h
++++ b/src/video_core/renderer_opengl/gl_rasterizer.h
+@@ -178,7 +178,8 @@ private:
+     void NoteVertexRead(PAddr addr, u32 size);
+ 
+     /// Setup vertex array for AccelerateDrawBatch
+-    void SetupVertexArray(u8* array_ptr, GLintptr buffer_offset, GLuint vs_input_index_min,
++    u64 vertex_reserved{}, vertex_committed{};
++    GLsizeiptr SetupVertexArray(u8* array_ptr, GLintptr buffer_offset, GLuint vs_input_index_min,
+                           GLuint vs_input_index_max);
+ 
+     /// Setup vertex shader for AccelerateDrawBatch

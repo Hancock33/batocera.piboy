@@ -1,0 +1,62 @@
+name: Shell syntax
+
+# Most scripts (init.d, services) have no file extension, so instead of listing them, skip the
+# file types that never hold one. The last matching pattern wins.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**'
+      - '!buildroot'
+      - '!**.board'
+      - '!**.cfg'
+      - '!**.conf'
+      - '!**.hash'
+      - '!**.in'
+      - '!**.keys'
+      - '!**.md'
+      - '!**.mk'
+      - '!**.patch'
+      - '!**.png'
+      - '!**.po'
+      - '!**.py'
+      - '!**.pyi'
+      - '!**.xml'
+      - '!**.yml'
+      - '.github/workflows/shell-syntax.yml'
+  pull_request:
+    paths:
+      - '**'
+      - '!buildroot'
+      - '!**.board'
+      - '!**.cfg'
+      - '!**.conf'
+      - '!**.hash'
+      - '!**.in'
+      - '!**.keys'
+      - '!**.md'
+      - '!**.mk'
+      - '!**.patch'
+      - '!**.png'
+      - '!**.po'
+      - '!**.py'
+      - '!**.pyi'
+      - '!**.xml'
+      - '!**.yml'
+      - '.github/workflows/shell-syntax.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shell-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check shell script syntax
+        run: bash scripts/dev/check_shell_syntax.sh

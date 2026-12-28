@@ -1,4 +1,12 @@
-Poll faster in the theme downloader loop
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 6 Sep 2025 16:15:59 +0000
+Subject: [PATCH] Poll faster in the theme downloader loop
+
+Wait 1 ms instead of 20 ms between two checks.
+---
+ es-app/src/ApiSystem.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/es-app/src/ApiSystem.cpp b/es-app/src/ApiSystem.cpp
 index 2f780bc..72453e7 100644

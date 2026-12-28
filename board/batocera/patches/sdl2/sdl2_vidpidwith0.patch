@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 11 Oct 2024 19:35:24 +0000
+Subject: [PATCH] joystick: build the GUID from the IDs even when the vendor is 0
+
+Do not fall back to a GUID made from the product name, so that existing
+controller GUIDs keep matching.
+---
+ src/joystick/SDL_joystick.c |   26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
 diff --git a/src/joystick/SDL_joystick.c b/src/joystick/SDL_joystick.c
 index 474e67a2a..9828e32e9 100644
 --- a/src/joystick/SDL_joystick.c

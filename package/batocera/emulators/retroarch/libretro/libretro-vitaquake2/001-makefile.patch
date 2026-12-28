@@ -1,7 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 3 Jul 2021 16:32:21 +0100
+Subject: [PATCH] Makefile: add the Batocera boards
+
+Set the build options for the 64-bit Raspberry Pi 4 and 5 and other
+boards.
+---
+ Makefile |   32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -86,6 +86,36 @@ else ifneq (,$(findstring rockchip,$(platform)))
+@@ -84,6 +84,36 @@ else ifneq (,$(findstring rockchip,$(platform)))
         GLES31 := 1
     endif
  
@@ -11,7 +22,7 @@ diff --git a/Makefile b/Makefile
 +	fpic := -fPIC
 +    SHARED := -shared -Wl,--version-script=$(CORE_DIR)/link.T -Wl,--no-undefined
 +	CFLAGS += -mcpu=cortex-a76 -mtune=cortex-a76 -ffast-math -DARM
-+    CFLAGS += -D_POSIX_C_SOURCE=199309L
++    CFLAGS += -D_POSIX_C_SOURCE=200809L
 +    GLES := 1
 +    GLES31 := 1
 +
@@ -20,8 +31,8 @@ diff --git a/Makefile b/Makefile
 +    TARGET := $(TARGET_NAME)_libretro.so
 +	fpic := -fPIC
 +    SHARED := -shared -Wl,--version-script=$(CORE_DIR)/link.T -Wl,--no-undefined
-+	CFLAGS += -mcpu=cortex-a72 -mtune=cortex-a72 -Wno-implicit-function-declaration -Wno-int-conversion -ffast-math -DARM
-+    CFLAGS += -D_POSIX_C_SOURCE=199309L
++	CFLAGS += -mcpu=cortex-a72 -mtune=cortex-a72 -ffast-math -DARM
++    CFLAGS += -D_POSIX_C_SOURCE=200809L
 +    GLES := 1
 +    GLES31 := 1
 +
@@ -31,14 +42,14 @@ diff --git a/Makefile b/Makefile
 +	fpic := -fPIC
 +    SHARED := -shared -Wl,--version-script=$(CORE_DIR)/link.T -Wl,--no-undefined
 +	CFLAGS += -mcpu=cortex-a53 -mtune=cortex-a53 -ffast-math -DARM
-+    CFLAGS += -D_POSIX_C_SOURCE=199309L
++    CFLAGS += -D_POSIX_C_SOURCE=200809L
 +    GLES := 1
 +    GLES31 := 1
 +
  else ifneq (,$(findstring osx,$(platform)))
     TARGET := $(TARGET_NAME)_libretro.dylib
     fpic := -fPIC
-@@ -281,7 +311,7 @@ endif
+@@ -296,7 +326,7 @@ endif
  ifeq ($(GLES), 1)
     HAVE_OPENGL = 0
     CFLAGS += -DHAVE_OPENGLES

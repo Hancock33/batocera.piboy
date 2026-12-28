@@ -3,15 +3,15 @@
 # keisho
 #
 ################################################################################
-# Version: Commits on Nov 27, 2026
-KEISHO_VERSION = v0.9.64
+# Version: Commits on Dec 27, 2026
+KEISHO_VERSION = v0.9.65
 KEISHO_SITE = https://github.com/Keisho-Emu/Keisho.git
 KEISHO_SITE_METHOD = git
 KEISHO_GIT_SUBMODULES = YES
 KEISHO_LICENSE = GPL-3.0+
 KEISHO_LICENSE_FILES = LICENSE
-KEISHO_DEPENDENCIES = libcurl miniz pugixml sdl3
-KEISHO_DEPENDENCIES += host-shaderc
+KEISHO_DEPENDENCIES = fontconfig harfbuzz libcurl miniz pugixml sdl3 udev
+KEISHO_DEPENDENCIES += host-pkgconf host-shaderc
 KEISHO_EMULATOR_INFO = keisho.emulator.yml
 
 KEISHO_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -24,7 +24,8 @@ KEISHO_CONF_OPTS += -DSM2_LTO=ON
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
 KEISHO_CONF_OPTS += -DSM2_BUILD_OPENGL_DESKTOP=ON
 else ifeq ($(BR2_PACKAGE_BATOCERA_GLES3),y)
-KEISHO_CONF_OPTS += -DSM2_BUILD_OPENGL_DESKTOP=OFF -DSM2_BUILD_OPENGL_ES=ON
+KEISHO_CONF_OPTS += -DSM2_BUILD_OPENGL_DESKTOP=OFF
+KEISHO_CONF_OPTS += -DSM2_BUILD_OPENGL_ES=ON
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)

@@ -3,15 +3,19 @@
 # rpcs3
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-RPCS3_VERSION = 291ceaf049480e54ccd23936c05811ef90934062
+# Version: Commits on Dec 23, 2026
+RPCS3_VERSION = 127867be7ace3eb40b2bdc0ac0b2e75bfedce18b
 RPCS3_SITE = https://github.com/RPCS3/rpcs3.git
 RPCS3_SITE_METHOD = git
 RPCS3_GIT_SUBMODULES = YES
+# Skip the llvm submodule (5GB of history), the system llvm is used
+RPCS3_DL_ENV = GIT_CONFIG_COUNT=1
+RPCS3_DL_ENV += GIT_CONFIG_KEY_0=submodule.3rdparty/llvm/llvm.update
+RPCS3_DL_ENV += GIT_CONFIG_VALUE_0=none
 RPCS3_LICENSE = GPL-2.0
 RPCS3_DEPENDENCIES += alsa-lib cubeb faudio ffmpeg libcurl libevdev libglew libglu
 RPCS3_DEPENDENCIES += libpng libusb llvm mesa3d openal protobuf pugixml
-RPCS3_DEPENDENCIES += qt6base qt6multimedia qt6svg rtmidi sdl3 zlib zstd
+RPCS3_DEPENDENCIES += qt6base qt6multimedia qt6svg rtmidi sdl3 udev zlib zstd
 RPCS3_EMULATOR_INFO = rpcs3.emulator.yml
 
 RPCS3_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -53,6 +57,22 @@ RPCS3_DEPENDENCIES += vulkan-headers vulkan-loader
 RPCS3_CONF_OPTS += -DUSE_VULKAN=ON
 else
 RPCS3_CONF_OPTS += -DUSE_VULKAN=OFF
+endif
+
+ifeq ($(BR2_PACKAGE_HAS_LIBEGL),y)
+RPCS3_DEPENDENCIES += libegl
+endif
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+RPCS3_DEPENDENCIES += libgl
+endif
+
+ifeq ($(BR2_PACKAGE_XORG7),y)
+RPCS3_DEPENDENCIES += libxkbcommon xlib_libX11
+endif
+
+ifeq ($(BR2_PACKAGE_WAYLAND),y)
+RPCS3_DEPENDENCIES += wayland
 endif
 
 define RPCS3_VER_STRING

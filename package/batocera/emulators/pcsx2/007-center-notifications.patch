@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 6 Aug 2024 19:32:24 +1000
+Subject: [PATCH] ImGuiFullscreen: centre the notifications
+
+Show the messages in the middle of the screen instead of at the side.
+---
+ pcsx2/ImGui/ImGuiFullscreen.cpp |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
 diff --git a/pcsx2/ImGui/ImGuiFullscreen.cpp b/pcsx2/ImGui/ImGuiFullscreen.cpp
 index a9275217b..ba9b71a0a 100644
 --- a/pcsx2/ImGui/ImGuiFullscreen.cpp
@@ -19,7 +29,7 @@ index a9275217b..ba9b71a0a 100644
  			std::max((vertical_padding * 2.0f) + ImCeil(title_size.y) + vertical_spacing + ImCeil(text_size.y), min_height);
 -
 +		
-+		// Center the notification horizontally
++		// Centre the notification horizontally
 +		position.x = (screen_width - box_width) / 2.0f;
 +		
  		u8 opacity;

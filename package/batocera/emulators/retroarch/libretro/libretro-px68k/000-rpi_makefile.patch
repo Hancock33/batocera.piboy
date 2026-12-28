@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 18 Oct 2021 12:55:06 -0400
+Subject: [PATCH] Makefile: add the Raspberry Pi targets
+
+Set the compiler options for each Raspberry Pi model.
+---
+ Makefile.libretro |   22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
 diff --git a/Makefile.libretro b/Makefile.libretro
 --- a/Makefile.libretro
 +++ b/Makefile.libretro

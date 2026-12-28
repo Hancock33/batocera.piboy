@@ -52,10 +52,10 @@ custom_features:
       'Off (Default)': disabled
       'On': enabled
 file_extensions:
-  - prc
-  - pqa
   - img
   - pdb
+  - pqa
+  - prc
   - zip
 systems:
   - mu

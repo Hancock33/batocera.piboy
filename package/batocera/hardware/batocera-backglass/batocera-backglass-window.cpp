@@ -529,7 +529,7 @@ void LoadAnimatedGIF(std::vector<AnimFrame>& frames, SDL_Renderer* renderer, con
             SDL_FreeSurface(surface);
 
             if (texture) {
-                int delay = (delays && delays[i] > 0) ? delays[i] : 100; // 100ms is not specified
+                int delay = (delays && delays[i] > 0) ? delays[i] : 100; // 100ms if not specified
                 frames.push_back({texture, delay});
             }
         }
@@ -850,7 +850,7 @@ int main(int argc, char* argv[]) {
     }
 
 #if HAVE_XORG == 1
-    SDL_SetHint(SDL_HINT_X11_WINDOW_TYPE, "_NET_WM_WINDOW_TYPE_DESKTOP"); // put the windows as much possible in the background
+    SDL_SetHint(SDL_HINT_X11_WINDOW_TYPE, "_NET_WM_WINDOW_TYPE_DESKTOP"); // put the windows as much as possible in the background
     SDL_Window* window = SDL_CreateWindow("backglass", win_x, win_y, win_width, win_height, SDL_WINDOW_SHOWN | SDL_WINDOW_BORDERLESS);
 # else
     // no size to make full screen according to the screen set

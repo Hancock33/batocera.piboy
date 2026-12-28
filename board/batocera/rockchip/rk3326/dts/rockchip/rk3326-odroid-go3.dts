@@ -40,7 +40,7 @@
 		   * Joypad driver is disabled when using this sysfs.
 		   /sys/devices/platform/odroidgo3_joypad/amux_debug [rw]
 		   ex) echo 0 > amux_debug --> select amux channel
-		   ex) cat amux_debug --> get adc data of seleted channel
+		   ex) cat amux_debug --> get adc data of selected channel
                 */
 
 		/* gpio pincontrol setup */
@@ -73,7 +73,7 @@
 		button-adc-flat = <32>;
 
 		/*
-		  Analog Stick data tuning value(precent)
+		  Analog Stick data tuning value(percent)
 		  p = positive direction, n = negative direction
 		  report value = (real_adc_data * tuning_value) / 100
 		*/

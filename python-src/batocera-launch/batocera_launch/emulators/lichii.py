@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, Final
 from batocera_common.configparser import CaseSensitiveRawConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CACHE, CONFIGS, SAVES
-from batocera_common.vulkan import get_vulkan_info
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
@@ -17,7 +16,6 @@ _LICHII_BIN: Final = Path('/usr/bin/lichii')
 _ROMS: Final = Path('/userdata/roms/switch')
 _SAVES: Final = SAVES / 'switch'
 
-_BACKEND_OPENGL: Final = '0'
 _BACKEND_VULKAN: Final = '1'
 
 _BUTTONMAPPING: Final[dict[str, str]] = {
@@ -94,8 +92,8 @@ def _button(pad: Controller, key: str, port: int, /) -> str:
 
 
 def _axis(pad: Controller, key: str, port: int, /) -> str:
-    x = pad.inputs.get(f'{key}left', '0')
-    y = pad.inputs.get(f'{key}up', '0')
+    x = inp.id if (inp := pad.inputs.get(f'{key}left')) else '0'
+    y = inp.id if (inp := pad.inputs.get(f'{key}up')) else '0'
     return (
         'engine:sdl,range:1.000000,deadzone:0.100000,invert_y:+,invert_x:+,'
         f'offset_y:-0.000000,axis_y:{y},offset_x:-0.000000,axis_x:{x},guid:{pad.guid},port:{port}'
@@ -112,6 +110,10 @@ def _write_pad_config(cfg: CaseSensitiveRawConfigParser, controllers: Controller
         _set(cfg, 'Controls', f'player_{n}_motionright', '"[empty]"', default='')
         _set(cfg, 'Controls', f'player_{n}_connected', 'true')
         _set(cfg, 'Controls', f'player_{n}_vibration_enabled', 'true')
+
+    # Slots left over from a launch with more pads; player 1 always stays connected
+    for n in range(max(len(controllers), 1), 8):
+        _set(cfg, 'Controls', f'player_{n}_connected', 'false')
 
 
 def _language_from_environment() -> int:
@@ -147,7 +149,7 @@ class Lichii(Emulator):
         for directory in (_ROMS, _ROMS / 'dlc', _ROMS / 'update'):
             directory.mkdir(parents=True, exist_ok=True)
 
-        await self._write_config(self.config_dir / 'qt-config.ini')
+        self._write_config(self.config_dir / 'qt-config.ini')
 
         # Lichii keeps its data in $XDG_DATA_HOME/lichii, its settings in $XDG_CONFIG_HOME/lichii
         # and its caches in $XDG_CACHE_HOME/lichii. Keys and amiibo are shared with the other
@@ -159,10 +161,11 @@ class Lichii(Emulator):
                 'XDG_DATA_HOME': _SAVES,
                 'XDG_CACHE_HOME': CACHE,
                 'USER': 'root',
+                'SDL_JOYSTICK_HIDAPI': '0',
             },
         )
 
-    async def _write_config(self, config_file: Path, /) -> None:
+    def _write_config(self, config_file: Path, /) -> None:
         cfg = CaseSensitiveRawConfigParser()
         if config_file.exists():
             cfg.read(config_file)
@@ -171,7 +174,6 @@ class Lichii(Emulator):
         for key, value in {
             'fullscreen': 'true',
             'firstStart': 'false',
-            'show_whats_new': 'false',
             'check_for_updates': 'false',
             'enable_discord_presence': 'false',
             'hideInactiveMouse': 'true',
@@ -204,7 +206,9 @@ class Lichii(Emulator):
         _set(cfg, 'Core', 'use_multi_core', 'true')
 
         # Renderer. The fallbacks are Lichii's own defaults.
-        await self._configure_backend(cfg)
+        # vulkan_device is left alone: Lichii sorts the devices itself, discrete GPUs first,
+        # so its index 0 is not vulkaninfo's GPU0.
+        _set(cfg, 'Renderer', 'backend', _BACKEND_VULKAN)
         for key, option, default in (
             ('aspect_ratio', 'lichii_ratio', '0'),
             ('use_vsync', 'lichii_vsync', '2'),
@@ -233,12 +237,3 @@ class Lichii(Emulator):
 
         with config_file.open('w') as f:
             cfg.write(f)
-
-    async def _configure_backend(self, cfg: CaseSensitiveRawConfigParser, /) -> None:
-        backend = self.config.get_str('lichii_backend', _BACKEND_VULKAN) or _BACKEND_VULKAN
-        if backend == _BACKEND_VULKAN and not await get_vulkan_info():
-            # no Vulkan driver on this machine
-            backend = _BACKEND_OPENGL
-        _set(cfg, 'Renderer', 'backend', backend)
-        # vulkan_device is left alone: Lichii sorts the devices itself, discrete GPUs first,
-        # so its index 0 is not vulkaninfo's GPU0.

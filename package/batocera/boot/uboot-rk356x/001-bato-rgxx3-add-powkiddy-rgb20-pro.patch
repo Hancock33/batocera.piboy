@@ -1,6 +1,12 @@
-rgxx3: add the Powkiddy RGB20 Pro
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 15 Oct 2026 10:46:47 +1000
+Subject: [PATCH] rgxx3: add the Powkiddy RGB20 Pro
 
 Board ID value from ROCKNIX u-boot-Generic 004-rgb20pro.patch.
+---
+ board/anbernic/rgxx3_rk3566/rgxx3-rk3566.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 --- a/board/anbernic/rgxx3_rk3566/rgxx3-rk3566.c
 +++ b/board/anbernic/rgxx3_rk3566/rgxx3-rk3566.c

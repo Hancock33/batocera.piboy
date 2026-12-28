@@ -11,8 +11,8 @@ custom_features:
       Show: false
       Skip: true
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: gb
     file_extensions:

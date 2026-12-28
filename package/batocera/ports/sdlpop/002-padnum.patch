@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 8 Jan 2021 20:27:00 +0000
+Subject: [PATCH] Add a joynum option
+
+Choose which controller to use on the command line.
+---
+ src/proto.h  |    2 +-
+ src/seg000.c |   11 +++++++++--
+ src/seg009.c |   11 ++++++-----
+ 3 files changed, 16 insertions(+), 8 deletions(-)
+
 diff --git a/src/proto.h b/src/proto.h
 index 4af7d68..9f90848 100644
 --- a/src/proto.h
@@ -55,7 +67,7 @@ index 3701636..0420c18 100644
  				} else {
  					answer_text = "JOYSTICK NOT FOUND";
 diff --git a/src/seg009.c b/src/seg009.c
-index a6c496e..629800a 100644
+index a6c496e..e606c34 100644
 --- a/src/seg009.c
 +++ b/src/seg009.c
 @@ -950,7 +950,7 @@ void draw_image_transp(image_type* image,image_type* mask,int xpos,int ypos) {
@@ -78,7 +90,7 @@ index a6c496e..629800a 100644
  			if (sdl_controller_ == NULL) {
  				is_joyst_mode = 0;
  			} else {
-@@ -970,13 +970,13 @@ int set_joy_mode() {
+@@ -970,13 +970,14 @@ int set_joy_mode() {
  		// We have a joystick connected, but it's NOT compatible with the SDL_GameController
  		// interface, so we resort to the classic SDL_Joystick interface instead
  		else {
@@ -90,7 +102,8 @@ index a6c496e..629800a 100644
  	}
  	if (enable_controller_rumble && is_joyst_mode) {
 -		sdl_haptic = SDL_HapticOpen(0);
-+		sdl_haptic = SDL_HapticOpen(joynum);
++		// haptic devices have a numbering of their own, so go through the joystick
++		sdl_haptic = SDL_HapticOpenFromJoystick(sdl_controller_ != NULL ? SDL_GameControllerGetJoystick(sdl_controller_) : sdl_joystick_);
  		SDL_HapticRumbleInit(sdl_haptic); // initialize the device for simple rumble
  	} else {
  		sdl_haptic = NULL;

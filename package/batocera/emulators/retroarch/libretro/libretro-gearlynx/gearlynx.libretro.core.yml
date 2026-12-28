@@ -180,10 +180,10 @@ custom_features:
       Screen 4: Screen 4
       Mix: Mix
 file_extensions:
+  - 7z
   - lnx
   - lyx
   - o
   - zip
-  - 7z
 systems:
   - lynx

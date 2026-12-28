@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Define your mergergs pools in /boot/batocera-boot.conf with the syntax:
+# Define your mergerfs pools in /boot/batocera-boot.conf with the syntax:
 #
 # mergerfs=/userdata/roms@/media/BATO_HDD/roms:/media/SDCARD/path/to/roms
 #
@@ -13,7 +13,7 @@
 # =RO means RO only for the SMB mount. You could also set RW(read/write) or NC(no creation)
 #
 SHARECONFFILE="/boot/batocera-boot.conf"
-MERGERFS_OPTS="-o cache.files=off,dropcacheonclose=false,category.create=mfs,allow_other,use_ino,moveonenospc=true,minfreespace=4G,xattr=passthrough"
+MERGERFS_OPTS="-o cache.files=off,dropcacheonclose=false,category.create=mfs,moveonenospc=true,minfreespace=4G,xattr=passthrough"
 
 getMaxTryConfig() {
 	SHARECONFFILE=${1}
@@ -31,9 +31,10 @@ MAXTRY=$(getMaxTryConfig "${SHARECONFFILE}")
 
 if [ "$1" = "stop" ]
 then
-	if findmnt -nt fuse.mergerfs "$POOL" >/dev/null 2>&1; then
-		umount "$POOL"
-	fi
+	findmnt -rno TARGET -t fuse.mergerfs | while read -r POOL
+	do
+		umount "$(printf '%b' "$POOL")"
+	done
 fi
 
 if [ "$1" != "start" ]
@@ -77,7 +78,7 @@ if ! grep -E '^[ ]*mergerfs[a-zA-Z0-9_-]*[ ]*=' "${SHARECONFFILE}" |
         do
 		POOL=$(echo "${CMD}" | cut -d'@' -f1)
 		BRANCHES=$(echo "${CMD}" | cut -d'@' -f2)
-		BASE=$(echo "${POOL}" | sed -e "s+\(.*\)/\([a-zA-Z0-1_-]*\)+\1/.\2+")
+		BASE=$(echo "${POOL}" | sed -e "s+\(.*\)/\([a-zA-Z0-9_-]*\)+\1/.\2+")
 		echo "Creating MergerFS pool $POOL from $BASE with $BRANCHES"
 		mkdir -p "$BASE"
 		# Move existing content from POOL to BASE if POOL exists and is not already mounted

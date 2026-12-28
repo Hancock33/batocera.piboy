@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 16 Nov 2026 21:11:51 +0000
+Subject: [PATCH] profile_import: never ask to import a profile
+
+Games are started from EmulationStation, so skip the prompt.
+---
+ src/frontend_common/profile_import.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/frontend_common/profile_import.cpp b/src/frontend_common/profile_import.cpp
 index 56e83ce..63ce9c9 100644
 --- a/src/frontend_common/profile_import.cpp

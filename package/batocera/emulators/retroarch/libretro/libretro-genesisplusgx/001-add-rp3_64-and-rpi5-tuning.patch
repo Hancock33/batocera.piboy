@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 11 Feb 2026 20:46:17 +1000
+Subject: [PATCH] Makefile: add the Raspberry Pi 5
+
+Set the compiler options for the Cortex-A76.
+---
+ Makefile.libretro |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/Makefile.libretro b/Makefile.libretro
 --- a/Makefile.libretro
 +++ b/Makefile.libretro

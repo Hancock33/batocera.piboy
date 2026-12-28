@@ -1,0 +1,364 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 17:13:13 +0000
+Subject: [PATCH] Make the menus usable with a controller
+
+In the menus A selects and B goes back, instead of moving the cursor up and
+down like the in-game bindings. The left stick moves one step per push, it
+used to move on every axis event.
+
+Add controller movement to the volume and gamma windows. In the volume window
+up/down select the slider and left/right change it. In the gamma window
+left/right change the value and A accepts it.
+
+Forget the held keys when leaving a menu, the game doesn't see a button that
+is released inside it.
+---
+ src/dev.cpp           |    7 ++++--
+ src/gamma.cpp         |   32 +++++++++++++++++++++++++
+ src/loadgame.cpp      |   12 ++++++---
+ src/menu.cpp          |   39 +++++++++++++++++++++++++++++--
+ src/sdlport/event.cpp |   62 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 143 insertions(+), 9 deletions(-)
+
+--- a/src/dev.cpp
++++ b/src/dev.cpp
+@@ -43,6 +43,7 @@
+ #include "sdlport/setup.h"
+ extern Settings settings;
+ extern int get_key_binding( char const *dir, int i );
++extern int menu_depth;
+ //
+ 
+ #define make_above_tile(x) ((x)|0x4000)
+@@ -169,6 +170,7 @@ int confirm_quit()
+ {
+ 	//AR let me know we are stuck here
+ 	the_game->ar_stateold = the_game->ar_state;
++	menu_depth++;
+ 	the_game->ar_state = AR_QUIT;
+ 
+ 	//AR controller ui movement, button size 32x25
+@@ -233,12 +235,12 @@ int confirm_quit()
+ 		//AR move cursor over icons
+ 		if(settings.ctr_aim && ev.type==EV_KEY)
+ 		{
+-			if((ev.key==get_key_binding("left",0) || ev.key==get_key_binding("left2",0)))
++			if((ev.key==get_key_binding("left",0) || ev.key==get_key_binding("left2",0) || ev.key==JK_LEFT))
+ 			{
+ 				if(mx-button_w>=border_left) mx -= button_w;
+ 				wm->SetMousePos(ivec2(mx,my));
+ 			}
+-			if((ev.key==get_key_binding("right",0) || ev.key==get_key_binding("right2",0)))
++			if((ev.key==get_key_binding("right",0) || ev.key==get_key_binding("right2",0) || ev.key==JK_RIGHT))
+ 			{
+ 				if(mx+button_w<=border_right) mx += button_w;
+ 				wm->SetMousePos(ivec2(mx,my));
+@@ -256,6 +258,7 @@ int confirm_quit()
+ 
+ 	//AR let me know we leaving
+ 	the_game->ar_state = the_game->ar_stateold;
++	menu_depth--;
+ 	if(settings.ctr_aim) wm->SetMousePos(ivec2(old_mx,old_my));//put mouse where it was on entering
+ 
+     return quit;
+--- a/src/gamma.cpp
++++ b/src/gamma.cpp
+@@ -55,6 +55,29 @@ public:
+     virtual int item_width() { return 12; }
+     virtual int item_height() { return 20; }
+     virtual int activate_on_mouse_move() { return 0; }
++    virtual void handle_left(image *screen, InputManager *inm) { move(-1, screen); }
++    virtual void handle_right(image *screen, InputManager *inm) { move(1, screen); }
++
++    void move(int step, image *screen)
++    {
++        if(cur_sel + step < 0 || cur_sel + step >= t)
++            return;
++        cur_sel += step;
++
++        // scroll to keep the selection visible
++        int first = sx;
++        if(cur_sel < first)
++            first = cur_sel;
++        else if(cur_sel > first + c - 1)
++            first = cur_sel - c + 1;
++        if(first != sx)
++        {
++            draw_widget(screen, 1);
++            sx = first;
++            draw_widget(screen, 0);
++        }
++        scroll_event(sx, screen);
++    }
+ 
+     gray_picker(int X, int Y, int ID, int start, int current, ifield *Next) : spicker(X, Y, ID, 1, 20, 0, 0, Next)
+     {
+@@ -174,6 +197,11 @@ void gamma_correct(palette *&pal, int force_menu)
+ 		
+ 		Jwindow *gw = wm->CreateWindow(ivec2(xres/2-w_w/2,yres/2-w_h/2),ivec2(w_w,w_h),gp);
+ 
++		// Keys only go to the window under the mouse, put it on the picker
++		ivec2 old_mouse = wm->GetMousePos();
++		if(settings.ctr_aim) wm->SetMousePos(gw->m_pos + gp->m_pos + ivec2(20, 10));
++		bool accept = false;
++
+ 		Event ev;
+         wm->flush_screen();
+ 
+@@ -189,12 +217,14 @@ void gamma_correct(palette *&pal, int force_menu)
+ 			wm->flush_screen();
+             
+ 			if(ev.type==EV_CLOSE_WINDOW || (ev.type==EV_KEY && ev.key==JK_ESC)) abort = 1;
++			else if(ev.type==EV_KEY && ev.key==JK_ENTER) accept = true;
+         }
+-		while(!abort && (ev.type != EV_MESSAGE || ev.message.id != ID_GAMMA_OK));
++		while(!abort && !accept && (ev.type != EV_MESSAGE || ev.message.id != ID_GAMMA_OK));
+ 
+         dg = ((spicker *)gw->inm->get(ID_GREEN_PICKER))->first_selected() * 4;
+ 
+         wm->close_window(gw);
++        if(settings.ctr_aim) wm->SetMousePos(old_mouse);
+         wm->flush_screen();
+ 
+         wm->set_colors(wm_bc, wm_mc, wm_dc);
+--- a/src/loadgame.cpp
++++ b/src/loadgame.cpp
+@@ -37,6 +37,7 @@
+ #include "sdlport/setup.h"
+ extern Settings settings;
+ extern int get_key_binding( char const *dir, int i );
++extern int menu_depth;
+ //
+ 
+ extern void *save_order;         // load from "saveordr.lsp", contains a list ordering the save games
+@@ -259,6 +260,7 @@ int load_game(int show_all, char const *title)   // return 0 if the player escap
+ 
+ 	//AR let me know we are stuck here
+ 	the_game->ar_stateold = the_game->ar_state;
++	menu_depth++;
+ 	the_game->ar_state = AR_LOADSAVE;
+ 
+ 	//AR controller ui movement, number icon size 30x25
+@@ -300,22 +302,22 @@ int load_game(int show_all, char const *title)   // return 0 if the player escap
+ 		//AR move cursor over icons
+ 		if(settings.ctr_aim && ev.type==EV_KEY)
+ 		{
+-			if((ev.key==get_key_binding("left",0) || ev.key==get_key_binding("left2",0)))
++			if((ev.key==get_key_binding("left",0) || ev.key==get_key_binding("left2",0) || ev.key==JK_LEFT))
+ 			{
+ 				if(mx-button_w>l_win->m_pos.x) mx -= button_w;
+ 				wm->SetMousePos(ivec2(mx,my));
+ 			}
+-			if((ev.key==get_key_binding("right",0) || ev.key==get_key_binding("right2",0)))
++			if((ev.key==get_key_binding("right",0) || ev.key==get_key_binding("right2",0) || ev.key==JK_RIGHT))
+ 			{
+ 				if(mx+button_w<l_win->m_pos.x+l_win->m_size.x) mx += button_w;
+ 				wm->SetMousePos(ivec2(mx,my));
+ 			}
+-			if((ev.key==get_key_binding("up",0) || ev.key==get_key_binding("up2",0)))
++			if((ev.key==get_key_binding("up",0) || ev.key==get_key_binding("up2",0) || ev.key==JK_UP))
+ 			{
+ 				if(my-button_h>l_win->m_pos.y) my -= button_h;
+ 				wm->SetMousePos(ivec2(mx,my));
+ 			}
+-			if((ev.key==get_key_binding("down",0) || ev.key==get_key_binding("down2",0)))
++			if((ev.key==get_key_binding("down",0) || ev.key==get_key_binding("down2",0) || ev.key==JK_DOWN))
+ 			{
+ 				if(my+button_h<l_win->m_pos.y+l_win->m_size.y) my += button_h;
+ 				wm->SetMousePos(ivec2(mx,my));
+@@ -327,6 +329,8 @@ int load_game(int show_all, char const *title)   // return 0 if the player escap
+ 
+ 	//AR let me know we leaving
+ 	the_game->ar_state = the_game->ar_stateold;
++	menu_depth--;
++	the_game->reset_keymap();//buttons released in the menu would stay pressed
+ 	if(settings.ctr_aim) wm->SetMousePos(ivec2(old_mx,old_my));//put mouse where it was on entering
+ 	//
+ 
+--- a/src/menu.cpp
++++ b/src/menu.cpp
+@@ -44,6 +44,7 @@
+ #include "sdlport/setup.h"
+ extern Settings settings;
+ extern int get_key_binding( char const *dir, int i );
++extern int menu_depth;
+ //
+ 
+ extern net_protocol *prot;
+@@ -264,6 +265,13 @@ static void create_volume_window()
+     volume_window->show();
+ 
+     wm->grab_focus(volume_window);
++
++    // Controller movement: up/down select the slider, left/right change it
++    int row = 0, col = 1;
++    ivec2 old_mouse = wm->GetMousePos();
++    if(settings.ctr_aim)
++        wm->SetMousePos(volume_window->m_pos + ivec2(15 + col * 11, 32 + row * 45));
++
+     wm->flush_screen();
+ 
+     while(volume_window)
+@@ -288,6 +296,27 @@ static void create_volume_window()
+         if(!volume_window)
+             break;
+ 
++        if(settings.ctr_aim && ev.type == EV_KEY)
++        {
++            bool up = ev.key == get_key_binding("up", 0) || ev.key == get_key_binding("up2", 0) || ev.key == JK_UP;
++            bool down = ev.key == get_key_binding("down", 0) || ev.key == get_key_binding("down2", 0) || ev.key == JK_DOWN;
++            bool left = ev.key == get_key_binding("left", 0) || ev.key == get_key_binding("left2", 0) || ev.key == JK_LEFT;
++            bool right = ev.key == get_key_binding("right", 0) || ev.key == get_key_binding("right2", 0) || ev.key == JK_RIGHT;
++
++            if(up || down)
++                row = down;
++            if(left || right)
++            {
++                col = right;
++                // handled below, like a click on the arrow
++                ev.type = EV_MESSAGE;
++                ev.message.id = row ? (right ? ID_MUSIC_UP : ID_MUSIC_DOWN)
++                                    : (right ? ID_SFX_UP : ID_SFX_DOWN);
++            }
++            if(up || down || left || right)
++                wm->SetMousePos(volume_window->m_pos + ivec2(15 + col * 11, 32 + row * 45));
++        }
++
+         if(ev.type == EV_MESSAGE)
+         {
+             char const *s;
+@@ -336,6 +365,9 @@ static void create_volume_window()
+     }
+ 
+     wm->close_window(volume_window);
++
++    if(settings.ctr_aim)
++        wm->SetMousePos(old_mouse);
+ }
+ 
+ void save_difficulty()
+@@ -683,6 +715,7 @@ void main_menu()
+   // AR enabled button selection with a controller, enabled highres button images
+   // AR let me know we are stuck here
+   the_game->ar_stateold = the_game->ar_state;
++  menu_depth++;
+   the_game->ar_state = AR_MAINMENU;
+ 
+   // default button size 32x25, hires size 50x39
+@@ -825,12 +858,12 @@ void main_menu()
+ 		//AR move cursor over icons
+ 		if(settings.ctr_aim && ev.type==EV_KEY)
+ 		{
+-			if((ev.key==get_key_binding("up",0) || ev.key==get_key_binding("up2",0)))
++			if((ev.key==get_key_binding("up",0) || ev.key==get_key_binding("up2",0) || ev.key==JK_UP))
+ 			{
+ 				if(my-button_h>border_up) my -= button_h;
+ 				wm->SetMousePos(ivec2(mx,my));
+ 			}
+-			if((ev.key==get_key_binding("down",0) || ev.key==get_key_binding("down2",0)))
++			if((ev.key==get_key_binding("down",0) || ev.key==get_key_binding("down2",0) || ev.key==JK_DOWN))
+ 			{
+ 				if(my+button_h<border_down) my += button_h;
+ 				wm->SetMousePos(ivec2(mx,my));
+@@ -847,6 +880,8 @@ void main_menu()
+ 
+ 	//AR let me know we leaving
+ 	the_game->ar_state = the_game->ar_stateold;
++	menu_depth--;
++	the_game->reset_keymap();//buttons released in the menu would stay pressed
+ 	if(settings.ctr_aim) wm->SetMousePos(ivec2(old_mx,old_my));//put mouse where it was on entering
+ 	//
+ }
+--- a/src/sdlport/event.cpp
++++ b/src/sdlport/event.cpp
+@@ -54,6 +54,44 @@ void handle_window_resize(void);
+ //so I disable it if the user uses a D-pad, and enable it if the user uses the stick and passes the dead zone
+ bool use_left_stick = false;
+ 
++// Number of menus open. Inside them the controller sends fixed menu keys
++// instead of the player's bindings.
++int menu_depth = 0;
++
++static int menu_button_key(int button)
++{
++	switch (button)
++	{
++	case SDL_CONTROLLER_BUTTON_A:			return JK_ENTER;
++	case SDL_CONTROLLER_BUTTON_B:			return JK_ESC;
++	case SDL_CONTROLLER_BUTTON_DPAD_UP:		return JK_UP;
++	case SDL_CONTROLLER_BUTTON_DPAD_DOWN:	return JK_DOWN;
++	case SDL_CONTROLLER_BUTTON_DPAD_LEFT:	return JK_LEFT;
++	case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:	return JK_RIGHT;
++	}
++	return 0;
++}
++
++// Move one step each time the left stick is pushed, it has to go back towards
++// the center before the next one.
++static void menu_stick_event(Event &ev, int axis, int value)
++{
++	static int held[2] = { 0, 0 };
++	int const neg = axis ? JK_UP : JK_LEFT;
++	int const pos = axis ? JK_DOWN : JK_RIGHT;
++	int key = held[axis];
++
++	if (abs(value) >= 20000) key = value < 0 ? neg : pos;
++	else if (abs(value) < 10000) key = 0;
++
++	ev.type = EV_SPURIOUS;
++	if (key == held[axis]) return;
++
++	ev.type = key ? EV_KEY : EV_KEYRELEASE;
++	ev.key = key ? key : held[axis];
++	held[axis] = key;
++}
++
+ void EventHandler::SysInit()
+ {
+     // Ignore activate events
+@@ -424,6 +462,23 @@ void EventHandler::SysEvent(Event &ev)
+ 
+ 	case SDL_CONTROLLERBUTTONDOWN:
+ 	case SDL_CONTROLLERBUTTONUP:
++	{
++		// Release the key that was pressed, even if a menu was opened or
++		// closed in between
++		static int menu_key[SDL_CONTROLLER_BUTTON_MAX];
++		int const button = sdlev.cbutton.button;
++		if(button < SDL_CONTROLLER_BUTTON_MAX)
++		{
++			if(sdlev.type==SDL_CONTROLLERBUTTONDOWN)
++				menu_key[button] = menu_depth ? menu_button_key(button) : 0;
++			if(menu_key[button])
++			{
++				ev.key = menu_key[button];
++				ev.type = sdlev.type==SDL_CONTROLLERBUTTONDOWN ? EV_KEY : EV_KEYRELEASE;
++				break;
++			}
++		}
++
+ 		if(settings.ctr_f5==sdlev.cbutton.button)//AR quick save
+ 		{
+ 			if(sdlev.type==SDL_CONTROLLERBUTTONUP)
+@@ -479,6 +534,7 @@ void EventHandler::SysEvent(Event &ev)
+ 		}
+ 		ev.type = sdlev.type == SDL_CONTROLLERBUTTONDOWN ? EV_KEY : EV_KEYRELEASE;
+ 		break;
++	}
+ 
+ 	case SDL_CONTROLLERAXISMOTION:
+ 		//AR completely ignore if disabled in the settings
+@@ -489,6 +545,12 @@ void EventHandler::SysEvent(Event &ev)
+ 			return;
+ 		}
+ 
++		if(menu_depth && (sdlev.caxis.axis==SDL_CONTROLLER_AXIS_LEFTX || sdlev.caxis.axis==SDL_CONTROLLER_AXIS_LEFTY))
++		{
++			menu_stick_event(ev, sdlev.caxis.axis==SDL_CONTROLLER_AXIS_LEFTY, sdlev.caxis.value);
++			return;
++		}
++
+ 		switch (sdlev.caxis.axis)
+ 		{
+ 		case SDL_CONTROLLER_AXIS_LEFTX:

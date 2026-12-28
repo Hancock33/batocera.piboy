@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Sat, 2 Dec 2023 17:33:57 +1000
+Subject: [PATCH] Makefile: add the Raspberry Pi 5
+
+Set the compiler options for the Cortex-A76.
+---
+ Makefile |    3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/Makefile b/Makefile
+index 6028c61bc6..d1f6211237 100644
+--- a/Makefile
++++ b/Makefile
+@@ -96,6 +96,9 @@ else ifneq (,$(findstring rpi,$(platform)))
+ 	else ifneq (,$(findstring rpi4,$(platform)))
+ 		CFLAGS += -mcpu=cortex-a72 -mtune=cortex-a72
+ 		LDFLAGS += -mcpu=cortex-a72 -mtune=cortex-a72
++	else ifneq (,$(findstring rpi5,$(platform)))
++		CFLAGS += -mcpu=cortex-a76 -mtune=cortex-a76
++		LDFLAGS += -mcpu=cortex-a76 -mtune=cortex-a76
+ 	endif
+ # evercade armv7
+ else ifneq (,$(findstring evercade,$(platform)))

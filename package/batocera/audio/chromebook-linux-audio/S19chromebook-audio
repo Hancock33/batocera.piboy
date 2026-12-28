@@ -1,0 +1,31 @@
+#!/bin/sh
+#
+# Extra audio headroom for Chromebooks
+#
+# Run before S20audio, which starts WirePlumber. The headroom prevents audio
+# overruns on Chromebooks but adds delay, so other PCs must not get it.
+#
+
+DMI=/sys/class/dmi/id
+SRC=/usr/share/chromebook-linux-audio/51-increase-headroom.conf
+DEST=/etc/wireplumber/wireplumber.conf.d/51-increase-headroom.conf
+
+# Some models name the laptop maker as the vendor, so also check the product
+# family and the version of the original firmware
+is_chromebook() {
+    cat "$DMI/sys_vendor" "$DMI/product_family" "$DMI/bios_version" 2>/dev/null | grep -qi '^google'
+}
+
+case "$1" in
+    start)
+        if is_chromebook; then
+            mkdir -p "$(dirname "$DEST")"
+            cp -f "$SRC" "$DEST"
+        else
+            # may come from an overlay saved on a Chromebook
+            rm -f "$DEST"
+        fi
+    ;;
+esac
+
+exit 0

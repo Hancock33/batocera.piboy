@@ -1,7 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 18 Jul 2026 10:38:39 +0100
+Subject: [PATCH] cmake: do not build the wxWidgets interface for libretro
+
+Skip the wx sources and their translations.
+---
+ CMakeLists.txt |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -754,8 +754,10 @@ if(NOT TRANSLATIONS_ONLY)
+@@ -772,8 +772,10 @@ if(NOT TRANSLATIONS_ONLY)
      endif()
  endif()
  

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 25 Oct 2020 19:43:55 +0000
+Subject: [PATCH] Add Python 2 compatibility
+
+Avoid syntax and exceptions which only exist in Python 3.
+---
+ evmapy/config.py     |   19 ++++++++-----------
+ evmapy/controller.py |   13 +++++++------
+ 2 files changed, 15 insertions(+), 17 deletions(-)
+
 diff --git a/evmapy/config.py b/evmapy/config.py
 index 6539fa7..98e8be7 100644
 --- a/evmapy/config.py

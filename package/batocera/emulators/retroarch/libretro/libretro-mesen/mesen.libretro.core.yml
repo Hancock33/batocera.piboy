@@ -1,6 +1,7 @@
 features:
   - netplay
   - padtokeyboard
+  - cheevos
 shared_features:
   - rewind
   - autosave
@@ -96,8 +97,8 @@ custom_features:
       Before NMI: Before NMI (Recommended)
       After NMI: After NMI
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: fds
     file_extensions:
@@ -107,5 +108,5 @@ systems:
     file_extensions:
       add:
         - nes
-        - unif
         - unf
+        - unif

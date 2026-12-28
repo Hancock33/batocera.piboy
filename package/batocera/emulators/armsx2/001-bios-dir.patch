@@ -1,8 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 13 Oct 2026 07:31:38 +0100
+Subject: [PATCH] Look for the BIOS in the ps2 folder
+
+Use system/ps2 instead of system/pcsx2/bios, to match the Batocera BIOS
+folder.
+---
+ pcsx2-libretro/Main.cpp |    4 ++--
+ pcsx2/Pcsx2Config.cpp   |    2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/pcsx2-libretro/Main.cpp b/pcsx2-libretro/Main.cpp
-index 58111dd..9a6784c 100644
+index ea303bd..ce03543 100644
 --- a/pcsx2-libretro/Main.cpp
 +++ b/pcsx2-libretro/Main.cpp
-@@ -212,7 +212,7 @@ bool LibretroCore::InitializeConfig()
+@@ -230,7 +230,7 @@ bool LibretroCore::InitializeConfig()
  		return false;
  	}
  
@@ -11,7 +23,7 @@ index 58111dd..9a6784c 100644
  	EmuFolders::Resources = Path::Combine(EmuFolders::AppRoot, "resources");
  	EmuFolders::DataRoot = EmuFolders::AppRoot;
  	// Normally derived inside SetDataDirectory(), which the libretro path
-@@ -1076,7 +1076,7 @@ static struct retro_core_option_v2_definition kOptionDefinitions[] = {
+@@ -1151,7 +1151,7 @@ static struct retro_core_option_v2_definition kOptionDefinitions[] = {
  		nullptr, "performance",
  		{{"enabled", nullptr}, {"disabled", nullptr}, {nullptr, nullptr}}, "enabled"},
  	{"armsx2_bios", "BIOS (restart)", "BIOS (restart)",
@@ -21,10 +33,10 @@ index 58111dd..9a6784c 100644
  		{{"auto", "Auto (first valid image)"}, {nullptr, nullptr}}, "auto"},
  	{"armsx2_fast_boot", "Fast Boot", "Fast Boot",
 diff --git a/pcsx2/Pcsx2Config.cpp b/pcsx2/Pcsx2Config.cpp
-index 4a3114e..ab86e84 100644
+index 54a7783..578ffc6 100644
 --- a/pcsx2/Pcsx2Config.cpp
 +++ b/pcsx2/Pcsx2Config.cpp
-@@ -2625,7 +2625,7 @@ bool EmuFolders::SetDataDirectory(Error* error)
+@@ -2655,7 +2655,7 @@ bool EmuFolders::SetDataDirectory(Error* error)
  
  void EmuFolders::SetDefaults(SettingsInterface& si)
  {

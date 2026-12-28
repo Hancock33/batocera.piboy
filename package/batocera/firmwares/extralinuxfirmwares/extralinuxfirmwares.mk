@@ -13,7 +13,8 @@ EXTRALINUXFIRMWARES_TARGET_DIR = $(TARGET_DIR)/lib/firmware/
 
 define EXTRALINUXFIRMWARES_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(EXTRALINUXFIRMWARES_TARGET_DIR)
-	cp -a $(@D)/* $(EXTRALINUXFIRMWARES_TARGET_DIR)/
+	# firmware-orangepi leaves symlinks in uwe5622, which cp would try to write through
+	rsync -a --exclude='/.*' --exclude=/README.md $(@D)/ $(EXTRALINUXFIRMWARES_TARGET_DIR)
 endef
 
 $(eval $(generic-package))

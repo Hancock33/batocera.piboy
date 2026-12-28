@@ -1,8 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Sat, 30 Oct 2021 07:38:14 -0400
+Subject: [PATCH] libretro: use the installed PPSSPP assets
+
+Read them from /usr/share/ppsspp/PPSSPP.
+---
+ libretro/libretro.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/libretro/libretro.cpp b/libretro/libretro.cpp
-index 3cab2dada6..b80543cacd 100644
+index 2bc9921..793a8c2 100644
 --- a/libretro/libretro.cpp
 +++ b/libretro/libretro.cpp
-@@ -1270,7 +1270,7 @@ void retro_init(void)
+@@ -1303,7 +1303,7 @@ void retro_init(void)
     if (environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &dir_ptr) && dir_ptr)
        retro_save_dir = Path(dir_ptr);
  

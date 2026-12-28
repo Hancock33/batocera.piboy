@@ -1,8 +1,16 @@
---- a/src/wl/sys/wl_cfg80211_hybrid.c	2015-09-19 00:47:30.000000000 +0200
-+++ b/src/wl/sys/wl_cfg80211_hybrid.c	2018-11-14 14:06:03.313487995 +0100
-@@ -1444,11 +1444,10 @@
- 	s32 rate;
- 	s32 err = 0;
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: do not fail when the MAC address does not match the profile
+
+Remove the error returned in this case.
+---
+ src/wl/sys/wl_cfg80211_hybrid.c |    1 -
+ 1 file changed, 1 deletion(-)
+
+--- a/src/wl/sys/wl_cfg80211_hybrid.c
++++ b/src/wl/sys/wl_cfg80211_hybrid.c
+@@ -1457,7 +1457,6 @@ wl_cfg80211_get_station(struct wiphy *wiphy, struct net_device *dev,
  
  	if (memcmp(mac, wl->profile->bssid, ETHER_ADDR_LEN)) {
  		WL_ERR(("Wrong Mac address, mac = %pM   profile =%pM\n", mac, wl->profile->bssid));
@@ -10,5 +18,3 @@
  	}
  
  	err = wl_dev_ioctl(dev, WLC_GET_RATE, &rate, sizeof(rate));
- 	if (err) {
- 		WL_DBG(("Could not get rate (%d)\n", err));

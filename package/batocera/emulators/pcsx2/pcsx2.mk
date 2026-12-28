@@ -3,18 +3,15 @@
 # pcsx2
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-PCSX2_VERSION = v2.9.248
-PCSX2_HASH = 13d12a034773fcc2c7f2199766277cae900eda85
-PCSX2_SITE = https://github.com/pcsx2/pcsx2.git
-PCSX2_SITE_METHOD = git
-PCSX2_GIT_SUBMODULES = YES
+# Version: Commits on Dec 27, 2026
+PCSX2_VERSION = v2.9.268
+PCSX2_HASH = 677543e500d049841f9ffb3d9e76d674fa360bab
+PCSX2_SITE = $(call github,pcsx2,pcsx2,$(PCSX2_VERSION))
 PCSX2_LICENSE = GPL-3.0
 PCSX2_LICENSE_FILES = COPYING.GPLv3
 PCSX2_DEPENDENCIES += dbus ffmpeg fontconfig freetype jpeg kddockwidgets libbacktrace libcurl
-PCSX2_DEPENDENCIES += libpcap libpng lz4 plutosvg plutovg qt6base qt6svg
+PCSX2_DEPENDENCIES += libpcap libpng lz4 pcsx2-patches plutosvg plutovg qt6base qt6svg
 PCSX2_DEPENDENCIES += qt6tools rapidyaml sdl3 udev webp zlib zstd
-PCSX2_DEPENDENCIES += host-clang
 PCSX2_EMULATOR_INFO = pcsx2.emulator.yml
 
 PCSX2_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2_VERSION)))
@@ -42,7 +39,7 @@ PCSX2_CONF_OPTS += -DUSE_BACKTRACE=ON
 PCSX2_CONF_OPTS += -DDISABLE_ADVANCE_SIMD=ON
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-PCSX2_DEPENDENCIES += xlib_libX11 xlib_libXrandr
+PCSX2_DEPENDENCIES += xlib_libX11 xlib_libXi xlib_libXrandr
 PCSX2_CONF_OPTS += -DX11_API=ON
 else
 PCSX2_CONF_OPTS += -DX11_API=OFF
@@ -97,15 +94,6 @@ define PCSX2_INSTALL_TARGET_CMDS
 	# use our SDL config
 	rm -f $(TARGET_DIR)/usr/bin/pcsx2/resources/game_controller_db.txt
 endef
-
-# Game patches, shipped in the bios folder. -f makes a failed download fail the
-# build instead of saving the error page as patches.zip.
-define PCSX2_INSTALL_PATCHES
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
-	curl -fsSL --retry 3 -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip \
-		https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip
-endef
-PCSX2_POST_INSTALL_TARGET_HOOKS += PCSX2_INSTALL_PATCHES
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Tue, 14 May 2019 14:15:05 -0400
+Subject: [PATCH] paths: use the configs folder
+
+Change the configuration folder from .config/hatari to configs/hatari.
+---
+ src/paths.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/paths.c b/src/paths.c
 index bd71f555b..d0fde0210 100644
 --- a/src/paths.c

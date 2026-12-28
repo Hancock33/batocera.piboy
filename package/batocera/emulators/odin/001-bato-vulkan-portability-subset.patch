@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 5 Dec 2026 20:10:57 +0000
+Subject: [PATCH] vulkan: make the portability subset optional
+
 Vulkan-Headers 1.4.370 marks VK_KHR_portability_subset as disabled and drops
 its definitions; only use it when the headers still provide it.
+---
+ src/odin/host/gfx/vk_common.cpp |    4 ++++
+ 1 file changed, 4 insertions(+)
 
 --- a/src/odin/host/gfx/vk_common.cpp
 +++ b/src/odin/host/gfx/vk_common.cpp

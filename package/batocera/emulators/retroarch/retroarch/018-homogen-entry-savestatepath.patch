@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Tue, 27 Aug 2024 19:19:14 +0000
+Subject: [PATCH] runloop: do not add ".entry" to the start slot path
+
+Use the same names as the normal save states.
+---
+ runloop.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/runloop.c b/runloop.c
+index e8e0dbb..9ea2618 100644
+--- a/runloop.c
++++ b/runloop.c
+@@ -12422,7 +12422,10 @@ bool runloop_get_entry_state_path(char *s, size_t len, int slot)
+    if (!name_savestate || !*name_savestate)
+       return false;
+    _len = strlcpy(s, name_savestate, len);
+-   snprintf(s + _len, len - _len, "%d.entry", slot);
++
++   if (slot > 0)
++       snprintf(s + _len, len - _len, "%d", slot);
++
+    return true;
+ }
+ 

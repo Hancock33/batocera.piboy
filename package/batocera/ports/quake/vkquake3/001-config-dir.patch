@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 30 Jan 2025 20:26:21 +1000
+Subject: [PATCH] q_shared: use the configs folder
+
+Store the settings in configs/ioquake3 instead of .q3a.
+---
+ code/qcommon/q_shared.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/code/qcommon/q_shared.h b/code/qcommon/q_shared.h
 --- a/code/qcommon/q_shared.h
 +++ b/code/qcommon/q_shared.h

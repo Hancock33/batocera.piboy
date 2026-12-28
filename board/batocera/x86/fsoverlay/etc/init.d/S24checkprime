@@ -183,9 +183,13 @@ case "$1" in
                 gpu_name=""
 
                 if [ "$intel_count" -ge 2 ]; then
+                    mapfile -t discrete_intel_gpus < <(find_discrete_gpus 8086 | sort -u)
                     connected_pci_id=$(find_connected_gpu "${all_intel_gpus[@]}")
 
-                    if [ -n "$connected_pci_id" ]; then
+                    if [ "${#discrete_intel_gpus[@]}" -eq 1 ]; then
+                        gpu_name=$(printf "%s\n" "${all_intel_gpus[@]}" | grep -m1 "^${discrete_intel_gpus[0]} ")
+                        echo "Found multiple Intel GPUs ($intel_count). Selecting discrete GPU: $gpu_name" >> "$intel_log"
+                    elif [ -n "$connected_pci_id" ]; then
                         gpu_entry_index=0
                         for i in "${!all_intel_gpus[@]}"; do
                             if echo "${all_intel_gpus[$i]}" | grep -q "$connected_pci_id"; then

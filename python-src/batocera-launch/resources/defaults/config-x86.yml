@@ -1,12 +1,12 @@
-cdi:
-  emulator: libretro
-  core:     zcdi
 n64:
   options:
     videomode: max-1920x1080
 n64dd:
   options:
     videomode: max-1920x1080
+nds:
+  emulator: libretro
+  core:     desmume
 pcengine:
   emulator: libretro
   core:     pce

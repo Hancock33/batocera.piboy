@@ -57,9 +57,9 @@ custom_features:
       Auto: auto
       Always: always
 file_extensions:
+  - bin
   - chd
   - cue
-  - bin
   - iso
   - m3u
 systems:

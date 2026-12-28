@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 20 Dec 2026 20:57:12 +0000
+Subject: [PATCH] wiringpi: fix the build with Python 3
+
+Map the old integer and string functions to the new ones.
+---
+ wiringpi.i |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/wiringpi.i b/wiringpi.i
+--- a/wiringpi.i
++++ b/wiringpi.i
+@@ -4,6 +4,10 @@
+ #if PY_MAJOR_VERSION >= 3
+ #define PyInt_AS_LONG PyLong_AsLong
+ #define PyString_FromStringAndSize PyBytes_FromStringAndSize
++#define PyInt_Check PyLong_Check
++#define PyInt_AsLong PyLong_AsLong
++#define PyString_AsString PyBytes_AsString
++#define PyString_Size PyBytes_Size
+ #endif
+ 
+ #include "wiringOP/wiringPi/wiringPi.h"

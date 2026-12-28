@@ -3,8 +3,8 @@
 # libretro-gambatte
 #
 ################################################################################
-# Version: Commits on Dec 18, 2026
-LIBRETRO_GAMBATTE_VERSION = c0d68b5558324305da54bd5d1a31af66c4b0bf5a
+# Version: Commits on Dec 25, 2026
+LIBRETRO_GAMBATTE_VERSION = 5ab5012179b54dd2f8c142f324d3e714c98cecac
 LIBRETRO_GAMBATTE_SITE = $(call github,libretro,gambatte-libretro,$(LIBRETRO_GAMBATTE_VERSION))
 LIBRETRO_GAMBATTE_LICENSE = GPL-2.0
 LIBRETRO_GAMBATTE_EMULATOR_INFO = gambatte.libretro.core.yml
@@ -22,7 +22,7 @@ LIBRETRO_GAMBATTE_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
 define LIBRETRO_GAMBATTE_BUILD_CMDS
-	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/Makefile
+	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/Makefile.libretro
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D) -f Makefile platform="$(LIBRETRO_GAMBATTE_PLATFORM)" \
 		GIT_VERSION="-$(shell echo $(LIBRETRO_GAMBATTE_VERSION) | cut -c 1-7)"
 endef

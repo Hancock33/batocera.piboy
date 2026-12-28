@@ -93,7 +93,7 @@ class Overlay(Gtk.Window):
         # Apply Gdk.Window level click-through when ready
         Gtk.Window.do_realize(self)
 
-        _log.debug('Window realized. Configuring native input pass-through...')
+        _log.debug('Window realised. Configuring native input pass-through...')
         if gdk_window := self.get_window():
             try:
                 gdk_window.set_pass_through(True)
@@ -105,7 +105,7 @@ class Overlay(Gtk.Window):
 def create_overlay(kind: Literal['x11', 'wayland'], image_path: str, dimensions: tuple[int, int], /) -> Overlay:
     match kind:
         case 'x11':
-            from batocera_bezel_overlay.x11_overlay import X11Overlay
+            from batocera_bezel_overlay.x11_overlay import X11Overlay  # pyrefly: ignore[import-cycle]
 
             return X11Overlay(image_path, dimensions)
         case 'wayland':

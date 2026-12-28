@@ -36,7 +36,7 @@ if [ -f /sys/firmware/devicetree/base/model ]; then
     IFS= read -r BOARD_MODEL </sys/firmware/devicetree/base/model
 fi
 if [ -z "${BOARD_MODEL}" -a -f /sys/devices/virtual/dmi/id/product_name ]; then
-    # give an other chance with dmi
+    # give another chance with dmi
     IFS= read -r BOARD_MODEL </sys/devices/virtual/dmi/id/product_name
 fi
 BOARD_MODEL="$(echo "$BOARD_MODEL" | sed -e s+"[^A-Za-z0-9]"+"_"+g)"

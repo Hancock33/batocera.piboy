@@ -1,0 +1,117 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: lcd-filters
+
+Apply LCD filters and color correction in the OpenGL and Vulkan presentation shaders.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/13-lcd-filters.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/renderer_opengl.cpp |   11 ++++++++-
+ src/video_core/renderer_opengl/renderer_opengl.h   |    1 +
+ src/video_core/renderer_vulkan/renderer_vulkan.cpp |   24 ++++++++++++--------
+ 3 files changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/src/video_core/renderer_opengl/renderer_opengl.cpp b/src/video_core/renderer_opengl/renderer_opengl.cpp
+index 7b63a42..dbcbfd4 100644
+--- a/src/video_core/renderer_opengl/renderer_opengl.cpp
++++ b/src/video_core/renderer_opengl/renderer_opengl.cpp
+@@ -1,4 +1,5 @@
+ #include "video_core/peel_gles.h"
++#include "video_core/peel_lcd.h"
+ #include <cstdlib>
+ #include <cstring>
+ // Copyright 2014-2026 Citra Emulator Project / Azahar Emulator Project
+@@ -892,9 +893,11 @@ void RendererOpenGL::ReloadShader(Settings::StereoRenderOption render_3d) {
+                 if (upscaling == Settings::ScreenUpscaling::SGSR1Edge) {
+                     shader_data += "#define EDGE_DIRECTION\n";
+                 }
+-                shader_data += HostShaders::OPENGL_PRESENT_SGSR1_FRAG;
++                shader_data += VideoCore::LCD::Present(HostShaders::OPENGL_PRESENT_SGSR1_FRAG,
++                                                       VideoCore::LCD::Backend::OpenGL, "color_out");
+             } else {
+-                shader_data += HostShaders::OPENGL_PRESENT_FRAG;
++                shader_data += VideoCore::LCD::Present(HostShaders::OPENGL_PRESENT_FRAG,
++                                                       VideoCore::LCD::Backend::OpenGL, "color");
+             }
+         } else {
+             std::string shader_text = OpenGL::GetPostProcessingShaderCode(
+@@ -929,6 +932,7 @@ void RendererOpenGL::ReloadShader(Settings::StereoRenderOption render_3d) {
+     uniform_i_resolution = glGetUniformLocation(shader.handle, "i_resolution");
+     uniform_o_resolution = glGetUniformLocation(shader.handle, "o_resolution");
+     uniform_layer = glGetUniformLocation(shader.handle, "layer");
++    uniform_peel_bottom = glGetUniformLocation(shader.handle, "peel_bottom");
+     uniform_sgsr_area = glGetUniformLocation(shader.handle, "screen_area");
+     uniform_sgsr_sharpness = glGetUniformLocation(shader.handle, "edge_sharpness");
+     uniform_sgsr_enabled = glGetUniformLocation(shader.handle, "sgsr_enabled");
+@@ -1074,6 +1078,9 @@ void RendererOpenGL::DrawSingleScreen(const ScreenInfo& screen_info, float x, fl
+                       (&screen_info != &screen_infos[2] ||
+                        Settings::values.screen_upscaling_bottom.GetValue());
+     const GLuint sampler = samplers[sgsr ? 1 : Settings::values.filter_mode.GetValue()].handle;
++    if (uniform_peel_bottom >= 0) {
++        glUniform1i(uniform_peel_bottom, &screen_info == &screen_infos[2]);
++    }
+     if (uniform_sgsr_enabled >= 0) {
+         glUniform1i(uniform_sgsr_enabled, sgsr);
+         glUniform1f(uniform_sgsr_sharpness,
+diff --git a/src/video_core/renderer_opengl/renderer_opengl.h b/src/video_core/renderer_opengl/renderer_opengl.h
+index bb91ff6..94dbbcb 100644
+--- a/src/video_core/renderer_opengl/renderer_opengl.h
++++ b/src/video_core/renderer_opengl/renderer_opengl.h
+@@ -130,6 +130,7 @@ private:
+     GLint uniform_sgsr_area = -1;
+     GLint uniform_sgsr_sharpness = -1;
+     GLint uniform_sgsr_enabled = -1;
++    GLint uniform_peel_bottom = -1;
+ 
+     // Shader attribute input indices
+     GLuint attrib_position;
+diff --git a/src/video_core/renderer_vulkan/renderer_vulkan.cpp b/src/video_core/renderer_vulkan/renderer_vulkan.cpp
+index da3437d..bed1d97 100644
+--- a/src/video_core/renderer_vulkan/renderer_vulkan.cpp
++++ b/src/video_core/renderer_vulkan/renderer_vulkan.cpp
+@@ -24,6 +24,7 @@
+ #include "video_core/host_shaders/vulkan_present_anaglyph_frag.h"
+ #include "video_core/host_shaders/vulkan_present_cubic_frag.h"
+ #include "video_core/host_shaders/vulkan_present_frag.h"
++#include "video_core/peel_lcd.h"
+ #include "video_core/host_shaders/vulkan_present_interlaced_frag.h"
+ #include "video_core/host_shaders/vulkan_present_light_frag.h"
+ #include "video_core/host_shaders/vulkan_present_sgsr1_frag.h"
+@@ -494,22 +495,25 @@ void RendererVulkan::CompileShaders() {
+         instance.IsImageArrayDynamicIndexSupported() ? "#define ARRAY_DYNAMIC_INDEX" : "";
+     present_vertex_shader =
+         Compile(HostShaders::VULKAN_PRESENT_VERT, vk::ShaderStageFlagBits::eVertex, device);
+-    present_shaders[0] = Compile(HostShaders::VULKAN_PRESENT_FRAG,
+-                                 vk::ShaderStageFlagBits::eFragment, device, preamble);
++    const auto present = [device](std::string_view source, std::string_view output,
++                                  std::string_view defines) {
++        return Compile(VideoCore::LCD::Present(source, VideoCore::LCD::Backend::Vulkan, output),
++                       vk::ShaderStageFlagBits::eFragment, device, defines);
++    };
++    present_shaders[0] = present(HostShaders::VULKAN_PRESENT_FRAG, "color", preamble);
+     present_shaders[1] = Compile(HostShaders::VULKAN_PRESENT_ANAGLYPH_FRAG,
+                                  vk::ShaderStageFlagBits::eFragment, device, preamble);
+     present_shaders[2] = Compile(HostShaders::VULKAN_PRESENT_INTERLACED_FRAG,
+                                  vk::ShaderStageFlagBits::eFragment, device, preamble);
+-    present_shaders[SGSR_PIPELINE] = Compile(HostShaders::VULKAN_PRESENT_SGSR1_FRAG,
+-                                             vk::ShaderStageFlagBits::eFragment, device, preamble);
++    present_shaders[SGSR_PIPELINE] =
++        present(HostShaders::VULKAN_PRESENT_SGSR1_FRAG, "color_out", preamble);
+     const std::string edge_preamble = fmt::format("{}\n#define EDGE_DIRECTION", preamble);
+     present_shaders[SGSR_EDGE_PIPELINE] =
+-        Compile(HostShaders::VULKAN_PRESENT_SGSR1_FRAG, vk::ShaderStageFlagBits::eFragment, device,
+-                edge_preamble);
+-    present_shaders[LIGHT_PIPELINE] = Compile(HostShaders::VULKAN_PRESENT_LIGHT_FRAG,
+-                                              vk::ShaderStageFlagBits::eFragment, device, preamble);
+-    present_shaders[CUBIC_PIPELINE] = Compile(HostShaders::VULKAN_PRESENT_CUBIC_FRAG,
+-                                              vk::ShaderStageFlagBits::eFragment, device, preamble);
++        present(HostShaders::VULKAN_PRESENT_SGSR1_FRAG, "color_out", edge_preamble);
++    present_shaders[LIGHT_PIPELINE] =
++        present(HostShaders::VULKAN_PRESENT_LIGHT_FRAG, "color_out", preamble);
++    present_shaders[CUBIC_PIPELINE] =
++        present(HostShaders::VULKAN_PRESENT_CUBIC_FRAG, "color_out", preamble);
+ 
+     cursor_vertex_shader =
+         Compile(HostShaders::VULKAN_CURSOR_VERT, vk::ShaderStageFlagBits::eVertex, device);

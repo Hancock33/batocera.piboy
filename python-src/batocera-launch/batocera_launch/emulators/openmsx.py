@@ -27,7 +27,7 @@ import xml.dom.minidom as minidom
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
-from typing import Final, cast
+from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CONFIGS, SCREENSHOTS
@@ -36,6 +36,14 @@ from batocera_launch import Command, Emulator, HotkeysContext
 _logger = logging.getLogger(__name__)
 
 _OPENMSX_CONFIG: Final = Path('/usr/share/openmsx')
+
+_SETTINGS: Final = {
+    'renderer': 'SDLGL-PP',
+    'fullscreen': 'true',
+    'master_volume': '100',
+    'save_settings_on_exit': 'false',
+    'vsync': 'true',
+}
 
 _MACHINE_BY_SYSTEM: Final = {
     'msx1': 'Boosted_MSX2_EN',
@@ -76,16 +84,12 @@ class Openmsx(Emulator):
             share_dir.mkdir()
             shutil.copytree(_OPENMSX_CONFIG, share_dir, dirs_exist_ok=True)
 
-        # always use our settings.xml file as a base
-        shutil.copy2(_OPENMSX_CONFIG / 'settings.xml', share_dir)
-
-        tree = ET.parse(settings_xml)
-        root = tree.getroot()
-
-        settings_elem = cast('ET.Element', root.find('settings'))
-        fullspeed_elem = ET.Element('setting', {'id': 'fullspeedwhenloading'})
-        fullspeed_elem.text = self.config.get_str('openmsx_loading', 'true')
-        settings_elem.append(fullspeed_elem)
+        # always start from our own settings
+        root = ET.Element('settings')
+        settings_elem = ET.SubElement(root, 'settings')
+        settings = {**_SETTINGS, 'fullspeedwhenloading': self.config.get_str('openmsx_loading', 'true')}
+        for setting_id, value in settings.items():
+            ET.SubElement(settings_elem, 'setting', {'id': setting_id}).text = value
 
         bindings_elem = ET.Element('bindings')
         new_bind = ET.Element('bind', {'key': 'keyb F6'})

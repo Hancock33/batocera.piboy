@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 19 Dec 2026 23:25:41 +0000
+Subject: [PATCH] vulkan_device: restore the portability subset definitions
+
+Vulkan-Headers 1.4.370 removed VK_KHR_portability_subset, so define what
+is used here.
+---
+ src/video_core/vulkan_common/vulkan_device.h |   24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
 --- a/src/video_core/vulkan_common/vulkan_device.h
 +++ b/src/video_core/vulkan_common/vulkan_device.h
 @@ -27,6 +27,30 @@

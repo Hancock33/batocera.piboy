@@ -25,14 +25,24 @@ HOST_SHADERC_CONF_OPTS += -DSHADERC_SKIP_COPYRIGHT_CHECK=ON
 HOST_SHADERC_CONF_OPTS += -DSHADERC_SKIP_EXAMPLES=ON
 HOST_SHADERC_CONF_OPTS += -DSHADERC_SKIP_TESTS=ON
 HOST_SHADERC_CONF_OPTS += -Dglslang_SOURCE_DIR=$(HOST_DIR)/include/glslang
+
 define SHADERC_THIRDPARTY
 	$(SED) '/third_party/d' -i $(@D)/CMakeLists.txt
 	$(SED) '/build-version/d' -i $(@D)/glslc/CMakeLists.txt
-	$(@D)/utils/update_build_version.py $(@D) $(SPIRV_TOOLS_BUILDDIR) $(GLSLANG_BUILDDIR) $(@D)/glslc/src/build-version.inc
 endef
 
-SHADERC_POST_PATCH_HOOKS += SHADERC_THIRDPARTY
-HOST_SHADERC_PRE_CONFIGURE_HOOKS += SHADERC_THIRDPARTY
+# The version script reads the CHANGES file of spirv-tools, so this has to
+# run once the dependencies are there, with the matching target or host tree
+define SHADERC_BUILD_VERSION
+	$(@D)/utils/update_build_version.py $(@D) $(SPIRV_TOOLS_DIR) $(GLSLANG_DIR) $(@D)/glslc/src/build-version.inc
+endef
+
+define HOST_SHADERC_BUILD_VERSION
+	$(@D)/utils/update_build_version.py $(@D) $(HOST_SPIRV_TOOLS_DIR) $(HOST_GLSLANG_DIR) $(@D)/glslc/src/build-version.inc
+endef
+
+SHADERC_PRE_CONFIGURE_HOOKS += SHADERC_THIRDPARTY SHADERC_BUILD_VERSION
+HOST_SHADERC_PRE_CONFIGURE_HOOKS += SHADERC_THIRDPARTY HOST_SHADERC_BUILD_VERSION
 
 $(eval $(cmake-package))
 $(eval $(host-cmake-package))

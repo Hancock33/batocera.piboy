@@ -33,7 +33,7 @@ if TYPE_CHECKING:
     from batocera_launch import LibretroConfig
 
 
-# the Peel-3DS launcher environment; PAN_* needs the rk3568 Mesa patches
+# the Peel-3DS launcher environment; PAN_* needs the board's Peel-3DS Mesa patches
 _COMMAND_ENV: Final[Mapping[str, str]] = {
     'AZAHAR_CRO_BATCH_INVALIDATE': '1',
     'AZAHAR_GL_COPY_TILES': '1',
@@ -103,6 +103,10 @@ class Peel3DS(Azahar):
     def disables_bezel(self) -> bool:
         # 'default' reads as unset, so the Default choice is any name the core doesn't know
         return self.config.get('3ds_screen_layout', 'top_bottom') != 'top_bottom'
+
+    def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
+        # built for OpenGL ES, so unlike Azahar it stays on the gl driver
+        return None
 
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         super().set_core_options(core_options)

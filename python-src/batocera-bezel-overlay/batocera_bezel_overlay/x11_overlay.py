@@ -49,7 +49,7 @@ class X11Overlay(Overlay):
 
     def setup(self, dimensions: tuple[int, int], /) -> None:
         """Configure override-redirect parameters on X11."""
-        _log.debug('Initializing X11/Openbox window attributes...')
+        _log.debug('Initialising X11/Openbox window attributes...')
 
         self.move(0, 0)
         self.resize(*dimensions)

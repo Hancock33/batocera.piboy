@@ -44,6 +44,10 @@ class Sh(Emulator):
         }
 
     @property
+    def shows_loading_screen(self) -> bool:
+        return False  # a script may not open any window
+
+    @property
     def needs_mouse(self) -> bool:
         return True
 

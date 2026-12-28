@@ -1,0 +1,522 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 17:57:09 +0000
+Subject: [PATCH] libretro: add frame skipping
+
+Skip frames when the audio buffer of the frontend runs low.
+---
+ Source/Core/Core/Config/GraphicsSettings.cpp    |    1 
+ Source/Core/Core/Config/GraphicsSettings.h      |    1 
+ Source/Core/DolphinLibretro/Audio.cpp           |   32 ++++---
+ Source/Core/DolphinLibretro/Boot.cpp            |    2 
+ Source/Core/DolphinLibretro/Common/Options.cpp  |   16 +++
+ Source/Core/DolphinLibretro/Common/Options.h    |    1 
+ Source/Core/DolphinLibretro/Main.cpp            |    3 +
+ Source/Core/VideoCommon/BPStructs.cpp           |   32 +++++--
+ Source/Core/VideoCommon/CMakeLists.txt          |    2 
+ Source/Core/VideoCommon/FrameSkip.cpp           |  111 +++++++++++++++++++++++
+ Source/Core/VideoCommon/FrameSkip.h             |   33 +++++++
+ Source/Core/VideoCommon/Present.cpp             |    8 +-
+ Source/Core/VideoCommon/VertexLoaderManager.cpp |    5 +
+ Source/Core/VideoCommon/VideoConfig.cpp         |    1 
+ Source/Core/VideoCommon/VideoConfig.h           |    1 
+ 15 files changed, 227 insertions(+), 22 deletions(-)
+ create mode 100644 Source/Core/VideoCommon/FrameSkip.cpp
+ create mode 100644 Source/Core/VideoCommon/FrameSkip.h
+
+diff --git a/Source/Core/Core/Config/GraphicsSettings.cpp b/Source/Core/Core/Config/GraphicsSettings.cpp
+index 497adf0..bfb4df6 100644
+--- a/Source/Core/Core/Config/GraphicsSettings.cpp
++++ b/Source/Core/Core/Config/GraphicsSettings.cpp
+@@ -205,6 +205,7 @@ const Info<bool> GFX_HACK_IMMEDIATE_XFB{{System::GFX, "Hacks", "ImmediateXFBEnab
+ const Info<bool> GFX_HACK_CAP_IMMEDIATE_XFB{{System::GFX, "Hacks", "CapImmediateXFB"}, false};
+ const Info<bool> GFX_HACK_SKIP_DUPLICATE_XFBS{{System::GFX, "Hacks", "SkipDuplicateXFBs"}, true};
+ const Info<bool> GFX_HACK_EARLY_XFB_OUTPUT{{System::GFX, "Hacks", "EarlyXFBOutput"}, true};
++const Info<int> GFX_HACK_FRAME_SKIP{{System::GFX, "Hacks", "FrameSkip"}, 0};
+ const Info<bool> GFX_HACK_COPY_EFB_SCALED{{System::GFX, "Hacks", "EFBScaledCopy"}, true};
+ const Info<bool> GFX_HACK_EFB_EMULATE_FORMAT_CHANGES{
+     {System::GFX, "Hacks", "EFBEmulateFormatChanges"}, false};
+diff --git a/Source/Core/Core/Config/GraphicsSettings.h b/Source/Core/Core/Config/GraphicsSettings.h
+index ecb6cb5..1969fae 100644
+--- a/Source/Core/Core/Config/GraphicsSettings.h
++++ b/Source/Core/Core/Config/GraphicsSettings.h
+@@ -178,6 +178,7 @@ extern const Info<bool> GFX_HACK_IMMEDIATE_XFB;
+ extern const Info<bool> GFX_HACK_CAP_IMMEDIATE_XFB;
+ extern const Info<bool> GFX_HACK_SKIP_DUPLICATE_XFBS;
+ extern const Info<bool> GFX_HACK_EARLY_XFB_OUTPUT;
++extern const Info<int> GFX_HACK_FRAME_SKIP;
+ extern const Info<bool> GFX_HACK_COPY_EFB_SCALED;
+ extern const Info<bool> GFX_HACK_EFB_EMULATE_FORMAT_CHANGES;
+ extern const Info<bool> GFX_HACK_VERTEX_ROUNDING;
+diff --git a/Source/Core/DolphinLibretro/Audio.cpp b/Source/Core/DolphinLibretro/Audio.cpp
+index 04deefa..685623e 100644
+--- a/Source/Core/DolphinLibretro/Audio.cpp
++++ b/Source/Core/DolphinLibretro/Audio.cpp
+@@ -4,6 +4,7 @@
+ #include "Common/Thread.h"
+ #include "Core/Config/MainSettings.h"
+ #include "AudioCommon/AudioCommon.h"
++#include "VideoCommon/FrameSkip.h"
+ #include "VideoCommon/Present.h"
+ #include "DolphinLibretro/Common/Globals.h"
+ 
+@@ -86,6 +87,21 @@ void Init()
+ {
+   Reset();
+ 
++  // buffer status callback, for the async audio callback and for the frame skip
++  retro_audio_buffer_status_callback bs{};
++  bs.callback = &retroarch_audio_buffer_status_cb;
++
++  if (Libretro::environ_cb(RETRO_ENVIRONMENT_SET_AUDIO_BUFFER_STATUS_CALLBACK, &bs))
++  {
++    g_buf_support.store(true, std::memory_order_relaxed);
++    DEBUG_LOG_FMT(VIDEO, "Registered async audio buffer status callback");
++  }
++  else
++  {
++    g_buf_support.store(false, std::memory_order_relaxed);
++    DEBUG_LOG_FMT(VIDEO, "Audio buffer status callback not supported");
++  }
++
+   // don't use any callback, let dolphin push audio samples
+   if (g_use_call_back_audio == CallBackMode::PUSH_SAMPLES)
+     return;
+@@ -113,21 +129,6 @@ void Init()
+     DEBUG_LOG_FMT(VIDEO, "Async audio callback not enabled as FrameTiming not available");
+     return;
+   }
+-
+-  // buffer status callback
+-  retro_audio_buffer_status_callback bs{};
+-  bs.callback = &retroarch_audio_buffer_status_cb;
+-
+-  if (Libretro::environ_cb(RETRO_ENVIRONMENT_SET_AUDIO_BUFFER_STATUS_CALLBACK, &bs))
+-  {
+-    g_buf_support.store(true, std::memory_order_relaxed);
+-    DEBUG_LOG_FMT(VIDEO, "Registered async audio buffer status callback");
+-  }
+-  else
+-  {
+-    g_buf_support.store(false, std::memory_order_relaxed);
+-    DEBUG_LOG_FMT(VIDEO, "Audio buffer status callback not supported");
+-  }
+ }
+ 
+ inline unsigned GetSamplesForFrame(unsigned sample_rate)
+@@ -451,6 +452,7 @@ void retroarch_audio_buffer_status_cb(bool active,
+ 
+   Libretro::Audio::g_buf_occupancy.store(occupancy, std::memory_order_relaxed);
+   Libretro::Audio::g_buf_underrun.store(underrun_likely, std::memory_order_relaxed);
++  FrameSkip::SetBehind(active && underrun_likely);
+ }
+ 
+ // retroarch hooks
+diff --git a/Source/Core/DolphinLibretro/Boot.cpp b/Source/Core/DolphinLibretro/Boot.cpp
+index ef8bdf5..ebc2e3d 100644
+--- a/Source/Core/DolphinLibretro/Boot.cpp
++++ b/Source/Core/DolphinLibretro/Boot.cpp
+@@ -621,6 +621,8 @@ bool retro_load_game(const struct retro_game_info* game)
+                        Config::GetBase(Config::GFX_HACK_SKIP_EFB_COPY_TO_RAM));
+     Config::SetCurrent(Config::GFX_HACK_VI_SKIP, Config::GetBase(Config::GFX_HACK_VI_SKIP));
+   }
++  Config::SetBase(Config::GFX_HACK_FRAME_SKIP,
++                 Libretro::GetOption<int>(gfx_hacks::FRAME_SKIP, /*def=*/0));
+   Config::SetBase(Config::GFX_CPU_CULL,
+                  Libretro::GetOption<bool>(gfx_hacks::CPU_CULL, /*def=*/false));
+   Config::SetBase(Config::GFX_HACK_FAST_TEXTURE_SAMPLING,
+diff --git a/Source/Core/DolphinLibretro/Common/Options.cpp b/Source/Core/DolphinLibretro/Common/Options.cpp
+index 18bd3ad..c6f2237 100644
+--- a/Source/Core/DolphinLibretro/Common/Options.cpp
++++ b/Source/Core/DolphinLibretro/Common/Options.cpp
+@@ -1495,6 +1495,22 @@ static struct retro_core_option_v2_definition option_defs[] = {
+     },
+     "disabled"
+   },
++  {
++    Libretro::Options::gfx_hacks::FRAME_SKIP,
++    "Graphics > Hacks > Frame Skip",
++    "Frame Skip",
++    "Leave out drawing some frames, for the game to run faster. Automatic does it only while the audio is about to run out. Motion is less smooth, and effects may flicker.",
++    nullptr,
++    CATEGORY_GFX_HACKS,
++    {
++      { "0", "Disabled" },
++      { "-1", "Automatic" },
++      { "1", "Skip 1 of 2" },
++      { "2", "Skip 2 of 3" },
++      { nullptr, nullptr }
++    },
++    "0"
++  },
+   {
+     Libretro::Options::gfx_hacks::CPU_CULL,
+     "Graphics > Hacks > Cull Vertices on the CPU",
+diff --git a/Source/Core/DolphinLibretro/Common/Options.h b/Source/Core/DolphinLibretro/Common/Options.h
+index e33c6f6..eb939d3 100644
+--- a/Source/Core/DolphinLibretro/Common/Options.h
++++ b/Source/Core/DolphinLibretro/Common/Options.h
+@@ -305,6 +305,7 @@ namespace gfx_hacks {
+   constexpr const char VERTEX_ROUNDING[] = "dolphin_vertex_rounding";
+   constexpr const char VI_SKIP[] = "dolphin_vi_skip";
+   constexpr const char OVERRIDE_GAME_HACKS[] = "dolphin_override_game_hacks";
++  constexpr const char FRAME_SKIP[] = "dolphin_frame_skip";
+   constexpr const char CPU_CULL[] = "dolphin_cpu_cull";
+   constexpr const char FAST_TEXTURE_SAMPLING[] = "dolphin_fast_texture_sampling";
+ #ifdef __APPLE__
+diff --git a/Source/Core/DolphinLibretro/Main.cpp b/Source/Core/DolphinLibretro/Main.cpp
+index 3e6f675..62b256e 100644
+--- a/Source/Core/DolphinLibretro/Main.cpp
++++ b/Source/Core/DolphinLibretro/Main.cpp
+@@ -504,6 +504,9 @@ void retro_run(void)
+   if (Libretro::Options::IsUpdated(Libretro::Options::gfx_hacks::VI_SKIP))
+     Config::SetBase(Config::GFX_HACK_VI_SKIP, Libretro::Options::GetCached<bool>(Libretro::Options::gfx_hacks::VI_SKIP, false));
+ 
++  if (Libretro::Options::IsUpdated(Libretro::Options::gfx_hacks::FRAME_SKIP))
++    Config::SetBase(Config::GFX_HACK_FRAME_SKIP, Libretro::Options::GetCached<int>(Libretro::Options::gfx_hacks::FRAME_SKIP, 0));
++
+   if (Libretro::Options::IsUpdated(Libretro::Options::gfx_hacks::CPU_CULL))
+     Config::SetBase(Config::GFX_CPU_CULL, Libretro::Options::GetCached<bool>(Libretro::Options::gfx_hacks::CPU_CULL, false));
+ 
+diff --git a/Source/Core/VideoCommon/BPStructs.cpp b/Source/Core/VideoCommon/BPStructs.cpp
+index 1bcfb84..1616a43 100644
+--- a/Source/Core/VideoCommon/BPStructs.cpp
++++ b/Source/Core/VideoCommon/BPStructs.cpp
+@@ -24,6 +24,7 @@
+ #include "VideoCommon/BPMemory.h"
+ #include "VideoCommon/BoundingBox.h"
+ #include "VideoCommon/Fifo.h"
++#include "VideoCommon/FrameSkip.h"
+ #include "VideoCommon/FramebufferManager.h"
+ #include "VideoCommon/GeometryShaderManager.h"
+ #include "VideoCommon/OpcodeDecoding.h"
+@@ -257,6 +258,9 @@ static void BPWritten(PixelShaderManager& pixel_shader_manager, XFStateManager&
+ 
+     const UPE_Copy PE_copy = bpmem.triggerEFBCopy;
+ 
++    // A copy to an XFB says it of the next frame, so what this one is has to be known first.
++    const bool skipped = FrameSkip::IsSkipping();
++
+     // Since the copy X and Y coordinates/sizes are 10-bit, the game can configure a copy region up
+     // to 1024x1024. Hardware tests have found that the number of bytes written does not depend on
+     // the configured stride, instead it is based on the size registers, writing beyond the length
+@@ -323,8 +327,11 @@ static void BPWritten(PixelShaderManager& pixel_shader_manager, XFStateManager&
+         framebuffer_copy_data.half_scale = PE_copy.half_scale;
+         framebuffer_copy_data.y_scale = 1.0;
+         framebuffer_copy_data.copy_height = copy_height;
+-        auto resolved_data = g_texture_cache->ResolveFramebufferCopyData(framebuffer_copy_data);
+-        g_texture_cache->CopyRenderTargetToTexture(std::ref(resolved_data));
++        if (!skipped)
++        {
++          auto resolved_data = g_texture_cache->ResolveFramebufferCopyData(framebuffer_copy_data);
++          g_texture_cache->CopyRenderTargetToTexture(std::ref(resolved_data));
++        }
+       }
+       else
+       {
+@@ -354,9 +361,12 @@ static void BPWritten(PixelShaderManager& pixel_shader_manager, XFStateManager&
+         framebuffer_copy_data.half_scale = false;
+         framebuffer_copy_data.y_scale = yScale;
+         framebuffer_copy_data.copy_height = height;
+-        auto resolved_data = g_texture_cache->ResolveFramebufferCopyData(framebuffer_copy_data);
++        if (!skipped)
++        {
++          auto resolved_data = g_texture_cache->ResolveFramebufferCopyData(framebuffer_copy_data);
+ 
+-        g_texture_cache->CopyRenderTargetToTexture(std::ref(resolved_data));
++          g_texture_cache->CopyRenderTargetToTexture(std::ref(resolved_data));
++        }
+ 
+         auto& system = Core::System::GetInstance();
+ 
+@@ -375,6 +385,16 @@ static void BPWritten(PixelShaderManager& pixel_shader_manager, XFStateManager&
+         //       Might also clean up some issues with games doing XFB copies they don't intend to
+         //       display.
+ 
++        const bool fake_vi = system.GetFifoPlayer().IsRunningWithFakeVideoInterfaceUpdates();
++
++        // Not where the game reads back what was drawn, or what is shown is not told by the VI.
++        FrameSkip::OnXFBCopy(destAddr, destStride * height,
++                             !g_ActiveConfig.bBBoxEnable && !g_ActiveConfig.bPerfQueriesEnable &&
++                                 !fake_vi);
++
++        if (skipped)
++          return;
++
+         if (g_ActiveConfig.bImmediateXFB)
+         {
+           // below div two to convert from bytes to pixels - it expects width, not stride
+@@ -382,7 +402,7 @@ static void BPWritten(PixelShaderManager& pixel_shader_manager, XFStateManager&
+         }
+         else
+         {
+-          if (system.GetFifoPlayer().IsRunningWithFakeVideoInterfaceUpdates())
++          if (fake_vi)
+           {
+             auto& vi = system.GetVideoInterface();
+             vi.FakeVIUpdate(destAddr, srcRect.GetWidth(), destStride, height);
+@@ -392,7 +412,7 @@ static void BPWritten(PixelShaderManager& pixel_shader_manager, XFStateManager&
+     }
+ 
+     // Clear the rectangular region after copying it.
+-    if (PE_copy.clear)
++    if (PE_copy.clear && !skipped)
+     {
+       const bool color_enable = bpmem.blendmode.color_update != 0;
+       const bool alpha_enable = bpmem.blendmode.alpha_update != 0;
+diff --git a/Source/Core/VideoCommon/CMakeLists.txt b/Source/Core/VideoCommon/CMakeLists.txt
+index 659dcf6..625e807 100644
+--- a/Source/Core/VideoCommon/CMakeLists.txt
++++ b/Source/Core/VideoCommon/CMakeLists.txt
+@@ -61,6 +61,8 @@ add_library(videocommon
+   EFBInterface.h
+   Fifo.cpp
+   Fifo.h
++  FrameSkip.cpp
++  FrameSkip.h
+   FramebufferManager.cpp
+   FramebufferManager.h
+   FramebufferShaderGen.cpp
+diff --git a/Source/Core/VideoCommon/FrameSkip.cpp b/Source/Core/VideoCommon/FrameSkip.cpp
+new file mode 100644
+index 0000000..14ddd77
+--- /dev/null
++++ b/Source/Core/VideoCommon/FrameSkip.cpp
+@@ -0,0 +1,111 @@
++// Copyright 2026 Dolphin Emulator Project
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#include "VideoCommon/FrameSkip.h"
++
++#include <array>
++#include <atomic>
++
++#include "VideoCommon/VideoConfig.h"
++
++namespace FrameSkip
++{
++// The XFBs known to be of frames left out: a game has two or three
++constexpr size_t MAX_HIDDEN = 8;
++// A game slower than a frame in so many fields is not animating: its next frame may be one that
++// stays on the screen, such as a loading screen
++constexpr u32 MAX_FIELDS_PER_FRAME = 4;
++
++struct HiddenXFB
++{
++  u32 address = 0;
++  u32 size = 0;  // 0: a free place
++};
++
++struct State
++{
++  bool skipping = false;
++  int skipped = 0;  // in a row
++  u32 fields = 0;   // since the last copy to an XFB
++  u32 field_size = 0;
++  std::array<HiddenXFB, MAX_HIDDEN> hidden{};
++  size_t next_hidden = 0;
++};
++
++static State s_state;
++static std::atomic<bool> s_behind{false};
++
++void Init()
++{
++  s_state = {};
++  s_behind.store(false, std::memory_order_relaxed);
++}
++
++void OnStateLoad()
++{
++  // A frame half left out stays so: the rest of it alone would be drawn over the last one.
++  s_state.hidden = {};
++  s_state.fields = 0;
++}
++
++bool IsSkipping()
++{
++  return s_state.skipping;
++}
++
++void SetBehind(bool behind)
++{
++  s_behind.store(behind, std::memory_order_relaxed);
++}
++
++// The XFB copied to has a picture, or has not
++static void SetHidden(u32 address, u32 size, bool hidden)
++{
++  for (HiddenXFB& xfb : s_state.hidden)
++  {
++    if (xfb.size != 0 && address < xfb.address + xfb.size && xfb.address < address + size)
++      xfb.size = 0;
++  }
++  if (!hidden)
++    return;
++  s_state.hidden[s_state.next_hidden] = {address, size};
++  s_state.next_hidden = (s_state.next_hidden + 1) % MAX_HIDDEN;
++}
++
++static bool ShouldSkipNext(u32 size, bool allowed)
++{
++  const int mode = g_ActiveConfig.iFrameSkip;
++
++  if (!allowed || mode == MODE_OFF || s_state.fields > MAX_FIELDS_PER_FRAME)
++    return false;
++  // Some games draw a picture in parts, a copy for each: one could be left out without the others.
++  // A whole one can have fewer lines than are shown, with borders above and below.
++  if (s_state.field_size == 0 || size < s_state.field_size / 3 * 2)
++    return false;
++  if (mode == MODE_AUTO)
++    return s_state.skipped < 1 && s_behind.load(std::memory_order_relaxed);
++  return s_state.skipped < mode;
++}
++
++void OnXFBCopy(u32 address, u32 size, bool allowed)
++{
++  SetHidden(address, size, s_state.skipping);
++  s_state.skipped = s_state.skipping ? s_state.skipped + 1 : 0;
++  s_state.skipping = ShouldSkipNext(size, allowed);
++  s_state.fields = 0;
++}
++
++bool OnField(u32 address, u32 size)
++{
++  s_state.fields++;
++  if (size == 0)  // the game blanks the screen
++    return true;
++  s_state.field_size = size;
++  for (const HiddenXFB& xfb : s_state.hidden)
++  {
++    if (xfb.size != 0 && address >= xfb.address && address < xfb.address + xfb.size)
++      return false;
++  }
++  return true;
++}
++}  // namespace FrameSkip
+diff --git a/Source/Core/VideoCommon/FrameSkip.h b/Source/Core/VideoCommon/FrameSkip.h
+new file mode 100644
+index 0000000..70819fa
+--- /dev/null
++++ b/Source/Core/VideoCommon/FrameSkip.h
+@@ -0,0 +1,33 @@
++// Copyright 2026 Dolphin Emulator Project
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#pragma once
++
++#include "Common/CommonTypes.h"
++
++// Frames the game draws that are left out, for the emulation to keep up. A frame is what is drawn
++// from one copy to an XFB to the next. Of one left out nothing is drawn, copied or cleared: the EFB
++// and the copies stay as the last frame drawn left them, and its XFB is not shown. The video
++// thread's, but for what is marked otherwise.
++namespace FrameSkip
++{
++// What GFX_HACK_FRAME_SKIP is: so many frames after each one drawn, or one of these
++constexpr int MODE_AUTO = -1;
++constexpr int MODE_OFF = 0;
++
++void Init();
++// A state was loaded: what the XFBs have is no longer known
++void OnStateLoad();
++
++// Whether the frame being drawn is left out
++bool IsSkipping();
++// The frame ends with a copy to the XFB at address, of size bytes: says whether the next is left
++// out. allowed is false where no frame may be.
++void OnXFBCopy(u32 address, u32 size, bool allowed);
++// A field of size bytes from address is to be shown; false if it is of a frame left out.
++// size is 0 where the game blanks the screen
++bool OnField(u32 address, u32 size);
++
++// Whether the emulation is behind, for MODE_AUTO. Any thread.
++void SetBehind(bool behind);
++}  // namespace FrameSkip
+diff --git a/Source/Core/VideoCommon/Present.cpp b/Source/Core/VideoCommon/Present.cpp
+index f94c96b..eccf473 100644
+--- a/Source/Core/VideoCommon/Present.cpp
++++ b/Source/Core/VideoCommon/Present.cpp
+@@ -16,6 +16,7 @@
+ #include "Present.h"
+ #include "VideoCommon/AbstractGfx.h"
+ #include "VideoCommon/FrameDumper.h"
++#include "VideoCommon/FrameSkip.h"
+ #include "VideoCommon/FramebufferManager.h"
+ #include "VideoCommon/OnScreenUI.h"
+ #include "VideoCommon/PostProcessing.h"
+@@ -120,6 +121,7 @@ Presenter::~Presenter()
+ 
+ bool Presenter::Initialize()
+ {
++  FrameSkip::Init();
+   UpdateDrawRectangle();
+ 
+   m_immediate_swap_happened_this_field.store(false, std::memory_order_relaxed);
+@@ -176,7 +178,9 @@ bool Presenter::FetchXFB(u32 xfb_addr, u32 fb_width, u32 fb_stride, u32 fb_heigh
+ void Presenter::ViSwap(u32 xfb_addr, u32 fb_width, u32 fb_stride, u32 fb_height, u64 ticks,
+                        TimePoint presentation_time)
+ {
+-  bool is_duplicate = FetchXFB(xfb_addr, fb_width, fb_stride, fb_height, ticks);
++  // Of a frame left out there is nothing to show: the last picture is shown again.
++  bool is_duplicate = !FrameSkip::OnField(xfb_addr, fb_stride * fb_height) ||
++                      FetchXFB(xfb_addr, fb_width, fb_stride, fb_height, ticks);
+ 
+   PresentInfo present_info{
+       .present_count = m_present_count++,
+@@ -1082,6 +1086,8 @@ void Presenter::DoState(PointerWrap& p)
+   // If we're loading and there is a last XFB, re-display it.
+   if (p.IsReadMode() && m_last_xfb_stride != 0)
+   {
++    FrameSkip::OnStateLoad();
++
+     // This technically counts as the end of the frame
+     GetVideoEvents().after_frame_event.Trigger(Core::System::GetInstance());
+ 
+diff --git a/Source/Core/VideoCommon/VertexLoaderManager.cpp b/Source/Core/VideoCommon/VertexLoaderManager.cpp
+index 809b69a..19ae4dc 100644
+--- a/Source/Core/VideoCommon/VertexLoaderManager.cpp
++++ b/Source/Core/VideoCommon/VertexLoaderManager.cpp
+@@ -25,6 +25,7 @@
+ #include "VideoCommon/BPMemory.h"
+ #include "VideoCommon/CPMemory.h"
+ #include "VideoCommon/DataReader.h"
++#include "VideoCommon/FrameSkip.h"
+ #include "VideoCommon/NativeVertexFormat.h"
+ #include "VideoCommon/Statistics.h"
+ #include "VideoCommon/VertexLoaderBase.h"
+@@ -411,6 +412,10 @@ int RunVertices(int vtx_attr_group, OpcodeDecoder::Primitive primitive, int coun
+     // Doing early return for the opposite case would be cleaner
+     // but triggers a false unreachable code warning in MSVC debug builds.
+ 
++    // What a frame's draws leave for later ones, the slope zfreeze refers to, is for its own.
++    if (FrameSkip::IsSkipping())
++      return size;
++
+     if (g_needs_cp_xf_consistency_check) [[unlikely]]
+     {
+       CheckCPConfiguration(vtx_attr_group);
+diff --git a/Source/Core/VideoCommon/VideoConfig.cpp b/Source/Core/VideoCommon/VideoConfig.cpp
+index 60d95d0..b73e55f 100644
+--- a/Source/Core/VideoCommon/VideoConfig.cpp
++++ b/Source/Core/VideoCommon/VideoConfig.cpp
+@@ -186,6 +186,7 @@ void VideoConfig::Refresh()
+   bDeferEFBCopies = Config::Get(Config::GFX_HACK_DEFER_EFB_COPIES);
+   bImmediateXFB = Config::Get(Config::GFX_HACK_IMMEDIATE_XFB);
+   bVISkip = Config::Get(Config::GFX_HACK_VI_SKIP);
++  iFrameSkip = Config::Get(Config::GFX_HACK_FRAME_SKIP);
+   bSkipPresentingDuplicateXFBs = bVISkip || Config::Get(Config::GFX_HACK_SKIP_DUPLICATE_XFBS);
+   bCopyEFBScaled = Config::Get(Config::GFX_HACK_COPY_EFB_SCALED);
+   bEFBEmulateFormatChanges = Config::Get(Config::GFX_HACK_EFB_EMULATE_FORMAT_CHANGES);
+diff --git a/Source/Core/VideoCommon/VideoConfig.h b/Source/Core/VideoCommon/VideoConfig.h
+index 2822579..f395f92 100644
+--- a/Source/Core/VideoCommon/VideoConfig.h
++++ b/Source/Core/VideoCommon/VideoConfig.h
+@@ -300,6 +300,7 @@ struct VideoConfig final
+   bool bDeferEFBCopies = false;
+   bool bImmediateXFB = false;
+   bool bSkipPresentingDuplicateXFBs = false;
++  int iFrameSkip = 0;  // FrameSkip.h
+   bool bCopyEFBScaled = false;
+   int iSafeTextureCache_ColorSamples = 0;
+   float fAspectRatioHackW = 1;  // Initial value needed for the first frame

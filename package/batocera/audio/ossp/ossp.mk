@@ -7,6 +7,7 @@
 OSSP_VERSION = v1.3.3
 OSSP_SITE = $(call github,OpenMandrivaSoftware,ossp,$(OSSP_VERSION))
 OSSP_LICENSE = GPL-2.0
+OSSP_LICENSE_FILES = LICENSE
 OSSP_DEPENDENCIES = libfuse3
 
 OSSP_CONF_OPTS += -Ddaemon=ON

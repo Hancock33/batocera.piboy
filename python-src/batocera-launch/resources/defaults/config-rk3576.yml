@@ -1,3 +1,6 @@
+3ds:
+  emulator: libretro
+  core:     peel3ds
 flash:
   emulator: lightspark
   core:     lightspark
@@ -13,9 +16,6 @@ gamecube:
 nds:
   emulator: dsperate
   core:     dsperate
-ps2:
-  emulator: libretro
-  core:     play
 psp:
   options:
     gfxbackend: VULKAN

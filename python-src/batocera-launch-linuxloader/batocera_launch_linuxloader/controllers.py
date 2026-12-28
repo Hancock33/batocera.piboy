@@ -61,7 +61,7 @@ class ControllersMixin(Emulator):
         if input_mode == 2:
             self._setup_joysticks_evdev(conf, short_rom_name)
 
-        # map service and test buttons for tests mode
+        # map service and test buttons for test mode
         if self.config.get_bool('linuxloader_test') and input_mode == 2:
             self._setup_test_mode_evdev(conf)
 
@@ -85,7 +85,7 @@ class ControllersMixin(Emulator):
                 conf.set('PLAYER_1_BUTTON_SERVICE', f'{pad.device_path}:{input_value}:MAX')
 
     def _setup_joysticks_evdev(self, conf: Configuration, short_rom_name: str, /) -> None:
-        # button that are common to all players
+        # buttons that are common to all players
         no_player_button = {
             'TEST_BUTTON': True,
             'ANALOGUE_1': True,
@@ -102,7 +102,7 @@ class ControllersMixin(Emulator):
         nplayer = 1
         continue_players = True
         for pad in self.controllers:
-            # Handle two players / controllers only, don't do if already configured for guns
+            # Handle two players / controllers only, don't do it if already configured for guns
             if nplayer <= 2 and continue_players and not (self.config.use_guns and len(self.guns) >= nplayer):
                 relax_values = pad.get_mapping_axis_relaxed_values()
 
@@ -129,7 +129,7 @@ class ControllersMixin(Emulator):
                     )
                     _logger.debug('linuxloader pad mapping for player %s', nplayer)
 
-                # some games must be configured for player 1 only (cause it uses some buttons of the player 2), so stop after player 1
+                # some games must be configured for player 1 only (because it uses some buttons of the player 2), so stop after player 1
                 if nplayer == 1:
                     for input_name in linuxloader_ctrl:
                         if linuxloader_ctrl[input_name].endswith('_ON_PLAYER_2'):
@@ -430,7 +430,7 @@ class ControllersMixin(Emulator):
             linuxloader_ctrl_gun['pagedown'] = 'SHAKE'
         ###
 
-        # remap buttons if for non real wheel
+        # remap buttons for a non-real wheel
         if device_type == 'wheel' and not is_real_wheel:
             x = None
             y = None
@@ -467,7 +467,7 @@ class ControllersMixin(Emulator):
             linuxloader_ctrl_wheel['pagedown'] = linuxloader_ctrl_wheel['r2']
             del linuxloader_ctrl_wheel['r2']
 
-        # some pads have not analog axis, on some games, prefer the dpad
+        # some pads have no analog axis, on some games, prefer the dpad
         if not short_rom_name.startswith('vf5') and not short_rom_name.startswith('vt'):  # all but vf5 and vt3
             # pads without joystick1left, but with a hat
             if (
@@ -535,7 +535,7 @@ class ControllersMixin(Emulator):
             'middle': 'BUTTON_START',
             '1': 'COIN',
             'right': 'BUTTON_3',  # action = BUTTON_3
-            '2': 'BUTTON_2',  # optional reload in most case = BUTTON_2
+            '2': 'BUTTON_2',  # optional reload in most cases = BUTTON_2
             '3': 'BUTTON_4',
             '4': 'BUTTON_5',
             '5': 'BUTTON_UP',
@@ -563,7 +563,7 @@ class ControllersMixin(Emulator):
             del mappings_actions['3']
 
         if short_rom_name == 'letsgojusp':
-            # if there is only one gun, let the player1 able to press BUTTON_4 of player 2 (required)
+            # if there is only one gun, allow player1 to press BUTTON_4 of player 2 (required)
             if len(self.guns) == 1:
                 mappings_actions['7'] = 'BUTTON_4'
                 del mappings_actions['3']

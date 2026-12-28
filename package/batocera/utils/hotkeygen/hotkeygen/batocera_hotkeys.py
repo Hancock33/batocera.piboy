@@ -72,9 +72,9 @@ def _handle_event(
                 print(f'{device.path:<20} {code_name:<16} {device.name:<40} {config_name}', file=sys.stderr)
 
             if device.path not in pressures:
-                device_pressures = pressures[device.path] = {'name': device.name, 'config': config_name, 'keys': {}}
-            else:
-                device_pressures = pressures[device.path]
+                pressures[device.path] = {'name': device.name, 'config': config_name, 'keys': {}}
+
+            device_pressures = pressures[device.path]
 
             if code_name not in device_pressures['keys']:
                 key_info = device_pressures['keys'][code_name] = {'count': 0}
@@ -103,7 +103,7 @@ def _do_output(pressures: _Pressures, ncount: int, evformat: bool, /) -> None:
                     key_str = _udev_to_ev_code(key)
 
                 if sys.stdout.isatty():
-                    print(f'{evt:<20} {key_str:<16} {pressure["name"]:<40} {pressure["config"]}')
+                    print(f'{evt!s:<20} {key_str:<16} {pressure["name"]:<40} {pressure["config"]}')
                 else:
                     print(
                         f'<key event="{evt}" key="{key_str}" config="{pressure["config"]}" count="{key_info["count"]}" />'
@@ -208,14 +208,14 @@ async def _do_detect(
 
 
 def _get_config_fancy_name(file: str, /) -> str:
-    # remove the vip/pid, extension and replace _ by spaces
+    # remove the vid/pid, extension and replace _ by spaces
     x = re.sub(r'-[^-]*-[^-]*\.mapping', '', file.replace('_', ' '))
     # replace multiple spaces by single ones
     x = re.sub('[ ]+', ' ', x)
     return x.strip()
 
 
-# to avoid listing all systems hotkeys (like almost nobody want to see the steamdeck hotkeys)
+# to avoid listing all systems hotkeys (as almost nobody wants to see the steamdeck hotkeys)
 # filter list to existing devices
 async def _do_list(client: HotkeygenClient, /) -> None:
     if not sys.stdout.isatty():

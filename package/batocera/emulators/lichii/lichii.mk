@@ -3,10 +3,9 @@
 # lichii
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-LICHII_VERSION = build-731
-LICHII_SITE = https://github.com/zortos293/Lichii.git
-LICHII_SITE_METHOD = git
+# Version: Commits on Dec 25, 2026
+LICHII_VERSION = build-817
+LICHII_SITE = $(call github,zortos293,Lichii,$(LICHII_VERSION))
 LICHII_LICENSE = GPL-3.0+
 LICHII_LICENSE_FILES = LICENSE.txt
 LICHII_DEPENDENCIES += boost cubeb enet ffmpeg fmt json-for-modern-cpp

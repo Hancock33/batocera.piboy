@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 16 May 2025 21:12:06 +1000
+Subject: [PATCH] cmake: disable the Opus ARM assembly
+
+Set OPUS_ARM_ASM to 0 so the bundled Opus is built from C code only.
+---
+ 3rdparty/AudioCodecs/libopus/CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/3rdparty/AudioCodecs/libopus/CMakeLists.txt b/3rdparty/AudioCodecs/libopus/CMakeLists.txt
 index 2bc5c9513e..121ccf0e16 100644
 --- a/3rdparty/AudioCodecs/libopus/CMakeLists.txt

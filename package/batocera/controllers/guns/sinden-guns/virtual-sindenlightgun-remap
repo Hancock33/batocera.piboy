@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# kill any existing virtul-sindenlightgun
+# kill any existing virtual-sindenlightgun
 ls /var/run/virtual-sindenlightgun-devices*.pid 2>/dev/null |
     while read VWMB
     do
@@ -9,7 +9,7 @@ ls /var/run/virtual-sindenlightgun-devices*.pid 2>/dev/null |
 	kill -15 "${PID}"
     done
 
-# remove exiting flags
+# remove existing flags
 rm -rf /var/run/virtual-sindenlightgun-devices* || exit 1
 
 # kill the software

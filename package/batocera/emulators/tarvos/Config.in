@@ -1,0 +1,20 @@
+config BR2_PACKAGE_TARVOS
+	bool "tarvos"
+	depends on BR2_PACKAGE_HAS_LIBEGL
+	depends on BR2_PACKAGE_HAS_LIBGLES
+	select BR2_PACKAGE_GLM
+	select BR2_PACKAGE_LIBPNG
+	select BR2_PACKAGE_OPENAL
+	select BR2_PACKAGE_SDL3
+	select BR2_PACKAGE_SHADERC
+	select BR2_PACKAGE_VULKAN_HEADERS
+	select BR2_PACKAGE_VULKAN_LOADER
+	select BR2_PACKAGE_XLIB_LIBXRANDR if BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_ZLIB
+
+	help
+	  Tarvos is a Sega Saturn emulator, known for its
+	  hardware-accelerated renderers and its speed on modest
+	  hardware. It is a fork of YabaSanshiro.
+
+	  https://github.com/Hancock33/tarvos

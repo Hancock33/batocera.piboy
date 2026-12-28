@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Thu, 27 Oct 2022 10:27:59 -0400
+Subject: [PATCH] options: start in full screen by default
+
+Set default_fullscreen_mode to 1.
+---
+ src/include/options.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/include/options.h b/src/include/options.h
 index 9bf69ae..30901b0 100644
 --- a/src/include/options.h

@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 21:11:04 +0000
+Subject: [PATCH] gr: apply the vertical sync setting at start-up
+
+The first call is too early, as it needs an OpenGL context.
+---
+ similar/arch/ogl/gr.cpp |    2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/similar/arch/ogl/gr.cpp b/similar/arch/ogl/gr.cpp
+index cca2662..17067a5 100644
+--- a/similar/arch/ogl/gr.cpp
++++ b/similar/arch/ogl/gr.cpp
+@@ -862,6 +862,8 @@ int gr_init()
+ 	g_pRebirthSDLMainWindow = SDLWindow;
+ 	if (!SDL_GL_CreateContext(SDLWindow))
+ 		Error("Failed to create SDL GL context: %s", SDL_GetError());
++	// The call in gr_set_attributes came too early, as this needs a context
++	SDL_GL_SetSwapInterval(CGameCfg.VSync ? 1 : 0);
+ 	if (const auto window_icon = SDL_LoadBMP(DXX_SDL_WINDOW_ICON_BITMAP))
+ 		SDL_SetWindowIcon(SDLWindow, window_icon);
+ #endif

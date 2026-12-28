@@ -10,3 +10,6 @@ gaelco:
 nds:
   emulator: dsperate
   core:     dsperate
+ps2:
+  emulator: armsx2
+  core:     armsx2

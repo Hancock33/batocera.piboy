@@ -2,49 +2,37 @@ default:
   options:
     hud_support: true
 
-3ds:
-  emulator: azahar
-  core:     azahar
 flash:
   emulator: lightspark
   core:     lightspark
 fmtowns:
   emulator: libretro
   core:     mame
-gamecube:
-  emulator: dolphin
-  core:     dolphin
-model1:
-  emulator: keisho
-  core:     keisho
-model2:
-  emulator: keisho
-  core:     keisho
-model3:
-  emulator: keisho
-  core:     keisho
 nds:
   emulator: dsperate
   core:     dsperate
+ps2:
+  emulator: libretro
+  core:     armsx2
 quake3:
   emulator: vkquake3
   core:     vkquake3
   options:
     videomode: max-1920x1080
-    decorations: none
     hud_support: none
 saturn:
   emulator: ymir
   core:     ymir
   options:
-    decorations: none
     hud_support: none
 scummvm:
   emulator: scummvm
   core:     scummvm
   options:
-    decorations: none
     hud_support: none
+traider:
+  emulator: openlara
+  core:     openlara
 wii:
   emulator: dolphin
   core:     dolphin

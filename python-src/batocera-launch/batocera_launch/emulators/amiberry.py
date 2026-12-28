@@ -50,6 +50,9 @@ _WHDBOOT_DOWNLOAD_TIMEOUT: Final = 60  # seconds
 # deliberately not per-system (self.saves_dir / self.bios_dir)
 _LOG_FILE: Final = LOGS / 'amiberry.log'
 
+# floppy images amiberry opens by itself, alone or at the root of a .zip
+_DISK_EXTENSIONS: Final = {'adf', 'adz', 'dms', 'ipf', 'scp'}
+
 # default cpu model for each system
 _MODEL_CPU: Final = {
     'A500': '68000',
@@ -60,7 +63,7 @@ _MODEL_CPU: Final = {
     'CDTV': '68000',
 }
 
-# accelerator cards presets hints : (cpu, cpu multiplier, zorro III fast ram in MB)
+# accelerator card preset hints: (cpu, cpu multiplier, zorro III fast ram in MB)
 _ACCELERATORS: Final[dict[str, tuple[str, int, int]]] = {
     'tf330': ('68030', 14, 128),
 }
@@ -134,22 +137,23 @@ def _get_rom_type(filepath: Path, /) -> str:
         return 'HDF'
     if extension == 'uae':
         return 'UAE'
-    if extension in ('iso', 'cue', 'chd'):
+    if extension in ('iso', 'cue', 'chd', 'bin'):
         return 'CD'
-    if extension in ('adf', 'ipf'):
+    # amiberry wraps a bare amiga program in a bootable floppy
+    if extension in _DISK_EXTENSIONS or extension == 'exe':
         return 'DISK'
     if extension == 'zip':
         # can be either whdl or adf
         with zipfile.ZipFile(filepath) as zip_file:
             for zip_filename in zip_file.namelist():
                 if zip_filename.find('/') == -1:  # at the root
-                    inner_extension = Path(zip_filename).suffix[1:]
+                    inner_extension = Path(zip_filename).suffix[1:].lower()
                     if inner_extension == 'info':
                         return 'WHDL'
                     if inner_extension == 'lha':
                         _logger.warning("Amiberry doesn't support .lha inside a .zip")
                         return 'UNKNOWN'
-                    if inner_extension in ('adf', 'ipf'):
+                    if inner_extension in _DISK_EXTENSIONS:
                         return 'DISK'
         # no info or adf file found
         return 'UNKNOWN'
@@ -166,7 +170,7 @@ def _floppies_from_rom(rom: Path, /) -> list[Path]:
     if rom.stem[-1:].isdigit():
         fileprefix = rom.stem[:-1]
 
-        # special case for 0 while numerotation can start at 1
+        # special case for 0 as numbering can start at 1
         zero_file = rom.with_name(f'{fileprefix}0{rom.suffix}')
         if zero_file.is_file():
             floppies.append(zero_file)
@@ -452,7 +456,7 @@ class Amiberry(Emulator):
         is_player2 = False
         for pad in self.controllers:
             replacements = {f'_player{pad.player_number}_': '_'}
-            # amiberry remove / included in pads names like "USB Downlo01.80 PS3/USB Corded Gamepad"
+            # amiberry removes / included in pads names like "USB Downlo01.80 PS3/USB Corded Gamepad"
             padfilename = pad.real_name.replace('/', '')
             player_input_filename = self.retroarch_inputs_dir / f'{padfilename}.cfg'
             with retroarch_custom.open() as infile, player_input_filename.open('w') as outfile:
@@ -471,7 +475,7 @@ class Amiberry(Emulator):
                 if rom_type == 'CD':
                     args.append('-s')
                     args.append('joyport1mode=cd32joy')
-            if pad.player_number == 2:  # 0 = mouse for the player 2
+            if pad.player_number == 2:  # 0 = mouse for player 2
                 is_player2 = True
                 args.append('-s')
                 args.append('joyport0=joy1')
@@ -525,7 +529,7 @@ class Amiberry(Emulator):
             args.append('-s')
             args.append(f'gfx_resolution={amiberry_resolution}')
 
-        # accelerator hint in rom filename like [TF330] change cpu,frequency && z3 memory
+        # accelerator hint in rom filename like [TF330] changes cpu,frequency && z3 memory
         default_cpu, default_multiplier, default_z3_fastram = '', 0, 0
         for accelerator, specs in _ACCELERATORS.items():
             if accelerator in self.rom.stem.lower():
@@ -541,13 +545,13 @@ class Amiberry(Emulator):
         cpu = amiberry_cpu or _MODEL_CPU.get(self.config.core, '')
         wants_z3 = amiberry_z3_fastram > 0
 
-        # Zorro III fast ram need a 32bit cpu >= 68020
+        # Zorro III fast ram needs a 32bit cpu >= 68020
         if wants_z3 and cpu in ('', '68000', '68010'):
             raise BatoceraException(
                 f'Zorro III fast ram needs a 68020 or better, {cpu or self.config.core} only addresses 24 bits: set amiberry_cpu'
             )
 
-        # cpu override different than default cpu machine model
+        # cpu override different from the machine's default cpu model
         if amiberry_cpu:
             args.append('-s')
             args.append(f'cpu_model={amiberry_cpu}')
@@ -556,7 +560,7 @@ class Amiberry(Emulator):
             args.append('-s')
             args.append(f'cpu_24bit_addressing={"true" if cpu in ("68000", "68010") else "false"}')
 
-        # cpu frenquency multiplier
+        # cpu frequency multiplier
         if amiberry_cpu_multiplier := self.config.get_int('amiberry_cpu_multiplier', default_multiplier):
             args.append('-s')
             args.append(f'cpu_multiplier={amiberry_cpu_multiplier}')
@@ -570,11 +574,13 @@ class Amiberry(Emulator):
                 args.append('cpu_cycle_exact=false')
                 args.append('-s')
                 args.append('blitter_cycle_exact=false')
-            case _:  # on
+            case 'on':
                 args.append('-s')
                 args.append('cpu_cycle_exact=true')
                 args.append('-s')
                 args.append('blitter_cycle_exact=true')
+            case _:  # auto: keep the preset's value
+                pass
 
         # default fastram to 8MB
         args.append('-s')
@@ -585,7 +591,7 @@ class Amiberry(Emulator):
             args.append('-s')
             args.append(f'z3mem_size={amiberry_z3_fastram}')
 
-        # disable cdrom seek && transfert delays
+        # disable cdrom seek && transfer delays
         if self.config.get_bool('amiberry_cd_turbo'):
             args.append('-s')
             args.append('cd_speed=0')

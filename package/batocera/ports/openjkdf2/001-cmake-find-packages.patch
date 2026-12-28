@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 31 Mar 2025 20:07:08 +1000
+Subject: [PATCH] cmake: find PhysFS with pkg-config
+
+Use the system library.
+---
+ CMakeLists.txt |    6 ++++++
+ 1 file changed, 6 insertions(+)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 74471362..17c91178 100644
 --- a/CMakeLists.txt

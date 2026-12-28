@@ -4,11 +4,11 @@
 #
 ################################################################################
 # Version: Commits on Oct 29, 2026
-BATOCERA_SYSTEM_SOURCE =
 BATOCERA_SYSTEM_ID_VERSION = $(shell date "+%y.%m")
 
 BATOCERA_SYSTEM_RELEASE_TYPE = -dev
 BATOCERA_SYSTEM_VERSION = $(BATOCERA_SYSTEM_ID_VERSION)$(BATOCERA_SYSTEM_RELEASE_TYPE)
+BATOCERA_SYSTEM_SOURCE =
 BATOCERA_SYSTEM_LICENSE = LGPL-3.0+
 BATOCERA_SYSTEM_DATE_TIME = $(shell date "+%d/%m/%Y %H:%M")
 BATOCERA_SYSTEM_DATE = $(shell date "+%d/%m/%y")
@@ -62,5 +62,12 @@ define BATOCERA_SYSTEM_PYBOY_INSTALL
 	$(INSTALL) -D -m 0644 $(BATOCERA_SYSTEM_PKGDIR)/batocera-boot.piboy $(BINARIES_DIR)/batocera-boot.conf
 endef
 BATOCERA_SYSTEM_POST_INSTALL_IMAGES_HOOKS += BATOCERA_SYSTEM_PYBOY_INSTALL
+
+# performance governor on charge, balanced on battery
+define BATOCERA_SYSTEM_PIBOY_POWER_MODE
+	printf '\n## Power mode on charge and on battery\n%s\n%s\n' global.powermode=highperformance global.batterymode=balanced \
+		>> $(TARGET_DIR)/usr/share/batocera/datainit/system/batocera.conf
+endef
+BATOCERA_SYSTEM_POST_INSTALL_TARGET_HOOKS += BATOCERA_SYSTEM_PIBOY_POWER_MODE
 endif
 $(eval $(generic-package))

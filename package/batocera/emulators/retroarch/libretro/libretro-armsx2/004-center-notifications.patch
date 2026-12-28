@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 13 Oct 2026 07:31:38 +0100
+Subject: [PATCH] ImGuiFullscreen: centre the notifications
+
+Show the messages in the middle of the screen instead of at the side.
+---
+ pcsx2/ImGui/ImGuiFullscreen.cpp |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pcsx2/ImGui/ImGuiFullscreen.cpp b/pcsx2/ImGui/ImGuiFullscreen.cpp
+--- a/pcsx2/ImGui/ImGuiFullscreen.cpp
++++ b/pcsx2/ImGui/ImGuiFullscreen.cpp
+@@ -3188,6 +3188,10 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
+ 	const u32 toast_title_color = IM_COL32(0xff, 0xff, 0xff, 255);
+ 	const u32 toast_text_color = IM_COL32(0xff, 0xff, 0xff, 255);
+ 
++	// Get the screen width and height
++	const ImGuiIO& io = ImGui::GetIO();
++	const float screen_width = io.DisplaySize.x;
++
+ 	for (u32 index = 0; index < static_cast<u32>(s_notifications.size());)
+ 	{
+ 		Notification& notif = s_notifications[index];
+@@ -3224,7 +3228,10 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
+ 			min_width);
+ 		const float box_height =
+ 			std::max((vertical_padding * 2.0f) + ImCeil(title_size.y) + vertical_spacing + ImCeil(text_size.y), min_height);
+-
++		
++		// Centre the notification horizontally
++		position.x = (screen_width - box_width) / 2.0f;
++		
+ 		u8 opacity;
+ 		if (time_passed < NOTIFICATION_FADE_IN_TIME)
+ 			opacity = static_cast<u8>((time_passed / NOTIFICATION_FADE_IN_TIME) * 255.0f);

@@ -1,16 +1,31 @@
 #!/bin/sh
 DAEMON=/usr/bin/piboy-dmgcontrol.py
 PIDFILE=/var/run/piboy-dmgcontrol.pid
+LOGFILE=/userdata/system/logs/piboy.log
 enabled="$(batocera-settings-get -f /boot/batocera-boot.conf key piboy.enabled)"
 enabledxrs="$(batocera-settings-get -f /boot/batocera-boot.conf key piboyxrs.enabled)"
 
 start_daemon() {
-	start-stop-daemon -S -q -b -m -p "$PIDFILE" --startas /usr/bin/python -- "$DAEMON"
+	# keep the previous boot's log: it holds the reason for the last shutdown
+	mkdir -p "${LOGFILE%/*}"
+	[ -f "$LOGFILE" ] && mv -f "$LOGFILE" "$LOGFILE.old"
+	# exec keeps the pidfile pointing at python itself
+	start-stop-daemon -S -q -b -m -p "$PIDFILE" --startas /bin/sh -- \
+		-c "exec /usr/bin/python \"$DAEMON\" >>\"$LOGFILE\" 2>&1"
 }
 
 case "$1" in
 	start)
-		echo always > /sys/kernel/mm/transparent_hugepage/enabled
+		# 1-2 GB boards: only on request, "always" costs too much memory there
+		mem_kb=$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)
+		if [ "${mem_kb}" -lt 2621440 ]; then
+			echo madvise > /sys/kernel/mm/transparent_hugepage/enabled
+		else
+			echo always > /sys/kernel/mm/transparent_hugepage/enabled
+			# 64K blocks take a single TLB entry on the Cortex-A72
+			mthp=/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled
+			[ -e "$mthp" ] && echo always > "$mthp"
+		fi
 		echo advise > /sys/kernel/mm/transparent_hugepage/shmem_enabled
 		echo 0 > /proc/sys/vm/compaction_proactiveness
 		echo 0 > /sys/kernel/mm/transparent_hugepage/khugepaged/defrag
@@ -22,7 +37,7 @@ case "$1" in
 			start_daemon
 		elif [ "$enabledxrs" = "1" ];then
 			echo "Starting PiBoy XRS"
-			modprobe xpi_gamecon_xrs
+			modprobe xpi_gamecon xrs=1
 			start_daemon
 			touch /tmp/piboy_xrs
 		fi
@@ -33,6 +48,10 @@ case "$1" in
 			# disable LCD display if HDMI is connected
 			if grep -q -E '^connected' /sys/class/drm/card?-HDMI-A-*/status; then
 				echo 0 >/sys/kernel/xpi_gamecon/flags
+				# KMS keeps the LCD connected, so drop it as an output too
+				for status in /sys/class/drm/card?-DPI-*/status; do
+					[ -e "$status" ] && echo off > "$status"
+				done
 			fi > /dev/null 2>&1
 		fi
 		;;
@@ -52,7 +71,6 @@ case "$1" in
 			if runlevel | grep -q '0$'; then
 				echo "0" > /sys/kernel/xpi_gamecon/flags
 				rmmod xpi_gamecon
-				rmmod xpi_gamecon_xrs
 			fi
 		fi
 		;;

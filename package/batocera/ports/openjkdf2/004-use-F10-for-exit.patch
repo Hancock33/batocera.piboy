@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 5 Apr 2025 13:55:33 +1000
+Subject: [PATCH] Window: quit with F10
+
+Save the settings and exit cleanly.
+---
+ src/Win95/Window.c |   15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
 diff --git a/src/Win95/Window.c b/src/Win95/Window.c
 index 0fa10530..ecc2ef54 100644
 --- a/src/Win95/Window.c

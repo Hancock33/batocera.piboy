@@ -128,7 +128,8 @@ disc_prepare() {
   DISC_VER=$(sfo_get "$sfo" APP_VER)
   [[ "$DISC_TID" =~ ^[A-Z]{4}[0-9]{5}$ ]] || { DISC_TID="" DISC_VER=""; return; }
 
-  locks="$HDD0/game/$locks"
+  # RPCS3 names this folder with a full-width dollar sign (U+FF04), it is not a shell variable
+  locks="$HDD0/game/＄locks"
   [ -e "$locks/${DISC_TID}_v$DISC_VER" ] || [ -e "$HDD0/game/.locks/$DISC_TID" ] && return
   shopt -s nullglob
   for p in "$DISC_DIR"/PS3_GAME/INSDIR/*.PKG "$DISC_DIR"/PS3_GAME/PKGDIR/PKG*/INSTALL.PKG "$DISC_DIR"/PS3_EXTRA/D*/DATA000.PKG; do

@@ -1,9 +1,9 @@
 diff --git a/src/platform.c b/src/platform.c
-index 83c4b73..fbb74f0 100644
+index fab3057..81c7b94 100644
 --- a/src/platform.c
 +++ b/src/platform.c
-@@ -167,6 +167,7 @@ AUDIO_RENDERER_CALLBACKS* platform_get_audio(enum platform system, char* audio_d
-   switch (system) {
+@@ -186,6 +186,7 @@ AUDIO_RENDERER_CALLBACKS* platform_get_audio(enum platform system, char* audio_d
+       return NULL;
    #ifdef HAVE_SDL
    case SDL:
 +  case RK:

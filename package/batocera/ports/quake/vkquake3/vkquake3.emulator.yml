@@ -15,12 +15,6 @@ shared_features:
 features:
   - padtokeyboard
 custom_features:
-  vkquake3_api:
-    prompt: GRAPHICS API
-    description: Choose which graphics API library to use.
-    choices:
-      OpenGL: opengl2
-      Vulkan: vulkan
   ioquake3_mem:
     group: ADVANCED OPTIONS
     prompt: GRAPHICS MEMORY

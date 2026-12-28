@@ -1,5 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 8 Jun 2026 22:52:06 +1000
+Subject: [PATCH] main_window: add a shortcut to exit
+
+Quit the emulator from the keyboard without waiting for the guest
+threads, which can hang.
+---
+ vita3k/gui-qt/src/main_window.cpp |   19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
-index 3e2167217..116b01d95 100644
+index e392980..084d008 100644
 --- a/vita3k/gui-qt/src/main_window.cpp
 +++ b/vita3k/gui-qt/src/main_window.cpp
 @@ -110,6 +110,8 @@
@@ -20,7 +31,7 @@ index 3e2167217..116b01d95 100644
      connect(m_ui->welcome_dialog_action, &QAction::triggered, this, [this]() {
          auto *welcome = new WelcomeDialog(emuenv, true, this);
          welcome->open();
-@@ -1321,6 +1325,21 @@ void MainWindow::showEvent(QShowEvent *event) {
+@@ -1326,6 +1330,21 @@ void MainWindow::showEvent(QShowEvent *event) {
  }
  
  bool MainWindow::eventFilter(QObject *watched, QEvent *event) {

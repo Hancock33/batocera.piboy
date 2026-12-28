@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Tue, 26 Oct 2021 09:36:28 -0400
+Subject: [PATCH] Makefile: add the Raspberry Pi targets
+
+Set the compiler options for each Raspberry Pi model.
+---
+ Makefile |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
 diff --git a/Makefile b/Makefile
 index 6b4eb85..8a5db4d 100644
 --- a/Makefile

@@ -3,8 +3,8 @@
 # libretro-vitaquake2
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-LIBRETRO_VITAQUAKE2_VERSION = 058bbf257d0e517426ba445dd2d47b3a90a5c977
+# Version: Commits on Dec 27, 2026
+LIBRETRO_VITAQUAKE2_VERSION = 494ae5198897bfbc1ca609891bd0c17ae74665c6
 LIBRETRO_VITAQUAKE2_SITE = $(call github,libretro,vitaquake2,$(LIBRETRO_VITAQUAKE2_VERSION))
 LIBRETRO_VITAQUAKE2_LICENSE = GPL-2.0
 LIBRETRO_VITAQUAKE2_EMULATOR_INFO = vitaquake2.libretro.core.yml
@@ -14,14 +14,18 @@ LIBRETRO_VITAQUAKE2_DEPENDENCIES += libglvnd
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2711),y)
+LIBRETRO_VITAQUAKE2_DEPENDENCIES += libgles
 LIBRETRO_VITAQUAKE2_PLATFORM = rpi4_64
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2712),y)
+LIBRETRO_VITAQUAKE2_DEPENDENCIES += libgles
 LIBRETRO_VITAQUAKE2_PLATFORM = rpi5_64
 else ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2837),y)
+LIBRETRO_VITAQUAKE2_DEPENDENCIES += libgles
 LIBRETRO_VITAQUAKE2_PLATFORM = rpi3_64
 else ifeq ($(BR2_arm)$(BR2_aarch64)$(BR2_riscv),y)
 LIBRETRO_VITAQUAKE2_DEPENDENCIES += libgles
 LIBRETRO_VITAQUAKE2_CONF_OPTS += GLES=1
+LIBRETRO_VITAQUAKE2_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 else
 LIBRETRO_VITAQUAKE2_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
@@ -33,20 +37,12 @@ endif
 
 define LIBRETRO_VITAQUAKE2_BUILD_CMDS
 	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/Makefile
-	# build the mission cores
-	$(foreach game,xatrix rogue zaero, \
-		$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D) clean && \
-		$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D) \
-			-f Makefile basegame=$(game) platform="$(LIBRETRO_VITAQUAKE2_PLATFORM)" $(LIBRETRO_VITAQUAKE2_CONF_OPTS);
-	)
-	# now build the main core
-	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D) clean && \
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D) \
 		-f Makefile platform="$(LIBRETRO_VITAQUAKE2_PLATFORM)" $(LIBRETRO_VITAQUAKE2_CONF_OPTS)
 endef
 
 define LIBRETRO_VITAQUAKE2_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -t $(TARGET_DIR)/usr/lib/libretro $(@D)/vitaquake2*.so
+	$(INSTALL) -D -t $(TARGET_DIR)/usr/lib/libretro $(@D)/vitaquake2_libretro.so
 endef
 
 $(eval $(generic-package))

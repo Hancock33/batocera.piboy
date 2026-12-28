@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Mon, 3 Apr 2023 07:54:51 -0400
+Subject: [PATCH] wayland: do not draw the splash screen
+
+Skip the RetroArch logo shown while the window opens.
+---
+ gfx/common/wayland_common.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/gfx/common/wayland_common.c b/gfx/common/wayland_common.c
+index 632db0d..0347e69 100644
+--- a/gfx/common/wayland_common.c
++++ b/gfx/common/wayland_common.c
+@@ -1477,6 +1477,7 @@ bool gfx_ctx_wl_init_common(
+    /* Bind SHM based wl_buffer to wl_surface until the vulkan surface is ready.
+     * This shows the window which assigns us a display (wl_output)
+     * which is useful for HiDPI and auto selecting a display for fullscreen. */
++#if 0
+    if (video_monitor_index == 0 && wl_list_length (&wl->all_outputs) > 1)
+    {
+       if (!wl_draw_splash_screen(wl))
+@@ -1488,6 +1489,7 @@ bool gfx_ctx_wl_init_common(
+       while (wl->configured)
+       wl_display_dispatch(wl->input.dpy);
+    }
++#endif
+ #endif
+ 
+    /* Ignore configure events until splash screen has been replaced */

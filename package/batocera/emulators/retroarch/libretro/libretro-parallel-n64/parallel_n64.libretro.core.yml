@@ -160,10 +160,10 @@ custom_features:
       145%: 145
       150%: 150
 file_extensions:
-  - z64
-  - n64
-  - zip
   - 7z
+  - n64
+  - z64
+  - zip
 systems:
   - name: n64
     file_extensions:

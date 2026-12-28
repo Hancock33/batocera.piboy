@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 17 Aug 2025 09:41:40 +0100
+Subject: [PATCH] Makefile: add the SM8250 and other boards
+
+Set the build options, with OpenGL ES and the AArch64 recompiler.
+---
+ _phaenon/yabause/src/libretro/Makefile |   46 ++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+
 diff --git a/_phaenon/yabause/src/libretro/Makefile b/_phaenon/yabause/src/libretro/Makefile
 index c25b7d598..9d8a84d14 100644
 --- a/_phaenon/yabause/src/libretro/Makefile

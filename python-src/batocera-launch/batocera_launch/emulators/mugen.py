@@ -181,6 +181,10 @@ class Mugen(Emulator):
             'keys': {'exit': '/usr/bin/batocera-wine mugen stop'},
         }
 
+    @property
+    def shows_loading_screen(self) -> bool:
+        return False  # batocera-wine has its own
+
     @cached_property
     def in_game_ratio(self) -> float:
         # no bezels: the rendered display matches the screen resolution

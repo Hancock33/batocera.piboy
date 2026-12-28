@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Sam Yeda <samyeda@gmail.com>
+Date: Thu, 29 Aug 2024 09:16:42 -0400
+Subject: [PATCH] hid-t150: fix a dangling else
+
+Add braces to make the condition clear.
+---
+ hid-t150/hid-t150.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 --- a/hid-t150/hid-t150.c
 +++ b/hid-t150/hid-t150.c
 @@ -58,17 +58,18 @@

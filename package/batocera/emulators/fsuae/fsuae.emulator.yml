@@ -11,18 +11,18 @@ shared_features:
   - hud_corner
 file_extensions:
   - adf
-  - uae
-  - ipf
+  - adz
   - dms
   - dmz
-  - adz
-  - lha
-  - hdf
   - exe
+  - hdf
+  - ipf
+  - lha
   - m3u
-  - zip
   - raw
   - scp
+  - uae
+  - zip
 systems:
   - name: amiga1200
     as_core:
@@ -39,9 +39,9 @@ systems:
     as_core: CD32
     file_extensions: &amigacd32
       - bin
+      - chd
       - cue
       - iso
-      - chd
   - name: amigacdtv
     as_core: CDTV
     file_extensions:

@@ -3,8 +3,13 @@ config BR2_PACKAGE_LIBRETRO_UZDOOM
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_BZIP2
 	select BR2_PACKAGE_HOST_PYTHON3
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_LIBPNG
+	select BR2_PACKAGE_LIBSNDFILE
 	select BR2_PACKAGE_LIBVPX
+	select BR2_PACKAGE_MPG123
 	select BR2_PACKAGE_OPENAL
+	select BR2_PACKAGE_ZLIB
 
 	help
 	  UZDoom libretro core, a 3D-accelerated Doom source port,

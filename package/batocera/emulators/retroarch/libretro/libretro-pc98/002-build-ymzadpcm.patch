@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 24 Sep 2026 16:54:41 +1000
+Subject: [PATCH] Makefile: build the YMZ ADPCM emulation
+
+The YMZ ADPCM emulation added upstream is in the CMake build but not the libretro
+makefile, so the core fails to load with undefined ymzadpcm_* symbols.
+---
+ sdl/Makefile.common |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+--- a/sdl/Makefile.common
++++ b/sdl/Makefile.common
+@@ -77,7 +77,9 @@
+ 	$(wildcard $(NP2_PATH)/mem/*.c) \
+ 	$(wildcard $(NP2_PATH)/sdl/*.c) \
+ 	$(NP2_PATH)/sound/adpcmc.c \
+-	$(NP2_PATH)/sound/adpcmg.c \
++	$(NP2_PATH)/sound/adpcmg.c \
++	$(NP2_PATH)/sound/ymzadpcmc.c \
++	$(NP2_PATH)/sound/ymzadpcmg.c \
+ 	$(NP2_PATH)/sound/beepc.c \
+ 	$(NP2_PATH)/sound/beepg.c \
+ 	$(NP2_PATH)/sound/cs4231c.c \

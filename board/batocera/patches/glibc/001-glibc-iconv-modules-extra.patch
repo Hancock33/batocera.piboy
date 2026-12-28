@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 15 Aug 2022 06:16:44 +0000
+Subject: [PATCH] iconv: provide a complete gconv-modules file
+
+List the extra character set modules in the main gconv-modules file.
+---
+ iconvdata/gconv-modules | 1889 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 1889 insertions(+)
+
 diff --git a/iconvdata/gconv-modules b/iconvdata/gconv-modules
 index b16442da38..9777ffdf3e 100644
 --- a/iconvdata/gconv-modules

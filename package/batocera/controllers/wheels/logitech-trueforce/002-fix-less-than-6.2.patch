@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 7 Aug 2026 11:25:54 +1000
+Subject: [PATCH] hidpp: fix the build with kernels before 6.5
+
+Correct the version check for usb_set_wireless_status() and include
+linux/bug.h.
+---
+ mainline/hid-logitech-hidpp.c |    4 ++--
+ mainline/dd-lg4ff.c           |    1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
 diff --git a/mainline/hid-logitech-hidpp.c b/mainline/hid-logitech-hidpp.c
 index 7daaac5..4f3b672 100644
 --- a/mainline/hid-logitech-hidpp.c

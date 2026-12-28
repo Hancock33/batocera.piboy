@@ -7,10 +7,11 @@
 XEMU_VERSION = v0.8.141
 XEMU_SITE = https://github.com/xemu-project/xemu.git
 XEMU_SITE_METHOD = git
-XEMU_GIT_SUBMODULES = YES
+# No GIT_SUBMODULES: they are only firmware sources (2.4GB) and CI scripts
 XEMU_LICENSE = GPL-2.0
-XEMU_DEPENDENCIES = dsp56300 json-for-modern-cpp libcurl libepoxy libglib2 libgtk3 libpcap
-XEMU_DEPENDENCIES += libsamplerate pixman sdl3 slirp zlib
+XEMU_DEPENDENCIES = dsp56300 glslang json-for-modern-cpp libcurl libepoxy libglib2 libgtk3
+XEMU_DEPENDENCIES += libpcap libsamplerate libusb pixman sdl3 slirp vulkan-headers
+XEMU_DEPENDENCIES += vulkan-loader xxhash zlib
 XEMU_DEPENDENCIES += host-cmake host-meson host-pkgconf host-python-distlib host-python-pyyaml
 XEMU_DEPENDENCIES += host-python3
 XEMU_EMULATOR_INFO = xemu.emulator.yml
@@ -23,11 +24,6 @@ XEMU_CONF_OPTS += --enable-pixman
 XEMU_CONF_OPTS += --extra-cflags="-DXBOX=1 -Wno-error=redundant-decls $(TARGET_CFLAGS)"
 XEMU_CONF_OPTS += --target-list=i386-softmmu
 
-# Vulkan
-ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86),y)
-XEMU_DEPENDENCIES += vulkan-headers vulkan-loader
-endif
-
 ifeq ($(BR2_x86_x86_64_v3),y)
 XEMU_CONF_OPTS += --x86-version=3
 endif
@@ -36,7 +32,7 @@ endif
 # give it buildroot's cmake toolchain so lookups stay in staging, not host
 define XEMU_CONFIGURE_CMDS
 	printf "[properties]\ncmake_toolchain_file = '%s'\ncmake_defaults = false\n" $(HOST_DIR)/share/buildroot/toolchainfile.cmake > $(@D)/configs/meson/linux.txt
-	cd $(@D) && $(TARGET_CONFIGURE_OPTS) SSL_CERT_DIR=/etc/ssl/certs CMAKE=$(BR2_CMAKE) ./configure $(XEMU_CHIHIRO_CONF_OPTS)
+	cd $(@D) && $(TARGET_CONFIGURE_OPTS) SSL_CERT_DIR=/etc/ssl/certs CMAKE=$(BR2_CMAKE) ./configure $(XEMU_CONF_OPTS)
 endef
 
 define XEMU_BUILD_CMDS

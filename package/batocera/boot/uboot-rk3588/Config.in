@@ -3,3 +3,5 @@ config BR2_PACKAGE_UBOOT_RK3588
 
 	help
 	  uboot files for rk3588
+
+	  https://u-boot.osuosl.org

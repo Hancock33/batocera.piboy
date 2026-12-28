@@ -1,4 +1,12 @@
-Add a /shutdown endpoint to the HTTP API
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 19 Sep 2026 17:53:41 +1000
+Subject: [PATCH] Add a /shutdown endpoint to the HTTP API
+
+Allow the system to be shut down from the network.
+---
+ es-app/src/services/HttpServerThread.cpp |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/es-app/src/services/HttpServerThread.cpp b/es-app/src/services/HttpServerThread.cpp
 index f42f377..d5a1291 100644

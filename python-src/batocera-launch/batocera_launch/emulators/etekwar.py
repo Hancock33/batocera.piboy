@@ -33,7 +33,12 @@ class Etekwar(Emulator):
             'renderer = 3\n'
             'music = 1\n'
             'mouse = 1\n'
-            'joystick = 0\n'
+            'joystick = 1\n'
+            # the game sends the keys below for the buttons
+            'joystickbutton1 = -1\n'
+            'joystickbutton2 = -1\n'
+            'joystickbutton3 = -1\n'
+            'joystickbutton4 = -1\n'
             'keyforward = C8\n'
             'keybackward = D0\n'
             'keyturnleft = CB\n'
@@ -42,25 +47,21 @@ class Etekwar(Emulator):
             'keystrafe = 38\n'
             'keyfire = 1D\n'
             'keyuse = 39\n'
-            'keystandhigh = 2D\n'
-            'keystandlow = 2E\n'
+            'keyjump = 2D\n'
+            'keycrouch = 2E\n'
             'keylookup = C9\n'
             'keylookdown = D1\n'
             'keystrafeleft = 33\n'
             'keystraferight = 34\n'
-            'key2dmode = 20\n'
-            'keyviewcycle = 9C\n'
-            'key2dzoomin = 1A\n'
-            'key2dzoomout = 1B\n'
+            'keymap = 20\n'
+            'keyzoomin = 1A\n'
+            'keyzoomout = 1B\n'
             'keychat = 32\n'
-            'keyconsole = C7\n',
+            'keyconsole = 45\n',
             encoding='ascii',
         )
 
         # .etekwar files hold extra eTekWar arguments. The game data is always read from roms/ports/etekwar.
         check_launch_file(self.rom, '.etekwar')
 
-        return Command(
-            ['etekwar', *resolve_launch_args(self.rom, frozenset())],
-            env={'SDL_AUTO_UPDATE_JOYSTICKS': '0'},
-        )
+        return Command(['etekwar', *resolve_launch_args(self.rom, frozenset())])

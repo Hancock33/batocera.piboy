@@ -3,3 +3,5 @@ config BR2_PACKAGE_GAMECON_GPIO_RPI
 
 	help
 	  Kernel module to support snes,nes,psx joysticks on gpios
+
+	  https://github.com/marqs85/gamecon_gpio_rpi

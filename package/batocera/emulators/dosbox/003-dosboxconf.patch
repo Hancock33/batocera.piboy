@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Thu, 12 Mar 2020 12:02:20 -0400
+Subject: [PATCH] Use dosbox.conf in the Batocera configuration folder
+
+Set fixed names for the configuration and mapper files.
+---
+ src/gui/sdlmain.cpp |    4 ++--
+ src/misc/cross.cpp  |    6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
 diff --git a/src/gui/sdlmain.cpp b/src/gui/sdlmain.cpp
 index bbf4d15..2870de2 100755
 --- a/src/gui/sdlmain.cpp

@@ -110,15 +110,13 @@ custom_features:
       'Off': "false"
       'On': "true"
 file_extensions:
-  - cue
-  - img
-  - mdf
-  - pbp
-  - toc
-  - cbn
-  - m3u
-  - ccd
   - chd
+  - cue
+  - ecm
+  - img
   - iso
+  - m3u
+  - mds
+  - pbp
 systems:
   - psx

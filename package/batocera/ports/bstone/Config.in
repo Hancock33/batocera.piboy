@@ -1,10 +1,8 @@
 config BR2_PACKAGE_BSTONE
 	bool "bstone"
-
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_OPENAL
 	select BR2_PACKAGE_SDL2
-	select BR2_PACKAGE_SDL2_MIXER
 
 	help
 	  Unofficial source port for Blake Stone series

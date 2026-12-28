@@ -43,12 +43,12 @@ custom_features:
       AUTO: auto
       Max: max
 file_extensions:
-  - pc
-  - dos
-  - squashfs
-  - dosz
-  - m3u
-  - iso
   - cue
+  - dos
+  - dosz
+  - iso
+  - m3u
+  - pc
+  - squashfs
 systems:
   - dos

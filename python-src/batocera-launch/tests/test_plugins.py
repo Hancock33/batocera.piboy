@@ -258,8 +258,8 @@ class TestDevfreqPlugin:
     ) -> None:
         DevfreqPlugin().start(hook_context)
 
-        hook_context.config.system_settings.pop('powermode', None)  # pyright: ignore
-        hook_context.config.global_settings['powermode'] = 'powersaver'  # pyright: ignore
+        hook_context.config.system_settings.pop('powermode', None)  # pyright: ignore  # pyrefly: ignore[missing-attribute]
+        hook_context.config.global_settings['powermode'] = 'powersaver'  # pyright: ignore  # pyrefly: ignore[unsupported-operation]
 
         DevfreqPlugin().start(hook_context)
 
@@ -507,10 +507,23 @@ class TestGameCpuCoresMode:
         assert game_cpu_cores_mode(_cores_config(system={'cpucores': 'bogus'})) == 'mid'
 
 
+@pytest.mark.usefixtures('on_mains')
 class TestCpuCoresPlugin:
-    @pytest.fixture
+    @pytest.fixture(autouse=True)
     def apply_cpu_cores(self, mocker: MockerFixture) -> Mock:
         return mocker.patch('batocera_launch.plugins.cpucores.apply_cpu_cores')
+
+    @pytest.fixture(autouse=True)
+    def apply_power_mode(self, mocker: MockerFixture) -> Mock:
+        return mocker.patch('batocera_launch.plugins.cpucores.apply_power_mode')
+
+    @pytest.fixture
+    def calls(self, mocker: MockerFixture, apply_cpu_cores: Mock, apply_power_mode: Mock) -> Mock:
+        # one parent mock, so the order across both functions is recorded
+        calls = mocker.Mock()
+        calls.attach_mock(apply_cpu_cores, 'cores')
+        calls.attach_mock(apply_power_mode, 'power')
+        return calls
 
     def test_start_applies_the_game_mode(self, apply_cpu_cores: Mock) -> None:
         CpuCoresPlugin().start(HookContext(_cores_config()))
@@ -527,3 +540,21 @@ class TestCpuCoresPlugin:
         CpuCoresPlugin().stop(hook_context)
 
         apply_cpu_cores.assert_called_once_with('max')
+
+    @pytest.mark.launch_config_system_settings({'cpucores': 'max', 'powermode': 'highperformance'})
+    @pytest.mark.launch_config_global_settings({'cpucores_idle': 'min', 'powermode': 'balanced'})
+    def test_start_sets_the_game_power_mode_after_the_cores(
+        self, mocker: MockerFixture, calls: Mock, hook_context: HookContext
+    ) -> None:
+        CpuCoresPlugin().start(hook_context)
+
+        assert calls.mock_calls == [mocker.call.cores('max'), mocker.call.power('highperformance')]
+
+    @pytest.mark.launch_config_system_settings({'cpucores': 'min', 'powermode': 'highperformance'})
+    @pytest.mark.launch_config_global_settings({'cpucores_idle': 'max', 'powermode': 'balanced'})
+    def test_stop_sets_the_global_power_mode_after_the_cores(
+        self, mocker: MockerFixture, calls: Mock, hook_context: HookContext
+    ) -> None:
+        CpuCoresPlugin().stop(hook_context)
+
+        assert calls.mock_calls == [mocker.call.cores('max'), mocker.call.power('balanced')]

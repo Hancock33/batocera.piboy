@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicholas S. Castellano <nicholas.s.castellano+github@gmail.com>
+Date: Fri, 11 Oct 2024 16:27:04 -0400
+Subject: [PATCH] meson: do not check for the required programs
+
+They are only needed at run time, not on the build machine.
+---
+ src/pins/tpm2/meson.build |    3 ---
+ 1 file changed, 3 deletions(-)
+
 diff --git a/src/pins/tpm2/meson.build b/src/pins/tpm2/meson.build
 index 1963d65..2d8389c 100644
 --- a/src/pins/tpm2/meson.build

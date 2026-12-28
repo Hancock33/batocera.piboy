@@ -108,7 +108,7 @@ def _set_button(key: str, pad_guid: str, pad_inputs: InputMapping) -> str | None
     if inp.type == 'hat':
         return f'engine:sdl,guid:{pad_guid},hat:{inp.id},direction:{_hat_direction(inp.value)}'
     if inp.type == 'axis':
-        # Untested, need to configure an axis as button / triggers buttons to be tested too
+        # Untested, need to configure an axis as button / trigger buttons to be tested too
         return f'engine:sdl,guid:{pad_guid},axis:{inp.id},direction:+,threshold:0.5'
     return None
 
@@ -176,7 +176,7 @@ class Azahar(Emulator):
         return True
 
     async def configure_windows(self) -> None:
-        # windows position is handled by coordonnates by the application (xorg) or the windows manager (wayland)
+        # window position is handled by coordinates by the application (xorg) or the window manager (wayland)
         screens = await self.screens
 
         await configure_windows('azahar', find_screen(screens, 'primary'), find_screen(screens, 'secondary'))

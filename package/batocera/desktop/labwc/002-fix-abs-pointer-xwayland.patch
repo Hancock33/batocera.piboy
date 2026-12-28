@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Thu, 19 Mar 2026 21:40:59 -0400
+Subject: [PATCH] cursor: send relative motion for absolute pointers when locked
+
+Fix absolute pointing devices in Xwayland games which lock the cursor.
+---
+ src/input/cursor.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+--- a/src/input/cursor.c
++++ b/src/input/cursor.c
+@@ -1029,6 +1029,16 @@ handle_motion_absolute(struct wl_listener *listener, void *data)
+ 	double dx = lx - seat->cursor->x;
+ 	double dy = ly - seat->cursor->y;
+ 
++	if (cursor_locked(seat, event->pointer)) {
++		wlr_relative_pointer_manager_v1_send_relative_motion(
++			server.relative_pointer_manager,
++			seat->wlr_seat, (uint64_t)event->time_msec * 1000,
++			dx, dy, dx, dy);
++		
++		wlr_cursor_warp(seat->cursor, &event->pointer->base, dx, dy);
++		return;
++	}
++
+ 	preprocess_cursor_motion(seat, event->pointer,
+ 		event->time_msec, dx, dy);
+ }

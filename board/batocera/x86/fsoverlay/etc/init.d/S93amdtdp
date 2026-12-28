@@ -41,9 +41,14 @@ case "$1" in
             echo "Supported Ryzen Mobile Processor found for TDP..." >> $log
             RYZEN_INFO=$(/usr/bin/ryzenadj -i)
             MAX_TDP=$(echo "$RYZEN_INFO" | awk '/PPT LIMIT FAST/ {printf "%.0f\n", $6}')
+            # ryzenadj can't read the limits of every APU, use the known ones of the handheld
+            if ! [[ "$MAX_TDP" =~ ^[1-9][0-9]*$ ]]; then
+                echo "No limits reported by ryzenadj, looking for known ones" >> $log
+                MAX_TDP=$(/usr/bin/batocera-amd-tdp --max)
+            fi
             # Check if MAX_TDP is defined and not-empty
             if [ -n "$MAX_TDP" ]; then
-                echo "Maximum reported TDP is $MAX_TDP Watts" >> $log
+                echo "Maximum TDP is $MAX_TDP Watts" >> $log
                 /usr/bin/batocera-settings-set system.cpu.tdp "${MAX_TDP}"
                 SLOW_PERCENT=$(echo "$RYZEN_INFO" | awk '/PPT LIMIT FAST/ {f=$6} /PPT LIMIT SLOW/ {s=$6} END {if (f > 0 && s > 0) printf "%.0f\n", (s < f ? s : f) * 100 / f}')
                 echo "Reported slow limit is ${SLOW_PERCENT:-unknown}% of fast" >> $log

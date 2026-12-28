@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 4 Mar 2023 18:29:32 +0000
+Subject: [PATCH] cmake: link with SDL2 directly
+
+The CMake targets are not available.
+---
+ src/CMakeLists.txt |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 index 3bb2337..79c3c81 100644
 --- a/src/CMakeLists.txt

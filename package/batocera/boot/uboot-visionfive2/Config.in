@@ -3,3 +3,5 @@ config BR2_PACKAGE_UBOOT_VISIONFIVE2
 
 	help
 	  uboot files for VisionFive2
+
+	  https://github.com/starfive-tech/VisionFive2

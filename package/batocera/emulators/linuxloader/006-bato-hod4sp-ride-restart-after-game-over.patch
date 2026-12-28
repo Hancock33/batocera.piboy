@@ -1,9 +1,15 @@
-Let House of the Dead 4 Special start again after game over
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 28 Nov 2026 16:34:30 +1000
+Subject: [PATCH] Let House of the Dead 4 Special start again after game over
 
 After game over the game sends ride command 0x19 and waits for 0x06
 (back to waiting for the attendant). The case fell through into 0x05
 and replied 0x05 instead, so the game sat in attract and never started
 again.
+---
+ src/loader/hardware/lindbergh/rideBoard.c |    1 +
+ 1 file changed, 1 insertion(+)
 
 --- a/src/loader/hardware/lindbergh/rideBoard.c
 +++ b/src/loader/hardware/lindbergh/rideBoard.c

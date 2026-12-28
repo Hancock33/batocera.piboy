@@ -1,10 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 6 Feb 2023 21:13:53 +0000
+Subject: [PATCH] Makefile: adapt to Buildroot
+
+Keep the compiler flags of the toolchain and use pkg-config for SDL2.
+---
+ Makefile |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
 diff --git a/Makefile b/Makefile
-index 915ed88..3eadc6a 100644
+index 915ed88..7bab5c9 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -10,8 +10,8 @@ OBJS = $(addsuffix .o, $(basename $(notdir $(SOURCES))))
- CXXFLAGS = -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends -I$(CXXOPTS_DIR)/include
- CXXFLAGS += -std=c++17 -O2 -Wall -Wformat
+@@ -7,11 +7,11 @@ SOURCES += $(IMGUI_DIR)/imgui.cpp $(IMGUI_DIR)/imgui_draw.cpp $(IMGUI_DIR)/imgui
+ SOURCES += $(IMGUI_DIR)/backends/imgui_impl_opengl3.cpp
+ OBJS = $(addsuffix .o, $(basename $(notdir $(SOURCES))))
+ 
+-CXXFLAGS = -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends -I$(CXXOPTS_DIR)/include
+-CXXFLAGS += -std=c++17 -O2 -Wall -Wformat
++CXXFLAGS += -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends -I$(CXXOPTS_DIR)/include
++CXXFLAGS += -std=c++17 -Wall -Wformat
  CXXFLAGS += -DIMGUI_IMPL_OPENGL_ES2
 -CXXFLAGS += `sdl2-config --cflags`
 -LIBS = -lGLESv2 -ldl `sdl2-config --libs`
@@ -13,3 +28,12 @@ index 915ed88..3eadc6a 100644
  
  ##---------------------------------------------------------------------
  ## BUILD RULES
+@@ -30,7 +30,7 @@ all: $(EXE)
+ 	@echo Build complete
+ 
+ $(EXE): $(OBJS)
+-	$(CXX) -o $@ $^ $(CXXFLAGS) $(LIBS)
++	$(CXX) -o $@ $^ $(CXXFLAGS) $(LDFLAGS) $(LIBS)
+ 
+ clean:
+ 	rm -f $(EXE) $(OBJS)

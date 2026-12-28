@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 3 Apr 2026 08:21:40 +0100
+Subject: [PATCH] drm/vc4: silence the async flip error
+
+Do not log "Async flips aren't allowed", which would otherwise flood the
+kernel log.
+---
+ drivers/gpu/drm/vc4/vc4_firmware_kms.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/vc4/vc4_firmware_kms.c b/drivers/gpu/drm/vc4/vc4_firmware_kms.c
+index 8f1ea29700c7..ca7ca53544c4 100644
+--- a/drivers/gpu/drm/vc4/vc4_firmware_kms.c
++++ b/drivers/gpu/drm/vc4/vc4_firmware_kms.c
+@@ -1300,7 +1300,7 @@ static int vc4_fkms_page_flip(struct drm_crtc *crtc,
+ 			      struct drm_modeset_acquire_ctx *ctx)
+ {
+ 	if (flags & DRM_MODE_PAGE_FLIP_ASYNC) {
+-		DRM_ERROR("Async flips aren't allowed\n");
++		//DRM_ERROR("Async flips aren't allowed\n");
+ 		return -EINVAL;
+ 	}
+ 

@@ -180,28 +180,32 @@ wifi_disable() {
     connmanctl disable wifi 2>/dev/null
 }
 
+connman_launch() {
+    batocera_hostname
+    wifi_configure_all
+    start-stop-daemon -S -q -m -b -p /var/run/connmand.pid --exec /usr/sbin/connmand -- -n -r
+}
+
+# connmanctl commands fail until connman answers
+connman_wait() {
+    for i in $(seq 1 20); do
+        if connmanctl state 2>/dev/null | grep -qE '^[ ]*State[ ]='; then
+            break
+        fi
+        sleep 0.25
+    done
+}
+
 case "$1" in
     start)
-        batocera_hostname
-        wifi_configure_all
         printf "Starting connman: "
-        start-stop-daemon -S -q -m -b -p /var/run/connmand.pid --exec /usr/sbin/connmand -- -n -r
-
-        # wait connmann is started. otherwise, S10wifi is unable to execute connmanctl commands
-        for i in $(seq 1 20); do
-            if connmanctl state 2>/dev/null | grep -qE '^[ ]*State[ ]='; then
-                break
-            fi
-            sleep 0.25
-        done
-
+        connman_launch
+        # detached to not delay the boot
         if [ "$settingsWlan" = "1" ]; then
-            # Detach the wifi enable process
-            wifi_enable &
+            { connman_wait; wifi_enable; } &
         else
-            wifi_disable
+            { connman_wait; wifi_disable; } &
         fi
-
         echo "done."
         ;;
     stop)
@@ -212,7 +216,16 @@ case "$1" in
     restart | reload)
         $0 stop
         sleep 0.5
-        $0 start
+        printf "Starting connman: "
+        connman_launch
+        # not detached, batocera-wifi uses connmanctl right after
+        connman_wait
+        if [ "$settingsWlan" = "1" ]; then
+            wifi_enable &
+        else
+            wifi_disable
+        fi
+        echo "done."
         ;;
     configure)
         wifi_configure_all

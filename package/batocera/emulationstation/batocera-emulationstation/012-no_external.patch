@@ -1,4 +1,12 @@
-Only build the /storage/event endpoint with BATOCERA_DISKS
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 7 Dec 2025 12:29:33 +0000
+Subject: [PATCH] Only build the /storage/event endpoint with BATOCERA_DISKS
+
+The feature is not available without this option.
+---
+ es-app/src/services/HttpServerThread.cpp |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/es-app/src/services/HttpServerThread.cpp b/es-app/src/services/HttpServerThread.cpp
 index d5a1291..849874c 100644

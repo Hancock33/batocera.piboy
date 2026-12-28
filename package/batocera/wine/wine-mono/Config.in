@@ -4,3 +4,5 @@ config BR2_PACKAGE_WINE_MONO
 
 	help
 	  Wine Mono for Wine.
+
+	  https://github.com/wine-mono/wine-mono

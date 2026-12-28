@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 07:47:36 +0000
+Subject: [PATCH] vulkan_loader: allow Vulkan on V3D
+
+Remove the check which rejects the Raspberry Pi driver.
+---
+ src/util/vulkan_loader.cpp |    7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/src/util/vulkan_loader.cpp b/src/util/vulkan_loader.cpp
+index 66d15da..7fe10f2 100644
+--- a/src/util/vulkan_loader.cpp
++++ b/src/util/vulkan_loader.cpp
+@@ -650,13 +650,6 @@ bool VulkanLoader::IsSuitableDefaultRenderer(WindowInfoType window_type)
+     INFO_LOG("Not using Vulkan for Intel GPU with incomplete driver.");
+     return false;
+   }
+-
+-  // V3D is buggy, image copies with larger textures are broken.
+-  if (ainfo.driver_type == GPUDriverType::BroadcomMesa)
+-  {
+-    INFO_LOG("Not using Vulkan for V3D GPU with buggy driver.");
+-    return false;
+-  }
+ #endif
+ 
+   INFO_LOG("Allowing Vulkan as default renderer.");

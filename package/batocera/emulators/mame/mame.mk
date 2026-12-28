@@ -7,12 +7,24 @@
 MAME_VERSION = mame0289
 MAME_SITE = https://github.com/Hancock33/batocera-mame-builds/releases/download/$(MAME_VERSION)
 MAME_LICENSE = MAME
-MAME_DEPENDENCIES += expat flac fontconfig glm jpeg libpng lua
-MAME_DEPENDENCIES += pulseaudio rapidjson sdl2 sdl2_ttf sqlite zlib
+MAME_DEPENDENCIES += expat flac fontconfig jpeg libportmidi mame-history pipewire
+MAME_DEPENDENCIES += portaudio pugixml pulseaudio sdl2 sdl2_ttf sqlite zlib zstd
 
 $(eval $(call register,mame.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,bgfxbackend.mame.emulator.yml))
 $(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY,sega-arcade.mame.emulator.yml))
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+MAME_DEPENDENCIES += libgl
+endif
+
+ifeq ($(BR2_PACKAGE_HAS_UDEV),y)
+MAME_DEPENDENCIES += udev
+endif
+
+ifeq ($(BR2_PACKAGE_XORG7),y)
+MAME_DEPENDENCIES += xlib_libX11 xlib_libXi
+endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
 MAME_CROSS_ARCH = x86_64
@@ -46,7 +58,7 @@ define MAME_INSTALL_TARGET_CMDS
 
 	# Copy data plugin information
 	cp -r $(MAME_PKGDIR)/dats			$(TARGET_DIR)/usr/bin/mame/
-	cp -r $(MAME_PKGDIR)/history			$(TARGET_DIR)/usr/bin/mame/
+	$(INSTALL) -D -m 0644 $(MAME_HISTORY_DIR)/history.xml $(TARGET_DIR)/usr/bin/mame/history/history.xml
 
 	# Copy user -autoboot_command overrides (batocera.linux/batocera.linux#11706)
 	$(INSTALL) -d $(MAME_CONF_INIT)/autoload

@@ -1,0 +1,128 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-present-overlap
+
+Fence one outstanding delayed presentation copy before releasing its source.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/20-gl-present-overlap.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/renderer_opengl.cpp |   61 +++++++++++++++++++-
+ src/video_core/renderer_opengl/renderer_opengl.h   |    6 ++
+ 2 files changed, 65 insertions(+), 2 deletions(-)
+
+diff --git a/src/video_core/renderer_opengl/renderer_opengl.cpp b/src/video_core/renderer_opengl/renderer_opengl.cpp
+index dbcbfd4..08fd45d 100644
+--- a/src/video_core/renderer_opengl/renderer_opengl.cpp
++++ b/src/video_core/renderer_opengl/renderer_opengl.cpp
+@@ -204,6 +204,13 @@ RendererOpenGL::RendererOpenGL(Core::System& system, Pica::PicaCore& pica_,
+ }
+ 
+ RendererOpenGL::~RendererOpenGL() {
++    if (pending_blit) {
++        glDeleteSync(pending_blit);
++    }
++    if (PeelGL::Metrics()) {
++        std::fprintf(stderr, "peel-gl queued_blits=%llu late_blits=%llu\n",
++                     (unsigned long long)queued_blits, (unsigned long long)late_blits);
++    }
+     if (PeelGL::Metrics()) {
+         std::fprintf(stderr, "peel-gl bottom_checks=%llu bottom_reused=%llu\n",
+                      (unsigned long long)bottom_checks, (unsigned long long)bottom_hits);
+@@ -435,6 +442,30 @@ void RendererOpenGL::PresentComposed() {
+         return;
+     }
+     VideoCore::Timeline::PcScope tl_scope;
++    // Overlap one late copy with emulation. Retire it before changing
++    // thread_frame_shown and never sleep with thread_frame_mutex locked.
++    if (pending_blit) {
++        const auto start = tl_scope.on ? VideoCore::Timeline::Now() : 0;
++        GLenum result = glClientWaitSync(pending_blit, 0, 0);
++        if (result == GL_TIMEOUT_EXPIRED) {
++            ++late_blits;
++            const Common::PeelMetrics::Timed timed{Common::PeelMetrics::PresentWaits,
++                                                   Common::PeelMetrics::PresentWaitUs};
++            PEEL_STALL_SCOPE("present-blit");
++            result = FenceWait::ClientWait(pending_blit, GL_SYNC_FLUSH_COMMANDS_BIT, "present blit");
++        }
++        if (result != GL_ALREADY_SIGNALED && result != GL_CONDITION_SATISFIED) {
++            // Keep the source pinned if the driver failed or the wait limit fired.
++            return;
++        }
++        glDeleteSync(std::exchange(pending_blit, nullptr));
++        if (tl_scope.on) {
++            tl_scope.fence_wait += VideoCore::Timeline::Now() - start;
++        }
++    }
++    const bool after_repeat = thread_frame_left_last;
++    bool queue_blit = false;
++    bool slow_copy = false;
+     Common::PeelMetrics::Add(Common::PeelMetrics::Presents);
+     static int tl_left_run = 0; // images left in a row (test knob LATE_MAX; 1 = the rule as shipped)
+     // The emulation thread, with the frontend's context: nothing of the renderer's own is
+@@ -510,12 +541,29 @@ void RendererOpenGL::PresentComposed() {
+                 const Common::PeelMetrics::Timed timed{Common::PeelMetrics::PresentWaits,
+                                                        Common::PeelMetrics::PresentWaitUs};
+                 PEEL_STALL_SCOPE("present-fence");
+-                glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT, 1'000'000'000);
++                // Keep short waits synchronous. Only pipeline a long GPU tail
++                // after repeated pressure, so an isolated miss adds no latency.
++                if (after_repeat && glWaitSync && frame.tl_ready_at == 0) {
++                    slow_copy = glClientWaitSync(frame.fence, 0, 6'000'000) == GL_TIMEOUT_EXPIRED;
++                    if (slow_copy && pressure >= 12) {
++                        glWaitSync(frame.fence, 0, GL_TIMEOUT_IGNORED);
++                        queue_blit = true;
++                    } else if (slow_copy) {
++                        glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT, 994'000'000);
++                    }
++                } else {
++                    glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT, 1'000'000'000);
++                }
+             }
+             if (tl_wait_start != 0) {
+-                tl_scope.fence_wait = VideoCore::Timeline::Now() - tl_wait_start;
++                tl_scope.fence_wait += VideoCore::Timeline::Now() - tl_wait_start;
+             }
+         }
++        if (slow_copy) {
++            pressure = std::min(pressure + 3, 24u);
++        } else if (pressure) {
++            --pressure;
++        }
+         if (!present_read_framebuffer) {
+             glGenFramebuffers(1, &present_read_framebuffer);
+         }
+@@ -534,6 +582,15 @@ void RendererOpenGL::PresentComposed() {
+         }
+         glBlitFramebuffer(0, 0, frame.width, frame.height, 0, 0, frame.width, frame.height,
+                           GL_COLOR_BUFFER_BIT, GL_NEAREST);
++        if (queue_blit) {
++            pending_blit = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
++            if (pending_blit) {
++                ++queued_blits;
++                glFlush();
++            } else {
++                glFinish();
++            }
++        }
+         glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, 0, 0);
+         glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+     } else {
+diff --git a/src/video_core/renderer_opengl/renderer_opengl.h b/src/video_core/renderer_opengl/renderer_opengl.h
+index 94dbbcb..535723c 100644
+--- a/src/video_core/renderer_opengl/renderer_opengl.h
++++ b/src/video_core/renderer_opengl/renderer_opengl.h
+@@ -163,6 +163,12 @@ private:
+     /// Of the frontend's context, made and used on the emulation thread only (framebuffer
+     /// objects are not shared between contexts). Goes with that context.
+     GLuint present_read_framebuffer{};
++    // Only the presenting context touches this fence. While outstanding,
++    // thread_frame_shown still pins the source texture against reuse.
++    GLsync pending_blit{};
++    u64 queued_blits{};
++    u64 late_blits{};
++    unsigned pressure{};
+ 
+     /// PEEL_GL_SKIP_UNCHANGED_PRESENT (see ComposeFrame): what the image composed last was
+     /// made of, and which image it is (render thread)

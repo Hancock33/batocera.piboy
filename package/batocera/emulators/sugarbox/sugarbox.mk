@@ -3,8 +3,8 @@
 # sugarbox
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-SUGARBOX_VERSION = fef0e63975cd9a0502329b48fc50ad49b00ceff8
+# Version: Commits on Dec 23, 2026
+SUGARBOX_VERSION = f311717d4faddd8de189600c4357f7ce6ef80ca3
 SUGARBOX_SITE = https://github.com/Tom1975/SugarboxV2.git
 SUGARBOX_SITE_METHOD = git
 SUGARBOX_GIT_SUBMODULES = YES
@@ -21,7 +21,7 @@ SUGARBOX_CONF_OPTS += -DALSOFT_UPDATE_BUILD_VERSION=OFF
 SUGARBOX_CONF_OPTS += -DBUILD_SHARED_LIBS=FALSE
 SUGARBOX_CONF_OPTS += -DCMAKE_INSTALL_PREFIX="/usr/bin/sugarbox/"
 
-SUGARBOX_CONF_ENV += LDFLAGS=-lpthread
+SUGARBOX_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -lpthread"
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3588),y)
 SUGARBOX_CONF_OPTS += -DCMAKE_EXE_LINKER_FLAGS="-Wl,-O1,--as-needed -fuse-ld=mold -lmali_hook -Wl,--whole-archive -lmali_hook_injector -Wl,--no-whole-archive -lmali"

@@ -1,0 +1,8 @@
+config BR2_PACKAGE_PCSX2_PATCHES
+	bool "pcsx2-patches"
+
+	help
+	  Game patches for PCSX2 and ARMSX2, installed as patches.zip
+	  in the PS2 bios folder.
+
+	  https://github.com/PCSX2/pcsx2_patches

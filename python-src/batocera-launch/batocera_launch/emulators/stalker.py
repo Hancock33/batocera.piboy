@@ -31,7 +31,7 @@ class Stalker(Emulator):
 
         # Skip Intro
         if self.config.get_bool('stalker_intro'):
-            args.append('-nologo')
+            args.append('-nointro')
 
         # Clear Sky / Shadow of Chernobyl variants
         if self.rom.suffix == '.cs':

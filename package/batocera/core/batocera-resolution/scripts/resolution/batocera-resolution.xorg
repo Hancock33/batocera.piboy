@@ -157,8 +157,8 @@ f_minTomaxResolution() {
                 xrandr --output "${PSCREEN}" --mode "${BOOT_RES}"
             fi
         else
-            # No global setting or it's 'auto'. Re-initialize with --auto.
-            echo "No specific resolution requested, re-initializing screen with --auto" >> "$log"
+            # No global setting or it's 'auto'. Re-initialise with --auto.
+            echo "No specific resolution requested, re-initialising screen with --auto" >> "$log"
             xrandr --output "${PSCREEN}" --auto
         fi
     fi
@@ -178,7 +178,7 @@ f_minTomaxResolution() {
     IDEAL_MODE_INFO=$(xrandr --listModes "${PSCREEN}" | \
         grep -oE '[0-9]+x[0-9]+[[:space:]]+[0-9]+\.[0-9]+' | \
         # Keep only modes with a refresh rate of 59Hz or higher
-        # and not the excluded resolution on some 4k TV's - 4096x2160
+        # and not the excluded resolution on some 4k TVs - 4096x2160
         awk '$1 != "4096x2160" && $2 >= 59 {print $0}' | \
         # Calculate total pixels (area) to sort by, ensuring largest resolution is chosen regardless of rotation.
         awk '{ split($1, res, "x"); print (res[1] * res[2]), res[1], res[2], $2 }' | \
@@ -419,8 +419,8 @@ case "${ACTION}" in
 
     "setOutput")
         MODE1=$1
-        MODE2=$2 # screen 2 (facultativ)
-        MODE3=$3 # screen 3 (facultativ)
+        MODE2=$2 # screen 2 (optional)
+        MODE3=$3 # screen 3 (optional)
         if xrandr --listConnectedOutputs | sed -e s+"*$"++ | grep -qE "^${MODE1}$"; then # if there is at least the screen 1
             # disable all other outputs
             xrandr --listConnectedOutputs | sed -e s+"*$"++ | grep -vE "^${MODE1}$|^${MODE2}$|^${MODE3}$" |

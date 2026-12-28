@@ -61,7 +61,7 @@ doList() {
 	    echo "extreme EXTREME (1500Mhz)"
 	    ;;
 	"bcm2711")
-	    echo "slowwer SLOWWER (600Mhz)"
+	    echo "slowwer SLOWER (600Mhz)"
 	    echo "rpi2 RPI2 LIKE (900Mhz)"
 	    echo "rpi3 RPI3 LIKE (1200Mhz)"
 	    echo "none NONE (B0 - 1500Mhz or C0 - 1800MHz)"

@@ -1,0 +1,101 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 16:43:52 +0000
+Subject: [PATCH] OGL: invalidate discarded frame buffers
+
+Tell the driver when the old contents are not needed, which saves
+bandwidth on tile-based GPUs.
+---
+ Source/Core/Common/GL/GLExtensions/GLExtensions.c |    2 ++
+ Source/Core/Common/GL/GLExtensions/gl_4_3.h       |    7 +++++
+ Source/Core/VideoBackends/OGL/OGLGfx.c            |   28 ++++++++++++++++++++-
+ 3 files changed, 35 insertions(+), 2 deletions(-)
+
+diff --git a/Source/Core/Common/GL/GLExtensions/GLExtensions.c b/Source/Core/Common/GL/GLExtensions/GLExtensions.c
+index bc93601..6c13521 100644
+--- a/Source/Core/Common/GL/GLExtensions/GLExtensions.c
++++ b/Source/Core/Common/GL/GLExtensions/GLExtensions.c
+@@ -117,6 +117,7 @@ PFNDOLFRAMEBUFFERTEXTUREPROC dolFramebufferTexture;
+ PFNDOLGETINTERNALFORMATIVPROC dolGetInternalformativ;
+ 
+ /* gl_4_3 */
++PFNDOLINVALIDATEFRAMEBUFFERPROC dolInvalidateFramebuffer;
+ 
+ /* gl_4_4 */
+ 
+@@ -374,6 +375,7 @@ static const gl_func_t gl_function_array[] = {
+       GLFUNC_REQUIRES(glTexStorage3D, "VERSION_4_2"),
+ 
+       /* gl_4_3 */
++      GLFUNC_REQUIRES(glInvalidateFramebuffer, "GL_ARB_invalidate_subdata |VERSION_GLES_3"),
+       GLFUNC_REQUIRES(glDispatchCompute, "VERSION_4_3"),
+       GLFUNC_REQUIRES(glCopyImageSubData, "VERSION_4_3"),
+       GLFUNC_REQUIRES(glTexStorage2DMultisample, "VERSION_4_3"),
+diff --git a/Source/Core/Common/GL/GLExtensions/gl_4_3.h b/Source/Core/Common/GL/GLExtensions/gl_4_3.h
+index ea40697..85e2972 100644
+--- a/Source/Core/Common/GL/GLExtensions/gl_4_3.h
++++ b/Source/Core/Common/GL/GLExtensions/gl_4_3.h
+@@ -245,3 +245,10 @@
+ #define GL_MAX_VERTEX_ATTRIB_BINDINGS 0x82DA
+ #define GL_VERTEX_BINDING_BUFFER 0x8F4F
+ #define GL_DISPLAY_LIST 0x82E7
++
++typedef void(APIENTRYP PFNDOLINVALIDATEFRAMEBUFFERPROC)(GLenum target, GLsizei numAttachments,
++                                                        const GLenum *attachments);
++
++extern PFNDOLINVALIDATEFRAMEBUFFERPROC dolInvalidateFramebuffer;
++
++#define glInvalidateFramebuffer dolInvalidateFramebuffer
+diff --git a/Source/Core/VideoBackends/OGL/OGLGfx.c b/Source/Core/VideoBackends/OGL/OGLGfx.c
+index 2c6b5e3..de470da 100644
+--- a/Source/Core/VideoBackends/OGL/OGLGfx.c
++++ b/Source/Core/VideoBackends/OGL/OGLGfx.c
+@@ -19,6 +19,7 @@
+ #include "VideoBackends/OGL/OGLShader.h"
+ #include "VideoBackends/OGL/OGLStreamBuffer.h"
+ #include "VideoBackends/OGL/OGLTexture.h"
++#include "VideoCommon/GfxFormat.h"
+ #include "VideoCommon/GfxState.h"
+ #include "VideoCommon/VideoBackendKind.h"
+ #include "VideoCommon/VideoConfigC.h"
+@@ -651,6 +652,30 @@ static void ogl_set_framebuffer(struct gfx_device *self, struct gfx_framebuffer
+    *s_gfx.framebuffer      = framebuffer;
+ }
+ 
++/* All of it is drawn over, or nothing else of it is read: a tiler need not load what it held */
++static void ogl_set_and_discard_framebuffer(struct gfx_device *self,
++      struct gfx_framebuffer *framebuffer)
++{
++   GLenum attachments[2];
++   GLsizei count = 0;
++   if (*s_gfx.framebuffer == framebuffer)
++   {
++      ogl_set_framebuffer(self, framebuffer);
++      return;
++   }
++   ogl_set_framebuffer(self, framebuffer);
++   /* the frontend's may be the default one, whose attachments have other names */
++   if (!glInvalidateFramebuffer || framebuffer == &s_gfx.system_framebuffer.base)
++      return;
++   if (framebuffer->color_format != GFX_TEXFMT_UNDEFINED)
++      attachments[count++] = GL_COLOR_ATTACHMENT0;
++   if (framebuffer->depth_format != GFX_TEXFMT_UNDEFINED)
++      attachments[count++] = gfx_format_is_stencil(framebuffer->depth_format) ?
++            GL_DEPTH_STENCIL_ATTACHMENT : GL_DEPTH_ATTACHMENT;
++   if (count)
++      glInvalidateFramebuffer(GL_FRAMEBUFFER, count, attachments);
++}
++
+ static void ogl_set_and_clear_framebuffer(struct gfx_device *self,
+       struct gfx_framebuffer *framebuffer, const float *color, float depth)
+ {
+@@ -1045,8 +1070,7 @@ static void ogl_gfx_fill_ops(struct gfx_backend_ops *ops)
+    ops->set_compute_image_texture           = ogl_set_compute_image_texture;
+    ops->unbind_texture                      = ogl_unbind_texture_op;
+    ops->set_framebuffer                     = ogl_set_framebuffer;
+-   /* EXT_discard_framebuffer could save a tiler bandwidth here */
+-   ops->set_and_discard_framebuffer         = ogl_set_framebuffer;
++   ops->set_and_discard_framebuffer         = ogl_set_and_discard_framebuffer;
+    ops->set_and_clear_framebuffer           = ogl_set_and_clear_framebuffer;
+    ops->clear_region                        = ogl_clear_region;
+    ops->dispatch_compute_shader             = ogl_dispatch_compute_shader;

@@ -1,0 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 00:18:22 +0000
+Subject: [PATCH] info: disable save states
+
+The core does not support them.
+---
+ info/zc250x_libretro.info |    1 +
+ 1 file changed, 1 insertion(+)
+
+--- a/info/zc250x_libretro.info
++++ b/info/zc250x_libretro.info
+@@ -8,6 +8,7 @@
+ is_experimental = "false"
+ supported_extensions = "qst"
+ supports_no_game = "false"
++savestate = "false"
+ firmware_count = 21
+ firmware0_desc = "zc250x/zcdata.dat (Zelda Classic Datafile)"
+ firmware0_path = "zc250x/zcdata.dat"

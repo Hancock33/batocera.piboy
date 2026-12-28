@@ -2,13 +2,17 @@
 
 start() {
     for i in /userdata/system/wireguard/*.conf ;do
+        [ -e "$i" ] || continue
         wg-quick up "$i"
     done
 }
 
 stop() {
-    for i in $(ls -r /userdata/system/wireguard/*.conf) ;do
-        wg-quick down "$i"
+    # last started, first stopped
+    CONFS=(/userdata/system/wireguard/*.conf)
+    for ((n = ${#CONFS[@]} - 1; n >= 0; n--)) ;do
+        [ -e "${CONFS[n]}" ] || continue
+        wg-quick down "${CONFS[n]}"
     done
 }
 

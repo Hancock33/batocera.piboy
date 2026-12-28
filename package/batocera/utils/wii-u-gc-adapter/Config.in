@@ -1,9 +1,0 @@
-config BR2_PACKAGE_WII_U_GC_ADAPTER
-	bool "wii-u-gc-adapter"
-	depends on BR2_PACKAGE_HAS_UDEV
-	select BR2_PACKAGE_DBUS
-	select BR2_PACKAGE_LIBUSB
-	select BR2_PACKAGE_NCURSES
-
-	help
-	  wii-u-gc receiver daemon

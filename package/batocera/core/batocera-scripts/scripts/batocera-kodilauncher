@@ -4,7 +4,7 @@ WAITMODE="$(/usr/bin/batocera-settings-get kodi.network.waitmode)"
 
 # if the mode is required or wish,
 # kodi waits for the network before starting
-# in fact, it waits that an ip is available (such as a db service for example)
+# in fact, it waits until an ip is available (such as a db service for example)
 if test "${WAITMODE}" = "required" -o "${WAITMODE}" = "wish"
 then
     WAITTIME="$(/usr/bin/batocera-settings-get kodi.network.waittime)"
@@ -55,7 +55,7 @@ kodiLastChance() {
     sleep 3 # kodi, please take less than X seconds to quit
     if ps -o comm | grep -qE '^kodi.bin$'
     then
-	sleep 2 # let some other seconds to kodi to quit
+	sleep 2 # give kodi a few more seconds to quit
 	killall -9 kodi.bin
     fi
 }

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 14 May 2026 15:18:54 +1000
+Subject: [PATCH] wrapper: fix the SDL include path
+
+Include SDL2/SDL.h.
+---
+ crates/pyxel-core/wrapper.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/crates/pyxel-core/wrapper.h b/crates/pyxel-core/wrapper.h
 index 5d64d2e..577fdf4 100644
 --- a/crates/pyxel-core/wrapper.h

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 20 Nov 2022 12:05:29 +0000
+Subject: [PATCH] SeriousSam: start in full screen by default
+
+Set sam_bFullScreenActive to true.
+---
+ SamTFE/Sources/SeriousSam/SeriousSam.cpp |    2 +-
+ SamTSE/Sources/SeriousSam/SeriousSam.cpp |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/SamTFE/Sources/SeriousSam/SeriousSam.cpp b/SamTFE/Sources/SeriousSam/SeriousSam.cpp
 index 9437bc4..80414e6 100644
 --- a/SamTFE/Sources/SeriousSam/SeriousSam.cpp

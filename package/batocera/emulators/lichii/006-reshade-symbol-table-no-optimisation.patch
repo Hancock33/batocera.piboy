@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 11:54:00 +0000
+Subject: [PATCH] cmake: build the ReShade symbol table without optimisation
+
+Clang needs several minutes to optimise the intrinsics table in this
+file.
+---
+ externals/CMakeLists.txt |    3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/externals/CMakeLists.txt b/externals/CMakeLists.txt
+index 352faa4..aa14d80 100644
+--- a/externals/CMakeLists.txt
++++ b/externals/CMakeLists.txt
+@@ -241,6 +241,9 @@ if (ENABLE_RESHADE)
+ 
+     if (NOT MSVC)
+         target_compile_options(reshadefx PRIVATE -w -fno-char8_t)
++        # Batocera: clang needs minutes to optimise the intrinsics table in this file
++        set_source_files_properties(${reshade_SOURCE_DIR}/source/effect_symbol_table.cpp
++                                    PROPERTIES COMPILE_OPTIONS -O0)
+     else()
+         target_compile_options(reshadefx PRIVATE /w /Zc:char8_t-)
+     endif()

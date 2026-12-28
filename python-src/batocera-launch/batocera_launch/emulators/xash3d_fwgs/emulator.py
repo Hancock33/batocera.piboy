@@ -106,6 +106,10 @@ class Xash3dFwgs(Emulator):
             self.rom.stem,
             '+cl_showfps',
             '1' if self.config.show_fps else '0',
+            # The exit hotkey sends F10, which the engine binds to the main menu by default
+            '+bind',
+            'F10',
+            'quit',
         ]
 
         menu_lib = libs_dir / 'cl_dlls' / f'menu{arch_suffix}.so'
@@ -131,7 +135,7 @@ class Xash3dFwgs(Emulator):
         if not path.exists():
             return None
 
-        for line in path.read_text().splitlines():
+        for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
             if m := _GAMEDLL_RE.match(line):
                 return m.group(1)
 

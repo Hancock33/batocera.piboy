@@ -3,35 +3,32 @@
 # duckstation
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-DUCKSTATION_VERSION = f195ec31bb02650ff520b896ca7e0d05c89e35d8
+# Version: Commits on Dec 27, 2026
+DUCKSTATION_VERSION = 224e2867eb1b8c936b643050f3a00ec72d432bc7
+# from git describe, update it with the version
+DUCKSTATION_BUILD_NUMBER = 13419
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
-DUCKSTATION_LICENSE = GPL-2.0
-DUCKSTATION_DEPENDENCIES += boost cpuinfo duckstation-common ecm ffmpeg fmt freetype harfbuzz
-DUCKSTATION_DEPENDENCIES += jpeg libbacktrace libcurl libdrm libevdev libpng libsoundtouch libxkbcommon
-DUCKSTATION_DEPENDENCIES += libzip noto-cjk-fonts plutosvg plutovg qt6base qt6svg qt6tools
-DUCKSTATION_DEPENDENCIES += sdl3 spirv-cross sqlite stenzek-shaderc webp zlib zstd
-DUCKSTATION_DEPENDENCIES += host-clang host-spirv-cross
+DUCKSTATION_LICENSE = CC-BY-NC-ND-4.0, PolyForm-Strict-1.0.0
+DUCKSTATION_LICENSE_FILES = LICENSE
+DUCKSTATION_DEPENDENCIES += cpuinfo duckstation-common duckstation-patches ecm ffmpeg
+DUCKSTATION_DEPENDENCIES += fontconfig freetype harfbuzz jpeg libbacktrace libcurl libpng
+DUCKSTATION_DEPENDENCIES += libsoundtouch libxcb libzip noto-cjk-fonts plutosvg plutovg qt6base
+DUCKSTATION_DEPENDENCIES += qt6tools sdl3 spirv-cross sqlite stenzek-shaderc
+DUCKSTATION_DEPENDENCIES += udev wayland webp xlib_libX11 zlib zstd
 DUCKSTATION_EMULATOR_INFO = duckstation.duckstation.core.yml
 
 DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
 
 DUCKSTATION_CONF_OPTS += -DBUILD_SHARED_LIBS=FALSE
+DUCKSTATION_CONF_OPTS += -DCMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG"
+DUCKSTATION_CONF_OPTS += -DCMAKE_C_FLAGS_RELEASE="-O3 -DNDEBUG"
 DUCKSTATION_CONF_OPTS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
 DUCKSTATION_CONF_OPTS += -DCMAKE_PREFIX_PATH=$(STAGING_DIR)/stenzek-shaderc
+DUCKSTATION_CONF_OPTS += -DDISABLE_PCH=ON
 DUCKSTATION_CONF_OPTS += -DENABLE_DISCORD_PRESENCE=OFF
 
 ifeq ($(BR2_PACKAGE_BATOCERA_WAYLAND),y)
 DUCKSTATION_DEPENDENCIES += qt6wayland
-DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=ON
-else
-DUCKSTATION_CONF_OPTS += -DENABLE_WAYLAND=OFF
-endif
-
-ifeq ($(BR2_PACKAGE_XORG7),y)
-DUCKSTATION_CONF_OPTS += -DENABLE_X11=ON
-else
-DUCKSTATION_CONF_OPTS += -DENABLE_X11=OFF
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
@@ -40,14 +37,27 @@ else
 DUCKSTATION_CONF_OPTS += -DENABLE_VULKAN=OFF
 endif
 
+# the tarball has no git history for gen_scmversion.sh, its files have the commit date
+define DUCKSTATION_SET_SCMVERSION
+	$(SED) 's|^HASH=.*|HASH=$(DUCKSTATION_VERSION)|' \
+		-e 's|^BRANCH=.*|BRANCH=master|' \
+		-e 's|^TAG=.*|TAG=0.1-$(DUCKSTATION_BUILD_NUMBER)-g$(shell echo $(DUCKSTATION_VERSION) | cut -c1-7)|' \
+		-e "s|^DATE=.*|DATE=`date -u -r $(@D)/LICENSE +%Y-%m-%dT%H:%M:%S+00:00`|" \
+		$(@D)/src/scmversion/gen_scmversion.sh
+endef
+DUCKSTATION_POST_PATCH_HOOKS += DUCKSTATION_SET_SCMVERSION
+
 define DUCKSTATION_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/duckstation
 	cp -r $(@D)/buildroot-build/bin $(TARGET_DIR)/usr/bin/duckstation
 	rm -f $(TARGET_DIR)/usr/bin/duckstation/resources/fonts/NotoSans*.ttf
+	rm -f $(TARGET_DIR)/usr/bin/duckstation/resources/fonts/fa-solid-900.woff2
 	ln -sf /usr/share/fonts/truetype/noto/NotoSansJP-VF.ttf $(TARGET_DIR)/usr/bin/duckstation/resources/fonts/NotoSansJP-VariableFont_wght.ttf
 	ln -sf /usr/share/fonts/truetype/noto/NotoSansKR-VF.ttf $(TARGET_DIR)/usr/bin/duckstation/resources/fonts/NotoSansKR-VariableFont_wght.ttf
 	ln -sf /usr/share/fonts/truetype/noto/NotoSansSC-VF.ttf $(TARGET_DIR)/usr/bin/duckstation/resources/fonts/NotoSansSC-VariableFont_wght.ttf
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/bin/duckstation/resources/fonts $(DUCKSTATION_PKGDIR)/fa-solid-900.ttf
+	ln -sf /usr/share/duckstation/cheats.zip $(TARGET_DIR)/usr/bin/duckstation/resources/cheats.zip
+	ln -sf /usr/share/duckstation/patches.zip $(TARGET_DIR)/usr/bin/duckstation/resources/patches.zip
 endef
 
 $(eval $(cmake-package))

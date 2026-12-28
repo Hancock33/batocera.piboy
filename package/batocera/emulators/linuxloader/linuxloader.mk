@@ -22,9 +22,10 @@ $(eval $(generic-package))
 endif
 
 ifeq ($(BR2_i386),y)
-LINUXLOADER_DEPENDENCIES += alsa-lib alsa-plugins alsa-utils faudio libbsd libfreeglut libglew ncurses
-LINUXLOADER_DEPENDENCIES += openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf xlib_libX11
-LINUXLOADER_DEPENDENCIES += xlib_libXScrnSaver xlib_libXcursor xlib_libXext xlib_libXi xlib_libXmu
+LINUXLOADER_DEPENDENCIES += alsa-lib alsa-plugins alsa-utils faudio libbsd libfreeglut libgl libglew
+LINUXLOADER_DEPENDENCIES += ncurses openal pcsc-lite pipewire sdl3 sdl3_image sdl3_ttf udev
+LINUXLOADER_DEPENDENCIES += xlib_libX11 xlib_libXScrnSaver xlib_libXcursor xlib_libXext xlib_libXi
+LINUXLOADER_DEPENDENCIES += xlib_libXmu zlib
 
 define LINUXLOADER_FIX_CMAKELISTS
 	# Allow dynamic linking of FAudio instead of forcing static
@@ -34,7 +35,8 @@ define LINUXLOADER_FIX_CMAKELISTS
 endef
 LINUXLOADER_POST_PATCH_HOOKS += LINUXLOADER_FIX_CMAKELISTS
 
-LINUXLOADER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC) -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
+LINUXLOADER_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
+LINUXLOADER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 
 define LINUXLOADER_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/linuxloader/extralibs

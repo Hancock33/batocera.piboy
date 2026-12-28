@@ -47,8 +47,8 @@ custom_features:
       Retropad (Default): retropad
       Megadrive: megadrive
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: gamegear
     file_extensions:
@@ -115,9 +115,9 @@ systems:
           Paddle Control: 261
   - name: megacd
     file_extensions:
+      - chd
       - cue
       - iso
-      - chd
       - m3u
     custom_features:
       gpgx_cd_add_on:

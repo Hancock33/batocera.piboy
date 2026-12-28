@@ -4,7 +4,6 @@
 import time
 import os
 import subprocess
-import string
 import R64.GPIO as GPIO
 # NOTE: the R64GPIO package doesn't support "add_event_detect", so we can't use callbacks
 
@@ -52,9 +51,9 @@ while True:
 			Blink_LED()
 			os.system("batocera-es-swissknife --reboot")
 			break
-		if(GPIO.input(POWER) == "1" and IGNORE_PWR_OFF == True):
+		if(GPIO.input(POWER) == "1" and IGNORE_PWR_OFF):
 			IGNORE_PWR_OFF = False
-		if(GPIO.input(POWER) == "0" and IGNORE_PWR_OFF == False):
+		if(GPIO.input(POWER) == "0" and not IGNORE_PWR_OFF):
 			#if(''.join(filter(lambda c: c in string.printable, subprocess.check_output("cat /sys/firmware/devicetree/base/rockchip-suspend/status", shell=True).strip())).lower() == "okay"):
 			#	print("Suspending...")
 			#	GPIO.output(LED, GPIO.LOW)

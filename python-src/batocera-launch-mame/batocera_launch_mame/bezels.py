@@ -26,11 +26,14 @@ import shutil
 from pathlib import Path
 from typing import Final
 
-from PIL import Image
-
 from batocera_common.dataclasses import cached_dataclass
-from batocera_common.paths import BATOCERA_SHARE_DIR
-from batocera_launch import BezelFiles, create_gun_border_image, create_transparent_image, get_image_size
+from batocera_launch import (
+    BezelFiles,
+    add_tattoo_image,
+    create_gun_border_image,
+    create_transparent_image,
+    get_image_size,
+)
 from batocera_launch_mame_common import get_machine_rotation
 
 from .base import MAMEBase
@@ -48,13 +51,19 @@ class MAMEBezels(MAMEBase):
             await self.__write_bezel_config(None)
 
     async def __write_bezel_config(self, bezel_set: str | None, /) -> None:
-        mess_system_name = self.mess_system_info.name if self.mess_system_info else None
+        # MAME looks for the artwork of the machine it runs: the model of a MESS system, or the rom
+        if self.mess_system_info is not None and self.mess_system_info.name:
+            machine = self.config.get_str('altmodel') or self.mess_system_info.name
+        else:
+            machine = self.rom.stem
 
-        tmp_zip_dir = Path('/var/run/mame_artwork') / (mess_system_name if mess_system_name else self.rom.stem)
+        artwork_dir = Path('/var/run/mame_artwork')
+        tmp_zip_dir = artwork_dir / machine
 
         # clean, in case no bezel is set, and in case we want to recreate it
-        if tmp_zip_dir.exists():
-            shutil.rmtree(tmp_zip_dir)
+        # MAME also uses the artwork of the parent machine, so remove what other launches left too
+        if artwork_dir.exists():
+            shutil.rmtree(artwork_dir)
 
         gun_border_dimensions = self.gun_border_dimensions
 
@@ -67,7 +76,7 @@ class MAMEBezels(MAMEBase):
         # let's generate the zip file
         tmp_zip_dir.mkdir(parents=True)
 
-        # bezels infos
+        # bezel info
         if bezel_set is None:
             if gun_border_dimensions is not None:
                 bezel_files = None
@@ -86,12 +95,7 @@ class MAMEBezels(MAMEBase):
 
         # copy the png inside
         if bezel_files.mame_zip is not None and bezel_files.mame_zip.exists():
-            art_file = Path('/var/run/mame_artwork') / f'{mess_system_name if mess_system_name else self.rom.stem}.zip'
-
-            if art_file.exists():
-                art_file.unlink()
-
-            art_file.symlink_to(bezel_files.mame_zip)
+            (artwork_dir / f'{machine}.zip').symlink_to(bezel_files.mame_zip)
 
             # hum, not nice if guns need borders
             return
@@ -100,7 +104,6 @@ class MAMEBezels(MAMEBase):
             (tmp_zip_dir / 'default.lay').symlink_to(bezel_files.layout)
             png_file = tmp_zip_dir / bezel_files.png.name
             png_file.symlink_to(bezel_files.png)
-            image_width, image_height = get_image_size(bezel_files.png)
         else:
             png_file = tmp_zip_dir / 'default.png'
             png_file.symlink_to(bezel_files.png)
@@ -120,9 +123,9 @@ class MAMEBezels(MAMEBase):
                 bz_height = image_height - bz_y - bz_bottom
             else:
                 image_width, image_height = get_image_size(bezel_files.png)
-                rotate = await get_machine_rotation(self.rom.stem, tmp_zip_dir)
+                rotate = await get_machine_rotation(machine)
 
-                # assumes that all bezels are setup for 4:3H or 3:4V aspects
+                # assumes that all bezels are set up for 4:3H or 3:4V aspects
                 if rotate == 270 or rotate == 90:
                     bz_width = int(image_height * (3 / 4))
                 else:
@@ -140,66 +143,15 @@ class MAMEBezels(MAMEBase):
     </view>
 </mamelayout>
 ''')
-        if (bezel_tattoo := self.config.get_str('bezel.tattoo', '0')) != '0':
-            tattoo: Image.Image | None = None
+        if self.config.get_str('bezel.tattoo', '0') != '0':
+            output_png_file = Path('/tmp/bezel_tattooed.png')
 
-            if bezel_tattoo == 'system':
-                tattoo_file = BATOCERA_SHARE_DIR / 'controller-overlays' / f'{self.system}.png'
-                if not tattoo_file.exists():
-                    tattoo_file = BATOCERA_SHARE_DIR / 'controller-overlays' / 'generic.png'
-
-                try:
-                    tattoo = Image.open(tattoo_file)
-                except Exception:
-                    _logger.error('Error opening controller overlay: %s', tattoo_file)
-
-            elif (
-                bezel_tattoo == 'custom'
-                and (bezel_tattoo_file := self.config.get_str('bezel.tattoo_file'))
-                and (tattoo_file := Path(bezel_tattoo_file)).exists()
-            ):
-                try:
-                    tattoo = Image.open(tattoo_file)
-                except Exception:
-                    _logger.error('Error opening custom file: %s', tattoo_file)
+            try:
+                add_tattoo_image(png_file, output_png_file, self.config)
+            except Exception:
+                _logger.exception('Tattoo failed, continuing without it')
             else:
-                tattoo_file = BATOCERA_SHARE_DIR / 'controller-overlays' / 'generic.png'
-                try:
-                    tattoo = Image.open(tattoo_file)
-                except Exception:
-                    _logger.error('Error opening custom file: %s', tattoo_file)
-
-            if tattoo is not None:
-                output_png_file = Path('/tmp/bezel_tattooed.png')
-                back = Image.open(png_file)
-                tattoo = tattoo.convert('RGBA')
-                back = back.convert('RGBA')
-                tw, th = get_image_size(tattoo_file)
-                tatwidth = int(
-                    240 / 1920 * image_width
-                )  # 240 = half of the difference between 4:3 and 16:9 on 1920px (0.5*1920/16*4)
-                pcent = float(tatwidth / tw)
-                tatheight = int(float(th) * pcent)
-                tattoo = tattoo.resize((tatwidth, tatheight), Image.Resampling.LANCZOS)  # pyright: ignore[reportUnknownMemberType]
-                alphatat = tattoo.split()[-1]
-                corner = self.config.get_str('bezel.tattoo_corner', 'NW')
-                if corner.upper() == 'NE':
-                    back.paste(tattoo, (image_width - tatwidth, 20), alphatat)  # 20 pixels vertical margins (on 1080p)
-                elif corner.upper() == 'SE':
-                    back.paste(tattoo, (image_width - tatwidth, image_height - tatheight - 20), alphatat)
-                elif corner.upper() == 'SW':
-                    back.paste(tattoo, (0, image_height - tatheight - 20), alphatat)
-                else:  # default = NW
-                    back.paste(tattoo, (0, 20), alphatat)
-                imgnew = Image.new('RGBA', (image_width, image_height), (0, 0, 0, 255))
-                imgnew.paste(back, (0, 0, image_width, image_height))
-                imgnew.save(output_png_file, mode='RGBA', format='PNG')
-
-                try:
-                    png_file.unlink()
-                except Exception:
-                    pass
-
+                png_file.unlink(missing_ok=True)
                 png_file.symlink_to(output_png_file)
 
         # borders for guns

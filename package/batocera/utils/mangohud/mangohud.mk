@@ -3,12 +3,12 @@
 # mangohud
 #
 ################################################################################
-# Version: Commits on Nov 23, 2026
-MANGOHUD_VERSION = v0.8.5-rc1
+# Version: Commits on Dec 22, 2026
+MANGOHUD_VERSION = v0.8.5-rc2
 MANGOHUD_SITE = $(call github,flightlessmango,MangoHud,$(MANGOHUD_VERSION))
 MANGOHUD_LICENSE = MIT
 MANGOHUD_LICENSE_FILES = LICENSE
-MANGOHUD_DEPENDENCIES += dbus json-for-modern-cpp
+MANGOHUD_DEPENDENCIES += dbus
 MANGOHUD_DEPENDENCIES += host-glslang host-python-mako
 
 ifeq ($(BR2_PACKAGE_LIBXKBCOMMON),y)
@@ -23,11 +23,14 @@ ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
 MANGOHUD_DEPENDENCIES += xserver_xorg-server
 endif
 
-MANGOHUD_CONF_ENV += SSL_CERT_DIR=/etc/ssl/certs
-MANGOHUD_CONF_OPTS = -Dwith_xnvctrl=disabled -Dtests=disabled -Dwith_mangohud_next=false
+# mangoplot needs matplotlib, which is not in the image
+MANGOHUD_CONF_OPTS += -Dmangoplot=disabled
+MANGOHUD_CONF_OPTS += -Dtests=disabled
+MANGOHUD_CONF_OPTS += -Dwith_mangohud_next=false
+MANGOHUD_CONF_OPTS += -Dwith_xnvctrl=disabled
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
-MANGOHUD_DEPENDENCIES += vulkan-headers
+MANGOHUD_DEPENDENCIES += vulkan-loader
 MANGOHUD_CONF_OPTS += -Duse_vulkan=true
 else
 MANGOHUD_CONF_OPTS += -Duse_vulkan=false
@@ -49,6 +52,6 @@ endif
 define MANGOHUD_POST_INSTALL_CLEAN
 	rm -f $(TARGET_DIR)/usr/share/man/man1/mangohud.1
 endef
-MANGOHUD_POST_INSTALL_TARGET_HOOKS = MANGOHUD_POST_INSTALL_CLEAN
+MANGOHUD_POST_INSTALL_TARGET_HOOKS += MANGOHUD_POST_INSTALL_CLEAN
 
 $(eval $(meson-package))

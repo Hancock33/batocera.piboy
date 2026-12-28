@@ -14,16 +14,16 @@
 # YOU MUST KEEP THIS HEADER AS IT IS
 #
 
-# Streaming music for EmulationStation, played by mpv : internet radio (radio-browser.info),
+# Streaming music for EmulationStation, played by mpv: internet radio (radio-browser.info),
 # Plex, Jellyfin and Audius. Serves the same local REST subset as the spotify service (go-librespot) so ES
-# drives every service the same way :
+# drives every service the same way:
 #   GET  /status, /auth/code, /library/playlists
 #   POST /player/play {uri}, /player/pause, /player/resume, /player/next, /player/prev, /player/volume {volume}
-# and for the control centre : GET /player/queue?count, POST /player/skipto {index}
+# and for the control centre: GET /player/queue?count, POST /player/skipto {index}
 #
 #   POST /auth/fields {server, username, password} : what /auth/code asked for in its fields
 #
-# usage : batocera-musicd radio|plex|jellyfin|audius
+# usage: batocera-musicd radio|plex|jellyfin|audius
 
 import json
 import os
@@ -102,7 +102,7 @@ class Mpv:
                     self.on_property(event.get("name"), event.get("data"))
 
 # Plays a list of items one after another. A backend lists the playlists and turns
-# a playlist into items : {uri, url, name, artists, album, cover}
+# a playlist into items: {uri, url, name, artists, album, cover}
 class Player:
     def __init__(self, name, backend):
         self.backend = backend
@@ -153,7 +153,7 @@ class Player:
         if unplayable:
             threading.Thread(target=self.retry, args=(generation,), daemon=True).start()
 
-    # Nothing plays when the network is gone : try the playlist again until it comes back,
+    # Nothing plays when the network is gone: try the playlist again until it comes back,
     # ES takes the music back from the local files then
     def retry(self, generation):
         while True:
@@ -192,12 +192,12 @@ class Player:
             self.failures = self.failures + 1 if error else 0
             failures = self.failures
             failed = failures >= len(self.items)
-        # tracks failing one after another : the network may be gone, no need to try them all
+        # tracks failing one after another: the network may be gone, no need to try them all
         if failures >= 3 and not failed and not self.backend.available():
             print("the service doesn't answer", flush=True)
             self.stop(True, offline=True)
             return
-        # nothing in the playlist plays : stop rather than spin through it
+        # nothing in the playlist plays: stop rather than spin through it
         if failed:
             print("nothing playable in this playlist", flush=True)
             self.stop(True)
@@ -341,7 +341,7 @@ class Radio:
         if uri.startswith("radio:genre:"):
             tags = dict(self.GENRES).get(uri[len("radio:genre:"):], [])
             stations = {}
-            # one search per tag, all at once : one after another takes half a minute
+            # one search per tag, all at once: one after another takes half a minute
             with ThreadPoolExecutor(max_workers=len(tags) or 1) as pool:
                 for found in pool.map(lambda tag: self.search(tag=tag, tagExact="true"), tags):
                     for station in found:
@@ -448,7 +448,7 @@ class Plex:
             print(f"plex : {self.auth_error}", flush=True)
             time.sleep(30)
 
-    # plex.tv/link with a 4 characters code, as on TVs. A code lasts 15 minutes, then a new one is asked.
+    # plex.tv/link with a 4-character code, as on TVs. A code lasts 15 minutes, then a new one is asked.
     def pair(self):
         try:
             pin = fetch_json("https://plex.tv/api/v2/pins", self.headers(), data=b"strong=false")
@@ -542,7 +542,7 @@ class Plex:
             random.shuffle(items)
         return items
 
-    # ES gets the covers from this daemon : the server token stays here
+    # ES gets the covers from this daemon: the server token stays here
     def cover_url(self, key, thumb):
         self.covers[key] = thumb
         return f"http://127.0.0.1:{self.port}/cover/{key}.jpg"
@@ -557,7 +557,7 @@ class Plex:
     def played(self, item):
         pass
 
-# A Jellyfin server (10.9 or later), linked with Quick Connect as on TVs : the daemon shows a
+# A Jellyfin server (10.9 or later), linked with Quick Connect as on TVs: the daemon shows a
 # code, the user approves it from a Jellyfin app where they are signed in. The server is found
 # on the local network, or typed in ES when it isn't there.
 class Jellyfin:
@@ -616,7 +616,7 @@ class Jellyfin:
         except Exception:
             return False
 
-    # http://host:8096 from whatever the user typed : "host", "host:8096", "https://host/jellyfin/web"
+    # http://host:8096 from whatever the user typed: "host", "host:8096", "https://host/jellyfin/web"
     @staticmethod
     def normalize(address):
         address = address.strip().rstrip("/")
@@ -654,7 +654,7 @@ class Jellyfin:
             return json.loads(self.SERVER_FILE.read_text()).get("server")
         return self.discover()
 
-    # ES asks the user for these, then pairs again : see /auth/code and /auth/fields
+    # ES asks the user for these, then pairs again: see /auth/code and /auth/fields
     def ask(self, error, fields):
         self.auth_code = None
         self.auth_error = error
@@ -669,7 +669,7 @@ class Jellyfin:
             self.server = None
         if values.get("username"):
             self.credentials = (values["username"], values.get("password", ""))
-        # ES polls /auth/code right after : the old error must not show again
+        # ES polls /auth/code right after: the old error must not show again
         self.auth_error = ""
         self.auth_fields = []
         self.fields_given.set()
@@ -811,7 +811,7 @@ class Jellyfin:
                 image = track["AlbumId"]
             else:
                 image = None
-            # mpv can't send the Authorization header per file : the token goes in the query, as the web client does
+            # mpv can't send the Authorization header per file: the token goes in the query, as the web client does
             url = f"{self.server}/Audio/{track['Id']}/stream?" + urllib.parse.urlencode(
                 {"static": "true", "ApiKey": self.token})
             items.append({"uri": "jellyfin:" + track["Id"], "name": track.get("Name", ""), "artists": artists,
@@ -821,7 +821,7 @@ class Jellyfin:
             random.shuffle(items)
         return items
 
-    # ES gets the covers from this daemon : the token stays here
+    # ES gets the covers from this daemon: the token stays here
     def cover_url(self, key, image):
         self.covers[key] = image
         return f"http://127.0.0.1:{self.port}/cover/{key}.jpg"
@@ -836,7 +836,7 @@ class Jellyfin:
     def played(self, item):
         pass
 
-# Audius (audius.co) : free, no account. The genres are the ones Audius files the uploads under.
+# Audius (audius.co): free, no account. The genres are the ones Audius files the uploads under.
 class Audius:
     CONFIG_DIR = Path("/userdata/system/configs/audius")
     API = "https://api.audius.co/v1"
@@ -851,7 +851,7 @@ class Audius:
               "Tech House", "Deep House", "Disco", "Electro", "Jungle", "Progressive House", "Hardstyle", "Glitch Hop",
               "Trance", "Future Bass", "Future House", "Tropical House", "Downtempo", "Drum & Bass", "Dubstep",
               "Jersey Club", "Vaporwave", "Moombahton", "Kids"]
-    # not an Audius genre, the uploaders put it in their titles and tags. The search is fuzzy :
+    # not an Audius genre, the uploaders put it in their titles and tags. The search is fuzzy:
     # keep the tracks that say it.
     CHIPTUNE = ["chiptune", "8bit", "lsdj"]
     CHIPTUNE_MATCH = re.compile(r"chip ?tune|8.?bit|lsdj|famitracker|game ?boy", re.IGNORECASE)

@@ -2,6 +2,6 @@ config BR2_PACKAGE_LIBRETRO_RACE
 	bool "libretro-race"
 
 	help
-	  RACE libretro port ( NGPC emulator emulator).
+	  RACE libretro port (NGPC emulator).
 
 	  http://www.libretro.com

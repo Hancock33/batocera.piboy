@@ -1,10 +1,12 @@
 config BR2_PACKAGE_SIMCOUPE
 	bool "simcoupe"
 	depends on BR2_INSTALL_LIBSTDCPP
+	select BR2_PACKAGE_BZIP2
 	select BR2_PACKAGE_SDL2
+	select BR2_PACKAGE_ZLIB
 
 	help
-	  SimCoupe emulates the SAM Coupe - a Britsh Z80-based
+	  SimCoupe emulates the SAM Coupe - a British Z80-based
 	  home computer released in 1989.
 
 	  https://github.com/simonowen/simcoupe

@@ -9,7 +9,7 @@ QTSIXA_SHANWAN_BRANCH = shanwan
 QTSIXA_SHANWAN_SITE = $(call github,batocera-linux,qtsixa,$(QTSIXA_SHANWAN_VERSION))
 QTSIXA_SHANWAN_LICENSE = GPL-2.0
 QTSIXA_SHANWAN_LICENSE_FILES = COPYING
-QTSIXA_SHANWAN_DEPENDENCIES = bluez5_utils libusb-compat linux-headers qtsixa
+QTSIXA_SHANWAN_DEPENDENCIES = bluez5_utils libusb-compat linux-headers qtsixa zlib
 
 QTSIXA_SHANWAN_INCLUDES = -I$(STAGING_DIR)/usr/include
 QTSIXA_SHANWAN_CFLAGS = -D__ARM_PCS_VFP -DARM_ARCH -Wall $(QTSIXA_SHANWAN_INCLUDES)
@@ -17,11 +17,11 @@ QTSIXA_SHANWAN_LIBS = -ldl -lpthread -lz -L$(STAGING_DIR)/usr/lib -lrt -lusb -lb
 
 define QTSIXA_SHANWAN_BUILD_CMDS
 	# Make SHANWAN
-	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/sixad/shanwan/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
-	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/sixad/shanwan/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
+	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/libexec/sixad/shanwan/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
+	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/libexec/sixad/shanwan/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
 	$(MAKE) CXX="$(TARGET_CXX)" \
 		CXXFLAGS="$(TARGET_CFLAGS) $(QTSIXA_SHANWAN_CFLAGS) -DSHANWAN_FAKE_DS3" \
-		LIBS="$(QTSIXA_SHANWAN_LIBS)" INSTALLDIR="shanwan" BINDIR="shanwan"\
+		INSTALLDIR="shanwan" BINDIR="shanwan"\
 		-C $(@D)/sixad all
 endef
 

@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:53 +0000
+Subject: [PATCH] game: look for ce.dat in /usr/share
+
+Load the data file installed by the package.
+---
+ src/game.cc |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/game.cc b/src/game.cc
+index a1663fb..5d5da13 100644
+--- a/src/game.cc
++++ b/src/game.cc
+@@ -1375,6 +1375,10 @@ static void TryLoadBaseCEMod()
+     }
+ #endif
+ 
++    if (tryLoadBaseCEModAtPath("/usr/share/fallout2-ce/ce.dat", &found, &openFailed)) {
++        return;
++    }
++
+     if (openFailed) {
+         debugPrint("Error opening base mod file/folder!\n");
+     } else {

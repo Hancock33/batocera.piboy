@@ -1,9 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 21 Nov 2026 18:53:43 +0000
 Subject: [PATCH] Link the libretro core against libpng
 
 The core is built from CORE_SRC, whose savestate and screenshot code
 calls libpng when USE_PNG is on, but the target only links OS_LIB.
 zlib reaches OS_LIB already; libpng did not, leaving png_* undefined.
 ---
+ CMakeLists.txt |    3 +++
+ 1 file changed, 3 insertions(+)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index cd21282..aee9736 100644
 --- a/CMakeLists.txt

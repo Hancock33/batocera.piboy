@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import CONFIGS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
 
 from .eduke32 import check_launch_file, launch_file_args
@@ -21,7 +20,7 @@ class Ionfury(Emulator):
         return {
             'name': 'ionfury',
             'keys': {
-                'exit': 'killall -9 fury',
+                'exit': 'killall -9 ionfury',
                 'menu': 'KEY_ESC',
                 'pause': 'KEY_ESC',
                 'save_state': 'KEY_F6',
@@ -29,14 +28,6 @@ class Ionfury(Emulator):
                 'screenshot': 'KEY_F12',
             },
         }
-
-    @cached_property
-    def config_dir(self) -> Path:
-        return CONFIGS / self.core
-
-    @cached_property
-    def saves_dir(self) -> Path:
-        return SAVES / self.core
 
     async def configure(self) -> Command:
         check_launch_file(self.rom, '.ionfury')

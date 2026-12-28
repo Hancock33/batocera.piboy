@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 16 Nov 2026 21:11:51 +0000
+Subject: [PATCH] path_util: use the Batocera folders
+
+Read the keys and amiibo files from /userdata/bios/switch and change the
+log folder.
+---
+ src/common/fs/path_util.cpp |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
 diff --git a/src/common/fs/path_util.cpp b/src/common/fs/path_util.cpp
 index 8f43783..ffd8543 100644
 --- a/src/common/fs/path_util.cpp

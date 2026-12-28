@@ -1,9 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 3 Oct 2021 22:28:40 +0100
+Subject: [PATCH] Add a CMake build
+
+Build the game with the system libraries.
+---
+ CMakeLists.txt |   30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 CMakeLists.txt
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 new file mode 100644
-index 0000000..7aaa1f1
+index 0000000..92ec28a
 --- /dev/null
 +++ b/CMakeLists.txt
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,30 @@
 +cmake_minimum_required(VERSION 3.0)
 +project("prototype")
 +add_executable(prototype
@@ -22,7 +33,7 @@ index 0000000..7aaa1f1
 +    Bug.cpp            Editor.cpp        fireBug.h                    HUD.cpp         PowerDroid.cpp   Rhino.h            SpaceTrash.cpp  stdafx.cpp        UTIL_bitop.cpp
 +)
 +
-+target_compile_options(prototype PRIVATE -g -O -MMD -Wall -Wpedantic -DUSE_SDL2 -DNO_FMOD)
++target_compile_options(prototype PRIVATE -Wall -Wpedantic -DUSE_SDL2 -DNO_FMOD)
 +set_property(TARGET prototype PROPERTY CXX_STANDARD 11)
 +
 +include(FindPkgConfig)
@@ -31,7 +42,6 @@ index 0000000..7aaa1f1
 +pkg_search_module(SDL2MIXER REQUIRED IMPORTED_TARGET SDL2_mixer)
 +
 +find_library(GL OpenGL)
-+find_library(ZLIB z)
 +
 +target_include_directories(prototype PUBLIC PkgConfig::SDL2)
-+target_link_libraries(prototype PkgConfig::SDL2 PkgConfig::SDL2MIXER ${GL} ${ZLIB})
++target_link_libraries(prototype PkgConfig::SDL2 PkgConfig::SDL2MIXER ${GL})

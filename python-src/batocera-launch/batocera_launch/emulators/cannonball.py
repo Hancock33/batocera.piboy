@@ -22,14 +22,16 @@ from __future__ import annotations
 
 import re
 import xml.etree.ElementTree as ET
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import CONFIGS
+from batocera_common.paths import CONFIGS, ROMS
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+_ROM_DIR: Final = ROMS / 'ports' / 'cannonball'
 
 
 def _existing_controls(config_file: Path, /) -> ET.Element:
@@ -60,12 +62,20 @@ class Cannonball(Emulator):
             'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4'], 'coin': 'KEY_5'},
         }
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        return 16 / 9 if self._widescreen else 4 / 3
+
+    @property
+    def _widescreen(self) -> bool:
+        return self.config.get('ratio', '0') in ('1', '16/9')
+
     async def configure(self) -> Command:
         self.config_dir.mkdir(parents=True, exist_ok=True)
 
         # Data Section
         data = ET.Element('data')
-        ET.SubElement(data, 'rompath').text = str(self.roms_dir) + '/'
+        ET.SubElement(data, 'rompath').text = str(_ROM_DIR) + '/'
         ET.SubElement(data, 'respath').text = str(self.config_dir) + '/'
         ET.SubElement(data, 'savepath').text = str(self.saves_dir) + '/'
         ET.SubElement(data, 'crc32').text = '0'
@@ -76,8 +86,7 @@ class Cannonball(Emulator):
         window = ET.SubElement(video, 'window')
         ET.SubElement(window, 'scale').text = '2'
         ET.SubElement(video, 'fps_counter').text = '1' if self.config.show_fps else '0'
-        ratio = self.config.get('ratio', '0')
-        ET.SubElement(video, 'widescreen').text = '1' if ratio in ('1', '16/9') else '0'
+        ET.SubElement(video, 'widescreen').text = '1' if self._widescreen else '0'
         ET.SubElement(video, 'hires').text = self.config.get('highResolution', '0')
         ET.SubElement(video, 'vsync').text = self.config.get('vsync', '1')  # default vsync to 1
         scanlines = self.config.get('scanlines', '0')
@@ -85,10 +94,11 @@ class Cannonball(Emulator):
         ET.SubElement(video, 'fps').text = self.config.get('fps', '2')  # 60 FPS default
 
         # Sound Section
-        # OutRun shipped with a corrupt PCM sample ROM. This uses the repaired ROM 'opr-10188.71f'
         sound = ET.Element('sound')
         ET.SubElement(sound, 'enable').text = '1'
-        ET.SubElement(sound, 'fix_samples').text = '0'  # run without it
+        # OutRun shipped with a corrupt PCM sample ROM. Use the repaired one only if the user has it,
+        # as the game does not start when it is asked for and missing.
+        ET.SubElement(sound, 'fix_samples').text = '1' if (_ROM_DIR / 'opr-10188.71f').exists() else '0'
         ET.SubElement(sound, 'advertise').text = '1'
         ET.SubElement(sound, 'preview').text = '1'
 

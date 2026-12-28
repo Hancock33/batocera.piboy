@@ -1,4 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Wed, 14 Oct 2026 18:28:22 +1000
+Subject: [PATCH] xpad: leave the guide button to the Legion Go S driver
+
 Let the Legion Go S driver own the guide button, the xinput report never sets it
+---
+ xpad.c |    7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/xpad.c b/xpad.c
 index 6c7d67d..4c5b47f 100644

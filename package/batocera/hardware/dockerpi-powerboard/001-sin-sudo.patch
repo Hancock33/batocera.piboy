@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 31 Jul 2024 20:07:06 +1000
+Subject: [PATCH] powerboard: do not use sudo
+
+Batocera runs as root and does not include it.
+---
+ powerboard/src/32bit/powerboard32.c |    4 ++--
+ powerboard/src/64bit/powerboard64.c |    4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
 diff --git a/powerboard/src/32bit/powerboard32.c b/powerboard/src/32bit/powerboard32.c
 index a67d8b9c2f..65c6835a29 100644
 --- a/powerboard/src/32bit/powerboard32.c

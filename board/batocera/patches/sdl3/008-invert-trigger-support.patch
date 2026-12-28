@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 3 Sep 2025 14:56:55 +0000
+Subject: [PATCH] gamecontroller: support inverted triggers
+
+Swap the axis limits of a trigger when its mapping uses the '~' prefix.
+---
+ src/joystick/SDL_gamepad.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
 diff --git a/src/joystick/SDL_gamepad.c b/src/joystick/SDL_gamepad.c
 index c09b6e46c..454f93d82 100644
 --- a/src/joystick/SDL_gamepad.c

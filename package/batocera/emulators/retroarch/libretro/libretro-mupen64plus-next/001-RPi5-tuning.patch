@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Tue, 5 Dec 2023 16:17:57 +1000
+Subject: [PATCH] Makefile: use GLES 3 on the Raspberry Pi 5
+
+Set the GLES3 and MESA options.
+---
+ Makefile |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/Makefile b/Makefile
+index e9df9b1884..802ef834ad 100644
+--- a/Makefile
++++ b/Makefile
+@@ -148,6 +148,10 @@ else ifneq (,$(findstring rpi,$(platform)))
+       GLES3 = 1
+       MESA = 1
+    endif
++   ifneq (,$(findstring rpi5,$(platform)))
++      GLES3 = 1
++      MESA = 1
++   endif
+    ifeq ($(MESA), 1)
+       GL_LIB := -lGLESv2
+    else

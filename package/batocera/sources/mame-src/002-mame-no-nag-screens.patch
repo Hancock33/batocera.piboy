@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 12 Oct 2021 23:45:46 -0400
+Subject: [PATCH] ui: skip the warning screens
+
+Do not show the game information and warnings at start-up.
+---
+ src/frontend/mame/ui/ui.cpp |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/src/frontend/mame/ui/ui.cpp b/src/frontend/mame/ui/ui.cpp
 index f92c4abb38a..e0e80558d2f 100644
 --- a/src/frontend/mame/ui/ui.cpp

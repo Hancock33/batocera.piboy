@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 1 Jan 2026 08:52:46 +0000
+Subject: [PATCH] imgui_manager: use fa-solid-900.ttf
+
+Match the name of the installed Font Awesome file.
+---
+ src/util/imgui_manager.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/util/imgui_manager.cpp b/src/util/imgui_manager.cpp
 index 162914ccf..f5b88aac4 100644
 --- a/src/util/imgui_manager.cpp

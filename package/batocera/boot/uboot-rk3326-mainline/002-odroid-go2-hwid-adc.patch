@@ -1,4 +1,13 @@
-odroid_go2: export the raw hwid ADC value and fall back to a generic board
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 23:50:27 +1000
+Subject: [PATCH] odroid_go2: export the raw hwid ADC value and fall back to a generic board
+
+Boot scripts can then use the hwid_adc variable to recognise other
+handhelds.
+---
+ board/hardkernel/odroid_go2/go2.c |   13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/board/hardkernel/odroid_go2/go2.c b/board/hardkernel/odroid_go2/go2.c
 --- a/board/hardkernel/odroid_go2/go2.c

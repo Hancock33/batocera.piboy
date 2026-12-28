@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: viewport-cover
+
+Clip extreme vertices and check pixel centres at seams (rfandango/azahar-rf af34792).
+No diagnostic counters or per-title logic.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/15-viewport-cover.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/pica/pica_core.cpp |   21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/src/video_core/pica/pica_core.cpp b/src/video_core/pica/pica_core.cpp
+index ae83bb4..063e2f4 100644
+--- a/src/video_core/pica/pica_core.cpp
++++ b/src/video_core/pica/pica_core.cpp
+@@ -3744,6 +3744,16 @@ bool PicaCore::ForDrawnTriangles(bool is_indexed, u32 most_vertices, f32& width,
+         drawn = KeepWhere(drawn, [](const ClipPoint& p) { return p.w * DEPTH_TOLERANCE - p.z; });
+         drawn = KeepWhere(drawn,
+                           [](const ClipPoint& p) { return p.z + p.w * (1.f + DEPTH_TOLERANCE); });
++        // And what lies far beside the viewport, a band of a quarter of it left around: a
++        // corner close to the plane of the eye lands millions of pixels out, too far to say
++        // where its edges pass a pixel (FAR_OUT below), and its triangle was then not counted
++        // on, though what it covers of the viewport is plain. A backdrop around the camera has
++        // such triangles whenever the camera turns one of them edge on.
++        constexpr f32 BAND = 1.5f;
++        drawn = KeepWhere(drawn, [](const ClipPoint& p) { return p.w * BAND - p.x; });
++        drawn = KeepWhere(drawn, [](const ClipPoint& p) { return p.w * BAND + p.x; });
++        drawn = KeepWhere(drawn, [](const ClipPoint& p) { return p.w * BAND - p.y; });
++        drawn = KeepWhere(drawn, [](const ClipPoint& p) { return p.w * BAND + p.y; });
+         if (drawn.size() < 3) {
+             continue;
+         }
+@@ -3839,6 +3849,17 @@ bool PicaCore::MeshCoversViewport(bool is_indexed, bool* exactly) {
+     CITRA_FRAME_DUMP(
+         "  draw: its {} triangles leave {:.2f} square pixels of the viewport uncovered", triangles,
+         left);
++    // What is left may be seams. Each triangle is cut on its own, at the depth range and beside
++    // the viewport, and where two that share an edge are cut, the cuts come out a rounding
++    // error apart: a gap a hundred-thousandth of a pixel wide and as long as the edge, which
++    // adds up to more than rounding is allowed here. A seam is no hole, since no pixel's middle
++    // lies in it (the GPU draws the triangles uncut, and their shared edge is one edge). So
++    // where little is left, the pixels' middles are asked one by one, as of a large mesh.
++    constexpr f32 SEAMS_AT_MOST = 1.f;
++    if (left > LEFT_BY_ROUNDING && left <= SEAMS_AT_MOST &&
++        LargeMeshCoversPixels(is_indexed, TwinState(false))) {
++        left = 0.f;
++    }
+     if (left > LEFT_BY_ROUNDING) {
+         return false;
+     }

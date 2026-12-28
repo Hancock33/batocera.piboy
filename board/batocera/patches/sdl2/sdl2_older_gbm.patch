@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 3 Jan 2022 21:59:45 +0000
+Subject: [PATCH] configure: accept gbm 9.0.0
+
+Lower the minimum version so that boards with older GBM libraries can
+use KMS/DRM.
+---
+ configure    |   20 ++++++++++----------
+ configure.ac |    2 +-
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
 diff --git a/configure b/configure
 index 0246e2e59..f9b5ca3e7 100755
 --- a/configure

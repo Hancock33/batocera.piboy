@@ -85,8 +85,8 @@ get_partition_size_mb() {
     echo $((size_kb / 1024 / 1024))
 }
 
-# Executing parameters and watch background pid
-# Changes text messages parsed to dialog --mixedgauge
+# Execute parameters and watch the background pid
+# Change text messages passed to dialog --mixedgauge
 function textoutput()
 {
     local cmd_str="$3"
@@ -108,7 +108,7 @@ function textoutput()
     wait $pid
     ret=$?
     echo "cmd code:$ret" >> "$LOG"
-    arr[$1]=$ret #msg: Depends from return value
+    arr[$1]=$ret #msg: Depends on return value
     if [ $ret -ne 0 ]; then
         display_error
     fi
@@ -207,7 +207,7 @@ if grep -qE '^[ ]*autoresize[ ]*=[ ]*true[ ]*$' "${BOOTCONF}"; then
             fi
             ;;
         7)
-            if test "${PARTTYPE}" = "ext4" && "$FORMAT_ALLOWED" = true
+            if test "${PARTTYPE}" = "ext4" && test "${FORMAT_ALLOWED}" = true
             then
                 echo "Step $i: Formatting the ext4 file system" >> "$LOG"
                 textoutput $i 60 "mkfs.ext4 -L SHARE -q -F -F ${PART}"
@@ -218,7 +218,8 @@ if grep -qE '^[ ]*autoresize[ ]*=[ ]*true[ ]*$' "${BOOTCONF}"; then
             ;;
         9)
             echo "Step $i: Checking ext4 file system" >> "$LOG"
-            textoutput $i 70 "e2fsck -f -p ${PART}"
+            # e2fsck returns 1 when it fixed errors, this is a success
+            textoutput $i 70 "e2fsck -f -p ${PART} || test \$? -eq 1"
             ;;
         11)
             echo "Step $i: Resizing ext4 file system" >> "$LOG"

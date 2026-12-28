@@ -1,0 +1,61 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 22 May 2022 18:23:18 +0100
+Subject: [PATCH] Use the Batocera folders
+
+Change the configuration, BIOS and backup memory paths.
+---
+ yabause/src/retro_arena/Preference.cpp |    2 +-
+ yabause/src/retro_arena/main.cpp       |    8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/yabause/src/retro_arena/Preference.cpp b/yabause/src/retro_arena/Preference.cpp
+index 6231dde..efe5504 100644
+--- a/yabause/src/retro_arena/Preference.cpp
++++ b/yabause/src/retro_arena/Preference.cpp
+@@ -17,7 +17,7 @@ Preference::Preference( const std::string & filename ){
+   }
+ 
+   std::string home_dir = getenv("HOME");
+-  home_dir += "/.yabasanshiro/";
++  home_dir = "/userdata/system/configs/yabasanshiro/";
+ 
+   this->filename = home_dir + input_trace_filename + ".config";
+ 
+diff --git a/yabause/src/retro_arena/main.cpp b/yabause/src/retro_arena/main.cpp
+index f676014..65a58ad 100644
+--- a/yabause/src/retro_arena/main.cpp
++++ b/yabause/src/retro_arena/main.cpp
+@@ -80,7 +80,7 @@ static char last_state_filename[256] = "\0";
+ char s_savepath[256] ="\0";
+ 
+ extern "C" {
+-static char biospath[256] = "/home/pigaming/RetroPie/BIOS/saturn/bios.bin";
++static char biospath[256] = "/userdata/bios/saturn_bios.bin";
+ static char cdpath[256] = ""; ///home/pigaming/RetroPie/roms/saturn/nights.cue";
+ //static char cdpath[256] = "/home/pigaming/RetroPie/roms/saturn/gd.cue";
+ //static char cdpath[256] = "/home/pigaming/RetroPie/roms/saturn/Virtua Fighter Kids (1996)(Sega)(JP).ccd";
+@@ -385,12 +385,12 @@ int main(int argc, char** argv)
+ 
+   // Inisialize home directory
+   std::string home_dir = getenv("HOME");
+-  home_dir += "/.yabasanshiro/";
++  home_dir = "/userdata/system/configs/yabasanshiro/";
+   struct stat st = {0};
+   if (stat(home_dir.c_str(), &st) == -1) {
+     mkdir(home_dir.c_str(), 0700);
+   }  
+-  std::string bckup_dir = home_dir + "backup.bin";
++  std::string bckup_dir = "/userdata/saves/saturn/backup.bin";
+   strcpy( buppath, bckup_dir.c_str() );
+   strcpy( s_savepath, home_dir.c_str() );
+   g_keymap_filename = home_dir + "keymapv2.json";
+@@ -787,7 +787,7 @@ int main(int argc, char** argv)
+         if( ret == 0 ){
+           char pngname[256];
+           snprintf(pngname,256,"%s/%s_%d.png", s_savepath, cdip->itemnum, e.user.code);
+-          fs::copy(tmpfilename, pngname, fs::copy_options::overwrite_existing );
++          system((std::string("cp -f ") + tmpfilename + " " + pngname).c_str());
+         }
+         hideMenuScreen();
+       }

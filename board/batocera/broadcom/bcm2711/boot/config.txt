@@ -119,7 +119,7 @@ boot_delay=3
 # uncomment if you don't want the rainbow at startup
 disable_splash=1
 
-# enable UART (required for for retroflag)
+# enable UART (required for retroflag)
 # affect rpi performances
 # enable_uart=1
 

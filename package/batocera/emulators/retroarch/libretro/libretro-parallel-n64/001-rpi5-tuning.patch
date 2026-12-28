@@ -1,7 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Tue, 5 Dec 2023 16:17:57 +1000
+Subject: [PATCH] Makefile: add the 64-bit Raspberry Pi 5
+
+Use ParaLLEl with Vulkan and the AArch64 recompiler.
+---
+ Makefile |    9 +++++++++
+ 1 file changed, 9 insertions(+)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -214,6 +214,15 @@ else ifneq (,$(findstring unix,$(platform)))
+@@ -252,6 +252,15 @@ else ifneq (,$(findstring unix,$(platform)))
           HAVE_NEON = 0
           HAVE_OPENGL = 0
           GLES = 0

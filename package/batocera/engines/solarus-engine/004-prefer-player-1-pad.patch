@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 08:43:43 +0000
+Subject: [PATCH] InputEvent: prefer the controller of player 1
+
+Its identifier may not be the lowest one, so check it before the others.
+---
+ src/core/InputEvent.cpp |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/src/core/InputEvent.cpp b/src/core/InputEvent.cpp
+index 28ccf2c..410b0ee 100644
+--- a/src/core/InputEvent.cpp
++++ b/src/core/InputEvent.cpp
+@@ -1015,6 +1015,13 @@ void InputEvent::set_legacy_joypad_enabled(bool joypad_enabled) {
+  * @return other joypad or nullptr if none
+  */
+ JoypadPtr InputEvent::other_joypad(const JoypadPtr& joypad) {
++  if (joypad == nullptr) {
++    // Any joypad will do: prefer player 1, whose id may not be the lowest.
++    const auto it = joypads.find(joypad_id_from_index(0));
++    if (it != joypads.end()) {
++      return it->second;
++    }
++  }
+   for (const auto& p : joypads) {
+     if (p.second != joypad) {
+       return p.second;

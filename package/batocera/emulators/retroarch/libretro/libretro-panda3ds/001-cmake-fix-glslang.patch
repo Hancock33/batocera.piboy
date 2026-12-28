@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 22 Mar 2025 15:21:27 +0000
+Subject: [PATCH] cmake: use the glslang package
+
+Look for glslang directly instead of as a component of Vulkan.
+---
+ CMakeLists.txt |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 2f4d9df2..d2f945ab 100644
 --- a/CMakeLists.txt

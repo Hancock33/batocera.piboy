@@ -2,7 +2,7 @@
 #
 # WM8960 HAT driver and audio config
 #
-# Run after S06audio
+# Run before S20audio, which waits for the sound card
 #
 
 audiohat="$(/usr/bin/batocera-settings-get system.power.switch)"

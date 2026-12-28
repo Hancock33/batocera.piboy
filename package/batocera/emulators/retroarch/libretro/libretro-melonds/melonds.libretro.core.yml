@@ -54,10 +54,10 @@ custom_features:
       Touch Screen: Touch
       Right Stick: Joystick
 file_extensions:
-  - nds
+  - 7z
   - dsi
   - ids
+  - nds
   - zip
-  - 7z
 systems:
   - nds

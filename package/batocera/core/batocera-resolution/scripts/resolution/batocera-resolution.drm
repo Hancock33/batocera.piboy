@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # the mode format is : 17.720x576.50 (the drm number + resolution + hz).
-# the idea is to detect at setMode that the tv changed (ie, don't set mode 17 if on the tv i configured, 17 is 640x480 and that on the new one, this is a different resolution)
-# at the same time, we keep in /var/run/drmMode the single drm number so that emulators patches remain simple
+# the idea is to detect at setMode that the tv changed (i.e. don't set mode 17 if on the tv I configured, 17 is 640x480 and on the new one it is a different resolution)
+# at the same time, we keep in /var/run/drmMode the single drm number so that emulator patches remain simple
 
 f_usage() {
     echo "${0} listModes" >&2
@@ -96,7 +96,7 @@ f_minTomaxResolution() {
 	if test "${CURRENTWIDTH}" -le "${MAXWIDTH}" -a "${CURRENTHEIGHT}" -le "${MAXHEIGHT}"
 	then
 	    # hack for the rpi4 => need to avoid resolution 1360x768 (see batocera-drminfo-no-1360x768.c)
-	    # i don't like this hack, but this is to avoid a duplication of the file for the rpi4 #specific issue
+	    # I don't like this hack, but it avoids duplicating the file for the rpi4 #specific issue
 	    ARCH=$(cat /usr/share/batocera/batocera.arch)
 	    if ! test "${ARCH}" = "bcm2711" -a "${CURRENTWIDTH}" = 1360 -a "${CURRENTHEIGHT}" = 768
 	    then
@@ -106,7 +106,7 @@ f_minTomaxResolution() {
 
 	# select a new one
 	# select the first one valid
-	# is it the best ? or should we loop to search the first with the same ratio ?
+	# is it the best? or should we loop to search for the first with the same ratio?
 	# Highest resolution first, but list [p]rogressive before [i]nterlaced (p is omitted by default)
 	f_listModes | sed -e "/i)$/!"s+")$"+"p)"+ -e s+"^\([^:]*\):[^ ]* \([0-9]*x[0-9]*\) \([0-9]*\)Hz (\(.*\))$"+"\2_\3_\4:\1:\2"+ | sort -nr | sed -e "s/_[0-9]*x[0-9]*[pi]//" |
             while IFS=':\n' read SORTSTR SUGGMODE SUGGRESOLUTION

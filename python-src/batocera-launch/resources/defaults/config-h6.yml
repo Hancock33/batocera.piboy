@@ -1,12 +1,6 @@
-atomiswave:
-  emulator: flycast
-  core:     flycast
 cdi:
   emulator: libretro
   core:     mame
-dreamcast:
-  emulator: flycast
-  core:     flycast
 flash:
   emulator: lightspark
   core:     lightspark
@@ -34,21 +28,9 @@ namco11:
 namco12:
   emulator: libretro
   core:     mame
-naomi:
-  emulator: flycast
-  core:     flycast
-naomi2:
-  emulator: flycast
-  core:     flycast
 nds:
   emulator: dsperate
   core:     dsperate
-oricatmos:
-  emulator: libretro
-  core:     mame
-systemsp:
-  emulator: flycast
-  core:     flycast
 taitofx1:
   emulator: libretro
   core:     mame

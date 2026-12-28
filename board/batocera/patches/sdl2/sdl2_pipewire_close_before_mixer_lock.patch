@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 24 Nov 2026 15:10:59 +1000
+Subject: [PATCH] audio: close the device before taking the mixer lock
+
+Backends with their own callback thread, such as PipeWire, must stop it
+before the lock and buffers are released.
+---
+ src/audio/SDL_audio.c |    9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
 --- a/src/audio/SDL_audio.c
 +++ b/src/audio/SDL_audio.c
 @@ -1205,6 +1205,11 @@

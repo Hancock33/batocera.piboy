@@ -12,6 +12,13 @@ shared_features:
   - bezel.tattoo_corner
   - bezel.tattoo_file
   - bezel.resize_tattoo
+custom_features:
+  raptor_setup_menu:
+    prompt:      START MENU
+    description: Show the text menu before the game, to change the sound and control setup.
+    choices:
+      "Off (Default)": disabled
+      "On": enabled
 file_extensions:
   - game
 systems:

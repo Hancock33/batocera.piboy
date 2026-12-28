@@ -8,13 +8,20 @@ SWITCHRES_VERSION = v2.2.2
 SWITCHRES_SITE = $(call github,antonioginer,switchres,$(SWITCHRES_VERSION))
 SWITCHRES_LICENSE = GPL-2.0+
 SWITCHRES_DEPENDENCIES = libdrm sdl2 sdl2_ttf
+SWITCHRES_DEPENDENCIES += host-pkgconf
 
 SWITCHRES_INSTALL_STAGING = YES
 SWITCHRES_LIB_VERSION = $(patsubst v%,%,$(SWITCHRES_VERSION))
 
-ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
-SWITCHRES_DEPENDENCIES += xserver_xorg-server
+ifeq ($(BR2_PACKAGE_XLIB_LIBXRANDR),y)
+SWITCHRES_DEPENDENCIES += xlib_libXrandr
 endif
+
+# the makefile sets its own flags and ignores ours
+define SWITCHRES_SET_OPTIMIZATION
+	$(SED) 's|^CPPFLAGS = -O3|CPPFLAGS = $(TARGET_CXXFLAGS)|' $(@D)/makefile
+endef
+SWITCHRES_POST_PATCH_HOOKS += SWITCHRES_SET_OPTIMIZATION
 
 define SWITCHRES_BUILD_CMDS
 	# Cross-compile standalone and libswitchres
@@ -22,9 +29,9 @@ define SWITCHRES_BUILD_CMDS
 		PATH="$(HOST_DIR)/bin:$$PATH" \
 		CC="$(TARGET_CC)" \
 		CXX="$(TARGET_CXX)" \
+		AR="$(TARGET_AR)" \
 		PREFIX="$(STAGING_DIR)/usr" \
 		PKG_CONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
-		CPPFLAGS="-I$(STAGING_DIR)/usr/include -I$(STAGING_DIR)/usr/include/libdrm" \
 		$(MAKE) all grid
 endef
 
@@ -33,7 +40,6 @@ define SWITCHRES_INSTALL_STAGING_CMDS
 		PATH="$(HOST_DIR)/bin:$$PATH" \
 		CC="$(TARGET_CC)" \
 		CXX="$(TARGET_CXX)" \
-		BASE_DIR="" \
 		PREFIX="$(STAGING_DIR)/usr" \
 		PKG_CONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
 		$(MAKE) install

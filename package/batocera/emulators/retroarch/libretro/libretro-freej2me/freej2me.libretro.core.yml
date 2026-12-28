@@ -51,7 +51,7 @@ custom_features:
     group: SYSTEM
     prompt: DOJA API VERSION
     choices:
-      DoJa-1.0: 10DoJa-1.0
+      DoJa-1.0: '10'
       DoJa-2.0 & 1.5 OE: '20'
       DoJa-3.0 & 2.5 OE: '30'
       DoJa-3.5: '35'

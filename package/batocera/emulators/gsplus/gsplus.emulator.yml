@@ -26,9 +26,9 @@ custom_features:
       APPLE2GS-BIOS.ROM: APPLE2GS-BIOS.ROM
 file_extensions:
   - do
+  - dsk
   - nib
   - po
-  - dsk
 systems:
   - apple2
   - name: apple2gs

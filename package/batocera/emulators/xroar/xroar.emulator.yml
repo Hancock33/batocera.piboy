@@ -70,24 +70,24 @@ custom_features:
       Enabled: True
       Disabled: False
 file_extensions:
-  - wav
+  - 7z
   - cas
   - rom
+  - wav
   - zip
-  - 7z
 systems:
   - name: coco
     file_extensions:
       add:
-        - dsk
         - ccc
+        - dsk
   - name: dragon64
     file_extensions:
       add:
-        - dsk
-        - dmk
-        - ccc
         - bin
+        - ccc
+        - dmk
+        - dsk
   - name: mc10
     file_extensions:
       add:

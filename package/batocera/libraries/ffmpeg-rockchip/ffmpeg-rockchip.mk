@@ -24,7 +24,6 @@ FFMPEG_ROCKCHIP_INSTALL_STAGING = YES
 
 FFMPEG_ROCKCHIP_CPE_ID_VENDOR = ffmpeg
 
-FFMPEG_ROCKCHIP_CONF_OPTS = --prefix=/usr
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-avisynth
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-cuda
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-cuvid
@@ -57,10 +56,13 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --enable-network
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-optimizations
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-runtime-cpudetect
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-swscale-alpha
+FFMPEG_ROCKCHIP_CONF_OPTS += --prefix=/usr
 
 # batocera - ensure rockchip hwaccel is enabled
 ifeq ($(BR2_PACKAGE_ROCKCHIP_RGA)$(BR2_PACKAGE_ROCKCHIP_MPP),yy)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-rkmpp --enable-rkrga --enable-version3
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-rkmpp
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-rkrga
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-version3
 FFMPEG_ROCKCHIP_DEPENDENCIES += rockchip-mpp rockchip-rga
 endif
 
@@ -137,44 +139,54 @@ else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-swscale
 endif
 
+# configure reads these in order, so --disable-<type>s has to come before the
+# --enable-<type>= list, otherwise it switches the whole list off again
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_ENCODERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_ENCODERS)),--enable-encoder=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-encoders
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_ENCODERS)),--enable-encoder=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DECODERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DECODERS)),--enable-decoder=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-decoders
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DECODERS)),--enable-decoder=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_MUXERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_MUXERS)),--enable-muxer=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-muxers
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_MUXERS)),--enable-muxer=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DEMUXERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DEMUXERS)),--enable-demuxer=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-demuxers
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_DEMUXERS)),--enable-demuxer=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PARSERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PARSERS)),--enable-parser=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-parsers
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PARSERS)),--enable-parser=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_BSFS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_BSFS)),--enable-bsf=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-bsfs
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_BSFS)),--enable-bsf=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PROTOCOLS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PROTOCOLS)),--enable-protocol=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-protocols
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_PROTOCOLS)),--enable-protocol=$(x))
 endif
 
 ifneq ($(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_FILTERS)),all)
-FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_FILTERS)),--enable-filter=$(x))
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-filters
+
+FFMPEG_ROCKCHIP_CONF_OPTS += $(foreach x,$(call qstrip,$(BR2_PACKAGE_FFMPEG_ROCKCHIP_FILTERS)),--enable-filter=$(x))
 endif
 
 ifeq ($(BR2_PACKAGE_FFMPEG_ROCKCHIP_INDEVS),y)
@@ -233,7 +245,8 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libcdio
 endif
 
 ifeq ($(BR2_PACKAGE_GNUTLS),y)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-gnutls --disable-openssl
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-openssl
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-gnutls
 FFMPEG_ROCKCHIP_DEPENDENCIES += gnutls
 else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-gnutls
@@ -248,10 +261,6 @@ endif
 else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-openssl
 endif
-endif
-
-ifeq ($(BR2_PACKAGE_FFMPEG_ROCKCHIP_GPL)$(BR2_PACKAGE_LIBEBUR128),yy)
-FFMPEG_ROCKCHIP_DEPENDENCIES += libebur128
 endif
 
 ifeq ($(BR2_PACKAGE_LIBDRM),y)
@@ -289,16 +298,11 @@ else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-vdpau
 endif
 
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mmal --disable-omx --disable-omx-rpi
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-mmal
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-omx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-omx-rpi
 
-# To avoid a circular dependency only use opencv if opencv itself does
-# not depend on ffmpeg.
-ifeq ($(BR2_PACKAGE_OPENCV3_LIB_IMGPROC)x$(BR2_PACKAGE_OPENCV3_WITH_FFMPEG),yx)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libopencv
-FFMPEG_ROCKCHIP_DEPENDENCIES += opencv3
-else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libopencv
-endif
 
 ifeq ($(BR2_PACKAGE_OPUS),y)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libopus
@@ -329,13 +333,16 @@ FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libbluray
 endif
 
 ifeq ($(BR2_PACKAGE_LIBVPL),y)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libvpl --disable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libvpl
 FFMPEG_ROCKCHIP_DEPENDENCIES += libvpl
 else ifeq ($(BR2_PACKAGE_INTEL_MEDIASDK),y)
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvpl --enable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvpl
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libmfx
 FFMPEG_ROCKCHIP_DEPENDENCIES += intel-mediasdk
 else
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvpl --disable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libmfx
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-libvpl
 endif
 
 ifeq ($(BR2_PACKAGE_RTMPDUMP),y)
@@ -382,11 +389,14 @@ endif
 
 # batocera - add cuda & nvenc
 ifeq ($(BR2_PACKAGE_NVIDIA_OPEN_DRIVER_CUDA),y)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-cuda --enable-cuvid --enable-nvdec --enable-nvenc
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-cuda
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-cuvid
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-nvdec
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-nvenc
 FFMPEG_ROCKCHIP_DEPENDENCIES += nv-codec-headers
 endif
 
-# ffmpeg freetype support require fenv.h which is only
+# ffmpeg freetype support requires fenv.h which is only
 # available/working on glibc.
 # The microblaze variant doesn't provide the needed exceptions
 ifeq ($(BR2_PACKAGE_FREETYPE)$(BR2_TOOLCHAIN_USES_GLIBC)x$(BR2_microblaze),yyx)
@@ -496,7 +506,8 @@ endif
 ifeq ($(BR2_ARM_CPU_ARMV6)$(BR2_ARM_CPU_ARMV7A),y)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-armv6
 else
-FFMPEG_ROCKCHIP_CONF_OPTS += --disable-armv6 --disable-armv6t2
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-armv6
+FFMPEG_ROCKCHIP_CONF_OPTS += --disable-armv6t2
 endif
 ifeq ($(BR2_ARM_CPU_HAS_VFPV2),y)
 FFMPEG_ROCKCHIP_CONF_OPTS += --enable-vfp
@@ -513,7 +524,8 @@ endif
 
 # batocera
 ifeq ($(BR2_PACKAGE_VULKAN_HEADERS)$(BR2_PACKAGE_VULKAN_LOADER)$(BR2_PACKAGE_SHADERC),yyy)
-FFMPEG_ROCKCHIP_CONF_OPTS += --enable-vulkan --enable-libshaderc
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-libshaderc
+FFMPEG_ROCKCHIP_CONF_OPTS += --enable-vulkan
 FFMPEG_ROCKCHIP_DEPENDENCIES += shaderc vulkan-headers vulkan-loader
 else
 FFMPEG_ROCKCHIP_CONF_OPTS += --disable-vulkan

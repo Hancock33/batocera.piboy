@@ -23,14 +23,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from batocera_common.dataclasses import cached_dataclass
-from batocera_launch_libretro import AssociatedMouseMixin, Core, DisableAnalogModeMixin
+from batocera_launch_libretro import AssociatedMouseMixin, Core, DisableAnalogModeMixin, GLCoreForceMixin
 
 if TYPE_CHECKING:
     from batocera_launch import LibretroConfig
 
 
 @cached_dataclass
-class Azahar(AssociatedMouseMixin, DisableAnalogModeMixin, Core):
+class Azahar(AssociatedMouseMixin, DisableAnalogModeMixin, GLCoreForceMixin, Core):
     @property
     def disables_bezel(self) -> bool:
         return self.config.get('3ds_screen_layout', 'default') != 'default'

@@ -1592,7 +1592,7 @@ class ZArchiveWriter:
         automatically.
         """
         if self._finalized:
-            raise ZArchiveError("archive already finalized")
+            raise ZArchiveError("archive already finalised")
         parts = self._split_path(path)
         if not parts:
             raise ZArchiveError("empty file path")
@@ -1647,7 +1647,7 @@ class ZArchiveWriter:
     def append(self, data: bytes) -> None:
         """Append data to the file opened by the last :meth:`start_file`."""
         if self._finalized:
-            raise ZArchiveError("archive already finalized")
+            raise ZArchiveError("archive already finalised")
         total = len(data)
         view = memoryview(data)
         pos = 0

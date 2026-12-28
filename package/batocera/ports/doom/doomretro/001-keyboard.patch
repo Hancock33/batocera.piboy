@@ -1,7 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 1 May 2022 22:40:46 +0100
+Subject: [PATCH] m_config: change the default controller mapping
+
+Use the D-pad for the movements and add a jump button.
+---
+ src/m_config.h |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
 diff --git a/src/m_config.h b/src/m_config.h
 --- a/src/m_config.h
 +++ b/src/m_config.h
-@@ -1326,7 +1326,7 @@ enum
+@@ -1330,7 +1330,7 @@ enum
  
  #define CONTROLLERALWAYSRUN_DEFAULT             0
  #define CONTROLLERAUTOMAP_DEFAULT               CONTROLLER_BACK
@@ -10,7 +20,7 @@ diff --git a/src/m_config.h b/src/m_config.h
  #define CONTROLLERBFG9000_DEFAULT               0
  #define CONTROLLERCALAMITYBLADE_DEFAULT         0
  #define CONTROLLERINCINERATOR_DEFAULT           0
-@@ -1338,12 +1338,12 @@ enum
+@@ -1342,12 +1342,12 @@ enum
  #define CONTROLLERFIRE_DEFAULT                  CONTROLLER_RIGHT_TRIGGER
  #define CONTROLLERFISTS_DEFAULT                 0
  #define CONTROLLERFOLLOWMODE_DEFAULT            0
@@ -26,7 +36,7 @@ diff --git a/src/m_config.h b/src/m_config.h
  #define CONTROLLERLOOKCENTER_DEFAULT            0
  #define CONTROLLERLOOKDOWN_DEFAULT              0
  #define CONTROLLERLOOKUP_DEFAULT                0
-@@ -1356,10 +1356,10 @@ enum
+@@ -1360,10 +1360,10 @@ enum
  #define CONTROLLERPREVWEAPON_DEFAULT            CONTROLLER_LEFT_SHOULDER
  #define CONTROLLERQUICKMELEE_DEFAULT            0
  #define CONTROLLERQUICKSWITCH_DEFAULT           0

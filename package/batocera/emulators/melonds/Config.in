@@ -1,15 +1,19 @@
 config BR2_PACKAGE_MELONDS
 	bool "melonds"
+	depends on BR2_PACKAGE_XORG7
 	select BR2_PACKAGE_BATOCERA_QT6
 	select BR2_PACKAGE_ECM
 	select BR2_PACKAGE_ENET
+	select BR2_PACKAGE_FAAD2
 	select BR2_PACKAGE_LIBARCHIVE
 	select BR2_PACKAGE_LIBEPOXY
 	select BR2_PACKAGE_QT6MULTIMEDIA
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_SLIRP
+	select BR2_PACKAGE_XLIB_LIBX11
+	select BR2_PACKAGE_ZSTD
 
 	help
-	  A Ninteno DS emulator
+	  A Nintendo DS emulator
 
 	  http://melonds.kuribo64.net/

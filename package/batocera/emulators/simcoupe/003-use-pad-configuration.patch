@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 27 Jul 2021 18:05:09 +0100
+Subject: [PATCH] Joystick: use the controller settings
+
+Apply the configured buttons, including the hotkey to exit.
+---
+ Base/Joystick.cpp |   50 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+
 diff --git a/Base/Joystick.cpp b/Base/Joystick.cpp
 index 4a08854..ceae0e7 100644
 --- a/Base/Joystick.cpp
@@ -29,18 +39,18 @@ index 4a08854..ceae0e7 100644
 +    if (nJoystick_ == 0)
 +    {
 +      a = GetOption(joya1);
-+      b = GetOption(joya1);
-+      x = GetOption(joya1);
-+      y = GetOption(joya1);
++      b = GetOption(joyb1);
++      x = GetOption(joyx1);
++      y = GetOption(joyy1);
 +      hotKey = GetOption(joyhkey1);
 +      start = GetOption(joystart1);
 +    }
 +    else
 +    {
 +      a = GetOption(joya2);
-+      b = GetOption(joya2);
-+      x = GetOption(joya2);
-+      y = GetOption(joya2);
++      b = GetOption(joyb2);
++      x = GetOption(joyx2);
++      y = GetOption(joyy2);
 +      hotKey = GetOption(joyhkey2);
 +      start = GetOption(joystart2);
 +    }

@@ -24,7 +24,7 @@ import logging
 from typing import TYPE_CHECKING
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import CONFIGS, SAVES
+from batocera_common.paths import CONFIGS, ROMS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
 
 if TYPE_CHECKING:
@@ -48,6 +48,10 @@ class CatacombGL(Emulator):
                 'menu': 'KEY_ESC',
             },
         }
+
+    @cached_property
+    def roms_dir(self) -> Path:
+        return ROMS / 'ports' / 'catacomb'
 
     @cached_property
     def config_dir(self) -> Path:
@@ -87,9 +91,12 @@ class CatacombGL(Emulator):
 
         # Read the existing file content
         ini_content = config_file.read_text().splitlines() if config_file.exists() else []
-        ini_dict: dict[str, str | Path] = {
-            line.split('=')[0]: line.split('=')[1] for line in ini_content if '=' in line
-        }
+        ini_dict: dict[str, str | Path] = {}
+        for line in ini_content:
+            # split at the last '=', as the game does: '=' can itself be a bound key
+            key, separator, value = line.rpartition('=')
+            if separator:
+                ini_dict[key] = value
         ini_dict.update(required_paths)
 
         # Update or add required paths

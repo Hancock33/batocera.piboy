@@ -20,6 +20,7 @@ HOST_ECWOLF_CONF_OPTS += -DTOOLS_ONLY=ON
 ECWOLF_CONF_OPTS += -DFORCE_CROSSCOMPILE=ON
 ECWOLF_CONF_OPTS += -DGPL=ON
 ECWOLF_CONF_OPTS += -DIMPORT_EXECUTABLES="$(HOST_ECWOLF_BUILDDIR)/ImportExecutables.cmake"
+ECWOLF_CONF_OPTS += -DNO_GTK=ON
 
 define ECWOLF_CROSS
 	$(HOST_ECWOLF_BUILDDIR)/deps/gdtoa/arithchk > $(@D)/deps/gdtoa/arith.h
@@ -34,9 +35,6 @@ define ECWOLF_INSTALL_TARGET_CMDS
 	$(TARGET_STRIP) $(TARGET_DIR)/usr/share/ecwolf/ecwolf
 	$(INSTALL) -D -m 0644 $(@D)/ecwolf.pk3 $(TARGET_DIR)/usr/share/ecwolf/ecwolf.pk3
 	ln -sf /usr/share/ecwolf/ecwolf $(TARGET_DIR)/usr/bin/ecwolf
-
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(ECWOLF_PKGDIR)/ecwolf.keys
 endef
 
 $(eval $(cmake-package))

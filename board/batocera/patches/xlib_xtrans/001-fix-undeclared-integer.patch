@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 4 Nov 2024 19:45:14 +1000
+Subject: [PATCH] Xtrans: declare the missing loop variable
+
+Add the declaration of i to fix the build.
+---
+ Xtrans.c |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/Xtrans.c b/Xtrans.c
 index c595bc2f4f..6228af579e 100644
 --- a/Xtrans.c

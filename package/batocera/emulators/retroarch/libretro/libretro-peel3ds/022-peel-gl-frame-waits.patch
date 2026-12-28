@@ -1,0 +1,312 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-frame-waits
+
+Warm lighting and shadow stages while idle. Prioritize both reusable
+GL stages together before waking workers.
+Overlap shader waits with one queued import per timeout. Reuse
+unpacked binaries and reserve headroom for required compilations.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/18-gl-frame-waits.patch
+GPL-3.0-or-later, as the core.
+---
+ .../renderer_opengl/gl_shader_manager.cpp          |  165 ++++++++++++++++----
+ 1 file changed, 135 insertions(+), 30 deletions(-)
+
+diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+index a92385f..bb77499 100644
+--- a/src/video_core/renderer_opengl/gl_shader_manager.cpp
++++ b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+@@ -788,24 +788,29 @@ public:
+         return has_results.load(std::memory_order_relaxed);
+     }
+ 
+-    /// The stand-ins and the program waited for; without any of them, one other
+-    std::vector<Result> TakeWaitedFor(u64 unique_identifier) {
++    // While a long compile is still running, overlap it with at most one
++    // queued binary import per timeout. Keep the last result for normal pacing.
++    std::vector<Result> TakeWaitedFor(u64 unique_identifier, u64 vs, u64 fs,
++                                      bool long_wait = false) {
+         std::vector<Result> taken;
+         std::scoped_lock lock{mutex};
+         for (auto it = results.begin(); it != results.end();) {
+-            if (it->stage || it->unique_identifier == unique_identifier) {
++            if (it->unique_identifier == unique_identifier ||
++                (vs && it->unique_identifier == vs) || (fs && it->unique_identifier == fs)) {
+                 taken.push_back(std::move(*it));
+                 it = results.erase(it);
+             } else {
+                 ++it;
+             }
+         }
+-        if (taken.empty() && !results.empty()) {
++        if (taken.empty() && results.size() >= (long_wait ? 2 : MOST_RESULTS)) {
+             taken.push_back(std::move(results.front()));
+             results.erase(results.begin());
+         }
+-        has_results.store(!results.empty(), std::memory_order_relaxed);
+-        wake.notify_all();
++        if (!taken.empty()) {
++            has_results.store(!results.empty(), std::memory_order_relaxed);
++            wake.notify_all();
++        }
+         return taken;
+     }
+ 
+@@ -828,6 +833,20 @@ public:
+         return taken;
+     }
+ 
++    // Prioritize reusable stages together. Let already-running program
++    // links finish, but do not displace the stages with a full link.
++    void PrioritizeStages(u64 vs, u64 fs) {
++        bool moved;
++        {
++            std::scoped_lock lock{mutex};
++            moved = PromoteLocked(vs);
++            moved |= PromoteLocked(fs);
++        }
++        if (moved) {
++            wake.notify_all();
++        }
++    }
++
+     /// Has the program made next
+     void Prioritize(u64 unique_identifier) {
+         {
+@@ -843,15 +862,16 @@ public:
+     /// limit, when that has passed: true if the program is there. Without a limit the program
+     /// goes to the front of the queue. A thread waited for is never held back by results that
+     /// nobody has taken.
+-    /// `either`: another that ends the wait too
++    /// Wake for either stage or the complete program, whichever arrives first.
+     bool WaitFor(u64 unique_identifier,
+                  std::chrono::microseconds limit = std::chrono::microseconds::max(),
+-                 u64 either = 0) {
++                 u64 either = 0, u64 other_stage = 0) {
+         std::unique_lock lock{mutex};
+         const auto handed_back_now = [&] {
+             return std::any_of(results.begin(), results.end(), [&](const Result& result) {
+                 return result.unique_identifier == unique_identifier ||
+-                       (either != 0 && result.unique_identifier == either);
++                       (either != 0 && result.unique_identifier == either) ||
++                       (other_stage != 0 && result.unique_identifier == other_stage);
+             });
+         };
+         if (handed_back_now()) {
+@@ -1114,7 +1134,8 @@ private:
+ 
+     static constexpr u32 KEPT_VS_FLOOR_KB = 200 * 1024;
+     static constexpr u32 URGENT_FLOOR_KB = 135 * 1024;
+-    static constexpr u32 LAZY_FLOOR_KB = 120 * 1024;
++    // Leave headroom for the game and urgent compiles above the 120 MiB guard.
++    static constexpr u32 LAZY_FLOOR_KB = 160 * 1024;
+     std::chrono::steady_clock::time_point last_trim{};
+     std::chrono::steady_clock::time_point last_urgent{};
+     const u32 max_workers;
+@@ -1685,6 +1706,7 @@ public:
+         if (PeelGL::Metrics()) {
+             std::fprintf(stderr, "peel-gl mode=%d reach=%d w=%d vs_keys=%llu vs_sources=%llu "
+                          "waits=%llu blocked_us=%llu max_us=%llu over16ms=%llu skipped_draws=%llu "
++                         "lit_prefetch=%u lit_hit=%u "
+                          "ahead_looks=%llu ahead_queued=%llu ahead_draws=%llu ahead_us=%llu "
+                          "general_draws=%llu general_waits=%llu general_shaders=%llu "
+                          "shared_draws=%llu own_queued=%llu shared_retired=%llu stand_ins_dropped=%llu eased=%llu\n",
+@@ -1692,7 +1714,8 @@ public:
+                          (unsigned long long)new_vs_keys, (unsigned long long)new_vs_sources,
+                          (unsigned long long)wait_count, (unsigned long long)blocked_us,
+                          (unsigned long long)worst_us, (unsigned long long)long_waits,
+-                         (unsigned long long)skipped_total, (unsigned long long)ahead_looks,
++                         (unsigned long long)skipped_total, prefetch_count, prefetch_hits,
++                         (unsigned long long)ahead_looks,
+                          (unsigned long long)ahead_queued, (unsigned long long)ahead_draws,
+                          (unsigned long long)ahead_us, (unsigned long long)general_draws,
+                          (unsigned long long)general_waits,
+@@ -1714,9 +1737,13 @@ public:
+         }
+         const Common::FrameTrace::ProfileRegion profile;
+         const GLuint handle = glCreateProgram();
+-        const std::vector<u8> binary = unpacked_binaries.contains(unique_identifier)
+-                                           ? found->second.binary
+-                                           : Unpacked(found->second.binary);
++        // Raw binaries already live in the cache throughout glProgramBinary.
++        std::vector<u8> decoded;
++        std::span<const u8> binary = found->second.binary;
++        if (!unpacked_binaries.contains(unique_identifier)) {
++            decoded = Unpacked(binary);
++            binary = decoded;
++        }
+         glProgramBinary(handle, found->second.binary_format, binary.data(),
+                         static_cast<GLsizei>(binary.size()));
+         GLint linked = GL_FALSE;
+@@ -2217,6 +2244,61 @@ public:
+     std::chrono::steady_clock::time_point last_drop_look{};
+     u64 stand_ins_dropped = 0;
+ 
++    // A flat UI often precedes a lit scene. Use its normalized 2D configuration
++    // to warm the common lighting stage, then a shadow map if still idle.
++    // Draw selection is unchanged: only matching sources can use these stages.
++    struct LightingHint {
++        FSConfig config;
++        Pica::Shader::UserConfig user;
++    };
++    std::optional<LightingHint> lighting_hint;
++    bool lighting_done = false;
++    std::array<u64, 2> prefetched_stages{};
++    unsigned prefetch_count = 0;
++    unsigned prefetch_hits = 0;
++    unsigned quiet_frames = 0;
++
++    void WarmLighting() {
++        if (!lighting_hint || lighting_done || !async_compiler ||
++            prefetch_count >= prefetched_stages.size()) {
++            return;
++        }
++        if (!async_pending.empty()) {
++            quiet_frames = 0;
++            return;
++        }
++        const bool shadow = prefetch_count != 0;
++        if (++quiet_frames < (shadow ? 90u : 12u)) {
++            return;
++        }
++        quiet_frames = 0;
++        auto [config, user] = *lighting_hint;
++        lighting_hint.reset();
++        const u32 available = AsyncMemAvailableKb();
++        if (available == ~0u || available < (shadow ? 320u : 240u) * 1024) {
++            lighting_done = true;
++            return;
++        }
++        config.lighting.enable.Assign(1);
++        if (shadow) {
++            config.texture.texture0_type.Assign(Pica::TexturingRegs::TextureConfig::Shadow2D);
++            config.lighting.enable_shadow.Assign(1);
++        }
++        config.framebuffer.alpha_test_func.Assign(Pica::FramebufferRegs::CompareFunc::NotEqual);
++        const auto source = GeneralSource(config, user);
++        const auto id = StageId(source);
++        if (!stage_programs.contains(id) && !async_failed.contains(id) &&
++            async_pending.insert(id).second) {
++            prefetched_stages[prefetch_count++] = id;
++            async_compiler->Queue(id, nullptr, StageSource(source, false), false, false, true);
++            if (!shadow) {
++                lighting_hint.emplace(config, user);
++                return;
++            }
++        }
++        lighting_done = true;
++    }
++
+     void NoteGeneralFs(u64 key, const FSConfig& config, const Pica::Shader::UserConfig& user) {
+         if (!PeelGL::GeneralFs() || async_mode != 2) {
+             return;
+@@ -2238,6 +2320,16 @@ public:
+                      config.lighting.src_num.Value(), stages);
+             return;
+         }
++        if (general->first.lighting.enable) {
++            lighting_done = true;
++            lighting_hint.reset();
++        } else if (!lighting_done && !lighting_hint && async_look_ahead &&
++                   !PeelGL::GeneralFsCheck() && !PeelGL::GeneralFsAlways() &&
++                   !general->first.framebuffer.shadow_rendering &&
++                   general->first.texture.texture0_type ==
++                       Pica::TexturingRegs::TextureConfig::TextureType::Texture2D) {
++            lighting_hint.emplace(general->first, user);
++        }
+         GeneralFs made{GeneralSource(general->first, user), general->second, {}};
+         if (general->first.framebuffer.alpha_test_func ==
+             Pica::FramebufferRegs::CompareFunc::Always) {
+@@ -2432,6 +2524,16 @@ public:
+         const u64 vs = StageId(async_current_vs);
+         const AsyncCompiler::Source& fs_source = GeneralStage(general, true);
+         const u64 fs = StageId(fs_source);
++        if (prefetch_count && prefetch_hits < prefetch_count) {
++            for (auto& id : prefetched_stages) {
++                if (id && id == fs) {
++                    // Count only a completed stage on its first request.
++                    prefetch_hits += stage_programs.contains(fs);
++                    id = 0;
++                    break;
++                }
++            }
++        }
+         const auto missing = [&] {
+             return async_pending.contains(vs) ? vs : async_pending.contains(fs) ? fs : u64{0};
+         };
+@@ -2441,27 +2543,24 @@ public:
+         if (missing() != 0) {
+             general_waits++;
+             PeelMetrics::Add(PeelMetrics::ShaderGeneralWaits);
+-            // (The fragment shader first: it takes the longest)
+-            async_compiler->Prioritize(vs);
+-            async_compiler->Prioritize(fs);
++            async_compiler->PrioritizeStages(vs, fs);
+             if (async_look_ahead) {
+                 ahead_looks++;
+                 async_look_ahead(true);
+                 // (The look put its own in front)
+-                async_compiler->Prioritize(vs);
+-                async_compiler->Prioritize(fs);
++                async_compiler->PrioritizeStages(vs, fs);
+             }
+             ShaderWaitNote note{"stand-in"};
+             while (missing() != 0 && async_pending.contains(exact)) {
+-                async_compiler->WaitFor(missing(), std::chrono::microseconds{8000}, exact);
+-                TakeCompiled(SIZE_MAX, exact);
++                const bool ready = async_compiler->WaitFor(
++                    missing(), std::chrono::microseconds{8000}, exact, fs);
++                TakeCompiled(SIZE_MAX, exact, vs, fs, !ready);
+                 if (const u64 stage = missing(); stage != 0) {
+                     note.Check(stage, [&] { return async_compiler->Describe(stage); });
+                 }
+-                if (missing() != 0 && async_look_ahead) {
++                if (missing() != 0 && async_pending.contains(exact) && async_look_ahead) {
+                     async_look_ahead(false);
+-                    async_compiler->Prioritize(vs);
+-                    async_compiler->Prioritize(fs);
++                    async_compiler->PrioritizeStages(vs, fs);
+                 }
+             }
+             if (FindProgram(exact) != 0) {
+@@ -2574,10 +2673,14 @@ public:
+     }
+ 
+     /// Makes programs of the binaries the compiler thread has handed back
+-    void TakeCompiled(std::size_t most = SIZE_MAX, u64 waited_for = 0) {
+-        std::vector<AsyncCompiler::Result> taken =
+-            waited_for != 0 && PeelGL::GeneralFs() ? async_compiler->TakeWaitedFor(waited_for)
+-                                                   : async_compiler->TakeResults(most);
++    void TakeCompiled(std::size_t most = SIZE_MAX, u64 waited_for = 0, u64 vs = 0, u64 fs = 0,
++                      bool long_wait = false) {
++        auto taken = waited_for != 0 && PeelGL::GeneralFs()
++                         ? async_compiler->TakeWaitedFor(waited_for, vs, fs, long_wait)
++                         : async_compiler->TakeResults(most);
++        if (taken.empty()) {
++            return;
++        }
+         for (AsyncCompiler::Result& result : taken) {
+             const u64 unique_identifier = result.unique_identifier;
+             async_pending.erase(unique_identifier);
+@@ -2679,8 +2782,9 @@ public:
+         }
+         ShaderWaitNote note{"looking ahead"};
+         while (async_pending.contains(unique_identifier)) {
+-            async_compiler->WaitFor(unique_identifier, std::chrono::microseconds{8000});
+-            TakeCompiled(SIZE_MAX, unique_identifier);
++            const bool ready = async_compiler->WaitFor(
++                unique_identifier, std::chrono::microseconds{8000});
++            TakeCompiled(SIZE_MAX, unique_identifier, 0, 0, !ready);
+             if (async_pending.contains(unique_identifier)) {
+                 look(false);
+                 note.Check(unique_identifier,
+@@ -3512,6 +3616,7 @@ void ShaderProgramManager::BeginFrame() {
+     if (PeelGL::GeneralFs() && impl->async_mode == 2) {
+         impl->frame_count++;
+         impl->DropStandIns();
++        impl->WarmLighting();
+     }
+     if (impl->async_mode == 3) {
+         impl->BeginFrame();

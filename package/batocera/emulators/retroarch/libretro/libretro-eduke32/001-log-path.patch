@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 23 Dec 2026 12:00:47 +0000
+Subject: [PATCH] core: write the log to /userdata/system/logs
+
+Use the Batocera log folder.
+---
+ platform/Libretro/core.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/platform/Libretro/core.cpp b/platform/Libretro/core.cpp
+--- a/platform/Libretro/core.cpp
++++ b/platform/Libretro/core.cpp
+@@ -583,7 +583,7 @@
+     engineSetupAllocator();
+     engineSetupLogging(fake_argc, const_cast<char **>(fake_argv));
+     loguru::add_callback("libretro", frontend_engine_log, nullptr, LOG_GAME_MAX);
+-    engineSetLogFile(APPBASENAME ".log", LOG_GAME_MAX);
++    engineSetLogFile("/userdata/system/logs/" APPBASENAME ".log", LOG_GAME_MAX);
+ 
+     osdcallbacks_t callbacks = {};
+     callbacks.drawchar       = dukeConsolePrintChar;

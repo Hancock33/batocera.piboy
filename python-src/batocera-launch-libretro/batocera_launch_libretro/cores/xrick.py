@@ -38,7 +38,7 @@ class Xrick(Core):
         # Cheat 1 (Trainer Mode)
         core_options.set_bool_from_config('xrick_cheat1', values=('enabled', 'disabled'))
 
-        # Cheat 2 (Invulnerablilty Mode)
+        # Cheat 2 (Invulnerability Mode)
         core_options.set_bool_from_config('xrick_cheat2', values=('enabled', 'disabled'))
 
         # Cheat 3 (Expose Mode)

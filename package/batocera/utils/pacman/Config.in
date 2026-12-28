@@ -12,8 +12,11 @@ config BR2_PACKAGE_PACMAN
 	select BR2_PACKAGE_LIBCURL
 	select BR2_PACKAGE_LIBGPGME
 	select BR2_PACKAGE_OPENSSL
-	select BR2_PACKAGE_PYTHON_HTTPLIB2 # needed for batocera-pacman-batoexec
+	select BR2_PACKAGE_PYTHON3 # needed for batocera-pacman-batoexec
+	select BR2_PACKAGE_PYTHON3_PYEXPAT # needed for batocera-pacman-batoexec
 
 	help
 	  Arch Linux PACkage MANager. Because of its name, it's the
 	  best choice for a retrogaming-oriented distribution :)
+
+	  https://gitlab.archlinux.org/pacman/pacman

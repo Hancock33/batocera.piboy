@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:54 +0000
+Subject: [PATCH] system_sdl2: do not read a gamepad twice
+
+Only open a device as a joystick when it is not a game controller.
+---
+ system_sdl2.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/system_sdl2.cpp b/system_sdl2.cpp
+index 1471c70..abacb86 100644
+--- a/system_sdl2.cpp
++++ b/system_sdl2.cpp
+@@ -501,7 +501,7 @@ void System_SDL2::processEvents() {
+ 			}
+ 			break;
+ 		case SDL_JOYDEVICEADDED:
+-			if (!_joystick) {
++			if (!_joystick && !SDL_IsGameController(ev.jdevice.which)) {
+ 				_joystick = SDL_JoystickOpen(ev.jdevice.which);
+ 				if (_joystick) {
+ 					fprintf(stdout, "Using joystick '%s'\n", SDL_JoystickName(_joystick));

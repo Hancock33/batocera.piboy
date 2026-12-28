@@ -1,8 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Tue, 21 Jan 2020 20:12:29 +0000
+Subject: [PATCH] retroarch: add an option to list core details
+
+Print the information of the given cores as JSON with -x.
+---
+ retroarch.c |   30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
 diff --git a/retroarch.c b/retroarch.c
-index ad892a4..40e043d 100644
+index 16e1faf..75f8f53 100644
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -9228,6 +9228,36 @@ static bool retroarch_parse_input_and_config(
+@@ -9336,6 +9336,36 @@ static bool retroarch_parse_input_and_config(
        { NULL, 0, NULL, 0 }
     };
  

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Fri, 4 Jun 2021 00:02:15 -0400
+Subject: [PATCH] Makefile: add the Batocera boards
+
+Set the build options for the Amlogic and other supported SoCs.
+---
+ Makefile |   81 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+
 diff --git a/Makefile b/Makefile
 index 9aa3019..7ce472a 100644
 --- a/Makefile

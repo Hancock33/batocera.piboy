@@ -1,6 +1,6 @@
 file_extensions:
-  - zip
   - 7z
+  - zip
 cores:
   demul:
     shared_features:

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 6 Jul 2022 00:25:56 -0700
+Subject: [PATCH] GNUmakefile: do not build the editor
+
+Only the game is needed.
+---
+ GNUmakefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/GNUmakefile b/GNUmakefile
 index 54618b2e6..d10bc0e0e 100644
 --- a/GNUmakefile

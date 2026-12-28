@@ -5,8 +5,7 @@
 ################################################################################
 # Version: Commits on Jul 14, 2026
 NV_CODEC_HEADERS_VERSION = n13.1.15.0
-NV_CODEC_HEADERS_SITE = https://github.com/FFmpeg/nv-codec-headers
-NV_CODEC_HEADERS_SITE_METHOD = git
+NV_CODEC_HEADERS_SITE = $(call github,FFmpeg,nv-codec-headers,$(NV_CODEC_HEADERS_VERSION))
 NV_CODEC_HEADERS_LICENSE = MIT
 NV_CODEC_HEADERS_LICENSE_FILES = include/ffnvcodec/nvEncodeAPI.h
 

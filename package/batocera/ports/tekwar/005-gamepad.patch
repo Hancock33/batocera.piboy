@@ -1,0 +1,121 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Add gamepad support
+
+Give every button of an Xbox style pad a function. The game only knows four, and
+its menu keys can not be reached with a pad. The shoulder buttons change weapon.
+---
+ src/tekgame.c          |   17 +++++++++++++++
+ jfbuild/src/sdlayer2.c |   56 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+
+diff --git a/src/tekgame.c b/src/tekgame.c
+index 5c0d108..87fdb6b 100644
+--- a/src/tekgame.c
++++ b/src/tekgame.c
+@@ -1539,6 +1539,23 @@ getinput()
+                     break;
+                }
+           }
++          // the controller shoulder buttons (SDL's 9 and 10) cycle through the weapons
++          if( option[3] & 2 ) {
++               static int oldshoulders;
++               int shoulders = (joyb>>9)&3;
++               int step = (shoulders&~oldshoulders&2) ? 1 : ((shoulders&~oldshoulders&1) ? 7 : 0);
++
++               if( step != 0 ) {
++                    for( i=1; i<8; i++ ) {
++                         int gun = (locselectedgun+i*step)&7;
++                         if( tekhasweapon(gun,screenpeek) ) {
++                              locselectedgun = gun;
++                              break;
++                         }
++                    }
++               }
++               oldshoulders = shoulders;
++          }
+      }
+ 
+      if( option[3] & 1 ) {
+diff --git a/jfbuild/src/sdlayer2.c b/jfbuild/src/sdlayer2.c
+index fb4ed55..74d2d06 100644
+--- a/jfbuild/src/sdlayer2.c
++++ b/jfbuild/src/sdlayer2.c
+@@ -1252,6 +1252,58 @@ static void loadappicon(void)
+ //
+ 
+ 
++// presses a key for a controller button or axis
++static void controllerkey(int code, int down)
++{
++	if (!code || (keystatus[code] != 0) == (down != 0)) return;
++
++	keystatus[code] = down ? 1 : 0;
++	keyfifo[keyfifoend] = code;
++	keyfifo[(keyfifoend+1)&(KEYFIFOSIZ-1)] = down ? 1 : 0;
++	keyfifoend = ((keyfifoend+2)&(KEYFIFOSIZ-1));
++
++	if (down && (code == 0x1c || code == 0x01) &&
++			((keyasciififoend+1)&(KEYFIFOSIZ-1)) != keyasciififoplc) {
++		keyasciififo[keyasciififoend] = code == 0x1c ? '\r' : 27;
++		keyasciififoend = ((keyasciififoend+1)&(KEYFIFOSIZ-1));
++	}
++}
++
++// the keys eTekWar is configured with, for an Xbox style controller.
++// The sticks are read by the game.
++static void controllerbutton(int button, int down)
++{
++	int code = 0;
++
++	switch (button) {
++		case SDL_CONTROLLER_BUTTON_A: code = 0x2d; break;              // jump
++		case SDL_CONTROLLER_BUTTON_B: code = 0x2e; break;              // crouch
++		case SDL_CONTROLLER_BUTTON_X: code = 0x39; break;              // use
++		case SDL_CONTROLLER_BUTTON_Y: code = 0x35; break;              // conceal weapon
++		case SDL_CONTROLLER_BUTTON_BACK: code = 0x01; break;           // escape
++		case SDL_CONTROLLER_BUTTON_START: code = 0x1c; break;          // enter
++		case SDL_CONTROLLER_BUTTON_LEFTSTICK: code = 0x17; break;      // inventory
++		case SDL_CONTROLLER_BUTTON_RIGHTSTICK: code = 0x20; break;     // map
++		case SDL_CONTROLLER_BUTTON_DPAD_UP: code = 0xc8; break;
++		case SDL_CONTROLLER_BUTTON_DPAD_DOWN: code = 0xd0; break;
++		case SDL_CONTROLLER_BUTTON_DPAD_LEFT: code = 0xcb; break;
++		case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: code = 0xcd; break;
++		default: break;
++	}
++	controllerkey(code, down);
++}
++
++static void controllertrigger(int axis, int value)
++{
++	static int held[2];
++	int which = axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT;
++	int down = value > (held[which] ? 8000 : 12000);
++
++	if (down == held[which]) return;
++	held[which] = down;
++	controllerkey(which ? 0x1d : 0x2a, down);   // fire, run
++}
++
+ //
+ // handleevents() -- process the SDL message queue
+ //   returns !0 if there was an important event worth checking (like quitting)
+@@ -1404,6 +1456,9 @@ int handleevents(void)
+ 			case SDL_CONTROLLERAXISMOTION:
+ 				if (appactive) {
+ 					joyaxis[ ev.caxis.axis ] = ev.caxis.value;
++					if (ev.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT ||
++						ev.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT)
++						controllertrigger(ev.caxis.axis, ev.caxis.value);
+ 				}
+ 				break;
+ 
+@@ -1414,6 +1469,7 @@ int handleevents(void)
+ 						joyb |= 1 << ev.cbutton.button;
+ 					else
+ 						joyb &= ~(1 << ev.cbutton.button);
++					controllerbutton(ev.cbutton.button, ev.cbutton.state == SDL_PRESSED);
+ 				}
+ 				break;
+ 

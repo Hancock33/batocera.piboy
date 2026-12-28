@@ -3,3 +3,5 @@ config BR2_PACKAGE_LIBRETRO_MINIVMAC
 
 	help
 	  MiniVMac emulator for 68k Macintosh
+
+	  https://github.com/libretro/libretro-minivmac

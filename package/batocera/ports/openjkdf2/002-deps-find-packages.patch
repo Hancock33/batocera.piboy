@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 31 Mar 2025 20:07:08 +1000
+Subject: [PATCH] cmake: use the system libraries
+
+Do not build zlib, libpng, PhysFS and the others from the git modules.
+---
+ cmake_modules/config_platform_deps.cmake |   86 ++----------------------------
+ 1 file changed, 7 insertions(+), 79 deletions(-)
+
 diff --git a/cmake_modules/config_platform_deps.cmake b/cmake_modules/config_platform_deps.cmake
 index 5dade028..c28d89f7 100644
 --- a/cmake_modules/config_platform_deps.cmake

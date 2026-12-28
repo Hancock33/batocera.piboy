@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 19 May 2020 21:44:07 -0400
+Subject: [PATCH] sdl_mapper: allow the mouse to be mapped
+
+Emulate mouse movement and buttons from any key or joystick.
+---
+ src/gui/sdl_mapper.cpp |   36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
 diff --git a/src/gui/sdl_mapper.cpp b/src/gui/sdl_mapper.cpp
 index ed29256..8b977f1 100644
 --- a/src/gui/sdl_mapper.cpp

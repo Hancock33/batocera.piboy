@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 12:20:13 +0000
+Subject: [PATCH] cmake: use the system stb and tinyxml2
+
+Do not build the copies supplied with the source.
+---
+ CMakeLists.txt        |   13 +++++--------
+ RSDKv4/Networking.cpp |    2 +-
+ 2 files changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d32dcc2..16a10af 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -24,7 +24,6 @@ set(RETRO_NAME "RSDKv4")
+ set(RETRO_OUTPUT_NAME ${RETRO_NAME} CACHE STRING "The exported name of the executable.")
+ 
+ set(RETRO_FILES
+-    dependencies/all/tinyxml2/tinyxml2.cpp
+     RSDKv4/Animation.cpp
+     RSDKv4/Audio.cpp
+     RSDKv4/Collision.cpp
+@@ -103,6 +102,11 @@ endif()
+ 
+ include(platforms/${PLATFORM}.cmake)
+ 
++pkg_check_modules(STB REQUIRED stb)
++pkg_check_modules(TINYXML2 REQUIRED tinyxml2)
++target_include_directories(RetroEngine PRIVATE ${STB_INCLUDE_DIRS} ${TINYXML2_INCLUDE_DIRS})
++target_link_libraries(RetroEngine ${TINYXML2_LIBRARIES})
++
+ set_target_properties(RetroEngine PROPERTIES OUTPUT_NAME ${RETRO_OUTPUT_NAME})
+ 
+ if(COMPILE_OGG)
+@@ -166,15 +170,8 @@ endif()
+ target_include_directories(RetroEngine PRIVATE
+     RSDKv4/
+     RSDKv4/NativeObjects/
+-    dependencies/all/stb-image/
+-    dependencies/all/tinyxml2/
+ )
+ 
+-if(RETRO_NETWORKING)
+-    target_include_directories(RetroEngine PRIVATE
+-        dependencies/all/asio/asio/include/
+-    )
+-endif()
+ 
+ if(DEFINED DEP_PATH)
+     target_include_directories(RetroEngine PRIVATE
+diff --git a/RSDKv4/Networking.cpp b/RSDKv4/Networking.cpp
+index 1be9508..5d26adf 100644
+--- a/RSDKv4/Networking.cpp
++++ b/RSDKv4/Networking.cpp
+@@ -100,7 +100,7 @@ public:
+             do_read();
+         if (repeat.header != 0x80 && retried) {
+             retried = false;
+-            timer.expires_from_now(asio::chrono::seconds(1));
++            timer.expires_after(asio::chrono::seconds(1));
+             timer.async_wait([&](const asio::error_code &) {
+                 retried     = true;
+                 repeat.room = room;

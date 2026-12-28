@@ -19,8 +19,8 @@ custom_features:
     prompt: VSYNC
     description: Fix screen tearing.
     choices:
-      Disabled (Default): 0
-      Enabled: 1
+      Disabled: 0
+      Enabled (Default): 1
   rebirth_filtering:
     prompt: TEXTURE FILTERING
     description: Smooth textures on 3D objects.

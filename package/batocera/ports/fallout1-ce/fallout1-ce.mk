@@ -18,5 +18,12 @@ define FALLOUT1_CE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib $(@D)/buildroot-build/_deps/adecode-build/libadecode-static.so $(@D)/buildroot-build/_deps/fpattern-build/libfpattern-static.so
 endef
 
+define FALLOUT1_CE_INSTALL_EVMAPY
+	# evmap config
+	$(INSTALL) -D -m 0644 $(FALLOUT1_CE_PKGDIR)/fallout1-ce.keys $(TARGET_DIR)/usr/share/evmapy/fallout1-ce.keys
+endef
+
+FALLOUT1_CE_POST_INSTALL_TARGET_HOOKS += FALLOUT1_CE_INSTALL_EVMAPY
+
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

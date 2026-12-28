@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Wed, 11 Mar 2026 23:30:27 -0400
+Subject: [PATCH] segas32: fix the gun aim in Jurassic Park and Operation Wolf 3
+
+Correct the response curve of the gun inputs.
+---
+ src/mame/sega/segas32.cpp   |   94 +++++++++++++++++++++++++++++++++++++++++--
+ src/mame/taito/slapshot.cpp |   30 ++++++++++----
+ src/mame/taito/slapshot.h   |   11 +++++
+ 3 files changed, 122 insertions(+), 13 deletions(-)
+
 diff --git a/src/mame/sega/segas32.cpp b/src/mame/sega/segas32.cpp
 index 3338597ef26..70422acfabf 100644
 --- a/src/mame/sega/segas32.cpp

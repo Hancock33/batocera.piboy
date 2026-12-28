@@ -3,8 +3,8 @@
 # libretro-puae2021
 #
 ################################################################################
-# Version: Commits on Dec 14, 2026
-LIBRETRO_PUAE2021_VERSION = 7cb57adb4b83f7d00c02c34f84a400afd4d0613e
+# Version: Commits on Dec 23, 2026
+LIBRETRO_PUAE2021_VERSION = 2075874804f71d5f73f6817c205d57590f3d9e22
 LIBRETRO_PUAE2021_BRANCH = 2.6.1
 LIBRETRO_PUAE2021_SITE = $(call github,sonninnos,libretro-uae,$(LIBRETRO_PUAE2021_VERSION))
 LIBRETRO_PUAE2021_LICENSE = GPL-2.0

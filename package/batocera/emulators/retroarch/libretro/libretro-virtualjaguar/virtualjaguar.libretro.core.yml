@@ -26,14 +26,14 @@ custom_features:
 systems:
   - name: jaguar
     file_extensions:
+      - abs
+      - cof
       - j64
       - jag
-      - cof
-      - abs
       - rom
       - zip
   - name: jaguarcd
     file_extensions:
-      - cue
       - cdi
-      - bigpimg
+      - chd
+      - cue

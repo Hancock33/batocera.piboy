@@ -1,9 +1,15 @@
-Stop each rumble at the end of its length
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Wed, 28 Oct 2026 22:38:37 -0400
+Subject: [PATCH] Stop each rumble at the end of its length
 
 xpadneo now ignores the length of rumble effects and keeps the motors
 running until the game stops them. The drive board emulation only plays
 short effects and never stops them, so the last one stays on. Stop each
 effect from a timer once its length is over.
+---
+ src/loader/hardware/lindbergh/forceFeedback.c |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 --- a/src/loader/hardware/lindbergh/forceFeedback.c
 +++ b/src/loader/hardware/lindbergh/forceFeedback.c

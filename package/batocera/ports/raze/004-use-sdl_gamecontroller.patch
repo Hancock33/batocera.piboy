@@ -1,7 +1,18 @@
-diff --git a/source/common/platform/posix/sdl/i_joystick.cpp b/source/common/platform/posix/sdl/i_joystick.cpp.new
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 27 Jun 2026 10:27:53 +1000
+Subject: [PATCH] i_joystick: use the SDL game controller functions
+
+Get the same button and axis layout with every controller.
+---
+ source/common/platform/posix/sdl/i_joystick.cpp |  259 ++++++++++++++++-------
+ source/common/platform/posix/sdl/i_input.cpp    |    5 
+ 2 files changed, 188 insertions(+), 76 deletions(-)
+
+diff --git a/source/common/platform/posix/sdl/i_joystick.cpp b/source/common/platform/posix/sdl/i_joystick.cpp
 index 42837ec..a759578 100644
 --- a/source/common/platform/posix/sdl/i_joystick.cpp
-+++ b/source/common/platform/posix/sdl/i_joystick.cpp.new
++++ b/source/common/platform/posix/sdl/i_joystick.cpp
 @@ -3,6 +3,7 @@
  **
  **---------------------------------------------------------------------------
@@ -385,7 +396,7 @@ index 42837ec..a759578 100644
  
 -// [Nash 4 Feb 2024] seems like on Linux, the third axis is actually the Left Trigger, resulting in the player uncontrollably looking upwards.
 -const EJoyAxis SDLInputJoystick::DefaultAxes[5] = {JOYAXIS_Side, JOYAXIS_Forward, JOYAXIS_None, JOYAXIS_Yaw, JOYAXIS_Pitch};
-+// Standardized mapping for SDL_GameController (applies to all supported platforms)
++// Standardised mapping for SDL_GameController (applies to all supported platforms)
 +const EJoyAxis SDLInputJoystick::DefaultAxes[6] = {
 +	JOYAXIS_Side,      // Axis 0: Left Stick X
 +	JOYAXIS_Forward,   // Axis 1: Left Stick Y
@@ -402,7 +413,7 @@ index 42837ec..a759578 100644
  {
  #ifndef NO_SDL_JOYSTICK
 -	if(SDL_InitSubSystem(SDL_INIT_JOYSTICK) >= 0)
-+	// Initialize both subsystems simultaneously to satisfy older/restricted platform dependencies
++	// Initialise both subsystems simultaneously to satisfy older/restricted platform dependencies
 +	if(SDL_InitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) >= 0)
 +	{
  		JoystickManager = new SDLInputJoystickManager();
@@ -419,10 +430,10 @@ index 42837ec..a759578 100644
  	}
  }
  
-diff --git a/source/common/platform/posix/sdl/i_input.cpp b/source/common/platform/posix/sdl/i_input.cpp.new
+diff --git a/source/common/platform/posix/sdl/i_input.cpp b/source/common/platform/posix/sdl/i_input.cpp
 index 02cf31e..46f2d81 100644
 --- a/source/common/platform/posix/sdl/i_input.cpp
-+++ b/source/common/platform/posix/sdl/i_input.cpp.new
++++ b/source/common/platform/posix/sdl/i_input.cpp
 @@ -3,6 +3,7 @@
  **
  **---------------------------------------------------------------------------

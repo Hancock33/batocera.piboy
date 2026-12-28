@@ -37,13 +37,13 @@ systems:
     as_core: xvic
     file_extensions: &c20
       add:
-        - rom
         - a0
         - b0
         - crt
         - d81
-        - tap
+        - rom
         - t64
+        - tap
   - name: c64
     as_core:
       - x64
@@ -51,13 +51,13 @@ systems:
       - xscpu64
     file_extensions:
       add:
+        - crt
         - d71
         - d81
-        - crt
-        - tap
-        - t64
-        - nib
         - g64
+        - nib
+        - t64
+        - tap
   - name: cplus4
     as_core: xplus4
     file_extensions:

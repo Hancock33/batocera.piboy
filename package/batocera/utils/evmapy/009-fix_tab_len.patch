@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 24 Jul 2024 22:04:07 +0200
+Subject: [PATCH] multiplexer: fix the delayed action checks
+
+Test the length of the list instead of looking for the value 0.
+---
+ evmapy/multiplexer.py |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/evmapy/multiplexer.py b/evmapy/multiplexer.py
 index eae53b4..2d95262 100644
 --- a/evmapy/multiplexer.py

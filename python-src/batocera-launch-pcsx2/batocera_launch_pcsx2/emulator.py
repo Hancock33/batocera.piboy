@@ -188,7 +188,7 @@ class Pcsx2(Emulator):
 
     @cached_property
     def _use_emulator_wheels(self) -> bool:
-        # the virtual type is the virtual wheel that use a physical wheel to manipulate the pad
+        # the virtual type is the virtual wheel that uses a physical wheel to manipulate the pad
         return self._playing_with_wheel and self._wheel_type != 'Virtual'
 
     async def configure(self) -> Command:
@@ -201,10 +201,7 @@ class Pcsx2(Emulator):
             if file_path.exists():
                 file_path.unlink()
 
-        # Config files
-        self._configure_reg()
         await self._configure_ini()
-        self._configure_audio()
 
         command_array: list[str | Path] = (
             [_PCSX2_BIN_DIR / 'pcsx2-qt']
@@ -225,11 +222,11 @@ class Pcsx2(Emulator):
         }
 
         # wheels won't work correctly when SDL_GAMECONTROLLERCONFIG is set. excluding wheels
-        # from SDL_GAMECONTROLLERCONFIG doesn't fix too.
+        # from SDL_GAMECONTROLLERCONFIG doesn't fix it either.
         if not self._use_emulator_wheels:
             envcmd['SDL_GAMECONTROLLERCONFIG'] = self.get_sdl_game_controller_config()
 
-        # ensure we have the patches.zip file to avoid message.
+        # ensure we have the patches.zip file to avoid a message.
         pcsx2_patches.parent.mkdir(parents=True, exist_ok=True)
         if not pcsx2_patches.exists():
             shutil.copy(DATAINIT_DIR / 'bios' / 'ps2' / 'patches.zip', pcsx2_patches)
@@ -237,37 +234,6 @@ class Pcsx2(Emulator):
         command_array.extend(state_manager(self.config).boot_args)
 
         return Command(command_array, env=envcmd)
-
-    def _configure_reg(self) -> None:
-        config_directory = self.config_dir
-        config_directory.mkdir(parents=True, exist_ok=True)
-        with (config_directory / 'PCSX2-reg.ini').open('w') as f:
-            f.write('DocumentsFolderMode=User\n')
-            f.write(f'CustomDocumentsFolder={_PCSX2_BIN_DIR}\n')
-            f.write('UseDefaultSettingsFolder=enabled\n')
-            f.write(f'SettingsFolder={config_directory / "inis"}\n')
-            f.write(f'Install_Dir={_PCSX2_BIN_DIR}\n')
-            f.write('RunWizard=0\n')
-
-    def _configure_audio(self) -> None:
-        config_file_name = self.config_dir / 'inis' / 'spu2-x.ini'
-        config_file_name.parent.mkdir(parents=True, exist_ok=True)
-
-        # Keep the custom files
-        if config_file_name.exists():
-            return
-
-        with config_file_name.open('w') as f:
-            f.write('[MIXING]\n')
-            f.write('Interpolation=1\n')
-            f.write('Disable_Effects=0\n')
-            f.write('[OUTPUT]\n')
-            f.write('Output_Module=SDLAudio\n')
-            f.write('[PORTAUDIO]\n')
-            f.write('HostApi=ALSA\n')
-            f.write('Device=default\n')
-            f.write('[SDL]\n')
-            f.write('HostApi=alsa\n')
 
     async def _configure_ini(self) -> None:
         config_directory = self.config_dir
@@ -298,7 +264,7 @@ class Pcsx2(Emulator):
         pcsx2_ini_config.set('UI', 'HideMainWindowWhenRunning', 'true')
         pcsx2_ini_config.set('UI', 'DoubleClickTogglesFullscreen', 'false')
 
-        # clear to not have the window anywhere when switching from multi to single screen and vice and versa
+        # clear to avoid having the window anywhere when switching from multi to single screen and vice versa
         for opt in ('MainWindowGeometry', 'MainWindowState', 'DisplayWindowGeometry'):
             if pcsx2_ini_config.has_option('UI', opt):
                 pcsx2_ini_config.remove_option('UI', opt)
@@ -574,7 +540,7 @@ class Pcsx2(Emulator):
             if (
                 pcsx2_ini_config.has_section(usb)
                 and pcsx2_ini_config.get(usb, 'Type', fallback=None) == 'Pad'
-                and pcsx2_ini_config.get(usb, 'Pad_subtype', fallback=None) == '1'
+                and pcsx2_ini_config.get(usb, 'Pad_subtype', fallback=None) in _WHEEL_TYPE_MAPPING.values()
             ):
                 pcsx2_ini_config.remove_option(usb, 'Type')
         ###
@@ -596,7 +562,7 @@ class Pcsx2(Emulator):
                     if nc == 1 and not gun1onport2 and 'start' in pad.inputs:
                         pcsx2_ini_config.set('USB1', 'guncon2_Start', f'SDL-{pad.index}/Start')
 
-                ### find a keyboard key to simulate the action of the player (always like button 2) ; search in batocera.conf, else default config
+                ### find a keyboard key to simulate the action of the player (always like button 2); search in batocera.conf, else default config
                 pedalkey = self.config.get('controllers.pedals1', pedals_keys[1])
                 pcsx2_ini_config.set('USB1', 'guncon2_C', f'Keyboard/{pedalkey.upper()}')
                 ###
@@ -607,7 +573,7 @@ class Pcsx2(Emulator):
                 for nc, pad in enumerate(controllers, start=1):
                     if (nc == 2 or gun1onport2) and 'start' in pad.inputs:
                         pcsx2_ini_config.set('USB2', 'guncon2_Start', f'SDL-{pad.index}/Start')
-                ### find a keyboard key to simulate the action of the player (always like button 2) ; search in batocera.conf, else default config
+                ### find a keyboard key to simulate the action of the player (always like button 2); search in batocera.conf, else default config
                 pedalkey = self.config.get('controllers.pedals2', pedals_keys[2])
                 pcsx2_ini_config.set('USB2', 'guncon2_C', f'Keyboard/{pedalkey.upper()}')
                 ###
@@ -761,13 +727,12 @@ class Pcsx2(Emulator):
             if pcsx2_ini_config.has_section(section_name):
                 pcsx2_ini_config.remove_section(section_name)
 
+        # one setting covers every pad, so a single Sony pad is enough to need it
+        enhanced_mode = any(pad.guid in _VALID_SONY_GUIDS for pad in controllers)
+        pcsx2_ini_config.set('InputSources', 'SDLControllerEnhancedMode', 'true' if enhanced_mode else 'false')
+
         # Now add Controllers
         for nplayer, pad in enumerate(controllers, start=1):
-            if pad.guid in _VALID_SONY_GUIDS:
-                pcsx2_ini_config.set('InputSources', 'SDLControllerEnhancedMode', 'true')
-            else:
-                pcsx2_ini_config.set('InputSources', 'SDLControllerEnhancedMode', 'false')
-
             # only configure the number of controllers set
             if nplayer <= multi_tap:
                 pad_index = nplayer
@@ -785,8 +750,6 @@ class Pcsx2(Emulator):
                 pcsx2_ini_config.set(pad_num, 'InvertR', '0')
                 pcsx2_ini_config.set(pad_num, 'Deadzone', '0')
                 pcsx2_ini_config.set(pad_num, 'AxisScale', '1.33')
-                pcsx2_ini_config.set(pad_num, 'TriggerDeadzone', '0')
-                pcsx2_ini_config.set(pad_num, 'TriggerScale', '1')
                 pcsx2_ini_config.set(pad_num, 'LargeMotorScale', '1')
                 pcsx2_ini_config.set(pad_num, 'SmallMotorScale', '1')
                 pcsx2_ini_config.set(pad_num, 'ButtonDeadzone', '0')

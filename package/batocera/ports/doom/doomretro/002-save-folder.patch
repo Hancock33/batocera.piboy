@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 20:24:18 +0000
+Subject: [PATCH] d_iwad: use the Batocera saves folder
+
+Store the saved games in /userdata/saves/doomretro.
+---
+ src/d_iwad.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/src/d_iwad.c b/src/d_iwad.c
+index bf011e0..6e4d577 100644
+--- a/src/d_iwad.c
++++ b/src/d_iwad.c
+@@ -916,8 +916,7 @@ void D_SetSaveGameFolder(bool output)
+ 
+         M_MakeDirectory(appdatafolder);
+ 
+-        tempsavegamefolder = M_StringJoin(appdatafolder,
+-            DIR_SEPARATOR_S DOOMRETRO_SAVEGAMESFOLDER DIR_SEPARATOR_S, NULL);
++        tempsavegamefolder = M_StringDuplicate("/userdata/saves/doomretro/");
+         M_MakeDirectory(tempsavegamefolder);
+ 
+         if (*pwadfile)

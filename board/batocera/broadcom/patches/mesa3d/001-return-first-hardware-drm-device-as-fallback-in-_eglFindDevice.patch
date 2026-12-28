@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 1 Aug 2026 06:52:51 +1000
+Subject: [PATCH] egl: fall back to the first hardware DRM device
+
+Return the first DRM device from _eglFindDevice() when none matches, as
+the display and render devices are separate on the Raspberry Pi.
+---
+ src/egl/main/egldevice.c |   20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
 diff --git a/src/egl/main/egldevice.c b/src/egl/main/egldevice.c
 index ebebda4..128a22f 100644
 --- a/src/egl/main/egldevice.c

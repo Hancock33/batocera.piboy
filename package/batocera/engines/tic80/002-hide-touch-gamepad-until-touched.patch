@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 19:40:58 +0000
+Subject: [PATCH] Hide the touch gamepad until the screen is touched
+
+Only show the on-screen gamepad after the screen has been touched, instead of
+for the first 10 seconds of every game.
+---
+ src/system/sdl/main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/system/sdl/main.c b/src/system/sdl/main.c
+index 2543779..e248fa1 100644
+--- a/src/system/sdl/main.c
++++ b/src/system/sdl/main.c
+@@ -217,7 +217,7 @@ static struct
+ #if defined(TOUCH_INPUT_SUPPORT)
+     =
+         {
+-            .gamepad.touch.counter = TOUCH_TIMEOUT,
++            .gamepad.touch.counter = 0,
+             .keyboard.touch.useText = false,
+ }
+ #endif

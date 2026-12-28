@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 28 Nov 2026 14:32:20 +1000
+Subject: [PATCH] evdev: fix the House of the Dead 4 sensors and axis positions
+
 Centre the HOD4 shake sensors, add a shake button and start axes at their position in evdev mode
 
 In evdev mode initSdlInput() returns before it centres the House of the
@@ -12,6 +17,9 @@ as shaking on both of that player's sensors, released as still.
 A stick resting in its centre also sends no events until it moves, so
 the gun sits at 0,0 (off-screen). Read each mapped axis when the
 controller thread starts.
+---
+ src/loader/input/evdevInput.c |   57 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
 
 --- a/src/loader/input/evdevInput.c
 +++ b/src/loader/input/evdevInput.c

@@ -8,7 +8,11 @@ PACMAN_VERSION = v5.2.2
 PACMAN_SITE = https://gitlab.archlinux.org/pacman/pacman.git
 PACMAN_SITE_METHOD = git
 PACMAN_LICENSE = GPL-2.0
+PACMAN_LICENSE_FILES = COPYING
 PACMAN_DEPENDENCIES = glibc gnupg libarchive libcurl libgpgme openssl
+
+# otherwise built whenever the build machine has asciidoc
+PACMAN_CONF_OPTS += -Ddoc=disabled
 
 ifeq ($(BR2_x86_64),y)
 PACMAN_ARCH = x86_64
@@ -37,9 +41,9 @@ define BATOCERA_PACMAN_INSTALL_CONF
 	$(INSTALL) -D -m 0755 $(PACMAN_PKGDIR)/batocera-uninstall.hook $(TARGET_DIR)/etc/pacman/hooks/batocera-uninstall.hook
 	$(INSTALL) -D -m 0644 $(PACMAN_PKGDIR)/userdata_pacman.conf $(TARGET_DIR)/usr/share/batocera/datainit/system/pacman/pacman.conf
 	$(SED) 's+{BATOCERA_ARCHITECTURE}+$(PACMAN_ARCH)+' $(TARGET_DIR)/etc/pacman.conf
-	$(SED) 's+/usr/bin/bash+/bin/bash+' $(TARGET_DIR)/usr/bin/repo-add
+	$(SED) 's+/usr/bin/bash+/bin/bash+' $(TARGET_DIR)/usr/bin/repo-add $(TARGET_DIR)/usr/bin/pacman-key $(TARGET_DIR)/usr/bin/pacman-db-upgrade
 endef
 
-PACMAN_POST_INSTALL_TARGET_HOOKS = BATOCERA_PACMAN_INSTALL_CONF
+PACMAN_POST_INSTALL_TARGET_HOOKS += BATOCERA_PACMAN_INSTALL_CONF
 
 $(eval $(meson-package))

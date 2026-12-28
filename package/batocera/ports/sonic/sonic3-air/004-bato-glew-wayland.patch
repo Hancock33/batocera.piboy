@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 20 Oct 2026 14:57:00 +1000
+Subject: [PATCH] Fix the OpenGL start-up under Wayland
+
+Ignore the missing GLX display, as the functions are loaded anyway.
+---
+ .../source/oxygen/drawing/opengl/OpenGLDrawer.cpp  |    3 ++-
+ librmx/source/rmxmedia/framework/VideoManager.cpp  |    3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/Oxygen/oxygenengine/source/oxygen/drawing/opengl/OpenGLDrawer.cpp b/Oxygen/oxygenengine/source/oxygen/drawing/opengl/OpenGLDrawer.cpp
+--- a/Oxygen/oxygenengine/source/oxygen/drawing/opengl/OpenGLDrawer.cpp
++++ b/Oxygen/oxygenengine/source/oxygen/drawing/opengl/OpenGLDrawer.cpp
+@@ -117,7 +117,8 @@
+ 			// GLEW initialization
+ 			RMX_LOG_INFO("GLEW initialization...");
+ 			const GLenum result = glewInit();
+-			if (result != GLEW_OK)
++			// no GLX display under Wayland, but the GL entry points are loaded
++			if (result != GLEW_OK && result != GLEW_ERROR_NO_GLX_DISPLAY)
+ 			{
+ 				RMX_ERROR("Error in OpenGL initialization (glewInit):\n" << glewGetErrorString(result), );
+ 				return;
+diff --git a/librmx/source/rmxmedia/framework/VideoManager.cpp b/librmx/source/rmxmedia/framework/VideoManager.cpp
+--- a/librmx/source/rmxmedia/framework/VideoManager.cpp
++++ b/librmx/source/rmxmedia/framework/VideoManager.cpp
+@@ -136,7 +136,8 @@
+ 		{
+ 		#ifdef RMX_USE_GLEW
+ 			const GLenum result = glewInit();
+-			if (result != GLEW_OK)
++			// no GLX display under Wayland, but the GL entry points are loaded
++			if (result != GLEW_OK && result != GLEW_ERROR_NO_GLX_DISPLAY)
+ 			{
+ 				RMX_ERROR("Error in OpenGL initialization (glewInit):\n" << glewGetErrorString(result), );
+ 				return false;

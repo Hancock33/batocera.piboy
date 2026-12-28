@@ -37,7 +37,6 @@ import re
 import shutil
 import struct
 import subprocess
-import sys
 import tempfile
 import unicodedata
 import urllib.request
@@ -474,7 +473,7 @@ def build_dev_hdd0(pkg_paths, hdd0_root, rap_paths, edat_paths=(), game_id=""):
 
     rap_paths maps content_id > rap file path; matching .rap files are copied
     into dev_hdd0/home/00000001/exdata/.  Any .edat in edat_paths whose filename
-    references game_id is copied there too (license that unlocks the game).
+    references game_id is copied there too (licence that unlocks the game).
 
     Returns (install_dir, consumed_raps, consumed_edats) listing the .rap/.edat
     paths that were actually copied in.
@@ -508,7 +507,7 @@ def build_dev_hdd0(pkg_paths, hdd0_root, rap_paths, edat_paths=(), game_id=""):
             consumed_raps.append(rap_src)
             print(f"    + rap {extractor.content_id}.rap")
 
-    # copy any .edat license that references this game id
+    # copy any .edat licence that references this game id
     for edat_path in edat_paths:
         if game_id and game_id in os.path.basename(edat_path):
             os.makedirs(exdata, exist_ok=True)
@@ -607,7 +606,7 @@ def safe_filename(name):
 _TRIAL_SUFFIX = re.compile(r'\s*[--:(\[]?\s*(?:trial|demo)\s*[)\]]?\s*$', re.IGNORECASE)
 
 def strip_trial(name):
-    """Drop a trailing Trial/Demo marker (the game is unlocked by a license)."""
+    """Drop a trailing Trial/Demo marker (the game is unlocked by a licence)."""
     return _TRIAL_SUFFIX.sub("", name).strip()
 
 
@@ -714,7 +713,7 @@ def process_group(game_id, pkg_paths, rap_paths, edat_paths, root_dir, database,
     ordered = order_pkgs(pkg_paths)
     version = version_from_filename(ordered[0]) if ordered else ""
 
-    # an unlocked game (we ship its license) is no longer a trial > drop marker
+    # an unlocked game (we ship its licence) is no longer a trial > drop marker
     unlocked = group_has_license(game_id, pkg_paths, rap_paths, edat_paths)
     if unlocked and name:
         name = strip_trial(name)

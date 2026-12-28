@@ -20,21 +20,27 @@
 
 from __future__ import annotations
 
-import logging
-import shutil
 from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass
-from batocera_common.paths import BIOS, CONFIGS, ROMS, SAVES, SCREENSHOTS
+from batocera_common.paths import BIOS, CONFIGS, SAVES, SCREENSHOTS
 from batocera_launch import Command, state_manager
 from batocera_launch.devices.gun import Gun
 from batocera_launch.paths import USER_DECORATIONS
 from batocera_launch_mame_common import (
+    SOFT_LIST_DIR,
     MessSystemInfo,
     get_autorun_command,
+    get_blank_disk_args,
+    get_mess_control_type,
+    get_mess_media_args,
+    get_mess_system_args,
+    get_soft_list,
+    is_subdir_soft_list,
     precalibrate_mame_guns,
     set_up_coin_limit,
+    set_up_soft_list,
 )
 from batocera_launch_mame_common.paths import MAME_BIN_DIR
 
@@ -42,11 +48,7 @@ from .base import MAMEBase
 from .bezels import MAMEBezels
 from .controllers import MAMEControllers
 
-_logger: Final = logging.getLogger(__name__)
-
-_SOFT_DIR: Final = Path('/var/run/mame_software')
-_HASH_DIR: Final = _SOFT_DIR / 'hash'
-_SUBDIR_SOFT_LIST: Final = ['mac_hdd', 'bbc_hdd', 'cdi', 'archimedes_hdd', 'fmtowns_cd']
+_HASH_DIR: Final = SOFT_LIST_DIR / 'hash'
 
 
 @cached_dataclass
@@ -77,21 +79,15 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         mess_system = self.mess_system_info
         mess_model = '' if mess_system is None else mess_system.name
 
-        soft_list = self.config.get_str('softList', 'none')
-        soft_list = soft_list if soft_list != 'none' else ''
-
-        # Auto softlist for FM Towns if there is a zip that matches the folder name
-        # Used for games that require a CD and floppy to both be inserted
-        if self.system == 'fmtowns' and not soft_list and (ROMS / 'fmtowns' / f'{self.rom.parent.name}.zip').exists():
-            soft_list = 'fmtowns_cd'
+        soft_list = get_soft_list(self.config, self.system, self.rom) if mess_system is not None else ''
 
         args: list[str | Path] = [MAME_BIN_DIR / 'mame', '-sound', 'sdl', '-skip_gameinfo']
 
         if mess_system is None:
             args.extend(['-rompath', f'{self.rom.parent};{self.bios_dir};{BIOS}'])
         else:
-            if soft_list in _SUBDIR_SOFT_LIST:
-                args.extend(['-rompath', f'{self.rom.parent};{self.bios_dir};{BIOS};{self.roms_dir};{_SOFT_DIR}'])
+            if is_subdir_soft_list(soft_list):
+                args.extend(['-rompath', f'{self.rom.parent};{self.bios_dir};{BIOS};{self.roms_dir};{SOFT_LIST_DIR}'])
             else:
                 args.extend(['-rompath', f'{self.rom.parent};{self.bios_dir};{BIOS};{self.roms_dir}'])
 
@@ -120,7 +116,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
             ]
         )
 
-        # -verbose also enables debug pop up messages during gameplay
+        # -verbose also enables debug pop-up messages during gameplay
         if self.es_settings.get_str('LogLevel') == 'debug':
             args.extend(['-verbose', '-oslog'])
 
@@ -172,7 +168,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
             args.extend(
                 [
                     '-swpath',
-                    _SOFT_DIR,
+                    SOFT_LIST_DIR,
                     '-hashpath',
                     _HASH_DIR,
                 ]
@@ -193,7 +189,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
                     'bgfx',
                     '-bgfx_backend',
                     'auto' if bgfxbackend == 'automatic' else bgfxbackend,
-                    # BGFX shaders effects
+                    # BGFX shader effects
                     '-bgfx_screen_chains',
                     self.config.get('bgfxshaders', 'default'),
                 ]
@@ -204,13 +200,6 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         else:
             args.extend(['-video', 'auto'])
 
-        # CRT / SwitchRes support
-        # if self.config.get_bool('switchres'):
-        #    args.extend(['-switchres_ini', '-modeline_generation', '-changeres', '-modesetting', '-readconfig'])
-        # else:
-        # GroovyMAME enables switchres by default; its xrandr mode restore breaks rotated displays
-        #    args.extend(['-noswitchres', '-resolution', f'{self.resolution.width}x{self.resolution.height}'])
-
         # Refresh rate options to help with screen tearing
         # syncrefresh is unlisted, it requires specific display timings and 99.9% of users will get unplayable games.
         # Leaving it so it can be set manually, for CRT or other arcade-specific display users.
@@ -218,6 +207,14 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
             args.append('-waitvsync')
         if self.config.get_bool('syncrefresh'):
             args.append('-syncrefresh')
+
+        # Draw the frame before throttling instead of after it
+        if self.config.get_bool('lowlatency'):
+            args.append('-lowlatency')
+
+        # Skip frames to keep the game at full speed
+        if self.config.get_bool('autoframeskip'):
+            args.append('-autoframeskip')
 
         # Rotation / TATE options
         if (rotation := self.config.get('rotation')) in ['autoror', 'autorol']:
@@ -248,7 +245,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         if self.config.get_bool('dataplugin'):
             plugins_to_load.append('data')
 
-        if self.config.get_bool('offscreenreload'):  # new offscreenreload for light guns games
+        if self.config.get_bool('offscreenreload'):  # new offscreenreload for light gun games
             plugins_to_load.append('offscreenreload')
 
         if plugins_to_load:
@@ -320,7 +317,7 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
         if not mess_system or not mess_system.name:
             args.append(self.rom.name)
         else:
-            # Alternate system for machines that have different configs (ie computers with different hardware)
+            # Alternate system for machines that have different configs (i.e. computers with different hardware)
             if alt_model := self.config.get('altmodel'):
                 mess_model = alt_model
 
@@ -362,195 +359,20 @@ class MAME(MAMEControllers, MAMEBezels, MAMEBase):
     def __get_system_args(
         self, mess_system: MessSystemInfo, mess_model: str, soft_list: str, /
     ) -> tuple[list[str | Path], str]:
-        args: list[str | Path] = []
-        special_controller = 'none'
+        args: list[str | Path] = [
+            *get_mess_system_args(self.config, self.system, self.rom, mess_model, soft_list, ti99_32kram=True)
+        ]
 
-        # TI-99 32k RAM expansion & speech modules - enabled by default
-        if self.system == 'ti99':
-            args.extend(['-ioport', 'peb'])
-
-            if self.config.get_bool('ti99_32kram', True):
-                args.extend(['-ioport:peb:slot2', '32kmem'])
-
-            if self.config.get_bool('ti99_speech', True):
-                args.extend(['-ioport:peb:slot3', 'speechadapter'])
-
-        # Laser 310 Memory Expansion & Joystick
-        if self.system == 'laser310':
-            args.extend(['-io', 'joystick', '-mem', self.config.get('memslot', 'laser_64k')])
-
-        # BBC Joystick
-        if self.system == 'bbcmicro' and (stick_type := self.config.get('sticktype', 'none')) != 'none':
-            args.extend(['-analogue', stick_type])
-            special_controller = stick_type
-
-        # Enterprise
-        if self.system == 'enterprise':
-            args.extend(['-exp', 'exdos'])
-
-        # Colour Genie floppy controller
-        if self.system == 'cgenie' and (
-            self.config.get_str('altromtype', '').startswith('flop') or soft_list == 'cgenie_flop_rom'
-        ):
-            args.extend(['-exp', 'floppy'])
-
-        # Apple II
-        if self.system == 'apple2':
-            rom_extension = self.rom.suffix.lower()
-            # only add SD/IDE control if provided a hard drive image
-            if rom_extension in {'.hdv', '.2mg', '.chd', '.iso', '.bin', '.cue'}:
-                args.extend(['-sl7', 'cffa202'])
-            if (game_io := self.config.get('gameio', 'none')) != 'none':
-                if game_io == 'joyport' and mess_model != 'apple2p':
-                    _logger.debug('Joyport joystick is only compatible with Apple II Plus')
-                else:
-                    args.extend(['-gameio', game_io])
-                    special_controller = game_io
-
-        # RAM size (Mac excluded, special handling below)
-        ram_size = self.config.get_int('ramsize')
-        if self.system != 'macintosh' and ram_size:
-            args.extend(['-ramsize', f'{ram_size}M'])
-
-        # Mac RAM & Image Reader (if applicable)
-        if self.system == 'macintosh' and ram_size:
-            if mess_model in ['maciix', 'maclc3']:
-                if mess_model == 'maclc3' and ram_size == 2:
-                    ram_size = 4
-                if mess_model == 'maclc3' and ram_size > 80:
-                    ram_size = 80
-                if mess_model == 'maciix' and ram_size == 48:
-                    ram_size = 64
-
-                args.extend(['-ramsize', f'{ram_size}M'])
-
-            if mess_model == 'maciix':
-                image_slot = self.config.get('imagereader', 'nba')
-                if image_slot != 'disabled':
-                    args.extend([f'-{image_slot}', 'image'])
-
-        alt_rom_type = self.config.get_str('altromtype')
-        rom_extension = self.rom.suffix
-
-        if not soft_list:
-            # Boot disk for Macintosh
-            # Will use Floppy 1 or Hard Drive, depending on the disk.
-            boot_disk = self.config.get('bootdisk')
-            if self.system == 'macintosh' and boot_disk:
-                if boot_disk in ['macos3', 'macos608', 'macos701', 'macos75']:
-                    bootType = '-flop1'
-                    bootDisk = f'/userdata/bios/{boot_disk}.img'
-                else:
-                    bootType = '-hard'
-                    bootDisk = f'/userdata/bios/{boot_disk}.chd'
-                args.extend([bootType, bootDisk])
-
-            # Alternate ROM type for systems with multiple media (ie cassette & floppy)
-            # Mac will auto change floppy 1 to 2 if a boot disk is enabled
-            # Only one drive on FMTMarty
-            if self.system != 'macintosh':
-                if alt_rom_type:
-                    if mess_model == 'fmtmarty' and alt_rom_type == 'flop1':
-                        args.append('-flop')
-                    else:
-                        args.append(f'-{alt_rom_type}')
-                elif self.system == 'adam':
-                    # add some logic based on the rom extension
-                    if rom_extension == '.ddp':
-                        args.extend(['-cass1'])
-                    elif rom_extension == '.dsk':
-                        args.extend(['-flop1'])
-                    else:
-                        args.extend(['-cart1'])
-                elif self.system in ('coco', 'dragon64'):
-                    if rom_extension.casefold() == '.cas':
-                        args.extend(['-cass'])
-                    elif rom_extension.casefold() == '.dsk':
-                        args.extend(['-flop1'])
-                    else:
-                        args.extend(['-cart'])
-                elif self.system == 'sc3000':
-                    if rom_extension.casefold() in ('.cas', '.wav', '.bit'):
-                        args.extend(['-cass'])
-                    else:
-                        args.extend(['-cart'])
-                elif self.system == 'segaai':
-                    if rom_extension.casefold() in ('.wav', '.flac', '.cas'):
-                        args.extend(['-cass'])
-                    else:
-                        args.extend(['-card'])
-                elif self.system == 'mc10':
-                    if rom_extension.casefold() == '.cas':
-                        args.extend(['-cass'])
-                    else:
-                        args.extend(['-cart'])
-                else:
-                    args.extend([f'-{mess_system.rom_type}'])
-            else:
-                if boot_disk:
-                    if (alt_rom_type == 'flop1' or not alt_rom_type) and boot_disk in [
-                        'macos3',
-                        'macos608',
-                        'macos701',
-                        'macos75',
-                    ]:
-                        args.extend(['-flop2'])
-                    elif alt_rom_type:
-                        args.extend([f'-{alt_rom_type}'])
-                    else:
-                        args.extend([f'-{mess_system.rom_type}'])
-                else:
-                    if alt_rom_type:
-                        args.extend([f'-{alt_rom_type}'])
-                    else:
-                        args.extend([f'-{mess_system.rom_type}'])
-
-            # Use the full filename for MESS ROMs
-            args.extend([self.rom])
-        else:
-            # Prepare software lists
-            _SOFT_DIR.mkdir(parents=True, exist_ok=True)
-            for check_file in _SOFT_DIR.iterdir():
-                if check_file.is_symlink():
-                    check_file.unlink()
-
-                if check_file.is_dir():
-                    shutil.rmtree(check_file)
+        if soft_list:
+            args.append(set_up_soft_list(soft_list, self.rom))
 
             _HASH_DIR.mkdir(parents=True, exist_ok=True)
-            (_HASH_DIR / f'{soft_list}.xml').symlink_to(f'/usr/bin/mame/hash/{soft_list}.xml')
+            (_HASH_DIR / f'{soft_list}.xml').symlink_to(MAME_BIN_DIR / 'hash' / f'{soft_list}.xml')
+        else:
+            args.extend(get_mess_media_args(self.config, self.system, self.rom, mess_system, mess_model))
 
-            if soft_list in _SUBDIR_SOFT_LIST:
-                (_SOFT_DIR / soft_list).symlink_to(self.rom.parent.parents[0], target_is_directory=True)
-                args.append(self.rom.parent.name)
-            else:
-                (_SOFT_DIR / soft_list).symlink_to(self.rom.parent, target_is_directory=True)
-                args.append(self.rom.stem)
+        args.extend(
+            get_blank_disk_args(self.config, self.system, mess_model, self.saves_dir / self.system / self.rom.stem)
+        )
 
-        # Create & add a blank disk if needed, insert into drive 2
-        # or drive 1 if drive 2 is selected manually or FM Towns Marty.
-        if self.config.get_bool('addblankdisk'):
-            if self.system == 'fmtowns':
-                blank_disk = Path('/usr/share/mame/blank.fmtowns')
-                target_folder = self.saves_dir / self.system
-                target_disk = target_folder / self.rom.stem
-            # Add elif statements here for other systems if enabled
-            else:
-                blank_disk = Path('/usr/share/mame/blank.default')
-                target_folder = self.saves_dir / self.system
-                target_disk = target_folder / f'{self.rom.stem}.default'
-
-            target_folder.mkdir(parents=True, exist_ok=True)
-
-            if not target_disk.exists():
-                shutil.copy2(blank_disk, target_disk)
-
-            # Add other single floppy systems to this if statement
-            if mess_model == 'fmtmarty':
-                args.extend(['-flop', target_disk])
-            elif self.config.get('altromtype') == 'flop2':
-                args.extend(['-flop1', target_disk])
-            else:
-                args.extend(['-flop2', target_disk])
-
-        return args, special_controller
+        return args, get_mess_control_type(self.config, self.system, mess_model)

@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicholas S. Castellano <nicholas.s.castellano+github@gmail.com>
+Date: Sat, 28 Dec 2024 20:18:58 -0500
+Subject: [PATCH] config: turn off the debug mode
+
+Set EnforceDebugMode to 0.
+---
+ Oxygen/sonic3air/config.json |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Oxygen/sonic3air/config.json b/Oxygen/sonic3air/config.json
+--- a/Oxygen/sonic3air/config.json
++++ b/Oxygen/sonic3air/config.json
+@@ -27,7 +27,7 @@
+ 	"DevMode":
+ 	{
+ 		// For infos on dev mode (developer mode) see Oxygen Handbook in "bonus/oxygenengine" folder
+-		"EnforceDebugMode": "1",		// Set to "1" to enable in-game debug mode whenever dev mode is active, independently from what's set in the Options menu
++		"EnforceDebugMode": "0",		// Set to "1" to enable in-game debug mode whenever dev mode is active, independently from what's set in the Options menu
+ 		"SkipExitConfirmation": "1",	// Set to "1" to skip the confirmation when exiting the game from pause menu
+ 
+ 		"LoadSaveState": "state_01",	// Load save state (requires "StartPhase": "3")

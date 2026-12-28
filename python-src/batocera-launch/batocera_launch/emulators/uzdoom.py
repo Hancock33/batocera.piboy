@@ -23,6 +23,7 @@ from __future__ import annotations
 import collections
 import re
 import shlex
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
@@ -70,7 +71,7 @@ _DEFAULT_BINDINGS: Final = {
     'F8': 'togglemessages',
     'F9': 'quickload',
     'F10': 'menu_quit',
-    'F11': 'bumpgamma',
+    'F11': 'bumplight',
     'F12': 'spynext',
     'SysRq': 'screenshot',
     'Pause': 'pause',
@@ -105,7 +106,7 @@ _DEFAULT_BINDINGS: Final = {
 
 _DEFAULT_AUTOMAP_BINDINGS: Final = {
     '0': 'am_gobig',
-    '=': '+am_zoomin',
+    'Equals': '+am_zoomin',
     '-': '+am_zoomout',
     'P': 'am_toggletexture',
     'F': 'am_togglefollow',
@@ -150,8 +151,8 @@ _JOY_AUTOMAP_BINDINGS: Final = {
     'a': 'am_clearmarks',
     'b': 'am_setmark',
     'y': 'am_togglefollow',
-    'pageup': 'am_zoomin',
-    'pagedown': 'am_zoomout',
+    'pageup': '+am_zoomin',
+    'pagedown': '+am_zoomout',
 }
 
 _JOY_BINDING_RE: Final = re.compile(r'Joy\d+\s*=')
@@ -162,10 +163,12 @@ _MUSIC_AUTOLOAD_SECTIONS: Final = ('[doom.id.doom1.Autoload]', '[doom.id.doom2.c
 _MUSIC_EXTENSIONS: Final = ('mp3', 'ogg', 'flac')
 
 
+@dataclass(slots=True)
 class IniFileEditor:
-    def __init__(self, path: Path) -> None:
-        self.path = path
-        self.sections: dict[str, list[str]] = collections.defaultdict(list)
+    path: Path
+    sections: dict[str, list[str]] = field(default_factory=lambda: collections.defaultdict(list))
+
+    def __post_init__(self) -> None:
         if self.path.exists():
             self._parse()
 
@@ -355,7 +358,7 @@ class UZDoom(Emulator):
 
         args: list[str | Path] = ['/usr/share/uzdoom/uzdoom', '+logfile', 'uzdoom']
 
-        if self.rom.suffix == '.uzdoom' or self.rom.suffix == '.uwad':
+        if self.rom.suffix in {'.gzdoom', '.uzdoom', '.uwad'}:
             args.extend(shlex.split(self.rom.read_text()))
         else:
             args.extend(['-iwad', self.rom.name])

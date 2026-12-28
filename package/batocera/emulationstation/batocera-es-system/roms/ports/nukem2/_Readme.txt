@@ -1,4 +1,4 @@
-This port requires a copy of Duke Nukem II. You can download the shareware version for free from archive.org or th full version (aka registered version) can be bought on Zoom Platform.
+This port requires a copy of Duke Nukem II. You can download the shareware version for free from archive.org or the full version (aka registered version) can be bought on Zoom Platform.
 
 The only files actually required are:
 

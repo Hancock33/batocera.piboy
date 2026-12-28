@@ -22,12 +22,6 @@ konamigv:
 konamitwinkle:
   emulator: libretro
   core:     mame
-model1:
-  emulator: keisho
-  core:     keisho
-model2:
-  emulator: keisho
-  core:     keisho
 namco10:
   emulator: libretro
   core:     mame
@@ -40,9 +34,6 @@ namco12:
 naomi:
   emulator: libretro
   core:     flycast
-nds:
-  emulator: libretro
-  core:     melonds
 taitofx1:
   emulator: libretro
   core:     mame

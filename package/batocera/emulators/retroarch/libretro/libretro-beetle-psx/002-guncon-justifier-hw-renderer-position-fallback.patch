@@ -1,7 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: TrickoUK <reg.github@tricko.co.uk>
+Date: Sun, 25 Oct 2026 15:11:12 +0000
+Subject: [PATCH] frontio: fix light guns with the hardware renderers
+
+Use a white pixel when there is no software frame, so that the gun
+position is still detected.
+---
+ mednafen/psx/frontio.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
 diff --git a/mednafen/psx/frontio.c b/mednafen/psx/frontio.c
 --- a/mednafen/psx/frontio.c
 +++ b/mednafen/psx/frontio.c
-@@ -4658,7 +4658,7 @@ static int32_t InputDevice_GunCon_GPULineHook(InputDevice *self_, const int32_t
+@@ -4672,7 +4672,7 @@ static int32_t InputDevice_GunCon_GPULineHook(InputDevice *self_, const int32_t
     if(vsync)
        self->line_counter = 0;
  
@@ -10,7 +21,7 @@ diff --git a/mednafen/psx/frontio.c b/mednafen/psx/frontio.c
     {
        const int avs = 16; /*  Not 16 for PAL, fixme. */
        int32_t gx;
-@@ -4674,7 +4674,7 @@ static int32_t InputDevice_GunCon_GPULineHook(InputDevice *self_, const int32_t
+@@ -4688,7 +4688,7 @@ static int32_t InputDevice_GunCon_GPULineHook(InputDevice *self_, const int32_t
           {
              int r, g, b, a;
  
@@ -19,7 +30,7 @@ diff --git a/mednafen/psx/frontio.c b/mednafen/psx/frontio.c
  
              if((r + g + b) >= 0x40)	/*  Wrong, but not COMPLETELY ABSOLUTELY wrong, at least. ;) */
              {
-@@ -5002,7 +5002,7 @@ static int32_t InputDevice_Justifier_GPULineHook(InputDevice *self_, const int32
+@@ -5016,7 +5016,7 @@ static int32_t InputDevice_Justifier_GPULineHook(InputDevice *self_, const int32
     if(vsync)
        self->line_counter = 0;
  
@@ -28,7 +39,7 @@ diff --git a/mednafen/psx/frontio.c b/mednafen/psx/frontio.c
     {
        const int avs = 16; /*  Not 16 for PAL, fixme. */
        int32_t gx;
-@@ -5019,7 +5019,7 @@ static int32_t InputDevice_Justifier_GPULineHook(InputDevice *self_, const int32
+@@ -5033,7 +5033,7 @@ static int32_t InputDevice_Justifier_GPULineHook(InputDevice *self_, const int32
        {
           int r, g, b, a;
  

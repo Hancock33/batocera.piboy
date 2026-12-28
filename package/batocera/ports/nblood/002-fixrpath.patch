@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 22 Sep 2022 22:41:47 +0100
+Subject: [PATCH] Common: do not set an rpath
+
+Use the standard library paths.
+---
+ Common.mak |    3 ---
+ 1 file changed, 3 deletions(-)
+
 diff --git a/Common.mak b/Common.mak
 index cf5fca5e5..a5829debc 100644
 --- a/Common.mak

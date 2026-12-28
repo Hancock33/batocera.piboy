@@ -3,6 +3,6 @@ config BR2_PACKAGE_GLSL_SHADERS
 	depends on BR2_PACKAGE_RETROARCH
 
 	help
-	  Common GSLS shaders for RetroArch.
+	  Common GLSL shaders for RetroArch.
 
 	  http://www.libretro.com

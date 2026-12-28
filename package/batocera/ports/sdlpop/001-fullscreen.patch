@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 19 Dec 2022 19:08:36 +0000
+Subject: [PATCH] options: start in full screen
+
+Also skip the information screen.
+---
+ SDLPoP.ini    |    4 ++--
+ src/options.c |    4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
 diff --git a/SDLPoP.ini b/SDLPoP.ini
 index acfca1b..af626ee 100644
 --- a/SDLPoP.ini

@@ -2,6 +2,7 @@ config BR2_PACKAGE_RTKIT
 	bool "rtkit"
 	# Wine unconditionally builds shared libraries
 	depends on !BR2_STATIC_LIBS
+	select BR2_PACKAGE_DBUS
 	select BR2_PACKAGE_LIBCAP
 	select BR2_PACKAGE_POLKIT
 
@@ -14,7 +15,7 @@ config BR2_PACKAGE_RTKIT
 	  It is intended to be used as a secure mechanism to allow
 	  real-time scheduling to be used by normal user processes.
 
-	  Project Website: https://github.com/heftig/rtkit
+	  https://github.com/heftig/rtkit
 
 comment "rtkit needs a toolchain w/ dynamic library"
 	depends on BR2_STATIC_LIBS

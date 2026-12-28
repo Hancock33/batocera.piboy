@@ -170,7 +170,7 @@ class MAMEControllers(MAMEBase):
                         f'P{nplayer}_{target_axis}', sequence=f'MOUSECODE_{mouseid}_{axis}'
                     )
 
-            # if not enough spinner, configure trackballs as spinners
+            # if not enough spinners, configure trackballs as spinners
             if (
                 self.config.use_spinners
                 and nplayer > len(self.spinners)
@@ -407,7 +407,9 @@ class MAMEControllers(MAMEBase):
                 sequence += f' OR KEYCODE_{pedal_key.upper()}'
 
         if mapping in mouse_mappings:
-            mouse_player = player_number if self.config.get_bool('multimouse') else 1
+            # same condition as -multimouse on the command line
+            multi_mouse = self.config.use_trackballs or self.config.use_spinners
+            mouse_player = player_number if multi_mouse else 1
             sequence += f' OR MOUSECODE_{mouse_player}_{mouse_mappings[mapping]}'
 
         return sequence

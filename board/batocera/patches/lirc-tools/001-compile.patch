@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 25 Dec 2022 17:09:48 +0000
+Subject: [PATCH] lirc-tools: add the staging headers to the include path
+
+Fix cross-compilation by looking for headers in
+$(STAGING_DIR)/usr/include.
+---
+ plugins/Makefile.am |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/plugins/Makefile.am b/plugins/Makefile.am
 index 8b6bd77..2177ecf 100644
 --- a/plugins/Makefile.am

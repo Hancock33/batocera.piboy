@@ -1,0 +1,53 @@
+################################################################################
+#
+# picom
+#
+################################################################################
+# Version: Commits on Feb 07, 2026
+PICOM_VERSION = v13
+PICOM_SITE = $(call github,yshui,picom,$(PICOM_VERSION))
+PICOM_LICENSE = MPL-2.0, MIT
+PICOM_LICENSE_FILES = LICENSE.spdx
+PICOM_DEPENDENCIES += libconfig libev libxcb pixman uthash xcb-util xcb-util-image xcb-util-renderutil
+PICOM_DEPENDENCIES += xlib_libXcomposite xlib_libXdamage xlib_libXext xlib_libXfixes xlib_libXpresent
+PICOM_DEPENDENCIES += xlib_libXrandr xlib_libXrender xorgproto
+
+PICOM_CONF_OPTS += -Dcompton=true
+PICOM_CONF_OPTS += -Dllvm_coverage=false
+PICOM_CONF_OPTS += -Dmodularize=false
+PICOM_CONF_OPTS += -Dsanitize=false
+PICOM_CONF_OPTS += -Dunittest=false
+PICOM_CONF_OPTS += -Dwith_docs=false
+
+ifeq ($(BR2_PACKAGE_DBUS),y)
+PICOM_DEPENDENCIES += dbus
+PICOM_CONF_OPTS += -Ddbus=true
+else
+PICOM_CONF_OPTS += -Ddbus=false
+endif
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+PICOM_DEPENDENCIES += libegl libepoxy libgl
+PICOM_CONF_OPTS += -Dopengl=true
+else
+PICOM_CONF_OPTS += -Dopengl=false
+endif
+
+ifeq ($(BR2_PACKAGE_PCRE2),y)
+PICOM_DEPENDENCIES += pcre2
+PICOM_CONF_OPTS += -Dregex=true
+else
+PICOM_CONF_OPTS += -Dregex=false
+endif
+
+ifeq ($(BR2_PACKAGE_XLIB_LIBX11),y)
+PICOM_DEPENDENCIES += xlib_libX11
+endif
+
+define PICOM_CONFIG_FILE
+	$(INSTALL) -D -m 0644 $(PICOM_PKGDIR)/picom.conf $(TARGET_DIR)/etc/xdg/picom/picom.conf
+endef
+
+PICOM_POST_INSTALL_TARGET_HOOKS += PICOM_CONFIG_FILE
+
+$(eval $(meson-package))

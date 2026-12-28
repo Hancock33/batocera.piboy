@@ -3,8 +3,8 @@
 # opengoal
 #
 ################################################################################
-# Version: Commits on Oct 15, 2026
-OPENGOAL_VERSION = v0.3.9
+# Version: Commits on Dec 26, 2026
+OPENGOAL_VERSION = v0.4.3
 OPENGOAL_SITE = $(call github,open-goal,jak-project,$(OPENGOAL_VERSION))
 OPENGOAL_LICENSE = ISC
 OPENGOAL_LICENSE_FILES = LICENSE
@@ -14,11 +14,11 @@ OPENGOAL_EMULATOR_INFO = opengoal.emulator.yml
 
 OPENGOAL_SUPPORTS_IN_SOURCE_BUILD = NO
 
-OPENGOAL_CONF_OPTS += -DSTATICALLY_LINK=ON
-# the bundled SDL3 is older and built without udev, which changes how controllers enumerate
 OPENGOAL_CONF_OPTS += -DBUILD_TESTING=OFF
 OPENGOAL_CONF_OPTS += -DCMAKE_ASM_NASM_COMPILER=$(HOST_DIR)/bin/nasm
 OPENGOAL_CONF_OPTS += -DCODE_COVERAGE=OFF
+OPENGOAL_CONF_OPTS += -DSTATICALLY_LINK=ON
+# the bundled SDL3 is older and built without udev, which changes how controllers enumerate
 OPENGOAL_CONF_OPTS += -DUSE_SYSTEM_LIBS=ON
 
 OPENGOAL_BUILD_OPTS = --target gk goalc extractor

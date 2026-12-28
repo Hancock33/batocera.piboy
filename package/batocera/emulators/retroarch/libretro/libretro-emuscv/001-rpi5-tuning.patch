@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Sat, 2 Dec 2023 17:33:57 +1000
+Subject: [PATCH] Makefile: add the Raspberry Pi 5
+
+Set the compiler options for the Cortex-A76.
+---
+ Makefile.libretro |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/Makefile.libretro b/Makefile.libretro
+--- a/Makefile.libretro
++++ b/Makefile.libretro
+@@ -108,6 +108,10 @@ ifneq (,$(findstring unix,$(platform)))
+ 			PLATFORM_DEFINES += -D_RASPBERRYPI4
+ 			PLATFORM_DEFINES += -D_RESOLUTION_AUTO_HIGH
+ 			CFLAGS += -mcpu=cortex-a72 -mtune=cortex-a72
++		else ifneq (,$(findstring rpi5,$(platform)))
++			PLATFORM_DEFINES += -D_RASPBERRYPI5
++			PLATFORM_DEFINES += -D_RESOLUTION_AUTO_HIGH
++			CFLAGS += -mcpu=cortex-a76 -mtune=cortex-a76
+ 		else
+ 			PLATFORM_DEFINES += -D_RASPBERRYPI
+ 			PLATFORM_DEFINES += -D_RESOLUTION_AUTO_HIGH

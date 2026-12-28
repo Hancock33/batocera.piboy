@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 28 Dec 2021 23:56:52 +0000
+Subject: [PATCH] cspaths: use the Batocera folders
+
+Change the configuration, screenshot and save folders.
+---
+ Source_Files/CSeries/cspaths_sdl.cpp |   15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
 diff --git a/Source_Files/CSeries/cspaths_sdl.cpp b/Source_Files/CSeries/cspaths_sdl.cpp
 index b562c908..68a36e8c 100644
 --- a/Source_Files/CSeries/cspaths_sdl.cpp

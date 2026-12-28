@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain Tisserand <romain.tisserand@gmail.com>
+Date: Fri, 18 Aug 2023 21:48:31 +0200
+Subject: [PATCH] app: set the Theme Hospital folder
+
+Use /userdata/roms/ports/themehospital.
+---
+ CorsixTH/Lua/app.lua |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/CorsixTH/Lua/app.lua b/CorsixTH/Lua/app.lua
 --- a/CorsixTH/Lua/app.lua
 +++ b/CorsixTH/Lua/app.lua

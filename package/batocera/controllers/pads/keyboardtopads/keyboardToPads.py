@@ -2,7 +2,6 @@
 
 import yaml
 import argparse
-import json
 import subprocess
 import sys
 import os
@@ -41,7 +40,7 @@ class KeyboardController:
         return rules
 
     def getConfigFancyName(self, file):
-        # remove the vip/pid, extension and replace _ by spaces
+        # remove the vid/pid, extension and replace _ by spaces
         x = re.sub(r'\.v[^\.]*\.p[^\.]*\.yml', '', file.replace("_", " "))
         # replace multiple spaces by single ones
         x = re.sub('[ ]+', ' ', x)
@@ -88,7 +87,7 @@ class KeyboardController:
                     for key in infos["mapping"]:
                         key_value = infos["mapping"][key]
                         print(f"    <key name=\"{key}\" value=\"{key_value}\" />")
-                    print(f"  </device>")
+                    print("  </device>")
         print("</keyboardtopad>")
 
     def generateCommand(self, configFile, inputFile) -> list[str]:
@@ -153,7 +152,7 @@ class KeyboardController:
                 cmd.append(mapping)
         return cmd
 
-    # the search function has more sens in keyboardToPadsLauncher, but nicer to write in python
+    # the search function makes more sense in keyboardToPadsLauncher, but is nicer to write in python
     def search(self):
         udev_context = pyudev.Context()
         if not sys.stdout.isatty():
@@ -178,7 +177,7 @@ class KeyboardController:
                         if sys.stdout.isatty():
                             print(f"  user config found at {userconfig}")
                         try:
-                            cmd = KeyboardController().generateCommand(userconfig, device.device_node)
+                            KeyboardController().generateCommand(userconfig, device.device_node)
                         except Exception as e:
                             print(f"\n\nSome errors were found in the user configuration file {userconfig}:", file=sys.stderr)
                             print(e, file=sys.stderr)

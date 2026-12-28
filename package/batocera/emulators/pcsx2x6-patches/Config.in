@@ -1,0 +1,8 @@
+config BR2_PACKAGE_PCSX2X6_PATCHES
+	bool "pcsx2x6-patches"
+
+	help
+	  Game patches for PCSX2X6, installed as patches.zip in the
+	  Namco System 2x6 bios folder.
+
+	  https://github.com/PS2Homebrew-arcade/pcsx2x6_patches

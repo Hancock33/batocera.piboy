@@ -3,14 +3,15 @@
 # xash3d-fwgs
 #
 ################################################################################
-# Version: Commits on Dec 15, 2026
-XASH3D_FWGS_VERSION = 5c0b95ca825d4aec0facf64828c47f5e5ac95249
+# Version: Commits on Dec 25, 2026
+XASH3D_FWGS_VERSION = 2ff75a9b7d9e5afc5c7f9593fc3ca6f89c6d4df4
 XASH3D_FWGS_SITE = https://github.com/FWGS/xash3d-fwgs.git
 XASH3D_FWGS_SITE_METHOD = git
-XASH3D_FWGS_GIT_SUBMODULES = yes
+XASH3D_FWGS_GIT_SUBMODULES = YES
 XASH3D_FWGS_LICENSE = GPL-3.0+
-XASH3D_FWGS_DEPENDENCIES += bzip2 fontconfig freetype hlsdk-xash3d libogg libvorbis mpg123
-XASH3D_FWGS_DEPENDENCIES += opusfile sdl2 sdl2_image sdl2_mixer sdl2_ttf zlib
+XASH3D_FWGS_DEPENDENCIES += bzip2 freetype hlsdk-xash3d libogg libvorbis mpg123
+XASH3D_FWGS_DEPENDENCIES += opus opusfile sdl2 zlib
+XASH3D_FWGS_DEPENDENCIES += host-pkgconf
 XASH3D_FWGS_EMULATOR_INFO = xash3d_fwgs.emulator.yml
 
 XASH3D_FWGS_CONF_OPTS += --build-type=release
@@ -30,7 +31,8 @@ endif
 else
 ifeq ($(BR2_PACKAGE_HAS_LIBGLES),y)
 XASH3D_FWGS_DEPENDENCIES += libgles
-XASH3D_FWGS_CONF_OPTS += --disable-gl --enable-gl4es
+XASH3D_FWGS_CONF_OPTS += --disable-gl
+XASH3D_FWGS_CONF_OPTS += --enable-gl4es
 # gl4es is an optional submodule upstream, so fetch the commit it pins
 XASH3D_FWGS_GL4ES_VERSION = a025615bc79ac43ec911dced8fe5b8eb45a0b72d
 XASH3D_FWGS_EXTRA_DOWNLOADS = https://github.com/ptitSeb/gl4es/archive/$(XASH3D_FWGS_GL4ES_VERSION).tar.gz

@@ -697,24 +697,8 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
                 del vfs[mount]
 
         # Add Nodes if not in the file
-        if 'Core' not in rpcs3_yml_config:
-            rpcs3_yml_config['Core'] = {}
-        if 'Video' not in rpcs3_yml_config:
-            rpcs3_yml_config['Video'] = {}
-        if 'Audio' not in rpcs3_yml_config:
-            rpcs3_yml_config['Audio'] = {}
-        if 'Input/Output' not in rpcs3_yml_config:
-            rpcs3_yml_config['Input/Output'] = {}
-        if 'System' not in rpcs3_yml_config:
-            rpcs3_yml_config['System'] = {}
-        if 'Net' not in rpcs3_yml_config:
-            rpcs3_yml_config['Net'] = {}
-        if 'Savestate' not in rpcs3_yml_config:
-            rpcs3_yml_config['Savestate'] = {}
-        if 'Miscellaneous' not in rpcs3_yml_config:
-            rpcs3_yml_config['Miscellaneous'] = {}
-        if 'Log' not in rpcs3_yml_config:
-            rpcs3_yml_config['Log'] = {}
+        for section in ('Core', 'Video', 'Audio', 'Input/Output', 'System', 'Net', 'Savestate', 'Miscellaneous', 'Log'):
+            rpcs3_yml_config.setdefault(section, {})
 
         vulkan_info = await vulkan.get_vulkan_info()
         backend = self.config.get('rpcs3_gfxbackend', 'Vulkan') if vulkan_info else 'OpenGL'
@@ -776,7 +760,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
                 'SPU Decoder': self.config.get('rpcs3_spudecoder', 'Recompiler (LLVM)'),
                 # Set the SPU XFloat Accuracy based on config
                 'SPU XFloat Accuracy': self.config.get('rpcs3_spuxfloataccuracy', 'Approximate'),
-                # Force to True for now to account for updates where exiting config file present. (True results in less stutter when a SPU module is in cache)
+                # Force to True for now to account for updates where an existing config file is present. (True results in less stutter when an SPU module is in cache)
                 'SPU Cache': True,
                 # Preferred SPU Threads
                 'Preferred SPU Threads': self.config.get_int('rpcs3_sputhreads', 0),
@@ -808,7 +792,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
                 # Stretch to display area
                 'Stretch To Display Area': self.config.get_bool('rpcs3_stretchdisplay'),
                 # Frame Limit
-                # Frame limit checks for specific values("Auto", "Off", "30", "50", "60", "120", "Display", "PS3 Native", "Infinite")
+                # Frame limit checks for specific values ("Auto", "Off", "30", "50", "60", "120", "Display", "PS3 Native", "Infinite")
                 # Second Frame Limit can be any float/integer. 0 = disabled.
                 'Frame limit': frame_limit,
                 'Second Frame Limit': second_frame_limit,
@@ -884,7 +868,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
             'Miscellaneous': {
                 'Exit RPCS3 when process finishes': True,
                 'Start games in fullscreen mode': True,
-                'Show shader compilation hint': False,
+                'Show shader compilation hint': True,
                 'Prevent display sleep while running games': True,
                 'Show trophy popups': False,
             },
@@ -893,7 +877,8 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
         if backend == 'Vulkan':
             assert vulkan_info is not None
 
-            vulkan_config = config['Video']['Vulkan'] = {}
+            vulkan_config: dict[str, object] = {}
+            config['Video']['Vulkan'] = vulkan_config
 
             if discrete_gpu := vulkan_info.active_discrete_gpu:
                 _logger.debug('A discrete GPU is available on the system. We will use that for performance')
@@ -1012,6 +997,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
         async with firmware.Dialog() as dialog:
             if installed is None and available is None:
                 # nothing to boot with, so the game waits for the download
+                self.loading.stop()  # would hide the dialog
                 try:
                     if release := await firmware.check(self.client_session, self.config_dir, force=True):
                         await dialog.status(
@@ -1032,6 +1018,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
                     raise BatoceraException('PS3 firmware missing: add PS3UPDAT.PUP to the bios folder')
 
             if available is not None and (installed is None or available > installed):
+                self.loading.stop()
                 await dialog.status(f'Installing PS3 firmware {firmware.format_version(available)}...')
                 await dialog.progress(100)
                 installed = await firmware.install(_BIN_PATH, os.environ | env, self.config_dir)

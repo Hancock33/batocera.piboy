@@ -105,6 +105,80 @@ _CONTROLLER_TEMPLATE: Final[dict[str, Any]] = {
     'backend': 'GamepadSDL3',
 }
 
+# Ryujinx rejects a config without a version, and resets most settings when migrating from an
+# old one, so a new config is written whole at the version of the packaged Ryujinx
+# (ConfigurationFileFormat.CurrentVersion). Values follow ConfigurationState.LoadDefault.
+_CONFIG_VERSION: Final = 64
+_DEFAULT_CONFIG: Final[dict[str, Any]] = {
+    'enable_file_log': False,
+    'backend_threading': 'Auto',
+    'res_scale_custom': 1.0,
+    'anti_aliasing': 'None',
+    'scaling_filter': 'Bilinear',
+    'scaling_filter_level': 80,
+    'graphics_shaders_dump_path': '',
+    'graphics_textures_dump_path': '',
+    'graphics_textures_dump_file_format': 'Dds',
+    'graphics_enable_texture_dump': True,
+    'graphics_enable_texture_real_time_edit': True,
+    'logging_enable_error': True,
+    'logging_enable_guest': True,
+    'logging_filtered_classes': [],
+    'logging_graphics_debug_level': 'None',
+    'focus_lost_action_type': 'DoNothing',
+    'remember_window_state': True,
+    'enable_hardware_acceleration': True,
+    'enable_vsync': True,
+    'custom_vsync_interval': 120,
+    'enable_shader_cache': True,
+    'enable_macro_hle': True,
+    'enable_ptc': True,
+    'tick_scalar': 200,
+    'enable_fs_integrity_checks': True,
+    'memory_manager_mode': 'HostMappedUnsafe',
+    'use_hypervisor': True,
+    'gui_columns': {
+        'fav_column': True,
+        'icon_column': True,
+        'app_column': True,
+        'dev_column': True,
+        'version_column': True,
+        'time_played_column': True,
+        'last_played_column': True,
+        'file_ext_column': True,
+        'file_size_column': True,
+        'path_column': True,
+    },
+    'autoload_dirs': [],
+    'shown_file_types': {'nsp': True, 'pfs0': True, 'xci': True, 'nca': True, 'nro': True, 'nso': True},
+    'window_startup': {'window_size_width': 1280, 'window_size_height': 760},
+    'enable_custom_theme': True,
+    'custom_theme_path': '',
+    'base_style': 'Dark',
+    'show_names': True,
+    'grid_size': 2,
+    'is_ascending_order': True,
+    'hotkeys': {
+        'toggle_vsync_mode': 'F1',
+        'toggle_mute': 'F2',
+        'screenshot': 'F8',
+        'show_ui': 'F4',
+        'pause': 'F5',
+        'res_scale_up': 'Unbound',
+        'res_scale_down': 'Unbound',
+        'volume_up': 'Unbound',
+        'volume_down': 'Unbound',
+        'custom_vsync_interval_increment': 'Unbound',
+        'custom_vsync_interval_decrement': 'Unbound',
+        'turbo_mode': 'Unbound',
+    },
+    'preferred_gpu': '',
+    'multiplayer_lan_interface_id': '0',
+    'multiplayer_ldn_passphrase': '',
+    'ldn_server': '',
+    'gdb_stub_port': 55555,
+}
+
 
 def _language_from_environment() -> str:
     lang = os.environ.get('LANG', '')[:5]
@@ -193,12 +267,16 @@ class Ryujinx(Emulator):
         except OSError, ValueError:
             _logger.debug('No usable Ryujinx config at %s, starting fresh', config_file)
 
+        if not conf.get('version'):
+            conf = copy.deepcopy(_DEFAULT_CONFIG) | conf
+            conf['version'] = _CONFIG_VERSION
+
         # Defaults
         conf.update(
             enable_discord_integration=False,
             check_updates_on_start=False,
             show_confirm_exit=False,
-            hide_cursor_on_idle=True,
+            hide_cursor=1,  # HideCursorMode.OnIdle
             game_dirs=[str(ROMS / 'switch')],
             start_fullscreen=True,
             docked_mode=True,

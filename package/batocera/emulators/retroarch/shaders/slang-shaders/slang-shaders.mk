@@ -3,8 +3,8 @@
 # slang-shaders
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-SLANG_SHADERS_VERSION = 3f4b8a3570d77de3f954effe053f62e855350885
+# Version: Commits on Dec 27, 2026
+SLANG_SHADERS_VERSION = 16d0b66f03744185bdeb674e068f7702047942e6
 SLANG_SHADERS_SITE = $(call github,libretro,slang-shaders,$(SLANG_SHADERS_VERSION))
 SLANG_SHADERS_LICENSE = GPL
 
@@ -26,13 +26,15 @@ define SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 	# Some shaders got the .slan(g) variants moved
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/interpolation/shaders
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/scalehq
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/shaders/xbr
 	cd $(TARGET_DIR)/usr/share/batocera/shaders/ && cp -f pixel-art-scaling/sharp-bilinear-simple.slangp ./interpolation/ && \
 		cp -f pixel-art-scaling/shaders/sharp-bilinear-simple.slang ./interpolation/shaders/
 	# slang equivalents of glsl-only presets used by the shader sets
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/handheld/*.slangp $(TARGET_DIR)/usr/share/batocera/shaders/handheld/
 	cp -f $(SLANG_SHADERS_PKGDIR)/presets/scalehq/*.slangp 	$(TARGET_DIR)/usr/share/batocera/shaders/scalehq/
+	cp -f $(SLANG_SHADERS_PKGDIR)/presets/xbr/*.slangp $(TARGET_DIR)/usr/share/batocera/shaders/xbr/
 endef
-SLANG_SHADERS_POST_INSTALL_TARGET_HOOKS = SLANG_SHADERS_BATOCERA_SHADERS_SLANG
+SLANG_SHADERS_POST_INSTALL_TARGET_HOOKS += SLANG_SHADERS_BATOCERA_SHADERS_SLANG
 endif
 
 $(eval $(generic-package))

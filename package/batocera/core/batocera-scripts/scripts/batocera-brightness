@@ -3,7 +3,7 @@
 export LC_ALL=C
 
 # Find all backlight control directories
-# sort to have the same order than in es and other places
+# sort to have the same order as in es and other places
 DISPLAYS=$(find /sys/class/backlight/* | sort 2>/dev/null | grep backlight)
 CYCLESTEP=20 # % additional brightness at each step
 
@@ -95,6 +95,10 @@ if [ $# = 2 ]; then
         X=$(cat "${B}")
         DELTA=$(expr "${2}" '*' ${XMAX} / 100)
         NEWVAL=$(expr "${X}" "${1}" "${DELTA}")
+        # stepping down stops at 1%, as in ES, rather than turning the panel off
+        XMIN=$(expr ${XMAX} / 100)
+        test "${XMIN}" -lt 1 && XMIN=1
+        test "${NEWVAL}" -lt "${XMIN}" && NEWVAL="${XMIN}"
         setValue "${NEWVAL}" "${XMAX}" "${B}"
     done
     exit 0

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicholas S. Castellano <nicholas.s.castellano+github@gmail.com>
+Date: Tue, 20 Jun 2023 08:40:01 -0400
+Subject: [PATCH] startx: show diagnostics when X fails
+
+Switch to the console and print information about the failure instead of
+leaving a black screen.
+---
+ startx.in |   15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
 diff --git a/startx.in b/startx.in
 index 9b224af..659050f 100644
 --- a/startx.in

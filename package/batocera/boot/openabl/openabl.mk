@@ -3,8 +3,8 @@
 # openabl
 #
 ################################################################################
-# Version: Commits on Dec 08, 2026
-OPENABL_VERSION = v1.3
+# Version: Commits on Dec 22, 2026
+OPENABL_VERSION = v1.4
 OPENABL_SOURCE = openabl-$(OPENABL_VERSION)-source.tar.xz
 OPENABL_SITE = https://github.com/OpenHandheldCollective/OpenABL/releases/download/$(OPENABL_VERSION)
 OPENABL_LICENSE = GPL-3.0+
@@ -17,9 +17,7 @@ OPENABL_DEPENDENCIES += host-python-setuptools host-python3 host-util-linux
 OPENABL_CHIPSET = $(if $(filter sm7750,$(BATOCERA_ARCH)),q7790,$(BATOCERA_ARCH))
 OPENABL_IMAGE = abl_signed-$(call UPPERCASE,$(OPENABL_CHIPSET)).elf
 
-# Per-chipset settings from upstream's build.sh
-OPENABL_STANDARD_BOOT_FEATURES =
-
+# Per-chipset settings from upstream's Core/Soc.c (Chipset, AblSign, Abl)
 ifeq ($(OPENABL_CHIPSET),sdm845)
 OPENABL_SIGN = -v5
 else ifneq ($(filter sm6115 sm8250,$(OPENABL_CHIPSET)),)
@@ -35,37 +33,25 @@ OPENABL_PARAMS = PVMFW_ENABLED=false DISABLE_KERNEL_PROTOCOL=0 \
 	ABL_USB_HOST_BUNDLED_STACK=1 TARGET_SOC_SM6115=1
 else ifeq ($(OPENABL_CHIPSET),sm8250)
 OPENABL_PARAMS = PVMFW_ENABLED=false
+else ifeq ($(OPENABL_CHIPSET),sm8475)
+OPENABL_PARAMS = PVMFW_ENABLED=false DISABLE_KERNEL_PROTOCOL=0
 else
 OPENABL_PARAMS = PVMFW_ENABLED=true DISABLE_KERNEL_PROTOCOL=0
 endif
-
-ifneq ($(filter sdm845 sm6115,$(OPENABL_CHIPSET)),)
-OPENABL_SOC_FEATURES = loader-quirks
-else ifeq ($(OPENABL_CHIPSET),sm4450)
-OPENABL_SOC_FEATURES = sdcc-sm4450
-else ifeq ($(OPENABL_CHIPSET),sm7675)
-OPENABL_SOC_FEATURES = sdcc-sm7675
-else ifneq ($(filter q7790 sm8650 sm8750,$(OPENABL_CHIPSET)),)
-OPENABL_SOC_FEATURES = park-display
-endif
-
-ifeq ($(BR2_PACKAGE_OPENABL_STANDARD_BOOT),y)
-OPENABL_FEATURES += $(OPENABL_STANDARD_BOOT_FEATURES)
-endif
-OPENABL_FEATURES += $(OPENABL_SOC_FEATURES)
 
 OPENABL_PARAMS += \
 	PREBUILT_HOST_TOOLS="BUILD_CC=$(HOSTCC_NOCCACHE) BUILD_CXX=$(HOSTCXX_NOCCACHE) EXTRA_OPTFLAGS=-Wno-error COPT=-std=gnu17" \
 	QSPA_BOOTCONFIG_ENABLE=0 AB_RETRYCOUNT_DISABLE=0 VERIFIED_BOOT_ENABLED=1 \
 	USER_BUILD_VARIANT=1 DISABLE_PARALLEL_DOWNLOAD_FLASH=0 TARGET_ARCHITECTURE=arm64 \
 	CLANG_PREFIX=$(TARGET_CROSS) BOARD_BOOTLOADER_PRODUCT_NAME=OpenABL \
-	BOARD_BOOTLOADER_PRODUCT_VERSION=$(OPENABL_VERSION) REMOVE_CARVEOUT_REGION=0 \
+	BOARD_BOOTLOADER_PRODUCT_VERSION=$(patsubst v%,%,$(OPENABL_VERSION)) REMOVE_CARVEOUT_REGION=0 \
 	ABL_USB_HOST=1 OPENABL_MENU=1
 
 # bin/ holds the unwrapped host clang (buildroot's wrapper adds the target's
 # tuning flags) and the cross ld under the name clang looks for.
-OPENABL_ENV = $(TARGET_MAKE_ENV) PATH=$(@D)/bin:$(BR_PATH) \
-	PYTHON_COMMAND=$(HOST_DIR)/bin/python3
+OPENABL_ENV = $(TARGET_MAKE_ENV)
+OPENABL_ENV += PATH=$(@D)/bin:$(BR_PATH)
+OPENABL_ENV += PYTHON_COMMAND=$(HOST_DIR)/bin/python3
 
 # Qualcomm's code is warning-clean only on upstream's older clang.
 define OPENABL_APPLY_ABL_PATCH
@@ -81,12 +67,11 @@ define OPENABL_BUILD_CMDS
 	ln -sf $(HOST_DIR)/bin/clang.br_real $(@D)/bin/clang
 	ln -sf $(TARGET_LD) $(@D)/bin/aarch64-linux-gnu-ld
 	$(OPENABL_ENV) $(MAKE) -C $(@D) LD=lld-link PYTHON=$(HOST_DIR)/bin/python3 \
-		FEATURES=$(subst $(space),$(comma),$(strip $(OPENABL_FEATURES))) \
 		OUT=build/menu
 	cp $(@D)/build/menu/openabl-menu.efi $(@D)/build/edk2/QcomModulePkg/Prebuilt/OpenAblMenu/
 	# Image tag for firmware updates (Core/AblImage.h), as upstream's Scripts/abl.sh writes it.
 	$(HOST_DIR)/bin/python3 -c 'import sys; sys.stdout.buffer.write(b"OABLIMG1" + b"".join(a.encode().ljust(16, b"\0")[:16] for a in sys.argv[1:]))' \
-		$(call UPPERCASE,$(OPENABL_CHIPSET)) $(OPENABL_VERSION) \
+		$(call UPPERCASE,$(OPENABL_CHIPSET)) $(patsubst v%,%,$(OPENABL_VERSION)) \
 		> $(@D)/build/edk2/QcomModulePkg/Prebuilt/OpenAblMenu/image-tag.bin
 	cd $(@D)/build/edk2 && $(OPENABL_ENV) \
 		EXTRA_LDFLAGS="-L$(HOST_DIR)/lib -Wl,-rpath,$(HOST_DIR)/lib" bash -c '. ./edksetup.sh --reconfig && \

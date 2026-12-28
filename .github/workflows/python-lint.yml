@@ -1,0 +1,69 @@
+name: Python lint
+
+# Some scripts have no .py extension, so instead of listing them, skip the
+# file types that never hold one. The last matching pattern wins.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**'
+      - '!buildroot'
+      - '!**.board'
+      - '!**.cfg'
+      - '!**.conf'
+      - '!**.hash'
+      - '!**.in'
+      - '!**.keys'
+      - '!**.md'
+      - '!**.mk'
+      - '!**.patch'
+      - '!**.png'
+      - '!**.po'
+      - '!**.sh'
+      - '!**.xml'
+      - '!**.yml'
+      - '.github/actions/setup-python/action.yml'
+      - '.github/workflows/python-lint.yml'
+      - 'scripts/dev/lint_python.sh'
+  pull_request:
+    paths:
+      - '**'
+      - '!buildroot'
+      - '!**.board'
+      - '!**.cfg'
+      - '!**.conf'
+      - '!**.hash'
+      - '!**.in'
+      - '!**.keys'
+      - '!**.md'
+      - '!**.mk'
+      - '!**.patch'
+      - '!**.png'
+      - '!**.po'
+      - '!**.sh'
+      - '!**.xml'
+      - '!**.yml'
+      - '.github/actions/setup-python/action.yml'
+      - '.github/workflows/python-lint.yml'
+      - 'scripts/dev/lint_python.sh'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python Environment
+        uses: './.github/actions/setup-python'
+
+      - name: Lint every Python script
+        env:
+          UV_NO_SYNC: 1
+        run: bash scripts/dev/lint_python.sh --output-format=github

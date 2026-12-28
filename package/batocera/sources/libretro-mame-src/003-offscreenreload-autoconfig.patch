@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 12 Dec 2026 07:26:38 +0000
+Subject: [PATCH] offscreenreload: configure the plug-in automatically
+
+Find the light gun inputs of the running game when there are no
+settings.
+---
+ plugins/offscreenreload/init.lua |   68 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+
 --- a/plugins/offscreenreload/init.lua	2026-02-01 18:23:17.000000000 +0000
 +++ b/plugins/offscreenreload/init.lua	2026-02-01 20:29:07.216650534 +0000
 @@ -61,10 +61,78 @@

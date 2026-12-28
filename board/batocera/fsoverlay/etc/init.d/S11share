@@ -3,7 +3,7 @@
 if [ "$1" = "stop" ]
 then
     # umount all network configs
-    # don't just remount the one of the config in case the config changed
+    # don't just remount the one in the config in case the config changed
     umount -l -a -t nfs,nfs2,nfs4
     umount -l -a -t cifs
     exit 0
@@ -21,9 +21,9 @@ printf "Starting share: "
 # can contain :
 # INTERNAL     => /dev/mmcblk0p2
 # RAM          => tmpfs
-# ANYEXTERNAL  => any device found not starting by /dev/mmcblk0p (use it when you've several usb keys, but plug only one at a time)
+# ANYEXTERNAL  => any device found not starting with /dev/mmcblk0p (use it when you have several usb keys, but plug only one at a time)
 # NETWORK      => use the NAS specified by sharenetwork_[smb-or-nfs][0-9] options
-# DEV [FSUUID] => a device having the FSUID uuid
+# DEV [FSUUID] => a device having the FSUUID uuid
 # DEVICES      => use local storage devices specified by sharedevice_part[1-9]
 ###
 
@@ -93,8 +93,10 @@ mountPartByTag() {
 
     case "${FSTYPE}" in
         "ntfs")
-            # Force use of the FUSE ntfs-3g driver
-            FSTYPE=ntfs-3g
+            # picks the driver and repairs the volume if needed
+            DEVICE="$(blkid -l -t "${TAG}" -o device)" || return 1
+            batocera-mount ntfs 0 "${DEVICE}" "${DIR}"
+            return $?
             ;;
     esac
 
@@ -140,13 +142,14 @@ mountDevicesOrNetwork() {
     # sharedevice_part1=SHARE@abcdefg-1234-5678-hijk-lmnopq0000
     # sharedevice_part2=ROMS@68dc61b8-5008-4659-bde9-5938a547680a:/Documents/roms
 
-    # execute all commands in /boot/batocera-boot.conf which are like : sharenetwork_cmd1=my command
+    # execute all commands in /boot/batocera-boot.conf which are like: sharenetwork_cmd1=my command
     if ! grep -E '^[ ]*share(network|device)_[a-z]*[0-9][ ]*=' "${SHARECONFFILE}" |
          sed -e s+'^[ ]*share\(network\|device\)_\([a-z]*\)[0-9][ ]*='+'\2 '+ |
         while read -r CTYPE CMD
         do
             XWAIT=4 # N seconds between each try
             XTRY=$((MAXTRY / XWAIT)) # X tries and give up
+            [ "${XTRY}" -lt 1 ] && XTRY=1 # always try once, even with a short sharewait
 
             while [ "${XTRY}" -gt 0 ]
             do
@@ -279,17 +282,20 @@ prepareLUKS() {
     do
         # Wait for network to be up, in case any of our LUKS devices are
         # bound to a networked tang server via clevis for Network-Based
-        # Disk Encryption (NBDE)
-        for waitnet in waitnet_tries
-        do
-            if [ -n "$(ip route)" ]
-            then
-                break
-            fi
-            echo "Waiting for network..."
-            sleep 1
-        done
-        unset waitnet_tries
+        # Disk Encryption (NBDE). Only wait once, whatever the number of devices
+        if clevis luks list -d "${dev}" 2>/dev/null | grep -q tang
+        then
+            for waitnet in ${waitnet_tries}
+            do
+                if [ -n "$(ip route)" ]
+                then
+                    break
+                fi
+                echo "Waiting for network..."
+                sleep 1
+            done
+            waitnet_tries=
+        fi
         # Try to unlock the device automatically via TPM2 or tang, per
         # the volume's bound policies
         if ! clevis luks unlock -d "${dev}"
@@ -350,7 +356,7 @@ fi
 case "${MODE}" in
     "DEV")
         LDEVICE=$(blkid | grep " UUID=\"${UUID}\"" | head -1)
-        while [ -z "${LDEVICE}" -a "${NTRY}" -lt "${MAXTRY}" ] # wait the device that can take some seconds after udev started
+        while [ -z "${LDEVICE}" -a "${NTRY}" -lt "${MAXTRY}" ] # wait for the device, which can take some seconds after udev has started
         do
             NTRY=$((NTRY+1))
             sleep 1
@@ -362,7 +368,7 @@ case "${MODE}" in
     ;;
     "ANYEXTERNAL")
         LDEVICE=$(anyExternalDevice)
-        while [ -z "${LDEVICE}" ] && [ "${NTRY}" -lt "${MAXTRY}" ] # wait the device that can take some seconds after udev started
+        while [ -z "${LDEVICE}" ] && [ "${NTRY}" -lt "${MAXTRY}" ] # wait for the device, which can take some seconds after udev has started
         do
             NTRY=$((NTRY+1))
             sleep 1
@@ -377,8 +383,8 @@ case "${MODE}" in
     ;;
     "NETWORK"|"DEVICES")
         # first, INTERNAL mount, then, network mount over the NETWORK mounts
-        # to allow to mount over /userdata, but only over /userdata/roms if wanted
-        # mounting network mounts over usb key have not really sense
+        # to allow mounting over /userdata, but only over /userdata/roms if wanted
+        # mounting network mounts over a usb key does not really make sense
         if ! batocera-mount "${INTERNALDEVICETYPE}" 1 "${INTERNALDEVICE}" /userdata
         then
             # fallback
@@ -393,7 +399,7 @@ case "${MODE}" in
         if ! batocera-mount "${INTERNALDEVICETYPE}" 1 "${INTERNALDEVICE}" /userdata
         then
             # fallback
-            # the internal partition is no more required in fact
+            # the internal partition is in fact no longer required
            mountRAMDisk
         fi
     ;;
@@ -407,7 +413,7 @@ then
     then
         # compress-force used here to have the zstd-compressor check the total file size instead of btrfs before committing to compressing
         # btrfs's algorithm can be inaccurate when compared with zstd-compressor
-        mount -o remount,compress-force=zstd,autodefrag /userdata || exit 1
+        mount -o remount,compress-force=zstd,autodefrag /userdata || echo "unable to enable the compression on /userdata" >&2
     fi
 fi
 

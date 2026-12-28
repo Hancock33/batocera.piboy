@@ -43,6 +43,10 @@ class Abuse(Emulator):
             'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4']},
         }
 
+    @cached_property
+    def in_game_ratio(self) -> float:
+        return 16 / 9
+
     async def configure(self) -> Command:
 
         return Command(

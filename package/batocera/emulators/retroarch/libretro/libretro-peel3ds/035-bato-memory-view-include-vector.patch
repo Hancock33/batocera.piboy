@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 19 Dec 2026 12:25:02 +1000
+Subject: [PATCH] Include <vector> in memory_view.h for GCC 15
+
+The header uses std::vector without including it.
+---
+ src/common/memory_view.h |    1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/common/memory_view.h b/src/common/memory_view.h
+index 79f0411..4f69f88 100644
+--- a/src/common/memory_view.h
++++ b/src/common/memory_view.h
+@@ -5,6 +5,7 @@
+ #pragma once
+ 
+ #include <cstddef>
++#include <vector>
+ #include "common/common_types.h"
+ 
+ namespace Common {

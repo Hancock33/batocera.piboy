@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lbrpdx <lionel.bringuier@gmail.com>
+Date: Thu, 21 May 2026 16:29:06 -0700
+Subject: [PATCH] cmake: do not use PortMidi
+
+It is not needed for the libretro core.
+---
+ hatari/CMakeLists.txt |   20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
 diff --git a/hatari/CMakeLists.txt b/hatari/CMakeLists.txt
 --- a/hatari/CMakeLists.txt
 +++ b/hatari/CMakeLists.txt

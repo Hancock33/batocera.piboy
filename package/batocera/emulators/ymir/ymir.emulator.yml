@@ -72,12 +72,12 @@ custom_features:
       'Arcade Racer (Wheel)': ArcadeRacer
       'Mission Stick': MissionStick
 file_extensions:
-  - cue
   - ccd
-  - m3u
   - chd
+  - cue
   - iso
-  - zip
+  - m3u
   - mds
+  - zip
 systems:
   - saturn

@@ -1,15 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 15 Oct 2023 15:10:45 +0100
+Subject: [PATCH] 3d_main: use the Batocera screenshots folder
+
+Save the pictures in /userdata/screenshots/bstone.
+---
+ src/bstone/src/3d_main.cpp |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
 diff --git a/src/bstone/src/3d_main.cpp b/src/bstone/src/3d_main.cpp
+index fb2442a..4c0ec34 100644
 --- a/src/bstone/src/3d_main.cpp
 +++ b/src/bstone/src/3d_main.cpp
-@@ -10775,7 +10775,7 @@ const std::string& get_profile_dir()
- {
- 	static std::string profile_dir;
- 	static auto is_initialized = false;
--
-+	profile_dir = "/userdata/saves/bstone";
- 	if (!is_initialized)
- 	{
- 		is_initialized = true;
 @@ -10815,8 +10815,9 @@ const std::string& get_screenshot_dir()
  {
  	static auto is_initialized = false;

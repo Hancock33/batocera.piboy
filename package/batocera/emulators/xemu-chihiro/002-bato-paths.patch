@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 29 Sep 2026 14:58:15 +1000
+Subject: [PATCH] Use the Batocera folders
+
+Keep the data and settings separate from the standard xemu.
+---
+ ui/xemu-data.c      |    4 ++--
+ ui/xemu-settings.cc |    5 +----
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
 diff --git a/ui/xemu-data.c b/ui/xemu-data.c
 index b0972ce280..89b2ba4e1f 100644
 --- a/ui/xemu-data.c

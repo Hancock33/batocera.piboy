@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 29 Jul 2026 14:28:04 +0100
+Subject: [PATCH] Userdata: start in full screen by default
+
+Use a borderless full screen window.
+---
+ RSDKv2/Userdata.cpp |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
 diff --git a/RSDKv2/Userdata.cpp b/RSDKv2/Userdata.cpp
 index 7443782..5591a28 100644
 --- a/RSDKv2/Userdata.cpp

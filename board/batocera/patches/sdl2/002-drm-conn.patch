@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 9 Jan 2022 12:10:46 +0000
+Subject: [PATCH] kmsdrm: select the connector from /var/run/drmConn
+
+Use the display connector chosen by Batocera instead of the first one
+that is connected.
+---
+ src/video/kmsdrm/SDL_kmsdrmvideo.c |   39 +++++++++++++++++++++++++++++++++---
+ 1 file changed, 36 insertions(+), 3 deletions(-)
+
 diff --git a/src/video/kmsdrm/SDL_kmsdrmvideo.c b/src/video/kmsdrm/SDL_kmsdrmvideo.c
 index 6818c21c7..4341dcfcc 100644
 --- a/src/video/kmsdrm/SDL_kmsdrmvideo.c

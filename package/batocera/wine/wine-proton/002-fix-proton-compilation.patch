@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 22 Oct 2026 23:32:48 +0100
+Subject: [PATCH] Fix the Proton build
+
+Link with pthread and correct the loader and makefiles.
+---
+ dlls/nsiproxy.sys/Makefile.in   |    2 +-
+ dlls/ntdll/unix/loader.c        |   14 +-------------
+ dlls/ntdll/unix/signal_x86_64.c |    2 ++
+ dlls/win32u/vulkan.c            |    8 ++++++++
+ 4 files changed, 12 insertions(+), 14 deletions(-)
+
 diff --git a/dlls/nsiproxy.sys/Makefile.in b/dlls/nsiproxy.sys/Makefile.in
 index 40ea070..d99b97d 100644
 --- a/dlls/nsiproxy.sys/Makefile.in

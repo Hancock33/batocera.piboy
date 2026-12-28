@@ -54,10 +54,10 @@ guess_mode() {
 
 # just display the mode
 # none:         no nvidia card detected
-# unsupported : nvidia card detected and unsupported
+# unsupported: nvidia card detected and unsupported
 # open:         nvidia card detected and compatible using nvidia drivers
 # legacyxxx:    nvidia card detected and compatible using nvidia legacy drivers
-# nouveau:      nvidia card detected and compatible using open sources drivers
+# nouveau:      nvidia card detected and compatible using open source drivers
 if [ "${1}" = "--detected-mode" ]; then
     guess_mode
     exit 0
@@ -75,7 +75,7 @@ if [ "${MODE}" = "auto" ]; then
 
     # If no card is detected or the card is unsupported, revert to Nouveau
     if [ "${DETECTED_MODE}" = "none" ] || [ "${DETECTED_MODE}" = "unsupported" ]; then
-        echo "Failing back to the OpenSource Mesa Nouveau driver (Reason: ${DETECTED_MODE})" >> "$log"
+        echo "Falling back to the OpenSource Mesa Nouveau driver (Reason: ${DETECTED_MODE})" >> "$log"
         test -e /var/run/nvidia/modprobe/blacklist-nouveau.conf && rm -f /var/run/nvidia/modprobe/blacklist-nouveau.conf
         test -e /var/run/nvidia/modprobe/nvidia-drm.conf        && rm -f /var/run/nvidia/modprobe/nvidia-drm.conf
         # Remove the NVIDIA GBM symlink so it defaults back to Mesa
@@ -91,18 +91,26 @@ LINUX_VER=$(uname -r)
 
 # production driver version
 NVIDIA_DRIVER_VERSION=$(cat /usr/share/nvidia/production.version)
-# legacy driver versions
-NVIDIA580_LEGACY_DRIVER_VERSION=$(cat /usr/share/nvidia/legacy580.version)
+# legacy driver versions, empty if the driver is not part of this image
+NVIDIA580_LEGACY_DRIVER_VERSION=$(cat /usr/share/nvidia/legacy580.version 2>/dev/null)
+
+if [ "$MODE" = "legacy580" ] && [ -z "$NVIDIA580_LEGACY_DRIVER_VERSION" ]; then
+    echo "The legacy 580.xx driver is not installed, using Nouveau instead" >> "$log"
+    MODE="nouveau"
+fi
 
 mkdir -p /var/run/nvidia/modprobe || exit 1
 
 if [ "$MODE" = "open" ]; then
     echo "Using NVIDIA latest driver - ${NVIDIA_DRIVER_VERSION}" >> $log
     echo "" >> $log
-    echo "Removing any legacy driver symlinks" >> $log
     # Clean up any legacy driver symlink files
-    find -L /lib32 -name "*${NVIDIA580_LEGACY_DRIVER_VERSION}*" -print0 | tee -a "$log" | xargs -0 -r rm -f
-    find -L /usr/lib -name "*${NVIDIA580_LEGACY_DRIVER_VERSION}*" -print0 | tee -a "$log" | xargs -0 -r rm -f
+    # An empty version would match, and delete, every library
+    if [ -n "$NVIDIA580_LEGACY_DRIVER_VERSION" ]; then
+        echo "Removing any legacy driver symlinks" >> $log
+        find -L /lib32 -name "*${NVIDIA580_LEGACY_DRIVER_VERSION}*" -print0 | tee -a "$log" | xargs -0 -r rm -f
+        find -L /usr/lib -name "*${NVIDIA580_LEGACY_DRIVER_VERSION}*" -print0 | tee -a "$log" | xargs -0 -r rm -f
+    fi
     echo "" >> $log
     # Blacklist the Nouveau driver
     echo "blacklist nouveau" > /var/run/nvidia/modprobe/blacklist-nouveau.conf
@@ -160,13 +168,6 @@ if [ "$MODE" = "open" ]; then
     # libnvidia-tls.so
     ln -sf /usr/lib/libnvidia-tls.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib/libnvidia-tls.so
     ln -sf /var/run/nvidia/lib/libnvidia-tls.so /usr/lib/libnvidia-tls.so
-    # libvdpau_nvidia.so
-    ln -sf /usr/lib/vdpau/libvdpau_nvidia.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib/libvdpau_nvidia.so
-    ln -sf /var/run/nvidia/lib/libvdpau_nvidia.so /usr/lib/vdpau/libvdpau_nvidia.so
-    ln -sf /usr/lib/vdpau/libvdpau_nvidia.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib/libvdpau_nvidia.so.1
-    ln -sf /var/run/nvidia/lib/libvdpau_nvidia.so.1 /usr/lib/vdpau/libvdpau_nvidia.so.1
-    ln -sf /usr/lib/vdpau/libvdpau_nvidia.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib/libvdpau_nvidia.so.1.0
-    ln -sf /var/run/nvidia/lib/libvdpau_nvidia.so.1.0 /usr/lib/vdpau/libvdpau_nvidia.so.1.0
     # libnvidia-ml.so
     ln -sf /usr/lib/libnvidia-ml.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib/libnvidia-ml.so
     ln -sf /var/run/nvidia/lib/libnvidia-ml.so /usr/lib/libnvidia-ml.so
@@ -240,13 +241,6 @@ if [ "$MODE" = "open" ]; then
     # libnvidia-tls.so
     ln -sf /lib32/libnvidia-tls.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib32/libnvidia-tls.so
     ln -sf /var/run/nvidia/lib32/libnvidia-tls.so /lib32/libnvidia-tls.so
-    # libvdpau_nvidia.so
-    ln -sf /lib32/vdpau/libvdpau_nvidia.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib32/libvdpau_nvidia.so
-    ln -sf /var/run/nvidia/lib32/libvdpau_nvidia.so /lib32/vdpau/libvdpau_nvidia.so
-    ln -sf /lib32/vdpau/libvdpau_nvidia.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib32/libvdpau_nvidia.so.1
-    ln -sf /var/run/nvidia/lib32/libvdpau_nvidia.so.1 /lib32/vdpau/libvdpau_nvidia.so.1
-    ln -sf /lib32/vdpau/libvdpau_nvidia.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib32/libvdpau_nvidia.so.1.0
-    ln -sf /var/run/nvidia/lib32/libvdpau_nvidia.so.1.0 /lib32/vdpau/libvdpau_nvidia.so.1.0
     # libnvidia-ml.so
     ln -sf /lib32/libnvidia-ml.so.$NVIDIA_DRIVER_VERSION /var/run/nvidia/lib32/libnvidia-ml.so
     ln -sf /var/run/nvidia/lib32/libnvidia-ml.so /lib32/libnvidia-ml.so
@@ -321,10 +315,12 @@ if [ "$MODE" = "open" ]; then
 elif [ "$MODE" = "legacy580" ]; then
     echo "Using NVIDIA driver - ${NVIDIA580_LEGACY_DRIVER_VERSION}" >> $log
     echo "" >> $log
-    echo "Removing any legacy driver symlinks" >> $log
     # Clean up any production driver symlink files
-    find -L /lib32 -name "*${NVIDIA_DRIVER_VERSION}*" -print0 | tee -a "$log" | xargs -0 -r rm -f
-    find -L /usr/lib -name "*${NVIDIA_DRIVER_VERSION}*" -print0 | tee -a "$log" | xargs -0 -r rm -f
+    if [ -n "$NVIDIA_DRIVER_VERSION" ]; then
+        echo "Removing any production driver symlinks" >> $log
+        find -L /lib32 -name "*${NVIDIA_DRIVER_VERSION}*" -print0 | tee -a "$log" | xargs -0 -r rm -f
+        find -L /usr/lib -name "*${NVIDIA_DRIVER_VERSION}*" -print0 | tee -a "$log" | xargs -0 -r rm -f
+    fi
     echo "" >> $log
     # Blacklist the Nouveau driver
     echo "blacklist nouveau" > /var/run/nvidia/modprobe/blacklist-nouveau.conf

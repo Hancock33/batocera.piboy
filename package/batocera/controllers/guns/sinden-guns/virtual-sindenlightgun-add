@@ -116,7 +116,7 @@ then
 	then
     	    cp -pr /usr/share/sinden "/var/run/sinden/p${PARENTHASH}" || unlockAndExit 1
 	    # mono-service seems to be needed (otherwise, udev won't release, and at batocera startup, it takes long)
-	    # but mono-service seems to want a distinguish exe name
+	    # but mono-service seems to want a distinct exe name
 	    mv "/var/run/sinden/p${PARENTHASH}/LightgunMono.exe" "/var/run/sinden/p${PARENTHASH}/LightgunMono-${PARENTHASH}.exe" || unlockAndExit 1
 	    mv "/var/run/sinden/p${PARENTHASH}/LightgunMono.exe.config" "${CONFIGFILE}" || unlockAndExit 1
 	fi
@@ -170,7 +170,7 @@ then
 	sed -i -e s+'\(key="SerialPortWrite"[ ]*value="\)[^"]*"'+'\1'${ACMDEV}'"'+ "${CONFIGFILE}" || unlockAndExit 1
 	rm -f "/var/run/sinden/p${PARENTHASH}/lockfile"
 
-	# hack: before starting the sinden program wait again one second. if devices are not ready, the program don't wait, it just exists
+	# hack: before starting the sinden program wait one more second. if devices are not ready, the program doesn't wait, it just exits
 	sleep 1 # just in case because it is far from stable with the sinden program
 
 	PATH=/bin:/sbin:/usr/bin:/usr/sbin nohup mono-service -l:"/var/run/sinden/p${PARENTHASH}/lockfile" -d:"/var/run/sinden/p${PARENTHASH}" --no-daemon "./LightgunMono-${PARENTHASH}.exe" </dev/null > "${LOGFILE2}" 2>&1 &

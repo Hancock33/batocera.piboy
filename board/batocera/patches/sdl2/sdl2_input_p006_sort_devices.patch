@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 25 Apr 2018 22:01:54 +0200
+Subject: [PATCH] udev: sort the joysticks by device number
+
+List the devices in numerical order of their event node so that the
+controller order is stable.
+---
+ src/core/linux/SDL_udev.c |   91 +++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 87 insertions(+), 4 deletions(-)
+
 diff --git a/src/core/linux/SDL_udev.c b/src/core/linux/SDL_udev.c
 index 5424d268f..6bf0db6ed 100644
 --- a/src/core/linux/SDL_udev.c

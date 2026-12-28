@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lbrpdx <lionel.bringuier@gmail.com>
+Date: Wed, 23 Jul 2025 10:49:15 -0700
+Subject: [PATCH] amiberry: use the XDG paths as they are
+
+Return the XDG_DATA_HOME and XDG_CONFIG_HOME values directly instead of
+falling back to folders in the home directory.
+---
+ src/osdep/amiberry.cpp |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
 diff --git a/src/osdep/amiberry.cpp b/src/osdep/amiberry.cpp
 index 4301a6b..a5bc196 100644
 --- a/src/osdep/amiberry.cpp

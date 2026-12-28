@@ -8,33 +8,13 @@ default:
     retroarch.menu_scale_factor: 0.800000
     retroarch.menu_widget_scale_auto: false
     retroarch.menu_widget_scale_factor: 0.800000
-    batterymode: highperformance
-    powermode: highperformance
 
-amiga1200:
-  emulator: libretro
-  core:     puae2021
-amiga500:
-  emulator: libretro
-  core:     puae2021
-amigacd32:
-  emulator: libretro
-  core:     puae2021
-amigacdtv:
-  emulator: libretro
-  core:     puae2021
-amigademo:
-  emulator: libretro
-  core:     puae2021
 c128:
   emulator: libretro
   core:     vice_x128
 c20:
   emulator: libretro
   core:     vice_xvic
-c64:
-  emulator: libretro
-  core:     vice_x64
 cplus4:
   emulator: libretro
   core:     vice_xplus4
@@ -49,9 +29,6 @@ gamecube:
   core:     parallel_gx1
   options:
     videomode: max-480x240
-model1:
-  emulator: keisho
-  core:     keisho
 model2:
   emulator: keisho
   core:     keisho
@@ -62,7 +39,6 @@ model3:
   core:     keisho
   options:
     videomode: max-720x576
-    decorations: none
     hud_support: none
 nds:
   emulator: dsperate
@@ -75,32 +51,31 @@ ps2:
   core:     armsx2
 psp:
   options:
-    frameskip: automatic
+    autoframeskip: 1
 psx:
   emulator: duckstation
   core:     duckstation
   options:
     duckstation_pgxp: "false"
-    duckstation_threadedpresentation: "true"
 quake3:
   emulator: vkquake3
   core:     vkquake3
   options:
     videomode: max-1280x720
-    decorations: none
     hud_support: none
 scummvm:
   emulator: scummvm
   core:     scummvm
   options:
-    decorations: none
     hud_support: none
-sgb:
-  emulator: libretro
-  core:     mgba
 traider:
   emulator: openlara
   core:     openlara
+triforce:
+  emulator: libretro
+  core:     parallel_gx1
+  options:
+    videomode: max-480x240
 wii:
   emulator: libretro
   core:     parallel_gx1

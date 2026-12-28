@@ -1,5 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 25 Jun 2026 07:40:39 +1000
+Subject: [PATCH] main_window: hide the main window during a game
+
+Show it again when the game stops, and quit when it is closed.
+---
+ vita3k/gui-qt/src/main_window.cpp |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
-index 116b01d95..4c3f1bc49 100644
+index 084d008..a1dd36b 100644
 --- a/vita3k/gui-qt/src/main_window.cpp
 +++ b/vita3k/gui-qt/src/main_window.cpp
 @@ -261,6 +261,7 @@ void MainWindow::closeEvent(QCloseEvent *event) {
@@ -20,7 +30,7 @@ index 116b01d95..4c3f1bc49 100644
      connect(m_ui->welcome_dialog_action, &QAction::triggered, this, [this]() {
          auto *welcome = new WelcomeDialog(emuenv, true, this);
          welcome->open();
-@@ -1113,6 +1117,9 @@ std::optional<AppLaunchRequest> MainWindow::boot_game_once(const AppLaunchReques
+@@ -1118,6 +1122,9 @@ std::optional<AppLaunchRequest> MainWindow::boot_game_once(const AppLaunchReques
          m_settings_dialog->set_storage_path_locked(true);
      refresh_emulation_actions();
      refresh_status_bar();
@@ -30,7 +40,7 @@ index 116b01d95..4c3f1bc49 100644
      return std::nullopt;
  }
  
-@@ -1160,6 +1167,7 @@ void MainWindow::on_game_closed() {
+@@ -1165,6 +1172,7 @@ void MainWindow::on_game_closed() {
      refresh_status_bar();
  
      if (!m_is_app_closing) {
@@ -38,7 +48,7 @@ index 116b01d95..4c3f1bc49 100644
          raise();
          activateWindow();
      }
-@@ -1285,6 +1293,9 @@ void MainWindow::show_live_area(const std::string &title_id) {
+@@ -1290,6 +1298,9 @@ void MainWindow::show_live_area(const std::string &title_id) {
  
      connect(m_live_area_widget, &LiveAreaWidget::play_clicked,
          this, &MainWindow::on_live_area_play);
@@ -48,7 +58,7 @@ index 116b01d95..4c3f1bc49 100644
  }
  
  void MainWindow::on_live_area_play() {
-@@ -1313,6 +1324,7 @@ void MainWindow::on_live_area_closed() {
+@@ -1318,6 +1329,7 @@ void MainWindow::on_live_area_closed() {
          delete closed_window;
  
      if (!m_is_app_closing) {

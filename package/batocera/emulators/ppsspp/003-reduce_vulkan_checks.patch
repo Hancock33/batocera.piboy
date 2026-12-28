@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 13 Jun 2022 21:31:00 +1000
+Subject: [PATCH] VulkanLoader: skip the availability check
+
+Assume that Vulkan is available, to avoid a long loading time.
+---
+ Common/GPU/Vulkan/VulkanLoader.cpp |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/Common/GPU/Vulkan/VulkanLoader.cpp b/Common/GPU/Vulkan/VulkanLoader.cpp
+index 3d89a3c9f7..3bac9ef3d4 100644
+--- a/Common/GPU/Vulkan/VulkanLoader.cpp
++++ b/Common/GPU/Vulkan/VulkanLoader.cpp
+@@ -261,8 +261,9 @@ typedef void *VulkanLibraryHandle;
+ static VulkanLibraryHandle vulkanLibrary;
+ #endif
+ 
+-bool g_vulkanAvailabilityChecked = false;
+-bool g_vulkanMayBeAvailable = false;
++// Batocera - set to true to avoid long load times
++bool g_vulkanAvailabilityChecked = true;
++bool g_vulkanMayBeAvailable = true;
+ static std::string g_nativeLibDir;
+ 
+ #if !PPSSPP_PLATFORM(SWITCH)

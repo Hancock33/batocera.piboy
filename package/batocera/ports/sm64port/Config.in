@@ -4,7 +4,7 @@ config BR2_PACKAGE_SM64PORT
 	select BR2_PACKAGE_SDL2
 
 	help
-	  A Super Mario 64 decomplication, brought to you by a
+	  A Super Mario 64 decompilation, brought to you by a
 	  bunch of clever folks.
 
 	  https://github.com/sm64pc/sm64ex

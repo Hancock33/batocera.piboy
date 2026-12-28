@@ -3,8 +3,8 @@
 # libretro-skyemu
 #
 ################################################################################
-# Version: Commits on Nov 30, 2026
-LIBRETRO_SKYEMU_VERSION = e339dc73ef72f2a941c2d75b288ef90c47ecbcbf
+# Version: Commits on Dec 21, 2026
+LIBRETRO_SKYEMU_VERSION = c40cef7797143a37ae57dc771cd32899e02191f9
 LIBRETRO_SKYEMU_SITE = $(call github,skylersaleh,SkyEmu,$(LIBRETRO_SKYEMU_VERSION))
 LIBRETRO_SKYEMU_LICENSE = MIT
 LIBRETRO_SKYEMU_EMULATOR_INFO = skyemu.libretro.core.yml

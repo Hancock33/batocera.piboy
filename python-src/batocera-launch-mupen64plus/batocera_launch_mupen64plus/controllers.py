@@ -25,6 +25,7 @@ from xml.dom import minidom
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_launch import Controller, Emulator, Input, InputMapping
+from batocera_launch.devices.n64 import is_n64_controller
 from batocera_launch.paths import DATAINIT_DIR
 
 if TYPE_CHECKING:
@@ -43,22 +44,6 @@ _MUPEN_HAT_TO_AXIS: Final = {'1': 'Up', '2': 'Right', '4': 'Down', '8': 'Left'}
 _MUPEN_HAT_TO_REVERSE_AXIS: Final = {'1': 'Down', '2': 'Left', '4': 'Up', '8': 'Right'}
 _MUPEN_DOUBLE_AXIS: Final = {0: 'X Axis', 1: 'Y Axis'}
 
-_VALID_N64_CONTROLLER_GUIDS: Final = [
-    '050000007e0500001920000001800000',  # official nintendo switch n64 controller
-    '05000000c82d00006928000000010000',  # 8bitdo n64 modkit
-    '030000007e0500001920000011810000',
-    '05000000c82d00001930000001000000',  # 8bitdo n64 bt
-    '03000000c82d00001930000011010000',  # 8bitdo n64 wired
-]
-
-_VALID_N64_CONTROLLER_NAMES: Final = [
-    'N64 Controller',
-    'Nintendo Co., Ltd. N64 Controller',
-    '8BitDo N64 Modkit',
-    '8BitDo 64 BT',
-    '8BitDo 8BitDo 64 Bluetooth Controller',
-]
-
 
 def _get_controller_line(
     mupen_mapping: Mapping[str, str],
@@ -70,7 +55,7 @@ def _get_controller_line(
     value = ''
     input_type = input_.type
     if input_type == 'button':
-        if mupen_setting_name in ('X Axis', 'Y Axis'):  # special case for these 2 axis...
+        if mupen_setting_name in ('X Axis', 'Y Axis'):  # special case for these 2 axes...
             # hum, a button is mapped on an axis, find the reverse button
             if input_.name == 'up':
                 if 'down' in all_inputs:
@@ -90,7 +75,7 @@ def _get_controller_line(
             # normal button
             value = f'button({input_.id})'
     elif input_type == 'hat':
-        if mupen_setting_name in ('X Axis', 'Y Axis'):  # special case for these 2 axis...
+        if mupen_setting_name in ('X Axis', 'Y Axis'):  # special case for these 2 axes...
             if input_.value == '1' or input_.value == '8':  # only for the lower value to avoid duplicate
                 value = (
                     f'hat({input_.id} {_MUPEN_HAT_TO_AXIS[input_.value]} {_MUPEN_HAT_TO_REVERSE_AXIS[input_.value]})'
@@ -100,9 +85,9 @@ def _get_controller_line(
     elif input_type == 'axis':
         # Generic case for joystick1up and joystick1left
         if mupen_setting_name in _MUPEN_DOUBLE_AXIS.values():
-            # X axis : value = -1 for left, +1 for right
-            # Y axis : value = -1 for up, +1 for down
-            # we configure only left and down to not configure 2 times each axis
+            # X axis: value = -1 for left, +1 for right
+            # Y axis: value = -1 for up, +1 for down
+            # we configure only left and down to avoid configuring each axis twice
             if input_.name in ('left', 'up', 'joystick1left', 'joystick1up', 'joystick2left', 'joystick2up'):
                 if input_.value == '-1':
                     value = f'axis({input_.id}-,{input_.id}+)'
@@ -127,13 +112,11 @@ def _fill_ini_player(
     ini_config.set(section, 'Version', '2')
     ini_config.set(section, 'mode', '0')
     ini_config.set(section, 'device', str(controller.index))
-    # TODO: python 3 remove hack to overcome ConfigParser limitation with utf8 in python 2.7
-    name_encode = controller.real_name.encode('ascii', 'ignore')
-    ini_config.set(section, 'name', str(name_encode))
+    ini_config.set(section, 'name', controller.real_name.encode('ascii', 'ignore').decode('ascii'))
     ini_config.set(section, 'plugged', 'True')
     ini_config.set(section, 'plugin', '2')
-    ini_config.set(section, 'AnalogDeadzone', str(pad_config['AnalogDeadzone']))
-    ini_config.set(section, 'AnalogPeak', str(pad_config['AnalogPeak']))
+    ini_config.set(section, 'AnalogDeadzone', pad_config['AnalogDeadzone'])
+    ini_config.set(section, 'AnalogPeak', pad_config['AnalogPeak'])
     ini_config.set(section, 'mouse', 'False')
 
     # set dynamic config - clear all keys then fill
@@ -202,7 +185,7 @@ class Mupen64PlusControllersMixin(Emulator):
 
     def _define_controller_keys(self, controller: Controller, is_wheel: bool, /) -> dict[str, str]:
         # check for auto-config inputs by guid and name, or es settings
-        if (controller.guid in _VALID_N64_CONTROLLER_GUIDS and controller.name in _VALID_N64_CONTROLLER_NAMES) or (
+        if is_n64_controller(controller) or (
             self.config.get(f'mupen64-controller{controller.player_number}', 'retropad') != 'retropad'
         ):
             mupen_mapping = dict(self.user_n64_input_mapping)
@@ -231,7 +214,7 @@ class Mupen64PlusControllersMixin(Emulator):
         if 'l2' not in controller.inputs:
             mupen_mapping['pageup'] = mupen_mapping['l2']
 
-        # if joystick1up is not available, use up/left while these keys are more used
+        # if joystick1up is not available, use up/left as these keys are more used
         if 'joystick1up' not in controller.inputs:
             mupen_mapping['up'] = mupen_mapping['joystick1up']
             mupen_mapping['down'] = mupen_mapping['joystick1down']

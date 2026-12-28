@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 19 Nov 2017 11:27:59 +0100
+Subject: [PATCH] places: add the Batocera folders
+
+Show shortcuts to the share, BIOS, ROMs and screenshots folders in the
+side pane instead of the default places.
+---
+ src/gtk/fm-places-model.c |   61 +++++++++++++++++++++++++++++++++------------
+ 1 file changed, 45 insertions(+), 16 deletions(-)
+
 diff --git a/src/gtk/fm-places-model.c b/src/gtk/fm-places-model.c
 index 104f988..45fd463 100644
 --- a/src/gtk/fm-places-model.c

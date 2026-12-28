@@ -1,3 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 23 Jul 2022 22:49:36 +0100
+Subject: [PATCH] Use ASCII characters only
+
+Replace the accented letters in the copyright notices, which cause
+encoding errors.
+---
+ evmapy/__init__.py        |    2 +-
+ evmapy/__main__.py        |    2 +-
+ evmapy/config.py          |    2 +-
+ evmapy/controller.py      |    2 +-
+ evmapy/multiplexer.py     |    2 +-
+ evmapy/source.py          |    2 +-
+ evmapy/util.py            |    2 +-
+ setup.py                  |    2 +-
+ tests/__init__.py         |    2 +-
+ tests/test_config.py      |    2 +-
+ tests/test_controller.py  |    2 +-
+ tests/test_main.py        |    2 +-
+ tests/test_multiplexer.py |    2 +-
+ tests/test_source.py      |    2 +-
+ tests/test_util.py        |    2 +-
+ tests/util.py             |    2 +-
+ 16 files changed, 16 insertions(+), 16 deletions(-)
+
 diff --git a/evmapy/__init__.py b/evmapy/__init__.py
 index 03f13ab..9b69caa 100644
 --- a/evmapy/__init__.py

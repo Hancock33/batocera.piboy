@@ -3,16 +3,23 @@
 # shadps4
 #
 ################################################################################
-# Version: Commits on Oct 30, 2026
-SHADPS4_VERSION = v.0.21.0
+# Version: Commits on Dec 23, 2026
+SHADPS4_VERSION = v.0.22.0
 SHADPS4_SITE = https://github.com/shadps4-emu/shadPS4.git
 SHADPS4_SITE_METHOD = git
 SHADPS4_GIT_SUBMODULES = YES
+# Skip the macOS vulkan driver (1GB) and the toml11 test data (300MB)
+SHADPS4_DL_ENV = GIT_CONFIG_COUNT=2
+SHADPS4_DL_ENV += GIT_CONFIG_KEY_0=submodule.externals/mesa-kosmickrisp.update
+SHADPS4_DL_ENV += GIT_CONFIG_VALUE_0=none
+SHADPS4_DL_ENV += GIT_CONFIG_KEY_1=submodule.tests/extlib/json.update
+SHADPS4_DL_ENV += GIT_CONFIG_VALUE_1=none
 SHADPS4_LICENSE = GPL-2.0+
 SHADPS4_LICENSE_FILES = LICENSE
 SHADPS4_DEPENDENCIES += alsa-lib boost cli11 ffmpeg fmt freetype glslang json-for-modern-cpp
-SHADPS4_DEPENDENCIES += libabseil-cpp libevdev libminiupnpc libpng openal protobuf pugixml pulseaudio
-SHADPS4_DEPENDENCIES += sdl3 udev vulkan-headers vulkan-loader vulkan-validationlayers xxhash zlib zstd
+SHADPS4_DEPENDENCIES += libabseil-cpp libevdev libminiupnpc libpng miniz openal protobuf pugixml
+SHADPS4_DEPENDENCIES += pulseaudio sdl3 udev util-linux vulkan-headers vulkan-loader
+SHADPS4_DEPENDENCIES += xxhash zlib zstd
 SHADPS4_DEPENDENCIES += host-glslang host-protobuf
 SHADPS4_EMULATOR_INFO = shadps4.emulator.yml
 

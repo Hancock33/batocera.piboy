@@ -20,7 +20,10 @@ export BATOCERA_RUFOMACULATA_DIRS := \
 
 # This variable needs to be here so that `-e ...` is the very last argument
 # appended to it
-ROOTFS_SQUASHFS_ARGS += -wildcards -e $(BATOCERA_RUFOMACULATA_DIRS)
+# must stay before -e, which takes every argument after it as an exclusion
+# hwdb.d is only the source of hwdb.bin. It is excluded here and not deleted from
+# the target, as eudev rebuilds hwdb.bin from it on every build
+ROOTFS_SQUASHFS_ARGS += -wildcards -e $(BATOCERA_RUFOMACULATA_DIRS) lib/udev/hwdb.d
 
 include $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/pkg-boot.mk
 include $(BR2_EXTERNAL_BATOCERA_PATH)/package/batocera/pkg-emulator-info.mk

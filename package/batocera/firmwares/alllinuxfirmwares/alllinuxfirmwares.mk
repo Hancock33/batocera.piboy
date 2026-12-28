@@ -3,12 +3,17 @@
 # alllinuxfirmwares
 #
 ################################################################################
-# Version: Commits on Nov 24, 2026
-ALLLINUXFIRMWARES_VERSION = 20261124
+# Version: Commits on Dec 24, 2026
+ALLLINUXFIRMWARES_VERSION = 20261224
 ALLLINUXFIRMWARES_SOURCE = linux-firmware-$(ALLLINUXFIRMWARES_VERSION).tar.gz
 ALLLINUXFIRMWARES_SITE = https://www.kernel.org/pub/linux/kernel/firmware
 ALLLINUXFIRMWARES_LICENSE = PROPRIETARY
 ALLLINUXFIRMWARES_LICENSE_FILES = WHENCE
+
+# prune-iwlwifi.sh reads the firmware versions the built kernel loads
+ifeq ($(BR2_LINUX_KERNEL),y)
+ALLLINUXFIRMWARES_DEPENDENCIES += linux
+endif
 
 ifeq ($(BR2_PACKAGE_FIRMWARE_ARMBIAN),y)
 ALLLINUXFIRMWARES_DEPENDENCIES += firmware-armbian
@@ -32,7 +37,6 @@ ALLLINUXFIRMWARES_REMOVE_DIRS = \
 	$(@D)/nfp \
 	$(@D)/pensando \
 	$(@D)/phanfw.bin \
-	$(@D)/qcom \
 	$(@D)/qed \
 	$(@D)/ql2* \
 	$(@D)/qlogic \
@@ -60,7 +64,7 @@ ALLLINUXFIRMWARES_REMOVE_DIRS += \
 	$(@D)/ixp4xx \
 	$(@D)/meson \
 	$(@D)/microchip \
-	$(@D)/nvidia/tegra \
+	$(@D)/nvidia/tegra* \
 	$(@D)/nxp \
 	$(@D)/powervr \
 	$(@D)/rockchip \
@@ -69,7 +73,7 @@ ALLLINUXFIRMWARES_REMOVE_DIRS += \
 	$(@D)/sun \
 	$(@D)/sunxi \
 	$(@D)/sxg \
-	$(@D)/ti \
+	$(@D)/ti/vpdma-1b8.bin \
 	$(@D)/v3d \
 	$(@D)/vc4 \
 	$(@D)/vicam
@@ -86,11 +90,15 @@ ALLLINUXFIRMWARES_REMOVE_DIRS += \
 	$(@D)/amdgpu/sdma_4_4_[245].bin $(@D)/amdgpu/vcn_4_0_3.bin \
 	$(@D)/amdgpu/vcn_5_0_1.bin
 
-# nouveau only falls back to 535 when 570 is missing
-ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/nvidia/*/gsp/*-535.113.01.bin
+# access point wifi chips
+ALLLINUXFIRMWARES_REMOVE_DIRS += \
+	$(@D)/ath12k/QCN* $(@D)/mediatek/mt7996
+
+# nouveau GSP firmware (GTX 16, RTX 20 and later), the nvidia driver ships its own
+ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/nvidia/*/gsp
 endif
 
-# Strictly ARM/RISC-V SoC components, keeping all Wi-Fi/BT
+# PC components, not needed on ARM
 ifeq ($(BR2_arm)$(BR2_aarch64),y)
 ALLLINUXFIRMWARES_REMOVE_DIRS += \
 	$(@D)/*-fw-usb-*.sbcf \
@@ -101,15 +109,12 @@ ALLLINUXFIRMWARES_REMOVE_DIRS += \
 	$(@D)/amd-ucode \
 	$(@D)/amd* \
 	$(@D)/apple \
-	$(@D)/ath10k \
-	$(@D)/ath11k \
-	$(@D)/ath12k \
 	$(@D)/c*.bin \
 	$(@D)/cis \
+	$(@D)/dell \
 	$(@D)/dsp56k \
 	$(@D)/HP \
 	$(@D)/i915 \
-	$(@D)/intel \
 	$(@D)/iwlwifi* \
 	$(@D)/LENOVO \
 	$(@D)/matrox \
@@ -119,6 +124,16 @@ ALLLINUXFIRMWARES_REMOVE_DIRS += \
 	$(@D)/radeon \
 	$(@D)/xe \
 	$(@D)/yamaha
+
+# Qualcomm boards have Atheros Wi-Fi on board
+ifneq ($(BR2_PACKAGE_BATOCERA_TARGET_QUALCOMM_ANY),y)
+ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/ath10k $(@D)/ath11k $(@D)/ath12k
+endif
+
+# RK3588 keeps the Intel Wi-Fi and Bluetooth firmware, see below
+ifneq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3588),y)
+ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/intel
+endif
 
 # Other ARM SoC vendors, pruned unless building a specific ARM target
 ifneq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3562)$(BR2_PACKAGE_BATOCERA_TARGET_RK3588)$(BR2_PACKAGE_BATOCERA_TARGET_AMLOGIC_ANY),y)
@@ -139,6 +154,21 @@ ifeq ($(BR2_PACKAGE_BRCMFMAC_SDIO_FIRMWARE_RPI),y)
 ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/cypress/cyfmac43430-sdio.* $(@D)/cypress/cyfmac43455-sdio.*
 endif
 
+# Snapdragon firmware, batocera-initramfs copies some of it from the build directory
+ifneq ($(BR2_PACKAGE_BATOCERA_TARGET_QUALCOMM_ANY),y)
+ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/qcom
+endif
+
+# qcom folders to keep for each board, the video firmware is shared
+ALLLINUXFIRMWARES_QCOM_KEEP = vpu venus-*
+ALLLINUXFIRMWARES_QCOM_KEEP += $(if $(BR2_PACKAGE_BATOCERA_TARGET_QCS6490),qcm6490 qcs6490)
+ALLLINUXFIRMWARES_QCOM_KEEP += $(if $(BR2_PACKAGE_BATOCERA_TARGET_SDM845),sdm845)
+ALLLINUXFIRMWARES_QCOM_KEEP += $(if $(BR2_PACKAGE_BATOCERA_TARGET_SM6115),qrb4210)
+ALLLINUXFIRMWARES_QCOM_KEEP += $(if $(BR2_PACKAGE_BATOCERA_TARGET_SM8250),sm8250)
+ALLLINUXFIRMWARES_QCOM_KEEP += $(if $(BR2_PACKAGE_BATOCERA_TARGET_SM8550),sm8550)
+ALLLINUXFIRMWARES_QCOM_KEEP += $(if $(BR2_PACKAGE_BATOCERA_TARGET_SM8650),sm8650)
+ALLLINUXFIRMWARES_QCOM_KEEP += $(if $(BR2_PACKAGE_BATOCERA_TARGET_SM8750),sm8750)
+
 # Remove amlogic firmware if not building an Amlogic board
 ifneq ($(BR2_PACKAGE_BATOCERA_TARGET_AMLOGIC_ANY),y)
 ALLLINUXFIRMWARES_REMOVE_DIRS += $(@D)/amlogic
@@ -150,6 +180,12 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 	# Exclude defined directories
 	rm -rf $(ALLLINUXFIRMWARES_REMOVE_DIRS)
 
+	if [ -d $(@D)/qcom ]; then \
+		find $(@D)/qcom -mindepth 1 -maxdepth 1 -type d \
+			$(foreach d,$(ALLLINUXFIRMWARES_QCOM_KEEP),! -name '$(d)') \
+			-exec rm -rf {} +; \
+	fi
+
 	# iwlwifi loads only the newest API it supports, keep one spare
 	$(ALLLINUXFIRMWARES_PKGDIR)/prune-iwlwifi.sh $(@D) $(LINUX_DIR)
 
@@ -158,20 +194,11 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		find $(@D)/intel -type f ! -name 'ibt-*' ! -path '*/iwlwifi/*' -delete; \
 	fi
 
-	# iwlwifi loads only the newest API it supports, keep one spare for a lagging kernel
-	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY)" = "y" ]; then \
-		cd $(@D)/intel/iwlwifi && \
-		for f in *.ucode; do \
-			v=$${f##*-}; v=$${v%.ucode}; \
-			case $$v in c*) v=$$((100000 + $${v#c})) ;; esac; \
-			echo "$${f%-*} $$v $$f"; \
-		done | sort -k1,1 -k2,2nr | awk 'n[$$1]++ >= 2 { print $$3 }' | xargs -r rm -f; \
-	fi
-
-	# -n is mandatory while some other packages provides firmwares too
-	# this is not ideal, but i don't know how to tell to buildroot to install this package first
-	# (and not worry about all packages installing firmwares)
-	rsync -au --checksum $(@D)/ $(TARGET_DIR)/lib/firmware/
+	# -u keeps newer files that other packages have already installed
+	rsync -au --checksum \
+		--exclude='/.*' --exclude=/WHENCE --exclude=/Makefile --exclude=/Dockerfile \
+		--exclude=/contrib --exclude='/*.md' --exclude='/*.py' --exclude='/*.sh' \
+		$(@D)/ $(TARGET_DIR)/lib/firmware/
 
 	# Logic for X86_64: Prune ARM blobs inside folders used by both
 	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY)" = "y" ]; then \
@@ -183,13 +210,21 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		rm -f $(TARGET_DIR)/lib/firmware/lt9611uxc_fw.bin; \
 	fi
 
-	# Logic for ARM SM8250: Keep only necessary firmware folders
+	# Logic for X86_64: Prune firmware whose driver is not built
+	# (Intel sensor hub, AMD NPU, Morse Micro wifi, Neterion 10GbE, RTL8922D)
+	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY)" = "y" ]; then \
+		rm -rf $(TARGET_DIR)/lib/firmware/dell/ish; \
+		rm -rf $(TARGET_DIR)/lib/firmware/HP/ish; \
+		rm -rf $(TARGET_DIR)/lib/firmware/intel/ish; \
+		rm -rf $(TARGET_DIR)/lib/firmware/LENOVO/ish; \
+		rm -rf $(TARGET_DIR)/lib/firmware/amdnpu; \
+		rm -rf $(TARGET_DIR)/lib/firmware/morsemicro; \
+		rm -rf $(TARGET_DIR)/lib/firmware/vxge; \
+		rm -f $(TARGET_DIR)/lib/firmware/rtw89/rtw8922d*; \
+	fi
+
+	# Logic for ARM SM8250: Prune the older Adreno firmware
 	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_SM8250)" = "y" ]; then \
-		find $(TARGET_DIR)/lib/firmware/qcom -maxdepth 1 -mindepth 1 -type d \
-			! -name "sm8250" \
-			! -name "vpu" \
-			! -name "venus-*" \
-			-exec rm -rf {} +; \
 		rm -f $(TARGET_DIR)/lib/firmware/a300_*.fw; \
 		rm -f $(TARGET_DIR)/lib/firmware/a420_*.fw; \
 		rm -f $(TARGET_DIR)/lib/firmware/a530_*.fw; \
@@ -197,12 +232,28 @@ define ALLLINUXFIRMWARES_INSTALL_TARGET_CMDS
 		rm -f $(TARGET_DIR)/lib/firmware/leia_*.fw; \
 	fi
 
-	# Some firmware are distributed as a symlink, for drivers to load them using a
+	# Logic for BCM2711: Prune firmware that no module of the rpi4 kernel can load
+	# (laptop audio amps, Intel sensor hub, access point wifi, MediaTek SoCs,
+	# Morse Micro wifi, Neterion 10GbE, RTL8922D)
+	if [ "$(BR2_PACKAGE_BATOCERA_TARGET_BCM2711)" = "y" ]; then \
+		rm -rf $(TARGET_DIR)/lib/firmware/cirrus; \
+		rm -rf $(TARGET_DIR)/lib/firmware/dell; \
+		rm -rf $(TARGET_DIR)/lib/firmware/ti; \
+		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/mt7996; \
+		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/mt798*; \
+		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/mt81*; \
+		rm -rf $(TARGET_DIR)/lib/firmware/mediatek/sof*; \
+		rm -rf $(TARGET_DIR)/lib/firmware/morsemicro; \
+		rm -rf $(TARGET_DIR)/lib/firmware/vxge; \
+		rm -f $(TARGET_DIR)/lib/firmware/rtw89/rtw8922d*; \
+	fi
+
+	# Some firmware is distributed as a symlink, for drivers to load them using a
 	# defined name other than the real one. Since 9cfefbd7fbda ("Remove duplicate
-	# symlinks") those symlink aren't distributed in linux-firmware but are created
+	# symlinks") those symlinks aren't distributed in linux-firmware but are created
 	# automatically by its copy-firmware.sh script during the installation, which
 	# parses the WHENCE file where symlinks are described. We follow the same logic
-	# here, adding symlink only for firmwares installed in the target directory.
+	# here, adding symlinks only for firmware installed in the target directory.
 	cd $(TARGET_DIR)/lib/firmware && \
 		sed -r -e '/^Link: (.+) -> (.+)$$/!d; s//\1 \2/' $(@D)/WHENCE | \
 		while read -r f d; do \

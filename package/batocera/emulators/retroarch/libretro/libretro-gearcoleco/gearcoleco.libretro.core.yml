@@ -70,10 +70,10 @@ custom_features:
       '9': '9'
       '10': '10'
 file_extensions:
+  - 7z
   - bin
   - col
   - rom
   - zip
-  - 7z
 systems:
   - colecovision

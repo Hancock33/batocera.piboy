@@ -1,4 +1,15 @@
-Add PIBOY and NOUPDATE build options
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 15 May 2021 14:41:30 +0100
+Subject: [PATCH] Add PIBOY and NOUPDATE build options
+
+PIBOY enables the DMG PiBoy compatibility and NOUPDATE disables the
+system updates.
+---
+ CMakeLists.txt                 |   12 +++++++++
+ es-app/src/guis/GuiMenu.cpp    |   17 ++++++++++++
+ es-core/src/utils/Platform.cpp |   56 ++++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 82 insertions(+), 3 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 19b1625..2d826f1 100644

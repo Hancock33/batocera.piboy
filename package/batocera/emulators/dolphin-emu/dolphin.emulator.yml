@@ -335,14 +335,14 @@ cores:
       - name: gamecube
         file_extensions: &gamecube
           add:
+            - ciso
+            - dol
+            - elf
             - gcm
             - gcz
-            - ciso
-            - wbfs
-            - elf
-            - dol
-            - m3u
             - json
+            - m3u
+            - wbfs
         custom_features:
           widescreen_hack:
             submenu: DISPLAY
@@ -354,6 +354,12 @@ cores:
             prompt: ENABLE BOOT ANIMATION
             description: Enable Gamecube boot animation and BIOS access (requires IPL.bin BIOS in appropriate user directory).
             preset: switchauto
+          dolphin_wheel_type:
+            submenu: CONTROLS
+            prompt: FORCE STEERING WHEEL
+            description: Use the emulated steering wheel in games not detected as supporting it. Wheels must be enabled.
+            choices:
+              Enabled: Steering Wheel
           gamecube_language:
             submenu: EMULATION
             prompt: GAMECUBE LANGUAGE

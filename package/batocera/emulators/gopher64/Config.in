@@ -1,0 +1,13 @@
+config BR2_PACKAGE_GOPHER64
+	bool "gopher64"
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_PACKAGE_HOST_RUSTC_TARGET_ARCH_SUPPORTS
+	depends on !BR2_STATIC_LIBS && BR2_USE_WCHAR && BR2_TOOLCHAIN_HAS_THREADS # SDL3
+	select BR2_PACKAGE_HOST_RUSTC
+	select BR2_PACKAGE_SDL3
+	select BR2_PACKAGE_SDL3_TTF
+
+	help
+	  Gopher64 is a cross-platform N64 emulator.
+
+	  https://github.com/gopher64/gopher64

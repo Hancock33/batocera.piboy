@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 5 Jul 2022 20:38:47 +0000
+Subject: [PATCH] input: add a udev light gun driver
+
+Read each gun through udev and evdev.
+---
+ scripts/src/main.lua                  |    1 
+ scripts/src/osd/modules.lua           |    1 
+ src/osd/modules/input/input_udev.cpp  |  402 +++++++++++++++++++++++++++++++++
+ src/osd/modules/lib/osdobj_common.cpp |    1 
+ 4 files changed, 405 insertions(+)
+ create mode 100644 src/osd/modules/input/input_udev.cpp
+
 diff --git a/scripts/src/main.lua b/scripts/src/main.lua
 index 77c77fe8db7..fcad0560b93 100644
 --- a/scripts/src/main.lua

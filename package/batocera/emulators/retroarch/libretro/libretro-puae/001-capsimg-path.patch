@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+Date: Mon, 18 Jan 2021 19:12:42 +0100
+Subject: [PATCH] caps: use the system CAPS library
+
+Load libcapsimage.so.5 from /usr/lib instead of capsimg.so from the
+system folder.
+---
+ sources/src/caps/caps.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/sources/src/caps/caps.c b/sources/src/caps/caps.c
 index f337891..361f2d0 100644
 --- a/sources/src/caps/caps.c

@@ -1,7 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 24 Oct 2026 08:06:31 +1000
+Subject: [PATCH] gles2: wait on the implicit fence of client buffers
+
 Clients without explicit sync (Mesa EGL) depend on the dmabuf implicit
 fence, which the GLES renderer does not wait on. On msm the compositor
 can sample a client buffer before it is rendered and show an older frame.
 Wait on the fence like the Vulkan renderer does.
+---
+ include/render/gles2.h |    2 ++
+ render/gles2/pass.c    |   20 ++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
 
 diff --git a/include/render/gles2.h b/include/render/gles2.h
 --- a/include/render/gles2.h

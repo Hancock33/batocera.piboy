@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lbrpdx <lionel.bringuier@gmail.com>
+Date: Mon, 7 Aug 2023 17:43:38 -0700
+Subject: [PATCH] Main: use the Batocera folders
+
+Change the data, configuration and save paths.
+---
+ Hurrican/src/Main.cpp |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/Hurrican/src/Main.cpp b/Hurrican/src/Main.cpp
 --- a/Hurrican/src/Main.cpp
 +++ b/Hurrican/src/Main.cpp

@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 13 Aug 2022 18:46:47 +0000
+Subject: [PATCH] udev_input: accept mice which also have keys
+
+Trust the device type reported by udev instead of guessing it from the
+buttons.
+---
+ input/drivers/udev_input.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/input/drivers/udev_input.c b/input/drivers/udev_input.c
+index d6059de..a131d00 100644
+--- a/input/drivers/udev_input.c
++++ b/input/drivers/udev_input.c
+@@ -3426,11 +3426,8 @@ static int udev_input_add_device(udev_input_t *udev,
+    {
+       bool mouse = 0;
+       bool touch = 0;
+-      /* gotta have some buttons!  return -1 to skip error logging for this:)  */
+-      if (ioctl(fd, EVIOCGBIT(EV_KEY, sizeof (keycaps)), keycaps) == -1)
+-      {
+-         ret = -1;
+-         goto end;
++      if (type == UDEV_INPUT_MOUSE) {
++         mouse = 1; // if it's a mouse, it is a mouse ; otherwise, guessing the mouse index to configure is a hell. (case of configurable keyboard which can have left/right mouse button settable)
+       }
+ 
+       if (ioctl(fd, EVIOCGBIT(EV_REL, sizeof (relcaps)), relcaps) != -1)

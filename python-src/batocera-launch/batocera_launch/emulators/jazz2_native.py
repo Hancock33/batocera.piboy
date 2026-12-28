@@ -20,11 +20,14 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CACHE, CONFIGS, ROMS
 from batocera_launch import Command, Emulator, HotkeysContext
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @cached_dataclass
@@ -34,7 +37,8 @@ class Jazz2_Native(Emulator):
 
     @cached_property
     def sdl_controller_db_path(self) -> Path:
-        return Path('/usr/share/jazz2/gamecontrollerdb.txt')
+        # the game reads the one in its config folder last, so it wins over the shipped database
+        return CONFIGS / 'jazz2' / 'gamecontrollerdb.txt'
 
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:

@@ -15,6 +15,8 @@ CHROMEBOOK_UCM_CONF_DEPENDENCIES += alllinuxfirmwares alsa-ucm-conf alsa-utils s
 
 define CHROMEBOOK_UCM_CONF_INSTALL_TARGET_CMDS
 	rsync -a $(@D)/ucm2/* $(TARGET_DIR)/usr/share/alsa/ucm2/
+	# modified copies of profiles from alsa-ucm-conf, these replace the originals
+	rsync -a $(@D)/overrides/ $(TARGET_DIR)/usr/share/alsa/ucm2/conf.d/
 endef
 
 $(eval $(generic-package))

@@ -23,7 +23,7 @@ function dialogoutput()
 }
 
 # Executing parameters and watch background pid
-# Changes text messages parsed to dialog --mixedgauge
+# Change text messages passed to dialog --mixedgauge
 function textoutput()
 {
     local cmd="$3"
@@ -38,7 +38,7 @@ function textoutput()
     wait $pid
     code=$?
     echo "cmd code:$code" >> $log
-    arr[$1]=$ret #msg: Depends from return value
+    arr[$1]=$ret #msg: Depends on return value
 }
 
 # only when resizing is wanted
@@ -97,7 +97,7 @@ then
         9)
            if test "${PARTTYPE}" = "ext4"
            then
-               echo "Step $i: Expanding ext4 the file system" >> "$log"
+               echo "Step $i: Expanding the ext4 file system" >> "$log"
                textoutput $i 80 "resize2fs ${PART}"
            fi
            ;;

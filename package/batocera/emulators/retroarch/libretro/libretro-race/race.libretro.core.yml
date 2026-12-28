@@ -71,8 +71,8 @@ custom_features:
       51%: 51
       60%: 60
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: ngp
     file_extensions:

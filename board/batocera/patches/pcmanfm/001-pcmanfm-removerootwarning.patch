@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 19 Nov 2017 11:27:59 +0100
+Subject: [PATCH] main-win: remove the root user warning
+
+Batocera runs as root, so the "super user mode" icon is only noise.
+---
+ src/main-win.c |   16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
 diff --git a/src/main-win.c b/src/main-win.c
 index 574a7d2..4933ed5 100644
 --- a/src/main-win.c

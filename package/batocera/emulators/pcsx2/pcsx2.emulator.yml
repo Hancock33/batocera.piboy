@@ -322,15 +322,15 @@ cores:
           "Off": 0
           "On": 1
 file_extensions:
+  - bin
+  - chd
+  - cso
+  - dump
+  - gz
+  - img
   - iso
   - mdf
   - nrg
-  - bin
-  - img
-  - dump
-  - gz
-  - cso
-  - chd
   - zso
 systems:
   - ps2

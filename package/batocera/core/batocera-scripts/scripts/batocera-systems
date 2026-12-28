@@ -2,8 +2,10 @@
 
 from __future__ import print_function
 
+from fnmatch import fnmatch
 from hashlib import md5
-from os.path import isfile
+from os import listdir
+from os.path import isdir, isfile
 from collections import OrderedDict
 import sys
 import zipfile
@@ -628,7 +630,7 @@ systems = {
     ] },
 
     # https://github.com/captainys/TOWNSEMU
-    "fmtowns": { "name": "Fujistu FM-Towns", "biosFiles": [
+    "fmtowns": { "name": "Fujitsu FM-Towns", "biosFiles": [
         { "md5": "8fa4e553f28cfc0c30a0a1e589799942", "file": "bios/fmtowns/FMT_DIC.ROM" },
         { "md5": "0585b19930d4a7f4c71bcc8a33746588", "file": "bios/fmtowns/FMT_DOS.ROM" },
         { "md5": "ac0c7021e9bf48ca84b51ab651169a88", "file": "bios/fmtowns/FMT_F20.ROM" },
@@ -753,7 +755,7 @@ systems = {
         { "md5": "e45033d9b0fa6b0de071292bba7c9d13", "file": "bios/firmware.bin", "emulator": "libretro", "core": "skyemu" }
     ] },
 
-    "gbc": { "name": "Game Boy Colour", "biosFiles": [
+    "gbc": { "name": "Game Boy Color", "biosFiles": [
         { "md5": "32fbbd84168d3482956eb3c5051637f5", "file": "bios/gb_bios.bin", "emulator": "libretro" },
         { "md5": "dbfce9db9deaa2567f6a84fde55f9680", "file": "bios/gbc_bios.bin", "emulator": "libretro" },
         { "md5": "3d81b45fa0c2aa8b852dfb1ece7c0971", "file": "bios/dsp1.data.rom", "emulator": "libretro", "core": "mesen-s" },
@@ -1297,6 +1299,17 @@ systems = {
         { "md5": "a330779c42ad7d0c4ac6ef9e92788ec6", "zippedFile": "orica/basic11b.rom", "file": "bios/oric1.zip" }
     ] },
 
+    # https://github.com/WizzardSK/eka2l1-libretro
+    "ngage": { "name": "N-Gage", "emulator": "libretro", "core": "eka2l1", "biosFiles": [
+        # any firmware will do, or a phone the core has already installed
+        { "md5": "", "file": "bios/eka2l1/firmware/*.{vpl,rom}", "anyOf": [
+            "bios/eka2l1/devices.yml",
+            "bios/eka2l1/firmware/*.vpl",
+            "bios/eka2l1/firmware/*.rom",
+            "bios/eka2l1/firmware/*.fpsx"
+        ] }
+    ] },
+
     # PC-6001 (Japan)
     "pc60": { "name": "NEC PC-6000", "biosFiles": [
         { "md5": "2a13a60acf99a659144655b6c9e39b92", "zippedFile": "basicrom.60", "file": "bios/pc6001.zip" },
@@ -1685,7 +1698,20 @@ systems = {
         { "md5": "da6cebe6b22a91a34a67074adbbec3a3", "file": "bios/umc6650.zip" }
     ] },
 
+    # https://github.com/WizzardSK/eka2l1-libretro
+    "symbian": { "name": "Symbian", "emulator": "libretro", "core": "eka2l1", "biosFiles": [
+        # any firmware will do, or a phone the core has already installed
+        { "md5": "", "file": "bios/eka2l1/firmware/*.{vpl,rom}", "anyOf": [
+            "bios/eka2l1/devices.yml",
+            "bios/eka2l1/firmware/*.vpl",
+            "bios/eka2l1/firmware/*.rom",
+            "bios/eka2l1/firmware/*.fpsx"
+        ] }
+    ] },
+
     "systemsp": { "name": "Sega System SP", "biosFiles": [
+        { "md5": "", "file": "bios/dc/segasp.zip" },
+        { "md5": "aef037496d56f73960ecad2751bd78a9", "zippedFile": "epr-24328a.ic50", "file": "bios/dc/segasp.zip" },
         { "md5": "e10c53c2f8b90bab96ead2d368858623", "file": "bios/dc/dc_boot.bin", "emulator": "libretro" },
         { "md5": [ "eb4099aeb42ef089cfe94f8fe95e51f6", "526eda1e2a7920c92c88178789d71d84" ], "file": "bios/dc/naomi.zip", "emulator": "libretro" },
         { "md5": "9a48d78654e2058b409a1bfbda0e0219", "file": "bios/dc/naomi2.zip", "emulator": "libretro" },
@@ -1943,6 +1969,16 @@ def md5Matches(computed, expected):
         expectedList = [expected]
     return computed in expectedList
 
+def anyFileExists(prefix, patterns):
+    # patterns may use wildcards in the file name, which is matched case-insensitively
+    for pattern in patterns:
+        folder, name = (prefix + "/" + pattern).rsplit("/", 1)
+        if isdir(folder):
+            for found in listdir(folder):
+                if fnmatch(found.lower(), name.lower()) and isfile(folder + "/" + found):
+                    return True
+    return False
+
 def checkInsideZip(container, fileName, md5sums):
     # Check inside Zip files. md5sums may be a single md5 string or a list of them.
     if not isinstance(md5sums, list):
@@ -2021,7 +2057,7 @@ def checkBios(systems, prefix, filterROMs):
                         emulatorName = emulatorTag.attrib['name']
                         for coreTag in emulatorTag[0]:
                             if emulatorName in emuDict.keys():
-                                if not coreTag.text in emuDict[emulatorName]:
+                                if coreTag.text not in emuDict[emulatorName]:
                                     emuDict[emulatorName].append(coreTag.text)
                             else:
                                 emuDict[emulatorName] = [coreTag.text]
@@ -2032,12 +2068,14 @@ def checkBios(systems, prefix, filterROMs):
     missingBios = {}
     for system in systems.keys():
         if system in systemDict.keys():
-            if coreExists(systems[system], emuDict) or filterROMs == False:
+            if coreExists(systems[system], emuDict) or not filterROMs:
                 for file in systems[system]["biosFiles"]:
-                    if coreExists(file, emuDict) or filterROMs == False:
+                    if coreExists(file, emuDict) or not filterROMs:
                         filepath = prefix + "/" + file["file"]
+                        if "anyOf" in file and anyFileExists(prefix, file["anyOf"]):
+                            continue
                         if isfile(filepath):
-                            if not "zippedFile" in file:
+                            if "zippedFile" not in file:
                                 md5 = md5sum(filepath)
                                 if not md5Matches(md5, file["md5"]) and file["md5"] != "" and file["md5"] != []:
                                     if system not in missingBios:

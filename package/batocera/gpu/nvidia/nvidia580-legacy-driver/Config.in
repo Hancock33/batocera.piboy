@@ -17,7 +17,7 @@ config BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER
 
 if BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER
 
-comment "nvidia580-legacy-driver X.org drivers needs a modular Xorg server"
+comment "nvidia580-legacy-driver X.org driver needs a modular Xorg server"
 	depends on !BR2_PACKAGE_XSERVER_XORG_SERVER_MODULAR
 
 config BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER_XORG
@@ -27,7 +27,7 @@ config BR2_PACKAGE_NVIDIA580_LEGACY_DRIVER_XORG
 #batocera mesa3d and nvidia580-legacy-driver must coexist
 	select BR2_PACKAGE_HAS_LIBEGL
 	select BR2_PACKAGE_HAS_LIBGL
-#batocera GLES support is not enable in mesa3d by default
+#batocera GLES support is not enabled in mesa3d by default
 #	select BR2_PACKAGE_HAS_LIBGLES
 	select BR2_PACKAGE_LIBGLVND
 	select BR2_PACKAGE_MESA3D

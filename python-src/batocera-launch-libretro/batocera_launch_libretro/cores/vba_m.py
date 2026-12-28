@@ -33,7 +33,7 @@ if TYPE_CHECKING:
 class VbaM(RACore):
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # GB / GBC / GBA: Auto select fine hardware mode
-        # Emulator AUTO mode not working fine
+        # Emulator AUTO mode isn't working well
         core_options.set('vbam_gbHardware', self.system)
 
         if self.system == 'gb':

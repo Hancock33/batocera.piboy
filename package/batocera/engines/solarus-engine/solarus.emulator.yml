@@ -21,7 +21,7 @@ custom_features:
       Left stick: joystick1
       Right stick: joystick2
 file_extensions:
-  - zip
   - solarus
+  - zip
 systems:
   - solarus

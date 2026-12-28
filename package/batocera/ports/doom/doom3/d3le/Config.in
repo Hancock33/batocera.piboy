@@ -3,6 +3,6 @@ config BR2_PACKAGE_D3LE
 	select BR2_PACKAGE_DHEWM3
 
 	help
-	  dhewm3 port of the Doom3: The Lost Mission mod..
+	  dhewm3 port of the Doom3: The Lost Mission mod.
 
 	  https://github.com/dhewm/dhewm3-sdk/tree/d3le

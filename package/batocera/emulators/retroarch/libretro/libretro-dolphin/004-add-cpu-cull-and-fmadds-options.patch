@@ -1,0 +1,115 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 17:57:09 +0000
+Subject: [PATCH] libretro: add CPU culling and multiply-add options
+
+Expose two settings which trade accuracy for speed.
+---
+ Source/Core/DolphinLibretro/Boot.cpp           |    4 +++
+ Source/Core/DolphinLibretro/Common/Options.cpp |   28 ++++++++++++++++++++++++
+ Source/Core/DolphinLibretro/Common/Options.h   |    2 ++
+ Source/Core/DolphinLibretro/Main.cpp           |    3 +++
+ 4 files changed, 37 insertions(+)
+
+diff --git a/Source/Core/DolphinLibretro/Boot.cpp b/Source/Core/DolphinLibretro/Boot.cpp
+index 1940d4a..ef8bdf5 100644
+--- a/Source/Core/DolphinLibretro/Boot.cpp
++++ b/Source/Core/DolphinLibretro/Boot.cpp
+@@ -434,6 +434,8 @@ bool retro_load_game(const struct retro_game_info* game)
+     Config::SetBase(Config::MAIN_OVERCLOCK_ENABLE, multiplier != 1.0);
+   }
+ 
++  Config::SetBase(Config::MAIN_ACCURATE_FMADDS,
++                  Libretro::GetOption<bool>(core::ACCURATE_FMADDS, /*def=*/true));
+   Config::SetBase(Config::MAIN_PRECISION_FRAME_TIMING,
+     Libretro::GetOption<bool>(core::MAIN_PRECISION_FRAME_TIMING,
+                             /*def=*/false)); // true is the standalone default
+@@ -619,6 +621,8 @@ bool retro_load_game(const struct retro_game_info* game)
+                        Config::GetBase(Config::GFX_HACK_SKIP_EFB_COPY_TO_RAM));
+     Config::SetCurrent(Config::GFX_HACK_VI_SKIP, Config::GetBase(Config::GFX_HACK_VI_SKIP));
+   }
++  Config::SetBase(Config::GFX_CPU_CULL,
++                 Libretro::GetOption<bool>(gfx_hacks::CPU_CULL, /*def=*/false));
+   Config::SetBase(Config::GFX_HACK_FAST_TEXTURE_SAMPLING,
+                  Libretro::GetOption<bool>(gfx_hacks::FAST_TEXTURE_SAMPLING, /*def=*/true));
+   #ifdef __APPLE__
+diff --git a/Source/Core/DolphinLibretro/Common/Options.cpp b/Source/Core/DolphinLibretro/Common/Options.cpp
+index c15a862..365631d 100644
+--- a/Source/Core/DolphinLibretro/Common/Options.cpp
++++ b/Source/Core/DolphinLibretro/Common/Options.cpp
+@@ -147,6 +147,20 @@ static struct retro_core_option_v2_definition option_defs[] = {
+     },
+     "1.00"
+   },
++  {
++    Libretro::Options::core::ACCURATE_FMADDS,
++    "Core > Accurate Multiply-Add",
++    "Accurate Multiply-Add",
++    "Emulate the CPU's multiply-add exactly. Turning it off is faster on ARM64 and CPUs without FMA, but physics and replays may go wrong. Needs a restart.",
++    nullptr,
++    CATEGORY_CORE,
++    {
++      { "disabled", nullptr },
++      { "enabled",  nullptr },
++      { nullptr, nullptr }
++    },
++    "enabled"
++  },
+   {
+     Libretro::Options::core::EMULATION_SPEED,
+     "Core > Emulation Speed",
+@@ -1480,6 +1494,20 @@ static struct retro_core_option_v2_definition option_defs[] = {
+     },
+     "disabled"
+   },
++  {
++    Libretro::Options::gfx_hacks::CPU_CULL,
++    "Graphics > Hacks > Cull Vertices on the CPU",
++    "Cull Vertices on the CPU",
++    "Leave out what is off the screen on the CPU, for the GPU to get fewer draws. Faster in some games, slower in others.",
++    nullptr,
++    CATEGORY_GFX_HACKS,
++    {
++      { "disabled", nullptr },
++      { "enabled",  nullptr },
++      { nullptr, nullptr }
++    },
++    "disabled"
++  },
+   {
+     Libretro::Options::gfx_hacks::FAST_TEXTURE_SAMPLING,
+     "Graphics > Hacks > Fast Texture Sampling",
+diff --git a/Source/Core/DolphinLibretro/Common/Options.h b/Source/Core/DolphinLibretro/Common/Options.h
+index a692c6f..e33c6f6 100644
+--- a/Source/Core/DolphinLibretro/Common/Options.h
++++ b/Source/Core/DolphinLibretro/Common/Options.h
+@@ -162,6 +162,7 @@ inline std::string CPUCoreToString(PowerPC::CPUCore core)
+ namespace core {
+   constexpr const char CPU_CORE[] = "dolphin_cpu_core";
+   constexpr const char CPU_CLOCK_RATE[] = "dolphin_cpu_clock_rate";
++  constexpr const char ACCURATE_FMADDS[] = "dolphin_accurate_fmadds";
+   constexpr const char EMULATION_SPEED[] = "dolphin_emulation_speed";
+   constexpr const char MAIN_CPU_THREAD[] = "dolphin_main_cpu_thread";
+   constexpr const char MAIN_SYNC_GPU[] = "dolphin_sync_gpu";
+@@ -304,6 +305,7 @@ namespace gfx_hacks {
+   constexpr const char VERTEX_ROUNDING[] = "dolphin_vertex_rounding";
+   constexpr const char VI_SKIP[] = "dolphin_vi_skip";
+   constexpr const char OVERRIDE_GAME_HACKS[] = "dolphin_override_game_hacks";
++  constexpr const char CPU_CULL[] = "dolphin_cpu_cull";
+   constexpr const char FAST_TEXTURE_SAMPLING[] = "dolphin_fast_texture_sampling";
+ #ifdef __APPLE__
+   constexpr const char NO_MIPMAPPING[] = "dolphin_no_mipmapping";
+diff --git a/Source/Core/DolphinLibretro/Main.cpp b/Source/Core/DolphinLibretro/Main.cpp
+index 437c3c1..8e08dd9 100644
+--- a/Source/Core/DolphinLibretro/Main.cpp
++++ b/Source/Core/DolphinLibretro/Main.cpp
+@@ -505,6 +505,9 @@ void retro_run(void)
+   if (Libretro::Options::IsUpdated(Libretro::Options::gfx_hacks::VI_SKIP))
+     Config::SetBase(Config::GFX_HACK_VI_SKIP, Libretro::Options::GetCached<bool>(Libretro::Options::gfx_hacks::VI_SKIP, false));
+ 
++  if (Libretro::Options::IsUpdated(Libretro::Options::gfx_hacks::CPU_CULL))
++    Config::SetBase(Config::GFX_CPU_CULL, Libretro::Options::GetCached<bool>(Libretro::Options::gfx_hacks::CPU_CULL, false));
++
+   if (Libretro::Options::IsUpdated(Libretro::Options::gfx_hacks::FAST_TEXTURE_SAMPLING))
+     Config::SetBase(Config::GFX_HACK_FAST_TEXTURE_SAMPLING, Libretro::Options::GetCached<bool>(Libretro::Options::gfx_hacks::FAST_TEXTURE_SAMPLING, true));
+ 

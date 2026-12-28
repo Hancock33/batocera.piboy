@@ -75,10 +75,10 @@ custom_features:
       'Off (Default)': 'off'
       'On': 'on'
 file_extensions:
-  - col
-  - rom
-  - myv
   - bin
+  - col
+  - myv
+  - rom
 systems:
   - crvision
   - colecovision

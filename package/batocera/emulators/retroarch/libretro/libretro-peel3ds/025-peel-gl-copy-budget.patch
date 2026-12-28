@@ -1,0 +1,99 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-copy-budget
+
+Balance the cost of two successive GPU waits under sustained pressure.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/21-gl-copy-budget.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/renderer_opengl.cpp |   27 ++++++++++++++++----
+ src/video_core/renderer_opengl/renderer_opengl.h   |    2 +
+ 2 files changed, 24 insertions(+), 5 deletions(-)
+
+diff --git a/src/video_core/renderer_opengl/renderer_opengl.cpp b/src/video_core/renderer_opengl/renderer_opengl.cpp
+index 08fd45d..eec8949 100644
+--- a/src/video_core/renderer_opengl/renderer_opengl.cpp
++++ b/src/video_core/renderer_opengl/renderer_opengl.cpp
+@@ -437,6 +437,14 @@ void RendererOpenGL::ComposeFrame(u64 vblank) {
+     rasterizer.TickFrame();
+ }
+ 
++static unsigned NextCopyWait(s64 elapsed_ns) {
++    constexpr s64 refresh = 1'000'000'000 / 60;
++    if (elapsed_ns <= 2 * refresh) {
++        return 4000;
++    }
++    return static_cast<unsigned>(std::min<s64>(elapsed_ns / 2000, 30'000));
++}
++
+ void RendererOpenGL::PresentComposed() {
+     if (!VideoCore::GlRenderThread::Active()) {
+         return;
+@@ -445,7 +453,7 @@ void RendererOpenGL::PresentComposed() {
+     // Overlap one late copy with emulation. Retire it before changing
+     // thread_frame_shown and never sleep with thread_frame_mutex locked.
+     if (pending_blit) {
+-        const auto start = tl_scope.on ? VideoCore::Timeline::Now() : 0;
++        const auto start = VideoCore::Timeline::Now();
+         GLenum result = glClientWaitSync(pending_blit, 0, 0);
+         if (result == GL_TIMEOUT_EXPIRED) {
+             ++late_blits;
+@@ -459,9 +467,14 @@ void RendererOpenGL::PresentComposed() {
+             return;
+         }
+         glDeleteSync(std::exchange(pending_blit, nullptr));
++        const auto elapsed = VideoCore::Timeline::Now() - start;
+         if (tl_scope.on) {
+-            tl_scope.fence_wait += VideoCore::Timeline::Now() - start;
++            tl_scope.fence_wait += elapsed;
+         }
++        // Keep normal presentation timing on an isolated miss. If retirement
++        // alone consumed more than two refreshes, absorb up to half that wait
++        // on the next repeated image. A quick retirement resets the budget.
++        copy_wait_us = NextCopyWait(elapsed);
+     }
+     const bool after_repeat = thread_frame_left_last;
+     bool queue_blit = false;
+@@ -544,12 +557,14 @@ void RendererOpenGL::PresentComposed() {
+                 // Keep short waits synchronous. Only pipeline a long GPU tail
+                 // after repeated pressure, so an isolated miss adds no latency.
+                 if (after_repeat && glWaitSync && frame.tl_ready_at == 0) {
+-                    slow_copy = glClientWaitSync(frame.fence, 0, 6'000'000) == GL_TIMEOUT_EXPIRED;
++                    const GLuint64 budget = copy_wait_us * 1000ULL;
++                    copy_wait_us = 4000;
++                    slow_copy = glClientWaitSync(frame.fence, 0, budget) == GL_TIMEOUT_EXPIRED;
+                     if (slow_copy && pressure >= 12) {
+                         glWaitSync(frame.fence, 0, GL_TIMEOUT_IGNORED);
+                         queue_blit = true;
+                     } else if (slow_copy) {
+-                        glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT, 994'000'000);
++                        glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT, 1'000'000'000 - budget);
+                     }
+                 } else {
+                     glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT, 1'000'000'000);
+@@ -562,7 +577,9 @@ void RendererOpenGL::PresentComposed() {
+         if (slow_copy) {
+             pressure = std::min(pressure + 3, 24u);
+         } else if (pressure) {
+-            --pressure;
++            if (--pressure == 0) {
++                copy_wait_us = 4000;
++            }
+         }
+         if (!present_read_framebuffer) {
+             glGenFramebuffers(1, &present_read_framebuffer);
+diff --git a/src/video_core/renderer_opengl/renderer_opengl.h b/src/video_core/renderer_opengl/renderer_opengl.h
+index 535723c..2882c11 100644
+--- a/src/video_core/renderer_opengl/renderer_opengl.h
++++ b/src/video_core/renderer_opengl/renderer_opengl.h
+@@ -169,6 +169,8 @@ private:
+     u64 queued_blits{};
+     u64 late_blits{};
+     unsigned pressure{};
++    // Budget shared between a delayed copy and its retirement, in microseconds.
++    unsigned copy_wait_us = 4000;
+ 
+     /// PEEL_GL_SKIP_UNCHANGED_PRESENT (see ComposeFrame): what the image composed last was
+     /// made of, and which image it is (render thread)

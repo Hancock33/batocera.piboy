@@ -1,8 +1,14 @@
-Disable VICE logging
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 21 Nov 2026 20:47:02 +0000
+Subject: [PATCH] Disable VICE logging
 
 log_helper() crashes when stdout is redirected (as when batocera-launch
 starts the emulator), so return before any log output is produced.
 Return 0 like the "no log enabled" path so callers do not see an error.
+---
+ vice/src/log.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
 --- a/vice/src/log.c
 +++ b/vice/src/log.c

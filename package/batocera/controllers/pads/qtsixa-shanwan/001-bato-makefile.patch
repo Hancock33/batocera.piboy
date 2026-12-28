@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: digitalLumberjack <digitallumberjack@gmail.com>
+Date: Sun, 28 Jun 2015 20:42:33 +0200
+Subject: [PATCH] Makefile: allow the output directories to be set
+
+Add the BINDIR and INSTALLDIR variables so that this variant can be
+installed next to the standard one.
+---
+ sixad/Makefile |   32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
 --- a/sixad/Makefile	2015-06-23 23:02:15.009366034 +0200
 +++ b/sixad/Makefile	2015-06-28 18:48:20.791057365 +0200
 @@ -6,6 +6,9 @@
@@ -46,12 +57,12 @@
 -	install -m 755 bins/sixad-remote $(DESTDIR)/usr/sbin/
 -	install -m 755 bins/sixad-3in1 $(DESTDIR)/usr/sbin/
 -	install -m 755 bins/sixad-raw $(DESTDIR)/usr/sbin/
-+	install -d $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-bin $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-sixaxis $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-remote $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-3in1 $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-raw $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
++	install -d $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-bin $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-sixaxis $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-remote $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-3in1 $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-raw $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
  	@chmod 777 -R $(DESTDIR)/var/lib/sixad/
  	@echo "Installation is Complete!"
  

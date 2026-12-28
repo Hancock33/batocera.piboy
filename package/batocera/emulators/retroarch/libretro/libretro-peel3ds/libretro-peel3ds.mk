@@ -3,8 +3,8 @@
 # libretro-peel3ds
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-LIBRETRO_PEEL3DS_VERSION = c6b535df8e9e157a91fa0f82ff7ab5872749cd73
+# Version: Commits on Nov 26, 2026
+LIBRETRO_PEEL3DS_VERSION = 249b6c58e719dddc5a4aad1b5d2d432047e42320
 LIBRETRO_PEEL3DS_SITE = https://github.com/rfandango/azahar-rf
 LIBRETRO_PEEL3DS_SITE_METHOD = git
 LIBRETRO_PEEL3DS_GIT_SUBMODULES = YES
@@ -13,6 +13,8 @@ LIBRETRO_PEEL3DS_LICENSE_FILES = LICENSE.txt
 LIBRETRO_PEEL3DS_DEPENDENCIES += wayland wayland-protocols
 LIBRETRO_PEEL3DS_DEPENDENCIES += host-wayland
 LIBRETRO_PEEL3DS_EMULATOR_INFO = peel3ds.libretro.core.yml
+
+# _VERSION is the base commit of the Peel-3DS v0.3.0 patches: update both together
 
 LIBRETRO_PEEL3DS_SUPPORTS_IN_SOURCE_BUILD = NO
 

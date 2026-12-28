@@ -3,8 +3,8 @@
 # msm-firmware-loader
 #
 ################################################################################
-# Version: Commits on Oct 08, 2026
-MSM_FIRMWARE_LOADER_VERSION = 1.9.0
+# Version: Commits on Nov 26, 2026
+MSM_FIRMWARE_LOADER_VERSION = 1.10.0
 MSM_FIRMWARE_LOADER_SOURCE = msm-firmware-loader-$(MSM_FIRMWARE_LOADER_VERSION).tar.gz
 MSM_FIRMWARE_LOADER_SITE = https://gitlab.nura.eco/nura/msm-firmware-loader/-/archive/$(MSM_FIRMWARE_LOADER_VERSION)
 MSM_FIRMWARE_LOADER_LICENSE = MIT

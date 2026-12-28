@@ -3,14 +3,14 @@
 # libretro-armsx2
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-LIBRETRO_ARMSX2_VERSION = nightly-20261220
+# Version: Commits on Dec 27, 2026
+LIBRETRO_ARMSX2_VERSION = 3.1
 LIBRETRO_ARMSX2_SITE = https://github.com/ARMSX2/ARMSX2.git
 LIBRETRO_ARMSX2_SITE_METHOD = git
 LIBRETRO_ARMSX2_GIT_SUBMODULES = YES
 LIBRETRO_ARMSX2_LICENSE = GPL-2.0
 LIBRETRO_ARMSX2_DEPENDENCIES = dbus fontconfig freetype jpeg libcurl libpcap libpng lz4
-LIBRETRO_ARMSX2_DEPENDENCIES += plutosvg plutovg sdl3 udev webp zlib zstd
+LIBRETRO_ARMSX2_DEPENDENCIES += pcsx2-patches plutosvg plutovg sdl3 udev webp zlib zstd
 LIBRETRO_ARMSX2_EMULATOR_INFO = armsx2.libretro.core.yml
 
 LIBRETRO_ARMSX2_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -21,6 +21,7 @@ else
 LIBRETRO_ARMSX2_ATOMICS = -moutline-atomics
 endif
 
+LIBRETRO_ARMSX2_CONF_OPTS += -DARMSX2_EMBED_PATCHES=OFF
 LIBRETRO_ARMSX2_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 LIBRETRO_ARMSX2_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_CXXFLAGS) $(LIBRETRO_ARMSX2_ATOMICS) -Wno-c++11-narrowing -Wno-narrowing"
 LIBRETRO_ARMSX2_CONF_OPTS += -DCMAKE_C_FLAGS="$(TARGET_CFLAGS) $(LIBRETRO_ARMSX2_ATOMICS)"
@@ -36,7 +37,7 @@ LIBRETRO_ARMSX2_CONF_OPTS += -DENABLE_TESTS=OFF
 LIBRETRO_ARMSX2_CONF_OPTS += -DUSE_BACKTRACE=OFF
 
 ifeq ($(BR2_PACKAGE_XORG7),y)
-LIBRETRO_ARMSX2_DEPENDENCIES += xlib_libX11 xlib_libXrandr
+LIBRETRO_ARMSX2_DEPENDENCIES += xlib_libX11 xlib_libXi xlib_libXrandr
 LIBRETRO_ARMSX2_CONF_OPTS += -DX11_API=ON
 else
 LIBRETRO_ARMSX2_CONF_OPTS += -DX11_API=OFF
@@ -58,6 +59,7 @@ endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
 LIBRETRO_ARMSX2_DEPENDENCIES += shaderc
+LIBRETRO_ARMSX2_CONF_OPTS += -DSHADERC_LIBRARY=$(STAGING_DIR)/usr/lib/libshaderc_shared.so
 LIBRETRO_ARMSX2_CONF_OPTS += -DUSE_VULKAN=ON
 else
 LIBRETRO_ARMSX2_CONF_OPTS += -DUSE_VULKAN=OFF
@@ -68,12 +70,6 @@ define LIBRETRO_ARMSX2_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/buildroot-build/bin/armsx2_libretro.so $(TARGET_DIR)/usr/lib/libretro/armsx2_libretro.so
 	$(INSTALL) -D $(@D)/armsx2_libretro.info $(TARGET_DIR)/usr/share/libretro/info/armsx2_libretro.info
 	cp -pr $(@D)/bin/resources $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
-endef
-
-LIBRETRO_ARMSX2_POST_INSTALL_TARGET_HOOKS += LIBRETRO_ARMSX2_PATCHES
-define LIBRETRO_ARMSX2_PATCHES
-	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2
-	curl -L https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip -o $(TARGET_DIR)/usr/share/batocera/datainit/bios/ps2/patches.zip
 endef
 
 $(eval $(cmake-package))

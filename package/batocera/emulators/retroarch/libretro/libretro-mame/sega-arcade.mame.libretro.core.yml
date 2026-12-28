@@ -8,11 +8,22 @@ systems:
       values: *arcade
       remove:
         - 7z
+    custom_features:
+      coinlimit: &coinlimit
+        group: ADVANCED OPTIONS
+        prompt: COIN LIMIT PLUGIN
+        description: Maximum number of coins per player (or limit x slots for shared-credit boards)
+        preset: sliderauto
+        preset_parameters: 1 100 1
   - name: model2
     file_extensions:
       values: *arcade
       remove:
         - 7z
+    custom_features:
+      coinlimit: *coinlimit
   - name: model3
     file_extensions:
       - zip
+    custom_features:
+      coinlimit: *coinlimit

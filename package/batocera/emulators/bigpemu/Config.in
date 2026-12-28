@@ -1,5 +1,6 @@
 config BR2_PACKAGE_BIGPEMU
 	bool "bigpemu"
+	select BR2_PACKAGE_SDL2
 
 	help
 	  BigPEmu is the first Atari Jaguar emulator to feature

@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 30 Dec 2020 12:54:03 +0000
+Subject: [PATCH] Use a fixed user name in the messages
+
+The user is now a plain string, not a database entry.
+---
+ evmapy/__main__.py    |    2 +-
+ evmapy/controller.py  |    2 +-
+ evmapy/multiplexer.py |    2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/evmapy/__main__.py b/evmapy/__main__.py
 index 66d3d34..f213529 100644
 --- a/evmapy/__main__.py

@@ -3,17 +3,16 @@
 # cemu
 #
 ################################################################################
-# Version: Commits on Dec 17, 2026
-CEMU_VERSION = 2a7f632d26fb1e3d02a07d6a8055c1bb2a391c13
+# Version: Commits on Dec 26, 2026
+CEMU_VERSION = f1e764eabd1c14e367659ba1fae3b03383105ed2
 CEMU_SITE = https://github.com/cemu-project/Cemu.git
 CEMU_SITE_METHOD = git
 CEMU_GIT_SUBMODULES = YES
 CEMU_LICENSE = MPL-2.0
 CEMU_LICENSE_FILES = LICENSE.txt
-CEMU_DEPENDENCIES = bluez5_utils boost cemu-common cubeb fmt glm glslang
-CEMU_DEPENDENCIES += libcurl libgtk3 libpng libusb libzip openssl pugixml
-CEMU_DEPENDENCIES += rapidjson sdl3 wxwidgets xlib_libX11 zlib zstd
-CEMU_DEPENDENCIES += host-glslang host-nasm
+CEMU_DEPENDENCIES = bluez5_utils boost cemu-common cubeb fmt glm glslang libcurl
+CEMU_DEPENDENCIES += libglib2 libgtk3 libpng libusb libzip openssl pugixml rapidjson
+CEMU_DEPENDENCIES += sdl3 wxwidgets xlib_libX11 zlib zstd
 
 CEMU_SUPPORTS_IN_SOURCE_BUILD = NO
 
@@ -66,4 +65,3 @@ define CEMU_INSTALL_TARGET_CMDS
 endef
 
 $(eval $(cmake-package))
-$(eval $(emulator-info-package))

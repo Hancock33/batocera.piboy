@@ -1,4 +1,16 @@
-Only quit ES on shift+alt+F4 or an explicit quit request
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 14 Aug 2025 19:59:51 +0200
+Subject: [PATCH] Only quit ES on shift+alt+F4 or an explicit quit request
+
+A plain Alt+F4 or a quit event sent by the system no longer closes the
+interface.
+---
+ es-app/src/main.cpp            |    5 +++--
+ es-core/src/InputManager.cpp   |   14 ++++----------
+ es-core/src/utils/Platform.cpp |    4 ++++
+ es-core/src/utils/Platform.h   |    5 +++++
+ 4 files changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/es-app/src/main.cpp b/es-app/src/main.cpp
 index eed0ce2..b5c85d7 100644

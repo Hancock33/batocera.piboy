@@ -20,11 +20,11 @@
 # Icon view-eslog.png created with icon.kitchen
 
 
-# user added logs to /userdata/system/user-logs.txt - use absolute paths
-# strings that contains # will be ignored
+# user-added logs to /userdata/system/user-logs.txt - use absolute paths
+# strings that contain # will be ignored
 i=/userdata/system/user-logs.txt
 [[ -e "$i" ]] && readarray -t LOGS < <(grep -v -E "^[[:space:]*]|[#]|^[[:space:]]*$" "$i")
-# defaults log
+# default logs
 LOGS+=(
        /userdata/system/logs/es_launch_stdout.log
        /userdata/system/logs/es_launch_stderr.log

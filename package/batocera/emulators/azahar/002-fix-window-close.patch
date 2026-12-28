@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 24 Feb 2026 18:35:56 +1000
+Subject: [PATCH] citra_qt: close all windows on exit
+
+Close the main window when the game window is closed.
+---
+ src/citra_qt/citra_qt.cpp |    2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/citra_qt/citra_qt.cpp b/src/citra_qt/citra_qt.cpp
+index 06c7fcac3..144eb6931 100644
+--- a/src/citra_qt/citra_qt.cpp
++++ b/src/citra_qt/citra_qt.cpp
+@@ -2830,6 +2830,8 @@ void GMainWindow::OnStopGame() {
+     graphics_api_button->setEnabled(true);
+     Settings::RestoreGlobalState(false);
+     UpdateStatusButtons();
++    // batcoera - close all windows
++    this->close();
+ }
+ 
+ void GMainWindow::OnLoadComplete() {

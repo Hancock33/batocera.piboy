@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 12 Jun 2021 15:52:42 +0100
+Subject: [PATCH] Makefile: fix the Raspberry Pi options
+
+Remove the 32-bit flags from the 64-bit targets.
+---
+ Makefile.libretro |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff -Naur Craft-d0de2c6d3ff9d971d5c23c796bcb208498f635a9.orig/Makefile.libretro Craft-d0de2c6d3ff9d971d5c23c796bcb208498f635a9/Makefile.libretro
 --- Craft-d0de2c6d3ff9d971d5c23c796bcb208498f635a9.orig/Makefile.libretro	2021-03-17 13:13:03.000000000 +0000
 +++ Craft-d0de2c6d3ff9d971d5c23c796bcb208498f635a9/Makefile.libretro	2021-06-12 15:49:25.610600921 +0100

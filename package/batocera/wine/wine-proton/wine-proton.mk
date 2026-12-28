@@ -3,8 +3,8 @@
 # wine-proton
 #
 ################################################################################
-# Version: Commits on Dec 17, 2026
-WINE_PROTON_VERSION = cachyos-11.0-20261217-proton-dev
+# Version: Commits on Dec 21, 2026
+WINE_PROTON_VERSION = cachyos-11.0-20261221-proton-dev
 WINE_PROTON_SITE = $(call github,CachyOS,wine-cachyos,$(WINE_PROTON_VERSION))
 WINE_PROTON_LICENSE = LGPL-2.1+
 WINE_PROTON_LICENSE_FILES = COPYING.LIB LICENSE
@@ -27,10 +27,11 @@ WINE_PROTON_PRE_CONFIGURE_HOOKS += WINE_PROTON_AUTOGEN
 HOST_WINE_PROTON_PRE_CONFIGURE_HOOKS += WINE_PROTON_AUTOGEN
 
 # Wine needs its own directory structure and tools for cross compiling
-WINE_PROTON_CONF_OPTS = --with-wine-tools=$(BUILD_DIR)/host-wine-proton-$(WINE_PROTON_VERSION)
-WINE_PROTON_CONF_OPTS += --disable-tests
 WINE_PROTON_CONF_OPTS += --exec-prefix=/usr/wine/wine-proton
 WINE_PROTON_CONF_OPTS += --prefix=/usr/wine/wine-proton
+WINE_PROTON_CONF_OPTS += --with-wine-tools=$(BUILD_DIR)/host-wine-proton-$(WINE_PROTON_VERSION)
+
+WINE_PROTON_CONF_OPTS += --disable-tests
 WINE_PROTON_CONF_OPTS += --without-capi
 WINE_PROTON_CONF_OPTS += --without-coreaudio
 WINE_PROTON_CONF_OPTS += --without-gettext
@@ -52,7 +53,7 @@ endif
 # toolchains, the GNU_TARGET_NAME tuple that we construct from our
 # internal variables may differ from the actual gcc prefix for the
 # external toolchains. So, we have to override whatever the gcc
-# wrapper believes what the real gcc is named, and force the tuple of
+# wrapper believes the real gcc is named, and force the tuple of
 # the external toolchain, not the one we compute in GNU_TARGET_NAME.
 ifeq ($(BR2_TOOLCHAIN_EXTERNAL),y)
 WINE_PROTON_CONF_OPTS += TARGETFLAGS="-b $(TOOLCHAIN_EXTERNAL_PREFIX)"
@@ -142,6 +143,10 @@ WINE_PROTON_CONF_OPTS += --with-pipewire
 WINE_PROTON_DEPENDENCIES += pipewire
 else
 WINE_PROTON_CONF_OPTS += --without-pipewire
+endif
+
+ifeq ($(BR2_PACKAGE_LIBDRM),y)
+WINE_PROTON_DEPENDENCIES += libdrm
 endif
 
 ifeq ($(BR2_PACKAGE_LIBUNWIND),y)
@@ -258,10 +263,12 @@ WINE_PROTON_CONF_OPTS += --without-xcursor
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXEXT),y)
-WINE_PROTON_CONF_OPTS += --with-xshape --with-xshm
+WINE_PROTON_CONF_OPTS += --with-xshape
+WINE_PROTON_CONF_OPTS += --with-xshm
 WINE_PROTON_DEPENDENCIES += xlib_libXext
 else
-WINE_PROTON_CONF_OPTS += --without-xshape --without-xshm
+WINE_PROTON_CONF_OPTS += --without-xshape
+WINE_PROTON_CONF_OPTS += --without-xshm
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXFIXES),y)
@@ -272,10 +279,12 @@ WINE_PROTON_CONF_OPTS += --without-xfixes
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXI),y)
-WINE_PROTON_CONF_OPTS += --with-xinput --with-xinput2
+WINE_PROTON_CONF_OPTS += --with-xinput
+WINE_PROTON_CONF_OPTS += --with-xinput2
 WINE_PROTON_DEPENDENCIES += xlib_libXi
 else
-WINE_PROTON_CONF_OPTS += --without-xinput --without-xinput2
+WINE_PROTON_CONF_OPTS += --without-xinput
+WINE_PROTON_CONF_OPTS += --without-xinput2
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXINERAMA),y)
@@ -309,9 +318,11 @@ endif
 # host-gettext is essential for .po file support in host-wine wrc
 ifeq ($(BR2_SYSTEM_ENABLE_NLS),y)
 HOST_WINE_PROTON_DEPENDENCIES += host-gettext
-HOST_WINE_PROTON_CONF_OPTS += --with-gettext --with-gettextpo
+HOST_WINE_PROTON_CONF_OPTS += --with-gettext
+HOST_WINE_PROTON_CONF_OPTS += --with-gettextpo
 else
-HOST_WINE_PROTON_CONF_OPTS += --without-gettext --without-gettextpo
+HOST_WINE_PROTON_CONF_OPTS += --without-gettext
+HOST_WINE_PROTON_CONF_OPTS += --without-gettextpo
 endif
 
 # Wine needs to enable 64-bit build tools on 64-bit host
@@ -319,7 +330,7 @@ ifeq ($(HOSTARCH),x86_64)
 HOST_WINE_PROTON_CONF_OPTS += --enable-win64
 endif
 
-# Wine only needs the host tools to be built, so cut-down the
+# Wine only needs the host tools to be built, so cut down the
 # build time by building just what we need.
 define HOST_WINE_PROTON_BUILD_CMDS
 	$(HOST_MAKE_ENV) $(MAKE) -C $(@D) __tooldeps__
@@ -328,7 +339,7 @@ endef
 # Wine only needs its host variant to be built, not that it is
 # installed, as it uses the tools from the build directory. But
 # we have no way in Buildroot to state that a host package should
-# not be installed. So, just provide an noop install command.
+# not be installed. So, just provide a noop install command.
 define HOST_WINE_PROTON_INSTALL_CMDS
 	:
 endef
@@ -393,7 +404,7 @@ ifeq ($(BR2_PACKAGE_WINE_MONO),y)
 ifneq (wine-mono-$(WINE_PROTON_MONO_VERSION),$(WINE_MONO_VERSION))
 define WINE_PROTON_LINK_MONO
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/wine/mono
-	ln -sfn ../$(WINE_MONO_VERSION) $(TARGET_DIR)/usr/share/wine/mono/wine-mono-$(WINE_PROTON_MONO_VERSION)
+	ln -sfn $(WINE_MONO_VERSION) $(TARGET_DIR)/usr/share/wine/mono/wine-mono-$(WINE_PROTON_MONO_VERSION)
 endef
 WINE_PROTON_POST_INSTALL_TARGET_HOOKS += WINE_PROTON_LINK_MONO
 endif

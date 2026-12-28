@@ -12,10 +12,10 @@ custom_features:
       'On': 1
       'Off': 0
 file_extensions:
+  - 7z
   - gb2
   - gbc2
   - zip
-  - 7z
 systems:
   - name: gb2players
     file_extensions:

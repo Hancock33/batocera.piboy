@@ -55,12 +55,12 @@ class HotkeygenManager(AbstractAsyncContextManager['HotkeygenManager', None]):
         self.context = deepcopy(_context)
 
         # limit hotkeys
-        # there is an option to disable all hotkeys but exit in case the player 1 is a pad with not hotkey specific button
+        # there is an option to disable all hotkeys but exit in case player 1 is a pad with no hotkey-specific button
         if self.exit_only:
             if 'exit' in self.context['keys']:
                 self.context['keys'] = {'exit': self.context['keys']['exit']}
             else:
-                # should not happen while exit should always be there
+                # should not happen as exit should always be there
                 self.context['keys'] = {}
 
         # if uimod is not full (aka kiosk or children mode), remove the menu action

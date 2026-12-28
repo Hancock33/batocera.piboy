@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 18 Mar 2022 16:37:38 -0400
+Subject: [PATCH] hash: add Acorn Atom disks
+
+Add more games to the atom_flop software list.
+---
+ hash/atom_flop.xml |   26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
 diff --git a/hash/atom_flop.xml b/hash/atom_flop.xml
 index b99291de8b0..82d3499e22f 100644
 --- a/hash/atom_flop.xml

@@ -8,7 +8,7 @@ VKQUAKE3_VERSION = 650bd625eb725446279c6176804b554e2e1c98f3
 VKQUAKE3_SITE = $(call github,suijingfeng,vkQuake3,$(VKQUAKE3_VERSION))
 VKQUAKE3_LICENSE = GPL-2.0
 VKQUAKE3_LICENSE_FILES = COPYING.txt
-VKQUAKE3_DEPENDENCIES = glslang opus opusfile sdl2 vulkan-headers vulkan-loader
+VKQUAKE3_DEPENDENCIES = sdl2 vulkan-loader
 VKQUAKE3_EMULATOR_INFO = vkquake3.emulator.yml
 
 VKQUAKE3_BUILD_ARGS += BUILD_SERVER=0
@@ -17,6 +17,7 @@ VKQUAKE3_BUILD_ARGS += BUILD_BASEGAME=1
 VKQUAKE3_BUILD_ARGS += BUILD_MISSIONPACK=1
 VKQUAKE3_BUILD_ARGS += BUILD_GAME_SO=0
 VKQUAKE3_BUILD_ARGS += BUILD_GAME_QVM=0
+VKQUAKE3_BUILD_ARGS += BUILD_RENDERER_OPENGL2=0
 VKQUAKE3_BUILD_ARGS += CROSS_COMPILING=1
 VKQUAKE3_BUILD_ARGS += USE_RENDERER_DLOPEN=1
 VKQUAKE3_BUILD_ARGS += DEFAULT_BASEDIR=/userdata/roms/ports/quake3
@@ -33,22 +34,14 @@ VKQUAKE3_ARCH = x86_64
 endif
 
 define VKQUAKE3_BUILD_CMDS
-	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" $(VKQUAKE3_BUILD_ARGS) SYSROOT=$(STAGING_DIR) -C $(@D) -f Makefile
+	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" $(VKQUAKE3_BUILD_ARGS) -C $(@D) -f Makefile
 endef
 
 define VKQUAKE3_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/quake3
 	$(INSTALL) -D $(@D)/build/release-linux-$(VKQUAKE3_ARCH)/ioquake3.$(VKQUAKE3_ARCH)             $(TARGET_DIR)/usr/bin/quake3/ioquake3
-	$(INSTALL) -D $(@D)/build/release-linux-$(VKQUAKE3_ARCH)/renderer_opengl1_$(VKQUAKE3_ARCH).so  $(TARGET_DIR)/usr/bin/quake3/
-	$(INSTALL) -D $(@D)/build/release-linux-$(VKQUAKE3_ARCH)/renderer_opengl2_$(VKQUAKE3_ARCH).so  $(TARGET_DIR)/usr/bin/quake3/
 	$(INSTALL) -D $(@D)/build/release-linux-$(VKQUAKE3_ARCH)/renderer_vulkan_$(VKQUAKE3_ARCH).so   $(TARGET_DIR)/usr/bin/quake3/
 endef
-
-define VKQUAKE3_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(VKQUAKE3_PKGDIR)/quake3.keys
-endef
-
-VKQUAKE3_POST_INSTALL_TARGET_HOOKS += VKQUAKE3_EVMAPY
 
 $(eval $(generic-package))
 $(eval $(emulator-info-package))

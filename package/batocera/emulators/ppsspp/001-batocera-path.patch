@@ -1,5 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: AlexxandreFS <alexxandre.freire@gmail.com>
+Date: Mon, 9 Mar 2020 22:03:03 +0000
+Subject: [PATCH] PathUtil: use the Batocera folders
+
+Change the save, configuration, cheat and other data folders.
+---
+ Core/Util/PathUtil.cpp |   26 +++++++++++++-------------
+ SDL/SDLJoystick.cpp    |    2 +-
+ UI/NativeApp.cpp       |    6 +++---
+ 3 files changed, 17 insertions(+), 17 deletions(-)
+
 diff --git a/Core/Util/PathUtil.cpp b/Core/Util/PathUtil.cpp
-index caa91ba8ba..6495f7eb5b 100644
+index caa91ba..6495f7e 100644
 --- a/Core/Util/PathUtil.cpp
 +++ b/Core/Util/PathUtil.cpp
 @@ -103,20 +103,21 @@ Path GetPSPFolderOf(const Path &memStickDirectory) {
@@ -71,7 +83,7 @@ index caa91ba8ba..6495f7eb5b 100644
  }
  
 diff --git a/SDL/SDLJoystick.cpp b/SDL/SDLJoystick.cpp
-index 1dee449566..0a9536f0cc 100644
+index 1dee449..0a9536f 100644
 --- a/SDL/SDLJoystick.cpp
 +++ b/SDL/SDLJoystick.cpp
 @@ -23,7 +23,7 @@ SDLJoystick::SDLJoystick(bool init_SDL ) : registeredAsEventHandler(false) {
@@ -84,10 +96,10 @@ index 1dee449566..0a9536f0cc 100644
  	u8 *mappingData = g_VFS.ReadFile(dbPath, &size);
  	if (mappingData) {
 diff --git a/UI/NativeApp.cpp b/UI/NativeApp.cpp
-index c02f16ee5c..e83119f386 100644
+index 281ae09..c3aa54f 100644
 --- a/UI/NativeApp.cpp
 +++ b/UI/NativeApp.cpp
-@@ -700,7 +700,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
+@@ -702,7 +702,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
  	g_VFS.Register("", new DirectoryReader(File::GetExeDirectory()));
  	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/ppsspp/assets")));
  	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/games/ppsspp/assets")));
@@ -96,7 +108,7 @@ index c02f16ee5c..e83119f386 100644
  	g_VFS.Register("", new DirectoryReader(Path("/usr/share/games/ppsspp/assets")));
  #elif defined(_WIN32) && !PPSSPP_PLATFORM(UWP)
  	const Path &exePath = File::GetExeDirectory();
-@@ -802,7 +802,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
+@@ -804,7 +804,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
  #elif PPSSPP_PLATFORM(WINDOWS)
  	// ...
  #else
@@ -105,7 +117,7 @@ index c02f16ee5c..e83119f386 100644
  	if (getenv("HOME") != nullptr) {
  		g_Config.defaultCurrentDirectory = Path(getenv("HOME"));
  	} else {
-@@ -819,7 +819,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
+@@ -821,7 +821,7 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
  	// --memstick replaces the memory stick, the config in it included, so it has to be in place before the config
  	// is loaded. ApplyToConfig() below sets it again, which changes nothing.
  	if (cmdLineOptions.memStick.has_value()) {

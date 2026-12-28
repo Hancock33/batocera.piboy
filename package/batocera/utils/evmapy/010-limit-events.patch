@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 14 Sep 2024 19:13:38 +0000
+Subject: [PATCH] multiplexer: only declare the keys in use
+
+Limit the events of the virtual device to those found in the
+configuration.
+---
+ evmapy/multiplexer.py |   30 ++++++++++++++++++++++--------
+ evmapy/source.py      |   16 ++++++++++++++++
+ 2 files changed, 38 insertions(+), 8 deletions(-)
+
 diff --git a/evmapy/multiplexer.py b/evmapy/multiplexer.py
 index 817bdb2..8c2e18c 100644
 --- a/evmapy/multiplexer.py

@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 13 Oct 2026 07:31:38 +0100
+Subject: [PATCH] SDLInputSource: use the controller database from /userdata
+
+Read game_controller_db.txt from the PCSX2 configuration folder.
+---
+ pcsx2/Input/SDLInputSource.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pcsx2/Input/SDLInputSource.cpp b/pcsx2/Input/SDLInputSource.cpp
+index df379315bb..116c4c371c 100644
+--- a/pcsx2/Input/SDLInputSource.cpp
++++ b/pcsx2/Input/SDLInputSource.cpp
+@@ -21,7 +21,7 @@
+ #include <cmath>
+ #include <VMManager.h>
+ 
+-static constexpr const char* CONTROLLER_DB_FILENAME = "game_controller_db.txt";
++static constexpr const char* CONTROLLER_DB_FILENAME = "/userdata/system/configs/PCSX2/game_controller_db.txt";
+ 
+ static constexpr const char* s_sdl_axis_setting_names[] = {
+ 	"LeftX", // SDL_GAMEPAD_AXIS_LEFTX

@@ -135,18 +135,18 @@ custom_features:
       750 ms: '750'
       1000 ms: '1000'
 file_extensions:
-  - dx1
-  - zip
   - 2d
   - 2hd
-  - tfd
-  - d88
-  - 88d
-  - hdm
-  - xdf
-  - dup
-  - tap
-  - cmd
   - 7z
+  - 88d
+  - cmd
+  - d88
+  - dup
+  - dx1
+  - hdm
+  - tap
+  - tfd
+  - xdf
+  - zip
 systems:
   - x1

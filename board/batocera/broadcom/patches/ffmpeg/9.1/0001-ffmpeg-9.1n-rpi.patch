@@ -1,3 +1,188 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 20 Nov 2026 08:53:25 +0000
+Subject: [PATCH] Add the Raspberry Pi changes for FFmpeg 9.1
+
+Add the V4L2 request API, sand video formats and the DRM/EGL video
+outputs used for hardware decoding on the Raspberry Pi.
+---
+ configure                            |   47 +
+ fftools/ffmpeg.h                     |    2 
+ fftools/ffmpeg_dec.c                 |    9 
+ fftools/ffmpeg_filter.c              |    7 
+ fftools/ffmpeg_hw.c                  |    2 
+ fftools/ffmpeg_opt.c                 |    8 
+ libavcodec/Makefile                  |    7 
+ libavcodec/allcodecs.c               |    1 
+ libavcodec/hevc-ctrls-v1.h           |  229 ++++
+ libavcodec/hevc-ctrls-v2.h           |  257 ++++
+ libavcodec/hevc-ctrls-v3.h           |  255 ++++
+ libavcodec/hevc-ctrls-v4.h           |  524 ++++++++
+ libavcodec/hevc/hevcdec.c            |   70 +
+ libavcodec/hevc/parser.c             |   13 
+ libavcodec/hevc/refs.c               |   32 -
+ libavcodec/hwaccel_internal.h        |   11 
+ libavcodec/hwaccels.h                |    1 
+ libavcodec/hwconfig.h                |    2 
+ libavcodec/mmaldec.c                 |    4 
+ libavcodec/raw_pix_fmt_tags.h        |    6 
+ libavcodec/rawenc.c                  |  116 ++
+ libavcodec/v4l2_buffers.c            |  949 ++++++++++++---
+ libavcodec/v4l2_buffers.h            |   47 +
+ libavcodec/v4l2_context.c            | 1146 ++++++++++++++-----
+ libavcodec/v4l2_context.h            |   87 +
+ libavcodec/v4l2_fmt.c                |   12 
+ libavcodec/v4l2_m2m.c                |   80 +
+ libavcodec/v4l2_m2m.h                |   86 +
+ libavcodec/v4l2_m2m_dec.c            | 1340 ++++++++++++++++++++--
+ libavcodec/v4l2_m2m_enc.c            |  371 ++++++
+ libavcodec/v4l2_req_decode_q.c       |  108 ++
+ libavcodec/v4l2_req_decode_q.h       |   51 +
+ libavcodec/v4l2_req_devscan.c        |  474 ++++++++
+ libavcodec/v4l2_req_devscan.h        |   47 +
+ libavcodec/v4l2_req_dmabufs.c        |  525 ++++++++
+ libavcodec/v4l2_req_dmabufs.h        |   71 +
+ libavcodec/v4l2_req_hevc_v1.c        |   27 
+ libavcodec/v4l2_req_hevc_v2.c        |   27 
+ libavcodec/v4l2_req_hevc_v3.c        |   27 
+ libavcodec/v4l2_req_hevc_v4.c        |   27 
+ libavcodec/v4l2_req_hevc_vx.c        | 1522 +++++++++++++++++++++++++
+ libavcodec/v4l2_req_media.c          | 1863 ++++++++++++++++++++++++++++++
+ libavcodec/v4l2_req_media.h          |  186 +++
+ libavcodec/v4l2_req_pollqueue.c      |  385 ++++++
+ libavcodec/v4l2_req_pollqueue.h      |   42 +
+ libavcodec/v4l2_req_utils.h          |   51 +
+ libavcodec/v4l2_request_hevc.c       |  456 +++++++
+ libavcodec/v4l2_request_hevc.h       |  167 +++
+ libavcodec/weak_link.c               |  127 ++
+ libavcodec/weak_link.h               |   46 +
+ libavdevice/Makefile                 |    2 
+ libavdevice/alldevices.c             |    2 
+ libavdevice/drm_vout.c               |  684 +++++++++++
+ libavdevice/egl_vout.c               |  784 +++++++++++++
+ libavfilter/Makefile                 |    2 
+ libavfilter/allfilters.c             |    3 
+ libavfilter/buffersink.c             |   31 -
+ libavfilter/buffersink.h             |    3 
+ libavfilter/buffersrc.c              |    2 
+ libavfilter/vf_bwdif.c               |   16 
+ libavfilter/vf_deinterlace_v4l2m2m.c | 2102 ++++++++++++++++++++++++++++++++++
+ libavfilter/vf_unsand.c              |  227 ++++
+ libavformat/Makefile                 |    1 
+ libavformat/allformats.c             |    1 
+ libavformat/conformenc.c             |  491 ++++++++
+ libavformat/matroskaenc.c            |   33 -
+ libavformat/movenc.c                 |    1 
+ libavformat/rtpenc.c                 |   18 
+ libavutil/Makefile                   |    3 
+ libavutil/aarch64/Makefile           |    2 
+ libavutil/aarch64/rpi_sand_neon.S    |  672 +++++++++++
+ libavutil/aarch64/rpi_sand_neon.h    |   61 +
+ libavutil/arm/Makefile               |    1 
+ libavutil/arm/rpi_sand_neon.S        |  925 +++++++++++++++
+ libavutil/arm/rpi_sand_neon.h        |  110 ++
+ libavutil/frame.c                    |   11 
+ libavutil/frame.h                    |   10 
+ libavutil/hwcontext_drm.c            |  217 +++-
+ libavutil/hwcontext_drm.h            |   12 
+ libavutil/hwcontext_vulkan.c         |    8 
+ libavutil/pixdesc.c                  |   44 +
+ libavutil/pixfmt.h                   |    9 
+ libavutil/rpi_sand_fn_pw.c           |  227 ++++
+ libavutil/rpi_sand_fns.c             |  449 +++++++
+ libavutil/rpi_sand_fns.h             |  157 +++
+ libswscale/aarch64/rgb2rgb.c         |    8 
+ libswscale/aarch64/rgb2rgb_neon.S    |  356 ++++++
+ libswscale/rgb2rgb.c                 |   25 
+ libswscale/rgb2rgb.h                 |   23 
+ libswscale/rgb2rgb_template.c        |  245 ++++
+ libswscale/swscale_unscaled.c        |  116 ++
+ pi-util/BUILD.txt                    |   67 +
+ pi-util/NOTES.txt                    |   69 +
+ pi-util/TESTMESA.txt                 |   82 +
+ pi-util/clean_usr_libs.sh            |   42 +
+ pi-util/conf_arm64_native.sh         |   45 +
+ pi-util/conf_h265.2016.csv           |  195 +++
+ pi-util/conf_h265.2016_HEVC_v1.csv   |  147 ++
+ pi-util/conf_h265.csv                |  144 ++
+ pi-util/conf_native.sh               |  135 ++
+ pi-util/ffconf.py                    |  359 ++++++
+ pi-util/ffperf.py                    |  140 ++
+ pi-util/genpatch.sh                  |   35 +
+ pi-util/make_array.py                |   23 
+ pi-util/mkinst.sh                    |    5 
+ pi-util/patkodi.sh                   |    9 
+ pi-util/perfcmp.py                   |  101 ++
+ pi-util/qem.sh                       |    9 
+ pi-util/testfilt.py                  |  130 ++
+ pi-util/v3dusage.py                  |  128 ++
+ tests/checkasm/Makefile              |    1 
+ tests/checkasm/checkasm.c            |    3 
+ tests/checkasm/checkasm.h            |    1 
+ tests/checkasm/rpi_sand.c            |  122 ++
+ tests/fate/checkasm.mak              |    1 
+ tests/fate/filter-video.mak          |    6 
+ tests/ref/fate/imgutils              |    6 
+ tests/ref/fate/source                |    6 
+ tests/ref/fate/sws-pixdesc-query     |    8 
+ 119 files changed, 21391 insertions(+), 672 deletions(-)
+ create mode 100644 libavcodec/hevc-ctrls-v1.h
+ create mode 100644 libavcodec/hevc-ctrls-v2.h
+ create mode 100644 libavcodec/hevc-ctrls-v3.h
+ create mode 100644 libavcodec/hevc-ctrls-v4.h
+ create mode 100644 libavcodec/v4l2_req_decode_q.c
+ create mode 100644 libavcodec/v4l2_req_decode_q.h
+ create mode 100644 libavcodec/v4l2_req_devscan.c
+ create mode 100644 libavcodec/v4l2_req_devscan.h
+ create mode 100644 libavcodec/v4l2_req_dmabufs.c
+ create mode 100644 libavcodec/v4l2_req_dmabufs.h
+ create mode 100644 libavcodec/v4l2_req_hevc_v1.c
+ create mode 100644 libavcodec/v4l2_req_hevc_v2.c
+ create mode 100644 libavcodec/v4l2_req_hevc_v3.c
+ create mode 100644 libavcodec/v4l2_req_hevc_v4.c
+ create mode 100644 libavcodec/v4l2_req_hevc_vx.c
+ create mode 100644 libavcodec/v4l2_req_media.c
+ create mode 100644 libavcodec/v4l2_req_media.h
+ create mode 100644 libavcodec/v4l2_req_pollqueue.c
+ create mode 100644 libavcodec/v4l2_req_pollqueue.h
+ create mode 100644 libavcodec/v4l2_req_utils.h
+ create mode 100644 libavcodec/v4l2_request_hevc.c
+ create mode 100644 libavcodec/v4l2_request_hevc.h
+ create mode 100644 libavcodec/weak_link.c
+ create mode 100644 libavcodec/weak_link.h
+ create mode 100644 libavdevice/drm_vout.c
+ create mode 100644 libavdevice/egl_vout.c
+ create mode 100644 libavfilter/vf_deinterlace_v4l2m2m.c
+ create mode 100644 libavfilter/vf_unsand.c
+ create mode 100644 libavformat/conformenc.c
+ create mode 100644 libavutil/aarch64/rpi_sand_neon.S
+ create mode 100644 libavutil/aarch64/rpi_sand_neon.h
+ create mode 100644 libavutil/arm/rpi_sand_neon.S
+ create mode 100644 libavutil/arm/rpi_sand_neon.h
+ create mode 100644 libavutil/rpi_sand_fn_pw.c
+ create mode 100644 libavutil/rpi_sand_fns.c
+ create mode 100644 libavutil/rpi_sand_fns.h
+ create mode 100644 pi-util/BUILD.txt
+ create mode 100644 pi-util/NOTES.txt
+ create mode 100644 pi-util/TESTMESA.txt
+ create mode 100755 pi-util/clean_usr_libs.sh
+ create mode 100644 pi-util/conf_arm64_native.sh
+ create mode 100644 pi-util/conf_h265.2016.csv
+ create mode 100644 pi-util/conf_h265.2016_HEVC_v1.csv
+ create mode 100644 pi-util/conf_h265.csv
+ create mode 100755 pi-util/conf_native.sh
+ create mode 100755 pi-util/ffconf.py
+ create mode 100755 pi-util/ffperf.py
+ create mode 100755 pi-util/genpatch.sh
+ create mode 100755 pi-util/make_array.py
+ create mode 100755 pi-util/mkinst.sh
+ create mode 100644 pi-util/patkodi.sh
+ create mode 100755 pi-util/perfcmp.py
+ create mode 100755 pi-util/qem.sh
+ create mode 100755 pi-util/testfilt.py
+ create mode 100755 pi-util/v3dusage.py
+ create mode 100644 tests/checkasm/rpi_sand.c
+
 diff --git a/configure b/configure
 index f5e1fbb71b..7eb96d9751 100755
 --- a/configure

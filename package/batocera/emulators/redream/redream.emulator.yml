@@ -83,9 +83,9 @@ custom_features:
       Composite: composite
 file_extensions:
   - cdi
+  - chd
   - cue
   - gdi
-  - chd
   - m3u
 systems:
   - dreamcast

@@ -9,13 +9,14 @@ HURRICAN_SITE = https://github.com/HurricanGame/Hurrican.git
 HURRICAN_SITE_METHOD = git
 HURRICAN_GIT_SUBMODULES = YES
 HURRICAN_LICENSE = GPL-2.0
-HURRICAN_DEPENDENCIES = libepoxy libopenmpt sdl2 sdl2_image sdl2_mixer
+HURRICAN_DEPENDENCIES = libepoxy sdl2 sdl2_image sdl2_mixer
 HURRICAN_EMULATOR_INFO = hurrican.emulator.yml
 
 HURRICAN_SUPPORTS_IN_SOURCE_BUILD = NO
 HURRICAN_SUBDIR = Hurrican
 
 HURRICAN_CONF_OPTS += -DRENDERER=GLES2
+HURRICAN_CONF_OPTS += -DUSE_PRECOMPILED_HEADERS=OFF
 
 define HURRICAN_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/hurrican/
@@ -26,8 +27,6 @@ define HURRICAN_INSTALL_TARGET_CMDS
 	# install media
 	$(INSTALL) -d $(TARGET_DIR)/usr/share/emulationstation/ports/hurrican
 	cp -a  $(HURRICAN_PKGDIR)/media/* $(TARGET_DIR)/usr/share/emulationstation/ports/hurrican/
-	# evmap config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(HURRICAN_PKGDIR)/hurrican.keys
 endef
 
 $(eval $(cmake-package))

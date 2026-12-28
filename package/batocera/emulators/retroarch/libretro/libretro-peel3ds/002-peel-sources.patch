@@ -1,0 +1,675 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: the source files its build copies into the core
+
+From
+  https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/lcd/peel_lcd.h
+  https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/state/peel_state_core.inc
+  https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/state/peel_state_stream.h
+  https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/r29/shared-font.h
+  https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/play-card/peel_dynamic.h
+GPL-3.0-or-later, as the core.
+---
+ src/citra_libretro/peel_state_core.inc |   42 +++++++
+ src/citra_libretro/peel_state_stream.h |  204 ++++++++++++++++++++++++++++++++
+ src/core/hle/service/apt/shared-font.h |  122 +++++++++++++++++++
+ src/video_core/peel_dynamic.h          |  166 ++++++++++++++++++++++++++
+ src/video_core/peel_lcd.h              |   86 +++++++++++++
+ 5 files changed, 620 insertions(+)
+ create mode 100644 src/citra_libretro/peel_state_core.inc
+ create mode 100644 src/citra_libretro/peel_state_stream.h
+ create mode 100644 src/core/hle/service/apt/shared-font.h
+ create mode 100644 src/video_core/peel_dynamic.h
+ create mode 100644 src/video_core/peel_lcd.h
+
+diff --git a/src/citra_libretro/peel_state_core.inc b/src/citra_libretro/peel_state_core.inc
+new file mode 100644
+index 0000000..694de6f
+--- /dev/null
++++ b/src/citra_libretro/peel_state_core.inc
+@@ -0,0 +1,42 @@
++// Included at the end of r24u's citra_libretro.cpp. Only called between retro_run calls.
++#include "common/archives.h"
++#include "peel_state_stream.h"
++#include "video_core/rasterizer_cache/node_pool.h"
++#ifdef __GLIBC__
++#include <malloc.h>
++#endif
++
++extern "C" int peel_state_v1(const char* dir, const char* rom, int load) noexcept {
++    auto& system = Core::System::GetInstance();
++    if (!dir || !rom || !system.IsPoweredOn() || !system.KernelRunning() ||
++        !emu_instance || !emu_instance->game_loaded) return PeelState::Busy;
++    // Peel: like retro_unserialize, no state loads while connecting to or in a link room
++    // (the two games' link state would no longer match). Saving is still allowed.
++    if (load && PeelNetConnected()) return PeelState::Busy;
++    // Peel: the app's own state path, timed by the stall log like retro_serialize_size
++    const Common::PeelStall::Entry stall_entry{load ? "state-load" : "state-save"};
++    try {
++        if (!system.GetAppLoader().SupportsSaveStates()) return PeelState::Unsupported;
++        if (!DrainAsyncOperations(system)) return PeelState::Busy;
++        return PeelState::transfer(dir, rom, load != 0,
++            [&](std::ostream& out) {
++                oarchive archive(out);
++                archive & system;
++            },
++            [&](std::istream& in) {
++                iarchive archive(in);
++                archive & system;
++                emu_instance->emu_window->UpdateLayout();
++                emu_instance->first_run_loop = true;
++                VideoCore::NodePoolLists::Drain();
++#ifdef __GLIBC__
++                malloc_trim(0); // what the session before it used
++#endif
++            });
++    } catch (const std::exception& e) {
++        LOG_ERROR(Frontend, "Peel state failed: {}", e.what());
++        return load ? PeelState::Invalid : PeelState::WriteFailed;
++    } catch (...) {
++        return load ? PeelState::Invalid : PeelState::WriteFailed;
++    }
++}
+diff --git a/src/citra_libretro/peel_state_stream.h b/src/citra_libretro/peel_state_stream.h
+new file mode 100644
+index 0000000..0b5c58d
+--- /dev/null
++++ b/src/citra_libretro/peel_state_stream.h
+@@ -0,0 +1,204 @@
++// Peel 3DS experimental r24u state format. Local, trusted states only.
++// 128 KiB independent Zstd frames. The bulk of FCRAM never enters a string/vector.
++#pragma once
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <cstdio>
++#include <cstring>
++#include <fcntl.h>
++#include <istream>
++#include <memory>
++#include <ostream>
++#include <streambuf>
++#include <string>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <xxhash.h>
++#include <zstd.h>
++
++namespace PeelState {
++enum Result { Ok, Missing, Invalid, Busy, WriteFailed, RestoreFailed, Unsupported };
++constexpr size_t Block = 128 * 1024;
++constexpr uint64_t Limit = 512ULL * 1024 * 1024;
++constexpr uint64_t Version = 0x50534C5200240001ULL; // bump for incompatible core changes
++struct Header {
++    uint64_t version, game, length, digest;
++};
++static_assert(sizeof(Header) == 32);
++
++struct File {
++    int fd = -1;
++    explicit File(int f) : fd(f) {}
++    File(const File&) = delete;
++    ~File() { if (fd >= 0) close(fd); }
++    bool read_all(void* data, size_t size) {
++        char* p = static_cast<char*>(data);
++        while (size) {
++            ssize_t n = read(fd, p, size);
++            if (n < 0 && errno == EINTR) continue;
++            if (n <= 0) return false;
++            size -= n;
++            p += n;
++        }
++        return true;
++    }
++    bool write_all(const void* data, size_t size) {
++        auto p = static_cast<const char*>(data);
++        while (size) {
++            ssize_t n = write(fd, p, size);
++            if (n < 0 && errno == EINTR) continue;
++            if (n <= 0) return false;
++            size -= n;
++            p += n;
++        }
++        return true;
++    }
++};
++
++// Keep homebrew with identical title IDs separate. Also detect replacement of a
++// ROM at the same path without hashing gigabytes on each pause.
++inline bool identify(const char* path, uint64_t& id) {
++    File rom(open(path, O_RDONLY | O_CLOEXEC));
++    struct stat st{};
++    if (rom.fd < 0 || fstat(rom.fd, &st) || !S_ISREG(st.st_mode) || st.st_size <= 0) return false;
++    id = XXH64(path, strlen(path), st.st_size);
++    std::array<char, 16384> sample;
++    const auto size = std::min<size_t>(st.st_size, sample.size());
++    for (off_t pos : {off_t(0), (st.st_size - off_t(size)) / 2, st.st_size - off_t(size)}) {
++        if (lseek(rom.fd, pos, SEEK_SET) < 0 || !rom.read_all(sample.data(), size)) return false;
++        id = XXH64(sample.data(), size, id);
++    }
++    return true;
++}
++
++struct Blocks {
++    std::array<char, Block> plain;
++    std::array<char, ZSTD_COMPRESSBOUND(Block)> packed;
++};
++
++class Writer final : public std::streambuf {
++    File& file;
++    std::unique_ptr<Blocks> blocks{new Blocks};
++    std::unique_ptr<ZSTD_CCtx, decltype(&ZSTD_freeCCtx)> ctx{ZSTD_createCCtx(), ZSTD_freeCCtx};
++    Header h;
++    bool failed = false;
++    void put_block() {
++        const size_t count = pptr() - pbase();
++        setp(blocks->plain.data(), blocks->plain.data() + Block);
++        if (!count || failed) return;
++        if (count > Limit - h.length) { failed = true; return; }
++        const size_t n = ZSTD_compressCCtx(ctx.get(), blocks->packed.data(), blocks->packed.size(),
++                                          blocks->plain.data(), count, 1);
++        if (ZSTD_isError(n)) { failed = true; return; }
++        const uint32_t stored = n;
++        failed = !file.write_all(&stored, sizeof stored) || !file.write_all(blocks->packed.data(), n);
++        h.digest = XXH64(blocks->plain.data(), count, h.digest);
++        h.length += count;
++    }
++    int_type overflow(int_type c) override {
++        put_block();
++        // Finish the core's save traversal even on ENOSPC, so it exits SAVING normally.
++        if (!traits_type::eq_int_type(c, traits_type::eof())) sputc(traits_type::to_char_type(c));
++        return traits_type::not_eof(c);
++    }
++public:
++    Writer(File& f, uint64_t id) : file(f), h{Version, id, 0, id ^ Version} {
++        setp(blocks->plain.data(), blocks->plain.data() + Block);
++    }
++    bool begin() { return ctx && file.write_all(&h, sizeof h); }
++    bool finish() {
++        put_block();
++        return !failed && h.length && lseek(file.fd, 0, SEEK_SET) == 0 && file.write_all(&h, sizeof h);
++    }
++};
++
++class Reader final : public std::streambuf {
++    File& file;
++    std::unique_ptr<Blocks> blocks{new Blocks};
++    std::unique_ptr<ZSTD_DCtx, decltype(&ZSTD_freeDCtx)> ctx{ZSTD_createDCtx(), ZSTD_freeDCtx};
++    Header h{};
++    uint64_t remaining = 0, digest = 0;
++    int_type underflow() override {
++        if (!remaining) return traits_type::eof();
++        uint32_t size;
++        if (!file.read_all(&size, sizeof size) || size == 0 || size > blocks->packed.size() ||
++            !file.read_all(blocks->packed.data(), size)) return traits_type::eof();
++        const size_t wanted = std::min<uint64_t>(remaining, Block);
++        char* data = blocks->plain.data();
++        if (ZSTD_decompressDCtx(ctx.get(), data, wanted, blocks->packed.data(), size) != wanted)
++            return traits_type::eof();
++        remaining -= wanted;
++        digest = XXH64(data, wanted, digest);
++        setg(data, data, data + wanted);
++        return traits_type::to_int_type(*data);
++    }
++public:
++    explicit Reader(File& f) : file(f) {}
++    bool complete() const { return !remaining && gptr() == egptr() && h.digest == digest; }
++    bool restart() {
++        remaining = h.length;
++        digest = h.game ^ Version;
++        setg(nullptr, nullptr, nullptr);
++        return lseek(file.fd, sizeof h, SEEK_SET) == sizeof h;
++    }
++    bool verify(uint64_t id) {
++        if (!ctx || !file.read_all(&h, sizeof h) || h.version != Version || h.game != id ||
++            !h.length || h.length > Limit || !restart()) return false;
++        while (remaining) {
++            if (underflow() == traits_type::eof()) return false;
++            gbump(int(egptr() - gptr()));
++        }
++        char extra;
++        return complete() && read(file.fd, &extra, 1) == 0 && restart();
++    }
++};
++
++struct Pending {
++    std::string path;
++    ~Pending() { if (!path.empty()) unlink(path.c_str()); }
++};
++
++template<class Save, class Load>
++Result transfer(const char* dir, const char* rom, bool load, Save save, Load restore) {
++    uint64_t id;
++    if (!identify(rom, id)) return Unsupported;
++    char basename[48];
++    snprintf(basename, sizeof basename, "/%016llx.ps1", (unsigned long long)id);
++    const std::string path = std::string(dir) + basename;
++    if (load) {
++        File input(open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK));
++        if (input.fd < 0) return errno == ENOENT ? Missing : Invalid;
++        struct stat st{};
++        if (fstat(input.fd, &st) || !S_ISREG(st.st_mode)) return Invalid;
++        Reader reader(input);
++        if (!reader.verify(id)) return Invalid;
++        std::istream stream(&reader);
++        // The archive can destroy the running system before decoding all fields.
++        // Once restoration starts, any error must return to the launcher.
++        try {
++            restore(stream);
++            return stream.good() && reader.complete() ? Ok : RestoreFailed;
++        } catch (...) { return RestoreFailed; }
++    }
++    if (mkdir(dir, 0755) && errno != EEXIST) return WriteFailed;
++    Pending tmp{path + ".tmp.XXXXXX"};
++    File output(mkstemp(tmp.path.data()));
++    if (output.fd < 0) { tmp.path.clear(); return WriteFailed; }
++    {
++        Writer writer(output, id);
++        if (!writer.begin()) return WriteFailed;
++        std::ostream stream(&writer);
++        save(stream);
++        if (!stream.good() || !writer.finish()) return WriteFailed;
++    }
++    if (fsync(output.fd)) return WriteFailed;
++    const int rc = close(output.fd);
++    output.fd = -1;
++    if (rc || rename(tmp.path.c_str(), path.c_str())) return WriteFailed;
++    tmp.path.clear();
++    File parent(open(dir, O_RDONLY | O_DIRECTORY | O_CLOEXEC));
++    if (parent.fd >= 0) fsync(parent.fd);
++    return Ok;
++}
++} // namespace PeelState
+diff --git a/src/core/hle/service/apt/shared-font.h b/src/core/hle/service/apt/shared-font.h
+new file mode 100644
+index 0000000..8acbbcf
+--- /dev/null
++++ b/src/core/hle/service/apt/shared-font.h
+@@ -0,0 +1,122 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Shared by the library and the APT loader. Only the current game's profile
++// can opt in. No file is copied into NAND or switched globally at launch.
++#pragma once
++#include <algorithm>
++#include <cerrno>
++#include <cstdint>
++#include <cstring>
++#include <fcntl.h>
++#include <string>
++#include <string_view>
++#include <sys/stat.h>
++#include <unistd.h>
++
++namespace peel_font {
++constexpr std::string_view legacy = "shared_font.bin";
++constexpr std::string_view folder = "fonts/";
++constexpr size_t prefix = 0x80;
++constexpr size_t limit = 0x332000;
++
++inline bool validName(std::string_view name) {
++    if (name == legacy) return true;
++    if (name.substr(0, folder.size()) != folder) return false;
++    name.remove_prefix(folder.size());
++    if (name.size() <= 4 || name.size() > 255 || name.front() == '.' ||
++        name.substr(name.size()-4) != ".bin") return false;
++    return std::none_of(name.begin(), name.end(), [](unsigned char c) {
++        return c < 32 || c == 127 || c == '/' || c == '\\';
++    });
++}
++
++// Check the same offsets that BCFNT::RelocateSharedFont will visit. A RAM
++// dump can already be relocated, so infer the base from FINF, not a constant.
++inline bool valid(const uint8_t* data, size_t bytes) {
++    if (!data || bytes < prefix + 20 || bytes > limit) return false;
++    auto half = [](const uint8_t* p) -> uint32_t { return p[0] | (p[1] << 8); };
++    auto word = [&](const uint8_t* p) -> uint32_t { return half(p) | (half(p+2) << 16); };
++    const auto* f = data + prefix;
++    const uint32_t region = word(data+4), length = word(data+8);
++    if (word(data) != 2 || region < 1 || region > 4 || length > bytes-prefix || length < 20 ||
++        (std::memcmp(f,"CFNT",4) && std::memcmp(f,"CFNU",4)) ||
++        half(f+4) != 0xfeff || half(f+6) != 20 || word(f+12) != length) return false;
++    const uint32_t count = word(f+16);
++    if (count < 4 || count > (length-20)/8) return false;
++    uint32_t pos = 20, base = 0, next_map = 0, next_width = 0;
++    bool widths = false, maps = false;
++    for (uint32_t i=0; i<count; ++i) {
++        if (length-pos < 8) return false;
++        const auto* s = f + pos;
++        const uint32_t size = word(s+4);
++        if (size < 8 || size > length-pos) return false;
++        if (i == 0) {
++            if (std::memcmp(s,"FINF",4) || size < 32 || word(s+16) < pos+size+8) return false;
++            base = word(s+16) - (pos+size+8);
++            if (base > UINT32_MAX-length) return false;
++            next_width = word(s+20);
++            next_map = word(s+24);
++        } else if (i == 1) {
++            if (std::memcmp(s,"TGLP",4) || size < 32) return false;
++            const uint32_t sheet = word(s+28) - base;
++            const uint32_t sheets = half(s+16), stride = word(s+12);
++            if (!sheets || !stride || sheet < pos+32 || sheet > pos+size ||
++                stride > (pos+size-sheet)/sheets) return false;
++        } else if (!std::memcmp(s,"CWDH",4)) {
++            if (size < 16 || next_width != base+pos+8 || half(s+8) > half(s+10) ||
++                half(s+10)-half(s+8)+1 > (size-16)/3) return false;
++            widths = true;
++            next_width = word(s+12);
++        } else if (!std::memcmp(s,"CMAP",4)) {
++            if (size < 22 || next_map != base+pos+8 || half(s+8) > half(s+10)) return false;
++            const uint32_t method = half(s+12);
++            if (method > 2 || (method == 1 && half(s+10)-half(s+8)+1 > (size-20)/2) ||
++                (method == 2 && half(s+20) > (size-22)/4)) return false;
++            maps = true;
++            next_map = word(s+16);
++        } else {
++            return false;
++        }
++        pos += size;
++    }
++    return widths && maps && !next_map && !next_width && pos == length;
++}
++
++struct Fd {
++    int fd;
++    explicit Fd(int file) : fd(file) {}
++    Fd(const Fd&) = delete;
++    Fd& operator=(const Fd&) = delete;
++    ~Fd() { if (fd >= 0) ::close(fd); }
++};
++
++inline bool load(const std::string& sysdata, const std::string& name,
++                 uint8_t* destination, size_t capacity) {
++    if (!validName(name) || !destination) return false;
++    constexpr int dirs = O_RDONLY | O_CLOEXEC | O_DIRECTORY | O_NOFOLLOW;
++    Fd root(::open(sysdata.c_str(), dirs));
++    if (root.fd < 0) return false;
++    const bool named = name != legacy;
++    Fd fonts(named ? ::openat(root.fd, "fonts", dirs) : -1);
++    Fd file(::openat(named ? fonts.fd : root.fd, name.c_str() + (named ? folder.size() : 0),
++                     O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK));
++    struct stat st{};
++    if (file.fd < 0 || fstat(file.fd,&st) || !S_ISREG(st.st_mode) ||
++        st.st_size < off_t(prefix+20) || uint64_t(st.st_size) > std::min(limit,capacity)) return false;
++    const size_t bytes = size_t(st.st_size);
++    // APT has not published this memory yet. Clear rejected data before fallback.
++    size_t done = 0;
++    while (done < bytes) {
++        const auto n = ::read(file.fd, destination+done, bytes-done);
++        if (n < 0 && errno == EINTR) continue;
++        if (n <= 0) break;
++        done += size_t(n);
++    }
++    uint8_t extra;
++    if (done != bytes || ::read(file.fd,&extra,1) != 0 || !valid(destination,bytes)) {
++        std::memset(destination,0,done);
++        return false;
++    }
++    destination[prefix+3] = 'U';
++    return true;
++}
++} // namespace peel_font
+diff --git a/src/video_core/peel_dynamic.h b/src/video_core/peel_dynamic.h
+new file mode 100644
+index 0000000..8aba006
+--- /dev/null
++++ b/src/video_core/peel_dynamic.h
+@@ -0,0 +1,166 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Used by the active renderer. Only the published summary crosses threads.
++#pragma once
++#include <atomic>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <string_view>
++
++namespace PeelGL {
++// Match the fixed bottom choices. Zero means inherit the internal resolution.
++inline float ConfiguredBottomScale() {
++    const char* env=std::getenv("PEEL_BOTTOM_SCALE");
++    const std::string_view s=env?env:"";
++    if (s=="0.75") return 0.75f;
++    if (s=="1") return 1.f;
++    if (s=="1.25") return 1.25f;
++    if (s=="1.5") return 1.5f;
++    if (s=="2") return 2.f;
++    return 0.f;
++}
++
++// Only Both can lower the top screen. Profiles without an explicit
++// preference retain native resolution, including older dual profiles.
++inline unsigned ConfiguredTopFloor() {
++    const char* env=std::getenv("PEEL_TOP_MIN");
++    const std::string_view s=env?env:"";
++    if (s=="0.75") return 3;
++    if (s=="1.25") return 5;
++    if (s=="1.5") return 6;
++    return 4;
++}
++
++struct ScaleControl {
++    int mode{}; // 0 fixed, 1 lower only, 2 both
++    // Count only adaptive drops. A user ceiling is not a reduction to undo.
++    unsigned ceiling{4}, topFloor{4}, bottomCeiling{4}, level{}, topDrop{}, changes{};
++    bool lowerReduced{}, upperReduced{};
++    unsigned bottomDrop() const { return level-topDrop; }
++    unsigned topSteps() const { return ceiling-topDrop; }
++    unsigned bottomSteps() const { return bottomCeiling-bottomDrop(); }
++    float topScale() const { return topSteps()*0.25f; }
++    float bottomScale() const { return bottomSteps()*0.25f; }
++    uint64_t holdUntil{}, last{}, bottomSeen{};
++    bool blocked{}, failed{}, observed{}, upperWork{}, lowerWork{}, transition{};
++    unsigned samples{}, busy{}, clear{}, settled{}, independent{}, upperSamples{}, upperBusy{};
++    bool freshBottom{}, recoveryWindow{};
++
++    void clearVotes() {
++        samples=busy=clear=settled=independent=upperSamples=upperBusy=0;
++        upperWork=freshBottom=recoveryWindow=false;
++    }
++    void begin(int request,uint64_t now,bool supported,float maximum=1.f) {
++        *this={};
++        if (request==1 || request==2) {
++            if (!supported || !(maximum>=1.f && maximum<=2.f)) { failed=true; return; }
++            ceiling=static_cast<unsigned>(maximum*4);
++            if (ceiling*0.25f!=maximum) { failed=true; return; }
++            const unsigned floor=ConfiguredTopFloor();
++            topFloor=floor<ceiling ? floor : ceiling;
++            const unsigned limit=static_cast<unsigned>(ConfiguredBottomScale()*4);
++            bottomCeiling=limit && limit<ceiling ? limit : ceiling;
++            mode=request;
++            holdUntil=now+4000000;
++        }
++    }
++    unsigned status() const {
++        // Keep legacy flags and change counter. Bits 8..15 carry live quarter steps.
++        const unsigned live=mode ? (topSteps()<<8) | (bottomSteps()<<12) : 0;
++        return live | (mode?1u:0u) | (observed?2u:0u) | (bottomDrop()?4u:0u) | (topDrop?8u:0u) |
++               (failed?16u:0u) | (lowerReduced?64u:0u) | (upperReduced?128u:0u) |
++               ((changes>65535?65535:changes)<<16);
++    }
++    void bottom(uint64_t now) { observed=freshBottom=true; bottomSeen=now; }
++    bool recentBottom(uint64_t now) const {
++        return observed && now>=bottomSeen && now-bottomSeen<250000;
++    }
++    bool step(bool down,uint64_t now) {
++        if (down) {
++            const bool lower=bottomSteps()>3 && independent>=12 && recentBottom(now);
++            // Prefer the bottom on ties. Without a reducible lower target,
++            // require upper 3D draws in at least 16 GPU-bound samples.
++            const bool upper=mode==2 && topSteps()>topFloor &&
++                (lower ? topSteps()>bottomSteps() && upperSamples>=12 : upperBusy>=16);
++            if (upper) {
++                ++topDrop;
++                upperReduced=true;
++            } else if (lower) {
++                lowerReduced=true;
++            } else {
++                clearVotes();
++                return false;
++            }
++            ++level;
++        } else {
++            // Restore the smaller screen first, preferring upper on ties.
++            // An upper-only drop must never be charged to the bottom.
++            if (topDrop && (!bottomDrop() || topSteps()<=bottomSteps())) --topDrop;
++            --level;
++        }
++        clearVotes();
++        ++changes;
++        holdUntil=now+8000000;
++        return true;
++    }
++    // OpenGL can skip submitting a fence if no eligible target needs a vote.
++    bool needsProbe(uint64_t now) {
++        if (blocked) {
++            blocked=false;
++            if (holdUntil<now+1500000) holdUntil=now+1500000;
++        }
++        if (mode && !failed && now>=holdUntil &&
++            (level || (bottomSteps()>3 && recentBottom(now)) || (mode==2 && topSteps()>topFloor && upperWork)))
++            return true;
++        clearVotes();
++        last=0; // a deliberate pause is not a late frame
++        return false;
++    }
++    // A late CPU frame by itself never votes to reduce resolution. Only a submitted
++    // GPU fence still outstanding beyond one display budget counts as pressure.
++    bool sample(uint64_t now,uint64_t age,bool pending) {
++        return vote(now, pending && age>=16000, !pending && age<=19000, age>60000,
++                    !pending && age<=37000);
++    }
++    bool vote(uint64_t now,bool pressure,bool headroom,bool stale,bool completed=false) {
++        if (!mode) return false;
++        bool gap=last && (now<=last || now-last>500000);
++        last=now;
++        if (gap || blocked || stale) {
++            blocked=false;
++            clearVotes();
++            if (holdUntil<now+1500000) holdUntil=now+1500000;
++            return false;
++        }
++        if (now<holdUntil) { clearVotes(); return false; }
++        if (freshBottom && recentBottom(now)) ++independent;
++        freshBottom=false;
++        if (upperWork) {
++            ++upperSamples;
++            if (pressure) ++upperBusy;
++        }
++        upperWork=false;
++        if (pressure) ++busy;
++        else if (headroom) ++clear;
++        if (completed) ++settled;
++        if (++samples<24) return false;
++        if (busy>=16) return step(true,now);
++        // Recover one step after two clean 30 Hz fence windows.
++        const bool stable=level && settled==24 && !busy;
++        if (level && !busy && (clear>=22 || (stable && recoveryWindow)))
++            return step(false,now);
++        clearVotes();
++        recoveryWindow=stable;
++        return false;
++    }
++};
++inline ScaleControl dynamicScale;
++inline std::atomic<unsigned> scaleReport{};
++inline int RequestedScaleMode() {
++    static const int mode=[] {
++        const char* s=std::getenv("PEEL_DYNAMIC_SCALE");
++        return s && (*s=='1' || *s=='2') && !s[1] ? *s-'0' : 0;
++    }();
++    return mode;
++}
++} // namespace PeelGL
+diff --git a/src/video_core/peel_lcd.h b/src/video_core/peel_lcd.h
+new file mode 100644
+index 0000000..759dff5
+--- /dev/null
++++ b/src/video_core/peel_lcd.h
+@@ -0,0 +1,86 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++#pragma once
++
++#include <cstdlib>
++#include <string>
++#include <string_view>
++
++namespace VideoCore::LCD {
++
++enum class Backend { OpenGL, Vulkan };
++
++inline std::string_view Option(const char* name) {
++    const char* value = std::getenv(name);
++    return value ? value : "";
++}
++
++// Wrap the built-in fragment entry point so SGSR's early returns also reach
++// the filter. Only constants from this file enter GLSL. No extra render pass,
++// texture reads, or shader changes when both effects are off.
++inline std::string Present(std::string_view source, Backend backend, std::string_view output) {
++    const auto mode = Option("PEEL_SCREEN_FILTER");
++    const bool pattern = mode == "soft" || mode == "classic" || mode == "rgb";
++    const bool correct = Option("PEEL_COLOR_CORRECTION") == "on";
++    std::string shader{source};
++    if (!pattern && !correct) {
++        return shader;
++    }
++
++    constexpr std::string_view entry = "void main()";
++    const auto pos = shader.find(entry);
++    if (pos == std::string::npos) {
++        return shader;
++    }
++    shader.replace(pos, entry.size(), "void PeelSample()");
++    const auto screen = Option("PEEL_FILTER_SCREEN");
++    const bool single = screen == "top" || screen == "bottom";
++    if (single && backend == Backend::OpenGL) {
++        shader += "\nuniform bool peel_bottom;\n";
++    }
++    shader += "\nvoid main() {\n    PeelSample();\n";
++    if (single) {
++        // Screen 2 is the lower image. IDs 0 and 1 are the two upper eyes.
++        shader += screen == "top" ? "    if (" : "    if (!";
++        shader += backend == Backend::OpenGL ? "peel_bottom" : "(screen_id_l == 2)";
++        shader += ") return;\n";
++    }
++    shader += "    vec3 rgb = ";
++    shader += output;
++    shader += ".rgb;\n";
++    if (correct) {
++        shader += R"(
++    float luma = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
++    rgb = mix(vec3(luma), rgb, 0.90) * vec3(1.0, 0.98, 0.94);
++)";
++    }
++    if (pattern) {
++        // Anchor the mask to presentation pixels, independent of texture
++        // rotation, the game's 3D resolution, and dynamic resolution changes.
++        shader += R"(
++    highp vec2 pixel = floor(gl_FragCoord.xy);
++    vec2 cell = mod(pixel, 2.0);
++)";
++        if (mode == "soft") {
++            shader += "    vec3 mask = vec3(1.02 - 0.10 * cell.y);\n";
++        } else if (mode == "classic") {
++            shader += "    vec3 mask = vec3(1.07 - 0.16 * cell.x - 0.20 * cell.y);\n";
++        } else {
++            shader += R"(
++    float stripe = mod(pixel.x, 3.0);
++    vec3 phosphor = 1.0 - step(0.5, abs(vec3(0.0, 1.0, 2.0) - stripe));
++    vec3 mask = (vec3(0.86) + 0.30 * phosphor) * (1.0 - 0.10 * cell.y);
++)";
++        }
++        const auto strength = Option("PEEL_FILTER_STRENGTH");
++        shader += "    rgb *= mix(vec3(1.0), mask, ";
++        shader += strength == "25" ? "0.25" : strength == "75" ? "0.75" :
++                  strength == "100" ? "1.0" : "0.50";
++        shader += ");\n";
++    }
++    shader += "    ";
++    shader += output;
++    shader += ".rgb = clamp(rgb, 0.0, 1.0);\n}\n";
++    return shader;
++}
++
++} // namespace VideoCore::LCD

@@ -63,17 +63,17 @@ custom_features:
       'Off': 0
       'On': 259
 file_extensions:
-  - tzx
-  - tap
-  - z80
+  - 7z
+  - dck
+  - dsk
   - rzx
+  - scl
   - sna
   - szx
-  - dck
-  - scl
+  - tap
   - trd
-  - dsk
+  - tzx
+  - z80
   - zip
-  - 7z
 systems:
   - zxspectrum

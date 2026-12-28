@@ -12,7 +12,7 @@ def get_temp():
     try:
         with open(TEMP_PATH, "r") as f:
             return int(f.read().strip()) / 1000.0
-    except:
+    except Exception:
         return 50.0
 
 try:

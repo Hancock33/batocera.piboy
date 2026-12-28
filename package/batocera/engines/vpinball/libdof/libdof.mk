@@ -3,10 +3,10 @@
 # libdof
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-LIBDOF_VERSION = e6dc2bdba1b5715870630c0a839092e12e32300f
+# Version: Commits on Dec 26, 2026
+LIBDOF_VERSION = 0001281bca3d217888419d541d47e8045b00d1b7
 LIBDOF_SITE = $(call github,jsm174,libdof,$(LIBDOF_VERSION))
-LIBDOF_LICENSE = BSD-3-Clause
+LIBDOF_LICENSE = GPL-3.0+
 LIBDOF_LICENSE_FILES = LICENSE
 LIBDOF_DEPENDENCIES = cargs hidapi libftdi1 libserialport libusb sockpp
 

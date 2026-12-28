@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 26 Apr 2021 12:35:07 -0400
+Subject: [PATCH] vldp: fix the libmpeg2 include path
+
+Use the location of the system headers.
+---
+ src/vldp/vldp.h          |    2 ++
+ src/vldp/vldp_internal.h |    2 --
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/src/vldp/vldp.h b/src/vldp/vldp.h
 index ab6a727..e6653f0 100644
 --- a/src/vldp/vldp.h

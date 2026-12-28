@@ -40,8 +40,9 @@ def _line_key(line: str, /) -> str:
 
 
 def _update_config_file(file_path: Path, options_to_set: dict[str, str], /) -> None:
+    # dhewm3 writes its config as ISO 8859-1, e.g. accented letters in the player name
     if file_path.is_file():
-        lines = file_path.read_text(encoding='utf-8').splitlines(keepends=True)
+        lines = file_path.read_text(encoding='iso-8859-1').splitlines(keepends=True)
 
         for key, value in options_to_set.items():
             option_line = f'{key} "{value}"\n'
@@ -50,11 +51,11 @@ def _update_config_file(file_path: Path, options_to_set: dict[str, str], /) -> N
             else:
                 lines.append(option_line)
 
-        file_path.write_text(''.join(lines), encoding='utf-8')
+        file_path.write_text(''.join(lines), encoding='iso-8859-1')
     else:
         file_path.write_text(
             ''.join(f'{key} "{value}"\n' for key, value in options_to_set.items()),
-            encoding='utf-8',
+            encoding='iso-8859-1',
         )
 
 

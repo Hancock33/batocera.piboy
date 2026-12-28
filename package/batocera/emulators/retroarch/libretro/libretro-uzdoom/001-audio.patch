@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 15 Nov 2026 12:30:12 +0000
+Subject: [PATCH] cmake: use the standard audio code on Linux
+
+Do not apply the libretro audio settings on this system.
+---
+ CMakeLists.txt                         |    2 +-
+ libraries/ZMusic/source/CMakeLists.txt |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt

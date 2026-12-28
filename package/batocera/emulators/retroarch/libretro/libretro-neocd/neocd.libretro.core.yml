@@ -1,3 +1,5 @@
+features:
+  - cheevos
 shared_features:
   - rewind
   - autosave
@@ -23,8 +25,7 @@ custom_features:
       'Off': false
       'On': true
 file_extensions:
-  - cue
-  - iso
   - chd
+  - cue
 systems:
   - neogeocd

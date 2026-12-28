@@ -12,7 +12,7 @@ LIBRETRO_SUPERBROSWAR_LICENSE = GPL-3.0
 LIBRETRO_SUPERBROSWAR_EMULATOR_INFO = superbroswar.libretro.core.yml
 
 define LIBRETRO_SUPERBROSWAR_BUILD_CMDS
-	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION) -Wno-incompatible-pointer-types|g" $(@D)/Makefile.libretro
+	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/Makefile.libretro
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D)/ -I $(@D)/dependencies -f Makefile.libretro platform="unix"
 endef
 

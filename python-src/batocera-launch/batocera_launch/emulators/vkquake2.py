@@ -79,8 +79,6 @@ def _game_directory(rom: Path) -> str:
 
 @cached_dataclass
 class VKQuake2(Emulator):
-    needs_sdl_game_controller_config = True
-
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
         return {
@@ -117,7 +115,7 @@ class VKQuake2(Emulator):
 
         shutil.copytree(_SOURCE_DIR, _ROM_DIR, dirs_exist_ok=True, copy_function=shutil.copy2)
 
-        args: list[str | Path] = ['/userdata/roms/ports/quake2/quake2', '-datadir', '/userdata/roms/ports/quake2']
+        args: list[str | Path] = ['/userdata/roms/ports/quake2/quake2']
 
         # Force fullscreen at the current video mode (vk_mode -1 = custom size)
         args.extend(
@@ -146,4 +144,4 @@ class VKQuake2(Emulator):
         if directory != 'baseq2':
             args.extend(['+set', 'game', directory])
 
-        return Command(args, env={'SDL_JOYSTICK_HIDAPI': '0'})
+        return Command(args)

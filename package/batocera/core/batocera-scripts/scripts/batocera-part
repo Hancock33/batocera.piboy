@@ -8,7 +8,7 @@
 # 2 : the share partition (user data)
 #
 # from the root device partition the partitions can be determined
-# the root partition is not always /dev/mmcblk0p1, mainly in case you boot from an usb stick or a hard drive
+# the root partition is not always /dev/mmcblk0p1, mainly in case you boot from a usb stick or a hard drive
 
 determine_X_part() {
     grep -E "^[^ ]* ${1} " /proc/mounts | cut -d ' ' -f 1

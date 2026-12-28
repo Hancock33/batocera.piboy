@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 12 Aug 2020 17:08:42 +0000
+Subject: [PATCH] udev: do not treat accelerometers as joysticks
+
+Set SDL_HINT_ACCELEROMETER_AS_JOYSTICK to 0 so motion sensors are not
+listed as controllers.
+---
+ src/core/linux/SDL_udev.c |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/src/core/linux/SDL_udev.c b/src/core/linux/SDL_udev.c
 index 131a18c50..5424d268f 100644
 --- a/src/core/linux/SDL_udev.c

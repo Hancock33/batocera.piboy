@@ -3,20 +3,23 @@
 # vita3k
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-VITA3K_VERSION = 084de54bd7ce42b4fd5ba5af1d7124bbb6416746
+# Version: Commits on Dec 27, 2026
+VITA3K_VERSION = 28e62908b3f19c0b62533480067766b9a8028d97
 VITA3K_SITE = https://github.com/vita3k/vita3k
 VITA3K_SITE_METHOD = git
 VITA3K_GIT_SUBMODULES = YES
 VITA3K_LICENSE = GPL-3.0
-VITA3K_DEPENDENCIES += boost libcurl libogg libvorbis pipewire python-ruamel-yaml qt6base
-VITA3K_DEPENDENCIES += qt6multimedia qt6svg qt6tools sdl3 sdl3_image sdl3_ttf zlib
-VITA3K_DEPENDENCIES += host-clang host-ninja
+VITA3K_DEPENDENCIES += boost libcurl openssl python-ruamel-yaml qt6base qt6multimedia qt6svg qt6tools
+VITA3K_DEPENDENCIES += sdl3 xlib_libX11 zlib
 VITA3K_EMULATOR_INFO = vita3k.emulator.yml
 
 VITA3K_EXTRACT_DEPENDENCIES = host-libcurl
 
 VITA3K_SUPPORTS_IN_SOURCE_BUILD = NO
+
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+VITA3K_DEPENDENCIES += libgl
+endif
 
 ifeq ($(BR2_PACKAGE_WAYLAND),y)
 VITA3K_DEPENDENCIES += wayland

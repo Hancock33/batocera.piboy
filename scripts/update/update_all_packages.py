@@ -30,8 +30,8 @@ By default the updates are applied (use --check to only report) and
 cleanup.sh is written with the commands that remove the old downloads and
 build folders of the updated packages (see --log; nothing is deleted here).
 
-jstest2 and pacman are always excluded (see DEFAULT_EXCLUDE), on top of
-anything passed with --exclude.
+A few packages are always excluded (see DEFAULT_EXCLUDE here and in
+update_other_packages.py), on top of anything passed with --exclude.
 
 Usage:
     update_all_packages.py                          # update everything, write cleanup.sh
@@ -65,7 +65,12 @@ import update_pypi_packages as pypi  # noqa: E402
 SHORT_SHA_RE = re.compile(r"^[0-9a-f]{7,39}$")
 
 # Packages that are always left alone (in addition to --exclude).
-DEFAULT_EXCLUDE = {"jstest2"} | other.DEFAULT_EXCLUDE  # jstest2, pacman
+DEFAULT_EXCLUDE = {
+    "firmware-radxa-rkwifibt",  # later commits no longer have realtek/rtk_hciattach
+    "jstest2",
+    "libretro-peel3ds",  # pinned to the base commit of the Peel-3DS patches
+    "mali-G610",  # later commits no longer have the g6p0 libraries
+} | other.DEFAULT_EXCLUDE
 
 
 def classify(mk):

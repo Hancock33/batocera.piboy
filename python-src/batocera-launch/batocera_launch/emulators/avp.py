@@ -8,7 +8,8 @@ from batocera_common.paths import ROMS
 from batocera_launch import Command, Emulator, HotkeysContext
 
 _DATA: Final = ROMS / 'ports' / 'avp'
-_GLES_LIB: Final = Path('/usr/lib/libGLESv2.so')
+# holds the shaders folder, which the game looks for in its working directory
+_SHARE: Final = Path('/usr/share/avp')
 
 
 @cached_dataclass
@@ -22,8 +23,16 @@ class Avp(Emulator):
             'keys': {'exit': ['KEY_LEFTALT', 'KEY_F4']},
         }
 
+    @property
+    def execution_path(self) -> Path | None:
+        return _SHARE
+
+    @cached_property
+    def in_game_ratio(self) -> float:
+        return 16 / 9
+
     async def configure(self) -> Command:
         return Command(
-            ['avp', '-f', '-p', f'{_DATA}/', '-g', _GLES_LIB],
+            ['avp', '-f', '-p', f'{_DATA}/'],
             env={'SDL_JOYSTICK_HIDAPI': '0'},
         )

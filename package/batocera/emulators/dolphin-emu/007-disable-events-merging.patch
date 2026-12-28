@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 13 Nov 2022 19:24:30 +0000
+Subject: [PATCH] evdev: do not merge event nodes into one device
+
+Keep each node separate so that the configured device names stay valid.
+---
+ .../ControllerInterface/evdev/evdev.cpp            |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp b/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp
 index bd23aeba3b..b7fadf970d 100644
 --- a/Source/Core/InputCommon/ControllerInterface/evdev/evdev.cpp

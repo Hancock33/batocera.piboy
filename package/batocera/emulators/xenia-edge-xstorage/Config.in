@@ -1,0 +1,8 @@
+config BR2_PACKAGE_XENIA_EDGE_XSTORAGE
+	bool "xenia-edge-xstorage"
+
+	help
+	  Index of the files that games kept on Xbox Live, so Xenia Edge
+	  knows where to download them.
+
+	  https://github.com/AdrianCassar/TitleManagedStorageArchiveXbox360

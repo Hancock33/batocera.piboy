@@ -158,9 +158,9 @@ do
     findDeps "${BIN}" "${TMPOUT}/lib32" || exit 1
 done
 
-# dynanically loaded libs
+# dynamically loaded libs
 echo
-echo "dynanically loaded libs..."
+echo "dynamically loaded libs..."
 echo
 cp -prv "${G_TARGETDIR}/usr/lib/libjpeg.so"* "${TMPOUT}/lib32/" || exit 1
 cp -prv "${G_TARGETDIR}/usr/lib/libncurses.so"* "${TMPOUT}/lib32/" || exit 1

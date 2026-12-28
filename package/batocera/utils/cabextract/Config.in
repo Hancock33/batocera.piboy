@@ -4,3 +4,5 @@ config BR2_PACKAGE_CABEXTRACT
 
 	help
 	  cab extractor
+
+	  https://github.com/kyz/libmspack

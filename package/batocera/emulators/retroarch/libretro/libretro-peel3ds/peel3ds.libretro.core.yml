@@ -48,12 +48,12 @@ custom_features:
     prompt: TEXTURE FILTER
     description: Apply texture filtering to enhance visual quality. Some filters may significantly impact performance.
     choices:
-      None:              none
-      Anime4K Ultrafast: Anime4K Ultrafast
-      Bicubic:           Bicubic
-      ScaleForce:        ScaleForce
-      xBRZ:              xBRZ
-      MMPX:              MMPX
+      None:                  none
+      Anime4K (OpenGL only): Anime4K
+      Bicubic:               Bicubic
+      ScaleForce:            ScaleForce
+      xBRZ:                  xBRZ
+      MMPX:                  MMPX
   3ds_screen_upscaling:
     prompt: SCREEN UPSCALING
     description: Upscale the finished picture with SGSR, a sharper alternative to a higher internal resolution.
@@ -129,12 +129,12 @@ custom_features:
       Skip draws:     '3'
 file_extensions:
   - 3ds
-  - cci
-  - cxi
-  - cia
-  - axf
-  - elf
   - app
+  - axf
+  - cci
+  - cia
+  - cxi
+  - elf
   - squashfs
   - zcci
   - zcia

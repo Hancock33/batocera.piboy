@@ -29,7 +29,7 @@ function check_emurun() {
 
 # Emulationstation currently running?
 function check_esrun() {
-    # pidof check only binaries without -x parameter, so ${ES_PID%%\ *} bashism in checks uses only first pid but keeps the others for further progress
+    # pidof checks only binaries without -x parameter, so ${ES_PID%%\ *} bashism in checks uses only first pid but keeps the others for further progress
     echo $(pidof /usr/bin/emulationstation || echo 0)
 }
 
@@ -39,11 +39,11 @@ function emu_kill() {
     if [[ $RC_PID -ne 0 ]]; then
         # 1. try, regular exit with hotkeygen command, after 5s (default) use 2nd method
         hotkeygen --send exit &
-        # Detect WINE process and let hotkeygen with batocera-wine windows stop do it's pretty good job, reason is that WINE can took longer to finish
+        # Detect WINE process and let hotkeygen with batocera-wine windows stop do its pretty good job, reason is that WINE can take longer to finish
         # timeout reports 0 if process is finished before t/o
         pgrep -f -n wineserver >/dev/null && return 25 || ret=20
         timeout ${waitTimer} tail -q --pid=${RC_PID} -f /dev/null 2>/dev/null && return $ret
-        # 2. try, crawl PIDs recursiv and SIGKILL
+        # 2. try, crawl PIDs recursively and SIGKILL
         getcpid $RC_PID
         for ((z=${#pidarray[*]}-1; z>-1; z--)); do
             kill -9 ${pidarray[z]}; sleep 1

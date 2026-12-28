@@ -96,15 +96,15 @@ custom_features:
 systems:
   - name: jaguar
     file_extensions:
+      - 7z
+      - abs
+      - cof
       - j64
       - jag
-      - cof
-      - abs
       - rom
       - zip
-      - 7z
   - name: jaguarcd
     file_extensions:
-      - cue
-      - cdi
       - bigpimg
+      - cdi
+      - cue

@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Open the code screen with a gamepad
+
+Open the code screen with X or Y. The guide button is the hotkey.
+---
+ systemstub_sdl.cpp |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/systemstub_sdl.cpp b/systemstub_sdl.cpp
+index ad5cd10..5b19532 100644
+--- a/systemstub_sdl.cpp
++++ b/systemstub_sdl.cpp
+@@ -472,7 +472,8 @@ void SystemStub_SDL::processEvents() {
+ 				case SDL_CONTROLLER_BUTTON_BACK:
+ 					_pi.back = pressed;
+ 					break;
+-				case SDL_CONTROLLER_BUTTON_GUIDE:
++				case SDL_CONTROLLER_BUTTON_X:
++				case SDL_CONTROLLER_BUTTON_Y:
+ 					_pi.code = pressed;
+ 					break;
+ 				case SDL_CONTROLLER_BUTTON_START:

@@ -1,0 +1,61 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: scale-probes
+
+Gate OpenGL fences on eligible scale targets and report probe activity.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/scale-probes.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/gl_rasterizer.cpp |   22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/src/video_core/renderer_opengl/gl_rasterizer.cpp b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+index d4851db..dc5d2d0 100644
+--- a/src/video_core/renderer_opengl/gl_rasterizer.cpp
++++ b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+@@ -648,6 +648,7 @@ namespace {
+ struct ScaleProbe {
+     GLsync fence{};
+     uint64_t sent{}, next{};
++    unsigned submitted{}, deferred{};
+     bool started{};
+     void clear() {
+         if (fence) glDeleteSync(fence);
+@@ -676,11 +677,19 @@ struct ScaleProbe {
+             }
+             // One outstanding fence, no blocking query and no readback of pixels.
+             if (!ctl.failed && !fence && now >= next && !ctl.transition) {
+-                fence = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
+-                if (fence) glFlush();
+-                else ctl.failed = true;
+-                sent = now;
+                 next = now + 80000;
++                if (ctl.needsProbe(now)) {
++                    fence = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
++                    if (fence) {
++                        glFlush();
++                        ++submitted;
++                        sent = now;
++                    } else {
++                        ctl.failed = true;
++                    }
++                } else {
++                    ++deferred;
++                }
+             }
+         }
+         if (ctl.failed && ctl.mode) {
+@@ -707,6 +716,11 @@ RasterizerOpenGL::~RasterizerOpenGL() {
+                      static_cast<unsigned long long>(vertex_reserved),
+                      static_cast<unsigned long long>(vertex_committed));
+     }
++    if (probe.started && PeelGL::Metrics()) {
++        std::fprintf(stderr, "peel-probes submitted=%u deferred=%u changes=%u failure=%d\n",
++                     probe.submitted, probe.deferred, PeelGL::dynamicScale.changes,
++                     int(PeelGL::dynamicScale.failed));
++    }
+     probe.clear();
+     probe = {};
+     PeelGL::dynamicScale = {};

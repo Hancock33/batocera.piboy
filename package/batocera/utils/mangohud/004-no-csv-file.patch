@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lbrpdx <lionel.bringuier@gmail.com>
+Date: Fri, 16 Jan 2026 16:43:20 -0800
+Subject: [PATCH] logging: do not write the summary file
+
+Only keep the main log.
+---
+ src/logging.cpp |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/logging.cpp b/src/logging.cpp
+index de82fa4..b78aa40 100644
+--- a/src/logging.cpp
++++ b/src/logging.cpp
+@@ -312,7 +312,8 @@ void Logger::finish_logging() {
+     SPDLOG_INFO("Something went wrong when closing output_file");
+   }
+ 
+-  writeSummary(m_log_files.back(), m_log_array);
++  // Batocera: don't write the summary csv file
++  //writeSummary(m_log_files.back(), m_log_array);
+ 
+   m_log_array.clear();
+ #ifdef __linux__

@@ -1,0 +1,604 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 18:33:58 +0000
+Subject: [PATCH] Add gamepad support
+
+Support all the buttons, and aim and fire with the right stick.
+---
+ src/defs.h  |    8 +
+ src/influ.c |   14 ++-
+ src/input.c |  324 +++++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ src/menu.c  |    9 +-
+ src/misc.c  |   14 +++
+ src/proto.h |    2 
+ src/text.c  |    4 -
+ 7 files changed, 346 insertions(+), 29 deletions(-)
+
+diff --git a/src/defs.h b/src/defs.h
+index 10caf1b..3c1e59f 100644
+--- a/src/defs.h
++++ b/src/defs.h
+@@ -85,6 +85,14 @@ enum  _pointer_states {
+   JOY_BUTTON2,
+   JOY_BUTTON3,
+   JOY_BUTTON4,
++  JOY_LB,
++  JOY_RB,
++  JOY_LT,
++  JOY_RT,
++  JOY_BACK,
++  JOY_START,
++  JOY_LSTICK,
++  JOY_RSTICK,
+ 
+   INPUT_LAST
+ };
+diff --git a/src/influ.c b/src/influ.c
+index 47c8364..3c95685 100644
+--- a/src/influ.c
++++ b/src/influ.c
+@@ -127,6 +127,7 @@ MoveInfluence (void)
+   float planned_step_x;
+   float planned_step_y;
+   static float TransferCounter = 0;
++  bool aiming;
+ 
+   accel *= Frame_Time();
+ 
+@@ -180,6 +181,13 @@ MoveInfluence (void)
+   if (RightPressed())
+     Me.speed.x += accel;
+ 
++  // the right stick of a gamepad fires on its own, unless another command is given
++  aiming = PadIsAiming () && !cmd_is_active(CMD_TAKEOVER) && !cmd_is_active(CMD_ACTIVATE);
++
++  // stop firing, even if the takeover or activate button is held
++  if ( (Me.status == WEAPON) && !FirePressed() && !aiming )
++    Me.status = MOBILE;
++
+ //  We only need this check if we want held fire to cause activate 
+   if (!AnyCmdActive()) // Used to be !SpacePressed, which causes any fire button != SPACE behave differently than space
+      Me.status = MOBILE;
+@@ -196,10 +204,10 @@ MoveInfluence (void)
+    if ( GameConfig.FireHoldTakeover && (FirePressed ()) && (NoDirectionPressed ()) &&(Me.status != WEAPON) && (Me.status != TRANSFERMODE) ) // Proposed FireActivatePressed here...
+    TransferCounter += Frame_Time(); // Or make it an option!
+ 
+-  if ( (FirePressed() ) && (!NoDirectionPressed () ) && (Me.status != TRANSFERMODE) )
++  if ( (aiming || (FirePressed() && !NoDirectionPressed ())) && (Me.status != TRANSFERMODE) )
+     Me.status = WEAPON;
+ 
+-  if (FirePressed() && (!NoDirectionPressed())&&(Me.status==WEAPON)&&(Me.firewait == 0) )
++  if ( (aiming || (FirePressed() && !NoDirectionPressed())) && (Me.status==WEAPON) && (Me.firewait == 0) )
+     FireBullet ();
+ 
+   if ( (Me.status != WEAPON) && (cmd_is_active(CMD_TAKEOVER)) )
+@@ -857,6 +865,8 @@ FireBullet (void)
+       speed.x = 1.0*input_axis.x/max_val;
+       speed.y = 1.0*input_axis.y/max_val;
+     }
++  else
++    PadFireDirection (&speed);	// leaves speed alone if no stick is tilted
+ 
+   speed_norm = sqrt (speed.x * speed.x + speed.y * speed.y);
+   CurBullet->speed.x = (speed.x/speed_norm);
+diff --git a/src/input.c b/src/input.c
+index 0292d66..b9fa2a9 100644
+--- a/src/input.c
++++ b/src/input.c
+@@ -91,19 +91,19 @@ int key_cmds[CMD_LAST][3] =  // array of mappings {key1,key2,key3 -> cmd}
+     {SDLK_ESCAPE, JOY_BUTTON4,    0 },	        // CMD_MENU,
+     {SDLK_ESCAPE, JOY_BUTTON2,   MOUSE_BUTTON2 }// CMD_BACK
+ #else
+-    {SDLK_UP, 	  0, 	0 },    // CMD_UP
+-    {SDLK_DOWN,	  0, 	0 },    // CMD_DOWN
+-    {SDLK_LEFT,   0, 	0 },    // CMD_LEFT
+-    {SDLK_RIGHT,  0, 	0 },    // CMD_RIGHT
+-    {SDLK_SPACE,  0, 	0 },    // CMD_FIRE
+-    {SDLK_LSHIFT, 0, 	0 },    // CMD_ACTIVATE
+-    {SDLK_LCTRL,  0, 	0 },    // CMD_TAKEOVER
++    {SDLK_UP, 	  JOY_UP, 	0 },    // CMD_UP
++    {SDLK_DOWN,	  JOY_DOWN, 	0 },    // CMD_DOWN
++    {SDLK_LEFT,   JOY_LEFT, 	0 },    // CMD_LEFT
++    {SDLK_RIGHT,  JOY_RIGHT, 	0 },    // CMD_RIGHT
++    {SDLK_SPACE,  JOY_BUTTON1, 	JOY_RT },    // CMD_FIRE
++    {SDLK_LSHIFT, JOY_BUTTON3, 	JOY_LB },    // CMD_ACTIVATE
++    {SDLK_LCTRL,  JOY_BUTTON2, 	JOY_LT },    // CMD_TAKEOVER
+     {'q', 	      0, 	0 },    // CMD_QUIT,
+-    {SDLK_PAUSE,  0, 	0 },    // CMD_PAUSE,
++    {SDLK_PAUSE,  JOY_BUTTON4, 	0 },    // CMD_PAUSE,
+     {SDLK_F12,    0, 	0 },    // CMD_SCREENSHOT
+     {'f',         0, 	0 },    // CMD_FULLSCREEN,
+-    {SDLK_RETURN, 0, 	0 },    // CMD_MENU,
+-    {SDLK_ESCAPE, 0, 	0 },    // CMD_BACK
++    {SDLK_RETURN, JOY_START, 	0 },    // CMD_MENU,
++    {SDLK_ESCAPE, JOY_BUTTON2, 	JOY_BACK },    // CMD_BACK
+ #endif
+   };
+ 
+@@ -241,8 +241,8 @@ init_keystr (void)
+   set_key_name(SDLK_RETURN, "Return");
+   set_key_name(SDLK_SPACE, "Space");
+   set_key_name(SDLK_ESCAPE, "Esc");
+-  set_key_name(SDLK_LSHIFT, "X");
+-  set_key_name(SDLK_LCTRL, "A");
++  set_key_name(SDLK_LSHIFT, "LShift");
++  set_key_name(SDLK_LCTRL, "LCtrl");
+ #endif
+ 
+   set_key_name(MOUSE_BUTTON1, "Mouse1");
+@@ -251,14 +251,22 @@ init_keystr (void)
+   set_key_name(MOUSE_WHEELUP, "WheelUp");
+   set_key_name(MOUSE_WHEELDOWN, "WheelDown");
+ 
+-  set_key_name(JOY_UP, "JoyUp");
+-  set_key_name(JOY_DOWN, "JoyDown");
+-  set_key_name(JOY_LEFT, "JoyLeft");
+-  set_key_name(JOY_RIGHT, "JoyRight");
+-  set_key_name(JOY_BUTTON1, "Joy-A");
+-  set_key_name(JOY_BUTTON2, "Joy-B");
+-  set_key_name(JOY_BUTTON3, "Joy-X");
+-  set_key_name(JOY_BUTTON4, "Joy-Y");
++  set_key_name(JOY_UP, "PadUp");
++  set_key_name(JOY_DOWN, "PadDown");
++  set_key_name(JOY_LEFT, "PadLeft");
++  set_key_name(JOY_RIGHT, "PadRight");
++  set_key_name(JOY_BUTTON1, "Pad-A");
++  set_key_name(JOY_BUTTON2, "Pad-B");
++  set_key_name(JOY_BUTTON3, "Pad-X");
++  set_key_name(JOY_BUTTON4, "Pad-Y");
++  set_key_name(JOY_LB, "Pad-LB");
++  set_key_name(JOY_RB, "Pad-RB");
++  set_key_name(JOY_LT, "Pad-LT");
++  set_key_name(JOY_RT, "Pad-RT");
++  set_key_name(JOY_BACK, "PadBack");
++  set_key_name(JOY_START, "PadStart");
++  set_key_name(JOY_LSTICK, "Pad-LS");
++  set_key_name(JOY_RSTICK, "Pad-RS");
+ 
+   return;
+ } // init_keystr()
+@@ -269,10 +277,244 @@ int sgn (int x)
+   return (x ? ((x)/abs(x)) : 0);
+ }
+ 
++//----------------------------------------------------------------------
++// gamepads, named after the Xbox controller: SDL maps every known pad to
++// that layout. All pads control the game, the one used last is active.
++//----------------------------------------------------------------------
++#define PAD_STICK_ON     10000	// stick deflection that counts as tilted
++#define PAD_STICK_OFF     8000	// ... and below which it is centered again
++#define PAD_TRIGGER_ON   12000
++#define PAD_TRIGGER_OFF   8000
++#define PAD_SECTOR      0.3827	// sin(22.5 deg): split the stick into 8 equal directions
++
++static int num_pads = 0;
++static SDL_JoystickID active_pad = 0;
++static int pad_axis[SDL_GAMEPAD_AXIS_COUNT];
++static bool pad_dpad[4];		// up, right, down, left as in JOY_UP...
++static bool pad_dir[4];			// d-pad and left stick combined
++static bool pad_tilted[2];		// left and right stick
++static bool pad_trigger[2];
++
++static void
++pad_set_key (int key, bool down)
++{
++  set_input_state (key, down ? PRESSED : FALSE);
++}
++
++static void
++pad_release_all (void)
++{
++  int key;
++
++  for (key = JOY_UP; key < INPUT_LAST; key++)
++    set_input_state (key, FALSE);
++
++  memset (pad_axis, 0, sizeof(pad_axis));
++  memset (pad_dpad, 0, sizeof(pad_dpad));
++  memset (pad_dir, 0, sizeof(pad_dir));
++  memset (pad_tilted, 0, sizeof(pad_tilted));
++  memset (pad_trigger, 0, sizeof(pad_trigger));
++}
++
++static void
++pad_activate (SDL_JoystickID id)
++{
++  if (id == active_pad)
++    return;
++  pad_release_all ();
++  active_pad = id;
++}
++
++static void
++pad_open (SDL_JoystickID id)
++{
++  SDL_Gamepad *pad;
++
++  if (SDL_GetGamepadFromID (id))
++    return;	// already open
++
++  pad = SDL_OpenGamepad (id);
++  if (!pad)
++    {
++      DebugPrintf (0, "WARNING: could not open gamepad: %s\n", SDL_GetError ());
++      return;
++    }
++  num_pads ++;
++  DebugPrintf (1, "Gamepad: %s\n", SDL_GetGamepadName (pad));
++}
++
++static void
++pad_close (SDL_JoystickID id)
++{
++  SDL_Gamepad *pad = SDL_GetGamepadFromID (id);
++
++  if (!pad)
++    return;
++
++  SDL_CloseGamepad (pad);
++  num_pads --;
++  if (id == active_pad)
++    {
++      pad_release_all ();
++      active_pad = 0;
++    }
++}
++
++static bool
++pad_stick_tilted (float x, float y, bool was_tilted)
++{
++  float limit = was_tilted ? PAD_STICK_OFF : PAD_STICK_ON;
++
++  return joy_sensitivity * sqrtf (x*x + y*y) > limit;
++}
++
++// Only _changes_ of the direction are passed on, so that a direction which was
++// soft-released by the game stays released until the stick is moved elsewhere.
++static void
++pad_update_directions (void)
++{
++  float x = pad_axis[SDL_GAMEPAD_AXIS_LEFTX];
++  float y = pad_axis[SDL_GAMEPAD_AXIS_LEFTY];
++  float min_tilt = PAD_SECTOR * sqrtf (x*x + y*y);
++  bool dir[4];
++  int i;
++
++  pad_tilted[0] = pad_stick_tilted (x, y, pad_tilted[0]);
++
++  dir[0] = pad_dpad[0] || (pad_tilted[0] && y < -min_tilt);
++  dir[1] = pad_dpad[1] || (pad_tilted[0] && x >  min_tilt);
++  dir[2] = pad_dpad[2] || (pad_tilted[0] && y >  min_tilt);
++  dir[3] = pad_dpad[3] || (pad_tilted[0] && x < -min_tilt);
++
++  for (i = 0; i < 4; i++)
++    if (dir[i] != pad_dir[i])
++      {
++	pad_dir[i] = dir[i];
++	pad_set_key (JOY_UP + i, dir[i]);
++      }
++}
++
++static void
++pad_handle_axis (const SDL_GamepadAxisEvent *event)
++{
++  bool trigger = (event->axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER
++		  || event->axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER);
++
++  if (event->axis >= SDL_GAMEPAD_AXIS_COUNT)
++    return;
++
++  // noise from a pad lying around must not disturb the one in use
++  if (event->which != active_pad)
++    {
++      if (abs (event->value) < (trigger ? PAD_TRIGGER_ON : PAD_STICK_ON))
++	return;
++      pad_activate (event->which);
++    }
++
++  pad_axis[event->axis] = event->value;
++
++  if (trigger)
++    {
++      int i = (event->axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER);
++      bool down = event->value > (pad_trigger[i] ? PAD_TRIGGER_OFF : PAD_TRIGGER_ON);
++
++      if (down != pad_trigger[i])
++	{
++	  pad_trigger[i] = down;
++	  pad_set_key (i ? JOY_RT : JOY_LT, down);
++	}
++    }
++  else if (event->axis == SDL_GAMEPAD_AXIS_LEFTX || event->axis == SDL_GAMEPAD_AXIS_LEFTY)
++    pad_update_directions ();
++  else
++    pad_tilted[1] = pad_stick_tilted (pad_axis[SDL_GAMEPAD_AXIS_RIGHTX],
++				      pad_axis[SDL_GAMEPAD_AXIS_RIGHTY], pad_tilted[1]);
++}
++
++static void
++pad_handle_button (const SDL_GamepadButtonEvent *event)
++{
++  int key = 0;
++
++  if (event->which != active_pad)
++    {
++      if (!event->down)
++	return;
++      pad_activate (event->which);
++    }
++
++  switch (event->button)
++    {
++    case SDL_GAMEPAD_BUTTON_DPAD_UP:    pad_dpad[0] = event->down; break;
++    case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: pad_dpad[1] = event->down; break;
++    case SDL_GAMEPAD_BUTTON_DPAD_DOWN:  pad_dpad[2] = event->down; break;
++    case SDL_GAMEPAD_BUTTON_DPAD_LEFT:  pad_dpad[3] = event->down; break;
++
++    case SDL_GAMEPAD_BUTTON_SOUTH:          key = JOY_BUTTON1; break;
++    case SDL_GAMEPAD_BUTTON_EAST:           key = JOY_BUTTON2; break;
++    case SDL_GAMEPAD_BUTTON_WEST:           key = JOY_BUTTON3; break;
++    case SDL_GAMEPAD_BUTTON_NORTH:          key = JOY_BUTTON4; break;
++    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER:  key = JOY_LB; break;
++    case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: key = JOY_RB; break;
++    case SDL_GAMEPAD_BUTTON_BACK:           key = JOY_BACK; break;
++    case SDL_GAMEPAD_BUTTON_START:          key = JOY_START; break;
++    case SDL_GAMEPAD_BUTTON_LEFT_STICK:     key = JOY_LSTICK; break;
++    case SDL_GAMEPAD_BUTTON_RIGHT_STICK:    key = JOY_RSTICK; break;
++    default: return;
++    }
++
++  if (key)
++    pad_set_key (key, event->down);
++  else
++    pad_update_directions ();
++}
++
++// is the right stick used to aim (and fire)?
++bool
++PadIsAiming (void)
++{
++  update_input ();
++  return pad_tilted[1];
++}
++
++// Exact direction to fire at: right stick, else left stick.
++// Returns FALSE if neither is tilted.
++bool
++PadFireDirection (finepoint *dir)
++{
++  if (pad_tilted[1])
++    {
++      dir->x = pad_axis[SDL_GAMEPAD_AXIS_RIGHTX];
++      dir->y = pad_axis[SDL_GAMEPAD_AXIS_RIGHTY];
++    }
++  else if (pad_tilted[0])
++    {
++      dir->x = pad_axis[SDL_GAMEPAD_AXIS_LEFTX];
++      dir->y = pad_axis[SDL_GAMEPAD_AXIS_LEFTY];
++    }
++  else
++    return FALSE;
++
++  return TRUE;
++}
++
+ void Init_Joy (void)
+ {
+   int num_joy;
+ 
++  if (SDL_InitSubSystem (SDL_INIT_GAMEPAD))
++    {
++      int i, count = 0;
++      SDL_JoystickID *pads = SDL_GetGamepads (&count);
++
++      for (i = 0; pads && i < count; i++)
++	pad_open (pads[i]);
++      SDL_free (pads);
++    }
++  else
++    DebugPrintf (0, "WARNING: couldn't initialize SDL-Gamepad: %s\n", SDL_GetError ());
++
++  // plain joysticks are only used as long as there is no gamepad
+   if (!SDL_InitSubSystem (SDL_INIT_JOYSTICK))
+     {
+       fprintf(stderr, "Couldn't initialize SDL-Joystick: %s\n", SDL_GetError());
+@@ -283,7 +525,7 @@ void Init_Joy (void)
+ 
+   {
+     SDL_JoystickID *sticks = SDL_GetJoysticks(&num_joy);
+-    joy = (sticks && num_joy > 0) ? SDL_OpenJoystick (sticks[0]) : NULL;
++    joy = (sticks && num_joy > 0 && num_pads == 0) ? SDL_OpenJoystick (sticks[0]) : NULL;
+     SDL_free(sticks);
+   }
+   DebugPrintf (1, " %d Joysticks found!\n", num_joy);
+@@ -370,7 +612,26 @@ handle_input_event (SDL_Event event)
+ #endif
+ 	  break;
+ 
++	case SDL_EVENT_GAMEPAD_ADDED:
++	  pad_open (event.gdevice.which);
++	  break;
++
++	case SDL_EVENT_GAMEPAD_REMOVED:
++	  pad_close (event.gdevice.which);
++	  break;
++
++	case SDL_EVENT_GAMEPAD_AXIS_MOTION:
++	  pad_handle_axis (&event.gaxis);
++	  break;
++
++	case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
++	case SDL_EVENT_GAMEPAD_BUTTON_UP:
++	  pad_handle_button (&event.gbutton);
++	  break;
++
+ 	case SDL_EVENT_JOYSTICK_AXIS_MOTION:
++	  if (num_pads > 0)	// gamepads send joystick events as well
++	    break;
+ 	  axis = event.jaxis.axis;
+ 	  if (axis == 0 || ((joy_num_axes >= 5) && (axis == 3)) ) /* x-axis */
+ 	    {
+@@ -421,6 +682,8 @@ handle_input_event (SDL_Event event)
+ 	  break;
+ 
+ 	case SDL_EVENT_JOYSTICK_BUTTON_DOWN:
++	  if (num_pads > 0)
++	    break;
+ 	  // first button
+ 	  if (event.jbutton.button == 0)
+ 	    set_input_state(JOY_BUTTON1, PRESSED);
+@@ -441,6 +704,8 @@ handle_input_event (SDL_Event event)
+ 	  break;
+ 
+ 	case SDL_EVENT_JOYSTICK_BUTTON_UP:
++	  if (num_pads > 0)
++	    break;
+ 	  // first button
+ 	  if (event.jbutton.button == 0)
+ 	    set_input_state(JOY_BUTTON1, FALSE);
+@@ -546,9 +811,14 @@ getchar_raw (void)
+   SDL_Event event;
+   int Returnkey = 0;
+   Uint8 axis = 0;
++  int key;
+ 
+   //  keyboard_update ();   /* treat all pending keyboard-events */
+ 
++  // the button that brought us here is not the answer
++  for (key = JOY_UP; key < INPUT_LAST; key++)
++    ReleaseKey (key);
++
+   while ( !Returnkey )
+     {
+       if (!SDL_WaitEvent (&event))
+@@ -568,7 +838,17 @@ getchar_raw (void)
+ 	    Returnkey = toupper( (int)event.key.key );
+ 	  break;
+ 
++	case SDL_EVENT_GAMEPAD_AXIS_MOTION:
++	case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
++	  handle_input_event (event);
++	  for (key = JOY_UP; key < INPUT_LAST && !Returnkey; key++)
++	    if (just_pressed (get_input_state (key)))
++	      Returnkey = key;
++	  break;
++
+ 	case SDL_EVENT_JOYSTICK_BUTTON_DOWN:
++	  if (num_pads > 0)
++	    break;
+ 	  if (event.jbutton.button == 0)
+ 	    Returnkey = JOY_BUTTON1;
+ 	  else if (event.jbutton.button == 1)
+@@ -580,6 +860,8 @@ getchar_raw (void)
+ 	  break;
+ 
+         case SDL_EVENT_JOYSTICK_AXIS_MOTION:
++	  if (num_pads > 0)
++	    break;
+ 	  axis = event.jaxis.axis;
+           if (axis == 0 || ((joy_num_axes >= 5) && (axis == 3)) ) /* x-axis */
+ 	    {
+diff --git a/src/menu.c b/src/menu.c
+index de53541..7d24c13 100644
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -658,7 +658,7 @@ const char *handle_QuitGame ( MenuAction_t action )
+ #ifdef GCW0
+   const char *quit_string = "Press A to quit";
+ #else
+-  const char *quit_string = "Hit 'y' or press Fire to quit";
++  const char *quit_string = "Hit 'y' or press Fire (Pad-A) to quit";
+ #endif
+   int text_width = TextWidth ( quit_string );
+   int text_x = User_Rect.x + (User_Rect.w - text_width)/2;
+@@ -755,10 +755,11 @@ getMenuAction ( Uint32 wait_repeat_ticks )
+   MenuAction_t action = ACTION_NONE;
+ 
+   // 'normal' menu action keys get released
+-  if ( KeyIsPressedR ( SDLK_BACKSPACE ) ) {
++  if ( KeyIsPressedR ( SDLK_BACKSPACE ) || KeyIsPressedR ( JOY_BUTTON4 ) ) {
+     action = ACTION_DELETE;
+   }
+-  if ( cmd_is_activeR(CMD_BACK) || KeyIsPressedR(SDLK_ESCAPE) ) {
++  // Start opens the menu, so let it close it too
++  if ( cmd_is_activeR(CMD_BACK) || KeyIsPressedR(SDLK_ESCAPE) || KeyIsPressedR(JOY_START) ) {
+     action = ACTION_BACK;
+   }
+ 
+@@ -1181,7 +1182,7 @@ Display_Key_Config (int selx, int sely)
+ #ifdef GCW0
+   PrintStringFont (ne_screen, Font0_BFont, col1, starty, "(RShldr to clear an entry)");
+ #else
+-  PrintStringFont (ne_screen, Font0_BFont, col1, starty, "(Backspace to clear an entry)");
++  PrintStringFont (ne_screen, Font0_BFont, col1, starty, "(Backspace or Pad-Y to clear)");
+ #endif
+   posy++;
+   PrintStringFont (ne_screen, Font0_BFont, startx, starty + (posy)*lheight, "Command");
+diff --git a/src/misc.c b/src/misc.c
+index c3cdf30..ce04066 100644
+--- a/src/misc.c
++++ b/src/misc.c
+@@ -262,14 +262,28 @@ LoadGameConfig (void)
+   read_variable (data, EMPTY_LEVEL_SPEEDUP,	 "%f", &GameConfig.emptyLevelSpeedup);
+ 
+   // read in keyboard-config
++  int default_cmds[CMD_LAST][3];
++  bool pad_configured = FALSE;
++  int j;
++  memcpy (default_cmds, key_cmds, sizeof(default_cmds));
+   for (i=0; i < CMD_LAST; i++)
+     {
+       int status = read_variable (data, cmd_strings[i], "%s", &lbuf);
+       if ( status == OK ) {
+         sscanf (lbuf, "%d_%d_%d", &(key_cmds[i][0]), &(key_cmds[i][1]), &(key_cmds[i][2]) );
+       }
++      for (j=0; j < 3; j++)
++        if (key_cmds[i][j] >= JOY_UP && key_cmds[i][j] < INPUT_LAST)
++          pad_configured = TRUE;
+     }
+ 
++  // config-file from before gamepads were supported: add the default pad mapping
++  if (!pad_configured)
++    for (i=0; i < CMD_LAST; i++)
++      for (j=1; j < 3; j++)
++        if (key_cmds[i][j] == 0)
++          key_cmds[i][j] = default_cmds[i][j];
++
+   MyFree (data);
+ 
+   return (OK);
+diff --git a/src/proto.h b/src/proto.h
+index 4afc868..1b2b313 100644
+--- a/src/proto.h
++++ b/src/proto.h
+@@ -230,6 +230,8 @@ EXTERN bool any_key_is_pressedR (void);
+ EXTERN void wait_for_all_keys_released (void);
+ EXTERN int wait_for_key_pressed(void);
+ EXTERN int JoyAxisMotion ( void );
++EXTERN bool PadIsAiming (void);
++EXTERN bool PadFireDirection (finepoint *dir);
+ 
+ EXTERN bool KeyIsPressed (int key);
+ EXTERN bool KeyIsPressedR (int key);
+diff --git a/src/text.c b/src/text.c
+index 20a869c..f4d060c 100644
+--- a/src/text.c
++++ b/src/text.c
+@@ -514,7 +514,7 @@ GetString (int MaxLen, int echo)
+ 	if ( frame_duration > blink_time ) last_frame_time = SDL_GetTicks();
+ 	} else input[curpos] = emptychar; // Hmm., how to get character widht? If using '.', or any fill character, we'd need to know
+ 
+-      if (KeyIsPressedR(SDLK_RETURN)) // For GCW0, maybe we need a prompt to say [PRESS ENTER WHEN FINISHED], or any other key we may choose...
++      if (KeyIsPressedR(SDLK_RETURN) || KeyIsPressedR(JOY_START)) // For GCW0, maybe we need a prompt to say [PRESS ENTER WHEN FINISHED], or any other key we may choose...
+  	{
+  	  input[curpos] = 0; // The last char is currently shown but, not entered into the string...
+ // 	  input[curpos] = key; // Not sure which one would be expected by most users; the last blinking char is input or not?
+@@ -555,7 +555,7 @@ GetString (int MaxLen, int echo)
+ 	  }
+ 	}
+  	// else if ... other functions to consider: SPACE
+-      else if (KeyIsPressedR(SDLK_BACKSPACE)) // Or any othe key we choose for the GCW0!
++      else if (KeyIsPressedR(SDLK_BACKSPACE) || KeyIsPressedR(JOY_BUTTON2)) // Or any othe key we choose for the GCW0!
+  	{
+  	  input[curpos] = emptychar;
+  	  if ( curpos > 0 ) curpos --;

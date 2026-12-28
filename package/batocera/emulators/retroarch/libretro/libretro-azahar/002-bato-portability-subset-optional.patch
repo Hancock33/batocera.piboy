@@ -1,4 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 11 Dec 2026 00:32:06 +1000
+Subject: [PATCH] vulkan: make the portability subset optional
+
 Vulkan-Headers 1.4.370 dropped VK_KHR_portability_subset; only build its use when the headers have it.
+---
+ src/citra_libretro/libretro_vk.cpp             |    2 ++
+ src/video_core/renderer_vulkan/vk_instance.cpp |   13 ++++++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
 diff --git a/src/citra_libretro/libretro_vk.cpp b/src/citra_libretro/libretro_vk.cpp
 index aedf7ef98..839e4f561 100644
 --- a/src/citra_libretro/libretro_vk.cpp

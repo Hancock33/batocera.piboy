@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# return 0 if the board can be migrated to an other architecture
+# return 0 if the board can be migrated to another architecture
 # it is used by es to propose an option to upgrade
 # it is used by batocera-upgrade to find a compatible board
 

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 3 Jun 2024 19:47:35 +0000
+Subject: [PATCH] crsshair: read the settings from the default configuration
+
+Apply the crosshair options to every game.
+---
+ src/emu/crsshair.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/src/emu/crsshair.cpp b/src/emu/crsshair.cpp
 index 1fa238734b3..89550b52e97 100644
 --- a/src/emu/crsshair.cpp

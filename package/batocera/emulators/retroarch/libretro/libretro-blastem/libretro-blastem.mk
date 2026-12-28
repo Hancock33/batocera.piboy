@@ -3,8 +3,8 @@
 # libretro-blastem
 #
 ################################################################################
-# Version: Commits on Dec 10, 2026
-LIBRETRO_BLASTEM_VERSION = b910633a2564a167939891c1c66b8b8de0c6f22f
+# Version: Commits on Dec 24, 2026
+LIBRETRO_BLASTEM_VERSION = efdf9c9018ad8cba7700cd19b9b706da12aa9f0a
 LIBRETRO_BLASTEM_SITE = $(call github,libretro,blastem,$(LIBRETRO_BLASTEM_VERSION))
 LIBRETRO_BLASTEM_LICENSE = GPL-3.0
 LIBRETRO_BLASTEM_EMULATOR_INFO = blastem.libretro.core.yml

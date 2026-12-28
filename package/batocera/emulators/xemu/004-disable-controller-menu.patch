@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mikhailzrick <90733003+Mikhailzrick@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 01:04:40 -0600
+Subject: [PATCH] main: do not open the menu with the controller
+
+The guide button and Back+Start are used by Batocera and by games.
+---
+ ui/xui/main.cc |   17 -----------------
+ 1 file changed, 17 deletions(-)
+
 diff --git a/ui/xui/main.cc b/ui/xui/main.cc
 --- a/ui/xui/main.cc
 +++ b/ui/xui/main.cc

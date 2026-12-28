@@ -7,8 +7,8 @@ from batocera_launch import Command, Emulator, HotkeysContext
 
 from .eduke32 import check_launch_file, resolve_launch_args
 
-# Options whose value is a file or folder.
-_PATH_OPTIONS: Final = frozenset({'-g', '-h', '-j'})
+# Options whose value is a file or folder. VoidSW only reads the value when it is joined to the option.
+_PATH_OPTIONS: Final = frozenset({'-g', '-h', '-j', '-mh'})
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -33,7 +33,8 @@ class Voidsw(Emulator):
         # .voidsw files hold VoidSW arguments, e.g. -addon1 for Wanton Destruction. An empty file plays Shadow Warrior.
         check_launch_file(self.rom, '.voidsw')
 
-        return Command(
-            ['voidsw', '-j', self.rom.parent, *resolve_launch_args(self.rom, _PATH_OPTIONS)],
-            env={'SDL_JOYSTICK_HIDAPI': '0'},
-        )
+        args: list[str | Path] = ['voidsw', f'-j{self.rom.parent}']
+        file_args = iter(resolve_launch_args(self.rom, _PATH_OPTIONS))
+        args.extend(f'{arg}{next(file_args, "")}' if str(arg).lower() in _PATH_OPTIONS else arg for arg in file_args)
+
+        return Command(args, env={'SDL_JOYSTICK_HIDAPI': '0'})

@@ -3,8 +3,8 @@
 # rgbds
 #
 ################################################################################
-# Version: Commits on Sept 22, 2026
-RGBDS_VERSION = v1.0.4
+# Version: Commits on Dec 25, 2026
+RGBDS_VERSION = v1.0.5
 RGBDS_SITE = $(call github,gbdev,rgbds,$(RGBDS_VERSION))
 RGBDS_LICENSE = MIT
 

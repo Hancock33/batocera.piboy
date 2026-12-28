@@ -1,8 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 14 Sep 2026 18:58:42 +1000
+Subject: [PATCH] cmake: do not look for D-Bus when cross-compiling
+
+This would find the library of the build machine.
+---
+ libraries/ZWidget/CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/libraries/ZWidget/CMakeLists.txt b/libraries/ZWidget/CMakeLists.txt
 --- a/libraries/ZWidget/CMakeLists.txt
 +++ b/libraries/ZWidget/CMakeLists.txt
 @@ -1,7 +1,7 @@
- cmake_minimum_required(VERSION 3.11)
+ cmake_minimum_required(VERSION 3.16)
  project(zwidget)
  
 -if (UNIX AND NOT APPLE)

@@ -58,7 +58,7 @@ class Gambatte(RACore):
                     palette = 'Special 1'
                 case (
                     'GBC - Game Specific'
-                ):  # Game specific --> Select automatically a game-specific Game Boy Color palette
+                ):  # Game specific --> Automatically select a game-specific Game Boy Color palette
                     colorization = 'GBC'
                     palette = 'Special 1'
                 case 'custom':  # Custom Palettes --> Use the custom palettes in the bios/palettes folder

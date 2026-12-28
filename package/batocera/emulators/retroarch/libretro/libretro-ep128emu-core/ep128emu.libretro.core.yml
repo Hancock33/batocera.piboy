@@ -1,6 +1,5 @@
 features:
   - netplay
-  - cheevos
 shared_features:
   - rewind
   - autosave
@@ -116,20 +115,20 @@ custom_features:
       '8': '8'
       '16': '16'
 file_extensions:
-  - zip
-  - img
-  - dsk
-  - tap
   - cas
+  - dsk
+  - img
+  - tap
+  - zip
 systems:
   - name: enterprise
     file_extensions:
       add:
+        - '128'
         - bas
+        - cdt
         - com
         - dtf
         - trn
-        - '128'
-        - cdt
         - tzx
   - tvc

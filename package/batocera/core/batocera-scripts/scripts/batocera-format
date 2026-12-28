@@ -94,7 +94,7 @@ do_format() {
 	fi
 
 	# erasing the current position headers of the coming partition
-	# because if there was already a partition at the same place (ie reformatting)
+	# because if there was already a partition at the same place (i.e. reformatting)
 	# 1. automount will mount it
 	# 2. mkfs will complain that there is already some data and start to ask questions
 	echo "erasing disk headers for ${FORMATDISK}..."
@@ -158,7 +158,7 @@ do_format() {
 		return 1
 	esac
 
-	echo "synchronizing..."
+	echo "synchronising..."
 	sync
 	return 0
 }
@@ -169,7 +169,7 @@ do_format_internal() {
 
 	if test "${PARTTYPE}" != "btrfs" -a "${PARTTYPE}" != "ext4" -a "${PARTTYPE}" != "exfat"
 	then
-	echo "brtfs, ext4 or exfat expected" >&2
+	echo "btrfs, ext4 or exfat expected" >&2
 	return 1
 	fi
 

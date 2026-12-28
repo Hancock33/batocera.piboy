@@ -1,8 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 31 Jan 2024 20:22:42 +0000
+Subject: [PATCH] wired: leave Thrustmaster devices to xpad
+
+Remove the vendor ID so that the xpad driver handles them.
+---
+ transport/wired.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/transport/wired.c b/transport/wired.c
-index 5453ed4..86aa888 100644
+index 9c572a6..ad701b0 100644
 --- a/transport/wired.c
 +++ b/transport/wired.c
-@@ -550,7 +550,7 @@ static const struct usb_device_id xone_wired_id_table[] = {
+@@ -569,7 +569,7 @@ static const struct usb_device_id xone_wired_id_table[] = {
  	{ XONE_WIRED_VENDOR(0x1532) }, /* Razer */
  	{ XONE_WIRED_VENDOR(0x24c6) }, /* PowerA */
  	{ XONE_WIRED_VENDOR(0x20d6) }, /* BDA */

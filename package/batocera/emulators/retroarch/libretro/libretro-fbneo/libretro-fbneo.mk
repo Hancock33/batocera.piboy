@@ -3,8 +3,8 @@
 # libretro-fbneo
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-LIBRETRO_FBNEO_VERSION = b59dfeaced5f1e5f20c7ce3dbc3d063361fab7a6
+# Version: Commits on Dec 27, 2026
+LIBRETRO_FBNEO_VERSION = 2eec94f03e083dfc961f01ad8be9dad0ce148f1e
 LIBRETRO_FBNEO_SITE = $(call github,libretro,FBNeo,$(LIBRETRO_FBNEO_VERSION))
 LIBRETRO_FBNEO_LICENSE = Non-commercial
 LIBRETRO_FBNEO_EMULATOR_INFO = fbneo.libretro.core.yml
@@ -29,12 +29,6 @@ ifeq ($(BR2_ARM_FPU_NEON_VFPV4)$(BR2_ARM_FPU_NEON)$(BR2_ARM_FPU_NEON_FP_ARMV8),y
 LIBRETRO_FBNEO_EXTRA_ARGS += HAVE_NEON=1
 else
 LIBRETRO_FBNEO_EXTRA_ARGS += HAVE_NEON=0
-endif
-
-ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_X86) $(BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY),y)
-LIBRETRO_FBNEO_EXTRA_ARGS += USE_X64_DRC=1 profile=accuracy
-else
-LIBRETRO_FBNEO_EXTRA_ARGS += profile=performance
 endif
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_RK3326),y)

@@ -10,13 +10,13 @@ apfm1000:
 archimedes:
   emulator: mame
   core:     mame
-astrocde:
+astrocade:
   emulator: mame
   core:     mame
 atom:
   emulator: mame
   core:     mame
-bbc:
+bbcmicro:
   emulator: mame
   core:     mame
 camplynx:
@@ -67,12 +67,6 @@ laser310:
 lcdgames:
   emulator: mame
   core:     mame
-model1:
-  emulator: keisho
-  core:     keisho
-model2:
-  emulator: keisho
-  core:     keisho
 n64:
   emulator: libretro
   core:     mupen64plus-next
@@ -94,14 +88,10 @@ ps2:
 pv1000:
   emulator: mame
   core:     mame
-quake3:
-  emulator: vkquake3
-  core:     vkquake3
 saturn:
   emulator: ymir
   core:     ymir
   options:
-    decorations: none
     hud_support: none
 socrates:
   emulator: mame

@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 21:30:00 +0000
+Subject: [PATCH] udev: only pass devices on when the daemon is running
+
+Before thd has started there is no socket, so th-cmd fails and udev logs
+an error for every input device. thd opens the devices that already exist
+when it starts, so nothing is missed.
+---
+ udev/triggerhappy-udev.rules | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/udev/triggerhappy-udev.rules b/udev/triggerhappy-udev.rules
+index 81d13cb..b18f635 100644
+--- a/udev/triggerhappy-udev.rules
++++ b/udev/triggerhappy-udev.rules
+@@ -1,6 +1,7 @@
+ ## open new input devices and pass the file descriptor to the triggerhappy daemon
+ ACTION=="add", SUBSYSTEM=="input", \
+ 	ATTRS{name}!="triggerhappy", \
++	TEST=="/var/run/thd.socket", \
+ 	RUN+="/usr/sbin/th-cmd --socket /var/run/thd.socket --passfd --udev"
+ ## add device exclusively
+ #ACTION=="add", SUBSYSTEM=="input", \

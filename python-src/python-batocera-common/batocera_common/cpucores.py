@@ -29,6 +29,7 @@ from typing import TYPE_CHECKING, Final, Literal
 
 from .key_value_config import KeyValueConfig
 from .paths import BATOCERA_CONF
+from .power import apply_current_power_mode
 from .sysfs import read_sysfs, write_sysfs
 
 if TYPE_CHECKING:
@@ -107,18 +108,24 @@ def idle_cpu_cores_mode(settings: Mapping[str, str] | None = None, /) -> CpuCore
     return cpu_cores_mode(settings.get(IDLE_SETTING)) or 'max'
 
 
+def _switch_cpu_cores(mode: CpuCoresMode, /) -> None:
+    apply_cpu_cores(mode)
+    # an offline core refuses a governor and comes back with its old one
+    apply_current_power_mode()
+
+
 def main() -> None:
     args = [arg.lower() for arg in sys.argv[1:]]
 
     match args:
         case [] | ['idle']:
-            apply_cpu_cores(idle_cpu_cores_mode())
+            _switch_cpu_cores(idle_cpu_cores_mode())
         case ['toggle']:
-            apply_cpu_cores(_NEXT_MODE[current_cpu_cores_mode()])
+            _switch_cpu_cores(_NEXT_MODE[current_cpu_cores_mode()])
         case ['get']:
             print(current_cpu_cores_mode())
         case [mode] if (cores_mode := cpu_cores_mode(mode)) is not None:
-            apply_cpu_cores(cores_mode)
+            _switch_cpu_cores(cores_mode)
         case _:
             print(f'Usage: {sys.argv[0]} [idle|toggle|get|min|mid|max]', file=sys.stderr)
             sys.exit(1)

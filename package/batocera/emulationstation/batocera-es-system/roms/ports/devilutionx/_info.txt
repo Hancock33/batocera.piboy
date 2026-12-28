@@ -6,7 +6,7 @@ Diablo 1.
 
 Place diabdat.mpq from your CD or GoG installation into:
 
-    /userdata/roms/ports/devilution/
+    /userdata/roms/ports/devilutionx/
 
 For Hellfire, also copy hellfire.mpq, hfmonk.mpq, hfmusic.mpq, and hfvoice.mpq.
 

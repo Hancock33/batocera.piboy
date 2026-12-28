@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 3 Sep 2025 14:56:55 +0000
+Subject: [PATCH] joystick: build the GUID from the IDs even when the vendor is 0
+
+Do not fall back to a GUID made from the product name, so that existing
+controller GUIDs keep matching.
+---
+ src/joystick/SDL_joystick.c |   26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
 diff --git a/src/joystick/SDL_joystick.c b/src/joystick/SDL_joystick.c
 index 98799a51a..94a37d621 100644
 --- a/src/joystick/SDL_joystick.c

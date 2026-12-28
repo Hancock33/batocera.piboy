@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 22:16:06 +0000
+Subject: [PATCH] libco: make the stack swap code executable on AArch64
+
+Apply the same setting as on the Switch.
+---
+ libco/settings.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libco/settings.h b/libco/settings.h
+index 7c5d9b9..5360430 100644
+--- a/libco/settings.h
++++ b/libco/settings.h
+@@ -119,7 +119,7 @@
+   #define section(name) __declspec(allocate("." #name))
+ #elif defined(__APPLE__)
+   #define section(name) __attribute__((section("__TEXT,__" #name)))
+-#elif defined(__SWITCH__)
++#elif defined(__SWITCH__) || defined(__aarch64__)
+   /*
+     This is basically the same as the last case, however the "#" suffix will create a secondary .text section.
+     Because of that, the toolchain will treat the section as non-executable. This might be related to the linker scripts

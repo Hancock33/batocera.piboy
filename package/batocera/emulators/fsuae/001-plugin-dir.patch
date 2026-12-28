@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 22 Jan 2026 08:05:36 +1000
+Subject: [PATCH] path: set the plugin folder
+
+Look for plug-ins in the Plugins folder of the shared data.
+---
+ od-fs/fs/uae/path.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/od-fs/fs/uae/path.cpp b/od-fs/fs/uae/path.cpp
+index fc619f8..16b9bf0 100644
+--- a/od-fs/fs/uae/path.cpp
++++ b/od-fs/fs/uae/path.cpp
+@@ -119,7 +119,7 @@ static void init_system_install_layout(const char *base_path)
+     module.python_dir = FS_JoinPath(share_dir, "python");
+     module.python_home = NULL;
+     module.resources_dir = FS_JoinPath(share_dir, "resources");
+-    module.plugins_dir = NULL;
++    module.plugins_dir = FS_JoinPath(share_dir, "Plugins");
+     g_free(share_dir);
+ }
+ 

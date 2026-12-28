@@ -62,6 +62,44 @@ _CURVE_DETAIL: Final[dict[str, str]] = {
 }
 
 
+# The start button always opens the menu
+_PAD_BINDS: Final[dict[str, str]] = {
+    'bind PAD0_LEFTSTICK_UP': '+forward',
+    'bind PAD0_LEFTSTICK_DOWN': '+back',
+    'bind PAD0_LEFTSTICK_LEFT': '+moveleft',
+    'bind PAD0_LEFTSTICK_RIGHT': '+moveright',
+    'bind PAD0_RIGHTSTICK_UP': '+lookup',
+    'bind PAD0_RIGHTSTICK_DOWN': '+lookdown',
+    'bind PAD0_RIGHTSTICK_LEFT': '+left',
+    'bind PAD0_RIGHTSTICK_RIGHT': '+right',
+    'bind PAD0_LEFTTRIGGER': '+attacksecondary',
+    'bind PAD0_RIGHTTRIGGER': '+attackprimary',
+    'bind PAD0_LEFTSHOULDER': '+leanleft',
+    'bind PAD0_RIGHTSHOULDER': '+leanright',
+    'bind PAD0_A': '+use',
+    'bind PAD0_B': '+moveup',
+    'bind PAD0_X': 'reload',
+    'bind PAD0_Y': 'weapdrop',
+    'bind PAD0_LEFTSTICK_CLICK': '+scores',
+    'bind PAD0_RIGHTSTICK_CLICK': 'toggleitem',
+    'bind PAD0_DPAD_UP': '+speed',
+    'bind PAD0_DPAD_DOWN': '+movedown',
+    'bind PAD0_DPAD_LEFT': 'weapprev',
+    'bind PAD0_DPAD_RIGHT': 'weapnext',
+}
+
+
+def _add_missing_options(file_path: Path, options: dict[str, str], /) -> None:
+    # unlike the other options these can be changed in the game
+    content = file_path.read_text()
+    keys = {' '.join(line.split()[:2]).lower() for line in content.splitlines()}
+    missing = [f'{key} "{value}"\n' for key, value in options.items() if key.lower() not in keys]
+    if missing:
+        if content and not content.endswith('\n'):
+            content += '\n'
+        file_path.write_text(content + ''.join(missing))
+
+
 def _update_config_file(file_path: Path, options_to_set: dict[str, str], /) -> None:
     if file_path.is_file():
         lines = file_path.read_text().splitlines(keepends=True)
@@ -81,6 +119,8 @@ def _update_config_file(file_path: Path, options_to_set: dict[str, str], /) -> N
 
 @cached_dataclass
 class OpenMOHAA(Emulator):
+    needs_sdl_game_controller_config = True
+
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
         return {
@@ -140,6 +180,8 @@ class OpenMOHAA(Emulator):
             'seta r_customheight': str(self.resolution.height),
             'seta r_customwidth': str(self.resolution.width),
             'seta r_customaspect': '1',
+            'seta in_joystick': '1',
+            'seta in_joystickUseAnalog': '1',
             'bind [': 'weapprev',
             'bind ]': 'weapnext',
             # -= Video Options =-
@@ -171,6 +213,7 @@ class OpenMOHAA(Emulator):
         }
 
         _update_config_file(config_file, options_to_set)
+        _add_missing_options(config_file, _PAD_BINDS)
 
         return Command(
             [

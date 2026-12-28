@@ -4,7 +4,7 @@ ACTION=${2,,}                                                                   
 GAMENAME="$3"                                                                        # fullpath to game: e.g. /userdata/roms/windows/Age of Empires.wine
 TRICK=${4,,}                                                                         # WINE-tricks, see https://github.com/Winetricks/winetricks
 ROMGAMENAME=$(basename "${GAMENAME}")                                                # gamedir or gameexecutable: e.g. "Age of Empires.wine" or "AoE_inst.exe"
-ROMBASEDIR=$(dirname "${GAMENAME}")                                                  # gamedir or rootdir: eg "/userdata/roms/windows" if AoE is a wine.dir
+ROMBASEDIR=$(dirname "${GAMENAME}")                                                  # gamedir or rootdir: e.g. "/userdata/roms/windows" if AoE is a wine.dir
 GAMEEXT="${GAMENAME##*.}"                                                            # gameextension: pc, wine, exe, msi
 INST_ROMGAMENAME=                                                                    # installed game with stripped extension and unique filename based on time+date
 # log scripts (aka winserver) running time with bash builtin command
@@ -32,7 +32,9 @@ WINETRICKS=
 WINE_SAVEDIR=
 WINE_SAVEFILES=
 SYSTEM_SAVEDIR=
-# createAutorunCmd() tries to creates automatically autorun.cmd if you use windows_installs with msi/exe
+WINE_SAVEPATH=
+SAVEFILES_ARRAY=()
+# createAutorunCmd() tries to automatically create autorun.cmd if you use windows_installs with msi/exe
 # a basic exe-filter is here in the script, user can set advanced one, see i and ii in function
 AUTORUN_FILEMASK="$4"
 AUTORUN_FOUNDEXE=
@@ -43,8 +45,36 @@ AUTORUN_FOUNDEXE=
 # Global variables for Wayland/X.org handling, SYSTEM_DISPLAY_MODE is in init_wine()
 SYSTEM_DISPLAY_MODE=""
 CMD_PREFIX=""
+# Loading screen, see wine-loading
+LOADING_STATUS=
+
+loadingStart() {
+    LOADING_STATUS="$(mktemp /var/run/wine-loading.XXXXXX)" || return 0
+    loadingStep "Preparing Wine"
+    wine-loading "${LOADING_STATUS}" "${ROMGAMENAME%.*}" &
+}
+
+# Show the current step, one line per argument
+loadingStep() {
+    [[ -n "${LOADING_STATUS}" ]] && printf '%s\n' "step" "$@" > "${LOADING_STATUS}"
+    return 0
+}
+
+# The screen closes by itself once the window of the game shows up
+loadingLaunch() {
+    [[ -n "${LOADING_STATUS}" ]] && printf '%s\n' "launch" "$1" > "${LOADING_STATUS}"
+    return 0
+}
+
+# The screen closes without its status file, killing a pid which may be reused by now is not safe
+loadingStop() {
+    [[ -n "${LOADING_STATUS}" ]] || return 0
+    rm -f "${LOADING_STATUS}"
+    LOADING_STATUS=
+}
 
 stopWineServer() {
+    loadingStop
     [[ -z "${WINESERVER}" || -z "${WINEPOINT}" ]] && exit 0
 
     #try to cleanly exit wineserver
@@ -56,10 +86,10 @@ stopWineServer() {
         return 0
     fi
 
-    #kill all process with wineprefix as envvar if wineserver is still not stopped
+    #kill all processes with wineprefix as envvar if wineserver is still not stopped
     declare -a PIDS
 
-    # find all process with wineprefix environment
+    # find all processes with wineprefix environment
     for PID in $(ps -e -o pid=); do
         if grep -z "WINEPREFIX=${WINEPOINT}" "/proc/$PID/environ" 2>/dev/null; then
             PIDS+=("$PID")
@@ -135,7 +165,7 @@ setPrefixArch(){
             if [[ $val == win32 && $3 == tricks ]]; then
                 test -d "${1}/drive_c/windows/syswow64" && { rm -r -- "$_"; echo "${FUNCNAME[0]}: removed $_"; }
             elif [[ $val != win32 && ${ENABLE_WIN32} -eq 1 ]]; then
-                echo "${FUNCNAME[0]}: Did found '$val' in registry - Prefix can't be set to 32bit!"
+                echo "${FUNCNAME[0]}: Found '$val' in registry - Prefix can't be set to 32bit!"
             elif [[ $val == win32 ]]; then
                 if [[ ${SUPPORTS_WIN32} -eq 0 ]]; then
                     echo "${FUNCNAME[0]}: ERROR: Prefix is a real win32 prefix but runner '${WINE_VERSION}' no longer supports WINEARCH=win32. Delete and recreate this prefix, or switch back to a runner that supports it." >&2
@@ -162,6 +192,11 @@ setPrefixArch(){
             val=win64
         fi
     fi
+
+    # wine picks the new wow64 mode when WINEARCH is unset, split-arch builds don't ship it
+    if [[ -z "${WINEARCH}" && ${SUPPORTS_WIN32} -eq 1 ]]; then
+        export WINEARCH=win64
+    fi
     echo "${FUNCNAME[0]}: Environment Prefix set -> $val"
 }
 
@@ -187,8 +222,6 @@ wine_options() {
     NTSYNC="$(get_setting ntsync "${SYSTEM}" "${ROMGAMENAME}")"
     FSR="$(get_setting fsr "${SYSTEM}" "${ROMGAMENAME}")"
     FPS_LIMIT="$(get_setting fps_limit "${SYSTEM}" "${ROMGAMENAME}")"
-    ALLOW_XIM="$(get_setting allow_xim "${SYSTEM}" "${ROMGAMENAME}")"
-    NO_WRITE_WATCH="$(get_setting no_write_watch "${SYSTEM}" "${ROMGAMENAME}")"
     FORCE_LARGE_ADRESS="$(get_setting force_large_adress "${SYSTEM}" "${ROMGAMENAME}")"
     HEAP_DELAY_FREE="$(get_setting heap_delay_free "${SYSTEM}" "${ROMGAMENAME}")"
     HIDE_NVIDIA_GPU="$(get_setting hide_nvidia_gpu "${SYSTEM}" "${ROMGAMENAME}")"
@@ -219,7 +252,8 @@ wine_options() {
             # XWayland takes its keymap from the compositor, which already follows system.kblayout
             echo "*** System is Wayland, using XWayland by default or as requested. ***"
         else
-            CMD_PREFIX="DISPLAY="
+            # goes through env, bash does not take an assignment from an expanded variable
+            CMD_PREFIX="env DISPLAY="
             echo "*** System is Wayland and 'native' driver requested. Forcing Wine native Wayland mode. ***"
         fi
     else
@@ -228,7 +262,7 @@ wine_options() {
         setxkbmap "${KEYBOARD}"
     fi
 
-    # ESYNC and FSYNC are deprecated in favor of NTSYNC with modern Wine and kernel.
+    # ESYNC and FSYNC are deprecated in favour of NTSYNC with modern Wine and kernel.
     # NTSYNC is often enabled by default when supported.
     # The option is provided to explicitly disable it if needed.
     if [ "$NTSYNC" = "0" ]; then
@@ -239,7 +273,7 @@ wine_options() {
         else
             echo "Ntsync module already not loaded"
         fi
-        export WINEDISABLEFASTSYNC=1
+        export PROTON_NO_NTSYNC=1
         echo "Ntsync disabled for Wine"
     else
         # Enable ntsync module if available and accessible
@@ -251,11 +285,11 @@ wine_options() {
         fi
 
         if [ -e /dev/ntsync ] && [ -r /dev/ntsync ]; then
-            export WINEDISABLEFASTSYNC=0
+            unset PROTON_NO_NTSYNC
             echo "Ntsync enabled for Wine"
         else
             echo "Warning: /dev/ntsync not accessible after module load, disabling ntsync in Wine"
-            export WINEDISABLEFASTSYNC=1
+            export PROTON_NO_NTSYNC=1
         fi
     fi
 
@@ -276,14 +310,14 @@ wine_options() {
     export WINE_ENABLE_HIDRAW=0
     [[ "${ENABLE_HIDRAW}" = 1 ]] && WINE_ENABLE_HIDRAW=1
 
-    #ge-proton11 force hidraw by default and don't report any sony gamepad through sdl
+    #ge-proton11 forces hidraw by default and doesn't report any sony gamepad through sdl
     if grep -aq "hidraw handles native reports" "${WINE_LIB64_DIR}/x86_64-unix/winebus.so" 2>/dev/null; then
         [[ -z "${ENABLE_HIDRAW}" ]] && WINE_ENABLE_HIDRAW=1
         [[ "${WINE_ENABLE_HIDRAW}" = 1 ]] && export PROTON_SONY_HIDRAW_XINPUT=1
     fi
 
     export WINE_FULLSCREEN_FSR=0
-    [[ "${FSR}" = 1 ]] && unset WINE_FULLSCREEN_FSR
+    [[ "${FSR}" = 1 ]] && WINE_FULLSCREEN_FSR=1
 
     # Wine-mono override for FNA games
     export WINE_MONO_OVERRIDES="Microsoft.Xna.Framework.*,Gac=n"
@@ -293,14 +327,7 @@ wine_options() {
         export DOTNET_SYSTEM_GLOBALIZATION_USENLS=1
     fi
 
-    # Disable XIM support until libx11 >= 1.7 is widespread
-    export WINE_ALLOW_XIM=0
-    [[ "${ALLOW_XIM}" = 1 ]] && WINE_ALLOW_XIM=1
-
     # Advanced options from proton
-    export WINE_DISABLE_WRITE_WATCH=0
-    [[ "${NO_WRITE_WATCH}" = 1 ]] && WINE_DISABLE_WRITE_WATCH=1
-
     # unset leaves large address aware on
     [[ "${FORCE_LARGE_ADRESS}" = 0 ]] && export WINE_LARGE_ADDRESS_AWARE=0
 
@@ -308,7 +335,11 @@ wine_options() {
     [[ "${HEAP_DELAY_FREE}" = 1 ]] && WINE_HEAP_DELAY_FREE=1
 
     export WINE_HIDE_NVIDIA_GPU=0
-    [[ "${HIDE_NVIDIA_GPU}" = 1 ]] && WINE_HIDE_NVIDIA_GPU=1
+    if [[ "${HIDE_NVIDIA_GPU}" = 1 ]]; then
+        WINE_HIDE_NVIDIA_GPU=1
+        # only wine-proton reads the variable, DXVK has its own option
+        export DXVK_CONFIG="${DXVK_CONFIG:+${DXVK_CONFIG}; }dxgi.hideNvidiaGpu = True; d3d9.hideNvidiaGpu = True"
+    fi
 
     export NVAPI=0
     [[ "${ENABLE_NVAPI}" = 1 ]] && NVAPI=1
@@ -354,6 +385,7 @@ redist_install() {
             #We compare base-filename in lowercase only and execute the file stored in array
             ii="$(basename "$file")"; ii="${ii,,}"
             echo "Executing file $file"
+            loadingStep "Installing ${file##*/}"
             case "${ii}" in
 
             "dxsetup.exe")
@@ -412,6 +444,7 @@ msi_install() {
 
         for file in "${i[@]}"; do
             echo "Executing file $file"
+            loadingStep "Installing ${file##*/}"
             WINEPREFIX=${WINEPOINT} ${CMD_PREFIX} "${MSIEXEC}" -i "${file}" /quiet /qn /norestart &>/dev/null || return 1
             "${WINESERVER}" -w
             echo "$(date '+%D %T') - Installed: '$file' --> $WINEPOINT" | tee -a "${USER_DIR}/imports.log"
@@ -424,6 +457,7 @@ msi_install() {
 
 reg_install() {
     WINEPREFIX=$1
+    loadingStep "Applying the registry settings"
     local i; local ii
     ii="${USER_DIR}/regs"
     if [[ -e "/var/run/rawinput.reg" ]]; then
@@ -491,6 +525,7 @@ reg_install() {
 
 fonts_install() {
     WINEPREFIX=$1
+    loadingStep "Installing the fonts"
     local i; local ii; local font; local dst
     ii="${USER_DIR}/fonts"
     if [[ -d "$ii" ]]; then
@@ -520,7 +555,7 @@ fonts_install() {
     return 0
 }
 
-# different runners version have different directory layout
+# different runner versions have different directory layout
 find_runner_dll_dir() {
     local COMPONENT="$1"
     local ARCH="$2"
@@ -551,7 +586,7 @@ find_runner_dll_dir() {
 
 
 #wine-custom && wine-proton have wined3d dll statically linked.
-#ge-proton need to manually add libvkd3d && icu.
+#ge-proton needs to manually add libvkd3d && icu.
 #https://github.com/bottlesdevs/Bottles/issues/3485
 geproton_libs_install() {
     WINEPREFIX=$1
@@ -585,9 +620,17 @@ geproton_libs_install() {
 dxvk_install() {
     export WINEDLLOVERRIDES="winemenubuilder.exe="
     WINEPREFIX=$1
-    local SRC; local DDRAW_DIR
+    loadingStep "Installing the graphics libraries"
+    local SRC
+    # 64bit dlls go to system32 and 32bit ones to syswow64, a win32 prefix only has 32bit ones in system32
+    local DLL64_DIR="${WINEPREFIX}/drive_c/windows/system32"
+    local DLL32_DIR="${WINEPREFIX}/drive_c/windows/syswow64"
+    if [[ "${WINEARCH}" == "win32" ]]; then
+        DLL32_DIR="${DLL64_DIR}"
+        DLL64_DIR=""
+    fi
 
-    # find if custom runner have his own dxvk version
+    # find if custom runner has its own dxvk version
     CUSTOM_RUNNER_DXVK=$(find_runner_dll_dir dxvk x86_64-windows) || CUSTOM_RUNNER_DXVK=""
 
     # install dxvk only on system where it is available (aka, not x86)
@@ -603,68 +646,78 @@ dxvk_install() {
     fi
 
     if [[ "${DXVK}" = 1 ]]; then
-        mkdir -p "${WINEPREFIX}/drive_c/windows/system32" "${WINEPREFIX}/drive_c/windows/syswow64" || return 1
+        mkdir -p ${DLL64_DIR:+"${DLL64_DIR}"} "${DLL32_DIR}" || return 1
         if [[ -n "${CUSTOM_RUNNER_DXVK}" ]]; then
             echo "Creating links using ${CUSTOM_RUNNER_DXVK}, dlls shipped by ${WINE_VERSION}"
-            rsync -a "${CUSTOM_RUNNER_DXVK}/"{d3d8.dll,d3d9.dll,d3d10core.dll,d3d11.dll,dxgi.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
+            if [[ -n "${DLL64_DIR}" ]]; then
+                rsync -a "${CUSTOM_RUNNER_DXVK}/"{d3d8.dll,d3d9.dll,d3d10core.dll,d3d11.dll,dxgi.dll} "${DLL64_DIR}" || return 1
+            fi
             if SRC=$(find_runner_dll_dir dxvk i386-windows); then
-                rsync -a "${SRC}/"{d3d8.dll,d3d9.dll,d3d10core.dll,d3d11.dll,dxgi.dll} "${WINEPREFIX}/drive_c/windows/syswow64" || return 1
+                rsync -a "${SRC}/"{d3d8.dll,d3d9.dll,d3d10core.dll,d3d11.dll,dxgi.dll} "${DLL32_DIR}" || return 1
             fi
             # d3d12 comes from vkd3d-proton, nvapi from dxvk-nvapi, both optional
-            if SRC=$(find_runner_dll_dir vkd3d-proton x86_64-windows); then
-                rsync -a "${SRC}/"{d3d12.dll,d3d12core.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
+            if [[ -n "${DLL64_DIR}" ]] && SRC=$(find_runner_dll_dir vkd3d-proton x86_64-windows); then
+                rsync -a "${SRC}/"{d3d12.dll,d3d12core.dll} "${DLL64_DIR}" || return 1
             fi
             if SRC=$(find_runner_dll_dir vkd3d-proton i386-windows); then
-                rsync -a "${SRC}/"{d3d12.dll,d3d12core.dll} "${WINEPREFIX}/drive_c/windows/syswow64" || return 1
+                rsync -a "${SRC}/"{d3d12.dll,d3d12core.dll} "${DLL32_DIR}" || return 1
             fi
-            if SRC=$(find_runner_dll_dir nvapi x86_64-windows); then
-                rsync -a "${SRC}/"{nvapi64.dll,nvofapi64.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
+            if [[ -n "${DLL64_DIR}" ]] && SRC=$(find_runner_dll_dir nvapi x86_64-windows); then
+                rsync -a "${SRC}/"{nvapi64.dll,nvofapi64.dll} "${DLL64_DIR}" || return 1
             fi
             if SRC=$(find_runner_dll_dir nvapi i386-windows); then
-                rsync -a "${SRC}/nvapi.dll" "${WINEPREFIX}/drive_c/windows/syswow64" || return 1
+                rsync -a "${SRC}/nvapi.dll" "${DLL32_DIR}" || return 1
             fi
         elif [[ -e "/userdata/system/wine/dxvk" ]]; then
             echo "Creating links using /userdata, Linux File System required !!!"
-            rsync -a "/userdata/system/wine/dxvk/x64/"{d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll,nvapi64.dll,nvofapi64.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
-            rsync -a "/userdata/system/wine/dxvk/x32/"{d3d8.dll,d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll,nvapi.dll} "${WINEPREFIX}/drive_c/windows/syswow64" || return 1
+            if [[ -n "${DLL64_DIR}" ]]; then
+                rsync -a "/userdata/system/wine/dxvk/x64/"{d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll,nvapi64.dll,nvofapi64.dll} "${DLL64_DIR}" || return 1
+            fi
+            rsync -a "/userdata/system/wine/dxvk/x32/"{d3d8.dll,d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll,nvapi.dll} "${DLL32_DIR}" || return 1
         else
             echo "Creating links using /usr/wine/dxvk/, Linux File System required !!!"
-            rsync -a "/usr/wine/dxvk/x64/"{d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll,nvapi64.dll,nvofapi64.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
-            rsync -a "/usr/wine/dxvk/x32/"{d3d8.dll,d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll,nvapi.dll} "${WINEPREFIX}/drive_c/windows/syswow64" || return 1
+            if [[ -n "${DLL64_DIR}" ]]; then
+                rsync -a "/usr/wine/dxvk/x64/"{d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll,nvapi64.dll,nvofapi64.dll} "${DLL64_DIR}" || return 1
+            fi
+            rsync -a "/usr/wine/dxvk/x32/"{d3d8.dll,d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll,nvapi.dll} "${DLL32_DIR}" || return 1
         fi
     else
-        mkdir -p "${WINEPREFIX}/drive_c/windows/system32" "${WINEPREFIX}/drive_c/windows/syswow64" || return 1
+        mkdir -p ${DLL64_DIR:+"${DLL64_DIR}"} "${DLL32_DIR}" || return 1
         echo "Creating links using ${DIR}/${WINE_VERSION}, Linux File System required !!!"
-        rsync -a "${WINE_LIB64_DIR}/x86_64-windows/"{d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
-        rsync -a "${WINE_LIB32_DIR}/i386-windows/"{d3d8.dll,d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll} "${WINEPREFIX}/drive_c/windows/syswow64" || return 1
+        if [[ -n "${DLL64_DIR}" ]]; then
+            rsync -a "${WINE_LIB64_DIR}/x86_64-windows/"{d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll} "${DLL64_DIR}" || return 1
+        fi
+        rsync -a "${WINE_LIB32_DIR}/i386-windows/"{d3d8.dll,d3d12.dll,d3d12core.dll,d3d11.dll,d3d10core.dll,d3d9.dll,dxgi.dll} "${DLL32_DIR}" || return 1
     fi
 
-    # d7vk translates ddraw to vulkan, 32bit only: syswow64 in win64, system32 in win32
-    DDRAW_DIR="${WINEPREFIX}/drive_c/windows/syswow64"
-    [[ "${WINEARCH}" == "win32" ]] && DDRAW_DIR="${WINEPREFIX}/drive_c/windows/system32"
-
+    # d7vk translates ddraw to vulkan, 32bit only
     if [[ "${D7VK}" = 1 ]]; then
         if SRC=$(find_runner_dll_dir d7vk i386-windows); then
-            rsync -a "${SRC}/ddraw.dll" "${DDRAW_DIR}/ddraw.dll" || return 1
+            rsync -a "${SRC}/ddraw.dll" "${DLL32_DIR}/ddraw.dll" || return 1
         elif [[ -e "/userdata/system/wine/d7vk/x32/ddraw.dll" ]]; then
-            rsync -a "/userdata/system/wine/d7vk/x32/ddraw.dll" "${DDRAW_DIR}/ddraw.dll" || return 1
+            rsync -a "/userdata/system/wine/d7vk/x32/ddraw.dll" "${DLL32_DIR}/ddraw.dll" || return 1
         else
-            rsync -a "/usr/wine/d7vk/x32/ddraw.dll" "${DDRAW_DIR}/ddraw.dll" || return 1
+            rsync -a "/usr/wine/d7vk/x32/ddraw.dll" "${DLL32_DIR}/ddraw.dll" || return 1
         fi
-        rsync -a "${WINE_LIB32_DIR}/i386-windows/ddraw.dll" "${DDRAW_DIR}/ddraw_.dll" || return 1
+        rsync -a "${WINE_LIB32_DIR}/i386-windows/ddraw.dll" "${DLL32_DIR}/ddraw_.dll" || return 1
         export WINEDLLOVERRIDES="${WINEDLLOVERRIDES};ddraw=n,b"
         export DXVK_CONFIG_FILE="/userdata/system/wine/dxvk.conf"
     else
-        rsync -a "${WINE_LIB32_DIR}/i386-windows/ddraw.dll" "${DDRAW_DIR}/ddraw.dll" || return 1
-        rm -f "${DDRAW_DIR}/ddraw_.dll"
+        rsync -a "${WINE_LIB32_DIR}/i386-windows/ddraw.dll" "${DLL32_DIR}/ddraw.dll" || return 1
+        rm -f "${DLL32_DIR}/ddraw_.dll"
     fi
 
     if [[ "${GXVK}" = 1 ]]; then
-        rsync -a "/usr/wine/dxvk/x32/"{glide.dll,glide2x.dll,glide3x.dll} "${DDRAW_DIR}" || return 1
+        rsync -a "/usr/wine/dxvk/x32/"{glide.dll,glide2x.dll,glide3x.dll} "${DLL32_DIR}" || return 1
         # games like gta2 only offer glide with a 3dfx card reported through ddraw
         [[ "${D7VK}" = 1 ]] && export DXVK_CONFIG="${DXVK_CONFIG:+${DXVK_CONFIG}; }ddraw.glideCompatibilityMode = True"
     else
-        rm -f "${DDRAW_DIR}/"{glide.dll,glide2x.dll,glide3x.dll}
+        rm -f "${DLL32_DIR}/"{glide.dll,glide2x.dll,glide3x.dll}
+    fi
+
+    # DXVK 3 keeps its shader cache in the prefix, DXVK_STATE_CACHE only reaches older versions
+    if [[ "${DXVK_RESET_CACHE}" = 1 ]]; then
+        rm -f "${WINEPREFIX}/drive_c/users/"*/AppData/Local/dxvk/*.dxvk.{lut,bin}
     fi
 
     if [[ "${DXVK}" = 1 ]]; then
@@ -682,7 +735,7 @@ dxvk_install() {
         export WINEDLLOVERRIDES="${WINEDLLOVERRIDES};nvapi,nvapi64=n"
         # NVIDIA's NGX core for Wine, needed by games for DLSS
         if [[ -e "/usr/lib/nvidia/wine/nvngx.dll" && "${WINEARCH}" != "win32" ]]; then
-            rsync -a /usr/lib/nvidia/wine/{_nvngx.dll,nvngx.dll,nvngx_dlssg.dll} "${WINEPREFIX}/drive_c/windows/system32" || return 1
+            rsync -a /usr/lib/nvidia/wine/{_nvngx.dll,nvngx.dll,nvngx_dlssg.dll} "${DLL64_DIR}" || return 1
         fi
     else
         export DXVK_ENABLE_NVAPI=0
@@ -701,9 +754,9 @@ sandboxing_prefix() {
         USERNAME=root
     fi
 
-    echo "Remove Symblink"
+    echo "Remove Symlink"
     # replace some links by folders.
-    # don't create all folders in case links doesn't exist to not create both Music and My Music at the same time (old wine uses My Music, new wine uses Musics)
+    # don't create all folders in case links don't exist to not create both Music and My Music at the same time (old wine uses My Music, new wine uses Musics)
     local DIR=""
 
     for DIR in "Downloads" "Documents" "My Documents" "Music" "My Music" "Pictures" "My Pictures" "Videos" "My Videos" "Templates"
@@ -717,12 +770,33 @@ sandboxing_prefix() {
     return 0
 }
 
+# Copy savefile or folder $1 to $2, unless $2 is newer
+copyNewerSave() {
+    [[ -e "$1" ]] || return 0
+    mkdir -p "$(dirname "$2")"
+    if [[ -d "$1" ]]; then
+        rsync -au "$1/" "$2"
+    else
+        rsync -au "$1" "$2"
+    fi
+}
+
+# Bring the savefiles written by the game back to /userdata/saves
+storeSavefiles() {
+    local SAVEFILE
+    [[ -z "${WINE_SAVEPATH}" ]] && return 0
+    for SAVEFILE in "${SAVEFILES_ARRAY[@]}"; do
+        copyNewerSave "${WINE_SAVEPATH}/${SAVEFILE}" "${SYSTEM_SAVEDIR}/${SAVEFILE}"
+    done
+}
+
 saveFilesToUserdata() {
     SYSTEM_SAVEDIR="/userdata/saves/${SYSTEM}/${1%.*}"
     WINE_SAVEDIR="$2"
     WINE_SAVEFILES="$3"
 
     [[ -z "${WINE_SAVEDIR}" ]] && return 0 #No argument in autorun.cmd -> return
+    loadingStep "Preparing the savefiles"
 
     #Prepare for Savegames Files or Folders, SYSTEM_SAVEDIR and WINE_SAVEDIR are needed here
     mkdir -p "${SYSTEM_SAVEDIR}"                                         #Create dir to store our savegames in /userdata
@@ -747,16 +821,13 @@ saveFilesToUserdata() {
         #split the files list to array with ; delimiter
         IFS=';' read -r -a SAVEFILES_ARRAY <<< "${WINE_SAVEFILES}"
         for SAVEFILE in "${SAVEFILES_ARRAY[@]}"; do
-            if [[ -e "${SAVEFILE}" ]]; then
-                #if savefiles exist in the prefix and not yet in system save, move it once
-                if [[ ! -e "${SYSTEM_SAVEDIR}/${SAVEFILE}" && ! -L "${SAVEFILE}" ]]; then
-                    mv -f "${SAVEFILE}" "${SYSTEM_SAVEDIR}/${SAVEFILE}"
-                else
-                    rm "${SAVEFILE}"
-                fi
-            fi
-            rsync -a "${SYSTEM_SAVEDIR}/${SAVEFILE}" "${SAVEFILE}"
+            #older versions linked the savefiles to the system save
+            [[ -L "${SAVEFILE}" ]] && rm "${SAVEFILE}"
+            #the prefix has the newer one if the last session did not end cleanly
+            copyNewerSave "${SAVEFILE}" "${SYSTEM_SAVEDIR}/${SAVEFILE}"
+            copyNewerSave "${SYSTEM_SAVEDIR}/${SAVEFILE}" "${SAVEFILE}"
         done
+        WINE_SAVEPATH="$PWD"                                             #Used by storeSavefiles() once the game is closed
         popd >/dev/null; popd >/dev/null #Clear stack
     fi
 }
@@ -765,11 +836,19 @@ createOrUpdatePrefix() {
     WINEPREFIX=$1
     local INF="${DIR}/${WINE_VERSION}/share/wine/wine.inf"
     local OVERRIDES=""
+    local OWN_LOADING=0
+    local FS_TYPE
 
     if [[ ! -e "${WINEPREFIX}" ]]; then
         # please wait screen
-        bsod-wine&
-        BSODPID=$!
+        # tricks and createprefix only need it here
+        [[ -z "${LOADING_STATUS}" ]] && { loadingStart; OWN_LOADING=1; }
+        FS_TYPE="$(df -PT /userdata | awk 'END{print $2}')"
+        if [[ "${FS_TYPE}" =~ ^(ext4|btrfs)$ ]]; then
+            loadingStep "Creating the Windows folders" "This is only done once and can take a few minutes"
+        else
+            loadingStep "Creating the Windows folders" "This is only done once and can take a few minutes" "!/userdata is formatted as ${FS_TYPE}, which might not be fully supported"
+        fi
 
         mkdir -p "${WINEPREFIX}" || return 1
 
@@ -778,24 +857,33 @@ createOrUpdatePrefix() {
 
         if ! WINEPREFIX=${WINEPREFIX} ${CMD_PREFIX} "${WINE}" wineboot -u; then
             rm -rf "${WINEPREFIX}"
-            kill -15 "${BSODPID}"
+            [[ ${OWN_LOADING} -eq 1 ]] && loadingStop
             echo "+++ Failed initialising ${WINEPREFIX} +++"
             return 1
         fi
         waitWineServer 0 "${WINEPREFIX}"
 
-        kill -15 "${BSODPID}"
+        [[ ${OWN_LOADING} -eq 1 ]] && loadingStop
         geproton_libs_install "${WINEPREFIX}" || return 1
 
         return 0
     fi
 
 
-    local STAMP="$(cat "${WINEPREFIX}/.update-timestamp" 2>/dev/null)"
+    # wine ends the timestamp with CRLF
+    local STAMP="$(cat "${WINEPREFIX}/.update-timestamp" 2>/dev/null | tr -d '\r\n')"
     local INF_TS="$(stat -c %Y "${INF}" 2>/dev/null)"
+    local REASON=""
 
-    if [[ -f "${INF}" ]] && [[ "${STAMP}" != "${INF_TS}" ]]; then
-        echo "${FUNCNAME[0]}: runner changed (${STAMP:-none} != ${INF_TS}), updating the prefix"
+    if [[ "${STAMP}" != "${INF_TS}" ]]; then
+        REASON="runner changed (${STAMP:-none} != ${INF_TS})"
+    elif [[ "${WINEARCH}" != "win32" && -e "${WINE_LIB32_DIR}/i386-windows/ntdll.dll" && ! -e "${WINEPREFIX}/drive_c/windows/syswow64/ntdll.dll" ]]; then
+        REASON="32-bit dlls are missing"
+    fi
+
+    if [[ -f "${INF}" && -n "${REASON}" ]]; then
+        echo "${FUNCNAME[0]}: ${REASON}, updating the prefix"
+        loadingStep "Updating the Windows folders" "This can take a few minutes"
         # only drop dangling links, the runner's own dll links are needed by wineboot
         find "${WINEPREFIX}/drive_c/windows/system32" "${WINEPREFIX}/drive_c/windows/syswow64" \
             -maxdepth 1 -xtype l -delete 2>/dev/null
@@ -805,7 +893,8 @@ createOrUpdatePrefix() {
         # avoid error if dotnet tricks is installed keeping wine-mono out
         grep -q '"\*mscoree"="native"' "${WINEPREFIX}/user.reg" 2>/dev/null && OVERRIDES="mscoree,mshtml="
 
-        WINEPREFIX="${WINEPREFIX}" WINEDLLOVERRIDES="${OVERRIDES}" ${CMD_PREFIX} "${WINE}" wineboot -u
+        # bootstrap mode loads dlls missing in the prefix from the runner, a 32-bit wineboot can't start without
+        WINEPREFIX="${WINEPREFIX}" WINEDLLOVERRIDES="${OVERRIDES}" WINEBOOTSTRAPMODE=1 ${CMD_PREFIX} "${WINE}" wineboot -u
         waitWineServer 0 "${WINEPREFIX}"
 
         # wine writes it only when it updates by itself, else we update every launch
@@ -844,7 +933,7 @@ play_wine() {
     WINE_SAVEDIR=$(getWine_var "${WINEPOINT}" "SAVEDIR" "")
     WINE_SAVEFILES=$(getWine_var "${WINEPOINT}" "SAVEFILES" "")
 
-    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}"
+    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}" || return 1
     wine_options "${WINEPOINT}"
     createOrUpdatePrefix "${WINEPOINT}" || return 1
     redist_install "${WINEPOINT}" || return 1
@@ -855,12 +944,14 @@ play_wine() {
     dxvk_install "${WINEPOINT}" || return 1
     saveFilesToUserdata "${ROMGAMENAME}" "${WINE_SAVEDIR}" "${WINE_SAVEFILES}" || return 1
 
+    loadingLaunch "Starting the game"
     if [[ -n "${WINE_LANG}" ]]; then
         (cd "${WINEPOINT}/${WINE_DIR}" && LC_ALL=${WINE_LANG} WINEPREFIX=${WINEPOINT} eval "${WINE_ENV}" ${CMD_PREFIX} "${WINE}" ${VDESKTOP} ${WINE_CMD})
     else
         (cd "${WINEPOINT}/${WINE_DIR}" && WINEPREFIX=${WINEPOINT} eval "${WINE_ENV}" ${CMD_PREFIX} "${WINE}" ${VDESKTOP} ${WINE_CMD})
     fi
     waitWineServer 0
+    storeSavefiles
 }
 
 play_pc() {
@@ -875,7 +966,7 @@ play_pc() {
     WINE_SAVEDIR=$(getWine_var "${GAMENAME}" "SAVEDIR" "")
     WINE_SAVEFILES=$(getWine_var "${GAMENAME}" "SAVEFILES" "")
 
-    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}"
+    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}" || return 1
     wine_options "${WINEPOINT}"
     createOrUpdatePrefix "${WINEPOINT}" || return 1
     redist_install "${WINEPOINT}" || return 1
@@ -887,12 +978,14 @@ play_pc() {
     saveFilesToUserdata "${ROMGAMENAME}" "${WINE_SAVEDIR}" "${WINE_SAVEFILES}" || return 1
 
     env
+    loadingLaunch "Starting the game"
     if [[ -n "${WINE_LANG}" ]]; then
         (cd "${GAMENAME}/${WINE_DIR}" && LC_ALL=${WINE_LANG} WINEPREFIX=${WINEPOINT} eval "${WINE_ENV}" ${CMD_PREFIX} "${WINE}" ${VDESKTOP} ${WINE_CMD})
     else
         (cd "${GAMENAME}/${WINE_DIR}" && WINEPREFIX=${WINEPOINT} eval "${WINE_ENV}" ${CMD_PREFIX} "${WINE}" ${VDESKTOP} ${WINE_CMD})
     fi
     waitWineServer 0
+    storeSavefiles
 }
 
 trick_wine() {
@@ -920,7 +1013,7 @@ play_exe() {
     GAMENAME="$1"
     WINEPOINT="$2"
 
-    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}"
+    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}" || return 1
     wine_options "${WINEPOINT}"
     createOrUpdatePrefix "${WINEPOINT}" || return 1
     redist_install "${WINEPOINT}" || return 1
@@ -930,6 +1023,7 @@ play_exe() {
     sandboxing_prefix "${WINEPOINT}" || return 1
     dxvk_install "${WINEPOINT}" || return 1
 
+    loadingLaunch "Starting the game"
     (cd "${ROMBASEDIR}" && WINEPREFIX=${WINEPOINT} ${CMD_PREFIX} "${WINE}" ${VDESKTOP} "${ROMGAMENAME}")
     waitWineServer 0
 }
@@ -939,10 +1033,11 @@ play_winetgz() {
     GAMENAME="$1"
     WINEPOINT="$2"
 
-    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}"
+    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}" || return 1
     wine_options "${WINEPOINT}"
     if [[ ! -e "${WINEPOINT}" ]]; then
         createOrUpdatePrefix "${WINEPOINT}" || return 1
+        loadingStep "Extracting the game"
         (cd "${WINEPOINT}" && gunzip -c "${GAMENAME}" | tar xf -) || return 1
     fi
 
@@ -961,12 +1056,14 @@ play_winetgz() {
     dxvk_install "${WINEPOINT}" || return 1
     saveFilesToUserdata "${ROMGAMENAME}" "${WINE_SAVEDIR}" "${WINE_SAVEFILES}" || return 1
 
+    loadingLaunch "Starting the game"
     if [[ -n "${WINE_LANG}" ]]; then
         (cd "${WINEPOINT}/${WINE_DIR}" && LC_ALL=${WINE_LANG} WINEPREFIX=${WINEPOINT} eval "${WINE_ENV}" ${CMD_PREFIX} "${WINE}" ${VDESKTOP} ${WINE_CMD})
     else
         (cd "${WINEPOINT}/${WINE_DIR}" && WINEPREFIX=${WINEPOINT} eval "${WINE_ENV}" ${CMD_PREFIX} "${WINE}" ${VDESKTOP} ${WINE_CMD})
     fi
     waitWineServer 0
+    storeSavefiles
 }
 
 # Function to safely unmount a mount point with multiple attempts
@@ -993,7 +1090,6 @@ play_squashfs() {
     echo "play_squashfs"
     GAMENAME="$1"
     WINEPOINT="$2"
-    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}"
     wine_options "${WINEPOINT}"
     SQUASHFSPOINT="/var/run/wine/squashfs_${ROMGAMENAME}"
     SAVEPOINT="$3"
@@ -1031,6 +1127,9 @@ play_squashfs() {
         return 1
     fi
 
+    # needs the mounted prefix to read its arch
+    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}" || return 1
+
     WINE_CMD=$(getWine_var "${WINEPOINT}" "CMD" "explorer")
     WINE_DIR=$(getWine_var "${WINEPOINT}" "DIR" "")
     WINE_LANG=$(getWine_var "${WINEPOINT}" "LANG" "")
@@ -1044,12 +1143,14 @@ play_squashfs() {
     dxvk_install "${WINEPOINT}" || return 1
     saveFilesToUserdata "${ROMGAMENAME}" "${WINE_SAVEDIR}" "${WINE_SAVEFILES}" || return 1
 
+    loadingLaunch "Starting the game"
     if [[ -n "${WINE_LANG}" ]]; then
         (cd "${WINEPOINT}/${WINE_DIR}" && LC_ALL=${WINE_LANG} WINEPREFIX=${WINEPOINT} eval "${WINE_ENV}" ${CMD_PREFIX} "${WINE}" ${VDESKTOP} ${WINE_CMD})
     else
         (cd "${WINEPOINT}/${WINE_DIR}" && WINEPREFIX=${WINEPOINT} eval "${WINE_ENV}" ${CMD_PREFIX} "${WINE}" ${VDESKTOP} ${WINE_CMD})
     fi
     waitWineServer 0
+    storeSavefiles
 }
 
 createAutorunCmd() {
@@ -1058,11 +1159,11 @@ createAutorunCmd() {
     local i; local ii
 
     #Improved version of creating a CMD-file - the FILTER array can handle RegEx like * and ? - grep strips every line with a #-literal
-    #Using RexEx extensions from user created files, ~/../roms/windows_installers is preferred over ~/../saves/windows_installers
+    #Using RegEx extensions from user created files, ~/../roms/windows_installers is preferred over ~/../saves/windows_installers
     i="/userdata/roms/windows_installers/autorun-regex.txt"
     ii="/userdata/saves/windows_installers/autorun-regex.txt"
     [[ -e "$i" ]] || { [[ -e "$ii" ]] && i="$ii"; } && { dos2unix -k -q "$i"; readarray -t AUTORUN_FILTER < <(grep -v -E "^[[:space:]*]|[#]|^[[:space:]]*$" "$i"); }
-    # Pre-setted filter to exclude some standard files from created WINEPREFIX
+    # Preset filter to exclude some standard files from created WINEPREFIX
     AUTORUN_FILTER+=("^.*/Windows Media Player/.*$" "^.*/Windows NT/.*$" "^.*/Internet Explorer/.*$" "^.*/drive_c/windows/.*$"
                      "^.*/[Uu]nins[[:alnum:]]{0,6}\.exe$" "^.*/[Ii]nstall(..)?\.exe$" "^.*/[Ss]etup\.exe$" "^.*/[Uu]nwise(..)?\.exe$")
 
@@ -1102,9 +1203,10 @@ install_exe_msi() {
     GAMENAME="$2"
     WINEPOINT="$3"
 
-    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}"
-    createOrUpdatePrefix "${WINEPOINT}"
+    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}" || return 1
+    createOrUpdatePrefix "${WINEPOINT}" || return 1
 
+    loadingLaunch "Starting the installer"
     [[ "${GAMEEXT}" == "exe" ]] && WINEPREFIX=${WINEPOINT} ${CMD_PREFIX} "${WINE}" "${GAMENAME}"
     [[ "${GAMEEXT}" == "msi" ]] && WINEPREFIX=${WINEPOINT} ${CMD_PREFIX} "${MSIEXEC}" -i "${GAMENAME}"
     waitWineServer 0
@@ -1124,13 +1226,12 @@ install_iso() {
         fi
     fi
 
-    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}"
-    createOrUpdatePrefix "${WINEPOINT}"
+    setPrefixArch "${WINEPOINT}" "${WINE_VERSION}" || return 1
+    createOrUpdatePrefix "${WINEPOINT}" || return 1
 
-    if mkdir -p "${WINEPOINT}/dosdevices" && rm -f "${WINEPOINT}/dosdevices/d:" && rsync -a "${GAMEISOMOUNT}" "${WINEPOINT}/dosdevices/d:"; then
-        WINEPREFIX=${WINEPOINT} ${CMD_PREFIX} "${WINE}" explorer "d:"
-        rm -f "${WINEPOINT}/dosdevices/d:"
-    fi
+    loadingLaunch "Opening the disc"
+    # z: is the root of the filesystem, so the mounted disc needs no copy or link in the prefix
+    WINEPREFIX=${WINEPOINT} ${CMD_PREFIX} "${WINE}" explorer "z:${GAMEISOMOUNT//\//\\}"
 
     waitWineServer 0
     createAutorunCmd "${WINEPOINT}" "drive_c/P*"
@@ -1138,7 +1239,7 @@ install_iso() {
 }
 
 wine2squashfs() {
-    #GAMENAME is an .wine directory here, compress DIR -> FILE.wsquasfs
+    #GAMENAME is a .wine directory here, compress DIR -> FILE.wsquashfs
     GAMEDIR="$1"
     SQUASHFSFILE="$2"
     mksquashfs "${GAMEDIR}" "${SQUASHFSFILE}" -comp zstd || return 1
@@ -1159,7 +1260,7 @@ requestFileSystem() {
     local i ii
     echo "------ ${FUNCNAME[0]} called from ${FUNCNAME[1]} ------"
     for i in "$@"; do
-        [ ! -e "$i" ] && echo "${FUNCNAME[1]}: $i does not exists" && continue
+        [ ! -e "$i" ] && echo "${FUNCNAME[1]}: $i does not exist" && continue
         ii=$(df -PTh "$i" | awk 'END{print $2}')
         [ -d "$i" ] && printf "%s: Directory %s uses filesystem %s" "${FUNCNAME[1]}" "$i" "$ii"
         [ -f "$i" ] && printf "%s: File      %s uses filesystem %s" "${FUNCNAME[1]}" "$i" "$ii"
@@ -1168,6 +1269,7 @@ requestFileSystem() {
 }
 
 cleanAndExit() {
+    loadingStop
     RESNEW=$(batocera-resolution currentMode)
     if [[ "${RESNEW}" != "${G_RESCUR}" ]]; then
         batocera-resolution setMode "${G_RESCUR}"
@@ -1194,8 +1296,9 @@ cleanAndExit() {
             [[ -n "${WINEPOINT}" ]] && [[ -d "${WINEPOINT}" ]] && rm -rf "${WINEPOINT}"
             ;;
     esac
+    local ret=$?
     echo "WineServer was ${SECONDS}s active"
-    return $?
+    return "${ret}"
 }
 
 init_wine() {
@@ -1249,7 +1352,8 @@ init_wine() {
 
     WINESERVER="${DIR}/${WINE_VERSION}/bin/wineserver"
     MSIEXEC="${DIR}/${WINE_VERSION}/bin/msiexec"
-    WINETRICKS="${DIR}/winetricks"
+    WINETRICKS="/usr/wine/winetricks"
+    [[ -e "${WINETRICKS}" ]] || WINETRICKS="${DIR}/winetricks"
 
     # Check lib64 directory
     if [[ -e "${DIR}/${WINE_VERSION}/lib64/wine" ]]; then
@@ -1265,7 +1369,7 @@ init_wine() {
     fi
 
     ## Export Wine libs
-    PATH=$PATH:PATH=$PATH:${DIR}/${WINE_VERSION}/bin
+    PATH=$PATH:${DIR}/${WINE_VERSION}/bin
     export LD_LIBRARY_PATH="/lib32:${WINE_LIB32_DIR}/i386-unix:/lib:/usr/lib:${WINE_LIB64_DIR}/x86_64-unix"
     #Append custom runner libs when present
     if [[ -d "${DIR}/${WINE_VERSION}/lib/x86_64-linux-gnu" ]]; then
@@ -1302,6 +1406,7 @@ case "${ACTION}" in
 # case selections will provide 2 variables here, GAMENAME and WINEPOINT
    "play")
    init_wine
+   loadingStart
     case "${GAMEEXT,,}" in
         "wine")
         requestFileSystem "${GAMENAME}"
@@ -1334,7 +1439,7 @@ case "${ACTION}" in
 
     "install")
         # Sync windows_installers and windows, so setting from installer section will be used for the installed program
-        # This method is very safe and it syncs all settings between the 2 systems, $INST_ROMGAMENAME is used for an unique filename
+        # This method is very safe and it syncs all settings between the 2 systems, $INST_ROMGAMENAME is used for a unique filename
         INST_ROMGAMENAME="$(date +%y%m%d-%H%M%S)_${ROMGAMENAME%.*}.wine"
 
         while read i; do
@@ -1348,6 +1453,7 @@ case "${ACTION}" in
         unset i val_key
 
         init_wine && requestFileSystem "${GAMENAME}"
+        loadingStart
     case "${GAMEEXT,,}" in
         "exe"|"msi")
         #INST_ROMGAMENAME -> Winepoint with stripped extension, add current date_time to avoid duplicates
@@ -1372,10 +1478,17 @@ case "${ACTION}" in
                 l_PREFIX="${GAMENAME}"
                 setPrefixArch "${GAMENAME}" "${WINE_VERSION}" "${ACTION}"
                 ;;
-            "wtqz"|"pc"|"exe"|"wsquashfs")
+            "wtgz"|"pc"|"exe"|"wsquashfs")
                 l_PREFIX="${WINE_BOTTLE_DIR}/${WINE_VERSION}/${ROMGAMENAME}.wine"
                 setPrefixArch "${l_PREFIX}" "${WINE_VERSION}" "${ACTION}"
-                test -d "${l_PREFIX}" && echo "WINEPREFIX: '$_' already found!" || { createOrUpdatePrefix "$_" && echo "WINEPREFIX: '$_' created!"; }
+                test -d "${l_PREFIX}" && echo "WINEPREFIX: '$_' already found!" || {
+                    createOrUpdatePrefix "${l_PREFIX}" || exit 1
+                    # play_winetgz() only unpacks the game along with a new prefix
+                    if [[ "${GAMEEXT,,}" == "wtgz" ]]; then
+                        (cd "${l_PREFIX}" && gunzip -c "${GAMENAME}" | tar xf -) || exit 1
+                    fi
+                    echo "WINEPREFIX: '${l_PREFIX}' created!"
+                }
                 ;;
              *) echo "Fullpath for game needed, or extension is unknown ... Exit now!"; exit 1
         esac
@@ -1411,7 +1524,7 @@ case "${ACTION}" in
         #show only list of exes if autorun-list/count is set otherwise...
         [[ "${ACTION}" == "autorun-list" ]]  && { printf '%s\n' "${AUTORUN_FOUNDEXE[@]}"; exit 0; }
         [[ "${ACTION}" == "autorun-count" ]] && { echo ${#AUTORUN_FOUNDEXE[@]}; exit 0; }
-        #...show list with entries numbers to select
+        #...show list with entry numbers to select
         if [[ ${#AUTORUN_FOUNDEXE[@]} -gt 1 ]]; then
             echo "Found ${#AUTORUN_FOUNDEXE[@]} files in ${GAMENAME}"
             echo "0) Enter 0 or CTRL+C to abort creation of autorun.cmd"

@@ -1,8 +1,14 @@
-rgxx3: look for the dtbs at the top of the boot directory
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 16 Oct 2026 08:16:05 +1000
+Subject: [PATCH] rgxx3: look for the dtbs at the top of the boot directory
 
 Batocera installs them flat under /boot, as older u-boot builds expected.
 Only the environment fdtfile drops the prefix, the SPL FIT config match
 still needs it.
+---
+ board/anbernic/rgxx3_rk3566/rgxx3-rk3566.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/board/anbernic/rgxx3_rk3566/rgxx3-rk3566.c
 +++ b/board/anbernic/rgxx3_rk3566/rgxx3-rk3566.c

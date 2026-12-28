@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 10 May 2025 10:08:29 +0100
+Subject: [PATCH] Makefile: add the Raspberry Pi 5 and RK3588
+
+Set the build options, with OpenGL ES 3 and the AArch64 recompiler.
+---
+ Makefile |   43 ++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile

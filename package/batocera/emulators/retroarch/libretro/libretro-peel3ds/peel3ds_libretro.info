@@ -6,7 +6,7 @@ corename = "Peel-3DS"
 categories = "Emulator"
 license = "GPLv3+"
 permissions = ""
-display_version = "r29"
+display_version = "v0.3.0"
 
 # Hardware Information
 manufacturer = "Nintendo"

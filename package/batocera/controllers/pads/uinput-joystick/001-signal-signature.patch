@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 16 Dec 2026 18:21:35 +0000
+Subject: [PATCH] common: fix the signal handler signature
+
+Add the missing int argument, as required by newer compilers.
+---
+ common.c |    2 +-
+ common.h |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/common.c b/common.c
 index f08ddfb..7ed993f 100755
 --- a/common.c

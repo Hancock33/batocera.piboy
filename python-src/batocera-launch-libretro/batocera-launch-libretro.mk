@@ -4,10 +4,8 @@
 #
 ################################################################################
 
-BATOCERA_LAUNCH_LIBRETRO_SETUP_TYPE=hatch
-BATOCERA_LAUNCH_LIBRETRO_DEPENDENCIES = \
-	python-batocera-common \
-	batocera-launch
+BATOCERA_LAUNCH_LIBRETRO_SETUP_TYPE = hatch
+BATOCERA_LAUNCH_LIBRETRO_DEPENDENCIES += batocera-launch python-batocera-common
 
 BATOCERA_LAUNCH_LIBRETRO_EXCLUDED_CORE_MODULES =
 
@@ -610,8 +608,7 @@ define BATOCERA_LAUNCH_LIBRETRO_INSTALL_SCRIPTS
 
 	# NOTE: this is not installed into the scripts directory because
 	# it's not a hook script
-	$(INSTALL) -m 0755 -t $(TARGET_DIR)/usr/share/batocera/launch \
-		$(@D)/resources/scripts/call_achievements_hooks.sh
+	$(INSTALL) -m 0755 -t $(TARGET_DIR)/usr/share/batocera/launch $(@D)/resources/scripts/call_achievements_hooks.sh
 endef
 
 BATOCERA_LAUNCH_LIBRETRO_POST_INSTALL_TARGET_HOOKS += BATOCERA_LAUNCH_LIBRETRO_INSTALL_SCRIPTS

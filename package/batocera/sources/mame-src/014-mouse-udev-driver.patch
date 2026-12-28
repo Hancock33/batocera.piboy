@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 30 Oct 2026 23:05:44 +0100
+Subject: [PATCH] input: add a udev mouse driver
+
+Read each mouse separately through udev and evdev.
+---
+ src/osd/modules/input/input_udev.cpp  |  203 +++++++++++++++++++++++++++++++++
+ src/osd/modules/lib/osdobj_common.cpp |    1 
+ 2 files changed, 204 insertions(+)
+
 diff --git a/src/osd/modules/input/input_udev.cpp b/src/osd/modules/input/input_udev.cpp
 index 225ba88..2d54e66 100644
 --- a/src/osd/modules/input/input_udev.cpp

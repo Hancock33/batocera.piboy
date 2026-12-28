@@ -1,0 +1,108 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: cjom <55603581+cjom@users.noreply.github.com>
+Date: Sun, 24 Mar 2024 18:36:52 +0000
+Subject: [PATCH] Use configs instead of .config
+
+Change the configuration folder to match Batocera.
+---
+ docs/retroarch.6                         |    4 ++--
+ file_path_special.c                      |    4 ++--
+ frontend/drivers/platform_unix.c         |    4 ++--
+ pkg/sailfishos/retroarch-sailfishos.spec |    4 ++--
+ retroarch.c                              |    2 +-
+ 5 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/docs/retroarch.6 b/docs/retroarch.6
+index 9e3162f..2c1d443 100644
+--- a/docs/retroarch.6
++++ b/docs/retroarch.6
+@@ -22,7 +22,7 @@ It also features a simple built-in UI.
+ 
+ .TP
+ \fBLoad content, using a specific libretro core and config file.\fR
+-retroarch --config ~/.config/retroarch/retroarch.cfg --libretro /path/to/libretro/core.so /path/to/rom.rom --verbose
++retroarch --config ~/configs/retroarch/retroarch.cfg --libretro /path/to/libretro/core.so /path/to/rom.rom --verbose
+ 
+ .TP
+ \fBNo command line options will start RetroArch in menu mode.\fR
+@@ -160,7 +160,7 @@ Should this not be defined, \fBretroarch\fR will look in platform specific paths
+ /etc/retroarch.cfg should serve as a skeleton config only.
+ 
+ .IP
+-Unix-like systems will look in $XDG_CONFIG_HOME/retroarch/retroarch.cfg first. If $XDG_CONFIG_HOME is not defined, it is assumed to be $HOME/.config as per specification. Then it will try $HOME/.retroarch.cfg. If both paths fail, RetroArch will try to create a new, default config file in $XDG_CONFIG_HOME/retroarch/retroarch.cfg (or the $HOME/.config default for $XDG_CONFIG_HOME).
++Unix-like systems will look in $XDG_CONFIG_HOME/retroarch/retroarch.cfg first. If $XDG_CONFIG_HOME is not defined, it is assumed to be $HOME/configs as per specification. Then it will try $HOME/.retroarch.cfg. If both paths fail, RetroArch will try to create a new, default config file in $XDG_CONFIG_HOME/retroarch/retroarch.cfg (or the $HOME/configs default for $XDG_CONFIG_HOME).
+ If all fails, default settings will be assumed.
+ If RetroArch creates a new default config file, it will attempt to load the skeleton config file /etc/retroarch.cfg and use that as a basis.
+ This allows distributions to set up default paths for libretro cores, and similar things.
+diff --git a/file_path_special.c b/file_path_special.c
+index 057acac..dc98147 100644
+--- a/file_path_special.c
++++ b/file_path_special.c
+@@ -167,7 +167,7 @@ bool fill_pathname_application_data(char *s, size_t len)
+    const char *xdg     = getenv("XDG_CONFIG_HOME");
+    const char *appdata = getenv("HOME");
+ 
+-   /* XDG_CONFIG_HOME falls back to $HOME/.config with most Unix systems */
++   /* XDG_CONFIG_HOME falls back to $HOME/configs with most Unix systems */
+    /* On Haiku, it is set by default to /home/user/config/settings */
+    if (xdg)
+    {
+@@ -183,7 +183,7 @@ bool fill_pathname_application_data(char *s, size_t len)
+             "config/settings/retroarch/", len);
+ #else
+       fill_pathname_join(s, appdata,
+-            ".config/retroarch/", len);
++            "configs/retroarch/", len);
+ #endif
+       return true;
+    }
+diff --git a/frontend/drivers/platform_unix.c b/frontend/drivers/platform_unix.c
+index 369a4c2..f48e950 100644
+--- a/frontend/drivers/platform_unix.c
++++ b/frontend/drivers/platform_unix.c
+@@ -3331,7 +3331,7 @@ static void frontend_unix_get_env(int *argc,
+    {
+       size_t _len = 0;
+       strlcpy_append(base_path, sizeof(base_path), &_len, home);
+-      strlcpy_append(base_path, sizeof(base_path), &_len, "/.config/retroarch");
++      strlcpy_append(base_path, sizeof(base_path), &_len, "/configs/retroarch");
+    }
+    else
+       strlcpy_lit(base_path, "retroarch", sizeof(base_path));
+@@ -4136,7 +4136,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
+    if (xdg && *xdg)
+       fill_pathname_join(path, xdg, "retroarch", sizeof(path));
+    else if (home && *home)
+-      fill_pathname_join(path, home, ".config/retroarch", sizeof(path));
++      fill_pathname_join(path, home, "configs/retroarch", sizeof(path));
+ #endif
+ 
+    if (*path)
+diff --git a/pkg/sailfishos/retroarch-sailfishos.spec b/pkg/sailfishos/retroarch-sailfishos.spec
+index bbdc9ac..42992c5 100644
+--- a/pkg/sailfishos/retroarch-sailfishos.spec
++++ b/pkg/sailfishos/retroarch-sailfishos.spec
+@@ -41,8 +41,8 @@ make %{?_smp_mflags}
+ make install DESTDIR=%{buildroot}
+ # Configuration changes
+ sed -i \
+-  's|^# libretro_directory =.*|libretro_directory = "~/.config/retroarch/cores/"|;
+-   s|^# libretro_info_path =.*|libretro_info_path = "~/.config/retroarch/cores/"|;
++  's|^# libretro_directory =.*|libretro_directory = "~/configs/retroarch/cores/"|;
++   s|^# libretro_info_path =.*|libretro_info_path = "~/configs/retroarch/cores/"|;
+    s|^# joypad_autoconfig_dir =.*|joypad_autoconfig_dir = "/etc/retroarch/joypad"|;
+    s|^# video_fullscreen =.*|video_fullscreen = "true"|;
+    s|^# menu_driver =.*|menu_driver = "glui"|;
+diff --git a/retroarch.c b/retroarch.c
+index 75f8f53..f38cb2d 100644
+--- a/retroarch.c
++++ b/retroarch.c
+@@ -8483,7 +8483,7 @@ static void retroarch_print_help(const char *arg0)
+          "                                 "
+          "  $XDG_CONFIG_HOME/retroarch/retroarch.cfg,\n"
+          "                                 "
+-         "  $HOME/.config/retroarch/retroarch.cfg, and\n"
++         "  $HOME/configs/retroarch/retroarch.cfg, and\n"
+          "                                 "
+          "  $HOME/.retroarch.cfg.\n"
+          "                                 "

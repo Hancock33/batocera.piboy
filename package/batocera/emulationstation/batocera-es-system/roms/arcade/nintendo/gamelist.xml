@@ -163,7 +163,7 @@ Players are given a wide range of flexibility in controlling the difficulty leve
 	<game id="43125" source="ScreenScraper.fr">
 		<path>./skyskipr.zip</path>
 		<name>Sky Skipper</name>
-		<desc>The wonder kingdom is conquered by giant gorillas the player controls a hero pilot and your mission is to save the king and the royal family and his aides have been kidnaped and caged you must rescue and release them, dropping bombs on gorillas to knock them and catch with your plane all the characters, maneuvering through the maze stay alert to replenish your fuel tank and avoiding colliding with the environment to clear the stage.</desc>
+		<desc>The wonder kingdom is conquered by giant gorillas the player controls a hero pilot and your mission is to save the king and the royal family and his aides have been kidnapped and caged you must rescue and release them, dropping bombs on gorillas to knock them and catch with your plane all the characters, maneuvering through the maze stay alert to replenish your fuel tank and avoiding colliding with the environment to clear the stage.</desc>
 		<rating>0.5</rating>
 		<releasedate>19810101T000000</releasedate>
 		<developer>Nintendo</developer>
@@ -533,7 +533,7 @@ It has more animations, a slightly different palette and zero game modes. Instea
 
 Enjoy a familiar pinball game where the player controls the paddles of a virtual pinball machine. The game has two screens to represent the traditional pinball table and one for a bonus mode. Play begins when the player launches a ball with the plunger from the first screen the bottom of the pinball table through the top of the screen to the second screen. Play will move to the first screen if the ball falls through the bottom of the top screen and will return to the top screen if the ball is hit back through the space at the top of the first screen. The player controls the flippers on either screen to deflect the ball to keep it from falling off the bottom of the lower screen.
 
-Pinball has some many bonnus and also had a secondary Breakout like mode, which the player reaches by hitting the ball into a bonus hole that takes the player to a bonus stage where they control Mario carrying a platform. The object of this mode is to rescue Pauline. The player achieves this by bouncing the ball on the Mario's platform and hitting various targets, the destruction of which also earns them points. When the blocks under her are all gone, she will drop. you must catching her on Mario's platform to earns  bonus points, but you must release pauline it in one of the side platforms and not let it fall, while holding the ball bounce to continue to earn points until the ball falls and go to start.</desc>
+Pinball has some many bonus and also had a secondary Breakout like mode, which the player reaches by hitting the ball into a bonus hole that takes the player to a bonus stage where they control Mario carrying a platform. The object of this mode is to rescue Pauline. The player achieves this by bouncing the ball on the Mario's platform and hitting various targets, the destruction of which also earns them points. When the blocks under her are all gone, she will drop. you must catching her on Mario's platform to earns  bonus points, but you must release pauline it in one of the side platforms and not let it fall, while holding the ball bounce to continue to earn points until the ball falls and go to start.</desc>
 		<rating>0.3</rating>
 		<releasedate>19840101T000000</releasedate>
 		<developer>Nintendo</developer>

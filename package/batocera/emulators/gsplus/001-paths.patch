@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lio <lionel.bringuier@gmail.com>
+Date: Mon, 16 Aug 2021 06:01:55 -0700
+Subject: [PATCH] sim65816: use the Batocera folders
+
+Look in the GSplus configuration folder and in /userdata/bios.
+---
+ src/sim65816.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/src/sim65816.c b/src/sim65816.c
 index b2fdde0..b3748d8 100644
 --- a/src/sim65816.c

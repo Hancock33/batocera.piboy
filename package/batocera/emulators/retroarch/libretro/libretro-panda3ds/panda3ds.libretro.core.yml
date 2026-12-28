@@ -3,7 +3,6 @@ features:
   - padtokeyboard
 shared_features:
   - autosave
-  - rewind
   - use_guns
   - use_wheels
   - wheel_rotation
@@ -114,11 +113,11 @@ custom_features:
 file_extensions:
   - 3ds
   - 3dsx
-  - elf
+  - app
   - axf
   - cci
   - cxi
-  - app
+  - elf
 systems:
   - 3ds
 

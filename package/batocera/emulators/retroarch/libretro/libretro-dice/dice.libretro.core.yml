@@ -208,7 +208,7 @@ custom_features:
       "14": 14
       "15": 15
 file_extensions:
-  - zip
   - dmy
+  - zip
 systems:
   - dice

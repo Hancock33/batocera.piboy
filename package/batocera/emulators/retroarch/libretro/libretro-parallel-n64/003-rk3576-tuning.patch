@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 3 Jul 2026 10:25:51 +1000
+Subject: [PATCH] Makefile: add the RK3576
+
+Set the build options, with OpenGL ES and the AArch64 recompiler.
+---
+ Makefile |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
@@ -10,7 +20,7 @@ diff --git a/Makefile b/Makefile
  else ifneq (,$(findstring sm8250,$(platform)))
     override platform += unix
  else ifneq (,$(findstring n2,$(platform)))
-@@ -262,6 +264,16 @@ else ifneq (,$(findstring unix,$(platform)))
+@@ -300,6 +302,16 @@ else ifneq (,$(findstring unix,$(platform)))
        CPUFLAGS += -D__NEON_OPT -march=armv8.2-a+crypto+dotprod+rcpc+sb+ssbs -mcpu=cortex-a76.cortex-a55 -mtune=cortex-a76.cortex-a55
     endif
     

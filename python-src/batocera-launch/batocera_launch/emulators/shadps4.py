@@ -36,6 +36,7 @@ _logger = logging.getLogger(__name__)
 _SAVES: Final = Path('/userdata/saves/shadps4')
 _ROM_DIR: Final = ROMS / 'ps4'
 _DLC_DIR: Final = _ROM_DIR / 'DLC'
+_CRITICAL_LOG_FILTER: Final = '*:Critical'
 
 
 def _default_config(discrete_index: int, width: int, height: int, /) -> dict[str, dict[str, Any]]:
@@ -88,9 +89,6 @@ def _default_config(discrete_index: int, width: int, height: int, /) -> dict[str
             'show_fps_counter': False,
             'show_splash': False,
             'sys_modules_dir': '',
-            'trophy_notification_duration': 6.0,
-            'trophy_notification_side': 'right',
-            'trophy_popup_disabled': False,
             'volume_slider': 100,
         },
         'Input': {
@@ -226,7 +224,12 @@ class Shadps4(Emulator):
         vulkan_config['pipeline_cache_archived'] = self.config.get_bool('shadps4_pipeline_cache')
 
         log_config = config.setdefault('Log', {})
-        log_config['enable'] = self.config.get_bool('shadps4_logging')
+        # Disabling the log also hides the reason for a crash, so only lower it to critical messages
+        log_config['enable'] = True
+        if not self.config.get_bool('shadps4_logging'):
+            log_config['filter'] = _CRITICAL_LOG_FILTER
+        elif log_config.get('filter') == _CRITICAL_LOG_FILTER:
+            log_config['filter'] = ''
 
         json_file.write_text(json.dumps(config, indent=2), encoding='utf-8')
 

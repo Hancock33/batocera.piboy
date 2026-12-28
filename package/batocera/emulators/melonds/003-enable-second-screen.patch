@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 16 Nov 2025 10:32:49 +1000
+Subject: [PATCH] Add options for the second screen
+
+Add settings for the rotation, layout and size of the second window.
+---
+ src/frontend/qt_sdl/Config.cpp |   11 +++++++++++
+ src/frontend/qt_sdl/Window.cpp |    4 +++-
+ src/frontend/qt_sdl/main.cpp   |    6 +++++-
+ 3 files changed, 19 insertions(+), 2 deletions(-)
+
 diff --git a/src/frontend/qt_sdl/Config.cpp b/src/frontend/qt_sdl/Config.cpp
 index 27f0767..5f043f7 100644
 --- a/src/frontend/qt_sdl/Config.cpp

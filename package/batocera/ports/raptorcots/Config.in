@@ -1,13 +1,11 @@
 config BR2_PACKAGE_RAPTORCOTS
 	bool "raptorcots"
 	depends on BR2_INSTALL_LIBSTDCPP
-	select BR2_PACKAGE_OPENAL
+	select BR2_PACKAGE_ALSA_LIB
 	select BR2_PACKAGE_SDL2
-	select BR2_PACKAGE_SDL2_MIXER
-	select BR2_PACKAGE_SDL2_TTF
 
 	help
-	  Reversed-engineered source port from
+	  Reverse-engineered source port of
 	  Raptor Call Of The Shadows
 
 	  https://github.com/skynettx/raptor

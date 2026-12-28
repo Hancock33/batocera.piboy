@@ -1,7 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 21 Mar 2026 07:53:49 +1000
+Subject: [PATCH] cmake: do not use hidapi
+
+Remove the Wii Remote and Steam Deck code which needs the library.
+---
+ Source/Core/Core/CMakeLists.txt        |    9 ---------
+ Source/Core/InputCommon/CMakeLists.txt |   10 ----------
+ 2 files changed, 19 deletions(-)
+
 diff --git a/Source/Core/Core/CMakeLists.txt b/Source/Core/Core/CMakeLists.txt
 --- a/Source/Core/Core/CMakeLists.txt
 +++ b/Source/Core/Core/CMakeLists.txt
-@@ -825,15 +825,6 @@ if(CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
+@@ -822,15 +822,6 @@ if(CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
    target_link_options(core PUBLIC -Wl,-zwxneeded)
  endif()
  

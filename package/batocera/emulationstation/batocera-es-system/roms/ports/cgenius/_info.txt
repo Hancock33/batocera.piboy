@@ -1,4 +1,4 @@
 ## SYSTEM COMMANDER GENIUS ##
 -------------------------------------------------------------------------------
-ROM files extensions accepted: ".zip"
+ROM files extensions accepted: ".cgenius .zip"
 

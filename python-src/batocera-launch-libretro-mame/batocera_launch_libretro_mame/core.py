@@ -65,71 +65,38 @@ class MAME(MAMEControllers, MAMECommand, MAMEBase):
             custom_config.set('input_hotkey_block_delay', 600)
 
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
-        if self.config.core != 'same_cdi':
-            # Lightgun mode
-            core_options.set('mame_lightgun_mode', 'lightgun' if self.config.use_guns and self.guns else 'disabled')
+        # Lightgun mode
+        core_options.set('mame_lightgun_mode', 'lightgun' if self.config.use_guns and self.guns else 'disabled')
 
-            # Enable cheats
-            core_options.set('mame_cheats_enable', 'enabled')
+        # Enable cheats
+        core_options.set('mame_cheats_enable', 'enabled')
 
-            # CPU Overclock
-            core_options.set_from_config('mame_cpu_overclock', default='default')
+        # CPU Overclock
+        core_options.set_from_config('mame_cpu_overclock', default='default')
 
-            # Video Resolution
-            altres = self.config.get('mame_altres', '640x480')
-            if altres == '1600x800':
-                altres = '1600x900'
-            core_options.set('mame_altres', altres)
-            # The core ignores altres unless the alternate renderer is on
-            core_options.set('mame_alternate_renderer', 'disabled' if altres == '640x480' else 'enabled')
+        # Video Resolution
+        altres = self.config.get('mame_altres', '640x480')
+        if altres == '1600x800':
+            altres = '1600x900'
+        core_options.set('mame_altres', altres)
+        # The core ignores altres unless the alternate renderer is on
+        core_options.set('mame_alternate_renderer', 'disabled' if altres == '640x480' else 'enabled')
 
-            # Disable controller profiling
-            core_options.set('mame_buttons_profiles', 'disabled')
+        # Disable controller profiling
+        core_options.set('mame_buttons_profiles', 'disabled')
 
-            # Software Lists (MESS)
-            core_options.set('mame_softlists_enable', 'disabled')
-            core_options.set('mame_softlists_auto_media', 'disabled')
+        # Software Lists (MESS)
+        core_options.set('mame_softlists_enable', 'disabled')
+        core_options.set('mame_softlists_auto_media', 'disabled')
 
-            # Enable config reading (for controls)
-            core_options.set('mame_read_config', 'enabled')
+        # Enable config reading (for controls)
+        core_options.set('mame_read_config', 'enabled')
 
-            # Use CLI (via CMD file) to boot
-            core_options.set('mame_boot_from_cli', 'enabled')
+        # Use CLI (via CMD file) to boot
+        core_options.set('mame_boot_from_cli', 'enabled')
 
-            # Activate mouse for Mac & Archimedes
-            core_options.set(
-                'mame_mouse_enable', 'enabled' if self.system in {'macintosh', 'archimedes'} else 'disabled'
-            )
-
-        else:
-            # Lightgun mode
-            core_options.set('same_cdi_lightgun_mode', 'lightgun')
-
-            # Enable cheats
-            core_options.set('same_cdi_cheats_enable', 'enabled')
-
-            # CPU Overclock
-            core_options.set_from_config('same_cdi_cpu_overclock', default='default')
-
-            # Video Resolution
-            altres = self.config.get('same_cdi_altres', '640x480')
-            if altres == '1600x800':
-                altres = '1600x900'
-            core_options.set('same_cdi_altres', altres)
-            # The core ignores altres unless the alternate renderer is on
-            core_options.set('same_cdi_alternate_renderer', 'disabled' if altres == '640x480' else 'enabled')
-
-            # Disable controller profiling
-            core_options.set('same_cdi_buttons_profiles', 'disabled')
-            # Software Lists (MESS)
-            core_options.set('same_cdi_softlists_enable', 'disabled')
-            core_options.set('same_cdi_softlists_auto_media', 'disabled')
-            # Enable config reading (for controls)
-            core_options.set('same_cdi_read_config', 'enabled')
-            # Use CLI (via CMD file) to boot
-            core_options.set('same_cdi_boot_from_cli', 'enabled')
-            # Activate mouse
-            core_options.set('same_cdi_mouse_enable', 'enabled')
+        # Activate mouse for Mac & Archimedes
+        core_options.set('mame_mouse_enable', 'enabled' if self.system in {'macintosh', 'archimedes'} else 'disabled')
 
     def get_pedal_config_name_for_player(self, player_number: int, /) -> str:
         return f'input_player{player_number}_gun_aux_a'

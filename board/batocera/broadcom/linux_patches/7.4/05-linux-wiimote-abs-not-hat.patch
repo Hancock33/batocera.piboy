@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 17 Dec 2016 12:53:30 +0100
+Subject: [PATCH] HID: wiimote: report the extension D-pad and sticks on standard axes
+
+Change the axes used by the Wii extension controllers so they are
+detected as normal joystick axes rather than extra hats.
+---
+ drivers/hid/hid-wiimote-modules.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/hid/hid-wiimote-modules.c b/drivers/hid/hid-wiimote-modules.c
+index 16f3e6ca3b03..ff1b95e3794b 100644
+--- a/drivers/hid/hid-wiimote-modules.c
++++ b/drivers/hid/hid-wiimote-modules.c
+@@ -1234,12 +1234,16 @@ static int wiimod_classic_probe(const struct wiimod_ops *ops,
+ 			wdata->extension.input->keybit);
+ 
+ 	set_bit(EV_ABS, wdata->extension.input->evbit);
++	set_bit(ABS_HAT0X, wdata->extension.input->absbit);
++	set_bit(ABS_HAT0Y, wdata->extension.input->absbit);
+ 	set_bit(ABS_HAT1X, wdata->extension.input->absbit);
+ 	set_bit(ABS_HAT1Y, wdata->extension.input->absbit);
+ 	set_bit(ABS_HAT2X, wdata->extension.input->absbit);
+ 	set_bit(ABS_HAT2Y, wdata->extension.input->absbit);
+-	set_bit(ABS_HAT3X, wdata->extension.input->absbit);
+-	set_bit(ABS_HAT3Y, wdata->extension.input->absbit);
++	input_set_abs_params(wdata->extension.input,
++			     ABS_HAT0X, -30, 30, 1, 1);
++	input_set_abs_params(wdata->extension.input,
++			     ABS_HAT0Y, -30, 30, 1, 1);
+ 	input_set_abs_params(wdata->extension.input,
+ 			     ABS_HAT1X, -30, 30, 1, 1);
+ 	input_set_abs_params(wdata->extension.input,
+@@ -1248,10 +1252,6 @@ static int wiimod_classic_probe(const struct wiimod_ops *ops,
+ 			     ABS_HAT2X, -30, 30, 1, 1);
+ 	input_set_abs_params(wdata->extension.input,
+ 			     ABS_HAT2Y, -30, 30, 1, 1);
+-	input_set_abs_params(wdata->extension.input,
+-			     ABS_HAT3X, -30, 30, 1, 1);
+-	input_set_abs_params(wdata->extension.input,
+-			     ABS_HAT3Y, -30, 30, 1, 1);
+ 
+ 	ret = input_register_device(wdata->extension.input);
+ 	if (ret)

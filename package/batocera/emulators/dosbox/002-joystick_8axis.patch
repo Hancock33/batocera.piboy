@@ -1,7 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Laurent Merckx <laurent-merckx@skynet.be>
+Date: Thu, 9 Jun 2016 20:05:38 +0200
+Subject: [PATCH] Support joysticks with 8 axes
+
 Allow to support hardware joysticks with 8 axis. Caution: Emulated joystick remains unchanged !
 Only done for mapping purpose (all axis, hats and buttons are now mappable).
 
 Signed-off-by: Laurent Merckx <laurent-merckx@skynet.be>
+---
+ src/gui/sdl_mapper.cpp |   18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/src/gui/sdl_mapper.cpp b/src/gui/sdl_mapper.cpp
 index a285c7c..f6b1d63 100644

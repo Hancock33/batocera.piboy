@@ -1,4 +1,15 @@
-Keep logs, saves, configs, cache and screenshots under /userdata
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc <dmanlfc@gmail.com>
+Date: Thu, 13 Oct 2022 21:54:40 +1000
+Subject: [PATCH] Keep logs, saves, configs, cache and screenshots under /userdata
+
+Use the Batocera folders instead of the ones in the home folder.
+---
+ src/Cemu/Logging/CemuLogging.cpp                   |    2 +-
+ .../ExceptionHandler/ExceptionHandler_win32.cpp    |    2 +-
+ src/gui/wxgui/CemuApp.cpp                          |    7 +++----
+ src/gui/wxgui/input/HotkeySettings.cpp             |    2 +-
+ 4 files changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/src/Cemu/Logging/CemuLogging.cpp b/src/Cemu/Logging/CemuLogging.cpp
 index 1776551..556ec7b 100644
@@ -27,10 +38,10 @@ index 934a297..5eaeefc 100644
  
  	exit(0);
 diff --git a/src/gui/wxgui/CemuApp.cpp b/src/gui/wxgui/CemuApp.cpp
-index 4327a4d..e452a87 100644
+index e86dfb0..0a0a770 100644
 --- a/src/gui/wxgui/CemuApp.cpp
 +++ b/src/gui/wxgui/CemuApp.cpp
-@@ -161,11 +161,10 @@ void CemuApp::DeterminePaths(std::set<fs::path>& failedWriteAccess) // for Linux
+@@ -162,11 +162,10 @@ void CemuApp::DeterminePaths(std::set<fs::path>& failedWriteAccess) // for Linux
  			return dir;
  		};
  		wxString homeDir = wxFileName::GetHomeDir();
@@ -46,7 +57,7 @@ index 4327a4d..e452a87 100644
  	ActiveSettings::SetPaths(isPortable, exePath, user_data_path, config_path, cache_path, data_path, failedWriteAccess);
  }
 diff --git a/src/gui/wxgui/input/HotkeySettings.cpp b/src/gui/wxgui/input/HotkeySettings.cpp
-index d84ffa1..c8f41a0 100644
+index 28b5c3b..e5887a3 100644
 --- a/src/gui/wxgui/input/HotkeySettings.cpp
 +++ b/src/gui/wxgui/input/HotkeySettings.cpp
 @@ -19,7 +19,7 @@

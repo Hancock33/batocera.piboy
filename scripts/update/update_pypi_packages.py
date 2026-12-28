@@ -25,7 +25,6 @@ import datetime
 import hashlib
 import io
 import json
-import os
 import re
 import sys
 import tarfile
@@ -163,7 +162,7 @@ def lookup(pkg, index):
 
 def apply_update(pkg, rel, license_hashes):
     prefix = pkg.prefix
-    old_ver, old_src = pkg.version, pkg.source
+    old_src = pkg.source
     text = pkg.text
     new_src_raw = rel["filename"].replace(rel["version"], f"$({prefix}_VERSION)")
     text = re.sub(rf"^({prefix}_VERSION\s*=\s*).*$", rf"\g<1>{rel['version']}", text, flags=re.M)

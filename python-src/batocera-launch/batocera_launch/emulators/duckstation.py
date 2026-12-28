@@ -20,13 +20,14 @@
 
 from __future__ import annotations
 
+from io import StringIO
 from os import environ
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import BATOCERA_SHARE_DIR, BIOS, CACHE, CHEATS, CONFIGS, ROMS, SAVES, SCREENSHOTS
+from batocera_common.paths import BIOS, CACHE, CHEATS, CONFIGS, ROMS, SAVES, SCREENSHOTS
 from batocera_launch import BatoceraException, Command, Emulator, Gun, HotkeysContext, state_manager
 
 if TYPE_CHECKING:
@@ -34,18 +35,26 @@ if TYPE_CHECKING:
 
 _LANGUAGES: Final = {
     'en_US': 'en',
+    'da_DK': 'da',
     'de_DE': 'de',
     'fr_FR': 'fr',
-    'es_ES': 'es',
+    'es_ES': 'es-ES',
+    'es_MX': 'es',
     'he_IL': 'he',
     'it_IT': 'it',
     'ja_JP': 'ja',
+    'ko_KR': 'ko',
+    'nb_NO': 'no',
     'nl_NL': 'nl',
     'pl_PL': 'pl',
-    'pt_BR': 'pt-br',
-    'pt_PT': 'pt-pt',
+    'pt_BR': 'pt-BR',
+    'pt_PT': 'pt-PT',
     'ru_RU': 'ru',
-    'zh_CN': 'zh-cn',
+    'sv_SE': 'sv',
+    'tr_TR': 'tr',
+    'uk_UA': 'uk',
+    'vi_VN': 'vi',
+    'zh_CN': 'zh-CN',
 }
 
 _BIOS_LISTS: Final[Mapping[str, Sequence[str]]] = {
@@ -77,6 +86,21 @@ _BIOS_REGION_KEYS: Final = {'NTSCU': 'PathNTSCU', 'PAL': 'PathPAL', 'NTSCJ': 'Pa
 _PEDAL_KEYS: Final = {1: 'c', 2: 'v', 3: 'b', 4: 'n'}
 
 _STATE_SLOTS: Final = range(1, 11)
+
+# DuckStation sizes the rewind buffer in MB. A state takes up to about 7.6MB (System::GetRewindSlotSize),
+# whatever the rendering resolution, so this always leaves room for the whole duration.
+_REWIND_STATE_MB: Final = 8
+
+# Menu value: (total seconds, seconds between states)
+_REWIND: Final[Mapping[str, tuple[int, float]]] = {
+    '5': (5, 0.05),
+    '10': (10, 0.1),
+    '15': (15, 1),
+    '30': (30, 1),
+    '60': (60, 1),
+    '90': (90, 1),
+    '120': (120, 1),
+}
 
 # SDL2 pad bindings are identical for every controller
 _PAD_BINDINGS: Final = {
@@ -198,7 +222,8 @@ class Duckstation(Emulator):
         return Path('/usr/bin/duckstation/resources/gamecontrollerdb.txt')
 
     def _write_settings(self) -> None:
-        settings = CaseSensitiveConfigParser(interpolation=None)
+        # DuckStation repeats a key that has several values, which a strict parser rejects
+        settings = CaseSensitiveConfigParser(interpolation=None, strict=False)
         settings_path = self.config_dir / 'settings.ini'
         if settings_path.exists():
             settings.read(settings_path)
@@ -230,7 +255,6 @@ class Duckstation(Emulator):
         settings.set('Main', 'StartPaused', 'false')
         settings.set('Main', 'StartFullscreen', 'true')
         settings.set('Main', 'PauseOnFocusLoss', 'false')
-        settings.set('Main', 'PauseOnMenu', 'true')
         settings.set('Main', 'ConfirmPowerOff', 'false')
         settings.set('Main', 'ApplyGameSettings', 'true')
         settings.set('Main', 'SetupWizardIncomplete', 'false')
@@ -238,25 +262,19 @@ class Duckstation(Emulator):
         settings.set('Main', 'SyncToHostRefreshRate', self.config.get('duckstation_hrr', 'false'))
 
         # Rewind
-        settings.set('Main', 'RewindEnable', 'true')
-        settings.set('Main', 'RewindFrequency', '1')  # Frame skipped each seconds
-        match self.config.get('duckstation_rewind'):
-            case '120' | '90' | '60' | '30' | '15' as rewind:
-                settings.set('Main', 'RewindSaveSlots', rewind)  # Total duration available in sec
-            case '10':
-                settings.set('Main', 'RewindSaveSlots', '100')
-                settings.set('Main', 'RewindFrequency', '0.100000')
-            case '5':
-                settings.set('Main', 'RewindSaveSlots', '50')
-                settings.set('Main', 'RewindFrequency', '0.050000')
-            case _:
-                settings.set('Main', 'RewindEnable', 'false')
+        settings.remove_option('Main', 'RewindSaveSlots')
+        if rewind := _REWIND.get(self.config.get_str('duckstation_rewind', 'false')):
+            duration, frequency = rewind
+            settings.set('Main', 'RewindEnable', 'true')
+            settings.set('Main', 'RewindFrequency', f'{frequency:.6f}')  # Seconds between states
+            settings.set('Main', 'RewindBufferSizeMB', str(round(duration / frequency) * _REWIND_STATE_MB))
+        else:
+            settings.set('Main', 'RewindEnable', 'false')
 
         settings.set('Main', 'EnableDiscordPresence', 'false')
         settings.set('Main', 'Language', _language())
 
         ## [ControllerPorts]
-        settings.set('ControllerPorts', 'ControllerSettingsMigrated', 'true')
         settings.set('ControllerPorts', 'MultitapMode', 'Disabled')
         settings.set('ControllerPorts', 'PointerXScale', '8')
         settings.set('ControllerPorts', 'PointerYScale', '8')
@@ -265,7 +283,6 @@ class Duckstation(Emulator):
 
         ## [Console]
         settings.set('Console', 'Region', self.config.get('duckstation_region', 'Auto'))
-        settings.set('Console', 'EnableCheats', self.config.get('duckstation_cheats', 'False'))
 
         ## [BIOS]
         settings.set('BIOS', 'SearchDirectory', str(BIOS))
@@ -291,20 +308,31 @@ class Duckstation(Emulator):
         # Multisampling force (MSAA or SSAA) - no GUI option anymore...
         settings.set('GPU', 'PerSampleShading', 'false')
         settings.set('GPU', 'Multisamples', '1')
-        settings.set('GPU', 'ThreadedPresentation', self.config.get('duckstation_threadedpresentation', 'false'))
         settings.set('GPU', 'ResolutionScale', self.config.get('duckstation_resolution_scale', '1'))
         settings.set('GPU', 'WidescreenHack', self.config.get('duckstation_widescreen_hack', 'false'))
-        settings.set('GPU', 'ForceNTSCTimings', self.config.get('duckstation_60hz', 'false'))
-        settings.set('GPU', 'TextureFilter', self.config.get('duckstation_texture_filtering', 'Nearest'))
+        settings.set(
+            'GPU', 'ForceVideoTiming', self.config.get_bool('duckstation_60hz', return_values=('NTSC', 'Disabled'))
+        )
+        # The names are case-sensitive; older menus saved Jinc2
+        texture_filter = self.config.get_str('duckstation_texture_filtering', 'Nearest')
+        settings.set('GPU', 'TextureFilter', texture_filter.replace('Jinc2', 'JINC2'))
         pgxp = self.config.get('duckstation_pgxp', 'true')
         settings.set('GPU', 'PGXPEnable', pgxp)
         settings.set('GPU', 'PGXPCulling', pgxp)
         settings.set('GPU', 'PGXPTextureCorrection', pgxp)
-        settings.set('GPU', 'PGXPPreserveProjFP', pgxp)
+        # Automatic follows DuckStation's game database
+        settings.set('GPU', 'PGXPPreserveProjFP', 'Automatic')
         settings.set('GPU', 'PGXPDepthBuffer', self.config.get('duckstation_pgxp_depth', 'false'))
-        settings.set('GPU', 'TrueColor', self.config.get('duckstation_truecolour', 'false'))
-        settings.set('GPU', 'ScaledDithering', self.config.get('duckstation_dithering', 'true'))
-        settings.set('GPU', 'DisableInterlacing', self.config.get('duckstation_interlacing', 'false'))
+        if self.config.get_bool('duckstation_truecolour'):
+            dithering_mode = 'TrueColor'
+        else:
+            dithering_mode = self.config.get_bool('duckstation_dithering', True, return_values=('Scaled', 'Unscaled'))
+        settings.set('GPU', 'DitheringMode', dithering_mode)
+        settings.set(
+            'GPU',
+            'DeinterlacingMode',
+            self.config.get_bool('duckstation_interlacing', return_values=('Progressive', 'Adaptive')),
+        )
 
         if antialiasing := self.config.get_str('duckstation_antialiasing'):
             if 'ssaa' in antialiasing:
@@ -313,8 +341,10 @@ class Duckstation(Emulator):
             else:
                 settings.set('GPU', 'Multisamples', antialiasing)
                 settings.set('GPU', 'PerSampleShading', 'false')
-        settings.set('GPU', 'EnableTextureCache', 'true')
-        settings.set('GPU', 'UseSoftwareRendererForReadbacks', 'true')
+        # Also draws everything on the CPU, can be turned off in batocera.conf on slow boards
+        settings.set(
+            'GPU', 'UseSoftwareRendererForReadbacks', self.config.get('duckstation_software_readbacks', 'true')
+        )
 
         ## [Display]
         aspect_ratio = self.config.get_str('duckstation_ratio')
@@ -354,6 +384,7 @@ class Duckstation(Emulator):
         if self.config.get_bool('retroachievements'):
             settings.set('Cheevos', 'Enabled', 'true')
             settings.set('Cheevos', 'Username', self.config.get('retroachievements.username', ''))
+            # Plain token, 008-plain-token.patch lets DuckStation accept it
             settings.set('Cheevos', 'Token', self.config.get('retroachievements.token', ''))
             # For "hardcore" retroachievement points (no save, no rewind...)
             settings.set(
@@ -365,27 +396,21 @@ class Duckstation(Emulator):
             settings.set('Cheevos', 'Enabled', 'false')
 
         ## [TextureReplacements]
-        # Texture replacements live in saves/textures/<psx game id>, Normal by default
-        enable_vram_write_replacements = 'true'
-        preload_textures = 'true'
+        # Texture replacements live in system/configs/duckstation/textures/<psx game id>, Normal by default
+        custom_textures = self.config.get_str('duckstation_custom_textures', 'normal')
+        enable_replacements = 'false' if custom_textures in ('false', '0') else 'true'
 
-        match self.config.get('duckstation_custom_textures'):
-            case 'false' | '0':
-                enable_vram_write_replacements = 'false'
-            case 'preload':
-                preload_textures = 'true'
-            case _:
-                pass
-
-        settings.set('TextureReplacements', 'EnableVRAMWriteReplacements', enable_vram_write_replacements)
-        settings.set('TextureReplacements', 'PreloadTextures', preload_textures)
+        # Replacements need the texture cache, which only costs time without them
+        settings.set('GPU', 'EnableTextureCache', enable_replacements)
+        settings.set('TextureReplacements', 'EnableTextureReplacements', enable_replacements)
+        settings.set('TextureReplacements', 'EnableVRAMWriteReplacements', enable_replacements)
+        settings.set('TextureReplacements', 'PreloadTextures', 'true' if custom_textures == 'preload' else 'false')
 
         ## [InputSources]
         settings.set('InputSources', 'SDL', 'true')
         settings.set('InputSources', 'SDLControllerEnhancedMode', 'false')
-        settings.set('InputSources', 'Evdev', 'false')
         settings.set('InputSources', 'XInput', 'false')
-        settings.set('InputSources', 'RawInput', 'false')
+        settings.set('InputSources', 'RawInput', 'true' if self.config.use_guns and self.guns else 'false')
 
         ## [MemoryCards]
         settings.set('MemoryCards', 'Directory', '../../../saves/duckstation/memcards')
@@ -425,8 +450,9 @@ class Duckstation(Emulator):
             settings.set('UI', 'UnofficialBuildWarningConfirmed', 'true')
 
         settings_path.parent.mkdir(parents=True, exist_ok=True)
-        with settings_path.open('w') as config_file:
-            settings.write(config_file)
+        content = StringIO()
+        settings.write(content)
+        settings_path.write_text(content.getvalue().replace('\n\t', '\n'))
 
     def _write_pads(self, settings: CaseSensitiveConfigParser, /) -> None:
         for player in range(1, 9):
@@ -452,8 +478,6 @@ class Duckstation(Emulator):
             for option, binding in _PAD_BINDINGS.items():
                 settings.set(section, option, f'{sdl}/{binding}')
 
-            settings.set(section, 'VibrationBias', '8')
-
             # D-Pad to Joystick
             digitalmode = self.config.get_str('duckstation_digitalmode')
             settings.set(section, 'AnalogDPadInDigitalMode', digitalmode or 'false')
@@ -470,29 +494,34 @@ class Duckstation(Emulator):
                 settings.set(section, 'Left', f'{sdl}/A')
 
     def _write_guns(self, settings: CaseSensitiveConfigParser, /) -> None:
-        if self.config.use_guns and self.guns:
+        if not (self.config.use_guns and self.guns):
             return
 
         for player, _ in enumerate(self.guns[:8], start=1):
             section = f'Pad{player}'
             pointer = f'Pointer-{player - 1}'
-            # Gun mapping is hardcoded into patch.
+            settings.set(section, 'Pointer', pointer)
+            settings.set(section, 'Trigger', f'{pointer}/LeftButton')
             # Justifier ROM mapping: BTN_LEFT = Trigger | BTN_RIGHT = Back | BTN_MIDDLE = Start
             if self.metadata.get('gun_type') == 'justifier':
                 settings.set(section, 'Type', 'Justifier')
+                settings.set(section, 'Back', f'{pointer}/RightButton')
+                settings.set(section, 'Start', f'{pointer}/MiddleButton')
             else:
                 # GunCon ROM mapping: BTN_LEFT = Trigger | BTN_RIGHT = A | BTN_MIDDLE = B
                 settings.set(section, 'Type', 'GunCon')
-                # Pedal key for button A
+                settings.set(section, 'B', f'{pointer}/MiddleButton')
+                # Button A is the right button or the pedal key. DuckStation reads a repeated key as one more
+                # binding of the same input; configparser can't write a key twice, hence the newline
+                button_a = f'{pointer}/RightButton'
                 pedal_key = self.config.get_str(f'controllers.pedals{player}', _PEDAL_KEYS.get(player))
                 if pedal_key:
-                    settings.set(section, 'A', f'{pointer}/RightButton & Keyboard/{pedal_key.upper()}')
-                else:
-                    settings.set(section, 'A', f'{pointer}/RightButton')
+                    button_a += f'\nA = Keyboard/{pedal_key.upper()}'
+                settings.set(section, 'A', button_a)
 
-            # Crosshairs - BGR colour code. Player 1 red; player 2 blue.
+            # Crosshairs - RGB colour code. Player 1 red; the others blue.
             settings.set(section, 'CrosshairScale', self.config.get('duckstation_crosshair', '0'))
-            settings.set(section, 'CrosshairColor', '0000FF' if player == 1 else 'FF0000')
+            settings.set(section, 'CrosshairColor', 'FF0000' if player == 1 else '0000FF')
 
     async def configure(self) -> Command:
         rom = _rewrite_m3u_full_path(self.rom) if self.rom.suffix == '.m3u' else self.rom
@@ -509,21 +538,9 @@ class Duckstation(Emulator):
         ]
 
         env: dict[str, str | Path] = {
-            'LD_LIBRARY_PATH': '/usr/lib/stenzek-shaderc:/lib:/usr/lib',
             'XDG_CONFIG_HOME': CONFIGS,
             'SDL_JOYSTICK_HIDAPI': '0',
             **dict(Gun.get_envs_for_lightguns_sorting(self.guns)),
         }
 
         return Command(args, env=env)
-
-    def _determine_pgxp_config(self) -> str:
-        pgxp = self.config.get('duckstation_pgxp', 'true')
-        arch_path = BATOCERA_SHARE_DIR / 'batocera.arch'
-
-        if arch_path.exists():
-            arch = arch_path.read_text().strip()
-            if arch != 'x86_64':
-                pgxp = 'false'
-
-        return pgxp

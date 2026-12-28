@@ -72,7 +72,7 @@ def _board_sysconfig() -> Path | None:
 
 
 def settings_sections(system: str, rom: Path, /) -> Iterator[str]:
-    # sanitise rule by EmulationStation
+    # sanitisation rule from EmulationStation
     # see FileData::getConfigurationName() on batocera-emulationstation
     settings_name = rom.name.replace('=', '').replace('#', '')
 

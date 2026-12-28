@@ -71,18 +71,12 @@ laser310:
 lcdgames:
   emulator: mame
   core:     mame
-model1:
-  emulator: keisho
-  core:     keisho
-model2:
-  emulator: keisho
-  core:     keisho
 n64:
   emulator: libretro
   core:     mupen64plus-next
 nds:
-  emulator: drastic
-  core:     drastic
+  emulator: dsperate
+  core:     dsperate
 oricatmos:
   emulator: clk
   core:     clk
@@ -95,14 +89,10 @@ ps2:
 pv1000:
   emulator: mame
   core:     mame
-quake3:
-  emulator: vkquake3
-  core:     vkquake3
 saturn:
   emulator: ymir
   core:     ymir
   options:
-    decorations: none
     hud_support: none
 socrates:
   emulator: mame

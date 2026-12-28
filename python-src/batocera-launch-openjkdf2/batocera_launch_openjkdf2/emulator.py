@@ -36,6 +36,40 @@ _logger = logging.getLogger(__name__)
 
 _BINARY_SRC: Final = Path('/usr/bin/openjkdf2')
 
+# The game's own defaults for an Xbox style pad. The sticks are always bound by the game.
+_PAD_BINDS: Final = [
+    'bind 74 256 0x2\n',  # A: select the last item
+    'bind 5 257 0x2\n',  # B: crouch
+    'bind 12 258 0x2\n',  # X: activate
+    'bind 4 259 0x2\n',  # Y: jump
+    'bind 27 263 0x2\n',  # left stick: use item
+    'bind 32 285 0x2\n',  # right stick: use force power
+    'bind 31 264 0x2\n',  # d-pad left: previous force power
+    'bind 25 265 0x2\n',  # d-pad up: next item
+    'bind 30 266 0x2\n',  # d-pad right: next force power
+    'bind 26 267 0x2\n',  # d-pad down: previous item
+    'bind 29 286 0x2\n',  # left shoulder: previous weapon
+    'bind 28 287 0x2\n',  # right shoulder: next weapon
+    'bind 11 292 0x2\n',  # left trigger: secondary fire
+    'bind 10 293 0x2\n',  # right trigger: primary fire
+]
+
+# The pad binds written by older versions, which relied on keys sent for the pad
+_OLD_PAD_BINDS: Final = frozenset(
+    {
+        'bind 2 264 0x6',
+        'bind 2 266 0x2',
+        'bind 4 259 0x2',
+        'bind 8 265 0x6',
+        'bind 8 267 0x2',
+        'bind 10 256 0x2',
+        'bind 11 257 0x2',
+        'bind 12 258 0x2',
+        'bind 25 260 0x2',
+        'bind 27 262 0x2',
+    }
+)
+
 # Represents the file content when created for the first time
 _DEFAULT_PLAYER_CONFIG_TEMPLATE: Final = [
     'version 1\n',
@@ -70,13 +104,10 @@ _DEFAULT_PLAYER_CONFIG_TEMPLATE: Final = [
     'bind 2 32 0x2\n',
     'bind 2 79 0x6\n',
     'bind 2 81 0x2\n',
-    'bind 2 264 0x6\n',
-    'bind 2 266 0x2\n',
     'bind 3 184 0x2\n',
     'bind 3 56 0x2\n',
     'bind 4 78 0x2\n',
     'bind 4 45 0x2\n',
-    'bind 4 259 0x2\n',
     'bind 4 281 0x2\n',
     'bind 5 46 0x2\n',
     'bind 6 42 0x2\n',
@@ -84,22 +115,17 @@ _DEFAULT_PLAYER_CONFIG_TEMPLATE: Final = [
     'bind 7 58 0x2\n',
     'bind 8 201 0x6\n',
     'bind 8 209 0x2\n',
-    'bind 8 265 0x6\n',
-    'bind 8 267 0x2\n',
     'bind 8 13 0xd 0.300000\n',
     'bind 8 14 0x1 4.000000\n',
     'bind 9 199 0x2\n',
     'bind 9 76 0x2\n',
     'bind 10 157 0x2\n',
     'bind 10 29 0x2\n',
-    'bind 10 256 0x2\n',
     'bind 10 280 0x2\n',
     'bind 11 44 0x2\n',
     'bind 11 82 0x2\n',
-    'bind 11 257 0x2\n',
     'bind 11 282 0x2\n',
     'bind 12 57 0x2\n',
-    'bind 12 258 0x2\n',
     'bind 13 2 0x2\n',
     'bind 14 3 0x2\n',
     'bind 15 4 0x2\n',
@@ -113,10 +139,8 @@ _DEFAULT_PLAYER_CONFIG_TEMPLATE: Final = [
     'bind 23 67 0x2\n',
     'bind 25 19 0x2\n',
     'bind 25 27 0x2\n',
-    'bind 25 260 0x2\n',
     'bind 26 26 0x2\n',
     'bind 27 28 0x2\n',
-    'bind 27 262 0x2\n',
     'bind 28 53 0x2\n',
     'bind 28 34 0x2\n',
     'bind 29 52 0x2\n',
@@ -141,6 +165,7 @@ _DEFAULT_PLAYER_CONFIG_TEMPLATE: Final = [
     'bind 56 62 0x2\n',
     'bind 57 61 0x2\n',
     'bind 58 60 0x2\n',
+    *_PAD_BINDS,
     'end.\n',
     'numCutscenes 1\n',
     '01-02a.smk 1\n',
@@ -231,6 +256,16 @@ def _apply_settings_to_template(settings_to_set: dict[str, str], /) -> list[str]
     return output_lines
 
 
+def _migrate_pad_binds(lines: list[str], /) -> list[str]:
+    # only touch files that still have all the old binds
+    if not _OLD_PAD_BINDS.issubset({line.strip() for line in lines}):
+        return lines
+
+    migrated = [line for line in lines if line.strip() not in _OLD_PAD_BINDS]
+    end = next((i for i, line in enumerate(migrated) if line.strip() == 'end.'), len(migrated))
+    return [*migrated[:end], *_PAD_BINDS, *migrated[end:]]
+
+
 def _update_player_config(config_file: Path, settings_to_set: dict[str, str], /) -> None:
     output_lines: list[str] = []
     config_file.parent.mkdir(parents=True, exist_ok=True)
@@ -243,7 +278,7 @@ def _update_player_config(config_file: Path, settings_to_set: dict[str, str], /)
         settings_processed = settings_to_set.copy()
         original_lines: list[str] = []
         try:
-            original_lines = config_file.read_text().splitlines(keepends=True)
+            original_lines = _migrate_pad_binds(config_file.read_text().splitlines(keepends=True))
         except OSError as e:
             _logger.error('Error reading existing player config file %s: %s. Cannot modify.', config_file, e)
             _logger.info('Falling back to creating %s from template due to read error.', config_file)

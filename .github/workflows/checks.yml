@@ -3,7 +3,6 @@ name: Checks
 on:
   push:
     paths:
-      - 'package/batocera/core/batocera-configgen/configgen/configgen/**'
       - 'package/batocera/utils/hotkeygen/**'
       - 'python-src/**'
       - 'prek.toml'
@@ -13,7 +12,6 @@ on:
       - '.github/actions/setup-python/action.yml'
   pull_request:
     paths:
-      - 'package/batocera/core/batocera-configgen/configgen/configgen/**'
       - 'package/batocera/utils/hotkeygen/**'
       - 'python-src/**'
       - 'prek.toml'
@@ -21,6 +19,9 @@ on:
       - 'uv.lock'
       - '.github/workflows/checks.yml'
       - '.github/actions/setup-python/action.yml'
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -47,6 +48,10 @@ jobs:
 
       - name: Set up Python Environment
         uses: './.github/actions/setup-python'
+
+      - name: Link stubs
+        shell: bash
+        run: ln -sf ../vendor/cairo python-src/stubs/cairo
 
       - name: Prek hooks
         env:

@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Sam Yeda <samyeda@gmail.com>
+Date: Wed, 23 Oct 2024 11:42:40 -0400
+Subject: [PATCH] cpu: read the temperature from cpu_thermal
+
+Recognise the Raspberry Pi sensor, which has no label, and read
+temp1_input directly.
+---
+ src/cpu.cpp |    4 ++++
+ 1 file changed, 4 insertions(+)
+
 diff --git a/src/cpu.cpp b/src/cpu.cpp
 index 51c2570..ac10658 100644
 --- a/src/cpu.cpp

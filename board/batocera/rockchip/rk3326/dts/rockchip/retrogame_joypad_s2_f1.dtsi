@@ -1,7 +1,7 @@
 /*
   This is a skeleton of joypad with 2 sticks and FN (MODE) button.
   Fits devices with 1 stick and 2 extra face buttons too.
-  By including this ans setting I/O properties only,
+  By including this and setting I/O properties only,
   devices should get consistent controller id and mapping
   thus reusing non-game configs:
     * SDL gamecontrollerdb.txt

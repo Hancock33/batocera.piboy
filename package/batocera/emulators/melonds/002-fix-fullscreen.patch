@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 18 Oct 2024 16:06:00 +1000
+Subject: [PATCH] Window: use the size of the primary screen
+
+Resize the window so that full screen works.
+---
+ src/frontend/qt_sdl/Window.cpp |    6 ++++++
+ 1 file changed, 6 insertions(+)
+
 diff --git a/src/frontend/qt_sdl/Window.cpp b/src/frontend/qt_sdl/Window.cpp
 index 92189a5..54c1fa8 100644
 --- a/src/frontend/qt_sdl/Window.cpp

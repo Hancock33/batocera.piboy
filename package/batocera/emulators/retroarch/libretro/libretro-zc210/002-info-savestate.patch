@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 00:18:22 +0000
+Subject: [PATCH] info: disable save states
+
+The core does not support them.
+---
+ info/zc210_libretro.info |    1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/info/zc210_libretro.info b/info/zc210_libretro.info
+index 27cf83f..6479fb6 100644
+--- a/info/zc210_libretro.info
++++ b/info/zc210_libretro.info
+@@ -8,6 +8,7 @@ display_version = "2.10"
+ is_experimental = "false"
+ supported_extensions = "qst"
+ supports_no_game = "false"
++savestate = "false"
+ firmware_count = 21
+ firmware0_desc = "zc210/zcdata.dat (Zelda Classic Datafile)"
+ firmware0_path = "zc210/zcdata.dat"

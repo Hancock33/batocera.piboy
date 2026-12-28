@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 16 Nov 2024 10:59:45 +1000
+Subject: [PATCH] wm8960-soundcard: adapt the script to Batocera
+
+Load the modules explicitly and create the ALSA configuration links in a
+writable location.
+---
+ wm8960-soundcard |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+ mode change 100755 => 100644 wm8960-soundcard
+
 diff --git a/wm8960-soundcard b/wm8960-soundcard
 old mode 100755
 new mode 100644

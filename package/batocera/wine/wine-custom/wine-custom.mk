@@ -25,10 +25,11 @@ WINE_CUSTOM_PRE_CONFIGURE_HOOKS += WINE_CUSTOM_AUTOGEN
 HOST_WINE_CUSTOM_PRE_CONFIGURE_HOOKS += WINE_CUSTOM_AUTOGEN
 
 # Wine needs its own directory structure and tools for cross compiling
-WINE_CUSTOM_CONF_OPTS = --with-wine-tools=$(BUILD_DIR)/host-wine-custom-$(WINE_CUSTOM_VERSION)
-WINE_CUSTOM_CONF_OPTS += --disable-tests
 WINE_CUSTOM_CONF_OPTS += --exec-prefix=/usr/wine/wine-custom
 WINE_CUSTOM_CONF_OPTS += --prefix=/usr/wine/wine-custom
+WINE_CUSTOM_CONF_OPTS += --with-wine-tools=$(BUILD_DIR)/host-wine-custom-$(WINE_CUSTOM_VERSION)
+
+WINE_CUSTOM_CONF_OPTS += --disable-tests
 WINE_CUSTOM_CONF_OPTS += --without-capi
 WINE_CUSTOM_CONF_OPTS += --without-coreaudio
 WINE_CUSTOM_CONF_OPTS += --without-gettext
@@ -50,7 +51,7 @@ endif
 # toolchains, the GNU_TARGET_NAME tuple that we construct from our
 # internal variables may differ from the actual gcc prefix for the
 # external toolchains. So, we have to override whatever the gcc
-# wrapper believes what the real gcc is named, and force the tuple of
+# wrapper believes the real gcc is named, and force the tuple of
 # the external toolchain, not the one we compute in GNU_TARGET_NAME.
 ifeq ($(BR2_TOOLCHAIN_EXTERNAL),y)
 WINE_CUSTOM_CONF_OPTS += TARGETFLAGS="-b $(TOOLCHAIN_EXTERNAL_PREFIX)"
@@ -242,10 +243,12 @@ WINE_CUSTOM_CONF_OPTS += --without-xcursor
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXEXT),y)
-WINE_CUSTOM_CONF_OPTS += --with-xshape --with-xshm
+WINE_CUSTOM_CONF_OPTS += --with-xshape
+WINE_CUSTOM_CONF_OPTS += --with-xshm
 WINE_CUSTOM_DEPENDENCIES += xlib_libXext
 else
-WINE_CUSTOM_CONF_OPTS += --without-xshape --without-xshm
+WINE_CUSTOM_CONF_OPTS += --without-xshape
+WINE_CUSTOM_CONF_OPTS += --without-xshm
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXFIXES),y)
@@ -256,10 +259,12 @@ WINE_CUSTOM_CONF_OPTS += --without-xfixes
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXI),y)
-WINE_CUSTOM_CONF_OPTS += --with-xinput --with-xinput2
+WINE_CUSTOM_CONF_OPTS += --with-xinput
+WINE_CUSTOM_CONF_OPTS += --with-xinput2
 WINE_CUSTOM_DEPENDENCIES += xlib_libXi
 else
-WINE_CUSTOM_CONF_OPTS += --without-xinput --without-xinput2
+WINE_CUSTOM_CONF_OPTS += --without-xinput
+WINE_CUSTOM_CONF_OPTS += --without-xinput2
 endif
 
 ifeq ($(BR2_PACKAGE_XLIB_LIBXINERAMA),y)
@@ -293,9 +298,11 @@ endif
 # host-gettext is essential for .po file support in host-wine wrc
 ifeq ($(BR2_SYSTEM_ENABLE_NLS),y)
 HOST_WINE_CUSTOM_DEPENDENCIES += host-gettext
-HOST_WINE_CUSTOM_CONF_OPTS += --with-gettext --with-gettextpo
+HOST_WINE_CUSTOM_CONF_OPTS += --with-gettext
+HOST_WINE_CUSTOM_CONF_OPTS += --with-gettextpo
 else
-HOST_WINE_CUSTOM_CONF_OPTS += --without-gettext --without-gettextpo
+HOST_WINE_CUSTOM_CONF_OPTS += --without-gettext
+HOST_WINE_CUSTOM_CONF_OPTS += --without-gettextpo
 endif
 
 # Wine needs to enable 64-bit build tools on 64-bit host
@@ -303,7 +310,7 @@ ifeq ($(HOSTARCH),x86_64)
 HOST_WINE_CUSTOM_CONF_OPTS += --enable-win64
 endif
 
-# Wine only needs the host tools to be built, so cut-down the
+# Wine only needs the host tools to be built, so cut down the
 # build time by building just what we need.
 define HOST_WINE_CUSTOM_BUILD_CMDS
 	$(HOST_MAKE_ENV) $(MAKE) -C $(@D) __tooldeps__
@@ -312,7 +319,7 @@ endef
 # Wine only needs its host variant to be built, not that it is
 # installed, as it uses the tools from the build directory. But
 # we have no way in Buildroot to state that a host package should
-# not be installed. So, just provide an noop install command.
+# not be installed. So, just provide a noop install command.
 define HOST_WINE_CUSTOM_INSTALL_CMDS
 	:
 endef

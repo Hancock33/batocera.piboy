@@ -5,7 +5,7 @@ config BR2_PACKAGE_LIBRETRO_GEARSYSTEM
 	help
 	  Gearsystem is a very accurate, cross-platform
 	  Sega Master System / Game Gear / SG-1000 / Othello Multivision
-	  emulator ritten in C++ that runs on Windows, macOS, Linux,
+	  emulator written in C++ that runs on Windows, macOS, Linux,
 	  BSD, iOS, Raspberry Pi and RetroArch.
 
 	  https://github.com/drhelius/Gearsystem

@@ -70,16 +70,23 @@ class CGenius(Emulator):
 
     @cached_property
     def in_game_ratio(self) -> float:
-        return 16 / 9 if self.config.get('cgenius_aspect') in {'16:9', '16:10'} else 4 / 3
+        width, height = map(int, self.config.get_str('cgenius_aspect', '4:3').split(':'))
+        # 0:0 turns the correction off, the picture then fills the window
+        return width / height if height else self.resolution.width / self.resolution.height
 
     async def configure(self) -> Command:
         _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 
-        if _CONFIG_FILE.exists():
-            config = ConfigObj(infile=str(_CONFIG_FILE))
-        else:
-            config = ConfigObj()
-            config.filename = str(_CONFIG_FILE)
+        # The game saves its settings to the copy in the roms folder, so start from whichever was changed last
+        existing_configs = [file for file in (_ROM_DIR / _CONFIG_FILE.name, _CONFIG_FILE) if file.exists()]
+        config = ConfigObj(
+            infile=str(max(existing_configs, key=lambda file: file.stat().st_mtime)) if existing_configs else None,
+            encoding='utf-8',
+            interpolation=False,
+            list_values=False,
+            write_empty_values=True,
+        )
+        config.filename = str(_CONFIG_FILE)
 
         if 'FileHandling' not in config:
             config['FileHandling'] = {}
@@ -113,7 +120,7 @@ class CGenius(Emulator):
         config['Video']['ShowCursor'] = self.config.get_str('cgenius_cursor', 'false')
 
         for controller in self.controllers[:4]:
-            input_section = f'input{controller.index}'
+            input_section = f'input{controller.player_number - 1}'
             if input_section not in config:
                 config[input_section] = {}
 
@@ -123,8 +130,11 @@ class CGenius(Emulator):
 
                 if controller_input.type == 'hat':
                     binding = f'Joy{controller.index}-H{controller_input.value}'
+                elif controller_input.type == 'axis':
+                    direction = '-' if int(controller_input.value) < 0 else '+'
+                    binding = f'Joy{controller.index}-A{controller_input.id}{direction}'
                 else:
-                    binding = f'Joy{controller.index}-{controller_input.type[0].upper()}{controller_input.id}'
+                    binding = f'Joy{controller.index}-B{controller_input.id}'
 
                 config[input_section][action] = binding
 

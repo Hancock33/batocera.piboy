@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Tue, 5 Dec 2023 05:45:48 +1000
+Subject: [PATCH] Makefile: add the Raspberry Pi 5
+
+Use the NEON renderer and the ari64 recompiler on a 64-bit system.
+---
+ Makefile.libretro |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
 diff --git a/Makefile.libretro b/Makefile.libretro
 --- a/Makefile.libretro
 +++ b/Makefile.libretro

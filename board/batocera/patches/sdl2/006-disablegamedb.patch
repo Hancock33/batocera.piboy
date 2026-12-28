@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 30 Mar 2025 18:51:42 +0000
+Subject: [PATCH] gamecontroller: do not include the built-in mappings
+
+Use an empty list as Batocera supplies its own controller mappings.
+---
+ src/joystick/SDL_gamecontroller.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/src/joystick/SDL_gamecontroller.c b/src/joystick/SDL_gamecontroller.c
 index cb5bdd9bf..efaea373d 100644
 --- a/src/joystick/SDL_gamecontroller.c

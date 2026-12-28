@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 18 Dec 2026 19:36:12 +0000
+Subject: [PATCH] xpad: apply triggers_to_buttons to every model
+
+Take the module option into account for known devices too.
+---
+ xpad.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
 diff --git a/xpad.c b/xpad.c
 index 6f3270b..d558a43 100644
 --- a/xpad.c

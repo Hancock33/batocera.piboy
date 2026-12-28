@@ -74,7 +74,7 @@ GROUPS = {
         "ppsspp", "python-pygame2", "python-pyxel", "redream", "rpcs3", "ruffle",
         "scummvm", "shadps4", "simcoupe", "snes9x", "solarus-engine",
         "sugarbox", "thextech", "tsugaru", "vice",
-        "vita3k", "vpinball", "x16emu", "xemu", "xemu", "xenia", "xenia-canary"
+        "vita3k", "vpinball", "x16emu", "xemu", "xemu"
     ],
     "PORTS": [
         "abuse", "abuse-data", "bloodmod", "bstone", "cannonball", "catacombgl",
@@ -103,13 +103,16 @@ GROUPS = {
         "wiimotes-rules", "xgunner-lightguns", "xone", "xpadneo",
         "xpad-noone"
     ],
-    "WINE": [
-        "dxvk", "dxvk-nvapi", "faudio", "mf", "rtkit", "vkd3d-proton", "wine-tkg"
-    ],
     "UTILS": [
         "box64", "btop", "mangohud", "moonlight-embedded", "moonlight-qt", "ryzenadj",
         "switchres", "syncthing", "winetricks"
     ]
+}
+
+# Packages pinned to an old commit on purpose, no update is offered for them.
+PINNED = {
+    "firmware-radxa-rkwifibt",  # later commits no longer have realtek/rtk_hciattach
+    "mali-G610",  # later commits no longer have the g6p0 libraries
 }
 
 
@@ -920,7 +923,7 @@ def get_pkg_versions(pkg, props):
     ]
     is_no_site = any(pat in pkg or pat in props["file"] for pat in no_site_patterns)
 
-    if is_no_site or not site:
+    if is_no_site or not site or pkg in PINNED:
         return cur_version_raw, ""
 
     # A raw, unresolved buildroot macro (e.g. leftover "$(SOME_VAR)" that
@@ -1265,6 +1268,18 @@ def _version_only(s):
     return s.split(" - ")[0].strip().lstrip("vV")
 
 
+def is_downgrade(cur, net):
+    """True when both versions are plain dotted numbers and net is the lower one.
+    Tag feeds are ordered by date, so an old or stray tag can be listed first.
+    Hashes, suffixed tags and differing prefixes are not comparable."""
+    cur_v, net_v = _version_only(cur), _version_only(net)
+    if not all(re.fullmatch(r"\d+(\.\d+)+", v) for v in (cur_v, net_v)):
+        return False
+    cur_n, net_n = ([int(x) for x in v.split(".")] for v in (cur_v, net_v))
+    width = max(len(cur_n), len(net_n))
+    return net_n + [0] * (width - len(net_n)) < cur_n + [0] * (width - len(cur_n))
+
+
 def run_check(packages):
     results = []
 
@@ -1301,6 +1316,9 @@ def run_check(packages):
             print(f"| {pkg:<40} | {net:<60} | {YELLOW}{cur:<60}{RESET} |")
         elif net_v and net_v == cur_v:
             print(f"| {pkg:<40} | {'':<60} | {GREEN}{cur:<60}{RESET} |")
+        elif is_downgrade(cur, net):
+            msg = f"(ignored, older: {net})"
+            print(f"| {pkg:<40} | {YELLOW}{msg:<60}{RESET} | {GREEN}{cur:<60}{RESET} |")
         elif not net:
             print(f"| {pkg:<40} | {net:<60} | {PINK}{cur:<60}{RESET} |")
         else:
@@ -1360,7 +1378,9 @@ def run_update(packages):
             if net_str.startswith("v") and not cur_str.startswith("v"):
                 net_str = net_str[1:]
 
-            if net_str != cur_str:
+            if is_downgrade(cur_str, net_str):
+                print(f"  Ignoring older version: {net_str}")
+            elif net_str != cur_str:
                 print(f"  New version found: {net_str}")
                 if base_update(pkg, net_str):
                     print("  Updated successfully.")

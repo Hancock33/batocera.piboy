@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 3 Mar 2021 23:56:06 +0100
+Subject: [PATCH] optionrom: fix the assembly rule
+
+Remove the -c option.
+---
+ pc-bios/optionrom/Makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/pc-bios/optionrom/Makefile b/pc-bios/optionrom/Makefile
 index 30d07026c7..93089f1b8b 100644
 --- a/pc-bios/optionrom/Makefile

@@ -109,7 +109,7 @@ SYSTEMS_REPORT_DEFCONFIGS = $(foreach target,$(SYSTEMS_REPORT_TARGETS),$(call ta
 # Pass the git commit from the host so builds in git worktrees have the hash in the container
 GIT_COMMIT := $(shell git -C $(PROJECT_DIR) rev-parse --short HEAD 2>/dev/null || echo unknown)
 
-# define build command based on whether we are building direct or inside a docker build container
+# define build command based on whether we are building directly or inside a docker build container
 ifdef DIRECT_BUILD
 define MAKE_BUILDROOT
 	make $(MAKE_OPTS) O=$(OUTPUT_DIR)/$(1) \
@@ -179,7 +179,7 @@ help:
 	@echo '  remove-dl-dups                - remove duplicate downloads from the download directory'
 	@echo '  <target>-tail                 - tail the build-time log for <target>'
 	@echo
-	@echo 'Localization:'
+	@echo 'Localisation:'
 	@echo '  <target>-update-po-files      - update translation files for <target>'
 	@echo
 	@echo 'Systems report:'

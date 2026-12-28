@@ -1,7 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Sat, 2 Dec 2023 17:33:57 +1000
+Subject: [PATCH] Makefile: add the Raspberry Pi 5
+
+Set the build and compiler options for the Cortex-A76.
+---
+ Makefile |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -392,6 +392,22 @@ else ifeq ($(platform), rpi4_64)
+@@ -455,6 +455,22 @@ else ifeq ($(platform), rpi4_64)
     GL_LIB := -lGLESv2
     HAVE_CDROM = 0
  

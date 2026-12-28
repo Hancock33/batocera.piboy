@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis-lamarre@gmail.com>
+Date: Wed, 9 Dec 2015 22:19:26 +0100
+Subject: [PATCH] evtest: add an --info option
+
+Print the device information and exit without capturing events.
+---
+ evtest.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
 diff --git a/evtest.c b/evtest.c
 index 7b6926c..f27ad2d 100644
 --- a/evtest.c

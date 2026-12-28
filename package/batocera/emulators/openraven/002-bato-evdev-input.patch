@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 1 Dec 2026 22:49:19 +1000
+Subject: [PATCH] rio2pad: read the controllers with evdev
+
+Add a configurable mapping and light gun support.
+---
+ openraven/rio2pad.c |  100 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+
 diff --git a/openraven/rio2pad.c b/openraven/rio2pad.c
 index 9c3dc8d..418a41e 100644
 --- a/openraven/rio2pad.c

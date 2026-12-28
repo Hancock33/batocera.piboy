@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: arm64-index
+
+Do not base-tag checked register-indexed A32 accesses (rfandango/dynarmic 957e9563).
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/14-arm64-index.patch
+GPL-3.0-or-later, as the core.
+---
+ .../backend/arm64/a32_direct_translator.cpp        |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/externals/dynarmic/src/dynarmic/backend/arm64/a32_direct_translator.cpp b/externals/dynarmic/src/dynarmic/backend/arm64/a32_direct_translator.cpp
+index 4f1a3b4..a94f127 100644
+--- a/externals/dynarmic/src/dynarmic/backend/arm64/a32_direct_translator.cpp
++++ b/externals/dynarmic/src/dynarmic/backend/arm64/a32_direct_translator.cpp
+@@ -401,7 +401,7 @@ bool Translator::AccessTagsBase(const Inst& inst) const {
+         if (inst.has_imm) {
+             return inst.imm != 0 && FixedBase(inst) < 0;
+         }
+-        return !inst.writeback && IsIndexOfElements(inst);
++        return !inst.writeback && IsIndexOfElements(inst) && !config.is_checked(inst.pc);
+     case Op::LoadDual:
+     case Op::StoreDual:
+         return inst.has_imm && inst.rn != 15;
+@@ -2000,7 +2000,7 @@ void Translator::EmitLoadStore(const Inst& inst) {
+                 return;
+             }
+             code.MovImm(T0, address);
+-        } else if (config.literal_addresses && IsIndexOfElements(inst)) {
++        } else if (config.literal_addresses && IsIndexOfElements(inst) && !config.is_checked(inst.pc)) {
+             code.LdrLiteralAddress(T1, pc);
+             EmitCheck(load, T1, 0, G(inst.rm), inst.shift_amount);
+             code.MemRegister(load, size, sign, false, rt, T1, G(inst.rm), HSXTW, inst.shift_amount != 0);

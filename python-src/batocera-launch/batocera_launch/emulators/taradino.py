@@ -20,6 +20,8 @@
 
 from __future__ import annotations
 
+import re
+
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CONFIGS
 from batocera_launch import Command, Emulator, HotkeysContext
@@ -29,6 +31,15 @@ from batocera_launch import Command, Emulator, HotkeysContext
 class Taradino(Emulator):
     needs_sdl_game_controller_config = True
 
+    @staticmethod
+    def _enable_gamepad() -> None:
+        # older versions wrote this switched off, and nothing else maps the pad
+        for config in (CONFIGS / 'taradino').glob('*/config.rot'):
+            content = config.read_bytes()
+            updated = re.sub(rb'(?m)^(JoystickEnabled[ \t]+)0\b', rb'\g<1>1', content)
+            if updated != content:
+                config.write_bytes(updated)
+
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
         return {
@@ -37,12 +48,13 @@ class Taradino(Emulator):
         }
 
     async def configure(self) -> Command:
+        self._enable_gamepad()
+
         return Command(
             ['taradino'],
             env={
                 'XDG_DATA_HOME': CONFIGS,
                 'XDG_DATA_DIRS': '/userdata/roms/ports/rott',
-                'SDL_JOYSTICK_HIDAPI': '0',
                 'SDL_VIDEODRIVER': 'x11',
             },
         )

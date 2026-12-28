@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 29 Sep 2026 14:58:15 +1000
+Subject: [PATCH] xemu-pointer-evdev: select a device by its event node
+
+Accept "node:" names so that identical light guns can be told apart.
+---
+ ui/xemu-pointer-evdev.c |   15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
 diff --git a/ui/xemu-pointer-evdev.c b/ui/xemu-pointer-evdev.c
 index d235691439..434db8ea54 100644
 --- a/ui/xemu-pointer-evdev.c

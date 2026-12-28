@@ -6,7 +6,7 @@ export XDG_CONFIG_DIRS=/etc/xdg
 # fix for exfat on HOME + pcmanfm
 export XDG_CACHE_HOME=/tmp/xdg_cache
 
-# Fix xterm via F4 is not previously set up
+# Fix xterm via F4 if not previously set up
 python << EOF
 import configparser
 F = '/userdata/system/.config/libfm/libfm.conf'

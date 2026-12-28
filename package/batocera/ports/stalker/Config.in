@@ -1,8 +1,13 @@
 config BR2_PACKAGE_STALKER
 	bool "stalker"
 	depends on BR2_INSTALL_LIBSTDCPP
+	select BR2_PACKAGE_JPEG
+	select BR2_PACKAGE_LIBOGG
+	select BR2_PACKAGE_LIBTHEORA
+	select BR2_PACKAGE_LIBVORBIS
+	select BR2_PACKAGE_LZO
+	select BR2_PACKAGE_OPENAL
 	select BR2_PACKAGE_SDL2
-	select BR2_PACKAGE_SDL2_MIXER
 
 	help
 	  Improved version of the X-Ray Engine, the game engine used

@@ -5,7 +5,7 @@
 - Amlogic A311D2 moves from the vendor kernel to mainline Linux, with a source-built U-Boot
 - Orange Pi 5 Max and 5 Ultra move to the RK3588 mainline kernel, with Wi-Fi through the bcmdhd driver
 - Orange Pi 5 Pro, Banana Pi M7 / ArmSoM Sige7, NanoPi M6, Firefly ROC-RK3588S-PC / Station M3 and Mekotronics R58X move to the RK3588 mainline kernel, the RK3588 vendor kernel image is removed
-- Orange Pi 4A (T527) moves from the vendor 5.15 kernel to mainline Linux 7.3.5 with mainline U-Boot
+- Orange Pi 4A (T527) moves from the vendor 5.15 kernel to mainline Linux 7.4 with mainline U-Boot
 - Anbernic H700 handhelds now have just two images, one per memory type (LPDDR4 and LPDDR3)
   You will have to manually set the device type if not upgrading from a previous version
 - Ikemen GO moves to v1.0.0, games made for older versions need its external, data and font folders
@@ -19,6 +19,7 @@
 - Initial support for the Retroid Pocket Duo Lite Plus
 - Initial support for the Avaota A1
 - Initial support for the Radxa Cubie A5E
+- Initial support for the Orange Pi 6 and Orange Pi 6 Plus (Needs user testing). Boots through the factory UEFI firmware, which must be set to ACPI with Secure Boot disabled
 ### Added
 - Amlogic A311D2 Vulkan support through PanVK
 - Vulkan 1.4 on Mali-G52 and G31 (Bifrost) devices through PanVK
@@ -46,7 +47,9 @@
 - Handheld LED battery mode: the joystick LEDs show the battery level, with levels, colours and effects set in EmulationStation, and LED colour presets
 - Ikemen GO options for VSync, stretch to screen, scaling filter and match aspect ratio
 - Install Batocera to the internal Android storage from the install menu
+- Loading screen for games that take a while to start, with an option to turn it off
 - Internet radio, Plex, Jellyfin and Audius as EmulationStation music sources, with the option to keep the music playing in games at its own volume
+- Keisho game setting options: difficulty, country, rounds to win, race length, special play mode and blood colour
 - Keisho Model 3 emulation, with surround sound and cabinet outputs options
 - KICKPI K3B Wi-Fi and Bluetooth
 - Libretro core options: MelonDS-DS rumble, PS2 multitap, EyeToy, system memory and analog button combo, Hatari floppy sound, drive LEDs and virtual keyboard, Cap32 tape loading speed and 464 DDI / 664 models, PUAE A500 ECS and A600 models, Gearsystem Game Gear link cable, Opera CEL engine speed, PCSX ReARMed width or height only enhanced resolution
@@ -54,10 +57,9 @@
 - Libretro-ZEsarPCW for the Amstrad PCW, default as it needs no BIOS
 - OpenCDI as the default Philips CD-i emulator, with Digital Video Cartridge (FMV) support and save states
 - OpenRaven for Halo: Fireteam Raven on x86_64, in the new Raw Thrills system, with light gun support
-- Peel-3DS 3DS core on RK3568 devices with its Panfrost patches, and a Separate Windows layout that puts the bottom screen on the second display (default on the RG DS)
+- Peel-3DS 3DS core on RK3568, RK3576 and S922X devices with its Panfrost patches, and a Separate Windows layout that puts the bottom screen on the second display (default on the RG DS)
 - RetroAchievements hardcore mode can be set per system and per game
 - Retroid Pocket Flip 2 internal microphone
-- RomM PS3 games and DLC install
 - Save state manager for standalone emulators: states are saved, listed and loaded from EmulationStation and the BCC, loading live in game where the emulator allows it (e.g. PCSX2, PPSSPP and Mupen64Plus)
 - Trackball and spinner support in MAME and libretro MAME 2003-Plus, used for games flagged as trackball or spinner games
 - Trackball and spinner configuration menu from es for unknown devices
@@ -65,6 +67,7 @@
 - Lightguns color attribution when possible (sinden)
 - Xenia Edge 2x and 3x vertical resolution choices (1280x1440 and 1280x2160), lighter upscales than 2x for mid-range GPUs
 - Xbased, a new original Xbox emulator
+- Gopher64, a highly compatible N64 emulator
 - RomM support: libraries can be synced, with roms, bios, saves and metadata transparently downloaded to Batocera. Saves require at least RomM 5.5 as they're following the channels/snapshots model.
 ### Fixed
 - 8BitDo M30, Pro 2 and other wired controllers for Xbox were taken by the xpad driver instead of xone, losing their LED and profiles
@@ -80,6 +83,7 @@
 - AYANEO Pocket S 2K volume buttons were swapped and its touchscreen and extra buttons did not work
 - AYN Odin could reboot instead of powering off
 - AYN Odin 3 and Odin 3 Portal headphones cut out at high volume
+- AYN Odin froze when going to sleep
 - Azahar could not load newly created save states
 - Backglass showed a different system to EmulationStation after waking from the screensaver on the system view
 - Black screen on X11 with NVIDIA Optimus and other PRIME setups, the compositor ran on the offload GPU
@@ -185,6 +189,7 @@
 - Mangmi Air X and Air Y idle audio blocks power down, and CPU frequency changes no longer wait on repeated bus votes
 - Multi-GPU PCs on Wayland render EmulationStation and games on the dedicated GPU like on X11
 - Power modes default to Balanced on the charger and Conservative on battery, and switch when the charger is plugged in or out
+- Rockchip RK3566, RK3568 and RK3576 device u-boot on the SD card or eMMC is now updated by system upgrades
 - SDLPoP exits faster under gamescope
 - SM8550 and SM8650 AYN and AYANEO handhelds no longer poll the CPU temperatures for unused fan trip points
 - Steam exit hotkey closes the game through batocera-steam-exit
@@ -197,7 +202,7 @@
 - Xemu menu only opens with the hotkey
 ### Updated
 - Amiberry to v8.6.0
-- AnyBOR to v0.3.0 with 34 more engine profiles and automatic vertical CRT orientation
+- AnyBOR to v0.3.138 with arcade mode, DIP switches, in-place ZIP reading, optimizations and automatic vertical CRT orientation
 - AppleWin to Nov 8, 2026 build
 - Armsx2 to 3.0.4
 - Azahar to 2127.1.1
@@ -218,12 +223,12 @@
 - Ikemen GO to v1.0.0
 - IOQuake3 to Nov 4, 2026 build
 - Jazz2 to 3.9.0
-- Keisho (formerly SM2-Emu) to v0.9.64
+- Keisho (formerly SM2-Emu) to v0.9.65
 - Libretro-Arduous to Sep 20, 2026 build
 - Libretro-Atari800 to Nov 28, 2026 build
 - Libretro-Beetle-PCE to Nov 22, 2026 build
 - Libretro-Beetle-PCE-Fast to Nov 27, 2026 build
-- Libretro-Beetle-PSX to Dec 9, 2026 build
+- Libretro-Beetle-PSX to Dec 21, 2026 build
 - Libretro-Beetle-Saturn to Dec 8, 2026 build
 - Libretro-Beetle-SuperGrafx to Oct 6, 2026 build
 - Libretro-Beetle-VB to Dec 3, 2026 build
@@ -258,6 +263,7 @@
 - Libretro-Mupen64plus-Next to Nov 24, 2026 build
 - Libretro-NeoCD to Oct 3, 2026 build
 - Libretro-Nestopia to Dec 9, 2026 build
+- Libretro-O2EM to Dec 13, 2026 build
 - Libretro-Opera to Nov 30, 2026 build
 - Libretro-Parallel-N64 to Dec 10, 2026 build
 - Libretro-PC88 to Nov 20, 2026 build
@@ -319,9 +325,12 @@
 - Xenia Edge to 20261219.0
 - Ymir to v0.4.3
 ### System
-- Allwinner H700 device kernel updated to 7.3.5
+- Allwinner H6 device kernel updated to 7.4
+- Allwinner H616 device kernel updated to 7.4
+- Allwinner H700 device kernel updated to 7.4
 - ALSA library to 1.2.16.1 and utilities to 1.2.16
-- Amlogic A311D2 kernel updated to 7.3.7
+- Amlogic A311D2 kernel updated to 7.4
+- Amlogic S9gen4 device kernel updated to 7.4
 - Armbian firmware to Dec 12, 2026 build
 - Buildroot to 2026.11
 - Cabextract to v1.12
@@ -338,35 +347,39 @@
 - Linux Firmware to 20261124
 - libchdr (Nov 28, 2026), for reading CHD disk images
 - LLVM to 23.1.6
-- Mesa3D to 26.3.2
+- Mesa3D to 26.3.3
 - Nvidia 580 Legacy driver to 580.196.11
 - Nvidia Open Production driver to 620.85.02
 - Picom to v13
 - PipeWire to 1.6.6
 - Qt6 to 6.11.3
-- Qualcomm QCS6490 device kernel updated to 7.3.7
-- Qualcomm SDM845 device kernel updated to 7.3.7
-- Qualcomm SM4450 device kernel updated to 7.3.7
-- Qualcomm SM6115 device kernel updated to 7.3.7
-- Qualcomm SM8250 device kernel updated to 7.3.7
-- Qualcomm SM8550 device kernel updated to 7.3.7
+- Qualcomm QCS6490 device kernel updated to 7.4
+- Qualcomm SDM845 device kernel updated to 7.4
+- Qualcomm SM4450 device kernel updated to 7.4
+- Qualcomm SM6115 device kernel updated to 7.4
+- Qualcomm SM8250 device kernel updated to 7.4
+- Qualcomm SM8550 device kernel updated to 7.4
 - Qualcomm SM8650 device kernel updated to 7.3.7
-- Qualcomm SM8750 device kernel updated to 7.3.7
-- Rockchip RK3562 device kernel updated to 7.3.5
-- Rockchip RK3568 device kernel updated to 7.3.7
-- Rockchip RK3588 mainline kernel updated to 7.3.5
+- Qualcomm SM8750 device kernel updated to 7.4
+- Rockchip RK3326 device kernel updated to 7.4
+- Rockchip RK3328 device kernel updated to 7.4
+- Rockchip RK3562 device kernel updated to 7.4
+- Rockchip RK3568 device kernel updated to 7.4
+- Rockchip RK3576 device kernel updated to 7.4
+- Rockchip RK3588 device kernel updated to 7.4
 - Rust to 1.100.1
 - SDL3 to 3.4.20
 - Sound Open Firmware to 2026.09.2
 - Steam Deck DSP to 1.04-1
 - Touchegg to 2.0.18
-- U-Boot updated to 2026.10 on Allwinner H3, H5, H6, H616 and T527 and Rockchip RK3288 and RK3399 devices
+- U-Boot updated to 2026.10 on Allwinner H3, H5, H6, H616, H700 and T527 and Rockchip RK3288, RK3328 and RK3399 devices
+- UWE5622 Wi-Fi and Bluetooth driver to Dec 10, 2026 build
 - VKD3D Proton to 3.2
 - Vulkan stack to 1.4.370
 - WINE Proton to proton-11.0-3
 - WINE TKG to 11.23
 - wxWidgets to v3.3.4
-- X86_64 / Zen3 kernel updated to 7.3.5
+- X86_64 / Zen3 kernel updated to 7.4
 - Xone to Dec 6, 2026 build
 - Xpadneo to Nov 29, 2026 build
 

@@ -19,17 +19,29 @@ custom_features:
 systems:
   - name: pcengine
     file_extensions:
-      - pce
-      - bin
-      - zip
       - 7z
+      - bin
+      - pce
+      - zip
   - name: pcenginecd
     file_extensions:
-      - pce
-      - cue
       - ccd
-      - iso
-      - img
       - chd
-      - toc
+      - cue
       - m3u
+      - pce
+      - toc
+  - name: tg16
+    file_extensions:
+      - 7z
+      - bin
+      - pce
+      - zip
+  - name: tg-cd
+    file_extensions:
+      - ccd
+      - chd
+      - cue
+      - m3u
+      - pce
+      - toc

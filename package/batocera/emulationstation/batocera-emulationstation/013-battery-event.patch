@@ -1,4 +1,13 @@
-Match battery events on the SDL joystick device path
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 2 Apr 2021 20:03:51 +0000
+Subject: [PATCH] Match battery events on the SDL joystick device path
+
+Two controllers of the same model can then have different battery
+levels.
+---
+ es-core/src/InputManager.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/es-core/src/InputManager.cpp b/es-core/src/InputManager.cpp
 index 4f2a2d5..9b3840f 100644

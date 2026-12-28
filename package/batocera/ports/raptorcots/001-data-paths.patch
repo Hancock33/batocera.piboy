@@ -1,113 +1,97 @@
-diff --git a/src/glbapi.cpp b/src/glbapi.cpp
---- a/src/glbapi.cpp
-+++ b/src/glbapi.cpp
-@@ -9,6 +9,7 @@
- #include "glbapi.h"
- #include "vmemapi.h"
- #include "entypes.h"
-+#include "rap.h"
- 
- #ifdef _WIN32
- #include <io.h>
-@@ -34,7 +35,7 @@ char* strupr(char* s)
- #define _SCOTTGAME
- 
- static const char* serial = "32768GLB";
--static char exePath[PATH_MAX];
-+static char exePath[PATH_MAX] = "/userdata/roms/ports/raptor/";
- static int num_glbs;
- static KEYFILE g_key;
- static char prefix[5] = "FILE";
-@@ -918,4 +919,4 @@ GLB_SaveFile(
- 	}
- 	
- 	fclose(handle);
--}
-\ No newline at end of file
-+}
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 3 Jun 2022 10:44:56 +0100
+Subject: [PATCH] Use the Batocera folders
+
+Keep the game data in /userdata/roms/ports/raptor and the saved pilots in
+/userdata/saves/raptor, and do not show the ordering screen when leaving the
+game.
+---
+ src/loadsave.cpp |   16 ++++++++++------
+ src/rap.cpp      |   16 ++++++++--------
+ 2 files changed, 18 insertions(+), 14 deletions(-)
+
 diff --git a/src/loadsave.cpp b/src/loadsave.cpp
+index 2b819aa..6a12ad7 100644
 --- a/src/loadsave.cpp
 +++ b/src/loadsave.cpp
-@@ -47,8 +47,8 @@ int map_item = -1;
- int curplr_diff = 2;
- int srwpos = 0;
+@@ -49,6 +49,7 @@ int srwpos = 0;
  
--static const char *fmt = "CHAR%04u.FIL";
--static const char *cdfmt = "%sCHAR%04u.FIL";
-+static const char *fmt = "/userdata/roms/ports/raptor/CHAR%04u.FIL";
-+static const char *cdfmt = "/userdata/roms/ports/raptor/CHAR%04u.FIL";
+ static const char *fmt = "CHAR%04u.FIL";
+ static const char *cdfmt = "%sCHAR%04u.FIL";
++static const char *savepath = "/userdata/saves/raptor/";
  
  MAZELEVEL *mapmem;
  CSPRITE *csprite;
-@@ -374,7 +374,7 @@ RAP_AreSavedFiles(
+@@ -370,7 +371,7 @@ RAP_AreSavedFiles(
+     for (loop = 0; loop < MAX_SAVE; loop++)
+     {
+         if (cdflag)
+-            sprintf(temp, cdfmt, cdpath, loop);
++            sprintf(temp, cdfmt, savepath, loop);
          else
              sprintf(temp, fmt, loop);
          
--        if (!access(temp, 0))
-+        if (!checkfile(temp))
-             return 1;
-     }
+@@ -430,7 +431,7 @@ RAP_FFSaveFile(
+     for (loop = 0; loop < MAX_SAVE; loop++)
+     {
+         if (cdflag)
+-            sprintf(temp, cdfmt, cdpath, loop);
++            sprintf(temp, cdfmt, savepath, loop);
+         else
+             sprintf(temp, fmt, loop);
+         
+@@ -463,7 +464,7 @@ RAP_IsSaveFile(
+     for (loop = 0; loop < MAX_SAVE; loop++)
+     {
+         if (cdflag)
+-            sprintf(temp, cdfmt, cdpath, loop);
++            sprintf(temp, cdfmt, savepath, loop);
+         else
+             sprintf(temp, fmt, loop);
+         
+@@ -519,7 +520,7 @@ RAP_LoadPlayer(
+     memset(&plr, 0, sizeof(plr));
      
-@@ -434,7 +434,7 @@ RAP_FFSaveFile(
+     if (cdflag)
+-        sprintf(filename, cdfmt, cdpath, filepos);
++        sprintf(filename, cdfmt, savepath, filepos);
+     else
+         sprintf(filename, fmt, filepos);
+     
+@@ -610,7 +611,7 @@ RAP_SavePlayer(
+         EXIT_Error("RAP_Save() ERR: Try to save Dead player");
+     
+     if (cdflag)
+-        sprintf(filename, cdfmt, cdpath, filepos);
++        sprintf(filename, cdfmt, savepath, filepos);
+     else
+         sprintf(filename, fmt, filepos);
+ 
+@@ -762,7 +763,7 @@ RAP_LoadWin(
+     for (loop = 0; loop < MAX_SAVE; loop++)
+     {
+         if (cdflag)
+-            sprintf(temp, cdfmt, cdpath, loop);
++            sprintf(temp, cdfmt, savepath, loop);
          else
              sprintf(temp, fmt, loop);
          
--        if (access(temp, 0) != 0)
-+        if (checkfile(temp))
-         {
-             RAP_ClearPlayer();
-             filepos = loop;
-@@ -766,7 +766,7 @@ RAP_LoadWin(
+@@ -960,6 +961,9 @@ RAP_InitLoadSave(
          else
-             sprintf(temp, fmt, loop);
+             sprintf(g_setup_ini, "%s%s", g_setup_ini, "SETUP.INI");
          
--        if (!access(temp, 0))
-+        if (!checkfile(temp))
-         {
-             if (pos == -1)
-                 pos = loop;
-@@ -1008,9 +1008,9 @@ RAP_InitLoadSave(
-     cdflag = 0;
- 
-     if(!access("setup.ini", 0))
--        strcpy(g_setup_ini, "setup.ini");
-+        strcpy(g_setup_ini, "/usr/share/raptor/SETUP.INI");
-     else
--        strcpy(g_setup_ini, "SETUP.INI");
-+        strcpy(g_setup_ini, "/usr/share/raptor/SETUP.INI");
- 
-     return cdpath;
- #endif // _WIN32 || __linux__ || __APPLE__
-@@ -1127,4 +1127,4 @@ RAP_CheckFileInPath(
-         return 1;
-     else
-         return 0;
--}
-\ No newline at end of file
-+}
-diff --git a/src/prefapi.cpp b/src/prefapi.cpp
---- a/src/prefapi.cpp
-+++ b/src/prefapi.cpp
-@@ -2,6 +2,7 @@
- #include <string.h>
- #include "common.h"
- #include "prefapi.h"
-+#include "rap.h"
- 
- #ifdef _WIN32
- #include <io.h>
++        // The game data is kept in the roms folder
++        strcpy(cdpath, "/userdata/roms/ports/raptor/");
++        
+         cdflag = 1;
+         
+         #ifndef __ANDROID__
 diff --git a/src/rap.cpp b/src/rap.cpp
+index 98187cb..f0a666f 100644
 --- a/src/rap.cpp
 +++ b/src/rap.cpp
-@@ -33,6 +33,7 @@
- #include "i_lastscr.h"
- #include "fileids.h"
- #include "entypes.h"
-+#include "rap.h"
- 
- #ifdef BUILD_WITH_SETUP
- #include "setup/se_main.h"
-@@ -215,8 +216,8 @@ ShutDown(
+@@ -215,8 +215,8 @@ ShutDown(
  {
      char* mem;
  
@@ -118,63 +102,9 @@ diff --git a/src/rap.cpp b/src/rap.cpp
  
      //IPT_DeInit();
      //DMX_DeInit();
-@@ -1260,6 +1261,18 @@ RAP_InitMem(
-     GLB_UseVM();
- }
- 
-+bool checkfile(const char* path)
-+{
-+	FILE* f = fopen(path, "r");
-+	if (f)
-+	{
-+        fclose(f);
-+		return true;
-+	} else {
-+        return false;
-+    }
-+}
-+
- /***************************************************************************
- main() -
-  ***************************************************************************/
-@@ -1333,26 +1346,13 @@ main(
-     
-     cur_diff = 0;
- 
--    if (!access("FILE0001.GLB", 0) ||
--        !access("file0001.glb", 0) ||
--        RAP_CheckFileInPath("FILE0001.GLB") ||
--        RAP_CheckFileInPath("file0001.glb"))
-+    if (checkfile("/userdata/roms/ports/raptor/FILE0001.GLB"))
-         gameflag[0] = 1;
- 
--    if (!access("FILE0002.GLB", 0) ||
--        !access("file0002.glb", 0) ||
--        RAP_CheckFileInPath("FILE0002.GLB") ||
--        RAP_CheckFileInPath("file0002.glb"))
-+    if (checkfile("/userdata/roms/ports/raptor/FILE0002.GLB"))
-         gameflag[1] = 1;
- 
--    if ((!access("FILE0003.GLB", 0) && !access("FILE0004.GLB", 0)) || 
--        (!access("file0003.glb", 0) && !access("file0004.glb", 0)) ||
--        (!access("FILE0003.GLB", 0) && !access("file0004.glb", 0)) ||
--        (!access("file0003.glb", 0) && !access("FILE0004.GLB", 0)) ||
--        (RAP_CheckFileInPath("FILE0003.GLB") && RAP_CheckFileInPath("FILE0004.GLB")) ||
--        (RAP_CheckFileInPath("file0003.glb") && RAP_CheckFileInPath("file0004.glb")) ||
--        (RAP_CheckFileInPath("FILE0003.GLB") && RAP_CheckFileInPath("file0004.glb")) ||
--        (RAP_CheckFileInPath("file0003.glb") && RAP_CheckFileInPath("FILE0004.GLB")))
-+    if (checkfile("/userdata/roms/ports/raptor/FILE0003.GLB") && checkfile("/userdata/roms/ports/raptor/FILE0004.GLB"))
-     {
-         gameflag[2] = 1;
-         gameflag[3] = 1;
-@@ -1369,17 +1369,15 @@ main(
-             numfiles++;
-     }
- 
--    if ((access("FILE0000.GLB", 0) && !RAP_CheckFileInPath("FILE0000.GLB")) &&
--        (access("file0000.glb", 0) && !RAP_CheckFileInPath("file0000.glb")) ||
--        !numfiles)
-+    if (!checkfile("/userdata/roms/ports/raptor/FILE0000.GLB") || !numfiles)
+@@ -1373,10 +1373,10 @@ main(
+         (access("file0000.glb", 0) && !RAP_CheckFileInPath("file0000.glb")) ||
+         !numfiles)
      {
 -        printf("All game data files NOT FOUND cannot proceed !!\n");
 -        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,
@@ -186,12 +116,8 @@ diff --git a/src/rap.cpp b/src/rap.cpp
 +        //exit(0);
      }
      
--    printf("Init -\n");
-+    //printf("Init -\n");
-     EXIT_Install(ShutDown);
-     
-     // ================================================
-@@ -1426,10 +1424,10 @@ main(
+     printf("Init -\n");
+@@ -1426,10 +1426,10 @@ main(
      // ================================================
  
      if (access(RAP_SetupFilename(), 0))
@@ -204,11 +130,3 @@ diff --git a/src/rap.cpp b/src/rap.cpp
  
      fflush(stdout);
      KBD_Install();
-diff --git a/src/rap.h b/src/rap.h
---- a/src/rap.h
-+++ b/src/rap.h
-@@ -173,3 +173,4 @@ void RAP_LoadMap(void);
- int Do_Game(void);
- int RAP_LoadWin(void);
- void ShutDown(int errcode);
-+bool checkfile(const char* path);

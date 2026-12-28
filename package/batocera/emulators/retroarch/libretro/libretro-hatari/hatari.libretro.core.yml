@@ -307,13 +307,13 @@ custom_features:
       Single Sided: '1'
       Double Sided (Default): '2'
 file_extensions:
-  - st
-  - msa
-  - stx
+  - 7z
   - dim
   - ipf
   - m3u
+  - msa
+  - st
+  - stx
   - zip
-  - 7z
 systems:
   - atarist

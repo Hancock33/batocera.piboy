@@ -3,8 +3,8 @@
 # libretro-vecx
 #
 ################################################################################
-# Version: Commits on Oct 17, 2026
-LIBRETRO_VECX_VERSION = dccff5402a16d1ea7c112095a8e42632bf149506
+# Version: Commits on Dec 26, 2026
+LIBRETRO_VECX_VERSION = 12140f798801cff7e4d132b4eb6f0483538ed243
 LIBRETRO_VECX_SITE = $(call github,libretro,libretro-vecx,$(LIBRETRO_VECX_VERSION))
 LIBRETRO_VECX_LICENSE = GPL-2.0 or LGPL-2.1
 LIBRETRO_VECX_EMULATOR_INFO = vecx.libretro.core.yml

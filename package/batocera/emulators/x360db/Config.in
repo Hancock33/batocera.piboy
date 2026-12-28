@@ -1,0 +1,7 @@
+config BR2_PACKAGE_X360DB
+	bool "x360db"
+
+	help
+	  Xbox 360 title database, used by Xenia Edge.
+
+	  https://github.com/xenia-manager/x360db

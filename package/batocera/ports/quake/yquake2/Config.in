@@ -1,6 +1,7 @@
 config BR2_PACKAGE_YQUAKE2
 	bool "yquake2"
 	depends on BR2_PACKAGE_BATOCERA_SDL2 || BR2_PACKAGE_BATOCERA_SDL3
+	select BR2_PACKAGE_VULKAN_HEADERS if BR2_PACKAGE_BATOCERA_VULKAN
 
 	help
 	  Quake II port, focused on authenticity to the original.

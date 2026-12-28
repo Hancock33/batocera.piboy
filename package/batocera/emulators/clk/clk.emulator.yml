@@ -22,56 +22,56 @@ systems:
       - zip
   - name: amstradcpc
     file_extensions:
+      - cdt
       - dsk
       - sna
       - tap
-      - cdt
       - voc
       - zip
   - name: archimedes
     file_extensions:
       values: &base
-        - mfi
-        - dfi
-        - hfe
-        - mfm
-        - td0
-        - imd
+        - 1dd
+        - cqi
+        - cqm
         - d77
         - d88
-        - 1dd
-        - cqm
-        - cqi
+        - dfi
         - dsk
+        - hfe
+        - imd
         - img
+        - mfi
+        - mfm
+        - td0
         - zip
       add:
-        - ima
-        - ufi
         - '360'
-        - ipf
         - adf
-        - apd
-        - jfd
-        - ads
-        - adm
         - adl
-        - ssd
+        - adm
+        - ads
+        - apd
         - bbc
-        - dsd
-        - st
-        - msa
         - chd
+        - dsd
+        - ima
+        - ipf
+        - jfd
+        - msa
+        - ssd
+        - st
+        - ufi
   - name: atarist
     file_extensions:
-      - st
-      - msa
-      - stx
       - dim
-      - ipf
-      - zip
-      - hd
       - gemdos
+      - hd
+      - ipf
+      - msa
+      - st
+      - stx
+      - zip
   - name: colecovision
     file_extensions:
       - bin
@@ -82,39 +82,39 @@ systems:
     file_extensions:
       values: *base
       add:
-        - wav
-        - csw
-        - uef
-        - ssd
-        - bbc
-        - dsd
         - adf
-        - ads
-        - adm
         - adl
-        - rom
+        - adm
+        - ads
+        - bbc
         - bin
+        - csw
+        - dsd
+        - rom
+        - ssd
+        - uef
+        - wav
   - name: macintosh
     file_extensions:
       values: *base
       add:
-        - ima
-        - ufi
-        - ipf
-        - dc42
-        - woz
         - 2mg
         - '360'
+        - cdr
         - chd
         - cue
-        - toc
-        - nrg
+        - dc42
         - gdi
-        - iso
-        - cdr
         - hd
-        - hdv
         - hdi
+        - hdv
+        - ima
+        - ipf
+        - iso
+        - nrg
+        - toc
+        - ufi
+        - woz
   - name: mastersystem
     file_extensions:
       - bin
@@ -122,14 +122,14 @@ systems:
       - zip
   - name: msx1
     file_extensions: &msx
-      - dsk
-      - mx1
-      - rom
-      - zip
       - cas
+      - dsk
       - m3u
+      - mx1
       - ogv
       - openmsx
+      - rom
+      - zip
   - name: msx2
     file_extensions:
       values: *msx
@@ -139,36 +139,36 @@ systems:
         - mx2
   - name: oricatmos
     file_extensions:
-      - tap
       - dsk
+      - tap
       - zip
   - name: zxspectrum
     file_extensions:
-      - tzx
-      - tap
-      - z80
+      - dsk
       - rzx
       - scl
+      - tap
       - trd
-      - dsk
+      - tzx
+      - z80
       - zip
   - name: bbcmicro
     file_extensions:
       values: *base
       add:
-        - ima
-        - ufi
         - '360'
+        - 7z
+        - adf
+        - adl
+        - adm
+        - ads
+        - bbc
+        - bin
+        - dsd
+        - fsd
+        - ima
         - ipf
         - ssd
-        - bbc
-        - dsd
-        - adf
-        - ads
-        - adm
-        - adl
-        - fsd
-        - wav
         - tap
-        - bin
-        - 7z
+        - ufi
+        - wav

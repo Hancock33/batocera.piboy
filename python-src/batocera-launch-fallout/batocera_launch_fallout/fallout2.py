@@ -46,6 +46,12 @@ class Fallout2(FalloutBase):
     def config_dir(self) -> Path:
         return CONFIGS / 'fallout2'
 
-    def _modify_ini_file(self, ini: CaseSensitiveConfigParser, /) -> None:
-        # fix path
-        ini.set('MAIN', 'f2_res_patches', 'data/')
+    def _modify_config_file(self, cfg: CaseSensitiveConfigParser, /) -> None:
+        # Second place to look: some installs keep the music inside the data folder
+        cfg.set('sound', 'music_path2', 'data/sound/music/')
+
+        # The game imports f2_res.ini once, while its own config has no resolution, and ignores it afterwards
+        if cfg.has_option('screen', 'resolution_x'):
+            cfg.set('screen', 'resolution_x', f'{self.resolution.width}')
+            cfg.set('screen', 'resolution_y', f'{self.resolution.height}')
+            cfg.set('screen', 'windowed', '0')

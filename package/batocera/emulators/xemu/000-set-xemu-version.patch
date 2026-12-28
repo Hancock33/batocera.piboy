@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Jul 2025 12:26:00 +0100
+Subject: [PATCH] Set a fixed version
+
+The version cannot be read from git, so give a constant value to the
+build and to the Vulkan application information.
+---
+ hw/xbox/nv2a/pgraph/vk/instance.c |    3 +--
+ scripts/xemu-version.sh           |    8 ++++----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
 diff --git a/hw/xbox/nv2a/pgraph/vk/instance.c b/hw/xbox/nv2a/pgraph/vk/instance.c
 index 7044a7eb81..aa8a4b6d52 100644
 --- a/hw/xbox/nv2a/pgraph/vk/instance.c

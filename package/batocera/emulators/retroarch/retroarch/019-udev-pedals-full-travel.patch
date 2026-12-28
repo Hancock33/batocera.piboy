@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Sat, 24 Oct 2026 11:00:44 -0400
+Subject: [PATCH] udev_joypad: use the full travel of pedals
+
+Detect axes which rest at one end and scale their values.
+---
+ input/drivers_joypad/udev_joypad.c |   17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/input/drivers_joypad/udev_joypad.c b/input/drivers_joypad/udev_joypad.c
+index 44ec9a9..ef30365 100644
+--- a/input/drivers_joypad/udev_joypad.c
++++ b/input/drivers_joypad/udev_joypad.c
+@@ -97,6 +97,8 @@ struct udev_axis_map
+    uint32_t range; /* zero for an unmapped evdev code */
+    uint8_t index;
+    uint8_t trigger;
++   /* Pedals resting at one end of their travel */
++   int8_t rest;
+ };
+ 
+ struct udev_joypad
+@@ -855,6 +857,7 @@ static void udev_joypad_bind_axis(struct udev_joypad *pad, unsigned code,
+    map->range   = (uint32_t)info->maximum - (uint32_t)info->minimum;
+    map->index   = (uint8_t)index;
+    map->trigger = UDEV_TRIGGER_NONE;
++   map->rest    = 0;
+    value = udev_compute_axis(map, info->value);
+    /* A negative initial Z or RZ may be a released analog trigger. */
+    if ((code == ABS_Z || code == ABS_RZ) && value < -1300)
+@@ -862,6 +865,16 @@ static void udev_joypad_bind_axis(struct udev_joypad *pad, unsigned code,
+       map->trigger = UDEV_TRIGGER_PENDING;
+       value = (value + 0x7fff) / 2;
+    }
++   else if (value > 0x7fff - 1300)
++   {
++      map->rest = 1;
++      value = (value - 0x7fff) / 2;
++   }
++   else if (value < -0x7fff + 1300)
++   {
++      map->rest = -1;
++      value = (value + 0x7fff) / 2;
++   }
+    udev_joypad_store_axis(pad, index, value);
+ }
+ 
+@@ -883,6 +896,10 @@ static INLINE void udev_joypad_axis_event(struct udev_joypad *pad,
+       if (map->trigger)
+          scaled = (scaled + 0x7fff) / 2;
+    }
++   else if (map->rest > 0)
++      scaled = (scaled - 0x7fff) / 2;
++   else if (map->rest < 0)
++      scaled = (scaled + 0x7fff) / 2;
+    udev_joypad_store_axis(pad, map->index, scaled);
+ }
+ 

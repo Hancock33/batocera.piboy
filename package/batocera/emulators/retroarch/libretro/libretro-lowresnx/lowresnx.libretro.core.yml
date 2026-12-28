@@ -1,8 +1,8 @@
 features:
   - padtokeyboard
 file_extensions:
+  - 7z
   - nx
   - zip
-  - 7z
 systems:
   - lowresnx

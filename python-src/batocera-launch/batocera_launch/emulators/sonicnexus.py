@@ -14,11 +14,6 @@ _BINARY_SRC: Final = Path('/usr/bin/sonicnexus')
 @cached_dataclass
 class SonicNexus(Emulator):
     needs_sdl_game_controller_config = True
-    needs_sdl_controller_db = True
-
-    @cached_property
-    def sdl_controller_db_path(self) -> Path:
-        return self.roms_dir / 'gamecontrollerdb.txt'
 
     @cached_property
     def hotkeygen_context(self) -> HotkeysContext:
@@ -38,10 +33,6 @@ class SonicNexus(Emulator):
     @property
     def execution_path(self) -> Path | None:
         return self.roms_dir
-
-    @cached_property
-    def in_game_ratio(self) -> float:
-        return 16 / 9
 
     async def configure(self) -> Command:
         destination_file = self.roms_dir / 'sonicnexus'

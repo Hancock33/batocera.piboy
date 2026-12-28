@@ -112,7 +112,7 @@ add_from_http() {
     fi
 
     # same as adding the torrent now that we have the file
-    # transmission will find the find in output and assume it is here at 100% and start it
+    # transmission will find the file in output and assume it is here at 100% and start it
     add_from_torrent "" "${MASTER_VERSION}" || return 1
     return 0
 }
@@ -131,7 +131,7 @@ add_from_torrent() {
 	fi
         TORRENT_FILE="boot-${G_BOARD}-${MASTER_VERSION}.tar.xz.torrent"
 
-	# "${G_BASE_DIR}/batocera/versions" contains the last known webx versions
+	# "${G_BASE_DIR}/batocera/versions" contains the last known web versions
 	mkdir -p "${G_BASE_DIR}/batocera/versions" || return 1
 	if ! echo "${MASTER_VERSION}" > "${G_BASE_DIR}/batocera/versions/${G_BOARD}"
 	then
@@ -153,7 +153,8 @@ add_from_torrent() {
 	return 1
     fi
 
-    # transmission seems to note automatically start the torrent from input, or just at boot, so explicitly add it
+    mkdir -p "${G_BASE_DIR}/input" || return 1
+    # transmission seems to not automatically start the torrent from input, or just at boot, so explicitly add it
     if transmission-remote -a "${G_BASE_DIR}/tmp/boot.tar.xz.torrent.tmp" >/dev/null
     then
 	if ! mv "${G_BASE_DIR}/tmp/boot.tar.xz.torrent.tmp" "${G_BASE_DIR}/input/${TORRENT_FILE}.added"
@@ -240,8 +241,8 @@ do_clean() {
     TARGET_FILE="boot-${BOARD}-${MASTER_VERSION}.tar.xz"
 
     # remove the downloaded file
-    # remote the .torrent and .torrent.added
-    # remote the tmp file
+    # remove the .torrent and .torrent.added
+    # remove the tmp file
     IMGID=$(transmission-remote -j -l | jq -r ".result.torrents[] | select(.name == \"${TARGET_FILE}\") | .id")
     if test -n "${IMGID}"
     then
@@ -305,7 +306,7 @@ is_file_ready_for_update() {
     fi
 
     # ok local master is different, thus, check if the torrent file is ready
-    # if the version is different and the file is ready, that's ok !
+    # if the version is different and the file is ready, that's ok!
     if test "${SBOARD}" = "OK"
     then
 	return 0
@@ -329,8 +330,8 @@ file_ready_for_update() {
 }
 
 verify_local_torrent_output() {
-    BOARD=$1
-    MASTER_VERSION=$2
+    MASTER_VERSION=$1
+    BOARD=$2
 
     TARGET_FILE="boot-${BOARD}-${MASTER_VERSION}.tar.xz"
 
@@ -358,7 +359,7 @@ file_check_sum_on_web() {
 
     if test "${LOCAL_CHK}" != "${WEB_CHK}"
     then
-	echo "Attempt ${WEB_CHK} checksum. Got ${WEB_CHK}" >&2
+	echo "Expected checksum ${WEB_CHK}. Got ${LOCAL_CHK}" >&2
 	return 1
     fi
 
@@ -476,7 +477,7 @@ shift
 
 G_BASE_DIR="/userdata/system/torrent"
 G_BOARD=$(cat /boot/boot/batocera.board)
-G_UPDATEURL="https://updates.batocera.org"
+G_UPDATEURL="$(/usr/bin/batocera-settings-get updates.url)"
 
 # get other flags
 while test "${1}" != ""
@@ -495,6 +496,19 @@ do
     esac
 done
 
+# The official server only has official Batocera images, which would replace
+# this build. Only go online when updates.url names a server to use.
+case "${ACTION}" in
+    "--add-from-http"|"--add-from-torrent"|"--update"|"--upgrade"|"--checker-process")
+	if test -z "${G_UPDATEURL}"
+	then
+	    echo "Torrent upgrades are off: they would replace this unofficial build with official Batocera." >&2
+	    echo "To use an update server anyway, set updates.url in batocera.conf." >&2
+	    exit 1
+	fi
+	;;
+esac
+
 case "${ACTION}" in
     # initialise the host as a seed after a http download (required when there is no seeder)
     # always add the latest version whatever is installed locally
@@ -503,7 +517,7 @@ case "${ACTION}" in
 	check_www 0 || exit 1
 	LOCAL_MASTER_VERSION=$(local_master_version)
 	add_from_http "${LOCAL_MASTER_VERSION}" || exit 1
-	# verify to check in case the local file is already here
+	# check in case the local file is already here
 	verify_local_torrent_output "${LOCAL_MASTER_VERSION}" "${G_BOARD}"
 	;;
     # get the torrent file from the current web version, and start it (and eventually clean the old files)
@@ -512,7 +526,7 @@ case "${ACTION}" in
 	check_www 0 || exit 1
 	add_from_torrent "" "$(local_master_version)" || exit 1
 	;;
-    # remove any file from batocera upgrade system (don't touch to torrent that a user may have added manually)
+    # remove any file from batocera upgrade system (don't touch torrents that a user may have added manually)
     "--clean")
 	do_clean "$(local_master_version)" "${G_BOARD}" || exit 1
 	;;

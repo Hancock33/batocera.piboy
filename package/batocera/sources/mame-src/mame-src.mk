@@ -19,6 +19,12 @@ MAME_SRC_CFLAGS += -I$(@D)/3rdparty/asio/include -pipe -w
 # Follow BR2_JLEVEL (nproc + 1 when unset)
 MAME_SRC_JOBS = $(PARALLEL_JOBS)
 
+# ThinLTO generates code at link time, out of reach of ccache. Keep its own
+# cache beside the ccache data (also used by libretro-mame-src).
+MAME_SRC_THINLTO_CACHE_DIR = $(call qstrip,$(BR_CACHE_DIR))/thinlto-mame
+MAME_SRC_THINLTO_LDOPTS = -Wl,--plugin-opt=cache-dir=$(MAME_SRC_THINLTO_CACHE_DIR)
+MAME_SRC_THINLTO_LDOPTS += -Wl,--plugin-opt=cache-policy=prune_after=720h:cache_size_bytes=10g
+
 MAME_SRC_TOOLS = castool chdman floptool imgtool jedutil ldresample ldverify romcmp
 
 # Release tarball
@@ -75,6 +81,7 @@ define MAME_SRC_BUILD_CMDS
 
 	# Compile emulation target (MAME)
 	cd $(@D); \
+	CCACHE_COMPILERCHECK="$(TARGET_CLANG_CCACHE_CHECK)" \
 	CCACHE_SLOPPINESS="pch_defines,time_macros,include_file_ctime,include_file_mtime" \
 	CFLAGS="--sysroot=$(STAGING_DIR) $(MAME_SRC_CFLAGS)" \
 	CXXFLAGS="--sysroot=$(STAGING_DIR) $(MAME_SRC_CFLAGS)" \
@@ -87,7 +94,7 @@ define MAME_SRC_BUILD_CMDS
 	$(MAME_SRC_EXTRA_ARGS) \
 	$(MAME_SRC_CROSS_OPTS) \
 	ARCHOPTS=-fuse-ld=mold \
-	LDOPTS="-lasound -lfontconfig" \
+	LDOPTS="-lasound -lfontconfig $(MAME_SRC_THINLTO_LDOPTS)" \
 	NOWERROR=1 \
 	OPENMP=0 \
 	AR="$(HOST_DIR)/bin/llvm-ar" \

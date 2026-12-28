@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 22 Jun 2016 13:53:40 +0200
+Subject: [PATCH] configure: link with vchostif on the Raspberry Pi
+
+Add the library to RPI_LIBS alongside bcm_host.
+---
+ configure |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/configure b/configure
 index 25d789abd..01888dd6f 100755
 --- a/configure

@@ -33,7 +33,7 @@ if TYPE_CHECKING:
 class Handy(RACore):
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # Display rotation
-        # Set this option to start game at 'None' because it crash the emulator
+        # Set this option to start game at 'None' because it crashes the emulator
         core_options.set('handy_rot', 'None')
 
         # Display

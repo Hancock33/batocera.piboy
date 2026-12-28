@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 3 Sep 2025 14:56:55 +0000
+Subject: [PATCH] joystick: always treat hats as digital
+
+Return early from the hat check so that hat axes are always reported as
+a hat.
+---
+ src/joystick/linux/SDL_sysjoystick.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/src/joystick/linux/SDL_sysjoystick.c b/src/joystick/linux/SDL_sysjoystick.c
 index 88001df7e..086dc1eb8 100644
 --- a/src/joystick/linux/SDL_sysjoystick.c

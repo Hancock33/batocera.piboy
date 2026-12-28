@@ -4,8 +4,8 @@ shared_features:
   - rewind
   - autosave
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: gb
     file_extensions:

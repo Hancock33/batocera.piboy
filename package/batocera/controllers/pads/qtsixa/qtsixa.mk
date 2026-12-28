@@ -9,7 +9,7 @@ QTSIXA_BRANCH = gasia
 QTSIXA_SITE = $(call github,batocera-linux,qtsixa,$(QTSIXA_VERSION))
 QTSIXA_LICENSE = GPL-2.0
 QTSIXA_LICENSE_FILES = COPYING
-QTSIXA_DEPENDENCIES = bluez5_utils libusb-compat linux-headers
+QTSIXA_DEPENDENCIES = bluez5_utils libusb-compat linux-headers zlib
 
 QTSIXA_INCLUDES = -I$(STAGING_DIR)/usr/include
 QTSIXA_CFLAGS = -D__ARM_PCS_VFP -DARM_ARCH -Wall $(QTSIXA_INCLUDES)
@@ -18,15 +18,14 @@ QTSIXA_LIBS = -ldl -lpthread -lz -L$(STAGING_DIR)/usr/lib -lrt -lusb -lbluetooth
 define QTSIXA_BUILD_CMDS
 	$(MAKE) CC="$(TARGET_CC)" \
 		CFLAGS="$(TARGET_CFLAGS) $(QTSIXA_CFLAGS)" \
-		LIBS="$(QTSIXA_LIBS)" \
 		-C $(@D)/utils all
 	# Make standard
-	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/sixad/official/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
-	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/sixad/official/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
+	$(SED) "s|/usr/.\+\?/sixad-remote|/usr/libexec/sixad/official/sixad-remote|g" $(@D)/sixad/bluetooth.cpp
+	$(SED) "s|/usr/.\+\?/sixad-sixaxis|/usr/libexec/sixad/official/sixad-sixaxis|g" $(@D)/sixad/bluetooth.cpp
 
 	$(MAKE) CXX="$(TARGET_CXX)" \
 		CXXFLAGS="$(TARGET_CFLAGS) $(QTSIXA_CFLAGS)" \
-		LIBS="$(QTSIXA_LIBS)" INSTALLDIR="official" BINDIR="official"\
+		INSTALLDIR="official" BINDIR="official"\
 		-C $(@D)/sixad all
 endef
 

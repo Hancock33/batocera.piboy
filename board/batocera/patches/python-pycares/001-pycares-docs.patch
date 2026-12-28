@@ -1,4 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 12 Dec 2025 21:14:33 +0000
+Subject: [PATCH] cmake: do not build the c-ares documentation
+
+Comment out the docs folder.
+
 Submodule deps/c-ares contains modified content
+---
+ deps/c-ares/CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/deps/c-ares/CMakeLists.txt b/deps/c-ares/CMakeLists.txt
 index a2a9c193..025b700b 100644
 --- a/deps/c-ares/CMakeLists.txt

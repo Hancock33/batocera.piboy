@@ -1,5 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 19 Nov 2026 14:05:52 +1000
+Subject: [PATCH] nanopi6-series: disable USB fastboot
+
 nanopi6-series: disable USB fastboot like nanopi-r6s, FASTBOOT_BUF_ADDR has
 no rk3588 default and the config stops at a prompt.
+---
+ configs/nanopi6-series-rk3588s_defconfig |    1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/configs/nanopi6-series-rk3588s_defconfig b/configs/nanopi6-series-rk3588s_defconfig
 --- a/configs/nanopi6-series-rk3588s_defconfig

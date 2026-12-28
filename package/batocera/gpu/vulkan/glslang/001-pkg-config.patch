@@ -1,3 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 14 Aug 2026 23:21:54 +0100
+Subject: [PATCH] cmake: install a pkg-config file
+
+Generate glslang.pc so that other packages can find the library.
+---
+ CMakeLists.txt                   |   28 +++++++++++++++++++++++++
+ REUSE.toml                       |    1 +
+ Test/find_package/CMakeLists.txt |   43 ++++++++++++++++++++++++++++++++++++++
+ glslang/glslang.pc.in            |   34 ++++++++++++++++++++++++++++++
+ 4 files changed, 106 insertions(+)
+ create mode 100644 glslang/glslang.pc.in
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 6589ec4..b491a7f 100644
 --- a/CMakeLists.txt

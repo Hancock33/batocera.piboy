@@ -119,9 +119,9 @@ custom_features:
     prompt: PLAYFIELD MODE
     description: CABINET gives you a top-down view on the playfield. For cabinet use or multi-window on desktop.
     choices:
-      DESKTOP: 0
+      DESKTOP / FULL SINGLE SCREEN: 0
       CABINET: 1
-      FULL SINGLE SCREEN: 2
+      DESKTOP (NO FSS): 2
   vpinball_customphysicalsetup:
     group: DISPLAY PHYSICAL SETUP
     prompt: ENABLE CUSTOM DISPLAY PHYSICAL SETUP

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 31 Aug 2020 20:23:13 +0000
+Subject: [PATCH] keybovl: slow down the virtual keyboard
+
+Only react once each time a button is pressed.
+---
+ src/keybovl.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
 diff --git a/src/keybovl.c b/src/keybovl.c
 index 860f029..e16dc51 100644
 --- a/src/keybovl.c

@@ -1,4 +1,19 @@
-Add the ROCKNIX generic RK3326 handheld board
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 23:50:27 +1000
+Subject: [PATCH] Add the ROCKNIX generic RK3326 handheld board
+
+Add the device tree and settings shared by the RK3326 handhelds.
+---
+ arch/arm/dts/rk3326-odroid-go2-emmc.dtsi           |   28 +
+ arch/arm/dts/rk3326-odroid-go2-uart5.dtsi          |   12 +
+ configs/rk3326-handheld_defconfig                  |  127 ++++++
+ .../src/arm64/rockchip/rk3326-common-handheld.dts  |  397 ++++++++++++++++++++
+ 4 files changed, 564 insertions(+)
+ create mode 100644 arch/arm/dts/rk3326-odroid-go2-emmc.dtsi
+ create mode 100644 arch/arm/dts/rk3326-odroid-go2-uart5.dtsi
+ create mode 100644 configs/rk3326-handheld_defconfig
+ create mode 100644 dts/upstream/src/arm64/rockchip/rk3326-common-handheld.dts
 
 diff --git a/arch/arm/dts/rk3326-odroid-go2-emmc.dtsi b/arch/arm/dts/rk3326-odroid-go2-emmc.dtsi
 new file mode 100644

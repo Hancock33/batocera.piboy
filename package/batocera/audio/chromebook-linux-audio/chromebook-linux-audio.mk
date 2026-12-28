@@ -16,10 +16,11 @@ CHROMEBOOK_LINUX_AUDIO_DEPENDENCIES += sound-open-firmware
 define CHROMEBOOK_LINUX_AUDIO_INSTALL_TARGET_CMDS
 	# AMD firmware
 	$(INSTALL) -d $(TARGET_DIR)/lib/firmware/amd/sof/community $(TARGET_DIR)/lib/firmware/amd/sof-tplg
-	rsync -a $(@D)/blobs/mdn/fw $(TARGET_DIR)/lib/firmware/amd/sof/community
-	rsync -a $(@D)/blobs/mdn/tplg $(TARGET_DIR)/lib/firmware/amd/sof-tplg
-	# Wireplumber configs
-	$(INSTALL) -D -m 0644 $(@D)/conf/common/51-increase-headroom.conf $(TARGET_DIR)/etc/wireplumber/wireplumber.conf.d/51-increase-headroom.conf
+	rsync -a $(@D)/blobs/mdn/fw/ $(TARGET_DIR)/lib/firmware/amd/sof/community/
+	rsync -a $(@D)/blobs/mdn/tplg/ $(TARGET_DIR)/lib/firmware/amd/sof-tplg/
+	# WirePlumber config, which the init script only enables on Chromebooks
+	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/chromebook-linux-audio $(@D)/conf/common/51-increase-headroom.conf
+	$(INSTALL) -D -m 0755 $(CHROMEBOOK_LINUX_AUDIO_PKGDIR)/S19chromebook-audio $(TARGET_DIR)/etc/init.d/S19chromebook-audio
 endef
 
 $(eval $(generic-package))

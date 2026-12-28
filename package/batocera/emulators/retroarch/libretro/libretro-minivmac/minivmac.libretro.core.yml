@@ -16,8 +16,8 @@ custom_features:
       Poll: Poll
 file_extensions:
   - dsk
-  - img
   - hvf
+  - img
   - zip
 systems:
   - macintosh

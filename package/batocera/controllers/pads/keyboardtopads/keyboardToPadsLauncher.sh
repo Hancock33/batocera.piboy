@@ -25,7 +25,7 @@ then
     exit 1
 fi
 
-# handle de device at boot : wait /userdata is available
+# handle the device at boot: wait until /userdata is available
 reportOnceConfigurationAvailable "${PHYSDEV}"
 
 # get the name / vid / pid

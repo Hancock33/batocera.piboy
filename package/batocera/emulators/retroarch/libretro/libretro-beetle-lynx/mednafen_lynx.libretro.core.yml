@@ -32,11 +32,11 @@ custom_features:
       Disabled (Default): disabled
       Enabled: enabled
 file_extensions:
+  - 7z
   - bll
   - lnx
   - lyx
   - o
   - zip
-  - 7z
 systems:
   - lynx

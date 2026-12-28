@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 15 Jan 2020 00:30:57 -0400
+Subject: [PATCH] path: look for the BIOS in the main system folder
+
+Do not use a neocd subfolder.
+---
+ src/path.cpp |    1 -
+ 1 file changed, 1 deletion(-)
+
 diff --git a/src/path.cpp b/src/path.cpp
 index 79e7f85..ac0b4a2 100644
 --- a/src/path.cpp

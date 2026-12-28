@@ -13,7 +13,6 @@ dependencies = [
 mame = 'batocera_launch_libretro_mame:MAME'
 mess = 'batocera_launch_libretro_mame:MAME'
 mamevirtual = 'batocera_launch_libretro_mame:MAME'
-same_cdi = 'batocera_launch_libretro_mame:MAME'
 
 [build-system]
 requires = ["hatchling"]

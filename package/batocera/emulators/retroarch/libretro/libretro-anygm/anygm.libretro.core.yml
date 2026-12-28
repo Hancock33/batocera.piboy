@@ -209,18 +209,18 @@ custom_features:
 systems:
   - name: gamemaker
     file_extensions:
-      - win
-      - droid
-      - unx
-      - ios
-      - zip
-      - port
+      - anygm
       - apk
-      - yyp
-      - yyz
-      - gmd
-      - gmk
+      - droid
+      - exe
       - gm6
       - gm81
-      - exe
-      - anygm
+      - gmd
+      - gmk
+      - ios
+      - port
+      - unx
+      - win
+      - yyp
+      - yyz
+      - zip

@@ -156,7 +156,7 @@ class Vice(Emulator):
             config.set(system_core, f'JoyDevice{port}', str(port_devices.get(port, _JOYDEV_NONE)))
         config.set(system_core, 'JoyMapFile', str(joymap))
 
-        # custom : allow the user to configure directly sdl-vicerc via batocera.conf via lines like : vice.section.option=value
+        # custom: allow the user to directly configure sdl-vicerc via batocera.conf via lines like: vice.section.option=value
         for section_option, user_config_value in self.config.items(starts_with='vice.'):
             custom_section, _, custom_option = section_option.partition('.')
             if not config.has_section(custom_section):

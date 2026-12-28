@@ -1,0 +1,19 @@
+################################################################################
+#
+# jstest2
+#
+################################################################################
+# Version: Commits on Oct 30, 2026
+JSTEST2_VERSION = fb44667c08aeca839a63bef6464aeade2c2d4e27
+JSTEST2_SITE = $(call github,Grumbel,sdl-jstest,$(JSTEST2_VERSION))
+JSTEST2_LICENSE = GPL-3.0+
+JSTEST2_DEPENDENCIES = ncurses sdl2 sdl3
+
+define JSTEST2_GAMECONTROLLER_DB
+	rm -f $(TARGET_DIR)/usr/share/sdl-jstest/gamecontrollerdb.txt
+	ln -sf /usr/share/gamecontrollerdb.txt $(TARGET_DIR)/usr/share/sdl-jstest/gamecontrollerdb.txt
+endef
+
+JSTEST2_POST_INSTALL_TARGET_HOOKS += JSTEST2_GAMECONTROLLER_DB
+
+$(eval $(cmake-package))

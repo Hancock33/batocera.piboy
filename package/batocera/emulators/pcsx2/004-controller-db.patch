@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Sun, 30 Apr 2023 00:16:54 +1000
+Subject: [PATCH] SDLInputSource: use the controller database from /userdata
+
+Read game_controller_db.txt from the PCSX2 configuration folder.
+---
+ pcsx2/Input/SDLInputSource.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/pcsx2/Input/SDLInputSource.cpp b/pcsx2/Input/SDLInputSource.cpp
 index df379315b..116c4c371 100644
 --- a/pcsx2/Input/SDLInputSource.cpp

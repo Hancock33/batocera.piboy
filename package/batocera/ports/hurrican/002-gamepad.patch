@@ -1,0 +1,217 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Read the pads with the SDL game controller functions
+
+Read pads through SDL's game controller API, so that the buttons are the same on
+every pad, and add the triggers.
+---
+ Hurrican/src/DX8Joystick.cpp |  138 ++++++++++++++++++++++--------------------
+ Hurrican/src/DX8Joystick.hpp |    5 ++
+ 2 files changed, 76 insertions(+), 67 deletions(-)
+
+diff --git a/Hurrican/src/DX8Joystick.cpp b/Hurrican/src/DX8Joystick.cpp
+index 4bf9f26..e76c915 100644
+--- a/Hurrican/src/DX8Joystick.cpp
++++ b/Hurrican/src/DX8Joystick.cpp
+@@ -18,6 +18,24 @@
+ #  include <SDL_gamecontroller.h>
+ #endif
+ 
++#if SDL_VERSION_ATLEAST(2,0,0)
++// Button numbers of an Xbox pad, the ones the default controls are made for. The triggers follow them.
++constexpr SDL_GameControllerButton ControllerButtons[] = {
++    SDL_CONTROLLER_BUTTON_A,
++    SDL_CONTROLLER_BUTTON_B,
++    SDL_CONTROLLER_BUTTON_X,
++    SDL_CONTROLLER_BUTTON_Y,
++    SDL_CONTROLLER_BUTTON_LEFTSHOULDER,
++    SDL_CONTROLLER_BUTTON_RIGHTSHOULDER,
++    SDL_CONTROLLER_BUTTON_BACK,
++    SDL_CONTROLLER_BUTTON_START,
++    SDL_CONTROLLER_BUTTON_LEFTSTICK,
++    SDL_CONTROLLER_BUTTON_RIGHTSTICK,
++};
++constexpr int NumControllerButtons = sizeof(ControllerButtons) / sizeof(ControllerButtons[0]);
++constexpr Sint16 TriggerThreshold = 16384;
++#endif
++
+ constexpr Uint16 rumble[4] = { 20000, 40000, 60000, 30000 };
+ 
+ // --------------------------------------------------------------------------------------
+@@ -26,6 +44,9 @@ constexpr Uint16 rumble[4] = { 20000, 40000, 60000, 30000 };
+ 
+ DirectJoystickClass::DirectJoystickClass() :
+     lpDIJoystick(nullptr),
++#if SDL_VERSION_ATLEAST(2,0,0)
++    Controller(nullptr),
++#endif
+     CanForceFeedback(false) {
+ 
+     Active = false;
+@@ -125,73 +146,10 @@ bool DirectJoystickClass::Init(int joy) {
+     TotalButtons = NumButtons;
+ 
+ #if SDL_VERSION_ATLEAST(2,0,0)
+-    if (SDL_IsGameController(joy)) {
+-        Protokoll << "It's a Game Controller, mapping standard buttons..." << std::endl;
+-
+-        SDL_GameController* controller = SDL_GameControllerOpen(joy);
+-        SDL_GameControllerButtonBind bind;
+-
+-        // try mapping START button
+-        bind = SDL_GameControllerGetBindForButton(controller, SDL_CONTROLLER_BUTTON_START);
+-        if (bind.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON) {
+-            startButton = bind.value.button;
+-            Protokoll << "Start function mapped to button START (" << startButton << ")" << std::endl;
+-        } /*else {
+-            // fallback to X button
+-            bind = SDL_GameControllerGetBindForButton(controller, SDL_CONTROLLER_BUTTON_X);
+-            if (bind.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON) {
+-                startButton = bind.value.button;
+-                Protokoll << "Start function mapped to button X (" << startButton << ")" << std::endl;
+-            }
+-        }*/
+-        // try mapping A button for enter function
+-        bind = SDL_GameControllerGetBindForButton(controller, SDL_CONTROLLER_BUTTON_A);
+-        if (bind.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON) {
+-            enterButton = bind.value.button;
+-            Protokoll << "Enter function mapped to button A (" << enterButton << ")" << std::endl;
+-        }
+-        // try mapping BACK button
+-        bind = SDL_GameControllerGetBindForButton(controller, SDL_CONTROLLER_BUTTON_BACK);
+-        if (bind.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON) {
+-            backButton = bind.value.button;
+-            Protokoll << "Back function mapped to button BACK (" << backButton << ")" << std::endl;
+-        } else {
+-            // fallback to B button
+-            bind = SDL_GameControllerGetBindForButton(controller, SDL_CONTROLLER_BUTTON_B);
+-            if (bind.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON) {
+-                backButton = bind.value.button;
+-                Protokoll << "Back function mapped to button B (" << backButton << ")" << std::endl;
+-            }
+-        }
+-        // try mapping LEFT SHOULDER button for delete function
+-        bind = SDL_GameControllerGetBindForButton(controller, SDL_CONTROLLER_BUTTON_LEFTSHOULDER);
+-        if (bind.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON) {
+-            deleteButton = bind.value.button;
+-            Protokoll << "Delete function mapped to button LB (" << deleteButton << ")" << std::endl;
+-        } else {
+-            // fallback to Y button
+-            bind = SDL_GameControllerGetBindForButton(controller, SDL_CONTROLLER_BUTTON_Y);
+-            if (bind.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON) {
+-                backButton = bind.value.button;
+-                Protokoll << "Delete function mapped to button Y (" << backButton << ")" << std::endl;
+-            }
+-        }
+-
+-        // try mapping LEFT SHOULDER trigger
+-        bind = SDL_GameControllerGetBindForAxis(controller, SDL_CONTROLLER_AXIS_TRIGGERLEFT);
+-        if (bind.bindType == SDL_CONTROLLER_BINDTYPE_AXIS) {
+-            lt = bind.value.axis;
+-            Protokoll << "LT mapped to button (" << lt << ")" << std::endl;
+-            TotalButtons++;
+-        }
+-        // try mapping RIGHT SHOULDER trigger
+-        bind = SDL_GameControllerGetBindForAxis(controller, SDL_CONTROLLER_AXIS_TRIGGERRIGHT);
+-        if (bind.bindType == SDL_CONTROLLER_BINDTYPE_AXIS) {
+-            rt = bind.value.axis;
+-            Protokoll << "RT mapped to button (" << rt << ")" << std::endl;
+-            TotalButtons++;
+-        }
+-        SDL_GameControllerClose(controller);
++    if (SDL_IsGameController(joy) && (Controller = SDL_GameControllerOpen(joy)) != nullptr) {
++        // number the buttons the same way on every pad, see ControllerButtons
++        Protokoll << "It's a Game Controller, using the standard button layout" << std::endl;
++        NumButtons = TotalButtons = NumControllerButtons + 2;
+     }
+ #endif
+ 
+@@ -205,11 +163,45 @@ void DirectJoystickClass::Exit(int joy) {
+         if (SDL_JoystickOpened(joy))
+ #endif
+         {
++#if SDL_VERSION_ATLEAST(2, 0, 0)
++            if (Controller != nullptr) {
++                SDL_GameControllerClose(Controller);
++                Controller = nullptr;
++            }
++#endif
+             SDL_JoystickClose(lpDIJoystick);
+             lpDIJoystick = nullptr;
+         }
+ }
+ 
++#if SDL_VERSION_ATLEAST(2,0,0)
++void DirectJoystickClass::UpdateController() {
++    for (int i = 0; i < NumControllerButtons; i++)
++        JoystickButtons[i] = SDL_GameControllerGetButton(Controller, ControllerButtons[i]) > 0;
++
++    JoystickButtons[NumControllerButtons] =
++        SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_TRIGGERLEFT) > TriggerThreshold;
++    JoystickButtons[NumControllerButtons + 1] =
++        SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_TRIGGERRIGHT) > TriggerThreshold;
++
++    JoystickX = static_cast<int>(SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_LEFTX) * (1000.0f / 32767.0f));
++    JoystickY = static_cast<int>(SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_LEFTY) * (1000.0f / 32767.0f));
++
++    const int x = SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_RIGHT) -
++                  SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_LEFT);
++    const int y = SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_DOWN) -
++                  SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_UP);
++
++    // hundredths of a degree clockwise from up, -1 for centered
++    static constexpr int directions[3][3] = {
++        { 31500,     0,  4500 },
++        { 27000,    -1,  9000 },
++        { 22500, 18000, 13500 },
++    };
++    JoystickPOV = directions[y + 1][x + 1];
++}
++#endif
++
+     // --------------------------------------------------------------------------------------
+     // Joystick updaten
+     // --------------------------------------------------------------------------------------
+@@ -217,6 +209,13 @@ bool DirectJoystickClass::Update() {
+     if (lpDIJoystick != nullptr) {
+         SDL_JoystickUpdate();
+ 
++#if SDL_VERSION_ATLEAST(2,0,0)
++        if (Controller != nullptr) {
++            UpdateController();
++            return true;
++        }
++#endif
++
+         for (int i = 0; i < NumButtons; i++) {
+             JoystickButtons[i] = SDL_JoystickGetButton(lpDIJoystick, i) > 0;
+         }
+@@ -286,6 +285,11 @@ bool DirectJoystickClass::ButtonEnterPressed() const {
+ }
+ 
+ bool DirectJoystickClass::ButtonEscapePressed() const {
++#if SDL_VERSION_ATLEAST(2,0,0)
++    // Back as well as B
++    if (Controller != nullptr && JoystickButtons[6])
++        return true;
++#endif
+     return JoystickButtons[backButton];
+ }
+ 
+diff --git a/Hurrican/src/DX8Joystick.hpp b/Hurrican/src/DX8Joystick.hpp
+index 3312563..31e7a97 100644
+--- a/Hurrican/src/DX8Joystick.hpp
++++ b/Hurrican/src/DX8Joystick.hpp
+@@ -37,6 +37,11 @@ constexpr int MAX_JOYSTICKBUTTONS = 128;
+ class DirectJoystickClass {
+   private:
+     LPDIRECTINPUTDEVICE8 lpDIJoystick;  // Joystick Device Interface
++#if SDL_VERSION_ATLEAST(2,0,0)
++    SDL_GameController *Controller;     // set if SDL knows the layout of the pad
++
++    void UpdateController();
++#endif
+ 
+     int startButton;
+     int enterButton;

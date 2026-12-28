@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 18 May 2026 21:10:27 +1000
+Subject: [PATCH] Fix the device path attribute
+
+Use device.path, as evdev removed the old fn name.
+---
+ evmapy/config.py      |    4 ++--
+ evmapy/multiplexer.py |    2 +-
+ evmapy/source.py      |    2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
 diff --git a/evmapy/config.py b/evmapy/config.py
 index 3300764..acdd6e0 100644
 --- a/evmapy/config.py

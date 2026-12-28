@@ -16,14 +16,17 @@ libframeutil.mk
 libmysofa.mk
 libpinmame.mk
 libpupdmd.mk
+libretro-peel3ds.mk
 libserum.mk
 libvni.mk
 libwinevbs.mk
 libzedmd.mk
 lichii.mk
+mali-G610.mk
 munt.mk
 noto-cjk-fonts.mk
 openxr-sdk.mk
+pipewire-ffmpeg-plugins.mk
 sockpp.mk
 vpinball.mk
 wine-proton.mk

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 31 Jan 2026 08:18:33 +0000
+Subject: [PATCH] meson: do not build the translations
+
+Skip the po directory.
+---
+ meson.build |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/meson.build b/meson.build
 index 5c3adc361..9529b8a85 100644
 --- a/meson.build

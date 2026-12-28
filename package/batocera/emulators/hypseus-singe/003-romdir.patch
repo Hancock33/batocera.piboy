@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sat, 4 May 2024 09:56:49 +1000
+Subject: [PATCH] game: look for the ROMs in the ROM folder first
+
+Try the folder given on the command line before the home folder.
+---
+ src/game/game.cpp  |   31 +++++++++++++++++++++++++------
+ src/io/homedir.cpp |    5 +++++
+ src/io/homedir.h   |    1 +
+ 3 files changed, 31 insertions(+), 6 deletions(-)
+
 diff --git a/src/game/game.cpp b/src/game/game.cpp
 index e639e66..0cc1452 100644
 --- a/src/game/game.cpp

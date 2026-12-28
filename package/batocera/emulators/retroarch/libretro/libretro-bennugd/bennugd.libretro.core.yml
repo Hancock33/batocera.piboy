@@ -63,7 +63,7 @@ custom_features:
       'True (Default)': 'true'
       'False': 'false'
 file_extensions:
-  - dcb
   - dat
+  - dcb
 systems:
   - sorr

@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:49 +0000
+Subject: [PATCH] cmake: keep the compiler flags of the toolchain
+
+Do not force the Raspberry Pi 4 tuning.
+---
+ cmake/pi4-opengles.cmake |    3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/cmake/pi4-opengles.cmake b/cmake/pi4-opengles.cmake
+index 9998264..1c6941c 100644
+--- a/cmake/pi4-opengles.cmake
++++ b/cmake/pi4-opengles.cmake
+@@ -22,9 +22,6 @@ set(sdl2_dir ${lib_base}/SDL2-2.0.12)
+ # Use OpenGLES for rendering.
+ set(OPENGLES 1)
+ 
+-# GCC Specific flags (optimize for Pi4 CPU)
+-set(CMAKE_CXX_FLAGS "-O3 -mtune=cortex-a72")
+-
+ # Platform Specific Libraries
+ set(platform_link_libs
+     SDL2

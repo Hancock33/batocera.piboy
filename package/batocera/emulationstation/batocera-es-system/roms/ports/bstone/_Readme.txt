@@ -2,7 +2,7 @@ SW - Aliens Of Gold (shareware)
 AOG - Aliens Of Gold (full)
 PS - Planet Strike
 
-Required files for game the folder:
+Required files for the game folder:
 
 ------------
 SW

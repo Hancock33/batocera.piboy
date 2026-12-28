@@ -1,0 +1,469 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: vert-plus
+
+Expand the vertical view on recognized OpenGL top-screen passes.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/vert-plus.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/peel_vert.h                         |   48 ++++++++++++++++++++
+ src/video_core/pica/pica_core.cpp                  |   31 +++++++++++--
+ src/video_core/pica/pica_core.h                    |    4 ++
+ src/video_core/rasterizer_accelerated.cpp          |    3 +
+ src/video_core/rasterizer_cache/peel_bottom.h      |   10 +++-
+ src/video_core/rasterizer_cache/rasterizer_cache.h |   12 +++++
+ .../rasterizer_cache/rasterizer_cache_base.h       |   19 ++++++++
+ src/video_core/renderer_opengl/gl_rasterizer.cpp   |   35 +++++++++++++++
+ .../renderer_opengl/gl_shader_manager.cpp          |    8 ++-
+ .../shader/generator/glsl_shader_gen.cpp           |   20 ++++++++
+ 10 files changed, 175 insertions(+), 15 deletions(-)
+ create mode 100644 src/video_core/peel_vert.h
+
+diff --git a/src/video_core/peel_vert.h b/src/video_core/peel_vert.h
+new file mode 100644
+index 0000000..6e7832f
+--- /dev/null
++++ b/src/video_core/peel_vert.h
+@@ -0,0 +1,48 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++#pragma once
++#include <cmath>
++#include <cstdlib>
++#include <string_view>
++
++namespace PeelGL {
++inline int VertMode() {
++    static const int mode = [] {
++        const char* env = std::getenv("PEEL_VERT_PLUS");
++        const std::string_view value = env ? env : "";
++        return value == "on" ? 2 : value == "auto" ? 1 : 0;
++    }();
++    return mode;
++}
++
++inline bool SplitProjection(float ratio, float xz, float yz) {
++    return std::abs(ratio - 10.f / 3.f) < 0.02f &&
++           std::abs(std::abs(xz) - 1.f) < 0.001f && std::abs(yz) < 0.001f;
++}
++
++inline bool TopViewport(unsigned w, unsigned h, int x, int y, int right, int top) {
++    return (w == 240 || w == 256) && (h == 400 || h == 416 || (w == 256 && h == 512)) &&
++           x >= 0 && x <= 16 && y >= 0 && y <= 16 &&
++           right - x == 240 && top - y == 400;
++}
++
++// Decide once per frame. A single transient pass is not a scene, and
++// alternating 30 Hz draws or a short fade should not switch the panel.
++struct VertScene {
++    bool active{};
++    unsigned vertices{}, hits{}, quiet{};
++    void observe(unsigned count) {
++        if (vertices < 24) vertices += count;
++    }
++    void tick(int mode) {
++        if (vertices >= 24) {
++            if (hits < 6) ++hits;
++            quiet = 0;
++        } else {
++            if (quiet < 90) ++quiet;
++            if (quiet >= 6) hits = 0;
++        }
++        vertices = 0;
++        active = mode == 2 || (mode == 1 && (active ? quiet < 90 : hits >= 6));
++    }
++};
++} // namespace PeelGL
+diff --git a/src/video_core/pica/pica_core.cpp b/src/video_core/pica/pica_core.cpp
+index 063e2f4..75c8f49 100644
+--- a/src/video_core/pica/pica_core.cpp
++++ b/src/video_core/pica/pica_core.cpp
+@@ -32,6 +32,7 @@
+ #include "video_core/frame_state_dump.h"
+ #include "video_core/pica/output_vertex.h"
+ #include "video_core/pica/pica_core.h"
++#include "video_core/peel_vert.h"
+ #include "video_core/pica/used_of_light.h"
+ #include "video_core/pica/vertex_loader.h"
+ #include "video_core/rasterizer_interface.h"
+@@ -1610,7 +1611,8 @@ namespace {
+ /// picture's horizontal; its row is the clip axis. (The top screen is turned by a quarter, so
+ /// that is mostly y; a target a game draws upright has it on x.) Projections for shadows and
+ /// the like are not 5:3 and are left alone by that.
+-s8 FindProjectionAxis(const Uniforms& uniforms, const std::array<f32, 4>& ratios) {
++s8 FindProjectionAxis(const Uniforms& uniforms, const std::array<f32, 4>& ratios, s8& origin) {
++    origin = 0;
+     for (std::size_t base = 0; base + 3 < uniforms.f.size(); base++) {
+         const auto& last = uniforms.f[base + 3];
+         if (last.x.ToFloat32() != 0.f || last.y.ToFloat32() != 0.f ||
+@@ -1629,6 +1631,13 @@ s8 FindProjectionAxis(const Uniforms& uniforms, const std::array<f32, 4>& ratios
+         const f32 one = std::abs(turned ? first_y : first_x);
+         const f32 other = std::abs(turned ? second_x : second_y);
+         const f32 ratio = std::max(one, other) / std::min(one, other);
++        // A 400x120 half-view uses a displaced center. Keep the common
++        // edge fixed when both halves are assembled into one 400x240 LCD.
++        if (one > other && PeelGL::SplitProjection(ratio, uniforms.f[base].z.ToFloat32(),
++                                                   uniforms.f[base + 1].z.ToFloat32())) {
++            origin = uniforms.f[base].z.ToFloat32() * last.z.ToFloat32() > 0.f ? 1 : -1;
++            return 1;
++        }
+         const bool known = std::ranges::any_of(ratios, [ratio](f32 wanted) {
+             return wanted > 0.f && std::abs(ratio - wanted) <= 0.006f * wanted;
+         });
+@@ -1656,6 +1665,21 @@ void WidenShaded(const PicaCore::WideScales& scales, OutputVertex& vertex) {
+ 
+ } // Anonymous namespace
+ 
++s8 PicaCore::TopProjectionAxis() {
++    if (wide_epoch_seen != vs_setup.uniforms_epoch) {
++        wide_epoch_seen = vs_setup.uniforms_epoch;
++        wide_axis = FindProjectionAxis(vs_setup.uniforms, wide_ratios, vert_origin);
++    }
++    return wide_axis;
++}
++
++bool PicaCore::SmallTopOverlay(bool is_indexed) {
++    DrawBox box;
++    // Leave full-screen effects and backgrounds covering the panel.
++    return SmallDrawBox(is_indexed, box) && box.right > box.left && box.top > box.bottom &&
++           box.right - box.left < 1.5f && box.top - box.bottom < 1.8f;
++}
++
+ PicaCore::WideScales PicaCore::DecideWideScales(bool is_indexed) {
+     WideScales scales;
+     const f32 factor = wide_factor.load(std::memory_order_relaxed);
+@@ -1664,10 +1688,7 @@ PicaCore::WideScales PicaCore::DecideWideScales(bool is_indexed) {
+         return scales;
+     }
+ 
+-    if (wide_epoch_seen != vs_setup.uniforms_epoch) {
+-        wide_epoch_seen = vs_setup.uniforms_epoch;
+-        wide_axis = FindProjectionAxis(vs_setup.uniforms, wide_ratios);
+-    }
++    TopProjectionAxis();
+     if (wide_axis == 0) {
+         scales.x = factor;
+     } else if (wide_axis == 1) {
+diff --git a/src/video_core/pica/pica_core.h b/src/video_core/pica/pica_core.h
+index 7058479..fa6d891 100644
+--- a/src/video_core/pica/pica_core.h
++++ b/src/video_core/pica/pica_core.h
+@@ -172,6 +172,9 @@ public:
+     }
+     /// Reads the game's file, if it has one. With no draw under way.
+     void LoadWidePatch(u64 program_id);
++    s8 TopProjectionAxis();
++    s8 TopProjectionOrigin() const { return vert_origin; }
++    bool SmallTopOverlay(bool is_indexed);
+ 
+     void SetInterruptHandler(Service::GSP::InterruptHandler& signal_interrupt);
+ 
+@@ -366,6 +369,7 @@ private:
+     /// The clip axis the projection among the float uniforms is to be squeezed along (0 or 1),
+     /// -1 with none there, and the count of changes of the uniforms that is of
+     s8 wide_axis{-1};
++    s8 vert_origin{};
+     u32 wide_epoch_seen{};
+     bool wide_enabled{true};
+     bool wide_keeps_flat_shape{true};
+diff --git a/src/video_core/rasterizer_accelerated.cpp b/src/video_core/rasterizer_accelerated.cpp
+index 53eccf7..f5be905 100644
+--- a/src/video_core/rasterizer_accelerated.cpp
++++ b/src/video_core/rasterizer_accelerated.cpp
+@@ -10,6 +10,7 @@
+ #include "common/trace_markers.h"
+ #include "core/memory.h"
+ #include "video_core/peel_gles.h"
++#include "video_core/peel_vert.h"
+ #include "video_core/pica/pica_core.h"
+ #include "video_core/rasterizer_accelerated.h"
+ 
+@@ -312,7 +313,7 @@ void RasterizerAccelerated::SyncDrawUniforms() {
+ 
+     // How this draw is scaled for a top screen shown at another shape than the console's
+     const auto& wide = pica.GetWideScales();
+-    if (const Common::Vec4f scales{wide.x, wide.y, wide.flat, 0.f}; scales != vs_data.wide) {
++    if (const Common::Vec4f scales{wide.x, wide.y, wide.flat, 0.f}; !PeelGL::VertMode() && scales != vs_data.wide) {
+         vs_data.wide = scales;
+         vs_data_dirty = true;
+     }
+diff --git a/src/video_core/rasterizer_cache/peel_bottom.h b/src/video_core/rasterizer_cache/peel_bottom.h
+index ff2fdd0..e3aa17c 100644
+--- a/src/video_core/rasterizer_cache/peel_bottom.h
++++ b/src/video_core/rasterizer_cache/peel_bottom.h
+@@ -61,6 +61,7 @@ class BottomTargets {
+     };
+     std::array<Screens, 3> history{};
+     unsigned cursor{};
++    bool track_rotation{};
+     unsigned Screen(u32 addr) const {
+         if (!addr) return 0;
+         unsigned mask = 0;
+@@ -69,21 +70,22 @@ class BottomTargets {
+             if (std::find(b.begin(), b.end(), addr) != b.end()) mask |= 2;
+         };
+         include(upper, lower);
+-        if (dynamicScale.mode) {
++        if (track_rotation || dynamicScale.mode) {
+             for (const auto& h : history) if (h.age) include(h.top, h.bottom);
+         }
+         return mask;
+     }
+ public:
+     template <typename Config>
+-    bool SetScreens(const Config& top, const Config& bottom) {
++    bool SetScreens(const Config& top, const Config& bottom, bool track = false) {
++        track_rotation = track;
+         const std::array<u32, 4> a{top.address_left1, top.address_left2,
+                                    top.address_right1, top.address_right2};
+         const std::array<u32, 2> b{bottom.address_left1, bottom.address_left2};
+         const bool resized = width != bottom.width || height != bottom.height ||
+                              top_width != top.width || top_height != top.height;
+         if (upper == a && lower == b && !resized) return false;
+-        if (resized || !dynamicScale.mode) {
++        if (resized || !(track_rotation || dynamicScale.mode)) {
+             history = {};
+             recent = {};
+         } else {
+@@ -134,7 +136,7 @@ public:
+             // A 256x416 3D pass and a 240x320 map can reuse the same VRAM.
+             const bool same = item.stride == src.stride && item.height == src.height &&
+                               item.format == static_cast<u32>(src.pixel_format);
+-            if (dynamicScale.mode && !same) continue;
++            if ((track_rotation || dynamicScale.mode) && !same) continue;
+             if (!same || overlap || item.upper_only != top) {
+                 changed |= !item.shared;
+                 item.shared = true;
+diff --git a/src/video_core/rasterizer_cache/rasterizer_cache.h b/src/video_core/rasterizer_cache/rasterizer_cache.h
+index 01e16ca..53f1bb0 100644
+--- a/src/video_core/rasterizer_cache/rasterizer_cache.h
++++ b/src/video_core/rasterizer_cache/rasterizer_cache.h
+@@ -173,6 +173,7 @@ void RasterizerCache<T>::TickFrame() {
+         BumpCacheEpoch(13);
+         ForgetInvalidateMemos();
+     }
++    if (PeelGL::VertMode()) vert_targets.Tick();
+     if (PeelGL::BottomScale() && bottom_targets.Tick()) last_target.valid = false;
+     // What was looked up holds for a frame at the most: a texture whose replacement was
+     // still being loaded is looked at again
+@@ -560,6 +561,16 @@ bool RasterizerCache<T>::AccelerateDisplayTransfer(const Pica::DisplayTransferCo
+     bool changed = false;
+     const bool automatic = PeelGL::dynamicScale.mode && sample_count == 1;
+     const bool cropped = config.crop_input_lines;
++    if (PeelGL::VertMode() && sample_count == 1) {
++        bool ignored = false;
++        if (!cropped) {
++            vert_targets.Transfer(src_params, dst_params, ignored);
++        } else if (vert_targets.UpperOutput(dst_params) && input.is_tiled && !input.IsCustom()) {
++            // A bottom crop can use a 320-row window inside the same
++            // allocation. Its parent is not a full lower-screen target.
++            vert_targets.Transfer(input, dst_params, ignored);
++        }
++    }
+     bool lower = false;
+     if (automatic && cropped) {
+         // The LCD copy can be a window into a larger image. Scale the lower
+@@ -2586,6 +2597,7 @@ bool RasterizerCache<T>::ValidateByReinterpretation(SurfaceId surface_id, Surfac
+ template <class T>
+ void RasterizerCache<T>::ClearAll(bool flush) {
+     bottom_targets = {};
++    vert_targets = {};
+     native_downscales.clear();
+     last_target.valid = false;
+     const auto flush_interval = PageMap::interval_type::right_open(0x0, 0xFFFFFFFF);
+diff --git a/src/video_core/rasterizer_cache/rasterizer_cache_base.h b/src/video_core/rasterizer_cache/rasterizer_cache_base.h
+index b747b5f..d1a67bf 100644
+--- a/src/video_core/rasterizer_cache/rasterizer_cache_base.h
++++ b/src/video_core/rasterizer_cache/rasterizer_cache_base.h
+@@ -5,6 +5,7 @@
+ #pragma once
+ 
+ #include "video_core/rasterizer_cache/peel_bottom.h"
++#include "video_core/peel_vert.h"
+ #include <array>
+ #include <functional>
+ #include <list>
+@@ -88,12 +89,29 @@ public:
+ 
+     /// Notify the cache that a new frame has been queued
+     void TickFrame();
++    bool VertTarget(bool depth) {
++        const auto& fb = regs.framebuffer.framebuffer;
++        // The game draws the top panel sideways. Include a one-tile border,
++        // but reject partial viewports, shadow maps and shared addresses.
++        const auto vp = regs.rasterizer.GetViewportRect();
++        if (!PeelGL::TopViewport(fb.GetWidth(), fb.GetHeight(), vp.left, vp.bottom,
++                                 vp.right, vp.top) || sample_count != 1) return false;
++        SurfaceParams color{};
++        color.addr = fb.GetColorBufferPhysicalAddress();
++        color.width = color.stride = fb.GetWidth();
++        color.height = fb.GetHeight();
++        color.pixel_format = PixelFormatFromColorFormat(fb.color_format);
++        color.is_tiled = true;
++        return vert_targets.Upper3D(color, depth) || vert_targets.Matches(color, true);
++    }
++
+     bool ScaleSupported() const {
+         return sample_count == 1 && runtime.SupportsReducedTargets();
+     }
+ 
+     template <typename Config>
+     void SetScreens(const Config& top, const Config& bottom) {
++        if (PeelGL::VertMode()) vert_targets.SetScreens(top, bottom, true);
+         if (PeelGL::BottomScale() && bottom_targets.SetScreens(top, bottom)) {
+             last_target.valid = false;
+             ++surface_set_epoch;
+@@ -429,6 +447,7 @@ private:
+         Common::Rectangle<u32> fb_rect{};
+     };
+     PeelGL::BottomTargets bottom_targets;
++    PeelGL::BottomTargets vert_targets;
+     LastTarget last_target;
+ 
+     /// Counts the surfaces that come and go, what else decides which surface a lookup finds,
+diff --git a/src/video_core/renderer_opengl/gl_rasterizer.cpp b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+index 2fa0b38..b6ca21c 100644
+--- a/src/video_core/renderer_opengl/gl_rasterizer.cpp
++++ b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+@@ -711,6 +711,13 @@ struct ScaleProbe {
+ };
+ ScaleProbe probe;
+ }
++namespace {
++PeelGL::VertScene vert;
++std::atomic<bool> vert_display{};
++}
++extern "C" unsigned peel_vert_status() {
++    return vert_display.load(std::memory_order_relaxed);
++}
+ extern "C" unsigned peel_dynamic_status() {
+     return PeelGL::scaleReport.load(std::memory_order_relaxed);
+ }
+@@ -802,6 +809,10 @@ void RasterizerOpenGL::DropVertexCopies() {
+ }
+ 
+ void RasterizerOpenGL::TickFrame() {
++    if (const int mode = PeelGL::VertMode()) {
++        vert_display.store(vert.active, std::memory_order_relaxed);
++        vert.tick(mode);
++    }
+     if (PeelGL::RequestedScaleMode()) {
+         // The configured internal scale is the ceiling for this game.
+         probe.tick(res_cache.ScaleSupported() &&
+@@ -2137,6 +2148,30 @@ bool RasterizerOpenGL::Draw(bool accelerate, bool is_indexed) {
+     }
+     state.draw.draw_framebuffer = framebuffer->Handle();
+ 
++    if (PeelGL::VertMode()) {
++        Common::Vec4f scales{1.f, 1.f, 1.f, 0.f};
++        if (!shadow_rendering && (using_color_fb || using_depth_fb) &&
++            res_cache.VertTarget(using_depth_fb)) {
++            // Games that precompose the view and projection can still be
++            // recognized by depth-tested, lit geometry on the top target.
++            const bool perspective = using_depth_fb &&
++                                     (pica.TopProjectionAxis() == 1 || !regs.lighting.disable);
++            if (perspective) vert.observe(regs.pipeline.num_vertices);
++            if (vert.active) {
++                const bool overlay = accelerate && !using_depth_fb && regs.lighting.disable &&
++                                     regs.pipeline.num_vertices <= 6 && pica.SmallTopOverlay(is_indexed);
++                // Vertical clip coordinates are X on the rotated top LCD.
++                // Apply before clipping, without changing W, depth or the viewport.
++                const float offset = perspective ? 0.2f * pica.TopProjectionOrigin() : 0.f;
++                scales = {0.8f, 1.f, overlay ? 0.8f : 1.f, offset};
++            }
++        }
++        if (scales != vs_data.wide) {
++            vs_data.wide = scales;
++            vs_data_dirty = true;
++        }
++    }
++
+     // Sync the viewport
+     // (In whole pixels: glViewport takes no others)
+     const auto viewport = fb_helper.Viewport();
+diff --git a/src/video_core/renderer_opengl/gl_shader_manager.cpp b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+index 086febd..7a9752c 100644
+--- a/src/video_core/renderer_opengl/gl_shader_manager.cpp
++++ b/src/video_core/renderer_opengl/gl_shader_manager.cpp
+@@ -3,6 +3,7 @@
+ // Refer to the misc/licenses/gplv2.txt file included.
+ 
+ #include "video_core/peel_gles.h"
++#include "video_core/peel_vert.h"
+ #include "video_core/peel_dynamic.h"
+ #include <fstream>
+ #include <sys/resource.h>
+@@ -232,7 +233,8 @@ static std::string DiskCacheFileSuffix(const Driver& driver) {
+                        DirectVSUniforms(driver) != 0 ? "-directvs1" : "",
+                        StraightJumps() ? "-straight" : "") +
+            (PeelGL::Reachable() ? "-reach1" : "") + (PeelGL::VertexW() ? "-vertexw1" : "") +
+-           (PeelGL::GeneralFs() ? "-unitfold1" : "");
++           (PeelGL::GeneralFs() ? "-unitfold1" : "") +
++           (PeelGL::VertMode() ? "-vert2" : "");
+ }
+ 
+ static u64 GetUniqueIdentifier(const Pica::RegsInternal& regs, const ProgramCode& code) {
+@@ -419,7 +421,7 @@ class TrivialVertexShader {
+ public:
+     explicit TrivialVertexShader(const Driver& driver, bool separable) : program(separable) {
+         const auto code =
+-            GLSL::GenerateTrivialVertexShader(driver.HasClipCullDistance(), separable);
++            GLSL::GenerateTrivialVertexShader(driver.HasClipCullDistance(), separable, PeelGL::VertMode() != 0);
+         source_hash = Common::ComputeHash64(code.data(), code.size());
+         program.Create(code.c_str(), GL_VERTEX_SHADER);
+     }
+@@ -1216,7 +1218,7 @@ public:
+             VideoCore::GlRenderThread::Active()) {
+             async_mode = AsyncShadersWanted();
+             async_trivial_vs = ShaderText::Make(
+-                GLSL::GenerateTrivialVertexShader(driver.HasClipCullDistance(), separable));
++                GLSL::GenerateTrivialVertexShader(driver.HasClipCullDistance(), separable, PeelGL::VertMode() != 0));
+             if (async_mode == 3) {
+                 async_budget_us = AsyncEnvNumber("AZAHAR_GL_ASYNC_BUDGET_MS", 40, 0, 1000) * 1000;
+                 const u32 workers = AsyncEnvNumber("AZAHAR_GL_ASYNC_WORKERS", 2, 1, 3);
+diff --git a/src/video_core/shader/generator/glsl_shader_gen.cpp b/src/video_core/shader/generator/glsl_shader_gen.cpp
+index 22f03e0..53961b6 100644
+--- a/src/video_core/shader/generator/glsl_shader_gen.cpp
++++ b/src/video_core/shader/generator/glsl_shader_gen.cpp
+@@ -3,6 +3,7 @@
+ // Refer to the LICENSE.txt file included.
+ 
+ #include "video_core/peel_gles.h"
++#include "video_core/peel_vert.h"
+ #include <algorithm>
+ #include <string_view>
+ #include <fmt/format.h>
+@@ -99,7 +100,22 @@ static std::string VSUniformBlockDef(bool wide) {
+     }
+     out += VSUniformBlockTail;
+     if (wide) {
+-        out += WideFunction;
++        if (PeelGL::VertMode()) {
++            out += R"(
++// The upper LCD is rotated. Compress X about the optical center of
++// the current projection. Only identified flat overlays use wide.z.
++vec4 ApplyWide(vec4 clip_pos) {
++    if (abs(clip_pos.w - 1.0) < 0.0001) {
++        clip_pos.x *= wide.z;
++    } else {
++        clip_pos.x = clip_pos.x * wide.x + clip_pos.w * wide.w;
++    }
++    return clip_pos;
++}
++)";
++        } else {
++            out += WideFunction;
++        }
+     }
+     return out;
+ }
+@@ -278,7 +294,7 @@ std::string GenerateVertexShader(const ShaderSetup& setup, const PicaVSConfig& c
+         out += "#if !defined(GL_ES)\n#extension GL_ARB_separate_shader_objects : enable\n#endif\n";
+     }
+ 
+-    const bool wide = config.state.wide_top_screen != 0;
++    const bool wide = config.state.wide_top_screen != 0 || PeelGL::VertMode();
+     out += VSPicaUniformBlockDef;
+     out += VSUniformBlockDef(wide);
+ 

@@ -139,8 +139,7 @@ class YQuake2(Emulator):
             options['set s_openal'] = '0'
 
         if not _is_pc():
-            options['set gl1_discardfb'] = '1'
-            options['set gl1_lightmapcopies'] = '1'
+            options['set gl1_tilerendering'] = '1'
             options['set gl1_pointparameters'] = '0'
 
         config_file.write_text(''.join(f'{key} "{value}"\n' for key, value in options.items()))

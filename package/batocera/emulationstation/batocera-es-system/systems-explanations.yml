@@ -8,14 +8,14 @@ default:
     amiberry:
       A1200: &amiberry_multicore
         explanation: |
-          A1200, A4000, A500 and A500+ are the same core, but with a different behavior depending on the amiga model you want to emulate.
+          A1200, A4000, A500 and A500+ are the same core, but with a different behaviour depending on the amiga model you want to emulate.
       A4000: *amiberry_multicore
       A500:  *amiberry_multicore
       A500+: *amiberry_multicore
     fsuae:
       A1000: &fsuae_multicore
         explanation: |
-          A1000, A1200, A3000, A4000, A500, A500+, A600 are the same core, but with a different behavior depending on the amiga model you want to emulate.
+          A1000, A1200, A3000, A4000, A500, A500+, A600 are the same core, but with a different behaviour depending on the amiga model you want to emulate.
           fsuae only works on x86 and x86_64 architectures
       A1200: *fsuae_multicore
       A3000: *fsuae_multicore
@@ -64,7 +64,7 @@ default:
     libretro:
       yabasanshiro:
         explanation: |
-          Some sports games are good with yabasanshiro: college slam & slam n jam 96. These game on yabause present a lot of graphical issues.
+          Some sports games are good with yabasanshiro: college slam & slam n jam 96. These games on yabause have a lot of graphical issues.
   mastersystem:
     libretro:
       genesisplusgx: &genesisplusgx_and_picodrive

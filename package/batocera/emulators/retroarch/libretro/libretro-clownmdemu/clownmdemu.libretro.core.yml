@@ -73,8 +73,8 @@ custom_features:
       'On (Default)': enabled
       'Off': disabled
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: megadrive
     file_extensions:
@@ -84,7 +84,7 @@ systems:
         - md
   - name: megacd
     file_extensions:
+      - chd
       - cue
       - iso
-      - chd
       - m3u

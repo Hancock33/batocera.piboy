@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 12 Mar 2023 04:31:41 +0100
+Subject: [PATCH] windowing: base the full screen state on the resolution
+
+Use the bFullScreen flag of the resolution, and follow the compositor's
+full screen state on Wayland.
+---
+ xbmc/windowing/GraphicContext.cpp           |    2 +-
+ xbmc/windowing/wayland/WinSystemWayland.cpp |    5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
 diff --git a/xbmc/windowing/GraphicContext.cpp b/xbmc/windowing/GraphicContext.cpp
 index 482b8a9667..59a237ee96 100644
 --- a/xbmc/windowing/GraphicContext.cpp

@@ -3,8 +3,8 @@
 # sdlpop
 #
 ################################################################################
-# Version: Commits on Nov 07, 2026
-SDLPOP_VERSION = f7be2e939375d369d26e1d10bcdd5ca74d3002a2
+# Version: Commits on Dec 22, 2026
+SDLPOP_VERSION = aa2a17b55aaa89d52fa8ad8bf632fc2cc41ed818
 SDLPOP_SITE = $(call github,NagyD,SDLPoP,$(SDLPOP_VERSION))
 SDLPOP_LICENSE = GPL-3.0
 SDLPOP_DEPENDENCIES = sdl2 sdl2_image

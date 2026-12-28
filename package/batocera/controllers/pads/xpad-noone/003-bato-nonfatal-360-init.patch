@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Sun, 11 Oct 2026 10:48:53 +1000
+Subject: [PATCH] xpad: carry on when the Xbox 360 start-up sequence fails
+
+Some pads stall it but work without it, so only print a warning.
+---
+ xpad.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
 diff --git a/xpad.c b/xpad.c
 index d558a43..6c7d67d 100644
 --- a/xpad.c

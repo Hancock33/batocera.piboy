@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 3 Sep 2025 14:56:55 +0000
+Subject: [PATCH] evdev: do not detect a joystick from its buttons alone
+
+Tighten the capability check so that devices which merely have some
+joystick-like keys or axes are not reported as joysticks.
+---
+ src/core/linux/SDL_evdev_capabilities.c |   14 --------------
+ 1 file changed, 14 deletions(-)
+
 diff --git a/src/core/linux/SDL_evdev_capabilities.c b/src/core/linux/SDL_evdev_capabilities.c
 index 38c891ce7..ba0d8ccbf 100644
 --- a/src/core/linux/SDL_evdev_capabilities.c

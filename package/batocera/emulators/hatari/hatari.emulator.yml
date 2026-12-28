@@ -66,15 +66,15 @@ custom_features:
       IDE (Default): IDE
       ACSI: ACSI
 file_extensions:
-  - st
-  - msa
-  - stx
+  - 7z
   - dim
+  - gemdos
+  - hd
   - ipf
   - m3u
+  - msa
+  - st
+  - stx
   - zip
-  - 7z
-  - hd
-  - gemdos
 systems:
   - atarist

@@ -24,6 +24,7 @@ import logging
 import re
 import shutil
 import time
+import zipfile
 from pathlib import Path
 from typing import Final
 
@@ -50,6 +51,19 @@ _PCSX2X6_BIN_DIR: Final = Path('/usr/bin/pcsx2x6')
 _PCSX2X6_RESOURCES_DIR: Final = _PCSX2X6_BIN_DIR / 'resources'
 _PCSX2X6_BIOS: Final = BIOS / 'namco2x6'
 _PCSX2X6_MEMCARDS: Final = SAVES / 'namco2x6' / 'pcsx2x6'
+_PCSX2X6_PATCHES: Final = CACHE / 'namco2x6' / 'patches'
+
+# Games with several versions under one game ID, and the patch file suffix of each version
+_PATCH_VERSION_SUFFIXES: Final = {
+    'RRV1A': 'RRV1_A',
+    'RRV1B': 'RRV1_B',
+    'RRV2B': 'RRV2_B',
+    'RRV3A': 'RRV3_A',
+    'WMN1A': 'Japan',
+    'WMN1B': 'Japan',
+    'WMN2A': 'Export',
+    'WMN2B': 'Export',
+}
 
 _EVDEV_POINTER_PROPERTIES: Final = (
     'ID_INPUT_MOUSE',
@@ -158,6 +172,49 @@ class Pcsx2x6(Emulator):
 
         return self.rom.parent / self.rom_data_subdir / self.rom_ini.get('data', 'sram', fallback='sram.bin')
 
+    @cached_property
+    def rom_version(self) -> str | None:
+        if self.rom_ini is None:
+            return None
+
+        # the dongle holds the game program, so prefer it over the display name
+        for option in (('data', 'dongle'), ('game', 'name')):
+            if match := re.search(
+                r'\b([A-Z]{3}\d)\W*Ver\W*([A-Z])\b', self.rom_ini.get(*option, fallback=''), re.IGNORECASE
+            ):
+                return ''.join(match.groups()).upper()
+
+        return None
+
+    def extract_patch(self, patches_zip: Path) -> None:
+        # pcsx2x6 only looks in patches.zip for <gameid>.pnach, but most files there have a longer name.
+        # It accepts those from its patches folder, so put the one for this game there.
+        shutil.rmtree(_PCSX2X6_PATCHES, ignore_errors=True)
+        _PCSX2X6_PATCHES.mkdir(parents=True, exist_ok=True)
+
+        if not self.rom_gameid:
+            return
+
+        try:
+            with zipfile.ZipFile(patches_zip) as archive:
+                names = [
+                    name
+                    for name in archive.namelist()
+                    if name.startswith(f'{self.rom_gameid}_') and name.endswith('.pnach')
+                ]
+
+                if len(names) > 1:
+                    # the versions use different addresses, so never guess
+                    suffix = _PATCH_VERSION_SUFFIXES.get(self.rom_version or '')
+                    names = [name for name in names if suffix and name.endswith(f'_{suffix}.pnach')]
+                    if not names:
+                        _logger.warning('No patches for %s version %s', self.rom_gameid, self.rom_version)
+
+                for name in names:
+                    (_PCSX2X6_PATCHES / Path(name).name).write_bytes(archive.read(name))
+        except (OSError, zipfile.BadZipFile) as e:
+            _logger.warning('Could not read %s: %s', patches_zip, e)
+
     def precalibrate_guns(self) -> None:
         if self.system != 'namco2x6':
             return
@@ -176,12 +233,9 @@ class Pcsx2x6(Emulator):
         for filename in ('PCSX2_ui.ini', 'PCSX2_vm.ini', 'GS.ini'):
             (inis_dir / filename).unlink(missing_ok=True)
 
-        # Config files
-        _configure_reg(self.config_dir)
         await _configure_ini(
             self.config_dir, self.config, self.rom, self.controllers, self.guns, self.wheels, self.bezel
         )
-        _configure_audio(self.config_dir)
 
         if (dongle_source := self.rom_data_dongle_source) is not None and dongle_source.exists():
             # pcsx2x6 only looks for the dongle in its memory card folder
@@ -201,10 +255,12 @@ class Pcsx2x6(Emulator):
                     'The emulator will likely crash with SIGILL (illegal instruction).'
                 )
 
-        # ensure we have the patches.zip file to avoid message.
+        # ensure we have the patches.zip file to avoid a message.
         pcsx2_patches.parent.mkdir(parents=True, exist_ok=True)
         if not pcsx2_patches.exists():
             shutil.copy(DATAINIT_DIR / 'bios' / 'namco2x6' / 'patches.zip', pcsx2_patches)
+
+        self.extract_patch(pcsx2_patches)
 
         # state_slot option
         if state_filename := self.config.get('state_filename'):
@@ -217,17 +273,6 @@ class Pcsx2x6(Emulator):
             command_array,
             env={'XDG_CONFIG_HOME': CONFIGS},
         )
-
-
-def _configure_reg(config_directory: Path) -> None:
-    config_directory.mkdir(parents=True, exist_ok=True)
-    with (config_directory / 'PCSX2-reg.ini').open('w') as f:
-        f.write('DocumentsFolderMode=User\n')
-        f.write(f'CustomDocumentsFolder={_PCSX2X6_BIN_DIR}\n')
-        f.write('UseDefaultSettingsFolder=enabled\n')
-        f.write(f'SettingsFolder={config_directory / "inis"}\n')
-        f.write(f'Install_Dir={_PCSX2X6_BIN_DIR}\n')
-        f.write('RunWizard=0\n')
 
 
 def _evdev_pointer_slots() -> dict[str, int]:
@@ -248,27 +293,6 @@ def _add_binding(config: CaseSensitiveConfigParser, section: str, key: str, bind
     # configparser can't write a key twice, hence the newline
     current = config.get(section, key, fallback='')
     config.set(section, key, f'{current}\n{key} = {binding}' if current else binding)
-
-
-def _configure_audio(config_directory: Path) -> None:
-    config_file_name = config_directory / 'inis' / 'spu2-x.ini'
-    config_file_name.parent.mkdir(parents=True, exist_ok=True)
-
-    # Keep the custom files
-    if config_file_name.exists():
-        return
-
-    with config_file_name.open('w') as f:
-        f.write('[MIXING]\n')
-        f.write('Interpolation=1\n')
-        f.write('Disable_Effects=0\n')
-        f.write('[OUTPUT]\n')
-        f.write('Output_Module=SDLAudio\n')
-        f.write('[PORTAUDIO]\n')
-        f.write('HostApi=ALSA\n')
-        f.write('Device=default\n')
-        f.write('[SDL]\n')
-        f.write('HostApi=alsa\n')
 
 
 async def _configure_ini(
@@ -309,7 +333,7 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('UI', 'HideMainWindowWhenRunning', 'true')
     pcsx2x6_ini_config.set('UI', 'DoubleClickTogglesFullscreen', 'false')
 
-    # clear to not have the window anywhere when switching from multi to single screen and vice and versa
+    # clear to avoid having the window anywhere when switching from multi to single screen and vice versa
     for opt in ('MainWindowGeometry', 'MainWindowState', 'DisplayWindowGeometry'):
         if pcsx2x6_ini_config.has_section('UI') and pcsx2x6_ini_config.has_option('UI', opt):
             pcsx2x6_ini_config.remove_option('UI', opt)
@@ -328,8 +352,7 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('Folders', 'MemoryCards', '../../../saves/namco2x6/pcsx2x6')
     pcsx2x6_ini_config.set('Folders', 'Logs', '../../logs')
     pcsx2x6_ini_config.set('Folders', 'Cheats', '../../../cheats/namco2x6')
-    pcsx2x6_ini_config.set('Folders', 'CheatsWS', '../../../cheats/namco2x6/cheats_ws')
-    pcsx2x6_ini_config.set('Folders', 'CheatsNI', '../../../cheats/namco2x6/cheats_ni')
+    pcsx2x6_ini_config.set('Folders', 'Patches', '../../cache/namco2x6/patches')
     pcsx2x6_ini_config.set('Folders', 'Cache', '../../cache/namco2x6')
     pcsx2x6_ini_config.set('Folders', 'Textures', 'textures')
     pcsx2x6_ini_config.set('Folders', 'InputProfiles', 'inputprofiles')
@@ -346,13 +369,13 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('EmuCore', 'EnableDiscordPresence', 'false')
 
     # Cheats
-    # pcsx2x6_ini_config.set('EmuCore', 'EnableCheats', config.get('pcsx2x6_cheats', 'false'))
+    pcsx2x6_ini_config.set('EmuCore', 'EnableCheats', config.get('pcsx2x6_cheats', 'false'))
 
     # Widescreen Patches
-    # pcsx2x6_ini_config.set('EmuCore', 'EnableWideScreenPatches', config.get('pcsx2x6_EnableWideScreenPatches', 'false'))
+    pcsx2x6_ini_config.set('EmuCore', 'EnableWideScreenPatches', config.get('pcsx2x6_EnableWideScreenPatches', 'false'))
 
     # No-interlacing Patches
-    # pcsx2x6_ini_config.set('EmuCore', 'EnableNoInterlacingPatches', config.get('pcsx2x6_interlacing_patches', 'false'))
+    pcsx2x6_ini_config.set('EmuCore', 'EnableNoInterlacingPatches', config.get('pcsx2x6_interlacing_patches', 'false'))
 
     ## [Achievements]
     if not pcsx2x6_ini_config.has_section('Achievements'):
@@ -501,7 +524,7 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('EmuCore/GS', 'linear_present_mode', config.get('pcsx2x6_bilinear_filtering', '1'))
 
     # Load Texture Replacements
-    # pcsx2x6_ini_config.set('EmuCore/GS', 'LoadTextureReplacements', config.get('pcsx2x6_texture_replacements', 'false'))
+    pcsx2x6_ini_config.set('EmuCore/GS', 'LoadTextureReplacements', config.get('pcsx2x6_texture_replacements', 'false'))
 
     # OSD messages
     osd_enabled = config.get('pcsx2x6_osd_messages', 'true')
@@ -560,7 +583,7 @@ async def _configure_ini(
     pcsx2x6_ini_config.set('Hotkeys', 'ToggleFullscreen', 'Keyboard/Alt & Keyboard/Return')
     pcsx2x6_ini_config.set('Hotkeys', 'CycleAspectRatio', 'Keyboard/F6')
     pcsx2x6_ini_config.set('Hotkeys', 'CycleInterlaceMode', 'Keyboard/F5')
-    pcsx2x6_ini_config.set('Hotkeys', 'CycleMipmapMode', 'Keyboard/Insert')
+    pcsx2x6_ini_config.set('Hotkeys', 'ToggleMipmapMode', 'Keyboard/Insert')
     pcsx2x6_ini_config.set('Hotkeys', 'GSDumpMultiFrame', 'Keyboard/Control & Keyboard/Shift & Keyboard/F8')
     pcsx2x6_ini_config.set('Hotkeys', 'Screenshot', 'Keyboard/F8')
     pcsx2x6_ini_config.set('Hotkeys', 'GSDumpSingleFrame', 'Keyboard/Shift & Keyboard/F8')

@@ -3,3 +3,5 @@ config BR2_PACKAGE_LIBRETRO_SUPERBROSWAR
 
 	help
 	  Libretro port of SuperMarioWar
+
+	  https://github.com/libretro/superbroswar-libretro

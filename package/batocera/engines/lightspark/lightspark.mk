@@ -3,17 +3,18 @@
 # lightspark
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-LIGHTSPARK_VERSION = 51ae44d0946e9229b1c19d688c754900d5d40aea
+# Version: Commits on Dec 22, 2026
+LIGHTSPARK_VERSION = 5f61fc6f16c35cff68339f149d245c7cd587ee67
 LIGHTSPARK_SITE = $(call github,lightspark,lightspark,$(LIGHTSPARK_VERSION))
 LIGHTSPARK_LICENSE = LGPL-3.0
-LIGHTSPARK_DEPENDENCIES = cairo ffmpeg freetype jpeg libcurl
-LIGHTSPARK_DEPENDENCIES += libpng pango pcre2 rtmpdump sdl2
+LIGHTSPARK_DEPENDENCIES = ffmpeg fontconfig freetype jpeg libcurl
+LIGHTSPARK_DEPENDENCIES += libpng rtmpdump sdl2 xz zlib
 LIGHTSPARK_EMULATOR_INFO = lightspark.emulator.yml
 
 LIGHTSPARK_SUPPORTS_IN_SOURCE_BUILD = NO
 
-LIGHTSPARK_CONF_OPTS += -DCOMPILE_NPAPI_PLUGIN=FALSE -DCOMPILE_PPAPI_PLUGIN=FALSE
+LIGHTSPARK_CONF_OPTS += -DCOMPILE_NPAPI_PLUGIN=FALSE
+LIGHTSPARK_CONF_OPTS += -DCOMPILE_PPAPI_PLUGIN=FALSE
 
 ifeq ($(BR2_ARM_CPU_ARMV6),y)
 LIGHTSPARK_ARCH = armv6l
@@ -23,7 +24,9 @@ else
 LIGHTSPARK_ARCH = $(call qstrip,$(BR2_ARCH))
 endif
 
-ifneq ($(BR2_x86_64),y)
+ifeq ($(BR2_x86_64),y)
+LIGHTSPARK_DEPENDENCIES += host-nasm
+else
 LIGHTSPARK_CONF_OPTS += -DCMAKE_CXX_FLAGS=-DEGL_NO_X11
 LIGHTSPARK_CONF_OPTS += -DCMAKE_C_FLAGS=-DEGL_NO_X11
 LIGHTSPARK_CONF_OPTS += -DENABLE_SSE2=OFF
@@ -36,6 +39,7 @@ else ifeq ($(BR2_PACKAGE_BATOCERA_GLES2),y)
 LIGHTSPARK_CONF_OPTS += -DENABLE_GLES2=ON
 LIGHTSPARK_DEPENDENCIES += libgles
 endif
+
 define LIGHTSPARK_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/$(LIGHTSPARK_ARCH)/Release/bin/lightspark $(TARGET_DIR)/usr/bin/lightspark
 	$(INSTALL) -d $(TARGET_DIR)/usr/lib

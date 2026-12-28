@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 3 Nov 2020 17:47:49 +0100
+Subject: [PATCH] Makefile: do not link with libGL
+
+Fix the build on boards which only support OpenGL ES.
+---
+ yabause/src/libretro/Makefile |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/yabause/src/libretro/Makefile b/yabause/src/libretro/Makefile
 index 4483761cc..20168e50e 100644
 --- a/yabause/src/libretro/Makefile

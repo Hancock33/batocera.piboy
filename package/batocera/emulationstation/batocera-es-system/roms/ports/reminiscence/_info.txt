@@ -2,7 +2,7 @@
 -------------------------------------------------------------------------------
 ROM files extensions accepted: ".map .map"
 
-Copy your flashback game into thos folder
+Copy your flashback game into this folder
 Allowed versions
 - DOS Demo (disk)
 - DOS Full version (disk)

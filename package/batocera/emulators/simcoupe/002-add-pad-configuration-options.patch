@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 27 Jul 2021 18:05:09 +0100
+Subject: [PATCH] Options: add the controller settings
+
+Allow the buttons and axes of both players to be configured.
+---
+ Base/Options.cpp |   12 ++++++++++++
+ Base/Options.h   |   12 ++++++++++++
+ 2 files changed, 24 insertions(+)
+
 diff --git a/Base/Options.cpp b/Base/Options.cpp
 index dbf93c1..46efab0 100644
 --- a/Base/Options.cpp

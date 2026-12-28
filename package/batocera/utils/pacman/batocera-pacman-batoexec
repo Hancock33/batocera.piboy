@@ -22,7 +22,7 @@ ROMPATH="/userdata/roms"
 # Parse the command file BATOEXEC
 # First line is "command = argument"
 # as described on https://wiki.batocera.org/pacman_package_manager
-# Rest of the file is depending on "command"
+# Rest of the file depends on "command"
 def parse_batoexec():
     if not os.path.isfile(BATOEXEC):
         return ('noop', '' , '')
@@ -31,13 +31,13 @@ def parse_batoexec():
     try:
         key, val = data[0].partition('=')[::2]
         datastr = ''.join([str(el) for el in data[1:]])
-    except Exception as e:
+    except Exception:
         print ("WARNING: ignoring BATOEXEC file.")
         key, val, datastr = 'noop', '', ''
     return (key.strip(), val.strip(), datastr)
 
 ######
-# Create the XML structure for ES and calls the webservice
+# Create the XML structure for ES and call the webservice
 #
 def call_es(system, elem, mode):
     if elem.tag == "gameList" or elem.tag == "gamelist":
@@ -58,6 +58,8 @@ def call_es(system, elem, mode):
     except Exception as e:
         print (f"WARNING: Looks like {ES_SERVER} is not responding ({e}) - processing local files")
         if not os.path.isfile(ROMPATH+'/'+system+'/gamelist.xml'):
+            if mode == 'uninstall':
+                return(0)
             if not os.path.isdir(ROMPATH+'/'+system):
                 os.mkdir(ROMPATH+'/'+system)
             out=open(ROMPATH+'/'+system+'/gamelist.xml', 'w')
@@ -66,12 +68,16 @@ def call_es(system, elem, mode):
             out.close()
             return(0)
         else:
-            # add another XML element in the file
+            # add the games to the file, or remove them from it
             xmltree=ET.parse(ROMPATH+'/'+system+'/gamelist.xml')
             root=xmltree.getroot()
             oldgl=root.find('.')
             for g in freshgl.iterfind('game'):
-                oldgl.append(g)
+                for old in oldgl.findall('game'):
+                    if old.findtext('path') == g.findtext('path'):
+                        oldgl.remove(old)
+                if mode == 'install':
+                    oldgl.append(g)
             out=open(ROMPATH+'/'+system+'/gamelist.xml', 'w')
             dumpxml=ET.tostring(root, encoding='utf8').decode('utf8')
             out.write(dumpxml)
@@ -97,7 +103,7 @@ def call_es(system, elem, mode):
     return (0)
 
 #######
-# Add / Remove one or multiple <game> XML subtreethrough ES webservice
+# Add / Remove one or multiple <game> XML subtree through ES webservice
 # this is the recommended method
 def gamelist_xml_es(system, data, mode):
     if (mode not in [ 'install',  'uninstall' ]):
@@ -112,7 +118,7 @@ def gamelist_xml_es(system, data, mode):
     newroot = tree.getroot()
     match newroot.tag:
         case 'gameList' | 'gamelist' | 'game':
-            r = call_es(system, newroot, mode)
+            call_es(system, newroot, mode)
             return (0)
         case _:
             print ("ERROR: BATOEXEC gamefile expects either a <gameList> or <game> root")
@@ -159,7 +165,7 @@ if __name__ == "__main__":
     try:
         mode = sys.argv[1]
         BATOEXEC = '/'+sys.argv[2]
-    except:
+    except Exception:
         print ("ERROR: batocera-pacman-batoexec [install | uninstall] [batoexec_file]")
         exit (1)
     key, val, data=parse_batoexec()

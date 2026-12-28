@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Fri, 3 Nov 2023 14:37:12 +1000
+Subject: [PATCH] game: use the Batocera configuration folder
+
+Read f1_res.ini from /userdata/system/configs/fallout1.
+---
+ src/game/game.cc |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/game/game.cc b/src/game/game.cc
+index c01b514..bb607a4 100644
+--- a/src/game/game.cc
++++ b/src/game/game.cc
+@@ -151,7 +151,7 @@ int game_init(const char* windowTitle, bool isMapper, int font, int flags, int a
+ 
+     Config resolutionConfig;
+     if (config_init(&resolutionConfig)) {
+-        if (config_load(&resolutionConfig, "f1_res.ini", false)) {
++        if (config_load(&resolutionConfig, "/userdata/system/configs/fallout1/f1_res.ini", false)) {
+             int screenWidth;
+             if (config_get_value(&resolutionConfig, "MAIN", "SCR_WIDTH", &screenWidth)) {
+                 video_options.width = std::max(screenWidth, 640);

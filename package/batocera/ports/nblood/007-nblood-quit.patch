@@ -1,0 +1,72 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 13:22:20 +0000
+Subject: [PATCH] blood: exit when the window is closed
+
+Exit when the window is closed, instead of opening the menu.
+---
+ source/blood/src/blood.cpp   |    8 +++-----
+ source/blood/src/credits.cpp |    4 ++++
+ source/blood/src/demo.cpp    |    8 +++-----
+ 3 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/source/blood/src/blood.cpp b/source/blood/src/blood.cpp
+index bba6ae3..a40f02c 100644
+--- a/source/blood/src/blood.cpp
++++ b/source/blood/src/blood.cpp
+@@ -1976,11 +1976,9 @@ RESTART:
+         }
+         if (bDraw)
+         {
+-            if (gameHandleEvents() && quitevent)
+-            {
+-                KB_KeyDown[sc_Escape] = 1;
+-                quitevent = 0;
+-            }
++            gameHandleEvents();
++            if (quitevent)
++                gQuitGame = true;
+             MUSIC_Update();
+             CONTROL_BindsEnabled = gInputMode == INPUT_MODE_0;
+             switch (gInputMode)
+diff --git a/source/blood/src/credits.cpp b/source/blood/src/credits.cpp
+index 60c0249..f3995c6 100644
+--- a/source/blood/src/credits.cpp
++++ b/source/blood/src/credits.cpp
+@@ -38,6 +38,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ 
+ inline char keyJoyGetScan(void)
+ {
++    if (quitevent)
++        return 1;
+     char ch = keyGetScan();
+     if (CONTROL_JoystickEnabled && !ch)
+     {
+@@ -292,6 +294,8 @@ char credPlaySmk(const char *_pzSMK, const char *_pzWAV, int nWav)
+     do
+     {
+         gameHandleEvents();
++        if (quitevent)
++            break;
+         if (scale((int)(totalclock-nStartTime), nFrameRate, kTicRate) < nFrame)
+             continue;
+ 
+diff --git a/source/blood/src/demo.cpp b/source/blood/src/demo.cpp
+index 85f8b33..4dbe783 100644
+--- a/source/blood/src/demo.cpp
++++ b/source/blood/src/demo.cpp
+@@ -450,11 +450,9 @@ _DEMOPLAYBACK:
+         }
+         if (engineFPSLimit())
+         {
+-            if (handleevents() && quitevent)
+-            {
+-                KB_KeyDown[sc_Escape] = 1;
+-                quitevent = 0;
+-            }
++            handleevents();
++            if (quitevent)
++                gQuitGame = true;
+             MUSIC_Update();
+             viewDrawScreen();
+             if (gInputMode == INPUT_MODE_1 && CGameMenuMgr::m_bActive)

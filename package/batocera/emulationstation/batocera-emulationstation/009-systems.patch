@@ -1,7 +1,20 @@
-Extend the platform id list and scraper mappings
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 22 Jan 2023 16:06:52 +0000
+Subject: [PATCH] Extend the platform id list and scraper mappings
+
+Recognise more systems, such as the Acorn computers.
+---
+ es-app/src/PlatformId.cpp                  |  380 +++++++++++++++++-----------
+ es-app/src/PlatformId.h                    |  317 +++++++++++++++--------
+ es-app/src/scrapers/GamesDBJSONScraper.cpp |   22 +-
+ es-app/src/scrapers/HfsDBScraper.cpp       |    5 
+ es-app/src/scrapers/IGDBScraper.cpp        |    2 
+ es-app/src/scrapers/ScreenScraper.cpp      |  327 +++++++++++++++---------
+ 6 files changed, 651 insertions(+), 402 deletions(-)
 
 diff --git a/es-app/src/PlatformId.cpp b/es-app/src/PlatformId.cpp
-index 7471ddb..8220c00 100644
+index 7471ddb..cb07446 100644
 --- a/es-app/src/PlatformId.cpp
 +++ b/es-app/src/PlatformId.cpp
 @@ -9,203 +9,293 @@ namespace PlatformIds
@@ -131,9 +144,8 @@ index 7471ddb..8220c00 100644
  		{ "msx",					MSX },
  		{ "msx2",					MSX2 },
  		{ "msx2+",					MSX2_PLUS },
--		{ "msx2turbor",				MSX_TURBO_R },
 +		{ "msxturbor",				MSX_TURBO_R },
-+		{ "msx2turbor",				MSX_TURBO_R },
+ 		{ "msx2turbor",				MSX_TURBO_R },
 +		{ "namco",					NAMCO },
 +		{ "namco22",				NAMCO22 },
 +		{ "naomi",					NAOMI },
@@ -825,7 +837,7 @@ index 009315f..17c9458 100644
  		TEKNOPARROT,
  
 diff --git a/es-app/src/scrapers/GamesDBJSONScraper.cpp b/es-app/src/scrapers/GamesDBJSONScraper.cpp
-index 33680b3..f53823b 100644
+index 68f6514..6f7a067 100644
 --- a/es-app/src/scrapers/GamesDBJSONScraper.cpp
 +++ b/es-app/src/scrapers/GamesDBJSONScraper.cpp
 @@ -38,11 +38,8 @@ const std::map<PlatformId, std::string> gamesdb_new_platformid_map{
@@ -930,10 +942,10 @@ index b1cd80a..bdc54b9 100644
  	{ MSX, "27" },
  	{ NINTENDO_64, "4" },
 diff --git a/es-app/src/scrapers/ScreenScraper.cpp b/es-app/src/scrapers/ScreenScraper.cpp
-index ed86d82..6a17076 100644
+index faf8e18..fa96a03 100644
 --- a/es-app/src/scrapers/ScreenScraper.cpp
 +++ b/es-app/src/scrapers/ScreenScraper.cpp
-@@ -30,166 +30,241 @@ using namespace PlatformIds;
+@@ -31,166 +31,241 @@ using namespace PlatformIds;
  	https://www.screenscraper.fr/api/systemesListe.php?devid=xxx&devpassword=yyy&softname=zzz&output=XML
  **/
  const std::map<PlatformId, unsigned short> screenscraper_platformid_map{

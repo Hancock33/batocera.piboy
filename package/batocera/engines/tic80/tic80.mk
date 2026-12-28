@@ -18,6 +18,9 @@ TIC80_SUPPORTS_IN_SOURCE_BUILD = NO
 TIC80_CONF_OPTS += -DBUILD_PRO=TRUE
 TIC80_CONF_OPTS += -DBUILD_SDL=ON
 TIC80_CONF_OPTS += -DBUILD_SDLGPU=ON
+# Link the bundled zip library statically: a shared one is not installed, and
+# its libzip.so name clashes with the unrelated libzip package
+TIC80_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 TIC80_CONF_OPTS += -DBUILD_SOKOL=OFF
 TIC80_CONF_OPTS += -DBUILD_STATIC=ON
 TIC80_CONF_OPTS += -DBUILD_TOUCH_INPUT=ON
@@ -36,6 +39,13 @@ endif
 
 ifeq ($(BR2_PACKAGE_ALSA_LIB),y)
 TIC80_DEPENDENCIES += alsa-lib
+endif
+
+ifeq ($(BR2_CMAKE_USE_CLANG),y)
+define TIC80_USE_THINLTO
+	$(SED) 's/"-flto \$${/"-flto=thin $${/' $(@D)/CMakeLists.txt
+endef
+TIC80_POST_PATCH_HOOKS += TIC80_USE_THINLTO
 endif
 
 define TIC80_INSTALL_TARGET_CMDS

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Apr 2025 16:52:23 +0100
+Subject: [PATCH] r_memory: fix the build with GCC 15
+
+Include <cstdint>.
+---
+ source/common/utility/r_memory.h |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/source/common/utility/r_memory.h b/source/common/utility/r_memory.h
 index d9db538ca..41abe0be5 100644
 --- a/source/common/utility/r_memory.h

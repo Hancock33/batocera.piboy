@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 20 Mar 2022 16:58:52 +0000
+Subject: [PATCH] eglplatform: define EGL_NO_X11
+
+Stop the header from pulling in X11.
+---
+ include/EGL/eglplatform.h |    4 ++++
+ 1 file changed, 4 insertions(+)
+
 --- a/include/EGL/eglplatform.h	2021-12-19 03:21:49.471351176 +0000
 +++ b/include/EGL/eglplatform.h	2021-12-19 03:22:16.639219656 +0000
 @@ -46,6 +46,10 @@

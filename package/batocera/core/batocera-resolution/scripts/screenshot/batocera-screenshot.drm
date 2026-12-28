@@ -58,7 +58,7 @@ if [ -n "$TIMER" ]; then
         do_capture
     ) &
     # Return immediately while background process handles the capture
-    # This enables this script to be launched from the Control Center
+    # This enables this script to be launched from the Control Centre
     exit 0
 fi
 

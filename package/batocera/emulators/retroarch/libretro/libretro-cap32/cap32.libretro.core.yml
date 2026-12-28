@@ -44,17 +44,17 @@ custom_features:
       Spanish: spanish
       French: french
 file_extensions:
+  - 7z
   - dsk
   - m3u
   - zip
-  - 7z
 systems:
   - name: amstradcpc
     file_extensions:
       add:
+        - cdt
         - sna
         - tap
-        - cdt
         - voc
   - name: gx4000
     file_extensions:

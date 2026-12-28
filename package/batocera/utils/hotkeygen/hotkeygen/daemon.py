@@ -59,6 +59,7 @@ from .utils import (
     get_device_mapping_path,
     get_hotkeys_context,
     get_input_device,
+    is_hotkey_held,
     print_mapping,
     reset_pointer_position,
 )
@@ -119,7 +120,7 @@ def _load_initial_context(debug: bool) -> HotkeysContext:
     return get_hotkeys_context(context, include_common, debug=debug)
 
 
-def _get_mapping_associations(mapping: Mapping[int, str], caps: evdev._AbsInfoCapabilities) -> dict[int, str]:
+def _get_mapping_associations(mapping: Mapping[int, str], caps: evdev._AbsInfoCapabilities) -> dict[int, str]:  # pyrefly: ignore[protected-access]
     capskeys = set(caps[ecodes.EV_KEY])
     return {key: value for key, value in mapping.items() if key in capskeys}
 
@@ -362,7 +363,7 @@ class Daemon:
         assert device.device_node is not None
 
         # If udev reports the same path again, remove the old loop and then
-        # stop it. Stopping the loop will try will close the device. Removing
+        # stop it. Stopping the loop will close the device. Removing
         # the old loop from the dict ensures that a new loop can be added when
         # __add_udev_device is called below.
         if (loop := self.device_loops.pop(device.device_node, None)) is not None:
@@ -451,6 +452,9 @@ class Daemon:
             self.__add_udev_device(device)
 
     async def __begin_hotkey(self, hotkey: str, /) -> HotkeyActivation | None:
+        if f'{hotkey}-hotkey' in self.context['keys'] and is_hotkey_held(self.udev_context):
+            hotkey = f'{hotkey}-hotkey'
+
         if (keys := self.context['keys'].get(hotkey)) is None:
             return None
 
@@ -731,7 +735,7 @@ class Daemon:
 
         self.running = True
 
-        # permanent : write a pid so that new configuration can apply
+        # permanent: write a pid so that new configuration can apply
         if self.permanent:
             PID_FILE.write_text(str(os.getpid()))
 

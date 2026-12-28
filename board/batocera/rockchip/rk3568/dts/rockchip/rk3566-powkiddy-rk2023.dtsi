@@ -122,7 +122,7 @@
 		button-adc-flat = <32>;
 
 		/*
-		  Analog Stick data tuning value(precent)
+		  Analog Stick data tuning value(percent)
 		  p = positive direction, n = negative direction
 		  report value = (real_adc_data * tuning_value) / 100
 		*/

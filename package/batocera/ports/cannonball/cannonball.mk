@@ -6,7 +6,8 @@
 # Version: Commits on Jan 30, 2022
 CANNONBALL_VERSION = 27493ebf62be3498dff93ed6a45e8e2db819bae1
 CANNONBALL_SITE = $(call github,djyt,cannonball,$(CANNONBALL_VERSION))
-CANNONBALL_LICENSE = GPL-2.0
+CANNONBALL_LICENSE = Cannonball (non-commercial)
+CANNONBALL_LICENSE_FILES = docs/license.txt
 CANNONBALL_DEPENDENCIES = boost sdl2
 CANNONBALL_EMULATOR_INFO = cannonball.emulator.yml
 
@@ -14,9 +15,13 @@ CANNONBALL_SUPPORTS_IN_SOURCE_BUILD = NO
 CANNONBALL_SUBDIR = cmake
 
 ifeq ($(BR2_PACKAGE_BATOCERA_TARGET_BCM2711),y)
+CANNONBALL_DEPENDENCIES += libgles
 CANNONBALL_TARGET = pi4-opengles.cmake
 else
 CANNONBALL_TARGET = linux.cmake
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+CANNONBALL_DEPENDENCIES += libgl
+endif
 endif
 
 # Build as release with proper target and paths

@@ -8,7 +8,9 @@ STK_VERSION = 1.5
 STK_SOURCE = SuperTuxKart-$(STK_VERSION)-src.tar.gz
 STK_SITE = https://github.com/supertuxkart/stk-code/releases/download/$(STK_VERSION)
 STK_LICENSE = GPL-2.0
-STK_DEPENDENCIES = sdl2 sdl2_mixer shaderc
+STK_DEPENDENCIES = freetype harfbuzz jpeg libcurl libogg libpng libsquish libvorbis
+STK_DEPENDENCIES += openal openssl sdl2 shaderc sqlite zlib
+STK_DEPENDENCIES += host-pkgconf
 STK_EMULATOR_INFO = stk.emulator.yml
 
 STK_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -21,8 +23,6 @@ STK_CONF_OPTS += -DUSE_WIIUSE=OFF
 
 define STK_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755 $(@D)/buildroot-build/bin/supertuxkart -D $(TARGET_DIR)/usr/bin/supertuxkart
-	# config
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/game_assets/supertuxkart $(STK_PKGDIR)/players.xml
 endef
 
 $(eval $(cmake-package))

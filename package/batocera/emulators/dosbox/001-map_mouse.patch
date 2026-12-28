@@ -1,6 +1,12 @@
-Allow to emulate a mouse (movements + buttons) from any key or joystick.
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Laurent Merckx <laurent-merckx@skynet.be>
+Date: Sat, 25 Jun 2016 18:39:39 +0200
+Subject: [PATCH] Allow to emulate a mouse (movements + buttons) from any key or joystick
 
 Signed-off-by: Laurent Merckx <laurent-merckx@skynet.be>
+---
+ src/gui/sdl_mapper.cpp |   63 +++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 62 insertions(+), 1 deletion(-)
 
 diff --git a/src/gui/sdl_mapper.cpp b/src/gui/sdl_mapper.cpp
 index c58527d..a285c7c 100644

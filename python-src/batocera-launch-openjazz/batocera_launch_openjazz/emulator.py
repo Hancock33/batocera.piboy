@@ -39,13 +39,22 @@ _STRING_LENGTH: Final = 32  # Max character length for `characterName`
 _CONTROLS: Final = 19  # Number of control settings
 _ROM_DIR: Final = ROMS / 'ports' / 'openjazz'
 
+# Fur, bandana, gun and wristband, as indexes into the game's table of 14 colours. The game does not check them.
+_COLOR_COUNT: Final = 14
+_DEFAULT_COLORS: Final = (4, 3, 2, 8)
+
 _BUTTON_SLOTS: Final = {
+    'up': 0,
+    'down': 1,
+    'left': 2,
+    'right': 3,
     'a': 4,  # Jump
     'b': 6,  # Fire
     'x': 5,  # Swim
     'y': 7,  # Change
     'select': 9,  # Escape
     'start': 8,  # Enter
+    'pageup': 16,  # Pause
 }
 
 _char = struct.Struct('B')
@@ -100,7 +109,7 @@ class _OpenJazzConfig:
             27,  # Escape
             49,  # Blaster
             50,  # Toaster
-            51,  # Missle
+            51,  # Missile
             52,  # Bouncer
             53,  # TNT
         ]
@@ -119,7 +128,7 @@ class _OpenJazzConfig:
             7,  # Escape
             -1,  # Blaster
             -1,  # Toaster
-            -1,  # Missle
+            -1,  # Missile
             -1,  # Bouncer
             -1,  # TNT
             -1,  # Stats
@@ -142,7 +151,7 @@ class _OpenJazzConfig:
             (-1, 0),  # Escape
             (-1, 0),  # Blaster
             (-1, 0),  # Toaster
-            (-1, 0),  # Missle
+            (-1, 0),  # Missile
             (-1, 0),  # Bouncer
             (-1, 0),  # TNT
             (-1, 0),  # Stats
@@ -165,7 +174,7 @@ class _OpenJazzConfig:
             (-1, 0),  # Escape
             (-1, 0),  # Blaster
             (-1, 0),  # Toaster
-            (-1, 0),  # Missle
+            (-1, 0),  # Missile
             (-1, 0),  # Bouncer
             (-1, 0),  # TNT
             (-1, 0),  # Stats
@@ -175,9 +184,9 @@ class _OpenJazzConfig:
         ]
     )
     character_name: str = 'Jazz'
-    character_colors: list[int] = field(default_factory=lambda: [255, 255, 255, 255])
-    music_volume: int = 255
-    sound_volume: int = 255
+    character_colors: list[int] = field(default_factory=lambda: list(_DEFAULT_COLORS))
+    music_volume: int = 100
+    sound_volume: int = 100
     many_birds: bool = False
     leave_unneeded: bool = False
     slow_motion: bool = False
@@ -257,7 +266,10 @@ class _OpenJazzConfig:
 
                 name_bytes = [_read_char(f) for _ in range(_STRING_LENGTH)]
                 character_name = ''.join(chr(byte) for byte in name_bytes)
-                character_colors = [_read_char(f), _read_char(f), _read_char(f), _read_char(f)]
+                # Older versions of this launcher saved colours the game does not have
+                character_colors = [
+                    color if (color := _read_char(f)) < _COLOR_COUNT else default for default in _DEFAULT_COLORS
+                ]
 
                 music_volume = _read_char(f)
                 sound_volume = _read_char(f)
@@ -334,7 +346,16 @@ class OpenJazz(Emulator):
 
     @cached_property
     def in_game_ratio(self) -> float:
-        return 16 / 9
+        width, height = self._video_size
+        return width / height
+
+    @cached_property
+    def _video_size(self) -> tuple[int, int]:
+        width, _, height = self.config.get_str('jazz_resolution', '').partition('x')
+        # The game drops to 320x200 when asked for more than the screen has
+        if width and int(width) <= self.resolution.width and int(height) <= self.resolution.height:
+            return int(width), int(height)
+        return self.resolution.width, self.resolution.height
 
     async def configure(self) -> Command:
         cfg = _OpenJazzConfig.load(self.config_dir / 'openjazz.cfg')
@@ -343,16 +364,16 @@ class OpenJazz(Emulator):
         if controller := Controller.find_player_number(self.controllers, 1):
             for input in controller.inputs.values():
                 # Hats and axes are already configured correctly by default.
-                if input.type == 'button' and (slot := _BUTTON_SLOTS.get(input.name)) is not None:
+                if (slot := _BUTTON_SLOTS.get(input.name)) is None:
+                    continue
+                if input.type == 'button':
                     cfg.buttons[slot] = int(input.id)
+                elif input.name in ('up', 'down', 'left', 'right'):
+                    # Forget the button of a previous pad that has no hat
+                    cfg.buttons[slot] = -1
             _logger.info('Configured Controls - Buttons: %s', cfg.buttons)
 
-        width_str, height_str = self.config.get_str(
-            'jazz_resolution',
-            f'{self.resolution.width}x{self.resolution.height}',
-        ).split('x')
-        cfg.video_width = int(width_str)
-        cfg.video_height = int(height_str)
+        cfg.video_width, cfg.video_height = self._video_size
 
         # Scaler: 0=None, 1=Bilinear, 2=Scale2x (hqx is unimplemented on SDL2)
         cfg.scale_method = min(int(self.config.get_str('jazz_scaler', '0')), 2)

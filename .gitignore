@@ -36,3 +36,4 @@ typescript
 .ruff_cache
 .coverage
 *.mo
+/.claude/

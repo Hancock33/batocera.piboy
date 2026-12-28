@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 19 Dec 2022 19:01:28 +0000
+Subject: [PATCH] config: start in full screen by default
+
+Use display 0 as the default full screen display.
+---
+ src/config.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/config.c b/src/config.c
 --- a/src/config.c
 +++ b/src/config.c
@@ -6,7 +16,7 @@ diff --git a/src/config.c b/src/config.c
  {
  	// defaults
 -	fullscreen_display = -1;
-+	fullscreen_display = 1;
++	fullscreen_display = 0;
  	set_scaler_by_name("Scale2x");
  	memcpy(keySettings, defaultKeySettings, sizeof(keySettings));
  	memcpy(mouseSettings, defaultMouseSettings, sizeof(mouseSettings));

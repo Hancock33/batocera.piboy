@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 17 Jul 2026 08:22:56 +1000
+Subject: [PATCH] Fix the build with kernel 6.18
+
+Map the old timer functions to their new names on recent kernels.
+---
+ gamecon_gpio_rpi.c |   14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
 diff --git a/gamecon_gpio_rpi.c b/gamecon_gpio_rpi.c
 index 687d639..37ebbb6 100644
 --- a/gamecon_gpio_rpi.c

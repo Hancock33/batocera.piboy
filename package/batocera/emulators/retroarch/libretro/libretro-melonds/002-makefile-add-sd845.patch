@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 22 May 2026 21:16:43 +1000
+Subject: [PATCH] Makefile: add the SDM845
+
+Set the build options, with OpenGL ES 3 and the AArch64 recompiler.
+---
+ Makefile |   14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -354,6 +354,20 @@ else ifeq ($(platform), sm8250)
+    HAVE_THREADS = 1
+    JIT_ARCH = aarch64
+ 
++# SDM845
++else ifeq ($(platform), sdm845)
++   EXT ?= so
++   CPUFLAGS += -mcpu=cortex-a75 -mtune=cortex-a75
++   HAVE_NEON = 1
++   TARGET := $(TARGET_NAME)_libretro.$(EXT)
++   fpic := -fPIC
++   SHARED := -shared -Wl,--version-script=$(CORE_DIR)/link.T -Wl,--no-undefined
++   LIBS += -lpthread
++   HAVE_OPENGLES3 = 1
++   HAVE_OPENGL = 0
++   HAVE_THREADS = 1
++   JIT_ARCH = aarch64
++
+ # Windows MSVC 2017 all architectures
+ else ifneq (,$(findstring windows_msvc2017,$(platform)))
+ 

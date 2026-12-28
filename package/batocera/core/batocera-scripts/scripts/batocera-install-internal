@@ -176,7 +176,7 @@ probe_layout() {
     done
 
     mapfile -t ud_line < <(echo "$table" | grep 'name="userdata"' || true)
-    [[ ${#ud_line[@]} -eq 1 ]] || fail "Could not uniquely find a Android userdata partition labeled 'userdata'."
+    [[ ${#ud_line[@]} -eq 1 ]] || fail "Could not uniquely find an Android userdata partition labelled 'userdata'."
     UD_NUM=$(echo "${ud_line[0]}" | sed -e 's/ .*//' -e 's/^.*[^0-9]//')
     ud_start=$(echo "${ud_line[0]}" | sed -n 's/.*start= *\([0-9]*\).*/\1/p')
     ud_sectors=$(echo "${ud_line[0]}" | sed -n 's/.*size= *\([0-9]*\).*/\1/p')

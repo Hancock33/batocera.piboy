@@ -57,7 +57,7 @@
             "type": "key",
             "target": [
                 "KEY_RIGHTSHIFT",
-                "KEY_KPPLUS"
+                "KEY_EQUAL"
             ],
             "description": "Zoom in x5"
         },
@@ -121,7 +121,7 @@
         {
             "trigger": "joystick2right",
             "type": "key",
-            "target": "KEY_KPPLUS",
+            "target": "KEY_EQUAL",
             "description": "Zoom in the camera"
         },
         {

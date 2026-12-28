@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Mon, 14 Sep 2026 17:54:31 +1000
+Subject: [PATCH] cmake: name the program dosbox-staging
+
+Avoid a clash with the standard DOSBox program.
+---
+ CMakeLists.txt |    2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt

@@ -5,5 +5,7 @@ config BR2_PACKAGE_LIBRETRO_EMUSCV
 	help
 	  A libretro EPOCH/YENO Super Cassette Vision emulator core.
 
+	  https://gitlab.com/MaaaX-EPOCH84/libretro-emuscv
+
 comment "LIBRETRO_EMUSCV needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

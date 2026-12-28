@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 8 Aug 2018 23:10:13 +0200
+Subject: [PATCH] joystick: do not add the low key codes twice
+
+Remove the second loop over the keys below BTN_JOYSTICK, as the first
+loop now covers all of them.
+---
+ src/joystick/linux/SDL_sysjoystick.c |   10 ----------
+ 1 file changed, 10 deletions(-)
+
 diff --git a/src/joystick/linux/SDL_sysjoystick.c b/src/joystick/linux/SDL_sysjoystick.c
 index 4cd35dbe7..2761593ca 100644
 --- a/src/joystick/linux/SDL_sysjoystick.c

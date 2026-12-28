@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 9 Oct 2021 11:55:15 +0100
+Subject: [PATCH] StuntCarRacer: describe the gamepad buttons
+
+Update the help text of the menus.
+---
+ StuntCarRacer.cpp |   26 ++++++++------------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/StuntCarRacer.cpp b/StuntCarRacer.cpp
+index ab648ea..1cef650 100644
+--- a/StuntCarRacer.cpp
++++ b/StuntCarRacer.cpp
+@@ -1507,18 +1507,14 @@ static void HandleTrackMenu( CDXUTTextHelper &txtHelper )
+ 	txtHelper.DrawFormattedTextLine( L"Current track - " STRING, (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
+ 	if (page == MENU_SETTINGS)
+ 		{
+-		txtHelper.DrawTextLine( L"Up and down to move, left and right to change, Escape to go back" );
++		txtHelper.DrawTextLine( L"Up and down to move, left and right to change, B (Circle) to go back" );
+ 
+ 		// The keys for tracks are for the other pages. The letters and numbers aren't used here
+ 		if (((keyPress >= firstMenuOption) && (keyPress <= lastMenuOption)) || (keyPress == LEAGUEMENU) || (keyPress == STARTMENU))
+ 			keyPress = '\0';
+ 		return;
+ 		}
+-	if (page == MENU_MAIN)
+-		txtHelper.DrawTextLine( L"Arrow keys to move, Enter or Space to choose" );
+-	else
+-		txtHelper.DrawTextLine( L"Arrow keys to move, Enter or Space to choose, Escape to go back" );
+-	txtHelper.DrawTextLine( L"Or '1' to '8', then 'S' to select.  'L' to switch Super League On/Off" );
++	txtHelper.DrawTextLine( L"D-pad to move, A (Cross) to choose, B (Circle) to go back" );
+ 
+ 	if ((keyPress >= firstMenuOption) && (keyPress <= lastMenuOption))
+ 		{
+@@ -1557,20 +1553,14 @@ static void HandleTrackPreview( CDXUTTextHelper &txtHelper )
+ 	float textScale = GetTextScale();
+ 	DrawMenuRows( txtHelper, static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(15*8*textScale), static_cast<int>(15*textScale), 0 );
+ 	txtHelper.SetInsertionPos( static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-15*9*textScale) );
+-	txtHelper.DrawFormattedTextLine( L"Selected track - " STRING L".  Press 'S' to start game", (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
+-	txtHelper.DrawTextLine( L"'M' or Escape for track menu");
+-	txtHelper.DrawTextLine( L"(Press F4 to change scenery, F9 / F10 for game speed)" );
++	txtHelper.DrawFormattedTextLine( L"Selected track - " STRING L".  Press A (Cross) to choose", (TrackID == NO_TRACK ? L"None" : GetTrackName(TrackID)));
++	txtHelper.DrawTextLine( L"'Select' for track menu");
+ 
+ 	txtHelper.SetInsertionPos( static_cast<int>((2+(wideScreen?10:0)) * textScale), static_cast<int>(pd3dsdBackBuffer->Height-15*6*textScale) );
+-	txtHelper.DrawTextLine( L"Keyboard controls during game :-" );
+-	#if defined(PANDORA) || defined(PYRA)
+-	txtHelper.DrawTextLine( L"  DPad = Steer, (X) = Accelerate, (B) = Brake, (R) = Nitro" );
+-	#else
+-	txtHelper.DrawTextLine( L"  Arrow left = Steer left, Arrow right = Steer right" );
+-	txtHelper.DrawTextLine( L"  Arrow up = Accelerate, Arrow down = Brake, Space = Boost" );
+-	#endif
+-	txtHelper.DrawTextLine( L"  R = Point car in opposite direction, P = Pause, O = Unpause" );
+-	txtHelper.DrawTextLine( L"  M = Back to track menu, Escape = Pause menu" );
++	txtHelper.DrawTextLine( L"Controls during game :-" );
++	txtHelper.DrawTextLine( L"  Left stick or D-pad = Steer, Right trigger = Accelerate" );
++	txtHelper.DrawTextLine( L"  Left trigger or B (Circle) = Brake, A (Cross) = Boost" );
++	txtHelper.DrawTextLine( L"  Start = Pause and resume, Select = Back to track menu" );
+ 
+ 	if (keyPress == STARTMENU)
+ 		{

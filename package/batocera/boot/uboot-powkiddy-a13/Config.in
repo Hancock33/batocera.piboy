@@ -3,3 +3,5 @@ config BR2_PACKAGE_UBOOT_POWKIDDY_A13
 
 	help
 	  uboot files for POWKIDDY_A13
+
+	  https://github.com/alpgarcia/caesar-u-boot

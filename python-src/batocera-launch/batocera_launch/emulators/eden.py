@@ -18,6 +18,8 @@ _ROMS: Final = Path('/userdata/roms/switch')
 _DATA: Final = CONFIGS / 'eden'
 _SAVES: Final = SAVES / 'switch'
 
+_BACKEND_OPENGL: Final = '0'
+_BACKEND_VULKAN: Final = '1'
 _BUTTONMAPPING: Final[dict[str, str]] = {
     'button_a': 'a',
     'button_b': 'b',
@@ -94,8 +96,8 @@ def _button(pad: Controller, key: str, port: int, /) -> str:
 
 
 def _axis(pad: Controller, key: str, port: int, /) -> str:
-    x = pad.inputs.get(f'{key}left', '0')
-    y = pad.inputs.get(f'{key}up', '0')
+    x = inp.id if (inp := pad.inputs.get(f'{key}left')) else '0'
+    y = inp.id if (inp := pad.inputs.get(f'{key}up')) else '0'
     return (
         'engine:sdl,range:1.000000,deadzone:0.100000,invert_y:+,invert_x:+,'
         f'offset_y:-0.000000,axis_y:{y},offset_x:-0.000000,axis_x:{x},guid:{pad.guid},port:{port}'
@@ -113,9 +115,9 @@ def _write_pad_config(cfg: CaseSensitiveRawConfigParser, controllers: Controller
         _set(cfg, 'Controls', f'player_{n}_connected', 'true')
         _set(cfg, 'Controls', f'player_{n}_vibration_enabled', 'true')
 
-    # Preserved from the original generator: marks the remaining slots as connected.
-    for y in range(len(controllers), 9):
-        _set(cfg, 'Controls', f'player_{y - 1}_connected', 'true')
+    # Slots left over from a launch with more pads; player 1 always stays connected
+    for n in range(max(len(controllers), 1), 8):
+        _set(cfg, 'Controls', f'player_{n}_connected', 'false')
 
 
 def _language_from_environment() -> int:
@@ -160,6 +162,7 @@ class Eden(Emulator):
                 'XDG_DATA_HOME': _SAVES,
                 'XDG_CACHE_HOME': CACHE,
                 'USER': 'root',
+                'SDL_JOYSTICK_HIDAPI': '0',
             },
         )
 
@@ -171,9 +174,7 @@ class Eden(Emulator):
         # UI
         for key, value in {
             'fullscreen': 'true',
-            'confirmClose': 'false',
             'firstStart': 'false',
-            'displayTitleBars': 'false',
             'enable_discord_presence': 'false',
             'hideInactiveMouse': 'true',
             'Screenshots\\enable_screenshot_save_as': 'true',
@@ -201,7 +202,7 @@ class Eden(Emulator):
             'Home+Minus',
             default='',
         )
-        _set(cfg, 'UI', 'Shortcuts\\Main%20Window\\Exit%20eden\\Controller_KeySeq', 'Home+Plus', default='')
+        _set(cfg, 'UI', 'Shortcuts\\Main%20Window\\Exit%20Eden\\Controller_KeySeq', 'Home+Plus', default='')
 
         # Data storage
         for name in ('dump', 'load', 'nand', 'sdmc', 'tas'):
@@ -213,51 +214,42 @@ class Eden(Emulator):
         _set(cfg, 'Cpu', 'cpu_accuracy', self.config.get_str('eden_cpuaccuracy', '0'))
 
         # Renderer
-        await self._configure_backend(cfg)
+        backend = self.config.get_str('eden_backend', _BACKEND_VULKAN) or _BACKEND_VULKAN
+        if backend == _BACKEND_VULKAN and not await get_vulkan_info():
+            # no Vulkan driver on this machine
+            backend = _BACKEND_OPENGL
+        _set(cfg, 'Renderer', 'backend', backend)
+        # vulkan_device is left alone: Eden sorts the devices itself, discrete GPUs first,
+        # so its index 0 is not vulkaninfo's GPU0.
         for key, option, default in (
-            ('aspect_ratio', 'eden_ratio', '0'),
-            ('shader_backend', 'eden_shaderbackend', '0'),
             ('nvdec_emulation', 'eden_nvdec_emu', '2'),
             ('use_vsync', 'eden_vsync', '1'),
             ('max_anisotropy', 'eden_anisotropy', '0'),
-            ('resolution_setup', 'eden_scale', '2'),
+            ('resolution_setup', 'eden_scale', '3'),
             ('scaling_filter', 'eden_scale_filter', '1'),
             ('anti_aliasing', 'eden_aliasing_method', '0'),
         ):
             _set(cfg, 'Renderer', key, self.config.get_str(option, default))
         _set(cfg, 'Renderer', 'use_asynchronous_shaders', _bool(self.config.get_bool('eden_async_shaders', True)))
         _set(cfg, 'Renderer', 'use_asynchronous_gpu_emulation', _bool(self.config.get_bool('eden_async_gpu', True)))
-        _set(cfg, 'Renderer', 'gpu_accuracy', self.config.get_str('eden_accuracy', '0'), default='true')
+        # Values saved from older menus: 32:9 is gone (Stretch moved from 5 to 4) and so is Extreme accuracy
+        ratio = self.config.get_str('eden_ratio', '0')
+        _set(cfg, 'Renderer', 'aspect_ratio', '4' if ratio == '5' else ratio)
+        accuracy = self.config.get_str('eden_accuracy', '1')
+        _set(cfg, 'Renderer', 'gpu_accuracy', '1' if accuracy == '2' else accuracy)
 
         # System
         _set(cfg, 'System', 'language_index', self.config.get_str('eden_language') or str(_language_from_environment()))
         _set(cfg, 'System', 'region_index', self.config.get_str('eden_region') or str(_region_from_environment()))
+        _set(cfg, 'System', 'use_docked_mode', '1' if self.config.get_bool('eden_dock_mode', True) else '0')
+        _set(cfg, 'System', 'sound_index', self.config.get_str('eden_sound_mode', '1'))
+        _set(cfg, 'System', 'time_zone_index', self.config.get_str('eden_timezone', '0'))
 
         # Controls
-        _set(cfg, 'Controls', 'use_docked_mode', _bool(self.config.get_bool('eden_dock_mode', True)))
-        _set(cfg, 'Controls', 'sound_index', self.config.get_str('eden_sound_mode', '1'))
-        _set(cfg, 'Controls', 'time_zone_index', self.config.get_str('eden_timezone', '0'))
         _set(cfg, 'Controls', 'vibration_enabled', 'true')
         for n in range(len(self.controllers)):
             _set(cfg, 'Controls', f'player_{n}_type', self.config.get_str(f'p{n + 1}_pad', '0'))
         _write_pad_config(cfg, self.controllers)
 
-        # Telemetry / services
-        _set(cfg, 'WebService', 'enable_telemetry', 'false')
-        _set(cfg, 'Services', 'bcat_backend', 'none', default='none')
-
         with config_file.open('w') as f:
             cfg.write(f)
-
-    async def _configure_backend(self, cfg: CaseSensitiveRawConfigParser, /) -> None:
-        backend = self.config.get_str('eden_backend', '0') or '0'
-        _set(cfg, 'Renderer', 'backend', backend)
-
-        if backend != '1' or not (vulkan_info := await get_vulkan_info()):
-            return
-
-        # NOTE: adjust to the real attributes exposed by get_vulkan_info()
-        device = '0'
-        if getattr(vulkan_info, 'has_discrete_gpu', False):
-            device = str(getattr(vulkan_info, 'discrete_gpu_index', None) or 0)
-        _set(cfg, 'Renderer', 'vulkan_device', device, default='true')

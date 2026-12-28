@@ -3,16 +3,20 @@
 # libretro-parallel-gx1
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-LIBRETRO_PARALLEL_GX1_VERSION = 3747bc9316f3feb4693d737d7529c55fd65903b8
-LIBRETRO_PARALLEL_GX1_SITE = https://github.com/libretro/parallel-gx1.git
-LIBRETRO_PARALLEL_GX1_SITE_METHOD = git
-LIBRETRO_PARALLEL_GX1_GIT_SUBMODULES = YES
+# Version: Commits on Dec 27, 2026
+LIBRETRO_PARALLEL_GX1_VERSION = d08e8b38eae72570f6d8f59645a9212811813754
+LIBRETRO_PARALLEL_GX1_SITE = $(call github,libretro,parallel-gx1,$(LIBRETRO_PARALLEL_GX1_VERSION))
 LIBRETRO_PARALLEL_GX1_LICENSE = GPL-2.0+
 LIBRETRO_PARALLEL_GX1_LICENSE_FILES = COPYING
+LIBRETRO_PARALLEL_GX1_DEPENDENCIES = host-clang host-mold
 LIBRETRO_PARALLEL_GX1_EMULATOR_INFO = parallel_gx1.libretro.core.yml
 
 LIBRETRO_PARALLEL_GX1_EXTRA_ARGS = LINK_STATIC_LIBCPLUSPLUS=0
+
+# The Makefile drops the CFLAGS of the environment, and its -march stops the
+# toolchain wrapper from adding our cpu: LTO is the one variable it appends to
+# both the compiler and linker flags.
+LIBRETRO_PARALLEL_GX1_EXTRA_ARGS += LTO="--sysroot=$(STAGING_DIR) -flto=thin -fuse-ld=mold $(call qstrip,$(BR2_TARGET_OPTIMIZATION))"
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
 LIBRETRO_PARALLEL_GX1_EXTRA_ARGS += HAVE_VULKAN=1
@@ -21,7 +25,8 @@ LIBRETRO_PARALLEL_GX1_EXTRA_ARGS += HAVE_VULKAN=0
 endif
 
 define LIBRETRO_PARALLEL_GX1_BUILD_CMDS
-	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D) \
+	CCACHE_COMPILERCHECK="$(TARGET_CLANG_CCACHE_CHECK)" \
+	$(TARGET_CONFIGURE_OPTS) $(MAKE) CC="$(HOST_DIR)/bin/ccache $(TARGET_CLANG)" -C $(@D) \
 		platform=unix $(LIBRETRO_PARALLEL_GX1_EXTRA_ARGS)
 endef
 

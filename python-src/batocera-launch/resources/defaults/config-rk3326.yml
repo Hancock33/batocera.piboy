@@ -48,6 +48,9 @@ namco12:
 naomi:
   emulator: libretro
   core:     flycast
+nds:
+  emulator: dsperate
+  core:     dsperate
 psp:
   options:
     ppsspp.General.InternalScreenRotation: 0 # for people upgrading

@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Tovarichtch <firech@gmail.com>
+Date: Sun, 28 Dec 2025 14:36:39 -0500
+Subject: [PATCH] libretro: add light gun support
+
+Add a light gun mode for the Wii Remote pointer, and more sensor bar
+settings.
+---
+ Source/Core/DolphinLibretro/Common/Options.cpp |    4 ++
+ Source/Core/DolphinLibretro/Input.cpp          |   50 ++++++++++++++++++++----
+ 2 files changed, 45 insertions(+), 9 deletions(-)
+
 --- a/Source/Core/DolphinLibretro/Common/Options.cpp
 +++ b/Source/Core/DolphinLibretro/Common/Options.cpp
 @@ -1615,6 +1615,7 @@

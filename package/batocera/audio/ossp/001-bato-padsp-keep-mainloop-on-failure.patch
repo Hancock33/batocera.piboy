@@ -1,9 +1,15 @@
-Keep the PulseAudio mainloop running when a stream fails
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 20 Nov 2026 21:45:30 +1000
+Subject: [PATCH] Keep the PulseAudio mainloop running when a stream fails
 
 padsp_done() quit the threaded mainloop, but the main thread can be waiting
 in pa_threaded_mainloop_wait() for an operation (a drain on close), so it
 never woke up and osspd's reaper blocked on it for good. Flag the failure
 and signal instead, and stop the waits when a failure is flagged.
+---
+ ossp-padsp.c |   24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
 --- a/ossp-padsp.c
 +++ b/ossp-padsp.c

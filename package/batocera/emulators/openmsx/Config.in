@@ -17,6 +17,6 @@ config BR2_PACKAGE_OPENMSX
 	select BR2_PACKAGE_ZLIB
 
 	help
-	  A MSX emulator that aims for perfection.
+	  An MSX emulator that aims for perfection.
 
 	  https://github.com/openMSX/openMSX

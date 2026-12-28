@@ -101,14 +101,14 @@ custom_features:
 file_extensions:
   - 3ds
   - 3dsx
-  - z3dsx
-  - cci
-  - cxi
-  - cia
-  - axf
-  - elf
   - app
+  - axf
+  - cci
+  - cia
+  - cxi
+  - elf
   - squashfs
+  - z3dsx
   - zcci
   - zcia
   - zcxi

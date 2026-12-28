@@ -28,8 +28,8 @@ custom_features:
       Floppy Disk Image: disk
       Hard Disk Image: hda
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: colecovision
     file_extensions:
@@ -40,12 +40,12 @@ systems:
   - name: msx1
     file_extensions: &msx1
       add:
+        - cas
         - dsk
         - mx1
-        - rom
-        - cas
         - ogv
         - openmsx
+        - rom
   - name: msx2
     file_extensions: &msx2
       values: *msx1

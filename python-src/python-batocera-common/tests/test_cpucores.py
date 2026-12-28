@@ -37,6 +37,7 @@ from batocera_common.paths import BATOCERA_CONF
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
     from pathlib import Path
+    from unittest.mock import Mock
 
     from pytest_mock import MockerFixture
 
@@ -117,6 +118,10 @@ class TestModes:
 
 
 class TestMain:
+    @pytest.fixture(autouse=True)
+    def apply_current_power_mode(self, mocker: MockerFixture) -> Mock:
+        return mocker.patch('batocera_common.cpucores.apply_current_power_mode')
+
     @pytest.fixture
     def run_main(self, mocker: MockerFixture) -> Callable[..., None]:
         def _run(*argv: str) -> None:
@@ -141,9 +146,26 @@ class TestMain:
         assert current_cpu_cores_mode() == 'max'
         assert _online() == set(range(8))
 
-    def test_get(self, run_main: Callable[..., None], capsys: pytest.CaptureFixture[str]) -> None:
+    @pytest.mark.parametrize('arg', ['idle', 'toggle', 'max'])
+    def test_power_mode_is_reapplied_once_the_cores_are_online(
+        self, run_main: Callable[..., None], apply_current_power_mode: Mock, arg: str
+    ) -> None:
+        _cpus(8)
+        apply_cpu_cores('mid')
+        online: list[set[int]] = []
+        apply_current_power_mode.side_effect = lambda: online.append(_online())
+
+        run_main(arg)
+
+        # idle defaults to every core, and mid toggles to max
+        assert online == [set(range(8))]
+
+    def test_get(
+        self, run_main: Callable[..., None], apply_current_power_mode: Mock, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         run_main('get')
         assert capsys.readouterr().out == 'max\n'
+        apply_current_power_mode.assert_not_called()
 
     def test_bad_argument(self, run_main: Callable[..., None]) -> None:
         with pytest.raises(SystemExit):

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 14 May 2026 15:18:54 +1000
+Subject: [PATCH] cargo: link with the shared SDL2 by default
+
+Enable the sdl2_dynamic feature.
+---
+ crates/pyxel-binding/Cargo.toml |    1 +
+ 1 file changed, 1 insertion(+)
+
 --- a/crates/pyxel-binding/Cargo.toml
 +++ b/crates/pyxel-binding/Cargo.toml
 @@ -22,5 +22,6 @@

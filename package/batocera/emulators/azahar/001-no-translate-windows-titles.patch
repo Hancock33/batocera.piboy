@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Mon, 23 Feb 2026 07:07:04 +0000
+Subject: [PATCH] citra_qt: do not translate the secondary window title
+
+Keep a fixed title so that the window can be found by name.
+---
+ src/citra_qt/citra_qt.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/citra_qt/citra_qt.cpp b/src/citra_qt/citra_qt.cpp
+index d11a5d558..06c7fcac3 100644
+--- a/src/citra_qt/citra_qt.cpp
++++ b/src/citra_qt/citra_qt.cpp
+@@ -4658,7 +4658,7 @@ void GMainWindow::UpdateWindowTitle() {
+         render_window->setWindowTitle(
+             QStringLiteral("Azahar %1 | %2 | %3").arg(full_name, game_title, tr("Primary Window")));
+         secondary_window->setWindowTitle(QStringLiteral("Azahar %1 | %2 | %3")
+-                                             .arg(full_name, game_title, tr("Secondary Window")));
++                                             .arg(full_name, game_title, "Secondary Window"));
+     }
+ }
+ 

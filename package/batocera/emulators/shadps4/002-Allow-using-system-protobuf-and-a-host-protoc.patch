@@ -13,10 +13,10 @@ host protoc can be used when cross-compiling.
  2 files changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 96387e0..ddf538d 100644
+index 39a63d2..6fa8352 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -262,6 +262,7 @@ if (ENABLE_SYSTEM_LIBRARIES)
+@@ -285,6 +285,7 @@ if (ENABLE_SYSTEM_LIBRARIES)
      find_package(zstd 1.5.6 CONFIG)
      find_package(pugixml 1.14 CONFIG)
      find_package(absl 20250512.1 CONFIG)
@@ -24,7 +24,7 @@ index 96387e0..ddf538d 100644
      if (APPLE)
          find_package(date 3.0.1 CONFIG)
          find_package(epoll-shim 3.14 CONFIG)
-@@ -1296,13 +1297,17 @@ set(EMULATOR src/emulator.cpp
+@@ -1385,13 +1386,17 @@ set(EMULATOR src/emulator.cpp
  )
  
  # shadNet protobuf generation
@@ -43,7 +43,7 @@ index 96387e0..ddf538d 100644
          "--proto_path=${CMAKE_CURRENT_SOURCE_DIR}/src/shadnet"
          "--cpp_out=${SHADNET_PROTO_OUT}"
          "${CMAKE_CURRENT_SOURCE_DIR}/src/shadnet/shadnet.proto"
-@@ -1348,7 +1353,7 @@ target_link_libraries(shadps4 PRIVATE magic_enum::magic_enum fmt::fmt toml11::to
+@@ -1437,7 +1442,7 @@ target_link_libraries(shadps4 PRIVATE magic_enum::magic_enum fmt::fmt toml11::to
  target_link_libraries(shadps4 PRIVATE Boost::headers GPUOpen::VulkanMemoryAllocator LibAtrac9 sirit Vulkan::Headers xxHash::xxhash Zydis::Zydis SDL3::SDL3 pugixml::pugixml)
  target_link_libraries(shadps4 PRIVATE stb::headers lfreist-hwinfo::hwinfo nlohmann_json::nlohmann_json miniz::miniz fdk-aac CLI11::CLI11 OpenAL::OpenAL Cpp_Httplib miniupnpc::miniupnpc)
  target_link_libraries(shadps4 PRIVATE Freetype::Freetype)

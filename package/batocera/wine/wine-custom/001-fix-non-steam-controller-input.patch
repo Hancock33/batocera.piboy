@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 13 Dec 2025 20:57:08 +0000
+Subject: [PATCH] wine.inf: change the controller settings
+
+Turn off hidraw and use SDL, so that controllers work outside Steam.
+---
+ loader/wine.inf.in |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
 diff --git a/loader/wine.inf.in b/loader/wine.inf.in
 index 215febd..ee44b8e 100644
 --- a/loader/wine.inf.in

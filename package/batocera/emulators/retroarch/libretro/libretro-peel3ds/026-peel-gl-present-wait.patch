@@ -1,0 +1,56 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: gl-present-wait
+
+Time one blocking producer wait until the GPU overlap threshold is reached.
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/22-gl-present-wait.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/renderer_opengl/renderer_opengl.cpp |   27 ++++++++++++++++----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/src/video_core/renderer_opengl/renderer_opengl.cpp b/src/video_core/renderer_opengl/renderer_opengl.cpp
+index eec8949..5bf77ec 100644
+--- a/src/video_core/renderer_opengl/renderer_opengl.cpp
++++ b/src/video_core/renderer_opengl/renderer_opengl.cpp
+@@ -557,17 +557,32 @@ void RendererOpenGL::PresentComposed() {
+                 // Keep short waits synchronous. Only pipeline a long GPU tail
+                 // after repeated pressure, so an isolated miss adds no latency.
+                 if (after_repeat && glWaitSync && frame.tl_ready_at == 0) {
++                    // When overlap is disabled the old path would follow a
++                    // timeout with a second blocking wait on the same fence.
++                    // Use one wait and time it for the pressure vote instead.
+                     const GLuint64 budget = copy_wait_us * 1000ULL;
+                     copy_wait_us = 4000;
+-                    slow_copy = glClientWaitSync(frame.fence, 0, budget) == GL_TIMEOUT_EXPIRED;
+-                    if (slow_copy && pressure >= 12) {
++                    const bool overlap = pressure >= 12;
++                    const auto start = overlap ? 0 : VideoCore::Timeline::Now();
++                    const auto result = glClientWaitSync(frame.fence,
++                                                         overlap ? 0 : GL_SYNC_FLUSH_COMMANDS_BIT,
++                                                         overlap ? budget : 1'000'000'000ULL);
++                    if (result == GL_TIMEOUT_EXPIRED && overlap) {
+                         glWaitSync(frame.fence, 0, GL_TIMEOUT_IGNORED);
+-                        queue_blit = true;
+-                    } else if (slow_copy) {
+-                        glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT, 1'000'000'000 - budget);
++                        slow_copy = queue_blit = true;
++                    } else if (result == GL_ALREADY_SIGNALED || result == GL_CONDITION_SATISFIED) {
++                        slow_copy = !overlap &&
++                            VideoCore::Timeline::Now() - start >= static_cast<s64>(budget);
++                    } else {
++                        // Retain the source instead of reading an unfinished image.
++                        return;
+                     }
+                 } else {
+-                    glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT, 1'000'000'000);
++                    const auto result = glClientWaitSync(frame.fence, GL_SYNC_FLUSH_COMMANDS_BIT,
++                                                         1'000'000'000);
++                    if (result != GL_ALREADY_SIGNALED && result != GL_CONDITION_SATISFIED) {
++                        return;
++                    }
+                 }
+             }
+             if (tl_wait_start != 0) {

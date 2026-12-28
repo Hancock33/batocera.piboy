@@ -55,15 +55,15 @@ custom_features:
       Russian: 16
       Dutch: 18
 file_extensions:
-  - zip
   - json
   - sis
   - sisx
+  - zip
 systems:
   - name: ngage
     file_extensions:
-      - zip
       - json
+      - zip
     custom_features:
       eka2l1_ngage_device:
         prompt: N-GAGE MODEL
@@ -82,6 +82,6 @@ systems:
           N-Gage QD: Nokia N-Gage QD (20_9)
   - name: symbian
     file_extensions:
+      - json
       - sis
       - sisx
-      - json

@@ -6,4 +6,3 @@ config BR2_PACKAGE_LIBALTSOUND
 	  directly into VPinMAME.
 
 	  https://github.com/vpinball/libaltsound
-	  www.vpforums.org

@@ -41,9 +41,9 @@ custom_features:
       'Off (Default)': disabled
       'On': enabled
 file_extensions:
+  - 7z
   - a78
   - bin
   - zip
-  - 7z
 systems:
   - atari7800

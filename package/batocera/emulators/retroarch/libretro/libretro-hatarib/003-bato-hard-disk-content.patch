@@ -1,4 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 13 Dec 2026 13:57:45 +0000
+Subject: [PATCH] libretro: load hard disks as content
+
 Load Batocera .hd and .gemdos hard disks as content, so they need no link in the system folder.
+---
+ core/core.c        |    4 ++--
+ core/core_config.c |    4 ++++
+ core/core_disk.c   |   15 ++++++++++++++-
+ info/hatarib.info  |    2 +-
+ 4 files changed, 21 insertions(+), 4 deletions(-)
 
 --- a/core/core.c
 +++ b/core/core.c

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 3 Nov 2020 17:47:49 +0100
+Subject: [PATCH] Makefile: add the ODROID-C4
+
+Set the build and compiler options for this board.
+---
+ yabause/src/libretro/Makefile |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
 diff --git a/yabause/src/libretro/Makefile b/yabause/src/libretro/Makefile
 index 20168e50e..5e33d7f92 100644
 --- a/yabause/src/libretro/Makefile

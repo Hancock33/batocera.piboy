@@ -1,12 +1,13 @@
 config BR2_PACKAGE_ABUSE
 	bool "abuse"
+	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_SDL2
 	select BR2_PACKAGE_SDL2_MIXER
 
 	help
 	  This is a fork of the original Abuse SDL port
 
-	  http://github.com/Xenoveritas/abuse
+	  https://github.com/apancik/Abuse_2025
 
 comment "abuse needs a toolchain w/ C++"
 	depends on !BR2_INSTALL_LIBSTDCPP

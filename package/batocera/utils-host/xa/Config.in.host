@@ -3,3 +3,5 @@ config BR2_PACKAGE_HOST_XA
 
 	help
 	  xa is a high-speed, two-pass portable cross-assembler.
+
+	  https://www.floodgap.com/retrotech/xa

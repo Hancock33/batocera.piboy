@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+Date: Mon, 29 Mar 2021 15:38:02 +0200
+Subject: [PATCH] cmake: use the system libmpeg2 and no git
+
+Do not download libmpeg2 or read the version from git.
+---
+ src/CMakeLists.txt |   29 +++++------------------------
+ 1 file changed, 5 insertions(+), 24 deletions(-)
+
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 index f3737ed..9e0abb9 100644
 --- a/src/CMakeLists.txt

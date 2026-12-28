@@ -145,12 +145,12 @@ custom_features:
       'On': 1
 file_extensions:
   - 3ds
-  - cci
-  - cxi
-  - cia
-  - axf
-  - elf
   - app
+  - axf
+  - cci
+  - cia
+  - cxi
+  - elf
   - squashfs
   - zcci
   - zcia

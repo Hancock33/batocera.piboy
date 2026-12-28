@@ -29,7 +29,7 @@ do_push() {
 
     for board in ${BOARDS}
     do
-	# hack during the time the rpi4 is 32 bits
+	# hack during the time the rpi4 is 32-bit
 	remoteboarddir=${board}
 	test "${board}" = rpi4 && remoteboarddir=rpi464
 

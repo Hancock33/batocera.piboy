@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Apr 2025 13:45:25 +0100
+Subject: [PATCH] genie: use thin LTO
+
+Clang does not support the GCC options.
+---
+ scripts/genie.lua |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
 diff --git a/scripts/genie.lua b/scripts/genie.lua
 index 708abfb9..dce7410b 100644
 --- a/scripts/genie.lua

@@ -1,0 +1,65 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 18:00:00 +0000
+Subject: [PATCH] drm/v3d: submit bin and render jobs from high priority workers
+
+The scheduler submits jobs from normal priority kernel workers, which
+compete with the emulator threads when all the CPU cores are busy. Give
+the bin and render queues their own WQ_HIGHPRI workqueues, so the GPU
+does not sit idle between jobs.
+---
+ drivers/gpu/drm/v3d/v3d_drv.h   |  3 +++
+ drivers/gpu/drm/v3d/v3d_sched.c | 19 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
+index e5c9ad8..593314a 100644
+--- a/drivers/gpu/drm/v3d/v3d_drv.h
++++ b/drivers/gpu/drm/v3d/v3d_drv.h
+@@ -64,6 +64,9 @@ struct v3d_stats {
+ struct v3d_queue_state {
+ 	struct drm_gpu_scheduler sched;
+ 
++	/* High priority submission workqueue, NULL for the scheduler's own. */
++	struct workqueue_struct *submit_wq;
++
+ 	u64 fence_context;
+ 	u64 emit_seqno;
+ 
+diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
+index cc4e6d0..91a3575 100644
+--- a/drivers/gpu/drm/v3d/v3d_sched.c
++++ b/drivers/gpu/drm/v3d/v3d_sched.c
+@@ -842,6 +842,20 @@ v3d_queue_sched_init(struct v3d_dev *v3d, const struct drm_sched_backend_ops *op
+ 	args.ops = ops;
+ 	args.name = name;
+ 
++	/* Every frame goes through the bin and render queues. Do not let their
++	 * submission work wait behind busy user space threads.
++	 */
++	if (queue == V3D_BIN || queue == V3D_RENDER) {
++		args.submit_wq = alloc_ordered_workqueue("%s",
++							 WQ_HIGHPRI | WQ_MEM_RECLAIM,
++							 name);
++		if (!args.submit_wq)
++			return -ENOMEM;
++
++		/* Destroyed in v3d_sched_fini(), also if drm_sched_init() fails. */
++		v3d->queue[queue].submit_wq = args.submit_wq;
++	}
++
+ 	return drm_sched_init(&v3d->queue[queue].sched, &args);
+ }
+ 
+@@ -898,6 +912,11 @@ v3d_sched_fini(struct v3d_dev *v3d)
+ 	for (q = 0; q < V3D_MAX_QUEUES; q++) {
+ 		if (v3d->queue[q].sched.ready)
+ 			drm_sched_fini(&v3d->queue[q].sched);
++
++		if (v3d->queue[q].submit_wq) {
++			destroy_workqueue(v3d->queue[q].submit_wq);
++			v3d->queue[q].submit_wq = NULL;
++		}
+ 	}
+ 
+ 	destroy_workqueue(v3d->reset_wq);

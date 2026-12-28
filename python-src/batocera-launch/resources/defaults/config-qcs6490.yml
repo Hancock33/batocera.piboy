@@ -1,6 +1,3 @@
-3ds:
-  emulator: azahar
-  core:     azahar
 adam:
   emulator: mame
   core:     mame
@@ -73,12 +70,6 @@ lcdgames:
 macintosh:
   emulator: clk
   core:     clk
-model1:
-  emulator: keisho
-  core:     keisho
-model2:
-  emulator: keisho
-  core:     keisho
 n64:
   emulator: libretro
   core:     mupen64plus-next
@@ -92,22 +83,15 @@ pdp1:
   emulator: mame
   core:     mame
 ps2:
-  emulator: libretro
-  core:     play
-psp:
-  emulator: libretro
-  core:     ppsspp
+  emulator: armsx2
+  core:     armsx2
 pv1000:
   emulator: mame
   core:     mame
-quake3:
-  emulator: vkquake3
-  core:     vkquake3
 saturn:
   emulator: ymir
   core:     ymir
   options:
-    decorations: none
     hud_support: none
 socrates:
   emulator: mame

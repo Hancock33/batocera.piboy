@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 25 Feb 2018 14:34:12 -0400
+Subject: [PATCH] configure: use the pkg-config of the cross toolchain
+
+Do not pick up pkgconf from the build machine.
+---
+ qb/qb.comp.sh |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
 diff --git a/qb/qb.comp.sh b/qb/qb.comp.sh
 index ef6d500ef8..f4a2a89050 100644
 --- a/qb/qb.comp.sh

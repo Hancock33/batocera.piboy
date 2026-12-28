@@ -3,11 +3,11 @@
 # tsugaru
 #
 ################################################################################
-# Version: Commits on Oct 31, 2026
-TSUGARU_VERSION = 1ca4ec4f05cc55458e0d4a7a661559af9b068529
+# Version: Commits on Dec 27, 2026
+TSUGARU_VERSION = 2161d9edfe2d0c891fd8c9b624f5e9a6cb02424f
 TSUGARU_SITE = $(call github,captainys,TOWNSEMU,$(TSUGARU_VERSION))
 TSUGARU_LICENSE = GPL-2.0
-TSUGARU_DEPENDENCIES = alsa-lib libglu
+TSUGARU_DEPENDENCIES = alsa-lib libgl libglu xlib_libX11
 TSUGARU_EMULATOR_INFO = tsugaru.emulator.yml
 
 TSUGARU_SUPPORTS_IN_SOURCE_BUILD = NO

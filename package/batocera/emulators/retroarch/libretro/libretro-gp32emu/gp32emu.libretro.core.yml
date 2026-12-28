@@ -10,8 +10,8 @@ custom_features:
       Firmware menu: require_bios
       Firmware menu if the BIOS is present: auto
 file_extensions:
+  - 7z
   - smc
   - zip
-  - 7z
 systems:
   - gp32

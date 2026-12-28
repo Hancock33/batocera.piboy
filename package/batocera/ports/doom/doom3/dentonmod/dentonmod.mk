@@ -11,7 +11,15 @@ DENTONMOD_LICENSE = GPL-3.0
 DENTONMOD_LICENSE_FILES = COPYING.txt
 DENTONMOD_DEPENDENCIES = dhewm3
 
-DENTONMOD_CONF_OPTS = -DBASE_NAME=dentonmod
+DENTONMOD_CONF_OPTS += -DBASE_NAME=dentonmod
+
+# -ffinite-math-only causes errors on the Pi 5, so dhewm3 leaves it out too
+ifeq ($(BR2_aarch64),y)
+define DENTONMOD_REMOVE_FINITE_MATH
+	$(SED) 's/ -ffinite-math-only//' $(@D)/CMakeLists.txt
+endef
+DENTONMOD_POST_PATCH_HOOKS += DENTONMOD_REMOVE_FINITE_MATH
+endif
 
 define DENTONMOD_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/lib/dhewm3 $(@D)/dentonmod*.so

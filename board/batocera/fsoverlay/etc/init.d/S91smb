@@ -41,15 +41,27 @@ start() {
 	return $RETVAL
 }
 
+# ask the daemon to stop, and kill it only if it is still there after 3 seconds
+stop_daemon() {
+	PIDS=$(pidof "$1") || return 0
+	kill $PIDS 2>/dev/null
+	for i in $(seq 1 30); do
+		pidof "$1" >/dev/null || return 0
+		sleep 0.1
+	done
+	PIDS=$(pidof "$1") || return 0
+	kill -9 $PIDS
+}
+
 stop() {
 	echo -n "Shutting down SMB services: "
-	kill -9 `pidof smbd`
+	stop_daemon smbd
 	RETVAL=$?
 	rm -f /var/run/samba/smbd.pid
 	echo "done"
 
 	echo -n "Shutting down NMB services: "
-	kill -9 `pidof nmbd`
+	stop_daemon nmbd
 	RETVAL2=$?
 	rm -f /var/run/samba/nmbd.pid
 

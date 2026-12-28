@@ -24,7 +24,7 @@
 # ec-11 archives not supported for extraction, ec-12 archives not supported for showing content
 # ec-21 to 29 -- file extraction error zip rar 7z gz iso tar tar.xz tar.gz exe (only InnoSetup)
 
-# Is pcmanfm is active then use yad as output. test -t will not work because pcmanfm already created a virtual terminal
+# If pcmanfm is active then use yad as output. test -t will not work because pcmanfm already created a virtual terminal
 # SSH_CONNECTION and SSH_TTY are active if SSH connection is used
 pgrep pcmanfm >/dev/null && [[ -z "$SSH_CONNECTION" ]] && TERMINAL=0 || TERMINAL=1
 ret=0
@@ -43,7 +43,7 @@ list_archive () {
         *.tar) readarray -t array < <(tar -tvf "$FILE"  | awk '{ print "FALSE"; for(i=6; i<NF; ++i) printf $i" "; print $NF; if ($1 ~ /^d/) print "DIR"; else print $3; print $4, $5; }') ;;
         *.tar.gz|*.tgz) readarray -t array < <(tar -tvzf "$FILE" | awk '{ print "FALSE"; for(i=6; i<NF; ++i) printf $i" "; print $NF; if ($1 ~ /^d/) print "DIR"; else print $3; print $4, $5; }') ;;
         *.gz) readarray -t array < <($bin7z l -ba "$FILE"  | awk '{ print "FALSE"; for(i=6; i<NF; ++i) printf $i" "; print $NF; if ($3 ~ /^D/) print "DIR"; else print $4; print $1,$2 }') ;;
-        # Unlike gzip is xy only a compression format for a single file, so always open with tar extension and do not use the single compression types
+        # Unlike gzip, xz is only a compression format for a single file, so always open with tar extension and do not use the single compression types
         *.tar.xz|*.txz) readarray -t array < <(tar -tvJf "$FILE" | awk '{ print "FALSE"; for(i=6; i<NF; ++i) printf $i" "; print $NF; if ($1 ~ /^d/) print "DIR"; else print $3; print $4, $5; }') ;;
         *) return 12
     esac
@@ -70,7 +70,7 @@ list_archive () {
         return 10
     fi
 
-    #Options needs to be added to PCmanFM "file-roller --open"
+    #Options need to be added to PCmanFM "file-roller --open"
     readarray -t files <<< $(yad --title="Extract Files" --list --checklist --print-column=2 --separator= --column=Extract:chk --column=Filename:text --column=Size:text --column=Date:text "${array[@]}")
     [[ -z "${files[0]}" ]] && return 1 || return 0 # No file checked or cancel-button selected
 }
@@ -159,15 +159,15 @@ case $ret in
     2) # Action not defined
         [[ $TERMINAL -eq 0 ]] && { yad --title "Error" --text "Action: '$1' is unknown"; exit 2; }
         echo "Usage: $(basename "$0") <SWITCH> [ARCHIVEFILE] <DESTINATION-DIR>"; echo
-        echo "    x: extraction of archiv with prompt if DESTINATION is missing"
+        echo "    x: extraction of archive with prompt if DESTINATION is missing"
         echo " clix: extraction of current archive without prompt (CLI)"
         echo "  pyx: extraction of single files: $(basename "$0") pyx <ARCHIVEFILE> <DESTINATION-DIR> <file1> ... <file{n}>"
         echo "    l: list files in archive content"
         echo "    s: list sizes in archive content"
         echo "   la: list files and size (unsorted)"
-        echo "   ls: list files sorted from smallest to tallest"
-        echo "   lt: list files sorted from tallest to smallest"; echo
-        echo "default usage: '$(basename "$0") archiv.zip' extracts archiv.zip to PWD"
+        echo "   ls: list files sorted from smallest to largest"
+        echo "   lt: list files sorted from largest to smallest"; echo
+        echo "default usage: '$(basename "$0") archive.zip' extracts archive.zip to PWD"
         echo "                Parameters in <> are optional"; echo
         echo "Supported archives for extraction: zip 7z rar tar gz iso tar.gz/tgz tar.xz exe"
         echo "Supported archives for list/open : zip 7z rar tar gz iso tar.gz/tgz tar.xz"; echo

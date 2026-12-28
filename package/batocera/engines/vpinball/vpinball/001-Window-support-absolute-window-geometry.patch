@@ -1,4 +1,7 @@
-Window: support absolute window geometry
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 21 Nov 2026 20:23:55 +0000
+Subject: [PATCH] Window: support absolute window geometry
 
 Batocera's configgen sets <Window>Display to "absolute" and gives WndX,
 WndY, Width and Height in desktop pixel coordinates, so that the
@@ -8,10 +11,13 @@ outputs (see batocera_launch/emulators/vpinball/windowing.py).
 For such a window, use the primary display and apply the configured
 geometry as is, instead of constraining it to and centering it on the
 selected display.
+---
+ src/renderer/Window.cpp |   17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
 --- a/src/renderer/Window.cpp
 +++ b/src/renderer/Window.cpp
-@@ -121,7 +121,13 @@ Window::Window(const string& title, const Settings& settings, VPXWindowId window
+@@ -122,7 +122,13 @@ Window::Window(const string& title, const Settings& settings, VPXWindowId window
     // Both fullscreen and windowed modes are anchored to a user selected display
     const string configuredDisplay = settings.GetWindow_Display((int)m_windowId);
     const DisplayConfig selectedDisplay = GetDisplayConfig(configuredDisplay);
@@ -26,12 +32,12 @@ selected display.
     {
        PLOGI << "No display configured. Using display \"" << selectedDisplay.displayId << "\".";
     }
-@@ -219,6 +225,15 @@ Window::Window(const string& title, const Settings& settings, VPXWindowId window
+@@ -220,6 +226,15 @@ Window::Window(const string& title, const Settings& settings, VPXWindowId window
           if (0 <= yn && yn + m_height <= selectedDisplay.videomode.height)
              wnd_y = selectedDisplay.top + yn;
        }
 +
-+      // Use the configured geometry as is: no constraining to, or centering on, the display
++      // Use the configured geometry as is: no constraining to, or centring on, the display
 +      if (absolutePosition)
 +      {
 +         m_width = settings.GetWindow_Width(m_windowId);

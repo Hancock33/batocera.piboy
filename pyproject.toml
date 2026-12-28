@@ -1,17 +1,22 @@
 [dependency-groups]
 dev = [
-    "prek==0.5.5",
-    "ruff==0.16.10",
+    "prek==0.6.2",
+    "ruff==0.17.8",
+    "pyrefly==1.6.0-dev.5",
     "pyright[nodejs]==1.1.414",
-    "pytest==9.1.1",
-    "pytest-asyncio==1.4.0",
-    "pytest-mock==3.16.0",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-mock==3.17.0",
     "pytest-cov==7.1.0",
-    "pytest-xdist==3.8.0",
-    "pyfakefs==6.2.0",
-    "aiointercept==0.1.12",
-    "coverage[toml]==7.16.2",
-    "pygobject-stubs @ git+https://github.com/pygobject/pygobject-stubs.git@959c470767cd44a74912ba182e9fb202d0d96519",
+    "pytest-xdist==3.9.0",
+    "pyfakefs==6.3.2",
+    "aiointercept==1.0.0",
+    "coverage[toml]==7.18.0",
+    "pygobject-stubs @ git+https://github.com/pygobject/pygobject-stubs.git@16af78ff1ad0829f0a4cc53d931e7f92aafe9ea4",
+    # keep in sync with package/batocera/python/python-pygame2
+    "pygame-ce==2.5.9",
+    "types-pyyaml==6.0.12.20261220",
+    "types-qrcode==8.3.0.20261218",
 ]
 
 [tool.uv]
@@ -19,25 +24,54 @@ package = false
 # These versions need to be kept in sync with the versions
 # built by buildroot
 constraint-dependencies = [
-    "pyyaml==6.0.3",
+    "aiodns==4.0.4",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "attrs==26.1.0",
+    "babel==2.18.0",
+    "brotli==1.2.1",
+    "cffi==2.1.1",
     "configobj==5.0.8",
-    "evdev==1.9.3",
-    "pillow==12.0.0",
-    "pysdl2==0.9.17",
-    "pyudev==0.24.4",
-    "qrcode==8.2",
-    "requests==2.33.1",
-    "aiohttp==3.13.5",
-    "aiodns==4.0.0",
-    "brotli==1.2.0",
-    "uvloop==0.22.1",
-    "ruamel.yaml==0.19.0",
+    "cython==3.3.1",
+    "dbus-fast==5.2.0",
+    "distlib==0.4.4",
+    "evdev==2.0.0",
+    "expandvars==1.1.2",
+    "frozenlist==1.8.0",
+    "hatch-fancy-pypi-readme==25.1.0",
+    "hatch-vcs==0.5.0",
+    "idna==3.22",
+    "jinja2==3.1.6",
+    "lazy-loader==0.6",
+    "mako==1.4.3",
+    "markupsafe==3.0.4",
+    "meson==1.12.1",
+    "multidict==7.3.0",
+    "packaging==26.4",
+    "pefile==2024.8.26",
+    "pillow==13.0.0",
+    "pip==26.3",
+    "pkgconfig==1.6.0",
+    "ply==3.11",
+    "propcache==0.5.4",
+    "pycares==5.2.1",
+    "pycparser==3.12",
+    "pyelftools==0.33",
+    "pygments==2.21.0",
+    "pygobject==3.58.2",
+    "pyudev==0.24.5",
+    "pyyaml==6.0.5",
+    "qrcode==8.3.1",
+    "ruamel-yaml==0.19.1",
+    "setuptools-scm==10.3.4",
+    "setuptools==84.2.1",
     "toml==0.10.2",
-    "typing-extensions==4.15.0",
-    "pygobject==3.56.3",
-    "lazy-loader==0.5",
-    "dbus-fast==4.0.4",
-    "dicttoxml2==2.1.0",
+    "typing-extensions==4.16.0",
+    "uvloop==0.24.0",
+    "vcs-versioning==2.6.0",
+    "wheel==0.48.0",
+    "yarl==1.25.1",
 ]
 config-settings-package = { pygobject-stubs = { config = "Gtk3,Gdk3" } }
 
@@ -55,7 +89,7 @@ members = [
     'python-src/*',
     './package/batocera/utils/hotkeygen',
 ]
-exclude = ['python-src/stubs', 'python-src/scripts']
+exclude = ['python-src/stubs', 'python-src/scripts', 'python-src/vendor']
 
 [tool.pytest]
 minversion = "9.0"
@@ -67,6 +101,7 @@ addopts = [
 ]
 strict = true
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
     "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning",  # ignore deprecation warnings from asyncio.iscoroutinefunction
 ]
@@ -90,6 +125,7 @@ exclude = [
     "output",
     "dl",
     "python-src/stubs/configobj/validate.pyi",
+    "python-src/vendor",
 ]
 stubPath = "python-src/stubs"
 
@@ -114,7 +150,7 @@ deprecateTypingAliases = true
 enableTypeIgnoreComments = false  # Force pyright: ignore comments
 
 [tool.ruff]
-extend-exclude = [".venv*", "buildroot*", "output", "dl"]
+extend-exclude = [".venv*", "buildroot*", "output", "dl", "python-src/vendor"]
 line-length = 120
 target-version = "py314"
 
@@ -129,6 +165,14 @@ select = [
 ]
 ignore = ["SIM105", "SIM108", "E501", "RUF051", "docstring-in-stub"]
 
+# Scripts outside the packages mostly come from upstream. Only check them for
+# likely bugs: restyling them would cause merge conflicts.
+[tool.ruff.lint.per-file-ignores]
+"!{python-src,package/batocera/utils/hotkeygen}/**" = [
+    "TC", "PYI", "I", "UP", "FA", "W", "C4", "SIM", "PTH", "G", "PERF", "PIE", "RET", "PT", "RUF",
+    "E1", "E2", "E3", "E4", "E70", "E731", "E741", "B007", "B904", "B905"
+]
+
 [tool.ruff.lint.isort]
 extra-standard-library = ["typing_extensions", "_typeshed"]
 known-first-party = [
@@ -141,3 +185,89 @@ known-first-party = [
 ]
 combine-as-imports = true
 required-imports = ["from __future__ import annotations"]
+
+[tool.pyrefly]
+project-includes = [
+    "python-src/**/*.py*",
+    "package/batocera/utils/hotkeygen/**/*.py*",
+]
+project-excludes = [
+    ".venv*",
+    "buildroot*",
+    "output",
+    "dl",
+    "python-src/stubs/configobj/validate.pyi",
+    "python-src/vendor",
+]
+python-platform = "linux"
+python-version = "3.14.0"
+site-packages-path = ["python-src/stubs"]
+preset = "strict"
+enabled-ignores = ["pyright", "pyrefly"]
+
+[tool.pyrefly.errors]
+any-function-decorator = "error"
+bad-descriptor-inheritance = "error"
+bad-override-descriptor = "error"
+bad-override-explicit = "error"
+implicit-reexport = "error"
+implicitly-defined-attribute = "error"
+import-cycle = "error"
+incompatible-comparison = "error"
+inconsistent-constructor = "error"
+ineffective-final = "error"
+invalid-format-spec = "error"
+invalid-ignore-comment = "error"
+invalid-variance-data-field = "error"
+missing-import = "error"
+missing-override-decorator = "ignore"
+missing-source = "ignore"
+missing-source-for-stubs = "ignore"
+missing-super-call = "error"
+non-exhaustive-match-open-type = "error"
+not-required-key-access = "error"
+overlapping-overload-empty-variadic = "error"
+possibly-unsolved-type-var = "error"
+protected-access = "error"
+redundant-cast = "error"
+redundant-condition = "error"
+redundant-type-check = "error"
+string-as-iterable = "error"
+type-alias-too-complex = "error"
+unannotated-public-return = "error"
+unannotated-return = "error"
+unhashable = "error"
+uninitialized-instance-variable = "error"
+unknown-argument-type = "error"
+unknown-attribute-access = "error"
+unknown-attribute-type = "error"
+unknown-base-class = "error"
+unknown-column = "error"
+unknown-from-error = "error"
+unknown-name = "error"
+unknown-return-type = "error"
+unknown-variable-type = "error"
+unnecessary-comparison = "error"
+unnecessary-type-var = "error"
+unsafe-multiple-inheritance = "error"
+unsupported-dynamic-base = "error"
+untyped-class-decorator = "error"
+untyped-function-decorator = "error"
+untyped-import = "error"
+untyped-import-no-stubs = "error"
+untyped-namedtuple = "error"
+unused-ignore = "warn"
+
+[[tool.pyrefly.sub-config]]
+matches = "**/tests/**"
+
+[tool.pyrefly.sub-config.errors]
+implicit-any-empty-container = "ignore"
+incompatible-comparison = "ignore"
+protected-access = "ignore"
+uninitialized-instance-variable = "ignore"
+unknown-argument-type = "ignore"
+unknown-attribute-access = "ignore"
+unknown-attribute-type = "ignore"
+unknown-from-error = "ignore"
+unnecessary-comparison = "ignore"

@@ -1,4 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Fri, 27 Nov 2026 21:11:50 +1000
+Subject: [PATCH] main: add the --states-dir option
+
 Add --states-dir so save states can live outside the program directory.
+---
+ src/main.rs |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/src/main.rs b/src/main.rs
 --- a/src/main.rs

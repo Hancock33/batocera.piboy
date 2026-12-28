@@ -1,10 +1,18 @@
-Offer ntfs in the disk format fallback list
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 7 Dec 2025 09:52:48 +0000
+Subject: [PATCH] Offer ntfs in the disk format fallback list
+
+It is used when the list of file systems cannot be read.
+---
+ es-app/src/guis/GuiMenu.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
-index bc16c57..ee68ae6 100644
+index 0b9cbc9..86fd2b2 100644
 --- a/es-app/src/guis/GuiMenu.cpp
 +++ b/es-app/src/guis/GuiMenu.cpp
-@@ -2296,7 +2296,7 @@ void GuiMenu::openSystemSettings()
+@@ -2298,7 +2298,7 @@ void GuiMenu::openSystemSettings()
      if (selectedFormat.empty()) selectedFormat = "btrfs";
  
      std::vector<std::string> fstypes = ApiSystem::getInstance()->getFormatFileSystems();

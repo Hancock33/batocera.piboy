@@ -1,3 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 4 Dec 2019 22:19:48 +0000
+Subject: [PATCH] joystick: restore the initial button state from a cache
+
+Keep the initial state of each controller under /userdata/system/.sdl2
+so that a button reported as held at start-up is handled correctly.
+---
+ src/joystick/SDL_joystick.c          |   91 ++++++++++++++++++++++++++++++++++
+ src/joystick/SDL_sysjoystick.h       |    3 +
+ src/joystick/linux/SDL_sysjoystick.c |    2 -
+ 3 files changed, 95 insertions(+), 1 deletion(-)
+
 diff --git a/src/joystick/SDL_joystick.c b/src/joystick/SDL_joystick.c
 index 717b49a72..528a25606 100644
 --- a/src/joystick/SDL_joystick.c

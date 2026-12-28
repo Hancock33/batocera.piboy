@@ -1,0 +1,7 @@
+custom_features:
+  loading_screen:
+    prompt: LOADING SCREEN
+    description: Show the progress of games that take a while to start. Windows games always have their own.
+    choices:
+      "On": 1
+      "Off": 0

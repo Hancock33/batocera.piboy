@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 24 Dec 2024 16:55:56 +0000
+Subject: [PATCH] renderer_vk: disable the Vulkan debug messages
+
+Comment out the debug utilities.
+---
+ src/core/renderer_vk/renderer_vk.cpp |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/src/core/renderer_vk/renderer_vk.cpp b/src/core/renderer_vk/renderer_vk.cpp
 index 0bf9fae5..5cc4976a 100644
 --- a/src/core/renderer_vk/renderer_vk.cpp

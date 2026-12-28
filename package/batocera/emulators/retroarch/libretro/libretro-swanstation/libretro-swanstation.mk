@@ -3,8 +3,8 @@
 # libretro-swanstation
 #
 ################################################################################
-# Version: Commits on Dec 13, 2026
-LIBRETRO_SWANSTATION_VERSION = c79458aa0b1ec2b19705e4d1f2a9971db9b2590e
+# Version: Commits on Dec 27, 2026
+LIBRETRO_SWANSTATION_VERSION = b3ba8349cb284da25ee05404818bfc533711fa47
 LIBRETRO_SWANSTATION_SITE = $(call github,libretro,swanstation,$(LIBRETRO_SWANSTATION_VERSION))
 LIBRETRO_SWANSTATION_LICENSE = GPL-2.0
 LIBRETRO_SWANSTATION_EMULATOR_INFO = swanstation.libretro.core.yml

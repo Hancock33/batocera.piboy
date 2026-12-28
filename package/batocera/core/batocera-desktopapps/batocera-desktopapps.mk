@@ -35,7 +35,7 @@ BATOCERA_DESKTOPAPPS_APPS += file-roller-mimics.desktop
 BATOCERA_DESKTOPAPPS_SCRIPTS += zenity
 endif
 
-## System depended applets
+## System-dependent applets
 
 # wiimote
 BATOCERA_DESKTOPAPPS_APPS += xwiishowir.desktop

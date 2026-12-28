@@ -31,6 +31,10 @@ if TYPE_CHECKING:
 
 @cached_dataclass
 class Armsx2(RACore):
+    def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
+        # the core only renders with vulkan
+        return 'vulkan'
+
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # ES keys keep the lr_ prefix so they don't clash with the standalone armsx2 emulator's armsx2_* keys.
         # System

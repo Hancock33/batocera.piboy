@@ -21,10 +21,10 @@ custom_features:
       Right (Default): right
       Left: left
 file_extensions:
-  - int
+  - 7z
   - bin
+  - int
   - rom
   - zip
-  - 7z
 systems:
   - intellivision

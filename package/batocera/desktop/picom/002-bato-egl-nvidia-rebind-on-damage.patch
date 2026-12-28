@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 3 Dec 2026 11:23:16 +1000
+Subject: [PATCH] egl: rebind the window pixmaps on damage with NVIDIA
+
+Rebind window pixmaps on damage with the egl backend on NVIDIA, else
+windows drawn by some EGL clients (Dolphin) stay frozen on their first frame.
+---
+ src/event.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+--- a/src/event.c
++++ b/src/event.c
+@@ -13,6 +13,8 @@
+ #include <picom/types.h>
+ 
+ #include "atom.h"
++#include "backend/backend.h"
++#include "backend/driver.h"
+ #include "c2.h"
+ #include "common.h"
+ #include "compiler.h"
+@@ -670,6 +672,12 @@
+ 		return;
+ 	}
+ 
++	// NVIDIA EGLImages of window pixmaps can miss what EGL clients present
++	if ((ps->drivers & DRIVER_NVIDIA) && ps->o.backend == backend_find("egl")) {
++		win_set_flags(w, WIN_FLAGS_PIXMAP_STALE);
++		ps->pending_updates = true;
++	}
++
+ 	pixman_region32_translate(&parts, -w->g.x, -w->g.y);
+ 	pixman_region32_union(&w->damaged, &w->damaged, &parts);
+ 	pixman_region32_fini(&parts);

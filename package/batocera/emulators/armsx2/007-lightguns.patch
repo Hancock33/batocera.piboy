@@ -1,0 +1,272 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 25 Dec 2026 21:19:50 +0000
+Subject: [PATCH] guncon2: support light guns
+
+Read the guns through udev and evdev, with one software cursor for each
+of them.
+---
+ pcsx2/ImGui/ImGuiManager.cpp       |    4 -
+ pcsx2/USB/usb-lightgun/guncon2.cpp |  162 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 163 insertions(+), 3 deletions(-)
+
+diff --git a/pcsx2/ImGui/ImGuiManager.cpp b/pcsx2/ImGui/ImGuiManager.cpp
+index 307b00e..6e70508 100644
+--- a/pcsx2/ImGui/ImGuiManager.cpp
++++ b/pcsx2/ImGui/ImGuiManager.cpp
+@@ -1560,7 +1560,7 @@ bool ImGuiManager::IsGamepadNorthWestSwapped()
+ 
+ void ImGuiManager::CreateSoftwareCursorTextures()
+ {
+-	for (u32 i = 0; i < InputManager::MAX_POINTER_DEVICES; i++)
++	for (u32 i = 0; i < InputManager::MAX_SOFTWARE_CURSORS; i++)
+ 	{
+ 		if (!s_software_cursors[i].image_path.empty())
+ 			UpdateSoftwareCursorTexture(i);
+@@ -1571,7 +1571,7 @@ void ImGuiManager::DestroySoftwareCursorTextures()
+ {
+ 	GSDrainBackQueue();
+ 
+-	for (u32 i = 0; i < InputManager::MAX_POINTER_DEVICES; i++)
++	for (u32 i = 0; i < InputManager::MAX_SOFTWARE_CURSORS; i++)
+ 	{
+ 		s_software_cursors[i].texture.reset();
+ 	}
+diff --git a/pcsx2/USB/usb-lightgun/guncon2.cpp b/pcsx2/USB/usb-lightgun/guncon2.cpp
+index 5b62ec7..2d3bc22 100644
+--- a/pcsx2/USB/usb-lightgun/guncon2.cpp
++++ b/pcsx2/USB/usb-lightgun/guncon2.cpp
+@@ -18,9 +18,19 @@
+ #include "common/StringUtil.h"
+ 
+ #include <atomic>
++#include <cstdlib>
++#include <cstring>
+ #include <iterator>
+ #include <tuple>
+ 
++#include <fcntl.h>
++#include <libudev.h>
++#include <linux/input.h>
++#include <sys/ioctl.h>
++#include <unistd.h>
++
++#define MAX_LIGHTGUNS 8
++
+ namespace usb_lightgun
+ {
+ 	enum : u32
+@@ -171,6 +181,7 @@ namespace usb_lightgun
+ 	struct GunCon2State
+ 	{
+ 		explicit GunCon2State(u32 port_);
++		~GunCon2State();
+ 
+ 		USBDevice dev{};
+ 		USBDesc desc{};
+@@ -189,6 +200,7 @@ namespace usb_lightgun
+ 		float center_y = 120;
+ 		float scale_x = 1.0f;
+ 		float scale_y = 1.0f;
++		s32 numdevice = -1;
+ 
+ 		//////////////////////////////////////////////////////////////////////////
+ 		// Host State (Not Saved)
+@@ -199,6 +211,15 @@ namespace usb_lightgun
+ 		u32 cursor_color = 0xFFFFFFFF;
+ 		float relative_pos[4] = {};
+ 
++		// Light gun read through udev, position 0..1.
++		int udev_fd = -1;
++		float udev_x = 0.0f;
++		float udev_y = 0.0f;
++		s32 udev_min_x = 0;
++		s32 udev_max_x = 0;
++		s32 udev_min_y = 0;
++		s32 udev_max_y = 0;
++
+ 		//////////////////////////////////////////////////////////////////////////
+ 		// Device State (Saved)
+ 		//////////////////////////////////////////////////////////////////////////
+@@ -318,9 +339,70 @@ namespace usb_lightgun
+ 		p->status = USB_RET_STALL;
+ 	}
+ 
++	struct event_udev_entry
++	{
++		const char* devnode;
++		udev_device* dev;
++	};
++
++	static void udev_handle_event(GunCon2State* us, const input_event& event)
++	{
++		if (event.type == EV_KEY)
++		{
++			u32 bid;
++			switch (event.code)
++			{
++				case BTN_LEFT: bid = BID_TRIGGER; break;
++				case BTN_RIGHT: bid = BID_C; break;
++				case BTN_MIDDLE: bid = BID_START; break;
++				case BTN_1: bid = BID_B; break;
++				case BTN_2: bid = BID_RECALIBRATE; break;
++				case BTN_3: bid = BID_A; break;
++				case BTN_4: bid = BID_SELECT; break;
++				case BTN_5: bid = BID_DPAD_UP; break;
++				case BTN_6: bid = BID_DPAD_DOWN; break;
++				case BTN_7: bid = BID_DPAD_LEFT; break;
++				case BTN_8: bid = BID_DPAD_RIGHT; break;
++				default: return;
++			}
++
++			// 0: released, 1: pressed, 2: held
++			if (event.value != 0)
++				us->button_state |= (1u << bid);
++			else
++				us->button_state &= ~(1u << bid);
++		}
++		else if (event.type == EV_ABS)
++		{
++			if (event.code == ABS_X)
++				us->udev_x = static_cast<float>(event.value - us->udev_min_x) / static_cast<float>(us->udev_max_x - us->udev_min_x);
++			else if (event.code == ABS_Y)
++				us->udev_y = static_cast<float>(event.value - us->udev_min_y) / static_cast<float>(us->udev_max_y - us->udev_min_y);
++		}
++	}
++
++	static void udev_poll_gun(GunCon2State* us)
++	{
++		input_event events[32];
++		ssize_t len;
++		while ((len = read(us->udev_fd, events, sizeof(events))) > 0)
++		{
++			for (size_t i = 0; i < static_cast<size_t>(len) / sizeof(events[0]); i++)
++				udev_handle_event(us, events[i]);
++		}
++
++		if (!us->cursor_path.empty())
++		{
++			ImGuiManager::SetSoftwareCursorPosition(us->GetSoftwarePointerIndex(),
++				us->udev_x * ImGuiManager::GetWindowWidth(), us->udev_y * ImGuiManager::GetWindowHeight());
++		}
++	}
++
+ 	static void guncon2_handle_data(USBDevice* dev, USBPacket* p)
+ 	{
+ 		GunCon2State* const us = USB_CONTAINER_OF(dev, GunCon2State, dev);
++		if (us->udev_fd != -1)
++			udev_poll_gun(us);
+ 
+ 		switch (p->pid)
+ 		{
+@@ -405,6 +487,12 @@ namespace usb_lightgun
+ 	{
+ 	}
+ 
++	GunCon2State::~GunCon2State()
++	{
++		if (udev_fd != -1)
++			close(udev_fd);
++	}
++
+ 	void GunCon2State::AutoConfigure()
+ 	{
+ 		const std::string serial = VMManager::GetDiscSerial();
+@@ -443,6 +531,11 @@ namespace usb_lightgun
+ 			else
+ 				pointer_x = pointer_y = -1.0f;
+ 		}
++		else if (udev_fd != -1)
++		{
++			GSTranslateWindowToDisplayCoordinates(
++				udev_x * ImGuiManager::GetWindowWidth(), udev_y * ImGuiManager::GetWindowHeight(), &pointer_x, &pointer_y);
++		}
+ 		else
+ 		{
+ 			const auto& [window_x, window_y] =
+@@ -501,7 +594,7 @@ namespace usb_lightgun
+ 
+ 	u32 GunCon2State::GetSoftwarePointerIndex() const
+ 	{
+-		return has_relative_binds ? (InputManager::MAX_POINTER_DEVICES + port) : 0;
++		return (has_relative_binds || udev_fd != -1) ? (InputManager::MAX_POINTER_DEVICES + port) : 0;
+ 	}
+ 
+ 	void GunCon2State::UpdateSoftwarePointerPosition()
+@@ -528,9 +621,76 @@ namespace usb_lightgun
+ 		return ICON_PF_GUNCON2;
+ 	}
+ 
++	// Sort /dev/input/eventX by number, so event2 comes before event10.
++	static int sort_devnodes(const void* a, const void* b)
++	{
++		return strverscmp(static_cast<const event_udev_entry*>(a)->devnode, static_cast<const event_udev_entry*>(b)->devnode);
++	}
++
++	// Opens the light gun for this port, or the one chosen with the numdevice setting.
++	static void udev_open_gun(GunCon2State* us)
++	{
++		udev* udev_ctx = udev_new();
++		if (!udev_ctx)
++			return;
++
++		event_udev_entry sorted[MAX_LIGHTGUNS];
++		size_t count = 0;
++
++		if (udev_enumerate* enumerate = udev_enumerate_new(udev_ctx))
++		{
++			udev_enumerate_add_match_property(enumerate, "ID_INPUT_GUN", "1");
++			udev_enumerate_add_match_subsystem(enumerate, "input");
++			udev_enumerate_scan_devices(enumerate);
++
++			for (udev_list_entry* item = udev_enumerate_get_list_entry(enumerate); item; item = udev_list_entry_get_next(item))
++			{
++				udev_device* dev = udev_device_new_from_syspath(udev_ctx, udev_list_entry_get_name(item));
++				if (!dev)
++					continue;
++
++				const char* devnode = udev_device_get_devnode(dev);
++				if (devnode && count < MAX_LIGHTGUNS)
++					sorted[count++] = {devnode, dev};
++				else
++					udev_device_unref(dev);
++			}
++			udev_enumerate_unref(enumerate);
++		}
++
++		qsort(sorted, count, sizeof(sorted[0]), sort_devnodes);
++
++		const size_t index = (us->numdevice >= 0) ? static_cast<size_t>(us->numdevice) : us->port;
++		if (index < count)
++		{
++			const int fd = open(sorted[index].devnode, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
++			input_absinfo abs_x, abs_y;
++			if (fd != -1 && ioctl(fd, EVIOCGABS(ABS_X), &abs_x) >= 0 && ioctl(fd, EVIOCGABS(ABS_Y), &abs_y) >= 0 &&
++				abs_x.maximum > abs_x.minimum && abs_y.maximum > abs_y.minimum)
++			{
++				us->udev_fd = fd;
++				us->udev_min_x = abs_x.minimum;
++				us->udev_max_x = abs_x.maximum;
++				us->udev_min_y = abs_y.minimum;
++				us->udev_max_y = abs_y.maximum;
++				Console.WriteLn(fmt::format("(GunCon2) Port {} uses light gun {}", us->port + 1, sorted[index].devnode));
++			}
++			else if (fd != -1)
++			{
++				close(fd);
++			}
++		}
++
++		for (size_t i = 0; i < count; i++)
++			udev_device_unref(sorted[i].dev);
++		udev_unref(udev_ctx);
++	}
++
+ 	USBDevice* GunCon2Device::CreateDevice(SettingsInterface& si, u32 port, u32 subtype) const
+ 	{
+ 		GunCon2State* s = new GunCon2State(port);
++		s->numdevice = USB::GetConfigInt(si, s->port, TypeName(), "numdevice", -1);
++		udev_open_gun(s);
+ 		s->desc.full = &s->desc_dev;
+ 		s->desc.str = desc_strings;
+ 

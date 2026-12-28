@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Sep 2026 16:39:34 +1000
+Subject: [PATCH] wl: fix the build with Linux 6.12
+
+Include linux/unaligned.h from its new location.
+---
+ src/wl/sys/wl_linux.c |    4 ++++
+ 1 file changed, 4 insertions(+)
+
 diff -Nurp a/src/wl/sys/wl_linux.c b/src/wl/sys/wl_linux.c
 --- a/src/wl/sys/wl_linux.c	2024-11-19 03:05:21.160736778 +0000
 +++ b/src/wl/sys/wl_linux.c	2024-11-19 03:09:59.010905106 +0000

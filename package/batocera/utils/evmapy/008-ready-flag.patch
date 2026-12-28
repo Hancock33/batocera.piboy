@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 25 Apr 2021 13:27:13 +0000
+Subject: [PATCH] main: create a ready file
+
+Tell the launcher when the controllers are set up.
+---
+ evmapy/__main__.py |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
 diff --git a/evmapy/__main__.py b/evmapy/__main__.py
 index 5decfea..dda5483 100644
 --- a/evmapy/__main__.py

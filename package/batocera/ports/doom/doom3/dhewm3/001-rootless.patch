@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 10 Jan 2022 22:49:31 +0000
+Subject: [PATCH] main: allow the game to run as root
+
+Batocera runs everything as root.
+---
+ neo/sys/linux/main.cpp |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
 diff --git a/neo/sys/linux/main.cpp b/neo/sys/linux/main.cpp
 --- a/neo/sys/linux/main.cpp
 +++ b/neo/sys/linux/main.cpp

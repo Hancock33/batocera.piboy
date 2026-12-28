@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 24 Jun 2026 20:43:47 +0100
+Subject: [PATCH] x86: raise the branch mispredict cost
+
+Adjust the misprediction scale in the x86 tuning costs.
+---
+ gcc/config/i386/x86-tune-costs.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/gcc/config/i386/x86-tune-costs.h b/gcc/config/i386/x86-tune-costs.h
 index cc9de64394e0..bc3bb6943491 100644
 --- a/gcc/config/i386/x86-tune-costs.h

@@ -21,24 +21,18 @@ OPENMOHAA_SITE = $(call github,openmoh,openmohaa,$(OPENMOHAA_VERSION))
 OPENMOHAA_LICENSE = GPL-2.0
 OPENMOHAA_LICENSE_FILES = COPYING.txt
 OPENMOHAA_DEPENDENCIES += libcurl openal sdl2
+OPENMOHAA_DEPENDENCIES += host-bison host-flex
 OPENMOHAA_EMULATOR_INFO = openmohaa.emulator.yml
 
 OPENMOHAA_SUPPORTS_IN_SOURCE_BUILD = NO
 
 OPENMOHAA_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
-OPENMOHAA_CONF_OPTS += -DUSE_INTERNAL_LIBS=ON
 
 # We just want the client
 define OPENMOHAA_INSTALL_TARGET_CMDS
 	rm -rf $(TARGET_DIR)/usr/bin/openmohaa
 	$(INSTALL) -D -m 0755 -t $(TARGET_DIR)/usr/bin/openmohaa $(@D)/buildroot-build/openmohaa $(@D)/buildroot-build/code/client/cgame/cgame.so $(@D)/buildroot-build/code/server/fgame/game.so
 endef
-
-define OPENMOHAA_EVMAPY
-	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/evmapy $(OPENMOHAA_PKGDIR)/mohaa.keys
-endef
-
-OPENMOHAA_POST_INSTALL_TARGET_HOOKS += OPENMOHAA_EVMAPY
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

@@ -58,7 +58,7 @@ NKCODE_DPAD_DOWN = 20
 NKCODE_DPAD_LEFT = 21
 NKCODE_DPAD_RIGHT = 22
 
-# PPSSPP defined an offset for axis
+# PPSSPP defines an offset for axis
 AXIS_BIND_NKCODE_START = 4000
 
 DEVICE_ID_PAD_0 = 10
@@ -292,17 +292,16 @@ class PPSSPP(Emulator):
         # VSync
         ini_config.set('Graphics', 'VerticalSync', str(self.config.get_bool('vsync', False)))
 
-        # Frame skipping
-        ini_config.set('Graphics', 'FrameSkip', self.config.get_str('frameskip', '0'))
-
-        # Auto frameskip
-        ini_config.set('Graphics', 'AutoFrameSkip', str(self.config.get_bool('autoframeskip', False)))
+        # Frame skipping. Auto only skips when FrameSkip is on, which is then the most frames skipped in a row
+        auto_frameskip = self.config.get_bool('autoframeskip', False)
+        frameskip = self.config.get_str('frameskip', '0')
+        if auto_frameskip and frameskip == '0':
+            frameskip = '1'
+        ini_config.set('Graphics', 'FrameSkip', frameskip)
+        ini_config.set('Graphics', 'AutoFrameSkip', str(auto_frameskip))
 
         # Skip Buffer Effects
         ini_config.set('Graphics', 'SkipBufferEffects', str(self.config.get_bool('skip_buffer_effects', False)))
-
-        # Disable Culling
-        ini_config.set('Graphics', 'DisableRangeCulling', str(self.config.get_bool('disable_culling', False)))
 
         # Skip GPU Readbacks
         ini_config.set('Graphics', 'SkipGPUReadbackMode', self.config.get_str('skip_gpu_readbacks', '0'))
@@ -348,7 +347,7 @@ class PPSSPP(Emulator):
         ):
             username = config_username
         ini_config.set('SystemParam', 'NickName', username)
-        # Disable Encrypt Save (permit to exchange save with different machines)
+        # Disable Encrypt Save (allows exchanging saves with different machines)
         ini_config.set('SystemParam', 'EncryptSave', 'False')
 
         # Set 32GB memstick size
@@ -447,7 +446,7 @@ class PPSSPP(Emulator):
                 infra_auto_dns = self.config.get_str('infra_auto_dns', 'auto')
                 ini_config.set('Network', 'InfrastructureAutoDNS', 'False' if infra_auto_dns == 'manual' else 'True')
 
-        # Custom : allow the user to configure directly PPSSPP via batocera.conf via lines like : ppsspp.section.option=value
+        # Custom: allow the user to directly configure PPSSPP via batocera.conf via lines like: ppsspp.section.option=value
         for section_option, user_config_value in self.config.items(starts_with='ppsspp.'):
             custom_section, _, custom_option = section_option.partition('.')
             if not ini_config.has_section(custom_section):
@@ -475,8 +474,8 @@ class PPSSPP(Emulator):
         args: list[str | Path] = ['/usr/bin/PPSSPP', self.rom, '--fullscreen']
 
         # Adapt the menu size to low definition
-        # I've played with this option on PC to fix menu size in Hi-Resolution and it not working fine.
-        # I'm almost sure this option break the emulator (Darknior)
+        # I've played with this option on PC to fix menu size in Hi-Resolution and it's not working fine.
+        # I'm almost sure this option breaks the emulator (Darknior)
         if self.resolution.width <= 480 or self.resolution.height <= 480:
             args.extend(['--dpi', '0.5'])
 

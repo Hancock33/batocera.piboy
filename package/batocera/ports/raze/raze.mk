@@ -7,19 +7,17 @@
 RAZE_VERSION = fa99ac62924d5b2cbb67f46b932bd6acf8952b63
 RAZE_SITE = $(call github,ZDoom,Raze,$(RAZE_VERSION))
 RAZE_LICENSE = GPL-2.0
-RAZE_DEPENDENCIES = bzip2 fluidsynth libvpx openal sdl2 webp zmusic
+RAZE_DEPENDENCIES = bzip2 libvpx openal sdl2 zmusic
 RAZE_DEPENDENCIES += host-raze
 RAZE_EMULATOR_INFO = raze.emulator.yml
 
 RAZE_SUPPORTS_IN_SOURCE_BUILD = NO
 
 # We need the tools from the host package to build the target package
-HOST_RAZE_DEPENDENCIES = bzip2 zlib
-HOST_RAZE_DEPENDENCIES += host-webp
+HOST_RAZE_DEPENDENCIES = host-bzip2
 HOST_RAZE_CONF_OPTS += -DSKIP_INSTALL_ALL=ON
 
-# The TOOLS_ONLY=ON option is not implemented in Raze yet.
-# This does in fact build the entire engine, not just the build tools.
+# TOOLS_ONLY comes from our patches and still configures ZVulkan.
 # We disable Vulkan to avoid having to depend on `host-xlib_libX11`.
 HOST_RAZE_CONF_OPTS += -DHAVE_VULKAN=OFF
 HOST_RAZE_CONF_OPTS += -DTOOLS_ONLY=ON
@@ -33,19 +31,19 @@ RAZE_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 RAZE_CONF_OPTS += -DFORCE_CROSSCOMPILE=ON
 RAZE_CONF_OPTS += -DIMPORT_EXECUTABLES="$(HOST_RAZE_BUILDDIR)/ImportExecutables.cmake"
 RAZE_CONF_OPTS += -DINSTALL_PK3_PATH="/usr/share/raze/"
-RAZE_CONF_OPTS += -DINSTALL_SOUNDFONT_PATH="/usr/share/raze"
 RAZE_CONF_OPTS += -DNO_GTK=ON
-RAZE_CONF_OPTS += -DPROGDIR="/usr/share/raze"
 
 ifeq ($(BR2_PACKAGE_BATOCERA_VULKAN),y)
 ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
 RAZE_DEPENDENCIES += vulkan-headers vulkan-loader xlib_libX11
 RAZE_CONF_OPTS += -DHAVE_VULKAN=ON
-RAZE_CONF_OPTS += -DVULKAN_USE_XLIB=ON -DVULKAN_USE_WAYLAND=OFF
+RAZE_CONF_OPTS += -DVULKAN_USE_WAYLAND=OFF
+RAZE_CONF_OPTS += -DVULKAN_USE_XLIB=ON
 else ifeq ($(BR2_PACKAGE_WAYLAND),y)
 RAZE_DEPENDENCIES += vulkan-headers vulkan-loader wayland
 RAZE_CONF_OPTS += -DHAVE_VULKAN=ON
-RAZE_CONF_OPTS += -DVULKAN_USE_XLIB=OFF -DVULKAN_USE_WAYLAND=ON
+RAZE_CONF_OPTS += -DVULKAN_USE_WAYLAND=ON
+RAZE_CONF_OPTS += -DVULKAN_USE_XLIB=OFF
 else
 # no valid surface provider
 RAZE_CONF_OPTS += -DHAVE_VULKAN=OFF

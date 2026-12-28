@@ -1,0 +1,227 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] Add gamepad support
+
+Make an Xbox style pad work without any configuration. It presses the default
+keys, the right stick is the mouse, and the sticks move the menu cursor.
+---
+ shared/sdl/sdl_input.cpp |  177 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 177 insertions(+)
+
+diff --git a/shared/sdl/sdl_input.cpp b/shared/sdl/sdl_input.cpp
+index 4987bd7..781d629 100644
+--- a/shared/sdl/sdl_input.cpp
++++ b/shared/sdl/sdl_input.cpp
+@@ -28,6 +28,7 @@ along with this program; if not, see <http://www.gnu.org/licenses/>.
+ static cvar_t *in_keyboardDebug     = NULL;
+ 
+ static SDL_Joystick *stick = NULL;
++static SDL_GameController *gamepad = NULL;
+ 
+ static qboolean mouseAvailable = qfalse;
+ static qboolean mouseActive = qfalse;
+@@ -534,6 +535,153 @@ struct stick_state_s
+ 	unsigned int oldhats;
+ } stick_state;
+ 
++/*
++===============
++IN_GamepadKey
++
++The default key for a button of an Xbox style pad
++===============
++*/
++static int IN_GamepadKey( int button, qboolean inMenu )
++{
++	if ( inMenu )
++	{
++		switch ( button )
++		{
++			case SDL_CONTROLLER_BUTTON_A:			return A_MOUSE1;
++			case SDL_CONTROLLER_BUTTON_B:			return A_ESCAPE;
++			case SDL_CONTROLLER_BUTTON_START:		return A_ENTER;
++			case SDL_CONTROLLER_BUTTON_DPAD_UP:		return A_CURSOR_UP;
++			case SDL_CONTROLLER_BUTTON_DPAD_DOWN:	return A_CURSOR_DOWN;
++			case SDL_CONTROLLER_BUTTON_DPAD_LEFT:	return A_CURSOR_LEFT;
++			case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:	return A_CURSOR_RIGHT;
++			default:								break;
++		}
++	}
++
++	switch ( button )
++	{
++		case SDL_CONTROLLER_BUTTON_A:				return A_CAP_X;			// jump
++		case SDL_CONTROLLER_BUTTON_B:				return A_CAP_F;			// use force power
++		case SDL_CONTROLLER_BUTTON_X:				return A_SHIFT;			// run or walk
++		case SDL_CONTROLLER_BUTTON_Y:				return A_ENTER;			// use
++		case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:	return A_CAP_A;			// step left
++		case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER:	return A_CAP_D;			// step right
++		case SDL_CONTROLLER_BUTTON_LEFTSTICK:		return A_CAP_P;			// third person
++		case SDL_CONTROLLER_BUTTON_RIGHTSTICK:		return A_CAP_C;			// crouch
++		case SDL_CONTROLLER_BUTTON_DPAD_UP:			return A_CAP_E;			// next force power
++		case SDL_CONTROLLER_BUTTON_DPAD_DOWN:		return A_CAP_Q;			// previous force power
++		case SDL_CONTROLLER_BUTTON_DPAD_LEFT:		return '[';				// previous inventory item
++		case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:		return ']';				// next inventory item
++		case SDL_CONTROLLER_BUTTON_START:			return A_TAB;			// objectives
++		case SDL_CONTROLLER_BUTTON_BACK:			return A_ESCAPE;
++		default:									return 0;
++	}
++}
++
++/*
++===============
++IN_GamepadMove
++
++Xbox style pads press the default keys and move the mouse with the right stick
++===============
++*/
++static void IN_GamepadMove( void )
++{
++	enum
++	{
++		PAD_LEFT = SDL_CONTROLLER_BUTTON_MAX, PAD_RIGHT, PAD_UP, PAD_DOWN,
++		PAD_LEFTTRIGGER, PAD_RIGHTTRIGGER,
++		PAD_INPUTS
++	};
++	static const struct
++	{
++		SDL_GameControllerAxis axis;
++		int sign;
++		int key;
++	} axisKeys[PAD_INPUTS - PAD_LEFT] =
++	{
++		{ SDL_CONTROLLER_AXIS_LEFTX, -1, A_CAP_A },
++		{ SDL_CONTROLLER_AXIS_LEFTX, 1, A_CAP_D },
++		{ SDL_CONTROLLER_AXIS_LEFTY, -1, A_CURSOR_UP },
++		{ SDL_CONTROLLER_AXIS_LEFTY, 1, A_CURSOR_DOWN },
++		{ SDL_CONTROLLER_AXIS_TRIGGERLEFT, 1, A_ALT },
++		{ SDL_CONTROLLER_AXIS_TRIGGERRIGHT, 1, A_CTRL },
++	};
++	static int heldKey[PAD_INPUTS];
++	static Uint32 lastTime = 0;
++	static float restX = 0.0f, restY = 0.0f;
++	const qboolean inMenu = (qboolean)( ( Key_GetCatcher( ) & KEYCATCH_UI ) != 0 );
++	int i;
++
++	SDL_GameControllerUpdate( );
++
++	for ( i = 0; i < PAD_INPUTS; i++ )
++	{
++		qboolean pressed;
++		int key;
++
++		if ( i < PAD_LEFT )
++		{
++			pressed = (qboolean)( SDL_GameControllerGetButton( gamepad, (SDL_GameControllerButton)i ) != 0 );
++			key = IN_GamepadKey( i, inMenu );
++		}
++		else
++		{
++			const int value = SDL_GameControllerGetAxis( gamepad, axisKeys[i - PAD_LEFT].axis ) * axisKeys[i - PAD_LEFT].sign;
++
++			// the left stick moves the cursor in the menus
++			pressed = (qboolean)( value > ( heldKey[i] ? 10000 : 14000 ) );
++			key = inMenu ? 0 : axisKeys[i - PAD_LEFT].key;
++		}
++
++		if ( pressed && !heldKey[i] && key )
++		{
++			Sys_QueEvent( 0, SE_KEY, key, qtrue, 0, NULL );
++			heldKey[i] = key;
++		}
++		else if ( !pressed && heldKey[i] )
++		{
++			// release the key that was pressed, a menu may have opened since
++			Sys_QueEvent( 0, SE_KEY, heldKey[i], qfalse, 0, NULL );
++			heldKey[i] = 0;
++		}
++	}
++
++	// the right stick looks around, in the menus either stick moves the cursor
++	const Uint32 now = SDL_GetTicks( );
++	const Uint32 msec = now - lastTime > 50 ? 50 : now - lastTime;
++	float x = 0.0f, y = 0.0f;
++
++	lastTime = now;
++	for ( i = inMenu ? SDL_CONTROLLER_AXIS_LEFTX : SDL_CONTROLLER_AXIS_RIGHTX; i <= SDL_CONTROLLER_AXIS_RIGHTY; i++ )
++	{
++		const float value = SDL_GameControllerGetAxis( gamepad, (SDL_GameControllerAxis)i ) / 32767.0f;
++
++		if ( fabsf( value ) < 0.2f )
++			continue;
++		if ( i == SDL_CONTROLLER_AXIS_LEFTX || i == SDL_CONTROLLER_AXIS_RIGHTX )
++			x += value * fabsf( value );
++		else
++			y += value * fabsf( value );
++	}
++
++	if ( x != 0.0f || y != 0.0f )
++	{
++		// mouse counts per second at full deflection, the menus are 640 units wide
++		restX += x * msec * ( inMenu ? 500.0f : 1500.0f ) / 1000.0f;
++		restY += y * msec * ( inMenu ? 500.0f : 900.0f ) / 1000.0f;
++
++		const int dx = (int)restX;
++		const int dy = (int)restY;
++
++		restX -= dx;
++		restY -= dy;
++		if ( dx || dy )
++			Sys_QueEvent( 0, SE_MOUSE, dx, dy, 0, NULL );
++	}
++}
++
+ /*
+ ===============
+ IN_InitJoystick
+@@ -574,6 +722,22 @@ static void IN_InitJoystick( void )
+ 
+ 	Cvar_Get( "in_availableJoysticks", buf, CVAR_ROM );
+ 
++	// pads SDL knows the layout of work without any configuration
++	if ( SDL_InitSubSystem( SDL_INIT_GAMECONTROLLER ) == 0 )
++	{
++		for ( i = 0; i < total && !gamepad; i++ )
++		{
++			if ( SDL_IsGameController( i ) )
++				gamepad = SDL_GameControllerOpen( i );
++		}
++		if ( gamepad )
++		{
++			Com_DPrintf( "Gamepad opened: %s\n", SDL_GameControllerName( gamepad ) );
++			return;
++		}
++		SDL_QuitSubSystem( SDL_INIT_GAMECONTROLLER );
++	}
++
+ 	if( !in_joystick->integer ) {
+ 		Com_DPrintf( "Joystick is not active.\n" );
+ 		SDL_QuitSubSystem(SDL_INIT_JOYSTICK);
+@@ -957,6 +1121,12 @@ static void IN_JoyMove( void )
+ 	int total = 0;
+ 	int i = 0;
+ 
++	if (gamepad)
++	{
++		IN_GamepadMove( );
++		return;
++	}
++
+ 	if (!stick)
+ 		return;
+ 
+@@ -1186,6 +1356,13 @@ IN_ShutdownJoystick
+ */
+ static void IN_ShutdownJoystick( void )
+ {
++	if ( gamepad )
++	{
++		SDL_GameControllerClose( gamepad );
++		gamepad = NULL;
++		SDL_QuitSubSystem( SDL_INIT_GAMECONTROLLER );
++	}
++
+ 	if ( !SDL_WasInit( SDL_INIT_JOYSTICK ) )
+ 		return;
+ 

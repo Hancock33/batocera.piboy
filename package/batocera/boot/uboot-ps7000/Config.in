@@ -3,3 +3,5 @@ config BR2_PACKAGE_UBOOT_PS7000
 
 	help
 	  uboot files for PS7000
+
+	  https://github.com/rk3128-cfw/caesar-u-boot

@@ -20,34 +20,21 @@
 
 from __future__ import annotations
 
-import logging
 from pathlib import Path
 from typing import ClassVar, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.paths import CONFIGS
-from batocera_launch import BatoceraException
 from batocera_launch_libretro import Core
-from batocera_launch_mame_common import MameControlScheme, MessSystemInfo, load_mame_control_scheme
+from batocera_launch_mame_common import (
+    MameControlScheme,
+    MessSystemInfo,
+    get_mess_control_type,
+    load_mame_control_scheme,
+)
 from batocera_launch_mame_common.paths import MAMEPathsMixin
 
-_logger = logging.getLogger(__name__)
-
 _CORE_CONFIG: Final = CONFIGS / 'lr-mame'
-_ARCADE_SYSTEMS: Final = {
-    'mame',
-    'neogeo',
-    'lcdgames',
-    'tvgames',
-    'vis',
-    'namco22',
-    'model1',
-    'model2',
-    'model3',
-    'cave3rd',
-    'gaelco',
-    'hikaru',
-}
 
 
 @cached_dataclass
@@ -64,16 +51,12 @@ class MAMEBase(MAMEPathsMixin, Core):
 
     @cached_property
     def is_arcade(self) -> bool:
-        return self.system in _ARCADE_SYSTEMS
+        # systems without a MESS machine run their roms as machines, vis builds its own command line
+        return self.system == 'vis' or self.mess_system_info is None or not self.mess_system_info.name
 
     @cached_property
     def mess_system_info(self) -> MessSystemInfo | None:
-        info = MessSystemInfo.load(self.system)
-
-        if not self.is_arcade and info is None:
-            raise BatoceraException(f'Unknown MAME system: {self.system}')
-
-        return info
+        return MessSystemInfo.load(self.system)
 
     @cached_property
     def mame_control_scheme(self) -> MameControlScheme:
@@ -111,7 +94,7 @@ class MAMEBase(MAMEPathsMixin, Core):
         custom_cfg = self.config.get_bool('customcfg')
         core_segment = f'lr-{self.config.core}' if self.config.core == 'mame' else self.config.core
 
-        if self.is_arcade or not self.mess_system_info or not self.mess_system_info.name:
+        if self.is_arcade or self.mess_system_info is None:
             return CONFIGS.joinpath(core_segment, 'custom') if custom_cfg else self.saves_dir.joinpath('mame', 'cfg')
 
         if self.config.get_bool('pergamecfg'):
@@ -124,13 +107,4 @@ class MAMEBase(MAMEPathsMixin, Core):
 
     @cached_property
     def control_type(self) -> str:
-        if self.system == 'bbcmicro' and (stick_type := self.config.get('sticktype', 'none')) != 'none':
-            return stick_type
-
-        if self.system == 'apple2' and (game_io := self.config.get('gameio', 'none')) != 'none':
-            if game_io == 'joyport' and self.mess_model != 'apple2p':
-                _logger.debug('Joyport joystick is only compatible with Apple II Plus')
-            else:
-                return game_io
-
-        return 'none'
+        return get_mess_control_type(self.config, self.system, self.mess_model)

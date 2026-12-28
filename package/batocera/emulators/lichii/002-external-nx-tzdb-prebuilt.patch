@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Mon, 16 Nov 2026 21:11:51 +0000
+Subject: [PATCH] cmake: use the prebuilt time zone data
+
+Do not try to build nx_tzdb, which needs tools that are missing in the
+build environment.
+---
+ externals/nx_tzdb/CMakeLists.txt |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/externals/nx_tzdb/CMakeLists.txt b/externals/nx_tzdb/CMakeLists.txt
 index ca2b16d..1fc8806 100644
 --- a/externals/nx_tzdb/CMakeLists.txt

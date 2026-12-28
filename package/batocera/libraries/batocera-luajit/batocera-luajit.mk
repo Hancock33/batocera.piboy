@@ -18,7 +18,7 @@ BATOCERA_LUAJIT_XCFLAGS += -DLUAJIT_ENABLE_LUA52COMPAT
 endif
 
 # The luajit build procedure requires the host compiler to have the
-# same bitness as the target compiler. Therefore, on a x86 build
+# same bitness as the target compiler. Therefore, on an x86 build
 # machine, we can't build luajit for x86_64, which is checked in
 # Config.in. When the target is a 32 bits target, we pass -m32 to
 # ensure that even on 64 bits build machines, a compiler of the same
@@ -44,7 +44,7 @@ BATOCERA_LUAJIT_XCFLAGS += -DLUAJIT_DISABLE_GC64
 endif
 
 # We unfortunately can't use TARGET_CONFIGURE_OPTS, because the luajit
-# build system uses non conventional variable names.
+# build system uses non-conventional variable names.
 define BATOCERA_LUAJIT_BUILD_CMDS
 	$(TARGET_MAKE_ENV) $(MAKE) PREFIX="/usr" \
 		STATIC_CC="$(TARGET_CC)" \

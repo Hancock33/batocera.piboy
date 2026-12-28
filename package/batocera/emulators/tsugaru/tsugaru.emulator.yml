@@ -33,11 +33,11 @@ custom_features:
       'YES': 1
 file_extensions:
   - bin
-  - m3u
   - cue
-  - d88
   - d77
-  - xdf
+  - d88
   - iso
+  - m3u
+  - xdf
 systems:
   - fmtowns

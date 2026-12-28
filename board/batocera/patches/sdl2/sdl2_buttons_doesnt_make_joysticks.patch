@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Thu, 20 Aug 2020 20:23:54 +0000
+Subject: [PATCH] evdev: do not detect a joystick from its buttons alone
+
+Tighten the capability check so that devices which merely have some
+joystick-like keys or axes are not reported as joysticks.
+---
+ src/core/linux/SDL_evdev_capabilities.c |   26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
 diff --git a/src/core/linux/SDL_evdev_capabilities.c b/src/core/linux/SDL_evdev_capabilities.c
 index 97c1ebd40..b54b20e98 100644
 --- a/src/core/linux/SDL_evdev_capabilities.c

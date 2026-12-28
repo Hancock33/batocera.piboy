@@ -1,17 +1,9 @@
 config BR2_PACKAGE_BATOCERA_NVIDIA
 	bool "batocera-nvidia"
-
-	# drivers
-	select BR2_PACKAGE_NVIDIA_OPEN_DRIVER       # the latest driver
-
-	# xorg
+	select BR2_PACKAGE_NVIDIA_OPEN_DRIVER        # the latest driver
+	select BR2_PACKAGE_NVIDIA_OPEN_DRIVER_CUDA   # cuda and nvenc
+	select BR2_PACKAGE_NVIDIA_OPEN_DRIVER_MODULE # kernel modules
 	select BR2_PACKAGE_NVIDIA_OPEN_DRIVER_XORG
-
-	# kernel modules
-	select BR2_PACKAGE_NVIDIA_OPEN_DRIVER_MODULE
-
-	# cuda
-	select BR2_PACKAGE_NVIDIA_OPEN_DRIVER_CUDA
 
 	help
 	  This package helps switch between the different nvidia drivers

@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sat, 9 Jan 2021 20:57:26 +0000
+Subject: [PATCH] configuration: look for the TOS image in /userdata/bios
+
+Use the Batocera BIOS folder.
+---
+ src/configuration.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/configuration.c b/src/configuration.c
 index 45e6c778..fec74c83 100644
 --- a/src/configuration.c

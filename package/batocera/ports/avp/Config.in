@@ -2,6 +2,8 @@ config BR2_PACKAGE_AVP
 	bool "avp"
 	depends on BR2_INSTALL_LIBSTDCPP
 	select BR2_PACKAGE_BATOCERA_SDL3
+	select BR2_PACKAGE_FFMPEG
+	select BR2_PACKAGE_FFMPEG_SWSCALE
 
 	help
 	  Want to play Aliens versus Predator (1999) in Linux?

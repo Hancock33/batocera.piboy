@@ -3,14 +3,13 @@
 # devilutionx
 #
 ################################################################################
-# Version: Commits on Dec 20, 2026
-DEVILUTIONX_VERSION = e7e799a49f64d21fc4f03be603dac1d364e30cd8
-DEVILUTIONX_SITE = https://github.com/diasurgical/devilutionX.git
-DEVILUTIONX_SITE_METHOD = git
+# Version: Commits on Dec 10, 2026
+DEVILUTIONX_VERSION = 7215ce74272650e14a5250b7ab42360d8629c010
+DEVILUTIONX_SITE = $(call github,diasurgical,devilutionX,$(DEVILUTIONX_VERSION))
 DEVILUTIONX_LICENSE = Sustainable Use License
 DEVILUTIONX_LICENSE_FILES = LICENSE.md
-DEVILUTIONX_DEPENDENCIES += bzip2 fmt libpng libsodium lpeg lua lua-lpeg-patterns
-DEVILUTIONX_DEPENDENCIES += luafilesystem luasec luasocket sdl3 sdl3_image sdl3_mixer
+DEVILUTIONX_DEPENDENCIES += bzip2 libpng libsodium lua sdl3 sdl3_image sdl3_mixer zlib
+DEVILUTIONX_DEPENDENCIES += host-gettext
 DEVILUTIONX_EMULATOR_INFO = devilutionx.emulator.yml
 
 DEVILUTIONX_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -31,7 +30,7 @@ define DEVILUTIONX_INSTALL_TARGET_ASSETS
 	cp -a $(@D)/buildroot-build/assets		$(TARGET_DIR)/usr/bin/diablo
 endef
 
-DEVILUTIONX_POST_INSTALL_TARGET_HOOKS = DEVILUTIONX_INSTALL_TARGET_ASSETS
+DEVILUTIONX_POST_INSTALL_TARGET_HOOKS += DEVILUTIONX_INSTALL_TARGET_ASSETS
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

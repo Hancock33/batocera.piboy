@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 18 Dec 2022 11:58:35 +0000
+Subject: [PATCH] zelda: fix the build with GCC 12
+
+Include <ctime>.
+---
+ zc/zelda.cpp |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/zc/zelda.cpp b/zc/zelda.cpp
 index 91f4d99..6f95b57 100644
 --- a/zc/zelda.cpp

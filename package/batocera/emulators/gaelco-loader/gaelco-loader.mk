@@ -30,7 +30,7 @@ GAELCO_LOADER_DEPENDENCIES += box64
 endif
 
 ifeq ($(BR2_i386),y)
-GAELCO_LOADER_DEPENDENCIES += libchdr sdl2 xlib_libX11 xlib_libXxf86vm
+GAELCO_LOADER_DEPENDENCIES += libchdr sdl2 xlib_libX11 xlib_libXxf86vm zlib
 
 # find_program() ignores the sysroot, so point CMake at the target sdl2-config
 GAELCO_LOADER_CONF_OPTS += -DSDL2_CONFIG=$(STAGING_DIR)/usr/bin/sdl2-config

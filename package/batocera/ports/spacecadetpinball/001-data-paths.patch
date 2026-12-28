@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 11 Dec 2021 08:58:07 +0000
+Subject: [PATCH] pch: add the Batocera ROM folder
+
+Also look for the data in /userdata/roms/ports/spacecadetpinball.
+---
+ SpaceCadetPinball/pch.h |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
 diff --git a/SpaceCadetPinball/pch.h b/SpaceCadetPinball/pch.h
 --- a/SpaceCadetPinball/pch.h
 +++ b/SpaceCadetPinball/pch.h

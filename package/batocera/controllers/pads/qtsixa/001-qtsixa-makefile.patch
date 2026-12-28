@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: digitalLumberjack <digitallumberjack@gmail.com>
+Date: Mon, 21 Dec 2015 19:47:26 +0100
+Subject: [PATCH] Makefile: adapt to Buildroot
+
+Change the build and install rules to suit cross-compilation.
+---
+ sixad/Makefile |   29 +++++++++++++----------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
+
 --- a/sixad/Makefile	2015-01-17 09:16:42.000000000 +0100
 +++ b/sixad/Makefile	2015-12-21 19:43:20.501445015 +0100
 @@ -7,15 +7,15 @@
@@ -36,12 +46,12 @@
 -	install -m 755 bins/sixad-remote $(DESTDIR)/usr/sbin/
 -	install -m 755 bins/sixad-3in1 $(DESTDIR)/usr/sbin/
 -	install -m 755 bins/sixad-raw $(DESTDIR)/usr/sbin/
-+	install -d $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-bin $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-sixaxis $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-remote $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-3in1 $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
-+	install -m 755 $(BINDIR)/sixad-raw $(DESTDIR)/usr/sixad/$(INSTALLDIR)/
++	install -d $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-bin $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-sixaxis $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-remote $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-3in1 $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
++	install -m 755 $(BINDIR)/sixad-raw $(DESTDIR)/usr/libexec/sixad/$(INSTALLDIR)/
  	install -m 755 sixad-dbus-blocker $(DESTDIR)/usr/sbin/
  
  ifeq "$(wildcard /usr/bin/python2 )" ""

@@ -3,19 +3,17 @@
 # sonic2013
 #
 ################################################################################
-# Version: Commits on Oct 28, 2026
-SONIC2013_VERSION = af95198f93951cc217b43923196e5750667ec1c7
-SONIC2013_SITE = https://github.com/RSDKModding/RSDKv4-Decompilation.git
-SONIC2013_SITE_METHOD = git
-SONIC2013_GIT_SUBMODULES = YES
+# Version: Commits on Dec 23, 2026
+SONIC2013_VERSION = 31eb802fc9ae9d23700e240a7ab6963be2f0c737
+SONIC2013_SITE = $(call github,RSDKModding,RSDKv4-Decompilation,$(SONIC2013_VERSION))
 SONIC2013_LICENSE = Custom
-SONIC2013_DEPENDENCIES = libogg libvorbis sdl2
+SONIC2013_DEPENDENCIES = asio libogg libvorbis sdl2 stb tinyxml2
 SONIC2013_EMULATOR_INFO = sonic2013.emulator.yml
 
 SONIC2013_SUPPORTS_IN_SOURCE_BUILD = NO
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
-SONIC2013_DEPENDENCIES += libglew libglu
+SONIC2013_DEPENDENCIES += libgl libglew libglu
 endif
 
 define SONIC2013_INSTALL_TARGET_CMDS

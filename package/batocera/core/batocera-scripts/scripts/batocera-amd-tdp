@@ -14,20 +14,15 @@
 # YOU MUST KEEP THIS HEADER AS IT IS
 #
 
-# A script to set the TDP for supported AMD APUs based on detected or pre-determine values.
+# A script to set the TDP for supported AMD APUs based on detected or predetermined values.
 # It allows a TDPWatt input and implicitly handles overclocking up to a safe ceiling.
+# With --max it only prints the known maximum of the handheld.
 
 export LC_ALL=C
 
 log="/userdata/system/logs/amd-tdp.log"
 state="/var/run/amd-tdp.state"
 TDP_INPUT="$1"
-
-# --- Sanity Checks ---
-if [[ "$(/usr/bin/ryzenadj -i)" =~ "unsupported model" ]]; then
-  echo "Unsupported CPU for RyzenAdj. Aborting." >> "$log"
-  exit 1
-fi
 
 # --- Device-Specific Configurations ---
 declare -A tdp_ranges
@@ -43,6 +38,21 @@ tdp_ranges=(
     ["ROG_Ally_RC71L"]="ROG Ally;9;30"
     ["ROG_Ally_X_RC72LA"]="ROG Ally X;9;30"
 )
+
+# print the known maximum of this handheld, nothing for other devices
+if [ "$1" = "--max" ]; then
+    device_model=$(batocera-model)
+    if [[ -v tdp_ranges["$device_model"] ]]; then
+        echo "${tdp_ranges[$device_model]##*;}"
+    fi
+    exit 0
+fi
+
+# --- Sanity Checks ---
+if [[ "$(/usr/bin/ryzenadj -i)" =~ "unsupported model" ]]; then
+  echo "Unsupported CPU for RyzenAdj. Aborting." >> "$log"
+  exit 1
+fi
 
 # Determine device's standard min/max TDP
 TDP_MIN=5 # Default min fallback

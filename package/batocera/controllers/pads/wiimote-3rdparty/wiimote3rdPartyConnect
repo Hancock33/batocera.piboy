@@ -46,7 +46,7 @@ Name=Nintendo RVL-CNT-01
 
 	    if ! bluetoothctl connect "${ADDR}"
 	    then
-		echo "connexion failed" >&2
+		echo "connection failed" >&2
 		exit 1
 	    fi
 	done

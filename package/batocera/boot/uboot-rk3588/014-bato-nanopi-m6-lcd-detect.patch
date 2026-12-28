@@ -1,6 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 19 Nov 2026 14:05:52 +1000
+Subject: [PATCH] nanopi6-series: detect the YX35 LCD
+
 nanopi6-series: pick the YX35 LCD device tree in preboot, read from the panel
 eeprom ("yx35" at 0xe0) on the DSI1 (i2c5) / DSI0 (i2c4) connector; the
 extlinux FDTDIR entry then loads ${fdtfile}. HDMI only when no panel.
+---
+ arch/arm/dts/rk3588s-nanopi-m6-spi-u-boot.dtsi |   13 +++++++++++++
+ arch/arm/dts/rk3588s-nanopi-m6-u-boot.dtsi     |   13 +++++++++++++
+ configs/nanopi6-series-rk3588s_defconfig       |    2 ++
+ 3 files changed, 28 insertions(+)
 
 diff --git a/arch/arm/dts/rk3588s-nanopi-m6-spi-u-boot.dtsi b/arch/arm/dts/rk3588s-nanopi-m6-spi-u-boot.dtsi
 --- a/arch/arm/dts/rk3588s-nanopi-m6-spi-u-boot.dtsi
@@ -48,4 +58,4 @@ diff --git a/configs/nanopi6-series-rk3588s_defconfig b/configs/nanopi6-series-r
  CONFIG_USB_ETHER_SMSC95XX=y
  CONFIG_ERRNO_STR=y
 +CONFIG_USE_PREBOOT=y
-+CONFIG_PREBOOT="setenv fdtfile rk3588s-nanopi-m6.dtb; if i2c dev 5 && i2c read 0x50 0xe0 4 ${scriptaddr} && itest.l *${scriptaddr} == 0x35337879; then setenv fdtfile rk3588s-nanopi-m6-yx35-dsi1.dtb; elif i2c dev 4 && i2c read 0x50 0xe0 4 ${scriptaddr} && itest.l *${scriptaddr} == 0x35337879; then setenv fdtfile rk3588s-nanopi-m6-yx35-dsi0.dtb; fi"
++CONFIG_PREBOOT="setenv fdtfile rk3588s-nanopi-m6v1.dtb; if i2c dev 5 && i2c read 0x50 0xe0 4 ${scriptaddr} && itest.l *${scriptaddr} == 0x35337879; then setenv fdtfile rk3588s-nanopi-m6-yx35-dsi1.dtb; elif i2c dev 4 && i2c read 0x50 0xe0 4 ${scriptaddr} && itest.l *${scriptaddr} == 0x35337879; then setenv fdtfile rk3588s-nanopi-m6-yx35-dsi0.dtb; fi"

@@ -1,4 +1,12 @@
-Read keys.txt from /userdata/bios/cemu
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Sergio Correia <sergio@correia.cc>
+Date: Wed, 18 Jan 2023 14:40:18 -0300
+Subject: [PATCH] Read keys.txt from /userdata/bios/cemu
+
+This is the folder given in the Batocera documentation.
+---
+ src/Cafe/Filesystem/FST/KeyCache.cpp |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/src/Cafe/Filesystem/FST/KeyCache.cpp b/src/Cafe/Filesystem/FST/KeyCache.cpp
 index f85d2b5..cbd274f 100644

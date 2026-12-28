@@ -39,6 +39,7 @@ from batocera_common.paths import BIOS, CONFIGS, ROMS, SAVES
 
 from .asyncio import script_caller
 from .config.config import SystemConfig
+from .config.es_theme import find_theme_background
 from .config.metadata import get_games_meta_data
 from .cpu import resolve_cpu_cluster
 from .devices.controller import Controller, generate_sdl_game_controller_config
@@ -52,7 +53,15 @@ from .devices.wheels import configure_wheels
 from .draw.bezel import bezel_overlay
 from .exceptions import UnknownEmulator
 from .gamescope import game_resolution, gamescope_args, gamescope_available
-from .paths import ES_GAMES_METADATA, ES_GUNS_ART_METADATA, PRECALIBRATION_DIR, SYSTEM_DECORATIONS, USER_DECORATIONS
+from .loading import LoadingScreen, loading_screen_available
+from .paths import (
+    ES_GAMES_METADATA,
+    ES_GUNS_ART_METADATA,
+    PRECALIBRATION_DIR,
+    SYSTEM_DECORATIONS,
+    USER_DECORATIONS,
+    configure_emulator,
+)
 from .plugin_manager import HookContext, PluginManager
 from .rom import Rom, ShortGameID
 from .savestates.manager import state_manager
@@ -122,6 +131,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
     system: str = field(init=False)
     fancy_system_name: str | None = field(init=False)
     game_info_path: Path = field(init=False)
+    loading: LoadingScreen = field(init=False, repr=False)
 
     # These are set in __aenter__
     bus: Bus = field(init=False, default=cast('Bus', None), repr=False)
@@ -143,6 +153,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         self.system = self.config.system
         self.fancy_system_name = self.config.cli_args.systemname
         self.game_info_path = self.config.cli_args.gameinfoxml
+        self.loading = LoadingScreen()
         self.__plugins = PluginManager(HookContext(self.config))
 
     async def __aenter__(self) -> Self:
@@ -154,6 +165,8 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         self.__plugins.start()
 
         try:
+            self.__start_loading_screen()
+
             self.bus = await self.__stack.enter_async_context(Bus())
 
             self.rom = await self.__stack.enter_async_context(
@@ -161,12 +174,15 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                     self.config.rom,
                     writable_dir=self.writable_overlayfs_dir,
                     needs_overlayfs=self.needs_overlayfs,
+                    use_save_image=self.uses_save_image,
                 )
             )
 
             # Emulator subclasses may use the rom to calculate the save directory, so wait until this
             # point to create it
             self.saves_dir.mkdir(parents=True, exist_ok=True)
+
+            self.loading.step('Setting up the controllers')
 
             trackballspinners: tuple[TrackballSpinnerList, TrackballSpinnerList]
             controllers, self.guns, trackballspinners, self.metadata, _ = await group_tasks(
@@ -193,6 +209,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
 
             return self
         except BaseException:
+            self.loading.stop()
             try:
                 await self.__stack.__aexit__(*sys.exc_info())
             finally:
@@ -206,6 +223,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         traceback: TracebackType | None,
         /,
     ) -> bool | None:
+        self.loading.stop()
         try:
             return await self.__stack.__aexit__(exc_type, exc_value, traceback)
         finally:
@@ -282,6 +300,10 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         return False
 
     @property
+    def shows_loading_screen(self) -> bool:
+        return not configure_emulator(self.config.rom)
+
+    @property
     def handles_bezels(self) -> bool:
         return False
 
@@ -316,6 +338,11 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
         return bool(os.environ.get('WAYLAND_DISPLAY'))
 
     def needs_overlayfs(self, rom: Path, /) -> bool:
+        return False
+
+    @property
+    def uses_save_image(self) -> bool:
+        """Keep overlay saves in an ext4 image when the saves filesystem can't back an overlay."""
         return False
 
     @cached_property
@@ -390,6 +417,25 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
 
         return values
 
+    def __start_loading_screen(self) -> None:
+        if (
+            not self.shows_loading_screen
+            or not self.config.get_bool('loading_screen', True)
+            or not loading_screen_available()
+        ):
+            return
+
+        # ES stores the logo of a game as its marquee
+        marquee = self.game_info.get('marquee')
+        logo = self.roms_dir / marquee if marquee else None
+
+        self.loading.start(
+            self.game_info.get('name') or self.config.rom.stem,
+            self.fancy_system_name or self.system,
+            logo if logo is not None and logo.is_file() else None,
+            find_theme_background(self.system, self.es_settings),
+        )
+
     @cached_property
     def decoration_id(self) -> str:
         return 'standalone'
@@ -401,7 +447,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
 
     @cached_property
     def bezel_files(self) -> BezelFiles | None:
-        # by order choose :
+        # choose in this order:
         # rom name in the system subfolder of the user directory (gb/mario.png)
         # rom name in the system subfolder of the system directory (gb/mario.png)
         # rom name in the user directory (mario.png)
@@ -594,7 +640,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 )
                 return None
 
-            # the ingame image and the bezel free space must feet
+            # the ingame image and the bezel free space must fit
             ## the bezel top and bottom cover must be minimum
             # in case there is a border, force it
             if bezel_info.top is not None and bezel_info.top / bezel_height > max_cover:
@@ -674,7 +720,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 )
                 return None
 
-        # if screen and bezel sizes doesn't match, resize
+        # if screen and bezel sizes don't match, resize
         if bezel_width != self.output_resolution.width or bezel_height != self.output_resolution.height:
             _logger.debug('bezel needs to be resized')
             output_png_file = Path('/tmp/bezel.png')
@@ -939,6 +985,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 if self.needs_sdl_controller_db:
                     self.write_sdl_controller_db()
 
+                self.loading.step('Configuring the emulator')
                 _, command = await group_tasks(self.configure_windows(), self.configure())
 
                 if self.needs_sdl_game_controller_config:
@@ -972,6 +1019,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                             )
                             await self.before_run(command)
                             state_manager(self.config).game_started()
+                            self.loading.launch()
                             return await command.run()
 
     @staticmethod

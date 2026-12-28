@@ -1,4 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Bryan Forbes <bryan@reigndropsfall.net>
+Date: Fri, 19 Jun 2026 20:18:15 -0500
+Subject: [PATCH] xxHash: fix cross-compilation
+
+Check the target processor instead of a variable which may not be set.
+
 Submodule external/xxHash contains modified content
+---
+ external/xxHash/cmake_unofficial/CMakeLists.txt |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/external/xxHash/cmake_unofficial/CMakeLists.txt b/external/xxHash/cmake_unofficial/CMakeLists.txt
 index 89242ec..d55a725 100644
 --- a/external/xxHash/cmake_unofficial/CMakeLists.txt

@@ -9,7 +9,7 @@ UMTOOL_SITE = $(call github,katie-snow,Ultimarc-linux,$(UMTOOL_VERSION))
 UMTOOL_LICENSE = GPL-2.0
 UMTOOL_DEPENDENCIES = json-c libtool libusb udev
 
-UMTOOL_CONF_OPTS = --disable-shared
+UMTOOL_CONF_OPTS += --disable-shared
 UMTOOL_AUTORECONF = YES
 
 define UMTOOL_INSTALL_TARGET_CMDS

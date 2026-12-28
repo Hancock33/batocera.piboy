@@ -1,0 +1,215 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 22 Dec 2026 22:04:16 +0000
+Subject: [PATCH] Peel-3DS v0.3.0: vert-scenes
+
+From https://github.com/ievy3/Peel-3DS/blob/v0.3.0/test-device/patches/core/opengl/vert-scenes.patch
+GPL-3.0-or-later, as the core.
+---
+ src/video_core/peel_vert.h                       |   92 ++++++++++++++++++++--
+ src/video_core/pica/pica_core.cpp                |   10 +-
+ src/video_core/pica/pica_core.h                  |    6 +
+ src/video_core/renderer_opengl/gl_rasterizer.cpp |   13 +++
+ 4 files changed, 105 insertions(+), 16 deletions(-)
+
+diff --git a/src/video_core/peel_vert.h b/src/video_core/peel_vert.h
+index 6e7832f..6ee8367 100644
+--- a/src/video_core/peel_vert.h
++++ b/src/video_core/peel_vert.h
+@@ -1,5 +1,7 @@
+ // SPDX-License-Identifier: GPL-3.0-or-later
+ #pragma once
++#include <algorithm>
++#include <bit>
+ #include <cmath>
+ #include <cstdlib>
+ #include <string_view>
+@@ -25,24 +27,100 @@ inline bool TopViewport(unsigned w, unsigned h, int x, int y, int right, int top
+            right - x == 240 && top - y == 400;
+ }
+ 
++// Small unlit batches can contain two glyphs or a pair of icons. Reject
++// backgrounds, full-width strips, perspective quads and clipped slivers.
++inline bool OverlayBounds(float left, float right, float bottom, float top) {
++    return right > left && top > bottom && right - left < 1.5f && top - bottom < 1.8f;
++}
++
++// Some pause screens are composed over a fully rendered world. Count
++// the trailing software quads and their coverage, not the background's
++// triangle count. A row of counters alone is not a menu.
++struct FlatLayer {
++    unsigned count{};
++    float l{1.f}, r{-1.f}, b{1.f}, t{-1.f};
++    bool panel{};
++    void add(float left, float right, float bottom, float top) {
++        if (left >= right || bottom >= top) return;
++        ++count;
++        l = std::min(l, left);
++        r = std::max(r, right);
++        b = std::min(b, bottom);
++        t = std::max(t, top);
++        panel |= right - left >= 1.45f && top - bottom >= 1.45f;
++    }
++    bool menu() const {
++        // A panel-sized backdrop is stronger evidence than the union of
++        // individual sprites. Require accompanying labels in either case.
++        return (panel && count >= 12) ||
++               (count >= 32 && r - l >= 1.2f && t - b >= 1.2f);
++    }
++};
++
++template <typename Batch>
++bool FlatOverlay(const Batch& batch, FlatLayer* layer = nullptr) {
++    if (batch.size() < 3 || batch.size() > 12) return false;
++    float l = 1.f, r = -1.f, b = 1.f, t = -1.f;
++    for (const auto& vertex : batch) {
++        const auto& p = vertex.position;
++        if (!(std::abs(p.w - 1.f) < 0.0001f) || !std::isfinite(p.x) || !std::isfinite(p.y))
++            return false;
++        l = std::min(l, p.x);
++        r = std::max(r, p.x);
++        b = std::min(b, p.y);
++        t = std::max(t, p.y);
++    }
++    if (layer) layer->add(std::max(l, -1.f), std::min(r, 1.f),
++                          std::max(b, -1.f), std::min(t, 1.f));
++    return l >= -1.01f && r <= 1.01f && b >= -1.01f && t <= 1.01f &&
++           OverlayBounds(l, r, b, t);
++}
++
+ // Decide once per frame. A single transient pass is not a scene, and
+ // alternating 30 Hz draws or a short fade should not switch the panel.
+ struct VertScene {
+     bool active{};
+-    unsigned vertices{}, hits{}, quiet{};
++    FlatLayer layer{};
++    bool flat{}, layered{};
++    unsigned shield{};
++    unsigned vertices{}, history{}, quiet{}, menu{};
+     void observe(unsigned count) {
+-        if (vertices < 24) vertices += count;
++        if (layer.count) layer = {};
++        vertices += std::min(count, 24u - vertices);
+     }
+     void tick(int mode) {
+-        if (vertices >= 24) {
+-            if (hits < 6) ++hits;
+-            quiet = 0;
++        // Keep labels and their background in the same coordinate space
++        // while Auto confirms the change, including held 30 Hz frames.
++        const bool covered = layer.menu();
++        if (covered) shield = 3;
++        else if (shield) --shield;
++        layered = shield != 0;
++        layer = {};
++        if (mode != 1) {
++            vertices = history = menu = quiet = 0;
++            flat = false;
++            active = mode == 2;
++            return;
++        }
++        // A world draw can land on the tick between two 30 Hz panels.
++        // Suppress that vote but only count actual flat draws below.
++        if (layered) vertices = 0;
++        // Six votes in twelve ticks admits 30 Hz rendering without
++        // accumulating unrelated 3D flashes across a long 2D menu.
++        const bool world = vertices >= 24;
++        history = ((history << 1) | unsigned(world)) & 0xfffu;
++        if (world) {
++            quiet = menu = 0;
+         } else {
+             if (quiet < 90) ++quiet;
+-            if (quiet >= 6) hits = 0;
++            // An actual flat top pass is stronger evidence than a blank
++            // frame, a held frame or a shader stall. Ignore short fades.
++            if (flat && !vertices && menu < 18) ++menu;
++            if (vertices) menu = 0;
+         }
+         vertices = 0;
+-        active = mode == 2 || (mode == 1 && (active ? quiet < 90 : hits >= 6));
++        flat = false;
++        active = active ? quiet < 90 && menu < 18 : std::popcount(history) >= 6;
+     }
+ };
+ } // namespace PeelGL
+diff --git a/src/video_core/pica/pica_core.cpp b/src/video_core/pica/pica_core.cpp
+index 75c8f49..38d8d10 100644
+--- a/src/video_core/pica/pica_core.cpp
++++ b/src/video_core/pica/pica_core.cpp
+@@ -1676,8 +1676,8 @@ s8 PicaCore::TopProjectionAxis() {
+ bool PicaCore::SmallTopOverlay(bool is_indexed) {
+     DrawBox box;
+     // Leave full-screen effects and backgrounds covering the panel.
+-    return SmallDrawBox(is_indexed, box) && box.right > box.left && box.top > box.bottom &&
+-           box.right - box.left < 1.5f && box.top - box.bottom < 1.8f;
++    return SmallDrawBox(is_indexed, box, true) &&
++           PeelGL::OverlayBounds(box.left, box.right, box.bottom, box.top);
+ }
+ 
+ PicaCore::WideScales PicaCore::DecideWideScales(bool is_indexed) {
+@@ -3342,11 +3342,11 @@ float PicaCore::SmallDrawViewportShare(bool is_indexed) {
+     return (box.right - box.left) * (box.top - box.bottom) / 4.f;
+ }
+ 
+-bool PicaCore::SmallDrawBox(bool is_indexed, DrawBox& box) {
++bool PicaCore::SmallDrawBox(bool is_indexed, DrawBox& box, bool overlay) {
+     const auto& pipeline = regs.internal.pipeline;
+     const u32 count = pipeline.num_vertices;
+     if (pipeline.use_gs != PipelineRegs::UseGS::No || !primitive_assembler.IsEmpty() ||
+-        count == 0 || count > 6) {
++        count == 0 || count > (overlay ? 12u : 6u)) {
+         return false;
+     }
+ 
+@@ -3386,6 +3386,8 @@ bool PicaCore::SmallDrawBox(bool is_indexed, DrawBox& box) {
+         const f32 w = shaded.pos.w.ToFloat32();
+         const f32 x = shaded.pos.x.ToFloat32() / w;
+         const f32 y = shaded.pos.y.ToFloat32() / w;
++        if (overlay && (std::abs(w - 1.f) >= 0.0001f ||
++                        std::abs(x) > 1.01f || std::abs(y) > 1.01f)) return false;
+         if (!(w > 0.f) || !std::isfinite(x) || !std::isfinite(y)) {
+             return false;
+         }
+diff --git a/src/video_core/pica/pica_core.h b/src/video_core/pica/pica_core.h
+index fa6d891..85659dc 100644
+--- a/src/video_core/pica/pica_core.h
++++ b/src/video_core/pica/pica_core.h
+@@ -327,10 +327,10 @@ public:
+         float top;
+     };
+ 
+-    /// The box around the vertices of the draw about to be carried out, for a draw of two
+-    /// triangles at the most, whose vertices are shaded here to find out. False where that
++    /// Bound a draw of up to six vertices (twelve for overlay detection)
++    /// by shading the vertices here. False where that
+     /// cannot be told; a box without area for a draw that is outside of the viewport.
+-    bool SmallDrawBox(bool is_indexed, DrawBox& box);
++    bool SmallDrawBox(bool is_indexed, DrawBox& box, bool overlay = false);
+ 
+ private:
+     void InitializeRegs();
+diff --git a/src/video_core/renderer_opengl/gl_rasterizer.cpp b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+index b6ca21c..b9f19d4 100644
+--- a/src/video_core/renderer_opengl/gl_rasterizer.cpp
++++ b/src/video_core/renderer_opengl/gl_rasterizer.cpp
+@@ -2157,9 +2157,18 @@ bool RasterizerOpenGL::Draw(bool accelerate, bool is_indexed) {
+             const bool perspective = using_depth_fb &&
+                                      (pica.TopProjectionAxis() == 1 || !regs.lighting.disable);
+             if (perspective) vert.observe(regs.pipeline.num_vertices);
++            bool overlay = false;
++            if (using_color_fb && !using_depth_fb && regs.lighting.disable) {
++                vert.flat = true;
++                if (!accelerate) {
++                    const bool small = PeelGL::FlatOverlay(vertex_batch, &vert.layer);
++                    overlay = small && !vert.layer.panel && !vert.layered;
++                } else if (vert.active && !vert.layered && regs.pipeline.num_vertices >= 3 &&
++                           regs.pipeline.num_vertices <= 12) {
++                    overlay = pica.SmallTopOverlay(is_indexed);
++                }
++            }
+             if (vert.active) {
+-                const bool overlay = accelerate && !using_depth_fb && regs.lighting.disable &&
+-                                     regs.pipeline.num_vertices <= 6 && pica.SmallTopOverlay(is_indexed);
+                 // Vertical clip coordinates are X on the rotated top LCD.
+                 // Apply before clipping, without changing W, depth or the viewport.
+                 const float offset = perspective ? 0.2f * pica.TopProjectionOrigin() : 0.f;

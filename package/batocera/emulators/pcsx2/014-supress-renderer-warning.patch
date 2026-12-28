@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 17 Jun 2025 07:40:37 +1000
+Subject: [PATCH] VMManager: hide the renderer warning
+
+Do not warn when the graphics API is not set to automatic.
+---
+ pcsx2/VMManager.cpp |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
 diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
 index 99ae109a7..31b319bf1 100644
 --- a/pcsx2/VMManager.cpp

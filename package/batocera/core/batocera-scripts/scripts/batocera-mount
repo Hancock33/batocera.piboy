@@ -1,12 +1,13 @@
 #!/bin/sh
 
-# batocera-mount [FSTYPE] [RWREQUIRED] [MOUNTDEVICE] [MOUNTPOINT]
+# batocera-mount [FSTYPE] [RWREQUIRED] [MOUNTDEVICE] [MOUNTPOINT] [NTFSOPTIONS]
+# NTFSOPTIONS: extra mount options, only used for ntfs
 
 print_usage() {
-    echo "${0} [FSTYPE] [RWREQUIRED] [MOUNTDEVICE] [MOUNTPOINT]" >&2
+    echo "${0} [FSTYPE] [RWREQUIRED] [MOUNTDEVICE] [MOUNTPOINT] [NTFSOPTIONS]" >&2
 }
 
-if test $# -ne 4
+if test $# -ne 4 -a $# -ne 5
 then
     print_usage "${0}"
     exit 1
@@ -16,11 +17,93 @@ FSTYPE="$1"
 RWREQUIRED="$2"
 MOUNTDEVICE="$3"
 MOUNTPOINT="$4"
+NTFSOPTIONS="$5"
 FSMOUNTOPT="noatime"
 TESTFILE="${MOUNTPOINT}/batocera.fsrw.test"
 
+is_writable() {
+    touch "${TESTFILE}" 2>/dev/null && rm "${TESTFILE}"
+}
+
+ntfs_kernel_mount() {
+    mount -i -t "${NTFSDRIVER}" "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "$1"
+}
+
+# windows is hibernated on this volume, nothing must be written to it
+ntfs_is_hibernated() {
+    case "$(head -c 4 "${MOUNTPOINT}/hiberfil.sys" 2>/dev/null | tr -d '\0')" in
+	hibr|HIBR) return 0 ;;
+    esac
+    return 1
+}
+
+ntfs_repair() {
+    # -C only reads the dirty state, a full check can take minutes
+    ntfsck -C "${MOUNTDEVICE}" && return 0
+
+    echo "${MOUNTDEVICE}: ntfs volume is dirty, checking it"
+    if test -w /dev/tty0
+    then
+	ntfsck -a "${MOUNTDEVICE}" > /dev/tty0 2>&1 # write it on the terminal as it can take time
+    else
+	ntfsck -a "${MOUNTDEVICE}"
+    fi
+    # 0: clean, 1: errors corrected
+    test $? -le 1 && return 0
+
+    # ntfsck can't open volumes unplugged from windows without ejecting
+    echo "${MOUNTDEVICE}: ntfsck failed, trying ntfsfix"
+    ntfsfix -d "${MOUNTDEVICE}"
+}
+
+# kernel driver first, ntfs-3g when it can't mount the volume read-write
+mount_ntfs() {
+    # with ntfs3 built in, 'ntfs' can be its read-only alias
+    NTFSDRIVER=ntfs3
+    NTFSOPT="${FSMOUNTOPT},umask=000${NTFSOPTIONS:+,${NTFSOPTIONS}}"
+    KERNELOPT="${NTFSOPT}"
+    if ! grep -qw ntfs3 /proc/filesystems && grep -qw ntfs /proc/filesystems
+    then
+	NTFSDRIVER=ntfs
+	# a damaged volume must not be written to
+	KERNELOPT="${NTFSOPT},nls=utf8,errors=remount-ro"
+    fi
+
+    # ntfsck doesn't check for hibernation, look before repairing. Without a
+    # readable volume we can't know, so don't repair
+    if ntfs_kernel_mount "ro,${KERNELOPT}" || mount.ntfs-3g "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "ro,${NTFSOPT}"
+    then
+	if ntfs_is_hibernated
+	then
+	    echo "${MOUNTDEVICE}: windows is hibernated, read-only" >&2
+	    test "${RWREQUIRED}" != 1 && return 0
+	    umount "${MOUNTPOINT}"
+	    return 1
+	fi
+	umount "${MOUNTPOINT}" || return 1
+	ntfs_repair
+    fi
+
+    if ntfs_kernel_mount "${KERNELOPT}"
+    then
+	is_writable && return 0
+	umount "${MOUNTPOINT}" || return 1
+    fi
+
+    echo "${MOUNTDEVICE}: no read-write mount with ${NTFSDRIVER}, trying ntfs-3g"
+    mount.ntfs-3g "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "${NTFSOPT}" || return 1
+    is_writable && return 0
+    test "${RWREQUIRED}" != 1 && return 0 # ok, but in read only
+    umount "${MOUNTPOINT}"
+    return 1
+}
+
 case "${FSTYPE}" in
-    vfat|ntfs|exfat)
+    ntfs)
+	mount_ntfs
+	exit $?
+    ;;
+    vfat|exfat)
 	# ok, continue
     ;;
     btrfs)
@@ -31,7 +114,7 @@ case "${FSTYPE}" in
 	exit 1
     ;;
     *)
-	# for non vfat and ntfs systems, it's easy
+	# for the other systems, it's easy
 	if mount "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "${FSMOUNTOPT}"
 	then
 	    exit 0
@@ -39,7 +122,7 @@ case "${FSTYPE}" in
 	exit 1
 esac
 
-### end of script is only for : vfat, exfat and ntfs
+### end of script is only for : vfat and exfat
 
 # change options
 case "${FSTYPE}" in
@@ -61,12 +144,6 @@ case "${FSTYPE}" in
 	    exit 1
 	fi
 	;;
-    "ntfs")
-	if ! mount.ntfs-3g "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "${FSMOUNTOPT}"
-	    then
-	    exit 1
-	fi
-	;;
     "exfat")
 	if ! mount.exfat "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "${FSMOUNTOPT}"
 	    then
@@ -76,20 +153,19 @@ case "${FSTYPE}" in
 esac
 
 # for vfat, we don't continue if an fsck is required because it takes time
-# for ntfs, it's fast when it works
 if test "${RWREQUIRED}" != 1 -a "${FSTYPE}" = "vfat"
 then
     exit 0 # success even if it's readonly
 fi
 
-# check if the fs is rw because in some case, even if asked rw, fs will be mount in ro because of ntfs errors
+# check if the fs is rw because in some cases, even if asked rw, the fs will be mounted ro because of errors
 if touch "${TESTFILE}"
 then
     rm "${TESTFILE}"
     exit 0 # that ok ;-)
 fi
 
-# try to fix. It doesn't work in 100% of the case : in the worst case, you've to plug on a windows environment and run an fsck
+# try to fix. It doesn't work in 100% of cases: in the worst case, you have to plug it into a windows environment and run an fsck
 if ! umount "${MOUNTPOINT}"
 then
     exit 1
@@ -98,13 +174,10 @@ fi
 # fix
 case "${FSTYPE}" in
     "vfat")
-	fsck.vfat -a "${MOUNTDEVICE}" > "/dev/tty0" # write it on the terminal while it can take time
-	;;
-    "ntfs")
-	ntfsfix -d "${MOUNTDEVICE}"
+	fsck.vfat -a "${MOUNTDEVICE}" > "/dev/tty0" # write it on the terminal as it can take time
 	;;
     "exfat")
-	fsck.exfat "${MOUNTDEVICE}" > "/dev/tty0" # write it on the terminal while it can take time
+	fsck.exfat "${MOUNTDEVICE}" > "/dev/tty0" # write it on the terminal as it can take time
 	;;
 esac
 
@@ -112,12 +185,6 @@ esac
 case "${FSTYPE}" in
     "vfat")
 	if ! mount "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "${FSMOUNTOPT}"
-	    then
-	    exit 1
-	fi
-	;;
-    "ntfs")
-	if ! mount.ntfs-3g "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "${FSMOUNTOPT}"
 	    then
 	    exit 1
 	fi

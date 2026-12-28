@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 24 Dec 2026 19:21:58 +0000
+Subject: [PATCH] gamecontrol: match absolute paths to the game file
+
+Do not add a second slash, which would never match.
+---
+ source/core/gamecontrol.cpp |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/source/core/gamecontrol.cpp b/source/core/gamecontrol.cpp
+--- a/source/core/gamecontrol.cpp
++++ b/source/core/gamecontrol.cpp
+@@ -769,7 +769,8 @@
+ 	if (groupno == -1 && userConfig.gamegrp.Len())
+ 	{
+ 		FString gamegrplower = userConfig.gamegrp.MakeLower();
+-		if (gamegrplower[1] != ':' || gamegrplower[2] != '/') gamegrplower.Insert(0, "/");
++		// an absolute path already starts with a slash, a second one would never match
++		if (gamegrplower[0] != '/' && (gamegrplower[1] != ':' || gamegrplower[2] != '/')) gamegrplower.Insert(0, "/");
+ 
+ 		int g = 0;
+ 		for (auto& grp : groups)

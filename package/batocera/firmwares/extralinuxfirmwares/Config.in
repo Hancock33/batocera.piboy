@@ -4,3 +4,5 @@ config BR2_PACKAGE_EXTRALINUXFIRMWARES
 
 	help
 	  Batocera extra linux firmwares
+
+	  https://github.com/batocera-linux/extralinuxfirmwares

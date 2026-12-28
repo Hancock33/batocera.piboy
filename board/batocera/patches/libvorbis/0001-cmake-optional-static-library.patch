@@ -1,3 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 22 Nov 2026 15:00:46 +0000
+Subject: [PATCH] cmake: make the static libraries optional
+
+Add a BUILD_STATIC_LIBS option so that shared builds can also install
+the static libraries.
+---
+ CMakeLists.txt     |    2 +
+ lib/CMakeLists.txt |  114 +++++++++++++++++++++++++++++++++++-----------------
+ 2 files changed, 79 insertions(+), 37 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index f377c42..3b7c64c 100644
 --- a/CMakeLists.txt

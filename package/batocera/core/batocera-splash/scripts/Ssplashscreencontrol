@@ -6,9 +6,10 @@
 splash_autoplay ()
 {
     local count=0
-    while [ $count -lt 90 ]
+    # 90 seconds at most
+    while [ $count -lt 900 ]
     do
-        sleep 1
+        sleep 0.1
         count=$((count+1))
         kill -0 $PID 2>/dev/null || break
         # mpv holds the last frame for a splash output instead of exiting
@@ -61,7 +62,7 @@ SPLASH_OUTPUT=$(/usr/bin/batocera-settings-get-master splash.screen.output)
 
 case $1 in
     start)
-        # Is service is active?
+        # Is service active?
         if [ -f "/var/run/user-splash-image.pid" ]; then
             picture=1
         elif [ -f "/var/run/user-splash.pid" ]; then

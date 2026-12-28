@@ -4,3 +4,5 @@ config BR2_PACKAGE_LIBLGPIO
 	help
 	  Control GPIO pins via the kernel's gpiochip
 	  device interface.
+
+	  https://github.com/joan2937/lg

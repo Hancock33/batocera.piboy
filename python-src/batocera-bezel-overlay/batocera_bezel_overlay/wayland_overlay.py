@@ -72,7 +72,7 @@ def _primary_monitor() -> Gdk.Monitor | None:
 
 
 class WaylandOverlay(Overlay):
-    """Specialized Overlay for Wayland environments using GtkLayerShell."""
+    """Specialised Overlay for Wayland environments using GtkLayerShell."""
 
     __gtype_name__ = 'WaylandOverlay'
 
@@ -161,7 +161,7 @@ class WaylandOverlay(Overlay):
         try:
             from batocera_bezel_overlay.layer_shell import GtkLayerShell
 
-            _log.debug('Initializing Wayland Layer Shell layers...')
+            _log.debug('Initialising Wayland Layer Shell layers...')
 
             GtkLayerShell.init_for_window(self)
             GtkLayerShell.set_layer(self, GtkLayerShell.Layer.OVERLAY)
@@ -179,6 +179,6 @@ class WaylandOverlay(Overlay):
 
         except ValueError, ImportError:
             _log.exception(
-                'Wayland GtkLayerShell initialization failed. Falling back to standard positioning.',
+                'Wayland GtkLayerShell initialisation failed. Falling back to standard positioning.',
             )
             self.resize(*dimensions)

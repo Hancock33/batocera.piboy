@@ -207,11 +207,11 @@ custom_features:
       Default Only: default
       Modern Fightstick Style: fightstick
 file_extensions:
-  - lst
+  - 7z
   - bin
   - dat
+  - lst
   - zip
-  - 7z
 systems:
   - name: atomiswave
     custom_features:
@@ -258,14 +258,14 @@ systems:
   - name: dreamcast
     file_extensions:
       - cdi
+      - chd
       - cue
       - gdi
-      - chd
       - m3u
   - name: naomi2
     file_extensions:
-      - zip
       - 7z
+      - zip
     custom_features:
       reicast_allow_service_buttons:
         prompt: SERVICE AND TEST BUTTONS
@@ -275,8 +275,8 @@ systems:
           'On': enabled
   - name: naomi2gd
     file_extensions:
-      - zip
       - 7z
+      - zip
     custom_features:
       reicast_allow_service_buttons:
         prompt: SERVICE AND TEST BUTTONS

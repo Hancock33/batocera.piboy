@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 3 Apr 2026 08:21:40 +0100
+Subject: [PATCH] arm64: allow the CPU mitigations to be turned off
+
+Disable the CPU mitigations option by default and silence the message
+printed when mitigations are not built in.
+---
+ arch/Kconfig |    2 +-
+ kernel/cpu.c |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/Kconfig b/arch/Kconfig
+index 1163736de1f9..263b548c25a7 100644
+--- a/arch/Kconfig
++++ b/arch/Kconfig
+@@ -14,7 +14,7 @@ config ARCH_CONFIGURES_CPU_MITIGATIONS
+ 
+ if !ARCH_CONFIGURES_CPU_MITIGATIONS
+ config CPU_MITIGATIONS
+-	def_bool y
++	def_bool n
+ endif
+ 
+ #
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 376d297a6292..ea739d687311 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -3338,7 +3338,7 @@ EXPORT_SYMBOL_GPL(cpu_mitigations_auto_nosmt);
+ #else
+ static int __init mitigations_parse_cmdline(char *arg)
+ {
+-	pr_crit("Kernel compiled without mitigations, ignoring 'mitigations'; system may still be vulnerable\n");
++	//pr_crit("Kernel compiled without mitigations, ignoring 'mitigations'; system may still be vulnerable\n");
+ 	return 0;
+ }
+ #endif

@@ -1,8 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 14 Nov 2026 17:01:52 +0000
+Subject: [PATCH] dyn_libs: match the installed library versions
+
+Change the version numbers used to load SoundTouch, SQLite and the other
+libraries.
+---
+ src/util/dyn_libs.cpp |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
 diff --git a/src/util/dyn_libs.cpp b/src/util/dyn_libs.cpp
-index e695a7908..71b1c4289 100644
 --- a/src/util/dyn_libs.cpp
 +++ b/src/util/dyn_libs.cpp
-@@ -273,7 +273,7 @@ bool DynShaderc::Open(Error* const error)
+@@ -52,8 +52,8 @@
+ static constexpr int LIBPNG_MAJOR_VERSION = 16;
+ static constexpr int LIBZIP_MAJOR_VERSION = 5;
+ static constexpr int LIBSDL_MAJOR_VERSION = 0;
+-static constexpr int SOUNDTOUCH_MAJOR_VERSION = 2;
+-static constexpr int SQLITE_MAJOR_VERSION = 3;
++static constexpr int SOUNDTOUCH_MAJOR_VERSION = -1;
++static constexpr int SQLITE_MAJOR_VERSION = 0;
+ static constexpr int SPIRV_CROSS_MAJOR_VERSION = SPVC_C_API_VERSION_MAJOR;
+ #endif
+ 
+@@ -209,7 +209,7 @@
+   static constexpr int major_version = -1;
+ #else
+   static constexpr const char* libname = "jpeg";
+-  static constexpr int major_version = 62;
++  static constexpr int major_version = 8;
+ #endif
+ 
+   return LoadDynLib(libname, major_version, s_locals.libjpeg_library, s_locals.libjpeg_init_flag, s_libjpeg_symbols,
+@@ -280,7 +280,7 @@
+   if (s_locals.soundtouch_library.IsOpen()) [[likely]]
+     return true;
+ 
+-  return LoadDynLib("soundtouch", SOUNDTOUCH_MAJOR_VERSION, s_locals.soundtouch_library, s_locals.soundtouch_init_flag,
++  return LoadDynLib("SoundTouchDLL", SOUNDTOUCH_MAJOR_VERSION, s_locals.soundtouch_library, s_locals.soundtouch_init_flag,
+                     s_soundtouch_symbols, error);
+ }
+ 
+@@ -295,7 +295,7 @@
    if (s_locals.shaderc_library.IsOpen()) [[likely]]
      return true;
  

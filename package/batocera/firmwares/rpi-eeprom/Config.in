@@ -4,6 +4,6 @@ config BR2_PACKAGE_RPI_EEPROM
 
 	help
 	  Installation scripts and binaries for the closed
-	  sourced Raspberry Pi 4 EEPROMs.
+	  source Raspberry Pi 4 EEPROMs.
 
 	  https://github.com/raspberrypi/rpi-eeprom.git

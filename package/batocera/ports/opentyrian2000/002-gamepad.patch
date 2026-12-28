@@ -1,0 +1,150 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sat, 26 Dec 2026 09:14:44 +0000
+Subject: [PATCH] config: use the SDL gamepad layout by default
+
+Default controls for pads SDL knows the layout of, instead of raw button
+numbers that differ between pads.
+---
+ src/joystick.c |   94 ++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 90 insertions(+), 4 deletions(-)
+
+diff --git a/src/joystick.c b/src/joystick.c
+index 25a853f..b5605fb 100644
+--- a/src/joystick.c
++++ b/src/joystick.c
+@@ -28,6 +28,7 @@
+ #include "varz.h"
+ #include "video.h"
+ 
++#include <SDL_gamecontroller.h>
+ #include <assert.h>
+ #include <ctype.h>
+ #include <string.h>
+@@ -262,7 +263,7 @@ void init_joysticks(void)
+ 	if (ignore_joystick)
+ 		return;
+ 	
+-	if (SDL_InitSubSystem(SDL_INIT_JOYSTICK))
++	if (SDL_InitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER))
+ 	{
+ 		fprintf(stderr, "warning: failed to initialize joystick system: %s\n", SDL_GetError());
+ 		ignore_joystick = true;
+@@ -313,13 +314,98 @@ void deinit_joysticks(void)
+ 	
+ 	free(joystick);
+ 	
+-	SDL_QuitSubSystem(SDL_INIT_JOYSTICK);
++	SDL_QuitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
++}
++
++// the assignment for whatever the pad uses for a standard button or axis
++static void bind_to_assignment(Joystick_assignment *assignment, SDL_GameControllerButtonBind bind, bool negative)
++{
++	memset(assignment, 0, sizeof(*assignment));
++	
++	switch (bind.bindType)
++	{
++	case SDL_CONTROLLER_BINDTYPE_BUTTON:
++		assignment->type = BUTTON;
++		assignment->num = bind.value.button;
++		break;
++	case SDL_CONTROLLER_BINDTYPE_AXIS:
++		assignment->type = AXIS;
++		assignment->num = bind.value.axis;
++		assignment->negative_axis = negative;
++		break;
++	case SDL_CONTROLLER_BINDTYPE_HAT:
++		assignment->type = HAT;
++		assignment->num = bind.value.hat.hat;
++		assignment->x_axis = (bind.value.hat.hat_mask & (SDL_HAT_LEFT | SDL_HAT_RIGHT)) != 0;
++		assignment->negative_axis = (bind.value.hat.hat_mask & (SDL_HAT_LEFT | SDL_HAT_UP)) != 0;
++		break;
++	default:
++		assignment->type = NONE;
++		break;
++	}
++}
++
++// defaults for pads SDL knows the layout of, named as on an Xbox pad
++static bool reset_gamepad_assignments(int j)
++{
++	static const SDL_GameControllerButton buttons[][2] =
++	{
++		{ SDL_CONTROLLER_BUTTON_DPAD_UP,    SDL_CONTROLLER_BUTTON_INVALID },
++		{ SDL_CONTROLLER_BUTTON_DPAD_RIGHT, SDL_CONTROLLER_BUTTON_INVALID },
++		{ SDL_CONTROLLER_BUTTON_DPAD_DOWN,  SDL_CONTROLLER_BUTTON_INVALID },
++		{ SDL_CONTROLLER_BUTTON_DPAD_LEFT,  SDL_CONTROLLER_BUTTON_INVALID },
++		{ SDL_CONTROLLER_BUTTON_A,          SDL_CONTROLLER_BUTTON_RIGHTSHOULDER },  // fire
++		{ SDL_CONTROLLER_BUTTON_B,          SDL_CONTROLLER_BUTTON_LEFTSHOULDER },   // change fire
++		{ SDL_CONTROLLER_BUTTON_X,          SDL_CONTROLLER_BUTTON_INVALID },        // left sidekick
++		{ SDL_CONTROLLER_BUTTON_Y,          SDL_CONTROLLER_BUTTON_INVALID },        // right sidekick
++		{ SDL_CONTROLLER_BUTTON_START,      SDL_CONTROLLER_BUTTON_INVALID },        // menu
++		{ SDL_CONTROLLER_BUTTON_BACK,       SDL_CONTROLLER_BUTTON_INVALID },        // pause
++	};
++	
++	SDL_GameController *pad = SDL_IsGameController(j) ? SDL_GameControllerOpen(j) : NULL;
++	if (pad == NULL)
++		return false;
++	
++	for (uint a = 0; a < COUNTOF(joystick[j].assignment); a++)
++	{
++		for (uint i = 0; i < COUNTOF(joystick[j].assignment[a]); i++)
++			bind_to_assignment(&joystick[j].assignment[a][i], SDL_GameControllerGetBindForButton(pad, buttons[a][i]), false);
++	}
++	
++	for (uint a = 0; a < 4; a++)
++	{
++		const bool x_axis = (a == 1 || a == 3);
++		bind_to_assignment(&joystick[j].assignment[a][1],
++		                   SDL_GameControllerGetBindForAxis(pad, x_axis ? SDL_CONTROLLER_AXIS_LEFTX : SDL_CONTROLLER_AXIS_LEFTY),
++		                   a == 0 || a == 3);
++	}
++	
++	// the triggers fire the sidekicks too
++	bind_to_assignment(&joystick[j].assignment[6][1], SDL_GameControllerGetBindForAxis(pad, SDL_CONTROLLER_AXIS_TRIGGERLEFT), false);
++	bind_to_assignment(&joystick[j].assignment[7][1], SDL_GameControllerGetBindForAxis(pad, SDL_CONTROLLER_AXIS_TRIGGERRIGHT), false);
++	
++	SDL_GameControllerClose(pad);
++	
++	joystick[j].analog = false;
++	joystick[j].sensitivity = 5;
++	joystick[j].threshold = 5;
++	
++	return true;
++}
++
++// pads with a known layout are saved apart from the raw button numbers used before
++static const char *joystick_section_type(int j)
++{
++	return SDL_IsGameController(j) ? "gamepad" : "joystick";
+ }
+ 
+ void reset_joystick_assignments(int j)
+ {
+ 	assert(j < joysticks);
+ 	
++	if (reset_gamepad_assignments(j))
++		return;
++	
+ 	// defaults: first 2 axes, first hat, first 6 buttons
+ 	for (uint a = 0; a < COUNTOF(joystick[j].assignment); a++)
+ 	{
+@@ -375,7 +461,7 @@ static const char* const assignment_names[] =
+ 
+ bool load_joystick_assignments(Config *config, int j)
+ {
+-	ConfigSection *section = config_find_section(config, "joystick", SDL_JoystickName(joystick[j].handle));
++	ConfigSection *section = config_find_section(config, joystick_section_type(j), SDL_JoystickName(joystick[j].handle));
+ 	if (section == NULL)
+ 		return false;
+ 	
+@@ -409,7 +495,7 @@ bool load_joystick_assignments(Config *config, int j)
+ 
+ bool save_joystick_assignments(Config *config, int j)
+ {
+-	ConfigSection *section = config_find_or_add_section(config, "joystick", SDL_JoystickName(joystick[j].handle));
++	ConfigSection *section = config_find_or_add_section(config, joystick_section_type(j), SDL_JoystickName(joystick[j].handle));
+ 	if (section == NULL)
+ 		exit(EXIT_FAILURE);  // out of memory
+ 	

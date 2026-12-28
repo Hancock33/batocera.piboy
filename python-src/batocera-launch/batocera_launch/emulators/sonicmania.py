@@ -139,9 +139,9 @@ class SonicMania(Emulator):
                 'tripleBuffering': self.config.get_str('smania_buffering', 'n'),
                 'shaderSupport': 'y',
                 'screenShader': self.config.get_str('smania_shader', '0'),
-                # The width follows the display between pixWidth and maxPixWidth (0 = no limit)
+                # SDL2 squeezes a game screen wider than pixWidth back into it, so cap the width there
                 'pixWidth': '320' if self.is_4_3 else '424',
-                'maxPixWidth': '320' if self.is_4_3 else '0',
+                'maxPixWidth': '320' if self.is_4_3 else '424',
             },
         }
 
@@ -174,7 +174,9 @@ class SonicMania(Emulator):
             with settings_file.open('w') as configfile:
                 config.write(configfile)
 
-        return Command(
-            [destination_file],
-            env={'SDL_JOYSTICK_HIDAPI': '0'},
-        )
+        env: dict[str, str | Path] = {'SDL_JOYSTICK_HIDAPI': '0'}
+        if vsync := self.config.get_str('smania_vsync'):
+            # SDL_RENDER_VSYNC, set for every emulator, overrides the vsync setting of the game
+            env['SDL_RENDER_VSYNC'] = '1' if vsync == 'y' else '0'
+
+        return Command([destination_file], env=env)

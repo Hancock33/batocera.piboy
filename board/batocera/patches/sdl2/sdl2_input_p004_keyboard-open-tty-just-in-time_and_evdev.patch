@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Wed, 17 May 2017 00:19:48 +0200
+Subject: [PATCH] evdev: retry the keyboard initialisation
+
+Try again later if it failed at start-up, for example because the tty
+was not open yet.
+---
+ src/core/linux/SDL_evdev.c |    5 +++++
+ 1 file changed, 5 insertions(+)
+
 diff --git a/src/core/linux/SDL_evdev.c b/src/core/linux/SDL_evdev.c
 index 414c7665e..79570001b 100644
 --- a/src/core/linux/SDL_evdev.c

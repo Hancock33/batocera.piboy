@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 3 Jan 2021 08:18:59 +0000
+Subject: [PATCH] main-win: remove the desktop and computer entries from the Go menu
+
+These locations are of no use on Batocera.
+---
+ src/main-win-ui.c |    4 ----
+ 1 file changed, 4 deletions(-)
+
 diff --git a/src/main-win-ui.c b/src/main-win-ui.c
 index 47f17f6..24226cd 100644
 --- a/src/main-win-ui.c

@@ -1,7 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Juliano Dorigão <jdorigao@gmail.com>
+Date: Sat, 13 Nov 2021 09:57:37 -0400
+Subject: [PATCH] Makefile: add the Raspberry Pi targets
+
+Set the compiler options for each Raspberry Pi model.
+---
+ Makefile.libretro |   27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
 diff --git a/Makefile.libretro b/Makefile.libretro
 --- a/Makefile.libretro
 +++ b/Makefile.libretro
-@@ -242,6 +242,33 @@ else ifneq (,$(findstring rpi4,$(platform)))
+@@ -257,6 +257,33 @@ else ifneq (,$(findstring rpi4,$(platform)))
  	CFLAGS += -mcpu=cortex-a72 -mtune=cortex-a72 -funsafe-math-optimizations
  	CFLAGS += -fomit-frame-pointer -fstrict-aliasing -ffast-math
  

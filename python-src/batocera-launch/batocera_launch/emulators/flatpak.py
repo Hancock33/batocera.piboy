@@ -43,7 +43,7 @@ class Flatpak(Emulator):
     async def configure(self) -> Command:
         rom_id = self.rom.read_text().strip()
 
-        # bad hack in a first time to get audio for user batocera
+        # bad hack for now to get audio for user batocera
         await run('chown', '-R', 'root:audio', '/var/run/pulse', check=False)
         await run('chmod', '-R', 'g+rwX', '/var/run/pulse', check=False)
 

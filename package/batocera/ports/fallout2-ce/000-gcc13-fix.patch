@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 13 Oct 2026 12:43:54 +0100
+Subject: [PATCH] game: fix the build with GCC 13
+
+Include <climits>.
+---
+ src/game.h |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/src/game.h b/src/game.h
 index ccff80ae..38431221 100644
 --- a/src/game.h
@@ -10,15 +20,3 @@ index ccff80ae..38431221 100644
  #include "enums.h"
  #include "message.h"
  #include "touch.h"
-diff --git a/src/platform/git_version.h.in b/src/platform/git_version.h.in
-index 99f8728f..583d3c49 100644
---- a/src/platform/git_version.h.in
-+++ b/src/platform/git_version.h.in
-@@ -4,6 +4,6 @@
- #define _BUILD_BRANCH "@BRANCH@"
- #define _BUILD_HASH   "@HASH@"
- #define _BUILD_VER    "@LATEST_TAG@"
--#define _BUILD_DATE   @DATE@
-+#define _BUILD_DATE   "@DATE@"
- 
- #define CI_BUILD @CI_BUILD@

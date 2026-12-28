@@ -28,9 +28,9 @@ custom_features:
       green/magenta: green & magenta
       yellow/blue: yellow & blue
 file_extensions:
+  - 7z
   - vb
   - vboy
   - zip
-  - 7z
 systems:
   - virtualboy

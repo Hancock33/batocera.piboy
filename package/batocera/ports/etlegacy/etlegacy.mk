@@ -3,15 +3,15 @@
 # etlegacy
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-ETLEGACY_VERSION = 3d04da06a2dafe9865073f6302afb6180f6d2e60
+# Version: Commits on Dec 21, 2026
+ETLEGACY_VERSION = 5ad5dd2a65af708fbbdbfac0bdd3714f8908ca9b
 ETLEGACY_SITE = https://github.com/etlegacy/etlegacy.git
 ETLEGACY_SITE_METHOD = git
 ETLEGACY_GIT_SUBMODULES = YES
 ETLEGACY_LICENSE = GPL-3.0
 ETLEGACY_LICENSE_FILES = COPYING.txt
-ETLEGACY_DEPENDENCIES += freetype libcurl libglew libglu libpng libtheora
-ETLEGACY_DEPENDENCIES += libvorbis lua openal openssl sdl2 sqlite
+ETLEGACY_DEPENDENCIES += freetype jpeg libcurl libgl libglew libglu libogg libpng
+ETLEGACY_DEPENDENCIES += libtheora libvorbis openal openssl sdl2 sqlite xlib_libX11 zlib
 ETLEGACY_EMULATOR_INFO = etlegacy.emulator.yml
 
 ETLEGACY_SUPPORTS_IN_SOURCE_BUILD = NO
@@ -45,11 +45,6 @@ ETLEGACY_CONF_OPTS += -DFEATURE_SSL=ON
 ETLEGACY_CONF_OPTS += -DFEATURE_THEORA=ON
 # install extras?
 ETLEGACY_CONF_OPTS += -DINSTALL_EXTRA=OFF
-
-# RPi4/5 needs XWayland support so OpenGL runs under the required X11
-ifeq ($(BR2_PACKAGE_BATOCERA_BCM27XX),y)
-ETLEGACY_CONF_OPTS += -DARM=ON
-endif
 
 define ETLEGACY_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 -t $(TARGET_DIR)/usr/share/etlegacy $(@D)/buildroot-build/legacy/legacy_*-dirty.pk3

@@ -7,8 +7,9 @@ from batocera_launch import Command, Emulator, HotkeysContext
 
 from .eduke32 import check_launch_file, resolve_launch_args
 
-# Options whose value is a file or folder.
-_PATH_OPTIONS: Final = frozenset({'-gamegrp', '-g', '-x', '-h', '-j', '-rts'})
+# Options whose value must be a full path. The others are only looked up in the search paths, i.e. below the
+# launch file's folder.
+_PATH_OPTIONS: Final = frozenset({'-g', '-j'})
 
 
 @cached_dataclass

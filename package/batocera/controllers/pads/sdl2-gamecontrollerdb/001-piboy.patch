@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 18 Apr 2023 20:42:21 +0100
+Subject: [PATCH] gamecontrollerdb: add the PiBoy DMG
+
+Add the mapping of the built-in controls.
+---
+ gamecontrollerdb.txt |    1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/gamecontrollerdb.txt b/gamecontrollerdb.txt
 index 3ea1d7f..ca33ec9 100644
 --- a/gamecontrollerdb.txt

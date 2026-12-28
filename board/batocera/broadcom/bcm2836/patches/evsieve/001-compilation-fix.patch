@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Fri, 6 Feb 2026 20:27:15 +0000
+Subject: [PATCH] bindings: drop the 64-bit timeval layout checks
+
+The generated size and offset assertions assume a 64-bit timeval and
+fail to compile on 32-bit ARM.
+---
+ src/bindings/libevdev.rs |   29 -----------------------------
+ 1 file changed, 29 deletions(-)
+
 diff --git a/src/bindings/libevdev.rs b/src/bindings/libevdev.rs
 index 6d1c3d6..928ca7d 100644
 --- a/src/bindings/libevdev.rs

@@ -2,7 +2,6 @@ features:
   - netplay
   - cheevos
 shared_features:
-  - rewind
   - autosave
   - use_guns
 custom_features:
@@ -54,8 +53,8 @@ custom_features:
       Shared: shared
       Per Game: per game
 file_extensions:
-  - iso
   - chd
   - cue
+  - iso
 systems:
   - 3do

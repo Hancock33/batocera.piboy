@@ -24,7 +24,7 @@ Signed-off-by: Joan Bruguera <joanbrugueram@gmail.com>
  5 files changed, 42 insertions(+), 51 deletions(-)
 
 diff --git a/src/wl/sys/wl_cfg80211_hybrid.c b/src/wl/sys/wl_cfg80211_hybrid.c
-index 7b606e0..1e0adb7 100644
+index da9af29..bdc4e5d 100644
 --- a/src/wl/sys/wl_cfg80211_hybrid.c
 +++ b/src/wl/sys/wl_cfg80211_hybrid.c
 @@ -38,6 +38,7 @@
@@ -33,9 +33,9 @@ index 7b606e0..1e0adb7 100644
  #include <wl_cfg80211_hybrid.h>
 +#include <wl_linux.h>
  
- #define EVENT_TYPE(e) dtoh32((e)->event_type)
- #define EVENT_FLAGS(e) dtoh16((e)->flags)
-@@ -435,30 +436,7 @@ static void key_endian_to_host(struct wl_wsec_key *key)
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0)
+ #include <linux/sched/signal.h>
+@@ -443,30 +444,7 @@ static void key_endian_to_host(struct wl_wsec_key *key)
  static s32
  wl_dev_ioctl(struct net_device *dev, u32 cmd, void *arg, u32 len)
  {
@@ -111,10 +111,10 @@ index c4c610b..e346b15 100644
  
  static int
 diff --git a/src/wl/sys/wl_linux.c b/src/wl/sys/wl_linux.c
-index 947cef3..f04c148 100644
+index db7e432..e491df7 100644
 --- a/src/wl/sys/wl_linux.c
 +++ b/src/wl/sys/wl_linux.c
-@@ -1643,10 +1643,7 @@ wl_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
+@@ -1647,10 +1647,7 @@ wl_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
  		goto done2;
  	}
  
@@ -126,7 +126,7 @@ index 947cef3..f04c148 100644
  		if (!(buf = (void *) MALLOC(wl->osh, MAX(ioc.len, WLC_IOCTL_MAXLEN)))) {
  			bcmerror = BCME_NORESOURCE;
  			goto done2;
-@@ -1667,7 +1664,7 @@ wl_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
+@@ -1671,7 +1668,7 @@ wl_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
  	WL_UNLOCK(wl);
  
  done1:
@@ -135,7 +135,7 @@ index 947cef3..f04c148 100644
  		if (copy_to_user(ioc.buf, buf, ioc.len))
  			bcmerror = BCME_BADADDR;
  		MFREE(wl->osh, buf, MAX(ioc.len, WLC_IOCTL_MAXLEN));
-@@ -1680,6 +1677,39 @@ done2:
+@@ -1684,6 +1681,39 @@ done2:
  	return (OSL_ERROR(bcmerror));
  }
  
@@ -207,5 +207,3 @@ index 53a98b8..2b5a029 100644
  #include "proto/802.11.h"
  #include "proto/bcmevent.h"
  
---
-2.28.0

@@ -1,4 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 20 Dec 2022 20:44:18 +0000
+Subject: [PATCH] Makefile: fix the build
+
+Hide a compiler warning in jfaudiolib and do not use the target flags
+for the host tools of jfbuild.
+
 Submodule jfaudiolib contains modified content
+---
+ jfaudiolib/Makefile |    2 +-
+ jfbuild/Makefile    |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/jfaudiolib/Makefile b/jfaudiolib/Makefile
 index 94f9b31..53e0ed5 100644
 --- a/jfaudiolib/Makefile

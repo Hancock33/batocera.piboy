@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 20 Oct 2026 20:06:34 +1000
+Subject: [PATCH] libretro: only update the AV information after loading
+
+A call before then makes the frontend create its video driver too early.
+---
+ src/platform/libretro/libretro.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
 diff --git a/src/platform/libretro/libretro.c b/src/platform/libretro/libretro.c
 --- a/src/platform/libretro/libretro.c
 +++ b/src/platform/libretro/libretro.c

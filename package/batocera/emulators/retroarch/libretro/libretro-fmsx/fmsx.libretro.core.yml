@@ -143,13 +143,13 @@ custom_features:
       'Off (Default)': 'No'
       'On': 'Yes'
 file_extensions:
-  - dsk
-  - fdi
-  - rom
-  - zip
   - 7z
   - cas
+  - dsk
+  - fdi
   - m3u
+  - rom
+  - zip
 systems:
   - name: msx1
     file_extensions:
@@ -159,7 +159,6 @@ systems:
     file_extensions:
       add:
         - mx2
-        - ogv
   - name: msx2+
     file_extensions:
       add:

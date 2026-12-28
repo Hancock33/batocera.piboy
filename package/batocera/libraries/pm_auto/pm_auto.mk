@@ -3,15 +3,14 @@
 # pm_auto
 #
 ################################################################################
-# Version: Commits on Jul 03, 2025
-PM_AUTO_VERSION = dc0c9e368b07f1a83ef41c32a625a0efbccd591a
-PM_AUTO_BRANCH = 1.2.x
+# Version: Commits on Jun 23, 2026
+PM_AUTO_VERSION = v2.0.5
 PM_AUTO_SITE = $(call github,sunfounder,pm_auto,$(PM_AUTO_VERSION))
 PM_AUTO_LICENSE = GPL-2.0
 PM_AUTO_LICENSE_FILES = LICENSE
-PM_AUTO_DEPENDENCIES += python-adafruit-circuitpython-neopixel-spi
-PM_AUTO_DEPENDENCIES += python-adafruit-circuitpython-requests python-gpiod python-gpiozero python-lgpio
-PM_AUTO_DEPENDENCIES += python-pillow python-psutil python-smbus3
+PM_AUTO_DEPENDENCIES += python-adafruit-circuitpython-neopixel-spi python-evdev python-gpiod
+PM_AUTO_DEPENDENCIES += python-gpiozero python-lgpio python-numpy python-pillow python-psutil
+PM_AUTO_DEPENDENCIES += python-smbus2 sf_rpi_status
 
 PM_AUTO_SETUP_TYPE = setuptools
 

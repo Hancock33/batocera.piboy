@@ -144,12 +144,12 @@ custom_features:
       Disabled: false
       Enabled: true
 file_extensions:
-  - wua
-  - wup
-  - wud
-  - wux
   - rpx
   - squashfs
+  - wua
+  - wud
   - wuhb
+  - wup
+  - wux
 systems:
   - wiiu

@@ -9,7 +9,7 @@ SCUMMVM_SITE = $(call github,scummvm,scummvm,$(SCUMMVM_VERSION))
 SCUMMVM_LICENSE = GPL-2.0+
 SCUMMVM_LICENSE_FILES = COPYING
 SCUMMVM_DEPENDENCIES += faad2 flac fluidsynth freetype jpeg libmad
-SCUMMVM_DEPENDENCIES += libmpeg2 libogg libpng libtheora sdl3 zlib
+SCUMMVM_DEPENDENCIES += libmpeg2 libogg libopenmpt libpng libtheora sdl3 zlib
 SCUMMVM_EMULATOR_INFO = scummvm.emulator.yml
 
 # Not an autoconf script: it only knows its own options, so the generic
@@ -34,6 +34,7 @@ SCUMMVM_CONF_OPTS += --enable-mad
 SCUMMVM_CONF_OPTS += --enable-mpeg2
 SCUMMVM_CONF_OPTS += --enable-mt32emu
 SCUMMVM_CONF_OPTS += --enable-ogg
+SCUMMVM_CONF_OPTS += --enable-openmpt
 SCUMMVM_CONF_OPTS += --enable-png
 SCUMMVM_CONF_OPTS += --enable-theoradec
 SCUMMVM_CONF_OPTS += --enable-zlib
@@ -45,6 +46,7 @@ SCUMMVM_CONF_OPTS += --disable-eventrecorder
 SCUMMVM_CONF_OPTS += --disable-gtk
 SCUMMVM_CONF_OPTS += --disable-libunity
 SCUMMVM_CONF_OPTS += --disable-readline
+SCUMMVM_CONF_OPTS += --disable-sdlnet
 SCUMMVM_CONF_OPTS += --disable-seq-midi
 SCUMMVM_CONF_OPTS += --disable-sndio
 SCUMMVM_CONF_OPTS += --disable-taskbar
@@ -55,10 +57,12 @@ SCUMMVM_CONF_OPTS += --disable-updates
 # Tremor (integer Vorbis decoder) on targets without a fast FPU
 ifeq ($(BR2_arm)$(BR2_mipsel),y)
 SCUMMVM_DEPENDENCIES += tremor
-SCUMMVM_CONF_OPTS += --enable-tremor --disable-vorbis
+SCUMMVM_CONF_OPTS += --disable-vorbis
+SCUMMVM_CONF_OPTS += --enable-tremor
 else
 SCUMMVM_DEPENDENCIES += libvorbis
-SCUMMVM_CONF_OPTS += --enable-vorbis --disable-tremor
+SCUMMVM_CONF_OPTS += --disable-tremor
+SCUMMVM_CONF_OPTS += --enable-vorbis
 endif
 
 # Optional libraries: pin them so the result doesn't depend on build order
@@ -79,14 +83,15 @@ ifeq ($(BR2_PACKAGE_LIBCURL),y)
 SCUMMVM_DEPENDENCIES += libcurl
 SCUMMVM_CONF_OPTS += --enable-libcurl
 else
-SCUMMVM_CONF_OPTS += --disable-libcurl --disable-cloud
+SCUMMVM_CONF_OPTS += --disable-cloud
+SCUMMVM_CONF_OPTS += --disable-libcurl
 endif
 
-ifeq ($(BR2_PACKAGE_LIBOPENMPT),y)
-SCUMMVM_DEPENDENCIES += libopenmpt
-SCUMMVM_CONF_OPTS += --enable-openmpt
+ifeq ($(BR2_PACKAGE_LIBFRIBIDI),y)
+SCUMMVM_DEPENDENCIES += libfribidi
+SCUMMVM_CONF_OPTS += --enable-fribidi
 else
-SCUMMVM_CONF_OPTS += --disable-openmpt
+SCUMMVM_CONF_OPTS += --disable-fribidi
 endif
 
 ifeq ($(BR2_PACKAGE_LIBVPX),y)
@@ -96,15 +101,7 @@ else
 SCUMMVM_CONF_OPTS += --disable-vpx
 endif
 
-ifeq ($(BR2_PACKAGE_SDL3_NET),y)
-SCUMMVM_DEPENDENCIES += sdl3_net
-SCUMMVM_CONF_OPTS += --enable-sdlnet
-else
-SCUMMVM_CONF_OPTS += --disable-sdlnet
-endif
-
-SCUMMVM_CONF_ENV += \
-	PKG_CONFIG_LIBDIR="$(STAGING_DIR)/usr/lib/pkgconfig:$(STAGING_DIR)/usr/share/pkgconfig"
+SCUMMVM_CONF_ENV += PKG_CONFIG_LIBDIR="$(STAGING_DIR)/usr/lib/pkgconfig:$(STAGING_DIR)/usr/share/pkgconfig"
 
 define SCUMMVM_CONFIGURE_CMDS
 	cd $(@D) && \

@@ -1,9 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 7 Aug 2024 18:53:56 +1000
 Subject: [PATCH] Center achievement notifications
 
 Draw achievement, challenge and leaderboard notifications centred at the
 bottom of the screen instead of in the bottom-left corner.
 ---
- core/ui/gui_achievements.cpp | 24 ++++++++++++++++++------
+ core/ui/gui_achievements.cpp |   24 ++++++++++++++++++------
  1 file changed, 18 insertions(+), 6 deletions(-)
 
 diff --git a/core/ui/gui_achievements.cpp b/core/ui/gui_achievements.cpp
@@ -37,7 +40,7 @@ index cf55fa7..830cf35 100644
 +			totalSize.y += psize.y + padding.y;
 +		}
 +
-+		// Center horizontally, align to bottom
++		// Centre horizontally, align to bottom
 +		ImVec2 pos((ImGui::GetIO().DisplaySize.x - totalSize.x) / 2.f, ImGui::GetIO().DisplaySize.y - totalSize.y);
 +
  		for (auto it = leaderboards.rbegin(); it != leaderboards.rend(); ++it)

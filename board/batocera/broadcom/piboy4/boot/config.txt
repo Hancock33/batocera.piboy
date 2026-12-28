@@ -6,7 +6,7 @@ cec_osd_name=batocera             # sets the initial CEC name of the device
 start_file=start4.elf
 fixup_file=fixup4.dat
 
-[rpi4]
+[pi4]
 dtoverlay=vc4-fkms-v3d-pi4
 disable_overscan=1
 max_framebuffers=2
@@ -16,7 +16,7 @@ extra_transpose_buffer=2          # allocates an extra transpose buffer - can he
 avoid_warnings=2                  # removes the warning overlay and allows turbo when low-voltage is present.
 boot_delay=0                      # no wait before loading the kernel
 initial_turbo=60                  # turbo clocks from boot for the first 60 seconds
-force_eeprom_read=0               # dont probe for an I2C HAT EEPROM
+force_eeprom_read=0               # don't probe for an I2C HAT EEPROM
 disable_splash=1                  # rainbow splash screen will not be shown on boot
 
 #Enable DPI gpio

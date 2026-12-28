@@ -9,7 +9,7 @@ printf "Starting securepasswd: "
 
 # /etc/shadow is dynamically generated from the password found in /boot/batocera-boot.conf
 # the password is visible only in the es interface
-# or to people having already a ssh password via the command : batocera-config setRootPassword xyz
+# or to people already having an ssh password via the command: batocera-config setRootPassword xyz
 MASTERPASSWD=$(batocera-config getRootPassword)
 if test -z "${MASTERPASSWD}"
 then
@@ -26,13 +26,17 @@ if [ "$enabled" != "1" ];then
 fi
 
 # write the /etc/shadow file
-SHADOWPASSWD=$(openssl passwd -1 "${MASTERPASSWD}")
-echo "root:${SHADOWPASSWD}:::::::" > /run/batocera.shadow
-echo "batocera::::::::" >> /run/batocera.shadow # required for su for flatpak/batocera user
+# the password goes through stdin, so that it can start with a dash and is not visible in ps
+SHADOWPASSWD=$(printf '%s\n' "${MASTERPASSWD}" | openssl passwd -6 -stdin)
+(
+    umask 077 # only root can read the hash
+    echo "root:${SHADOWPASSWD}:::::::" > /run/batocera.shadow
+    echo "batocera::::::::" >> /run/batocera.shadow # required for su for flatpak/batocera user
+)
 
 # secure samba
 mkdir -p /var/lib/samba/private /var/lock/samba
-printf "$MASTERPASSWD\n$MASTERPASSWD\n" | smbpasswd -a -s root > /dev/null
+printf '%s\n%s\n' "${MASTERPASSWD}" "${MASTERPASSWD}" | smbpasswd -a -s root > /dev/null
 if [ "$enabled" != "1" ]; then
     printf "\n\n" | smbpasswd -a -s nobody > /dev/null
 fi

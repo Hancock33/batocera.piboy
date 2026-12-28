@@ -10,7 +10,7 @@ CGENIUS_SITE_METHOD = git
 CGENIUS_GIT_SUBMODULES = YES
 CGENIUS_LICENSE = GPL-3.0+
 CGENIUS_LICENSE_FILES = LICENSE
-CGENIUS_DEPENDENCIES += boost libcurl python-configobj sdl3 sdl3_image sdl3_mixer sdl3_ttf
+CGENIUS_DEPENDENCIES += libcurl python-configobj sdl2 sdl2_image sdl2_mixer sdl2_ttf zlib
 CGENIUS_DEPENDENCIES += host-xxd
 CGENIUS_EMULATOR_INFO = cgenius.emulator.yml
 
@@ -24,13 +24,15 @@ CGENIUS_CONF_OPTS += -DUSE_SDL3=OFF
 
 ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
 CGENIUS_CONF_OPTS += -DUSE_OPENGL=ON
+CGENIUS_DEPENDENCIES += libgl
 else
 CGENIUS_CONF_OPTS += -DUSE_OPENGL=OFF
 endif
 
 define CGENIUS_INSTALL_TARGET_ASSETS
-	rm -rf $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/cgenius
-	mv $(TARGET_DIR)/userdata/roms/ports/cgenius/commandergenius $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/cgenius
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/cgenius
+	cp -r $(TARGET_DIR)/userdata/roms/ports/cgenius/commandergenius/. $(TARGET_DIR)/usr/share/batocera/datainit/roms/ports/cgenius
+	rm -rf $(TARGET_DIR)/userdata/roms/ports/cgenius/commandergenius
 endef
 
 CGENIUS_POST_INSTALL_TARGET_HOOKS += CGENIUS_INSTALL_TARGET_ASSETS

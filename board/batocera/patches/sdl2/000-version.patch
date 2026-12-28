@@ -1,3 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 2 Oct 2026 21:14:20 +0100
+Subject: [PATCH] Set the version to 2.32.10
+
+The source tree reports a 2.33.0 development version, so report the
+release version instead.
+---
+ CMakeLists.txt                                     |    4 ++--
+ Makefile.os2                                       |    4 ++--
+ Makefile.w32                                       |    4 ++--
+ Xcode/SDL/Info-Framework.plist                     |    4 ++--
+ Xcode/SDL/SDL.xcodeproj/project.pbxproj            |   20 ++++++++++----------
+ Xcode/SDL/pkg-support/SDL.info                     |    2 +-
+ .../src/main/java/org/libsdl/app/SDLActivity.java  |    4 ++--
+ configure                                          |    4 ++--
+ configure.ac                                       |    4 ++--
+ include/SDL_version.h                              |    4 ++--
+ src/main/windows/version.rc                        |    8 ++++----
+ 11 files changed, 31 insertions(+), 31 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 3b77a65b2..359de58db 100644
 --- a/CMakeLists.txt

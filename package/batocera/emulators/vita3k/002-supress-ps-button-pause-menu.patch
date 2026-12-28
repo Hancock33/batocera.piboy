@@ -1,8 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Thu, 11 Jun 2026 19:45:41 +1000
+Subject: [PATCH] main_window: do not pause with the PS button
+
+Batocera uses this button for its hotkeys.
+---
+ vita3k/gui-qt/src/main_window.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/vita3k/gui-qt/src/main_window.cpp b/vita3k/gui-qt/src/main_window.cpp
-index 32c02693d..3e2167217 100644
+index 7ff515b..e392980 100644
 --- a/vita3k/gui-qt/src/main_window.cpp
 +++ b/vita3k/gui-qt/src/main_window.cpp
-@@ -1433,7 +1433,7 @@ void MainWindow::on_stop_triggered() {
+@@ -1439,7 +1439,7 @@ void MainWindow::on_stop_triggered() {
  }
  
  void MainWindow::on_ps_button() {
@@ -10,4 +20,4 @@ index 32c02693d..3e2167217 100644
 +    //on_pause_triggered();
  }
  
- void MainWindow::refresh_emulation_actions() {
+ void MainWindow::sync_focus_pause_state(Qt::ApplicationState state) {

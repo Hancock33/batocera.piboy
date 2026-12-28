@@ -23,13 +23,13 @@ then
 fi
 ################################
 
-#### common parent dir to al images #
+#### common parent dir of all images #
 if echo "${BATOCERA_IMAGES_TARGETS}" | grep -qE '^[^ ]*$'
 then
     # single board directory
     IMGMODE=single
 else
-    # when there are several one, the first one is the common directory where to find the create-boot-script.sh directory
+    # when there are several, the first one is the common directory where to find the create-boot-script.sh directory
     IMGMODE=multi
 fi
 
@@ -51,7 +51,7 @@ do
 
     #### prepare the boot dir ######
     BOOTNAMEDDIR="${BATOCERA_BINARIES_DIR}/boot_${BATOCERA_SUBTARGET}"
-    rm -rf "${BOOTNAMEDDIR}" || exit 1 # remove in case or rerun
+    rm -rf "${BOOTNAMEDDIR}" || exit 1 # remove in case of rerun
     BATOCERA_POST_IMAGE_SCRIPT="${BR2_EXTERNAL_BATOCERA_PATH}/board/batocera/${BATOCERA_PATHSUBTARGET}/create-boot-script.sh"
     bash "${BATOCERA_POST_IMAGE_SCRIPT}" "${HOST_DIR}" "${BR2_EXTERNAL_BATOCERA_PATH}/board/batocera/${BATOCERA_PATHSUBTARGET}" "${BUILD_DIR}" "${BINARIES_DIR}" "${TARGET_DIR}" "${BATOCERA_BINARIES_DIR}" || exit 1
     # add some common files

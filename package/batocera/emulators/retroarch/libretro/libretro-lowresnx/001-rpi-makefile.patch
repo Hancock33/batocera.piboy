@@ -1,3 +1,13 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dmanlfc@gmail.com <dmanlfc@gmail.com>
+Date: Tue, 5 Dec 2023 16:17:57 +1000
+Subject: [PATCH] Makefile: add the Raspberry Pi targets
+
+Set the build and compiler options for the Raspberry Pi 3 and later.
+---
+ platform/LibRetro/Makefile |   40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
 diff --git a/platform/LibRetro/Makefile b/platform/LibRetro/Makefile
 --- a/platform/LibRetro/Makefile
 +++ b/platform/LibRetro/Makefile

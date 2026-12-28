@@ -20,13 +20,109 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+import shutil
+from pathlib import Path
+from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.paths import ROMS
 from batocera_launch import Command, Emulator, HotkeysContext
 
-if TYPE_CHECKING:
-    from pathlib import Path
+# Game modules, which the game only looks for in its data and home folders
+_MODULES_SRC: Final = Path('/usr/bin/rtcw/main')
+# main in the DEFAULT_BASEDIR of iortcw.mk
+_MODULES_DST: Final = ROMS / 'ports' / 'rtcw' / 'main'
+
+# Controls and the settings that differ from the game's own defaults
+_DEFAULT_CONFIG: Final[str] = r"""
+unbindall
+bind TAB "+scores"
+bind ENTER "+activate"
+bind ESCAPE "togglemenu"
+bind SPACE "+moveup"
+bind ' "+useitem"
+bind , "itemprev"
+bind - "zoomout"
+bind . "itemnext"
+bind 0 "weaponbank 10"
+bind 1 "weaponbank 1"
+bind 2 "weaponbank 2"
+bind 3 "weaponbank 3"
+bind 4 "weaponbank 4"
+bind 5 "weaponbank 5"
+bind 6 "weaponbank 6"
+bind 7 "weaponbank 7"
+bind 8 "weaponbank 8"
+bind 9 "weaponbank 9"
+bind = "zoomin"
+bind [ "weapnext"
+bind \ "+mlook"
+bind ] "weapprev"
+bind ` "toggleconsole"
+bind a "+moveleft"
+bind b "+zoom"
+bind c "+movedown"
+bind d "+moveright"
+bind e "+leanright"
+bind f "+activate"
+bind g "+kick"
+bind n "notebook"
+bind q "+leanleft"
+bind r "+reload"
+bind s "+back"
+bind w "+forward"
+bind x "+kick"
+bind z "weapalt"
+bind ~ "toggleconsole"
+bind CAPSLOCK "+speed"
+bind PAUSE "pause"
+bind UPARROW "+forward"
+bind DOWNARROW "+back"
+bind LEFTARROW "+left"
+bind RIGHTARROW "+right"
+bind ALT "+strafe"
+bind CTRL "+attack"
+bind SHIFT "+sprint"
+bind DEL "+lookdown"
+bind PGDN "+lookup"
+bind END "centerview"
+bind F4 "+scores"
+bind F5 "savegame quicksave"
+bind F9 "loadgame quicksave"
+bind F11 "screenshot"
+bind MOUSE1 "+attack"
+bind MOUSE2 "+moveup"
+bind MOUSE3 "weapalt"
+bind MWHEELDOWN "weapnext"
+bind MWHEELUP "weapprev"
+bind PAD0_A "+moveup"
+bind PAD0_X "+movedown"
+bind PAD0_Y "+useitem"
+bind PAD0_B "+activate"
+bind PAD0_LEFTSHOULDER "weapnext"
+bind PAD0_RIGHTSHOULDER "weapprev"
+bind PAD0_LEFTSTICK_LEFT "+moveleft"
+bind PAD0_LEFTSTICK_RIGHT "+moveright"
+bind PAD0_LEFTSTICK_UP "+forward"
+bind PAD0_LEFTSTICK_DOWN "+back"
+bind PAD0_RIGHTSTICK_LEFT "+left"
+bind PAD0_RIGHTSTICK_RIGHT "+right"
+bind PAD0_RIGHTSTICK_UP "+lookup"
+bind PAD0_RIGHTSTICK_DOWN "+lookdown"
+bind PAD0_LEFTTRIGGER "+speed"
+bind PAD0_RIGHTTRIGGER "+attack"
+seta com_recommendedSet "1"
+seta r_texturebits "32"
+seta r_colorbits "32"
+seta r_depthbits "24"
+seta r_dynamiclight "0"
+seta r_textureMode "GL_LINEAR_MIPMAP_NEAREST"
+seta s_musicvolume "0.8"
+seta cg_brassTime "2500"
+seta ui_WolfFirstRun "1"
+seta g_gameskill "1"
+seta r_primitives "0"
+""".lstrip()
 
 
 @cached_dataclass
@@ -52,9 +148,13 @@ class IORTCW(Emulator):
 
     @cached_property
     def config_file(self) -> Path:
-        return self.rom.parent / 'main' / 'wolfconfig.cfg'
+        # the game saves its config in its home folder, and prefers it to the one in rtcw/main
+        return self.rom.parent / 'rtcw' / 'main' / 'wolfconfig.cfg'
 
     async def configure(self) -> Command:
+        # every time, so that they always match the installed game
+        shutil.copytree(_MODULES_SRC, _MODULES_DST, dirs_exist_ok=True)
+
         self.config_file.parent.mkdir(parents=True, exist_ok=True)
 
         filtering = self.config.get_str('iortcw_filtering', '0')
@@ -71,22 +171,6 @@ class IORTCW(Emulator):
             'seta r_customwidth': str(self.resolution.width),
             'seta in_joystick': '1',
             'seta in_joystickUseAnalog': '1',
-            'bind PAD0_A': '+moveup',
-            'bind PAD0_X': '+movedown',
-            'bind PAD0_Y': '+useitem',
-            'bind PAD0_B': '+activate',
-            'bind PAD0_LEFTSHOULDER': 'weapnext',
-            'bind PAD0_RIGHTSHOULDER': 'weapprev',
-            'bind PAD0_LEFTSTICK_LEFT': '+moveleft',
-            'bind PAD0_LEFTSTICK_RIGHT': '+moveright',
-            'bind PAD0_LEFTSTICK_UP': '+forward',
-            'bind PAD0_LEFTSTICK_DOWN': '+back',
-            'bind PAD0_RIGHTSTICK_LEFT': '+left',
-            'bind PAD0_RIGHTSTICK_RIGHT': '+right',
-            'bind PAD0_RIGHTSTICK_UP': '+lookup',
-            'bind PAD0_RIGHTSTICK_DOWN': '+lookdown',
-            'bind PAD0_LEFTTRIGGER': '+speed',
-            'bind PAD0_RIGHTTRIGGER': '+attack',
             'seta cl_renderer': self.config.get_str('iortcw_api', 'opengl1'),
             'seta r_swapInterval': self.config.get_bool('iortcw_vsync', return_values=('1', '0')),
             'seta com_maxfps': self.config.get_str('iortcw_fps', '60'),
@@ -100,26 +184,26 @@ class IORTCW(Emulator):
 
         self._update_config_file(options_to_set)
 
-        # iortcw looks for roms in home + /iortcw
+        # the game's home folder is XDG_DATA_HOME + /rtcw
         return Command(
             ['/usr/bin/rtcw/iowolfsp'],
             env={'XDG_DATA_HOME': self.rom.parent},
         )
 
     def _update_config_file(self, options_to_set: dict[str, str], /) -> None:
+        # the game does not write UTF-8, so keep any other bytes as they are
         if self.config_file.is_file():
-            lines = self.config_file.read_text(encoding='utf-8').splitlines(keepends=True)
-
-            for key, value in options_to_set.items():
-                option_line = f'{key} "{value}"\n'
-                if any(key in line for line in lines):
-                    lines = [option_line if key in line else line for line in lines]
-                else:
-                    lines.append(option_line)
-
-            self.config_file.write_text(''.join(lines), encoding='utf-8')
+            config = self.config_file.read_text(encoding='utf-8', errors='surrogateescape')
         else:
-            self.config_file.write_text(
-                ''.join(f'{key} "{value}"\n' for key, value in options_to_set.items()),
-                encoding='utf-8',
-            )
+            config = _DEFAULT_CONFIG
+
+        lines = config.splitlines(keepends=True)
+
+        for key, value in options_to_set.items():
+            option_line = f'{key} "{value}"\n'
+            if any(line.startswith(f'{key} ') for line in lines):
+                lines = [option_line if line.startswith(f'{key} ') else line for line in lines]
+            else:
+                lines.append(option_line)
+
+        self.config_file.write_text(''.join(lines), encoding='utf-8', errors='surrogateescape')

@@ -19,8 +19,8 @@ custom_features:
       'Off': false
       'On': true
 file_extensions:
-  - zip
   - 7z
+  - zip
 systems:
   - name: colecovision
     file_extensions:
@@ -31,12 +31,12 @@ systems:
   - name: msx1
     file_extensions: &msx1
       add:
-        - dsk
-        - mx1
-        - rom
-        - ri
         - cas
+        - dsk
         - m3u
+        - mx1
+        - ri
+        - rom
   - name: msx2
     file_extensions:
       values: *msx1
@@ -44,7 +44,6 @@ systems:
         - mx1
       add:
         - mx2
-        - ogv
   - name: msx2+
     file_extensions: &msx2plus
       values: *msx1

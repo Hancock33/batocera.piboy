@@ -41,7 +41,7 @@ class Snes9xControllersMixin(Core):
             return controller
         if (controller := self.config.get_str('controller2_snes9x_next')) is not None:
             return controller
-        if len(self.controllers) > 2:  # More than 2 controller connected
+        if len(self.controllers) > 2:  # More than 2 controllers connected
             return '257'
         return '1'
 

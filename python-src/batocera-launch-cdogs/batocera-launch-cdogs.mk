@@ -4,9 +4,7 @@
 #
 ################################################################################
 
-BATOCERA_LAUNCH_CDOGS_SETUP_TYPE=hatch
-BATOCERA_LAUNCH_CDOGS_DEPENDENCIES = \
-	python-batocera-common \
-	batocera-launch
+BATOCERA_LAUNCH_CDOGS_SETUP_TYPE = hatch
+BATOCERA_LAUNCH_CDOGS_DEPENDENCIES += batocera-launch python-batocera-common
 
 $(eval $(local-python-package))

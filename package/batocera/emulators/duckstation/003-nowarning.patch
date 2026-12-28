@@ -1,8 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Fri, 29 Aug 2025 16:57:34 +0100
+Subject: [PATCH] Remove the warnings shown at start-up
+
+Hide the texture cache, environment and unofficial build messages.
+---
+ src/core/system.cpp           |    7 -------
+ src/duckstation-qt/qthost.cpp |    8 +-------
+ src/util/imgui_manager.cpp    |    2 +-
+ 3 files changed, 2 insertions(+), 15 deletions(-)
+
 diff --git a/src/core/system.cpp b/src/core/system.cpp
-index a1af910..acfabf1 100644
+index 74dc187..16bd238 100644
 --- a/src/core/system.cpp
 +++ b/src/core/system.cpp
-@@ -5852,13 +5852,6 @@ void System::WarnAboutUnsafeSettings()
+@@ -5902,13 +5902,6 @@ void System::WarnAboutUnsafeSettings()
      if (g_settings.spu_immediate_key_on_off)
        append(TRANSLATE_SV("System", "SPU immediate key on/off is enabled. This may break sound in some games."));
  
@@ -17,10 +29,10 @@ index a1af910..acfabf1 100644
      if (g_settings.cpu_fastmem_mode != Settings::DEFAULT_CPU_FASTMEM_MODE)
      {
 diff --git a/src/duckstation-qt/qthost.cpp b/src/duckstation-qt/qthost.cpp
-index beead74..b161235 100644
+index 9c07a13..0bb328d 100644
 --- a/src/duckstation-qt/qthost.cpp
 +++ b/src/duckstation-qt/qthost.cpp
-@@ -3594,7 +3594,7 @@ int main(int argc, char* argv[])
+@@ -3435,7 +3435,7 @@ int main(int argc, char* argv[])
    // Set theme before creating any windows.
    UpdateApplicationTheme();
  
@@ -29,7 +41,7 @@ index beead74..b161235 100644
    // Overriding LD_LIBRARY_PATH breaks a bunch of shit, since it'll use out-of-date system libraries.
    WarnAboutLDLibraryPath();
  
-@@ -3602,9 +3602,6 @@ int main(int argc, char* argv[])
+@@ -3443,9 +3443,6 @@ int main(int argc, char* argv[])
    CheckDesktopFile();
  #endif
  
@@ -39,7 +51,7 @@ index beead74..b161235 100644
    // Setting/folder migrations.
    ApplyMigrations();
  
-@@ -3662,9 +3659,6 @@ int main(int argc, char* argv[])
+@@ -3503,9 +3500,6 @@ int main(int argc, char* argv[])
    else
      s_state.start_fullscreen_ui_fullscreen = false;
  

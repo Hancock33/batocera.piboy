@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 27 Dec 2026 12:29:18 +0000
+Subject: [PATCH] cmake: use the system tinyxml2
+
+Do not build the copy supplied with the source.
+---
+ CMakeLists.txt |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 128f08c..ec2de58 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -21,7 +21,6 @@ set(RETRO_NAME "RSDKv3")
+ set(RETRO_OUTPUT_NAME ${RETRO_NAME} CACHE STRING "The exported name of the executable.")
+ 
+ set(RETRO_FILES
+-    dependencies/all/tinyxml2/tinyxml2.cpp
+     dependencies/all/theoraplay/theoraplay.c
+     RSDKv3/Animation.cpp
+     RSDKv3/Audio.cpp
+@@ -61,6 +60,10 @@ endif()
+ 
+ include(platforms/${PLATFORM}.cmake)
+ 
++pkg_check_modules(TINYXML2 REQUIRED tinyxml2)
++target_include_directories(RetroEngine PRIVATE ${TINYXML2_INCLUDE_DIRS})
++target_link_libraries(RetroEngine ${TINYXML2_LIBRARIES})
++
+ set_target_properties(RetroEngine PROPERTIES OUTPUT_NAME ${RETRO_OUTPUT_NAME})
+ 
+ if(COMPILE_OGG)
+@@ -164,7 +167,6 @@ endif()
+ target_include_directories(RetroEngine PRIVATE
+     RSDKv3/
+     dependencies/all/theoraplay/
+-    dependencies/all/tinyxml2/
+ )
+ 
+ if(DEFINED DEP_PATH)

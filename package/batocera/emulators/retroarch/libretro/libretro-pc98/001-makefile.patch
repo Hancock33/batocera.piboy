@@ -1,3 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 5 May 2020 22:50:06 -0400
+Subject: [PATCH] Makefile: do not require git and fix the Raspberry Pi options
+
+Allow a build from an archive, correct the ARM1176 flags and add newer
+models.
+---
+ sdl/Makefile.libretro |   34 +++++++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
+
 diff --git a/sdl/Makefile.libretro b/sdl/Makefile.libretro
 index 5e16460..f733b43 100644
 --- a/sdl/Makefile.libretro

@@ -2,4 +2,6 @@ config BR2_PACKAGE_DOLPHINCROSSHAIRSPACK
 	bool "dolphincrosshairspack"
 
 	help
-	  textures to hide crosshair on guns games
+	  textures to hide crosshair on gun games
+
+	  https://github.com/ProfgLX/Dolphin-Lightguns-Accuracy-Inis

@@ -1,9 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 23 Dec 2021 15:15:53 +0000
+Subject: [PATCH] Add a CMake build
+
+Build the game with the system libraries.
+---
+ CMakeLists.txt |   23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 CMakeLists.txt
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 new file mode 100644
-index 0000000..f4516fe
+index 0000000..126f12c
 --- /dev/null
 +++ b/CMakeLists.txt
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,23 @@
 +cmake_minimum_required(VERSION 3.0)
 +project("bermuda")
 +add_executable(bs
@@ -12,7 +23,7 @@ index 0000000..f4516fe
 +    bag.cpp         dialogue.cpp  fs.cpp    game.h    mixer_sdl.cpp      mixer_soft.cpp   parser_dlg.cpp  resource.cpp  screenshot.cpp  str.cpp         systemstub_sdl.cpp  win16.cpp
 +)
 +
-+target_compile_options(bs PRIVATE -g -O -MMD -Wall -Wpedantic -DBERMUDA_POSIX -DBERMUDA_VORBIS -DBERMUDA_ZLIB)
++target_compile_options(bs PRIVATE -Wall -Wpedantic -DBERMUDA_POSIX -DBERMUDA_VORBIS -DBERMUDA_ZLIB)
 +set_property(TARGET bs PROPERTY CXX_STANDARD 11)
 +
 +include(FindPkgConfig)
@@ -20,12 +31,10 @@ index 0000000..f4516fe
 +pkg_search_module(SDL2 REQUIRED IMPORTED_TARGET sdl2)
 +pkg_search_module(SDL2MIXER REQUIRED IMPORTED_TARGET SDL2_mixer)
 +
-+find_library(GL OpenGL)
 +find_library(ZLIB z)
 +find_library(VORBISFILE vorbisfile)
 +find_library(VORBIS vorbis)
 +find_library(OGG ogg)
 +
 +target_include_directories(bs PUBLIC PkgConfig::SDL2)
-+target_link_libraries(bs PkgConfig::SDL2 PkgConfig::SDL2MIXER ${GL} ${ZLIB} ${VORBISFILE} ${VORBIS} ${OGG})
-+
++target_link_libraries(bs PkgConfig::SDL2 PkgConfig::SDL2MIXER ${ZLIB} ${VORBISFILE} ${VORBIS} ${OGG})

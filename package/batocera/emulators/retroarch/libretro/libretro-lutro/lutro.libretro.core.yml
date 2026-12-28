@@ -8,9 +8,9 @@ custom_features:
       Mouse (Default): mouse
       Pointer: pointer
 file_extensions:
-  - lutro
-  - love
-  - zip
   - 7z
+  - love
+  - lutro
+  - zip
 systems:
   - lutro
