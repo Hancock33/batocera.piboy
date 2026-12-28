@@ -15,10 +15,8 @@ endef
 
 define SSC_MOTION_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/ssc-motion $(TARGET_DIR)/usr/bin/ssc-motion
-	$(INSTALL) -D -m 0755 $(SSC_MOTION_PKGDIR)/S30ssc-motion \
-		$(TARGET_DIR)/etc/init.d/S30ssc-motion
-	$(INSTALL) -D -m 0755 $(SSC_MOTION_PKGDIR)/10ssc-motion \
-		$(TARGET_DIR)/etc/pm/sleep.d/10ssc-motion
+	$(INSTALL) -D -m 0755 $(SSC_MOTION_PKGDIR)/S30ssc-motion $(TARGET_DIR)/etc/init.d/S30ssc-motion
+	$(INSTALL) -D -m 0755 $(SSC_MOTION_PKGDIR)/10ssc-motion $(TARGET_DIR)/etc/pm/sleep.d/10ssc-motion
 endef
 
 $(eval $(generic-package))
