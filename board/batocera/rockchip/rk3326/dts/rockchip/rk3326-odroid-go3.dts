@@ -98,7 +98,7 @@
 		*/
 
 		/*
-		      *** ODROIDGO3-Advance Switch layoout ***
+		      *** ODROIDGO3-Advance Switch layout ***
 		|------------------------------------------------|
 		| sw15  sw21        sw10   sw9        sw20  sw16 |
 		|------------------------------------------------|
@@ -115,7 +115,7 @@
 		*/
                 /*
                     joypad driver is poll-device driver.
-                    poll-device is does not support wakeup-source.
+                    poll-device does not support wakeup-source.
 		*/
                 sw1 {
                         gpios = <&gpio1 RK_PB4 GPIO_ACTIVE_LOW>;

@@ -22,7 +22,7 @@ function dialogoutput()
            --mixedgauge "$text" 18 50 "$percent" "${arr[@]}" &>/dev/tty1
 }
 
-# Executing parameters and watch background pid
+# Execute parameters and watch the background pid
 # Change text messages passed to dialog --mixedgauge
 function textoutput()
 {

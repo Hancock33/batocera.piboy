@@ -299,7 +299,7 @@
 			  15 : MIPI_DSI_SHORT_WRITE_PARAM
 			  39 : MIPI_DSI_LONG_WRITE
 
-			- ILI9486 (Initialize sequence) -
+			- ILI9486 (initialisation sequence) -
 			  11: Sleep out & 250ms wait
 			  E0: PositiveGamma
 			  E1: NegativeGamma

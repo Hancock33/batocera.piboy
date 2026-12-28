@@ -36,7 +36,7 @@ _logger = logging.getLogger(__name__)
 
 _BINARY_SRC: Final = Path('/usr/bin/openjkdf2')
 
-# The game's own defaults for an Xbox style pad. The sticks are always bound by the game.
+# The game's own defaults for an Xbox-style pad. The sticks are always bound by the game.
 _PAD_BINDS: Final = [
     'bind 74 256 0x2\n',  # A: select the last item
     'bind 5 257 0x2\n',  # B: crouch

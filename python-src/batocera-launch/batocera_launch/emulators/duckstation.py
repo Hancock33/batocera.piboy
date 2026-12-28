@@ -305,7 +305,7 @@ class Duckstation(Emulator):
 
         ## [GPU]
         settings.set('GPU', 'Renderer', self.config.get('duckstation_gfxbackend', 'Vulkan'))
-        # Multisampling force (MSAA or SSAA) - no GUI option anymore...
+        # Multisampling force (MSAA or SSAA) - no GUI option any more...
         settings.set('GPU', 'PerSampleShading', 'false')
         settings.set('GPU', 'Multisamples', '1')
         settings.set('GPU', 'ResolutionScale', self.config.get('duckstation_resolution_scale', '1'))

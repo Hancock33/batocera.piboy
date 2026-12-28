@@ -247,7 +247,7 @@
  * transcribed below — verbatim stock values, the whole divergence rather
  * than a subset.
  */
-/* sm8750.dtsi leaves /reserved-memory unlabeled, so reference it by path.
+/* sm8750.dtsi leaves /reserved-memory unlabelled, so reference it by path.
  *
  * No cont_splash region. A `splash_region`/`cont_splash_region` (0xfc800000)
  * keeps the panel lit for a simpledrm console, but with the real drm/msm

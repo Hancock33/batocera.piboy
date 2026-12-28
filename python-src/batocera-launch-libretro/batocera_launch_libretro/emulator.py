@@ -1339,7 +1339,7 @@ class Libretro(SpecialDecorationsMixin, Emulator):
             if bezel_game:
                 output_png_file = Path('/tmp/bezel_per_game.png')
             else:
-                # The logic to cache system bezels is not always true anymore now that we have tattoos
+                # The logic to cache system bezels is not always true any more now that we have tattoos
                 output_png_file = Path('/tmp') / f'{overlay_png_file.stem}_adapted.png'
                 if self.config.get_str('bezel.tattoo', '0') != '0' or self.config.get_str('bezel.qrcode', '0') != '0':
                     create_new_bezel_file = True
