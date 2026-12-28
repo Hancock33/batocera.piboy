@@ -124,6 +124,7 @@ Built with ![love](.github/love.png)
 
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261228|Dec 28, 2026
 Engines|[vpinball](http://github.com/vpinball/vpinball)|d6e286624cd3478609f5bf4b3d917fad86805873|Dec 28, 2026
 Emulationstation|[batocera-emulationstation](http://github.com/batocera-linux/batocera-emulationstation)|a954882480bc2567d95ea6e172db2acdb3a9b815|Dec 27, 2026
 Emulators|[amiberry](http://github.com/BlitterStudio/amiberry)|v8.6.1|Dec 27, 2026
@@ -144,7 +145,6 @@ Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|5f0a3a6af3d562a
 Ports|[jazz2-native](http://github.com/deathkiller/jazz2-native)|3088c004a7ec13151281f4256e1f9fc66159f586|Dec 27, 2026
 Streaming|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|af3fb63656f04bde65c26aaec69c50e091cf0329|Dec 27, 2026
 Utils|[syncthing](http://github.com/syncthing/syncthing)|v2.2.1-rc.2|Dec 27, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261227|Dec 27, 2026
 Controllers|[sdl2-gamecontrollerdb](http://github.com/mdqinc/SDL_GameControllerDB)|ad9777100860e892d4970b7061e0efddd08f9f8a|Dec 27, 2026
 Controllers|[xone](http://github.com/dlundqvist/xone)|fbabef5c168d4de2d0e6212d60e7279e1a71220b|Dec 27, 2026
 Controllers|[xpi_gamecon_rpi](http://github.com/hancock33/piboycontrols)|8b2ec9b36c0c7aee7a51edd88388b145594ae0d7|Dec 27, 2026
