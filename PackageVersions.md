@@ -98,7 +98,7 @@ Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.1
 Emulators|[dosbox](http://github.com/duganchen/dosbox)|e6b88ad03202d1f74e329f54f213d3b070bd6202|Jan 11, 2020
 Emulators|[dsperate](http://github.com/beebono/DSperate)|v4.6.0|Dec 13, 2026
 Emulators|[duckstation-patches](http://github.com/duckstation/chtdb)|597d780c59d1b4335f33aaafe78eab4c23eb1d8e|Dec 28, 2026
-Emulators|[duckstation](http://github.com/stenzek/duckstation)|02ae2aebab5010b2dd80ed3b4f5c9b2efa74321e|Dec 27, 2026
+Emulators|[duckstation](http://github.com/stenzek/duckstation)|0f5548da62306fb0d9544d21bc5950ac99fcccc7|Dec 28, 2026
 Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|db6678994b3e10eba37c7d7b39601c7224f966c1|Dec 25, 2026
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|e5d99dae2a4539f5836fcf6462c4a0ee5f387901|Dec 27, 2026
 Emulators|[flycast](https://github.com/flyinghead/flycast.git)|b515623c6a88a10b76417891119cbe5c02faee23|Dec 23, 2026
@@ -198,7 +198,7 @@ Emulators|[libretro-melonds-ds](http://github.com/JesseTG/melonds-ds)|f394adbacb
 Emulators|[libretro-melonds](http://github.com/libretro/melonds)|e67278ed388452bce6d41b54180d26065fd65e21|Dec 24, 2026
 Emulators|[libretro-mesen](http://github.com/libretro/Mesen)|db07fcfce64cb09e95b4c61bff39d94c457eeddb|Nov 25, 2026
 Emulators|[libretro-mesens](http://github.com/libretro/Mesen-S)|9e4fdeb9b336470bc96beb8765b2e79c86a2da1e|Aug 23, 2026
-Emulators|[libretro-mgba](http://github.com/mgba-emu/mgba)|b880d4dcb9bd3e7ea87837da05cf252caf8449f0|Dec 28, 2026
+Emulators|[libretro-mgba](http://github.com/mgba-emu/mgba)|da012a3da7c4356952546b6a45ad8ae15362ec1b|Dec 28, 2026
 Emulators|[libretro-minivmac](https://github.com/libretro/libretro-minivmac)|babdf7b53d361a7225858b68a8a64efe8b06f5e5|Apr 20, 2026
 Emulators|[libretro-mojozork](http://github.com/icculus/mojozork)|ff7e00742a00acec8e175ddefb97520fb270df2d|Sept 14, 2026
 Emulators|[libretro-mrboom](http://github.com/Javanaise/mrboom-libretro)|92d4edc59cfb2ee184c34bc7ebbe97eb3dbbefd2|Dec 03, 2026
@@ -258,7 +258,7 @@ Emulators|[libretro-uae4arm](http://github.com/chips-fr/uae4arm-rpi)|fc1cb90afd6
 Emulators|[libretro-uzdoom](https://github.com/cscd98/UZDoom-libretro.git)|a1b4c5f09288a30881d88c592e6f1b6263c581e1|Dec 01, 2026
 Emulators|[libretro-uzem](http://github.com/libretro/libretro-uzem)|d991ee94547c8294abc1c4cb73d63116aa58b5bc|Aug 23, 2026
 Emulators|[libretro-vaporspec](https://github.com/minkcv/vm.git)|11f63848a592644722ea1240b4b96785db9b009f|Aug 15, 2026
-Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|65d6d7607b36b5962683664fda95df6b60deeb94|Dec 28, 2026
+Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|05248625def70ee649ce1c9ce97092245c53ff6a|Dec 28, 2026
 Emulators|[libretro-vecx](http://github.com/libretro/libretro-vecx)|12140f798801cff7e4d132b4eb6f0483538ed243|Dec 26, 2026
 Emulators|[libretro-vemulator](http://github.com/libretro/vemulator-libretro)|27a062f6ae532e5028e4fb54f523cc689e78146a|Aug 23, 2026
 Emulators|[libretro-vice](http://github.com/sonninnos/libretro-vice)|cd72607de795d70fee50b77b8ada053c7847ef55|Dec 14, 2026

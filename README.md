@@ -125,6 +125,7 @@ Built with ![love](.github/love.png)
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
 Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|35ac3a3a4245b32ac52cca60a8d33a63e73018ac|Dec 28, 2026
+Emulators|[duckstation](http://github.com/stenzek/duckstation)|0f5548da62306fb0d9544d21bc5950ac99fcccc7|Dec 28, 2026
 Emulators|[duckstation-patches](http://github.com/duckstation/chtdb)|597d780c59d1b4335f33aaafe78eab4c23eb1d8e|Dec 28, 2026
 Emulators|[pcsx2](http://github.com/pcsx2/pcsx2)|v2.9.269|Dec 28, 2026
 Emulators|[vita3k](https://github.com/vita3k/vita3k)|8fa902b8860f68e731d76bdb3f412404d17cc240|Dec 28, 2026
@@ -145,7 +146,7 @@ Emulators|[libretro-bsnes-jg](http://github.com/libretro/bsnes-jg)|83d5d097490cf
 Emulators|[libretro-fceumm](http://github.com/libretro/libretro-fceumm)|61d40c753596cea0895701c3a8d27c50714b21b3|Dec 28, 2026
 Emulators|[libretro-gpsp](http://github.com/libretro/gpsp)|a9e1acec23448689a594c3ef20c7100bea42ea55|Dec 28, 2026
 Emulators|[libretro-mame2003-plus](http://github.com/libretro/mame2003-plus-libretro)|d8f78d701e03bb2b9bf04d19557afe12ac916a3e|Dec 28, 2026
-Emulators|[libretro-mgba](http://github.com/mgba-emu/mgba)|b880d4dcb9bd3e7ea87837da05cf252caf8449f0|Dec 28, 2026
+Emulators|[libretro-mgba](http://github.com/mgba-emu/mgba)|da012a3da7c4356952546b6a45ad8ae15362ec1b|Dec 28, 2026
 Emulators|[libretro-parallel-gx1](http://github.com/libretro/parallel-gx1)|cc03aa513ff496c11bff7828ace5c19fb1bbc38e|Dec 28, 2026
 Emulators|[libretro-parallel-n64](http://github.com/libretro/parallel-n64)|e881692d7a6f2520defa65dc465536e85cc61964|Dec 28, 2026
 Emulators|[libretro-prboom](http://github.com/libretro/libretro-prboom)|d8d620e2fbf52b7d728ac06274dc1adb41ddbd84|Dec 28, 2026
@@ -153,7 +154,7 @@ Emulators|[libretro-quicknes](http://github.com/libretro/QuickNES_Core)|10abc7b4
 Emulators|[libretro-snes9x-next](http://github.com/libretro/snes9x2010)|f373e23d6db29c82aacc1737054221562ea5a644|Dec 28, 2026
 Emulators|[libretro-supermodel](http://github.com/libretro/Libretro-Supermodel)|18bf560c40d01e149d4faf408c87f1e927d0781b|Dec 28, 2026
 Emulators|[libretro-tyrquake](http://github.com/libretro/tyrquake)|87bcbdf46821ee920f0bbbbb5b9fecc01fbd0bc8|Dec 28, 2026
-Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|65d6d7607b36b5962683664fda95df6b60deeb94|Dec 28, 2026
+Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|05248625def70ee649ce1c9ce97092245c53ff6a|Dec 28, 2026
 Emulators|[libretro-virtualjaguar](http://github.com/libretro/virtualjaguar-libretro)|v3.17.0|Dec 28, 2026
 Emulators|[libretro-vitaquake2](http://github.com/libretro/vitaquake2)|90cf9aa7b67f04a79f454a5b27d162eae5553148|Dec 28, 2026
 Emulators|[libretro-vitaquake3](http://github.com/libretro/vitaquake3)|7a719b9e65095d547b0e04605f24faa100636b31|Dec 28, 2026
@@ -161,7 +162,6 @@ Emulationstation|[batocera-emulationstation](http://github.com/batocera-linux/ba
 Emulators|[amiberry](http://github.com/BlitterStudio/amiberry)|v8.6.1|Dec 27, 2026
 Emulators|[applewin](https://github.com/audetto/AppleWin.git)|27fb3fb1c4b39a6ed8e68b940963d409d98bb4b8|Dec 27, 2026
 Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|3.1|Dec 27, 2026
-Emulators|[duckstation](http://github.com/stenzek/duckstation)|02ae2aebab5010b2dd80ed3b4f5c9b2efa74321e|Dec 27, 2026
 Emulators|[eka2l1](https://github.com/EKA2L1/EKA2L1.git)|e5d99dae2a4539f5836fcf6462c4a0ee5f387901|Dec 27, 2026
 Emulators|[hatari](http://github.com/hatari/hatari)|7deb4ff4c41bfafcf0cd5f0da0281d5e10269ef1|Dec 27, 2026
 Emulators|[keisho](https://github.com/Keisho-Emu/Keisho.git)|v0.9.65|Dec 27, 2026
