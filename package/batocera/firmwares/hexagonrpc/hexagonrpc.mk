@@ -3,8 +3,8 @@
 # hexagonrpc
 #
 ################################################################################
-
-HEXAGONRPC_VERSION = 0.5.0
+# Version: Commits on Aug 13, 2026
+HEXAGONRPC_VERSION = v0.5.0
 HEXAGONRPC_SITE = $(call github,linux-msm,hexagonrpc,v$(HEXAGONRPC_VERSION))
 HEXAGONRPC_LICENSE = GPL-3.0+
 HEXAGONRPC_LICENSE_FILES = COPYING

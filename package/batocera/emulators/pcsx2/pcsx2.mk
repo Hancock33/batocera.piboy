@@ -3,9 +3,9 @@
 # pcsx2
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-PCSX2_VERSION = v2.9.268
-PCSX2_HASH = 677543e500d049841f9ffb3d9e76d674fa360bab
+# Version: Commits on Dec 28, 2026
+PCSX2_VERSION = v2.9.269
+PCSX2_HASH = 770440a17e73f2744ce5b987124de988baf7b8a5
 PCSX2_SITE = $(call github,pcsx2,pcsx2,$(PCSX2_VERSION))
 PCSX2_LICENSE = GPL-3.0
 PCSX2_LICENSE_FILES = COPYING.GPLv3

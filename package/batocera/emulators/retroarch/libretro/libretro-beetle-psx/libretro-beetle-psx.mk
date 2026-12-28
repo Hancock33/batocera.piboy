@@ -3,8 +3,8 @@
 # libretro-beetle-psx
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-LIBRETRO_BEETLE_PSX_VERSION = 9cb3077e55b4f942d45cbc8209241929746b1f45
+# Version: Commits on Dec 28, 2026
+LIBRETRO_BEETLE_PSX_VERSION = ccfdb274d19da8fa9fb019f9f7ad9357ff3848c9
 LIBRETRO_BEETLE_PSX_SITE = $(call github,libretro,beetle-psx-libretro,$(LIBRETRO_BEETLE_PSX_VERSION))
 LIBRETRO_BEETLE_PSX_LICENSE = GPL-2.0
 LIBRETRO_BEETLE_PSX_EMULATOR_INFO = mednafen_psx.libretro.core.yml

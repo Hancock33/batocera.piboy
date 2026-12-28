@@ -26,6 +26,7 @@ glslang.mk
 gopher64.mk
 gtk-layer-shell.mk
 hcl.mk
+hexagonrpc.mk
 ikemen.mk
 kddockwidgets.mk
 keisho.mk
