@@ -16,9 +16,9 @@ stop() {
         echo "Stopping fan control daemon..."
         pkill -f mangmi_fan_control.py
         # Force the fan off to prevent it running indefinitely
-        if [ -f /sys/devices/platform/gpio-fan/hwmon/hwmon20/pwm1 ]; then
-            echo 0 > /sys/devices/platform/gpio-fan/hwmon/hwmon20/pwm1
-        fi
+        for pwm in /sys/devices/platform/gpio-fan/hwmon/hwmon*/pwm1; do
+            [ -f "$pwm" ] && echo 0 > "$pwm"
+        done
     fi
 }
 

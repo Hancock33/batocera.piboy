@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
+import glob
 import time
 import os
 
-PWM_PATH = "/sys/devices/platform/gpio-fan/hwmon/hwmon20/pwm1"
+# the hwmon number can change between boots
+PWM_PATH = next(iter(glob.glob("/sys/devices/platform/gpio-fan/hwmon/hwmon*/pwm1")), None)
 TEMP_PATH = "/sys/class/thermal/thermal_zone0/temp"
 
+if PWM_PATH is None:
+    print("Error: no fan control found.")
+    exit(1)
+
 # Enable manual control of the fan
-os.system("echo 1 > /sys/devices/platform/gpio-fan/hwmon/hwmon20/pwm1_enable")
+os.system(f"echo 1 > {PWM_PATH}_enable")
 
 def get_temp():
     try:
