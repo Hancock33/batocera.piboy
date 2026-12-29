@@ -234,7 +234,8 @@ class Armsx2(Emulator):
             with config_file_name.open('w') as f:
                 f.write('[UI]\n')
 
-        pcsx2_ini_config = CaseSensitiveConfigParser(interpolation=None)
+        # PCSX2 repeats a key that has several values, which a strict parser rejects
+        pcsx2_ini_config = CaseSensitiveConfigParser(interpolation=None, strict=False)
         pcsx2_ini_config.read(config_file_name)
 
         ## [UI]

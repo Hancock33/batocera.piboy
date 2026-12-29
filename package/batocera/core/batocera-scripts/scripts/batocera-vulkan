@@ -57,7 +57,7 @@ has_discrete() {
 # Function to retrieve the UUID of the discrete GPU
 discrete_uuid() {
     device_type_output=$(vulkaninfo | grep deviceType)
-    discrete_gpu_index=$(echo "$device_type_output" | grep -n PHYSICAL_DEVICE_TYPE_DISCRETE_GPU | cut -d: -f1)
+    discrete_gpu_index=$(echo "$device_type_output" | grep -n -m1 PHYSICAL_DEVICE_TYPE_DISCRETE_GPU | cut -d: -f1)
     if [ -z "$discrete_gpu_index" ]; then
         echo "No discrete GPU found."
         exit 1
@@ -75,7 +75,7 @@ discrete_uuid() {
 # Function to retrieve the name of the discrete GPU
 discrete_name() {
     device_type_output=$(vulkaninfo | grep deviceType)
-    discrete_gpu_index=$(echo "$device_type_output" | grep -n PHYSICAL_DEVICE_TYPE_DISCRETE_GPU | cut -d: -f1)
+    discrete_gpu_index=$(echo "$device_type_output" | grep -n -m1 PHYSICAL_DEVICE_TYPE_DISCRETE_GPU | cut -d: -f1)
     if [ -z "$discrete_gpu_index" ]; then
         echo "No discrete GPU found."
         exit 1
@@ -105,15 +105,14 @@ default_name() {
 # Function to retrieve the index (GPU number) of the discrete GPU
 discrete_index() {
     device_type_output=$(vulkaninfo | grep deviceType)
-    discrete_gpu_index=$(echo "$device_type_output" | grep -n PHYSICAL_DEVICE_TYPE_DISCRETE_GPU | cut -d: -f1)
-    # Subtract 1 from the index to get the Vulkan GPU number
-    discrete_gpu_index=$((discrete_gpu_index - 1))
+    discrete_gpu_index=$(echo "$device_type_output" | grep -n -m1 PHYSICAL_DEVICE_TYPE_DISCRETE_GPU | cut -d: -f1)
     if [ -z "$discrete_gpu_index" ]; then
         echo "No discrete GPU found."
         exit 1
     fi
 
-    echo "$discrete_gpu_index"
+    # Subtract 1 from the index to get the Vulkan GPU number
+    echo "$((discrete_gpu_index - 1))"
 }
 
 # Function to check if Vulkan is available

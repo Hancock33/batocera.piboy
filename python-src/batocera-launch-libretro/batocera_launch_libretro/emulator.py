@@ -1132,10 +1132,6 @@ class Libretro(SpecialDecorationsMixin, Emulator):
 
                 self.lr_core.set_gun_core_options(core_options)
 
-                custom_config.set('input_overlay_show_mouse_cursor', False)
-        else:
-            custom_config.set('input_overlay_show_mouse_cursor', True)
-
     def set_trackballspinners_config(self, custom_config: LibretroConfig, core_options: LibretroConfig, /) -> None:
         if self.config.use_trackballs:
             for player_number in range(1, 5):
@@ -1146,9 +1142,6 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                 else:
                     # disable the mouse
                     custom_config.set(f'input_player{player_number}_mouse_index', -1)
-            custom_config.set('input_overlay_show_mouse_cursor', False)
-        else:
-            custom_config.set('input_overlay_show_mouse_cursor', True)
 
         if self.config.use_spinners:
             for player_number in range(1, 5):
@@ -1159,9 +1152,14 @@ class Libretro(SpecialDecorationsMixin, Emulator):
                 else:
                     # disable the mouse
                     custom_config.set(f'input_player{player_number}_mouse_index', -1)
-            custom_config.set('input_overlay_show_mouse_cursor', False)
-        else:
-            custom_config.set('input_overlay_show_mouse_cursor', True)
+
+        # written once, for the three device types
+        hide_cursor = (
+            (self.config.use_guns and self.lr_core.gun_mapping)
+            or self.config.use_trackballs
+            or self.config.use_spinners
+        )
+        custom_config.set('input_overlay_show_mouse_cursor', not hide_cursor)
 
     def write_bezel_config(self, custom_config: LibretroConfig, shader_bezel: bool, bezel: str | None, /) -> None:
         # disable the overlay
