@@ -8,7 +8,6 @@ cargs.mk
 cdogs.mk
 clk.mk
 d7vk.mk
-db9_gpio_rpi.mk
 dhewm3.mk
 dosbox-x.mk
 dsp56300.mk
