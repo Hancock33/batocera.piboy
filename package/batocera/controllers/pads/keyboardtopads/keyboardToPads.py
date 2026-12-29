@@ -17,7 +17,7 @@ class KeyboardController:
         rules = ""
         config = {}
         with open(configFile, 'r') as file:
-            config = yaml.YAML(typ='safe', pure=True).load(file)
+            config = yaml.safe_load(file)
 
 
         if "target_devices" not in config:
@@ -93,7 +93,7 @@ class KeyboardController:
     def generateCommand(self, configFile, inputFile) -> list[str]:
         config = {}
         with open(configFile, 'r') as file:
-            config = yaml.YAML(typ='safe', pure=True).load(file)
+            config = yaml.safe_load(file)
 
         cmd = ["evsieve", "--input", inputFile, "persist=exit" ]
 
@@ -198,9 +198,13 @@ class KeyboardController:
         # truncate the number of devices
         if device_keep is not None:
             new_target_devices = []
-            for k,d in enumerate(config["target_devices"]):
-                if d["type"] != device_type or k < device_keep:
-                    new_target_devices.append(d)
+            ndevices = 0
+            for d in config["target_devices"]:
+                if d["type"] == device_type:
+                    ndevices += 1
+                    if ndevices > device_keep:
+                        continue
+                new_target_devices.append(d)
             config["target_devices"] = new_target_devices
         else:
             if device_number is None:

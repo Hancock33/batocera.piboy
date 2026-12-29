@@ -211,15 +211,25 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
         monitor.filter_by(subsystem='input')
 
         loop = asyncio.get_running_loop()
+        devices: asyncio.Queue[pyudev.Device] = asyncio.Queue()
+
+        # A blocking poll in a thread can't be cancelled, and would delay the exit until the next input event
+        def on_readable() -> None:
+            try:
+                while (device := monitor.poll(0)) is not None:
+                    devices.put_nowait(device)
+            except Exception:
+                _logger.exception('Controller monitoring stopped')
+                loop.remove_reader(monitor.fileno())
 
         _logger.info('>>> Starting background controller monitor.')
 
+        monitor.start()
+        loop.add_reader(monitor.fileno(), on_readable)
         ready.set()
         try:
             while True:
-                device = await loop.run_in_executor(None, monitor.poll, None)
-                if device is None:
-                    break
+                device = await devices.get()
 
                 if device.properties.get('ID_INPUT_JOYSTICK') != '1':
                     continue
@@ -287,6 +297,7 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
                     await asyncio.sleep(1)
                     await self.__reconfigure()
         finally:
+            loop.remove_reader(monitor.fileno())
             if we_initialized_sdl:
                 sdl3.quit_subsystem(sdl3.InitFlags.JOYSTICK)
 
