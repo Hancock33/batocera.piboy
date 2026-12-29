@@ -3,25 +3,15 @@ From: Daniel Martin <dmanlfc@gmail.com>
 Date: Sun, 6 Apr 2025 22:24:34 +1000
 Subject: [PATCH] Fix the build with kernel 6.12
 
-Include the device tree header explicitly and make a local function
-static.
+Make a local function static.
 ---
- gamecon_gpio_rpi.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ gamecon_gpio_rpi.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/gamecon_gpio_rpi.c b/gamecon_gpio_rpi.c
-index 95f63b9..687d639 100644
 --- a/gamecon_gpio_rpi.c
 +++ b/gamecon_gpio_rpi.c
-@@ -26,6 +26,7 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/of.h>
- #include <linux/kernel.h>
- #include <linux/delay.h>
- #include <linux/module.h>
-@@ -101,7 +102,7 @@ static u32 __init gc_bcm_peri_base_probe(void) {
+@@ -103,7 +103,7 @@ static u32 __init gc_bcm_peri_base_probe
  	return base_address == 1 ? 0x02000000 : base_address;
  }
  

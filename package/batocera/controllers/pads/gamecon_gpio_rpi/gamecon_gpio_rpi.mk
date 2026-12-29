@@ -3,8 +3,8 @@
 # gamecon_gpio_rpi
 #
 ################################################################################
-# Version: Commits on Oct 09, 2024
-GAMECON_GPIO_RPI_VERSION = v1.5
+# Version: Commits on Feb 24, 2026
+GAMECON_GPIO_RPI_VERSION = 2c38827e1cabc7b221cd525c6a38bf20295dc97b
 GAMECON_GPIO_RPI_SITE = $(call github,marqs85,gamecon_gpio_rpi,$(GAMECON_GPIO_RPI_VERSION))
 GAMECON_GPIO_RPI_LICENSE = GPL-2.0+
 

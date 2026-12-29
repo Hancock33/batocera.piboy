@@ -3,8 +3,9 @@
 # guncon
 #
 ################################################################################
-# Version: Commits on Sept 23, 2023
-GUNCON_VERSION = c5fa9fa19fe32c67b4e36eb9557d8fb06c9d200f
+# Version: Commits on Jan 19, 2026
+GUNCON_VERSION = 62b2bd266cebf1c3582695e6aed2d34cb6900091
+GUNCON_BRANCH = Hysteresis-handling-and-improved-tracking-for-GunCon-2-input
 GUNCON_SITE = $(call github,Redemp,guncon2,$(GUNCON_VERSION))
 GUNCON_LICENSE = GPL-2.0
 GUNCON_LICENSE_FILES = LICENSE
