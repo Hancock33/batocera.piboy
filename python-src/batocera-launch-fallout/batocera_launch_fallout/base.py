@@ -122,10 +122,13 @@ class FalloutBase(Emulator):
         ## CFG Configuration
         # The files may come from any localised release, latin-1 passes every byte through unchanged
         cfg = CaseSensitiveConfigParser(interpolation=None)
-        if self.config_file_path.exists():
-            if not cfg.read_or_reset(self.config_file_path, encoding='latin-1') and self.src_config_file_path.exists():
-                # start again from the game's own file
-                cfg.read(self.src_config_file_path, encoding='latin-1')
+        if (
+            self.config_file_path.exists()
+            and not cfg.read_or_reset(self.config_file_path, encoding='latin-1')
+            and self.src_config_file_path.exists()
+        ):
+            # start again from the game's own file
+            cfg.read(self.src_config_file_path, encoding='latin-1')
 
         if not cfg.has_section('debug'):
             cfg.add_section('debug')
@@ -153,9 +156,12 @@ class FalloutBase(Emulator):
 
         ## INI Configuration
         ini = CaseSensitiveConfigParser(interpolation=None)
-        if self.ini_file_path.exists():
-            if not ini.read_or_reset(self.ini_file_path, encoding='latin-1') and self.src_ini_file_path.exists():
-                ini.read(self.src_ini_file_path, encoding='latin-1')
+        if (
+            self.ini_file_path.exists()
+            and not ini.read_or_reset(self.ini_file_path, encoding='latin-1')
+            and self.src_ini_file_path.exists()
+        ):
+            ini.read(self.src_ini_file_path, encoding='latin-1')
 
         # [MAIN]
         if not ini.has_section('MAIN'):

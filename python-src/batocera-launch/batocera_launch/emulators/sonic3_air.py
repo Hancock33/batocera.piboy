@@ -23,7 +23,7 @@ from __future__ import annotations
 import json
 import shutil
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.fs import keep_damaged_copy
@@ -78,7 +78,7 @@ class Sonic3AIR(Emulator):
         json_text = json_text.replace(f'"WindowSize": "{current_resolution}"', f'"WindowSize": "{new_resolution}"')
         config_dest_file.write_text(json_text)
 
-        settings_data = {}
+        settings_data: dict[str, Any] = {}
         if settings_file.exists():
             try:
                 settings_data = json.loads(settings_file.read_text())
