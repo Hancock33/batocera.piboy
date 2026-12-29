@@ -259,7 +259,8 @@ wine_options() {
     else
         # System is X.org, run as normal
         echo "*** System is X.org. Running in standard X11 mode. ***"
-        setxkbmap "${KEYBOARD}"
+        # no layout set: keep the one of the desktop
+        [[ -n "${KEYBOARD}" ]] && setxkbmap "${KEYBOARD}"
     fi
 
     # ESYNC and FSYNC are deprecated in favour of NTSYNC with modern Wine and kernel.

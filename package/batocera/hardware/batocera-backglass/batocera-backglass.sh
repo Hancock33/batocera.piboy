@@ -7,7 +7,7 @@ PARAMSFILE="/var/run/batocera-backglass.params"
 LOGFILE="/userdata/system/logs/backglass.log"
 
 do_help() {
-    echo "${1} enable <output_device> [theme]" >&2
+    echo "${1} enable <x> <y> <width> <height> [theme]" >&2
     echo "${1} enable" >&2
     echo "${1} restart" >&2
     echo "${1} disable" >&2
@@ -124,15 +124,19 @@ case "${ACTION}" in
         ;;
 
     "restart")
+        if ! test -f "${PARAMSFILE}"
+        then
+            echo "batocera-backglass was never enabled" >&2
+            exit 1
+        fi
+        read -r X Y WIDTH HEIGHT THEME < "${PARAMSFILE}"
+
         if isRunning
         then
-            kill -15 $(cat "${PIDFILE}")
+            PID=$(cat "${PIDFILE}")
+            kill -15 ${PID}
+            timeout 5 tail -s 0.1 -q --pid=${PID} -f /dev/null
             rm -f "${PIDFILE}"
-        fi
-
-        if test -f "${PARAMSFILE}"
-        then
-	    read -r X Y WIDTH HEIGHT THEME < "${PARAMSFILE}"
         fi
 
         # Pull system settings overrides if chosen

@@ -479,8 +479,8 @@ class Duckstation(Emulator):
                 settings.set(section, option, f'{sdl}/{binding}')
 
             # D-Pad to Joystick
-            digitalmode = self.config.get_str('duckstation_digitalmode')
-            settings.set(section, 'AnalogDPadInDigitalMode', digitalmode or 'false')
+            digitalmode = self.config.get_bool('duckstation_digitalmode')
+            settings.set(section, 'AnalogDPadInDigitalMode', 'true' if digitalmode else 'false')
             if digitalmode and controller_type == 'AnalogController':
                 # the legacy core needs a chord, the current one toggles on Guide alone
                 settings.set(section, 'Analog', f'{sdl}/Guide')

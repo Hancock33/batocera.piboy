@@ -288,6 +288,12 @@ class PS3PKGExtractor:
         elif self.pkg_type != self.PKG_RELEASE_TYPE_DEBUG:
             raise RuntimeError(f"Unknown pkg_type 0x{self.pkg_type:04X}")
 
+        # an unfinished download would give a broken game and its .pkg would be deleted
+        expected = self.data_offset + self.data_size
+        actual = os.path.getsize(self.pkg_path)
+        if actual < expected:
+            raise RuntimeError(f"incomplete .pkg: {actual} bytes instead of {expected}")
+
         entries = self._parse_entries()
 
         for idx, entry in enumerate(entries):
@@ -304,7 +310,10 @@ class PS3PKGExtractor:
                     or f"file_{idx:04d}")
 
             is_dir = (entry["type"] & 0xFF) == self.PKG_ENTRY_FOLDER
-            dest   = os.path.join(output_dir, *name.replace("\\", "/").split("/"))
+            parts  = name.replace("\\", "/").split("/")
+            if ".." in parts:
+                raise RuntimeError(f"unsafe path in .pkg: {name}")
+            dest   = os.path.join(output_dir, *parts)
 
             if is_dir:
                 os.makedirs(dest, exist_ok=True)
@@ -603,7 +612,7 @@ def safe_filename(name):
 
 
 # trailing trial/demo marker, e.g. "... - Trial", "... (Trial)", "... [Demo]"
-_TRIAL_SUFFIX = re.compile(r'\s*[--:(\[]?\s*(?:trial|demo)\s*[)\]]?\s*$', re.IGNORECASE)
+_TRIAL_SUFFIX = re.compile(r'(?:\s*[-\u2013:(\[]\s*|\s+)(?:trial|demo)\s*[)\]]?\s*$', re.IGNORECASE)
 
 def strip_trial(name):
     """Drop a trailing Trial/Demo marker (the game is unlocked by a licence)."""

@@ -112,8 +112,9 @@ class CatacombGL(Emulator):
 
         # Check and extend the command array with specific arguments
         for keyword, argument in {
-            'abyss': '--abyss',
+            # first match wins
             'abyss_sw13': '--abyss_sw13',
+            'abyss': '--abyss',
             'descent': '--descent',
             'cat3d': '--descent',
             'armageddon': '--armageddon',
@@ -122,5 +123,6 @@ class CatacombGL(Emulator):
             if keyword in rom_file_name:
                 _logger.debug('Version requested: %s', keyword)
                 args.append(argument)
+                break
 
         return Command(args, env={'SDL_JOYSTICK_HIDAPI': '0'})

@@ -75,3 +75,12 @@ def test_falls_back_to_es_input_without_the_players_file(fake_fs: FakeFilesystem
     (controller,) = Controller.load_for_players([_player()])
 
     assert controller.inputs['a'].id == '0'
+
+
+def test_skips_a_damaged_file(fake_fs: FakeFilesystem) -> None:
+    _write(ES_PLAYERS_INPUT, '<inputList><inputConfig')
+    _write(SYSTEM_ES_DIR / 'es_input.cfg', _input_list('0'))
+
+    (controller,) = Controller.load_for_players([_player()])
+
+    assert controller.inputs['a'].id == '0'

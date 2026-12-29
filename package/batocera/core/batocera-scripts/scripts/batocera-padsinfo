@@ -30,10 +30,10 @@ print_xml() {
   printf '<pads>\n'
   for padbat in /sys/class/power_supply/*/device/input/input*/event*; do
       device_path="/dev/$(read_value DEVNAME "${padbat}/uevent")"
-      sdlpad="$(printf "${sdl_info}" | grep -E "^${device_path} " | cut -d ' ' -f 2)"
+      sdlpad="$(printf '%s\n' "${sdl_info}" | grep -E "^${device_path} " | cut -d ' ' -f 2)"
       if [ "${sdlpad}" ]; then
         battery_info="$(echo "${padbat}" | sed -e s+"device/input/input[0-9]*/event[0-9]*$"+""+)/uevent"
-        device_name=$(cat "${padbat}/device/name")
+        device_name=$(sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g' "${padbat}/device/name")
         battery_capacity=$(read_battery_capacity "${battery_info}")
         battery_status=$(read_value POWER_SUPPLY_STATUS "${battery_info}")
         printf '  <pad device="%s" name="%s" id="%s" battery="%s" status="%s" />\n' \

@@ -48,6 +48,8 @@ class TGBDual(Core):
             with self.rom.open() as fp:
                 for line in fp:
                     gb_multi_text = line.strip()
+                    if not gb_multi_text:
+                        continue
                     if gb_multi_text.lower().startswith('gb:'):
                         roms.append((ROMS / 'gb' / gb_multi_text[3:], 'gb'))
                     elif gb_multi_text.lower().startswith('gbc:'):
