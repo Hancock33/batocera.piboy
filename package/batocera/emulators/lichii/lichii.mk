@@ -3,8 +3,8 @@
 # lichii
 #
 ################################################################################
-# Version: Commits on Dec 25, 2026
-LICHII_VERSION = build-817
+# Version: Commits on Dec 29, 2026
+LICHII_VERSION = build-861
 LICHII_SITE = $(call github,zortos293,Lichii,$(LICHII_VERSION))
 LICHII_LICENSE = GPL-3.0+
 LICHII_LICENSE_FILES = LICENSE.txt

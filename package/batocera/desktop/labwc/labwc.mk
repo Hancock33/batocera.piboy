@@ -3,8 +3,8 @@
 # labwc
 #
 ################################################################################
-# Version: Commits on Oct 30, 2026
-LABWC_VERSION = 0.20.3
+# Version: Commits on Dec 29, 2026
+LABWC_VERSION = 0.20.4
 LABWC_SITE = $(call github,labwc,labwc,$(LABWC_VERSION))
 LABWC_LICENSE = GPL-2.0
 LABWC_LICENSE_FILES = LICENSE
