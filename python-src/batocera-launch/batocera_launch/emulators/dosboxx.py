@@ -20,7 +20,6 @@
 
 from __future__ import annotations
 
-import shutil
 from typing import TYPE_CHECKING
 
 from batocera_common.configparser import CaseSensitiveConfigParser
@@ -34,6 +33,23 @@ from batocera_launch import (
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+
+def _split_autoexec(text: str, /) -> tuple[str, str]:
+    """Separate the settings from the [autoexec] sections, which hold DOS commands and not key=value lines."""
+    settings: list[str] = []
+    autoexec: list[str] = []
+    in_autoexec = False
+
+    for line in text.splitlines(keepends=True):
+        stripped = line.strip()
+        if stripped.startswith('[') and stripped.endswith(']'):
+            in_autoexec = stripped.lower() == '[autoexec]'
+            if in_autoexec:
+                continue
+        (autoexec if in_autoexec else settings).append(line)
+
+    return ''.join(settings), ''.join(autoexec)
 
 
 @cached_dataclass
@@ -58,10 +74,11 @@ class DosBoxx(Emulator):
         ini_settings = CaseSensitiveConfigParser(interpolation=None)
         custom_config_file = self.config_dir / 'dosboxx-custom.conf'
 
-        # Copy config file to custom config file to avoid overwriting by dosbox-x
+        # Write to a custom config file to avoid overwriting by dosbox-x
+        autoexec = ''
         if config_file.exists():
-            shutil.copy2(config_file, custom_config_file)
-            ini_settings.read(custom_config_file)
+            settings, autoexec = _split_autoexec(config_file.read_text(errors='surrogateescape'))
+            ini_settings.read_string(settings, source=str(config_file))
 
         if not ini_settings.has_section('sdl'):
             ini_settings.add_section('sdl')
@@ -72,8 +89,10 @@ class DosBoxx(Emulator):
             ini_settings.add_section('dosbox')
         ini_settings.set('dosbox', 'working directory option', 'noprompt')
 
-        with custom_config_file.open('w') as config:
+        with custom_config_file.open('w', errors='surrogateescape') as config:
             ini_settings.write(config)
+            if autoexec:
+                config.write(f'[autoexec]\n{autoexec.rstrip()}\n')
 
         # -fullscreen removed as it crashes on N2
         args: list[str | Path] = ['/usr/bin/dosbox-x', '-exit']

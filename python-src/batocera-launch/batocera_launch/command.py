@@ -49,7 +49,16 @@ async def _log_emulator_output(stream: asyncio.StreamReader, level: int, prefix:
     window_start = loop.time()
     logged = suppressed = 0
 
-    while line := await stream.readline():
+    while True:
+        try:
+            line = await stream.readline()
+        except ValueError:
+            # longer than the buffer of the stream, which drops it and carries on
+            line = b'(line too long to log)'
+
+        if not line:
+            break
+
         now = loop.time()
         if now - window_start >= 1:
             if suppressed:
