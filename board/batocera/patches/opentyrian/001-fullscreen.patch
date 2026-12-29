@@ -9,11 +9,11 @@ Use display 0 as the default full screen display.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/config.c b/src/config.c
-index 76a3b0a..bf4b8ed 100644
+index e1a1585..03aca34 100644
 --- a/src/config.c
 +++ b/src/config.c
-@@ -247,7 +247,7 @@ Config opentyrian_config;  // implicitly initialized
- bool load_opentyrian_config(void)
+@@ -247,7 +247,7 @@ static const char *const opentyrianConfigFilename = "opentyrian.cfg";
+ static void loadOpenTyrianConfig(void)
  {
  	// defaults
 -	fullscreen_display = -1;
