@@ -290,6 +290,22 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
             if we_initialized_sdl:
                 sdl3.quit_subsystem(sdl3.InitFlags.JOYSTICK)
 
+    @staticmethod
+    def __read_keys_file(file: Path, /) -> _KeysConfig | None:
+        """Read a keys file, or None if it is damaged: these are edited by hand and must not stop the game."""
+        try:
+            values = json.loads(file.read_text())
+            valid = all('trigger' in action for actions in values.values() for action in actions)
+        except (OSError, ValueError, AttributeError, TypeError) as e:
+            _logger.error('ignoring keys file %s: %s', file, e)
+            return None
+
+        if not valid:
+            _logger.error('ignoring keys file %s: an action has no trigger', file)
+            return None
+
+        return values
+
     def __build_merged_keys_file(self) -> Path | None:
         # consider files here in this order to get a configuration
         files_to_merge = [
@@ -308,14 +324,14 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
                 EVMAPY_SHARE_DIR / f'{self.emulator}.keys',
                 EVMAPY_SHARE_DIR / 'any.keys',
             ]
-            if keys_file.exists()
+            if keys_file.exists() and self.__read_keys_file(keys_file) is not None
         ]
 
         # merge conditionally on the global hotkeys file until it is set everywhere
         keys_file = EVMAPY_SHARE_DIR / 'hotkeys.keys'
         user_keys_file = CONFIGS / 'hotkeys.keys'  # prefer the custom one
 
-        if user_keys_file.exists():
+        if user_keys_file.exists() and self.__read_keys_file(user_keys_file) is not None:
             keys_file = user_keys_file
 
         if keys_file.exists():

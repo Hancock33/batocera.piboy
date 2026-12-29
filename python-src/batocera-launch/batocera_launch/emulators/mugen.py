@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+import codecs
 import os
 import subprocess
 from pathlib import Path
@@ -94,7 +95,7 @@ _PRESETS: dict[str, dict[str, dict[str, str]]] = {
 
 
 def _mugen_version(settings_path: Path, /) -> str:
-    for line in settings_path.read_text(encoding='utf-8-sig').splitlines():
+    for line in settings_path.read_text(encoding='utf-8-sig', errors='surrogateescape').splitlines():
         stripped = line.strip()
         if stripped.startswith('[') and stripped.endswith(']') and stripped[1:-1] == 'Video Win':
             return 'old'
@@ -210,9 +211,11 @@ class Mugen(Emulator):
                 'Config': {'GameWidth': str(self.resolution.width), 'GameHeight': str(self.resolution.height)},
             }
 
-        lines = settings_path.read_text(encoding='utf-8-sig').splitlines(keepends=True)
+        # many games use an older encoding (Shift-JIS, Latin-1), so keep any other bytes and the BOM as they are
+        encoding = 'utf-8-sig' if settings_path.read_bytes().startswith(codecs.BOM_UTF8) else 'utf-8'
+        lines = settings_path.read_text(encoding=encoding, errors='surrogateescape').splitlines(keepends=True)
         new_config = _merge_ini(lines, sections_to_update)
-        settings_path.write_text(''.join(new_config), encoding='utf-8-sig')
+        settings_path.write_text(''.join(new_config), encoding=encoding, errors='surrogateescape')
 
         # Don't use a virtual desktop - fixes handhelds with rotated displays
         subprocess.run(['/usr/bin/batocera-settings-set', 'mugen.virtual_desktop', '0'], check=True)

@@ -55,6 +55,11 @@ _CONTROLS: Final = (
 )
 
 
+def _setting_name(line: str, /) -> str:
+    """The command and its setting or button, without the value."""
+    return ' '.join(line.split()[:2]).lower()
+
+
 @cached_dataclass
 class Vkquake3(Emulator):
     needs_sdl_game_controller_config = True
@@ -100,7 +105,8 @@ class Vkquake3(Emulator):
                 file.writelines(controls)
             return
 
-        with filename.open('r+') as file:
+        # the game does not write UTF-8, so keep any other bytes as they are
+        with filename.open('r+', errors='surrogateescape') as file:
             lines = file.readlines()
             file.seek(0)
             file.truncate()
@@ -131,13 +137,9 @@ class Vkquake3(Emulator):
 
                 file.write(line)
 
-            # Add the missing lines at the end of the file
-            for line in defaults:
-                if line not in lines:
-                    file.write(line)
-            for line in controls:
-                if line not in lines:
-                    file.write(line)
+            # Add the missing settings at the end of the file, but keep the buttons changed in the game
+            names = {_setting_name(line) for line in lines}
+            file.writelines(line for line in (*defaults, *controls) if _setting_name(line) not in names)
 
     def _write_cfg_files(self) -> None:
         # create the cfg files for each quake3 rom / mod folder

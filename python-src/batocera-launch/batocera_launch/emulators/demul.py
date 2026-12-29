@@ -59,13 +59,6 @@ done
 """
 
 
-def _sync_directories(source_dir: Path, dest_dir: Path, /) -> None:
-    dcmp = filecmp.dircmp(source_dir, dest_dir)
-    # Files that are only in the source directory or are different
-    for name in [*dcmp.diff_files, *dcmp.left_only]:
-        shutil.copy2(source_dir / name, dest_dir / name)
-
-
 @cached_dataclass
 class Demul(Emulator):
     @property
@@ -97,12 +90,9 @@ class Demul(Emulator):
         # Create dir & copy demul binary to wine bottle as necessary
         source_emu = Path('/usr/bin/demul')
 
-        if not emupath.exists():
-            shutil.copytree(source_emu, emupath)
-
-        # Check binary then copy updated files as necessary
-        if not filecmp.cmp(source_emu / 'demul.exe', emupath / 'demul.exe'):
-            _sync_directories(source_emu, emupath)
+        # also when the binary changed, with the subfolders as the plugins have to match it
+        if not (emupath / 'demul.exe').is_file() or not filecmp.cmp(source_emu / 'demul.exe', emupath / 'demul.exe'):
+            shutil.copytree(source_emu, emupath, dirs_exist_ok=True)
 
         wine_runner.install_wine_trick('d3dcompiler_47', environment={'WINEARCH': 'win32'})
 
