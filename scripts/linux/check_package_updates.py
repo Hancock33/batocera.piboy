@@ -424,6 +424,31 @@ def gitlab_tag_info(repo, tag):
     return ""
 
 
+# --- PLAIN GIT ---
+# For hosts whose web pages and API are behind an anti-bot challenge
+
+def git_ls_remote(url, *args):
+    try:
+        res = subprocess.run(["git", "ls-remote", *args[:-1], url, *args[-1:]],
+                             capture_output=True, text=True, timeout=30,
+                             env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return res.stdout
+
+
+def git_latest_tag(url):
+    """Highest plain release tag, with or without a leading v."""
+    tags = re.findall(r'refs/tags/(v?\d+(?:\.\d+)+)$',
+                      git_ls_remote(url, "--tags", "--refs", "*"), re.M)
+    return max(tags, key=lambda t: [int(x) for x in t.lstrip("v").split(".")], default="")
+
+
+def git_latest_commit(url, branch=None):
+    ref = f"refs/heads/{branch}" if branch else "HEAD"
+    return git_ls_remote(url, ref).partition("\t")[0]
+
+
 # --- SPECIALISED WEBSITES ---
 
 def richwhitehouse_latest():
@@ -727,19 +752,6 @@ def cabextract_latest():
     return ""
 
 
-def pacman_latest(url):
-    """Highest release tag of the git repository, the web pages and the API of
-    the Arch GitLab are behind an anti-bot challenge."""
-    try:
-        res = subprocess.run(["git", "ls-remote", "--tags", "--refs", url],
-                             capture_output=True, text=True, timeout=30,
-                             env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
-    except (OSError, subprocess.TimeoutExpired):
-        return ""
-    tags = re.findall(r'refs/tags/(v\d+(?:\.\d+)+)$', res.stdout, re.M)
-    return max(tags, key=lambda t: [int(x) for x in t[1:].split(".")], default="")
-
-
 def pmutils_latest():
     html = fetch_url("https://pm-utils.freedesktop.org/releases/")
     if html:
@@ -747,30 +759,6 @@ def pmutils_latest():
         if matches:
             return matches[-1]
     return ""
-
-
-def gitlab_freedesktop_latest_tag(repo):
-    """Uses freedesktop GitLab REST API directly to retrieve tags securely without Cloudflare blocks."""
-    encoded = urllib.parse.quote_plus(repo)
-    api_url = f"https://gitlab.freedesktop.org/api/v4/projects/{encoded}/repository/tags?per_page=1"
-    res = fetch_url(api_url, as_json=True, silent=True)
-    if isinstance(res, dict) and res.get("__blocked__") == "anubis":
-        return "BLOCKED-BY-ANTIBOT", ""
-    if res and isinstance(res, list) and len(res) > 0:
-        tag = res[0].get("name", "")
-        date = res[0].get("commit", {}).get("committed_date", "")
-        if date:
-            date = date.split("T")[0]
-        return tag, date
-
-    # Tier 2: Fallback to HTML parsing
-    html = fetch_url(f"https://gitlab.freedesktop.org/{repo}/-/tags", silent=True)
-    tag = ""
-    if html:
-        m = re.search(r'/-/tags/([^"/#?\s]+)', html)
-        if m:
-            tag = m.group(1)
-    return tag, ""
 
 
 def floodgap_xa_latest():
@@ -794,23 +782,6 @@ def adwaita_icon_theme_latest():
                 if matches_tar:
                     return matches_tar[-1]
     return ""
-
-
-def sourcehut_latest_tag(repo):
-    html = fetch_url(f"https://git.sr.ht/{repo}/refs/")
-    tag = ""
-    if html:
-        m = re.search(r'archive/(.*?)\.tar', html)
-        if m:
-            tag = m.group(1)
-    date = ""
-    if tag:
-        html_t = fetch_url(f"https://git.sr.ht/{repo}/refs/{tag}")
-        if html_t:
-            m_d = re.search(r'datetime="([^"]+?)"[^>]*>.*?UTC', html_t)
-            if m_d:
-                date = m_d.group(1)
-    return tag, date
 
 
 # --- BUILDROOT FILE PARSING LOGIC ---
@@ -1164,48 +1135,22 @@ def get_pkg_versions(pkg, props):
     elif "cabextract.org.uk" in site:
         net_version = cabextract_latest()
     elif "/pacman" in site:
-        net_version = pacman_latest(site)
+        net_version = git_latest_tag(site)
     elif "pm-utils.freedesktop.org" in site:
         net_version = pmutils_latest()
 
-    elif "gitlab.freedesktop.org" in site:
-        m = re.search(r'\.org/([^/]+/[^/]+)', site)
+    elif "gitlab.freedesktop.org" in site or "git.sr.ht" in site:
+        m = re.match(r'https://[^/]+/[^/]+/[^/]+', site)
         if m:
-            repo = m.group(1).strip()
-            if _DEBUG:
-                print(f"[DEBUG] {pkg}: gitlab.freedesktop.org repo={repo!r}", file=sys.stderr)
-            tag, date = gitlab_freedesktop_latest_tag(repo)
-            if _DEBUG:
-                print(f"[DEBUG] {pkg}: gitlab_freedesktop_latest_tag -> tag={tag!r} date={date!r}",
-                      file=sys.stderr)
-            net_version = combine_ver_date(tag, date)
-            tag_query = f"v{cur_version_raw}" if pkg == "libliftoff" else cur_version_raw
-            html_t = fetch_url(f"https://gitlab.freedesktop.org/{repo}/-/tags/{tag_query}")
-            cur_date = ""
-            if html_t:
-                m_d = re.search(r'data-container="body">([^<]+)</time>', html_t)
-                if m_d:
-                    cur_date = m_d.group(1)
-            cur_version_display = combine_ver_date(cur_version_raw, cur_date)
+            if is_hash:
+                net_version = git_latest_commit(m.group(0), branch or None)
+            else:
+                net_version = git_latest_tag(m.group(0))
 
     elif "floodgap.com" in site:
         net_version = floodgap_xa_latest()
     elif "adwaita-icon-theme" in site:
         net_version = adwaita_icon_theme_latest()
-
-    elif "git.sr.ht" in site:
-        m = re.search(r'\.ht/([^/]+/[^/]+)', site)
-        if m:
-            repo = m.group(1).strip()
-            tag, date = sourcehut_latest_tag(repo)
-            net_version = combine_ver_date(tag, date)
-            html_t = fetch_url(f"https://git.sr.ht/{repo}/refs/v{cur_version_raw}")
-            cur_date = ""
-            if html_t:
-                m_d = re.search(r'datetime="([^"]+?)"[^>]*>.*?UTC', html_t)
-                if m_d:
-                    cur_date = m_d.group(1)
-            cur_version_display = combine_ver_date(cur_version_raw, cur_date)
 
     # Keep the "v" when the current version has one, --update writes it back
     if net_version.startswith("v") and not cur_version_raw.startswith("v"):
@@ -1307,16 +1252,11 @@ def run_check(packages):
 
     results.sort(key=lambda x: x[0])
 
-    CYAN = "\033[1;36m"
-
     for pkg, cur, net in results:
         cur_v = _version_only(cur)
         net_v = _version_only(net)
 
-        if net.startswith("BLOCKED-BY-ANTIBOT"):
-            msg = "(blocked by anti-bot challenge - check manually)"
-            print(f"| {pkg:<40} | {CYAN}{msg:<60}{RESET} | {cur:<60} |")
-        elif cur.startswith("master"):
+        if cur.startswith("master"):
             print(f"| {pkg:<40} | {net:<60} | {YELLOW}{cur:<60}{RESET} |")
         elif net_v and net_v == cur_v:
             print(f"| {pkg:<40} | {'':<60} | {GREEN}{cur:<60}{RESET} |")
