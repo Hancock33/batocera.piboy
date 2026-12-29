@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 29, 2026
-DUCKSTATION_PATCHES_VERSION = 6b9645b18abf2cf4df06d5d48e342a654476e3ea
+DUCKSTATION_PATCHES_VERSION = 9d0629204cf34f37468bc0cd4add8902c5801bbc
 DUCKSTATION_PATCHES_SITE = $(call github,duckstation,chtdb,$(DUCKSTATION_PATCHES_VERSION))
 DUCKSTATION_PATCHES_LICENSE = MIT (scripts), copyright of the original authors (cheats and patches)
 DUCKSTATION_PATCHES_LICENSE_FILES = LICENSE
