@@ -5,13 +5,13 @@ Subject: [PATCH] Add fps/framecount, gfx backend and audio driver features
 
 Allow the emulators to declare these options in the features file.
 ---
- es-app/src/CustomFeatures.cpp |    4 ++++
- es-app/src/CustomFeatures.h   |    5 ++++-
- es-app/src/guis/GuiMenu.cpp   |   39 ++++++++++++++++++++++++++++++++++++++-
+ es-app/src/CustomFeatures.cpp        |    4 +++
+ es-app/src/CustomFeatures.h          |    5 +++-
+ es-app/src/guis/GuiGamesSettings.cpp |   39 +++++++++++++++++++++++++++++++++-
  3 files changed, 46 insertions(+), 2 deletions(-)
 
 diff --git a/es-app/src/CustomFeatures.cpp b/es-app/src/CustomFeatures.cpp
-index a7a0287..94c924c 100644
+index a7a0287..d72c776 100644
 --- a/es-app/src/CustomFeatures.cpp
 +++ b/es-app/src/CustomFeatures.cpp
 @@ -41,6 +41,8 @@ EmulatorFeatures::Features EmulatorFeatures::parseFeatures(const std::string fea
@@ -33,7 +33,7 @@ index a7a0287..94c924c 100644
  
  	return ret;
 diff --git a/es-app/src/CustomFeatures.h b/es-app/src/CustomFeatures.h
-index 53c5412..6d964e3 100644
+index 53c5412..e67cc8b 100644
 --- a/es-app/src/CustomFeatures.h
 +++ b/es-app/src/CustomFeatures.h
 @@ -97,7 +97,10 @@ public:
@@ -48,21 +48,21 @@ index 53c5412..6d964e3 100644
  		all = 0x0FFFFFFF
  	};
  
-diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
-index 7c82be2..0b9cbc9 100644
---- a/es-app/src/guis/GuiMenu.cpp
-+++ b/es-app/src/guis/GuiMenu.cpp
-@@ -3042,7 +3042,7 @@ void GuiMenu::openGamesSettings()
- 	s->addWithDescription(_("SHOW SAVESTATE MANAGER"), _("Display savestate manager before launching a game."), showSaveStates);
- 	s->addSaveFunc([showSaveStates] { SystemConf::getInstance()->set("global.savestates", showSaveStates->getSelected()); });
+diff --git a/es-app/src/guis/GuiGamesSettings.cpp b/es-app/src/guis/GuiGamesSettings.cpp
+index 701ae02..0bc9114 100644
+--- a/es-app/src/guis/GuiGamesSettings.cpp
++++ b/es-app/src/guis/GuiGamesSettings.cpp
+@@ -91,7 +91,7 @@ GuiGamesSettings::GuiGamesSettings(Window* window) : GuiSettings(window, _("GAME
+ 	addWithDescription(_("SHOW SAVESTATE MANAGER"), _("Display savestate manager before launching a game."), showSaveStates);
+ 	addSaveFunc([showSaveStates] { SystemConf::getInstance()->set("global.savestates", showSaveStates->getSelected()); });
  
--	s->addGroup(_("DEFAULT GLOBAL SETTINGS"));
-+	s->addGroup(_("DEFAULT DRIVER SETTINGS"));
+-	addGroup(_("DEFAULT GLOBAL SETTINGS"));
++	addGroup(_("DEFAULT DRIVER SETTINGS"));
  
  	// Screen ratio choice
  	if (!hasGlobalFeature("ratio"))
-@@ -3060,6 +3060,43 @@ void GuiMenu::openGamesSettings()
- 		s->addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("global.videomode", videoModeOptionList->getSelected()); });
+@@ -109,6 +109,43 @@ GuiGamesSettings::GuiGamesSettings(Window* window) : GuiSettings(window, _("GAME
+ 		addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("global.videomode", videoModeOptionList->getSelected()); });
  	}
  
 +	// GFX Driver
@@ -70,8 +70,8 @@ index 7c82be2..0b9cbc9 100644
 +	{
 +		auto gfx_backend = std::make_shared<OptionListComponent<std::string>>(mWindow, _("GRAPHICS API"));
 +		gfx_backend->addRange({ { _("AUTO"), "auto" },{ _("OpenGL") , "gl" },{ _("GLCore") , "glcore" },{ _("SDL2") , "sdl2" },{ _("Vulkan") , "vulkan" } }, SystemConf::getInstance()->get("global.gfxbackend"));
-+		s->addWithLabel(_("GRAPHICS API"), gfx_backend);
-+		s->addSaveFunc([gfx_backend] { SystemConf::getInstance()->set("global.gfxbackend", gfx_backend->getSelected()); });
++		addWithLabel(_("GRAPHICS API"), gfx_backend);
++		addSaveFunc([gfx_backend] { SystemConf::getInstance()->set("global.gfxbackend", gfx_backend->getSelected()); });
 +	}
 +
 +	// Audio Driver
@@ -79,28 +79,28 @@ index 7c82be2..0b9cbc9 100644
 +	{
 +		auto audiodriver = std::make_shared<OptionListComponent<std::string>>(mWindow, _("AUDIO API"));
 +		audiodriver->addRange({ { _("AUTO"), "auto" },{ _("ALSA") , "alsa" },{ _("TinyALSA") , "tinyalsa" },{ _("PipeWire") , "pipewire" },{ _("PulseAudio") , "pulse" },{ _("SDL2") , "sdl2" },{ _("NULL") , "null" } }, SystemConf::getInstance()->get("global.audio_driver"));
-+		s->addWithLabel(_("AUDIO API"), audiodriver);
-+		s->addSaveFunc([audiodriver] { SystemConf::getInstance()->set("global.audio_driver", audiodriver->getSelected()); });
++		addWithLabel(_("AUDIO API"), audiodriver);
++		addSaveFunc([audiodriver] { SystemConf::getInstance()->set("global.audio_driver", audiodriver->getSelected()); });
 +	}
 +
-+	s->addGroup(_("DEFAULT FRAME MONITORING SETTINGS"));
-+ 	// FPS
++	addGroup(_("DEFAULT FRAME MONITORING SETTINGS"));
++	// FPS
 +	if (!hasGlobalFeature("fps_show"))
-+ 	{
-+ 		auto fps_show_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("FRAMERATE"));
-+ 		fps_show_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.fps_show"));
-+		s->addWithLabel(_("FRAMERATE"), fps_show_enabled);
-+		s->addSaveFunc([fps_show_enabled] { SystemConf::getInstance()->set("global.fps_show", fps_show_enabled->getSelected()); });
-+ 	}
-+ 
-+ 	// Frame Count
++	{
++		auto fps_show_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("FRAMERATE"));
++		fps_show_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.fps_show"));
++		addWithLabel(_("FRAMERATE"), fps_show_enabled);
++		addSaveFunc([fps_show_enabled] { SystemConf::getInstance()->set("global.fps_show", fps_show_enabled->getSelected()); });
++	}
++
++	// Frame Count
 +	if (!hasGlobalFeature("framecount_show"))
-+ 	{
-+ 		auto framecount_show_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("FRAMECOUNT"));
++	{
++		auto framecount_show_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("FRAMECOUNT"));
 +		framecount_show_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.framecount_show"));
-+		s->addWithLabel(_("FRAMECOUNT"), framecount_show_enabled);
-+		s->addSaveFunc([framecount_show_enabled] { SystemConf::getInstance()->set("global.framecount_show", framecount_show_enabled->getSelected()); });
-+ 	}
++		addWithLabel(_("FRAMECOUNT"), framecount_show_enabled);
++		addSaveFunc([framecount_show_enabled] { SystemConf::getInstance()->set("global.framecount_show", framecount_show_enabled->getSelected()); });
++	}
 +
  	// smoothing
  	if (!hasGlobalFeature("smooth"))

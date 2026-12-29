@@ -9,7 +9,7 @@ The feature is not available without this option.
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/es-app/src/services/HttpServerThread.cpp b/es-app/src/services/HttpServerThread.cpp
-index d5a1291..849874c 100644
+index 294de74..461b064 100644
 --- a/es-app/src/services/HttpServerThread.cpp
 +++ b/es-app/src/services/HttpServerThread.cpp
 @@ -886,7 +886,7 @@ void HttpServerThread::run()

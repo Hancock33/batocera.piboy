@@ -5,14 +5,14 @@ Subject: [PATCH] Support file comes from the saves folder, not system
 
 Correct the message shown before the file is created.
 ---
- es-app/src/guis/GuiMenu.cpp |    2 +-
+ es-app/src/guis/GuiDeveloperSettings.cpp |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
-index f76d814..33ab2c5 100644
---- a/es-app/src/guis/GuiMenu.cpp
-+++ b/es-app/src/guis/GuiMenu.cpp
-@@ -878,7 +878,7 @@ void GuiMenu::openDeveloperSettings()
+diff --git a/es-app/src/guis/GuiDeveloperSettings.cpp b/es-app/src/guis/GuiDeveloperSettings.cpp
+index 04ccf32..852ba59 100644
+--- a/es-app/src/guis/GuiDeveloperSettings.cpp
++++ b/es-app/src/guis/GuiDeveloperSettings.cpp
+@@ -201,7 +201,7 @@ void GuiDeveloperSettings::addTools()
  #if WIN32
  			std::string question = _("CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM INFORMATION (PASSWORDS ARE MASKED).");
  #else

@@ -9,10 +9,10 @@ Shorten the delay given to the running programs.
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/es-core/src/utils/Platform.cpp b/es-core/src/utils/Platform.cpp
-index 16b1278..cfb3dc1 100644
+index ae5d744..4e619c9 100644
 --- a/es-core/src/utils/Platform.cpp
 +++ b/es-core/src/utils/Platform.cpp
-@@ -200,7 +200,7 @@ namespace Utils
+@@ -201,7 +201,7 @@ namespace Utils
  #ifdef WIN32 // windows
  			return system("shutdown -s -t 0");
  #else // osx / linux
@@ -21,7 +21,7 @@ index 16b1278..cfb3dc1 100644
  #endif
  		}
  
-@@ -209,7 +209,7 @@ namespace Utils
+@@ -210,7 +210,7 @@ namespace Utils
  #ifdef WIN32 // windows
  			return system("shutdown -r -t 0");
  #else // osx / linux

@@ -5,19 +5,19 @@ Subject: [PATCH] Offer ntfs in the disk format fallback list
 
 It is used when the list of file systems cannot be read.
 ---
- es-app/src/guis/GuiMenu.cpp |    2 +-
+ es-app/src/guis/GuiSystemSettings.cpp |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
-index 0b9cbc9..86fd2b2 100644
---- a/es-app/src/guis/GuiMenu.cpp
-+++ b/es-app/src/guis/GuiMenu.cpp
-@@ -2298,7 +2298,7 @@ void GuiMenu::openSystemSettings()
-     if (selectedFormat.empty()) selectedFormat = "btrfs";
+diff --git a/es-app/src/guis/GuiSystemSettings.cpp b/es-app/src/guis/GuiSystemSettings.cpp
+index 86cb50f..aa20155 100644
+--- a/es-app/src/guis/GuiSystemSettings.cpp
++++ b/es-app/src/guis/GuiSystemSettings.cpp
+@@ -928,7 +928,7 @@ void GuiSystemSettings::addExternalDiskFormatOption()
  
-     std::vector<std::string> fstypes = ApiSystem::getInstance()->getFormatFileSystems();
--    if (fstypes.empty()) fstypes = { "ext4", "btrfs", "exfat" };
-+    if (fstypes.empty()) fstypes = { "ext4", "btrfs", "exfat", "ntfs" };
+ 	std::vector<std::string> fstypes = ApiSystem::getInstance()->getFormatFileSystems();
+ 	if (fstypes.empty())
+-		fstypes = { "ext4", "btrfs", "exfat" };
++		fstypes = { "ext4", "btrfs", "exfat", "ntfs" };
  
-     for (const auto& fs : fstypes) {
-         diskFormat->add(Utils::String::toUpper(fs), fs, selectedFormat == fs);
+ 	for (const auto& fs : fstypes)
+ 		options->add(Utils::String::toUpper(fs), fs, selected == fs);
