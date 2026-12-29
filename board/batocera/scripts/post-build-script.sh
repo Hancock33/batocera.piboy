@@ -8,7 +8,8 @@ set -e
 # BINARIES_DIR = images dir
 # TARGET_DIR = target dir
 
-BATOCERA_TARGET=$(sed -n 's/^BR2_PACKAGE_BATOCERA_TARGET_\([A-Z_0-9]*\)=y$/\1/p' "${BR2_CONFIG}")
+# skip the group symbols (X86_ANY, RPI_GLES2...), which are set along with the target
+BATOCERA_TARGET=$(sed -n -e '/_ANY=y$/d' -e '/_GLES[0-9]*=y$/d' -e '/_PLATFORM=y$/d' -e 's/^BR2_PACKAGE_BATOCERA_TARGET_\([A-Z_0-9]*\)=y$/\1/p' "${BR2_CONFIG}")
 INITD="${TARGET_DIR}/etc/init.d"
 
 # rename an init script to change its boot order, if it exists

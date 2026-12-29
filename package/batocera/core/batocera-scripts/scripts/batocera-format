@@ -37,6 +37,8 @@ is_android_disk() {
 }
 
 do_listDisks() {
+	KEEP=$(disks_to_keep)
+
 	echo "INTERNAL INTERNAL"
 	lsblk -n -P -o TYPE,NAME,SIZE,MODEL |
 	grep -E '^TYPE="disk" ' |
@@ -45,13 +47,8 @@ do_listDisks() {
 	while read XDRIVE XTEXT
 	do
 		is_android_disk "${XDRIVE}" && continue
-		for XKEEP in $(disks_to_keep)
-		do
-		if test "${XKEEP}" != "${XDRIVE}"
-		then
-			echo "${XDRIVE} ${XTEXT}"
-		fi
-		done
+		echo "${KEEP}" | grep -qx "${XDRIVE}" && continue
+		echo "${XDRIVE} ${XTEXT}"
 	done
 }
 
@@ -83,6 +80,12 @@ do_format() {
 	if ! test -e "/dev/${FORMATDISK}"
 	then
 	echo "invalid disk ${FORMATDISK}" >&2
+	return 1
+	fi
+
+	if ! do_listDisks | cut -d ' ' -f 1 | grep -qx "${FORMATDISK}"
+	then
+	echo "${FORMATDISK} is not a format target" >&2
 	return 1
 	fi
 
