@@ -37,6 +37,9 @@ define ECWOLF_INSTALL_TARGET_CMDS
 	ln -sf /usr/share/ecwolf/ecwolf $(TARGET_DIR)/usr/bin/ecwolf
 endef
 
+# The target package uses the build directory of the host package
+HOST_ECWOLF_SDK_STAMPS = NO
+
 $(eval $(cmake-package))
 $(eval $(host-cmake-package))
 $(eval $(emulator-info-package))

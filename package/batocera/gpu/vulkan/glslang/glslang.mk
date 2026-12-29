@@ -34,5 +34,8 @@ ifeq ($(BR2_PACKAGE_MESA3D),y)
 GLSLANG_DEPENDENCIES += mesa3d
 endif
 
+# host-shaderc uses the build directory of the host package
+HOST_GLSLANG_SDK_STAMPS = NO
+
 $(eval $(cmake-package))
 $(eval $(host-cmake-package))

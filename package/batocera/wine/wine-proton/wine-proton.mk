@@ -410,5 +410,8 @@ WINE_PROTON_POST_INSTALL_TARGET_HOOKS += WINE_PROTON_LINK_MONO
 endif
 endif
 
+# The target package uses the build directory of the host package
+HOST_WINE_PROTON_SDK_STAMPS = NO
+
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))

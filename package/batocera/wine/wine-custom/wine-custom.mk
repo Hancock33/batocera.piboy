@@ -376,6 +376,9 @@ endef
 
 WINE_CUSTOM_POST_INSTALL_TARGET_HOOKS += WINE_CUSTOM_REMOVE_INCLUDES_HOOK
 
+# The target package uses the build directory of the host package
+HOST_WINE_CUSTOM_SDK_STAMPS = NO
+
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))
 $(eval $(emulator-info-package))
