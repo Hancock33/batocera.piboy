@@ -58,6 +58,24 @@ def fetch(url, headers=None, data=None, timeout=10):
 def fetch_json(url, headers=None, data=None, timeout=10):
     return json.loads(fetch(url, {"Accept": "application/json", **(headers or {})}, data, timeout))
 
+# a saved file, empty when it is missing or damaged: the sign-in then starts again and replaces it
+def read_saved(path):
+    if not path.exists():
+        return {}
+    try:
+        saved = json.loads(path.read_text())
+    except (OSError, ValueError) as e:
+        print(f"{path} is damaged, ignoring it : {e}", flush=True)
+        return {}
+    return saved if isinstance(saved, dict) else {}
+
+def read_client_id(path):
+    client_id = path.read_text(errors="replace").strip() if path.exists() else ""
+    if not re.fullmatch(r"[0-9a-f-]{36}", client_id):
+        client_id = str(uuid.uuid4())
+        path.write_text(client_id)
+    return client_id
+
 class Mpv:
     def __init__(self, name, on_end, on_property):
         self.on_end = on_end
@@ -398,9 +416,7 @@ class Plex:
         self.auth_code = None
         self.auth_error = ""
         self.covers = {}
-        if not self.CLIENT_FILE.exists():
-            self.CLIENT_FILE.write_text(str(uuid.uuid4()))
-        self.client_id = self.CLIENT_FILE.read_text().strip()
+        self.client_id = read_client_id(self.CLIENT_FILE)
 
     def headers(self, token=None):
         headers = {"X-Plex-Product": "Batocera", "X-Plex-Version": "1.0", "X-Plex-Client-Identifier": self.client_id,
@@ -424,8 +440,7 @@ class Plex:
     def login(self):
         while True:
             self.auth_error = ""
-            if self.TOKEN_FILE.exists():
-                self.token = json.loads(self.TOKEN_FILE.read_text()).get("token")
+            self.token = read_saved(self.TOKEN_FILE).get("token") or self.token
             if not self.token:
                 self.pair()
                 continue
@@ -581,9 +596,7 @@ class Jellyfin:
         self.credentials = None
         self.fields_given = threading.Event()
         self.covers = {}
-        if not self.CLIENT_FILE.exists():
-            self.CLIENT_FILE.write_text(str(uuid.uuid4()))
-        self.client_id = self.CLIENT_FILE.read_text().strip()
+        self.client_id = read_client_id(self.CLIENT_FILE)
 
     def headers(self, token=None):
         values = {"Client": "Batocera", "Device": socket.gethostname(), "DeviceId": self.client_id, "Version": "1.0"}
@@ -650,9 +663,7 @@ class Jellyfin:
         configured = setting("jellyfin.server")
         if configured:
             return self.normalize(configured)
-        if self.SERVER_FILE.exists():
-            return json.loads(self.SERVER_FILE.read_text()).get("server")
-        return self.discover()
+        return read_saved(self.SERVER_FILE).get("server") or self.discover()
 
     # ES asks the user for these, then pairs again: see /auth/code and /auth/fields
     def ask(self, error, fields):
@@ -691,10 +702,9 @@ class Jellyfin:
                 self.ask(f"no Jellyfin server answers ({e})", ["server"])
                 continue
 
-            if self.TOKEN_FILE.exists():
-                saved = json.loads(self.TOKEN_FILE.read_text())
-                if saved.get("server") == self.server:
-                    self.token = saved.get("token")
+            saved = read_saved(self.TOKEN_FILE)
+            if saved.get("server") == self.server:
+                self.token = saved.get("token")
             if not self.token:
                 self.pair()
                 continue

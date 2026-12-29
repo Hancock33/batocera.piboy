@@ -272,6 +272,7 @@ def main():
                     print("Calibrate")
                     egun.set_event(ecodes.EV_KEY, ecodes.KEY_CONFIG, 1)
                     egun.calibrated = 0
+                    cal.dev_point = []
                     # pos to centre
                     points = cal.get_calibration_points()
                     egun.moveTargetTo(points,gun)

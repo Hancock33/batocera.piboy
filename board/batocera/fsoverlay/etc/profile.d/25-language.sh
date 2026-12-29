@@ -22,7 +22,7 @@ if [ "$settings_kb_variant" = "none" ] || [ -z "$settings_kb_variant" ]; then
 fi
 
 if [ -z "$settings_kb" ]; then
-    settings_kb=$(echo "${settings_lang}" | cut -c1-2 | tr '[:upper:]' '[:lower:]')
+    settings_kb="$(/usr/bin/batocera-keyboard default-layout "${settings_lang}" 2>/dev/null)"
 fi
 
 [ -z "$settings_kb" ] && settings_kb="us"

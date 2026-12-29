@@ -10,9 +10,41 @@ if [ ! -f "$RULES_FILE" ]; then
     exit 1
 fi
 
+# the layout for a language, when the user has not picked one
+function get_default_layout() {
+    local lang="$1" layout
+    if [ -z "$lang" ]; then
+        lang=$(batocera-settings-get system.language)
+    fi
+
+    case "$lang" in
+        en_GB*|cy*)       layout=gb ;;
+        en*|"")           layout=us ;;
+        pt_BR*)           layout=br ;;
+        es_MX*)           layout=latam ;;
+        ca*|eu*|gl*)      layout=es ;;
+        oc*)              layout=fr ;;
+        cs*)              layout=cz ;;
+        da*)              layout=dk ;;
+        et*)              layout=ee ;;
+        ja*)              layout=jp ;;
+        ko*)              layout=kr ;;
+        nb*|nn*)          layout=no ;;
+        sl*)              layout=si ;;
+        sv*)              layout=se ;;
+        zh*)              layout=cn ;;
+        # their layouts can't type latin letters or plain digits, needed for passwords and searches
+        ar*|el*|he*|uk*|vi*) layout=us ;;
+        *)                layout="${lang:0:2}" ;;
+    esac
+
+    list_layouts | grep -q "^${layout} " || layout=us
+    echo "$layout"
+}
+
 function get_current_layout() {
     local val=$(batocera-settings-get "$CONF_KEY_LAYOUT")
-    if [ -z "$val" ]; then echo "us"; else echo "$val"; fi
+    if [ -z "$val" ]; then get_default_layout; else echo "$val"; fi
 }
 
 function get_current_variant() {
@@ -66,6 +98,9 @@ case "$1" in
     list-variants)
         list_variants "$2"
         ;;
+    default-layout)
+        get_default_layout "$2"
+        ;;
     get)
         L=$(get_current_layout)
         V=$(get_current_variant)
@@ -89,7 +124,7 @@ case "$1" in
 
         ;;
     *)
-        echo "Usage: $0 {list-layouts|list-variants [layout]|get|set <layout> <variant>}"
+        echo "Usage: $0 {list-layouts|list-variants [layout]|default-layout [language]|get|set <layout> <variant>}"
         exit 1
         ;;
 esac
