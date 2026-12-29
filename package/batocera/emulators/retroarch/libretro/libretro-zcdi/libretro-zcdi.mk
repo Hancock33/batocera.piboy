@@ -3,8 +3,8 @@
 # libretro-zcdi
 #
 ################################################################################
-# Version: Commits on Dec 19, 2026
-LIBRETRO_ZCDI_VERSION = b098fe2db3184b54dd8b58c2919d600b12487cf1
+# Version: Commits on Dec 23, 2026
+LIBRETRO_ZCDI_VERSION = 747c15a6f5705bbeb7a4c81e4e4fd0fd5567416a
 LIBRETRO_ZCDI_SITE = $(call github,pastisme,zcdi,$(LIBRETRO_ZCDI_VERSION))
 LIBRETRO_ZCDI_LICENSE = GPL-3.0+
 LIBRETRO_ZCDI_LICENSE_FILES = LICENSE

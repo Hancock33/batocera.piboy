@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 29, 2026
-BATOCERA_EMULATIONSTATION_VERSION = 83c8bf0280aae4b09ea26bc5cdd3782ae4c523df
+BATOCERA_EMULATIONSTATION_VERSION = 0087b0a3a6a685650e94f4e2be4369fdb43e4e91
 BATOCERA_EMULATIONSTATION_SITE = $(call github,batocera-linux,batocera-emulationstation,$(BATOCERA_EMULATIONSTATION_VERSION))
 BATOCERA_EMULATIONSTATION_LICENSE = MIT, Apache-2.0, BSD-3-Clause
 BATOCERA_EMULATIONSTATION_DEPENDENCIES = alsa-lib batocera-es-system ffmpeg freetype libcurl libfribidi
