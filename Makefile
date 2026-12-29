@@ -34,6 +34,7 @@ endif
 PROJECT_DIR    := $(realpath $(CURDIR))
 DL_DIR         ?= $(PROJECT_DIR)/dl
 OUTPUT_DIR     ?= $(PROJECT_DIR)/output
+SDK_DIR        ?= $(PROJECT_DIR)/sdk
 CCACHE_DIR     ?= $(PROJECT_DIR)/buildroot-ccache
 LOCAL_MK       ?= $(PROJECT_DIR)/batocera.mk
 EXTRA_OPTS     ?=
@@ -172,6 +173,11 @@ help:
 	@echo '  <target>-rollback             - restore build output from a btrfs snapshot'
 	@echo '  <target>-toolchain            - build toolchain+llvm and snapshot (requires btrfs)'
 	@echo
+	@echo 'Host package reuse:'
+	@echo '  <target>-sdk-save             - build <target> and save its host packages as an SDK in SDK_DIR'
+	@echo '  <target>-sdk-restore          - set up a clean <target> build to reuse the saved host packages'
+	@echo '                                  (run <target>-clean before, and <target>-build after)'
+	@echo
 	@echo 'Maintenance:'
 	@echo '  <target>-find-build-dups      - list duplicate packages in the build directory'
 	@echo '  <target>-remove-build-dups    - remove duplicate packages from the build directory'
@@ -203,6 +209,7 @@ help:
 	@echo '  DIRECT_BUILD=1                - build natively instead of inside Docker'
 	@echo '  PARALLEL_BUILD=1              - enable per-package directories and parallel build'
 	@echo '  BATCH_MODE=1                  - non-interactive Docker mode'
+	@echo '  SDK_DIR=<dir>                 - directory of the saved SDKs (default: sdk)'
 	@echo '  EXTRA_OPTS="..."              - extra defconfig options (deprecated, use add-defconfig)'
 	@echo '  PKG=<pkg>                     - package name for <target>-pkg'
 	@echo '  CMD=<cmd>                     - command for <target>-shell or <target>-build'
@@ -226,6 +233,7 @@ vars:
 	@echo "Download directory: $(DL_DIR)"
 	@echo "Build directory:    $(OUTPUT_DIR)"
 	@echo "ccache directory:   $(CCACHE_DIR)"
+	@echo "SDK directory:      $(SDK_DIR)"
 	@echo "Extra defconfig:"
 	@sed -e '/^\s*$$/d' -e 's/^/  /' "$(USER_DEFCONFIG)"
 ifndef DIRECT_BUILD
@@ -416,6 +424,30 @@ endif
 	@$(MAKE) $*-build CMD=toolchain
 	@$(MAKE) $*-build CMD=llvm
 	@$(MAKE) $*-snapshot
+
+# The SDK is moved out of the images directory, as <target>-clean removes it
+%-sdk-save: %-supported
+	@$(MAKE) $*-build CMD='sdk BR2_SDK_PREFIX=$*-sdk' BUILD_MESSAGE='Building SDK'
+	@mkdir -p '$(SDK_DIR)'
+	@mv -f '$(TARGET_OUTPUT_DIR)/images/$*-sdk.tar.gz' '$(SDK_DIR)/$*.tar.gz'
+	@$(call MESSAGE,SDK saved to $(SDK_DIR)/$*.tar.gz)
+
+# The SDK is relocated to the host directory as seen by the build, which is
+# not the same path when it runs in a docker container
+%-sdk-restore: %-supported
+	@if [ ! -f '$(SDK_DIR)/$*.tar.gz' ]; then \
+		echo '$(SDK_DIR)/$*.tar.gz not found, run "make $*-sdk-save" first' >&2; \
+		exit 1; \
+	fi
+	@if [ -e '$(TARGET_OUTPUT_DIR)/host' ] || [ -e '$(TARGET_OUTPUT_DIR)/per-package' ]; then \
+		echo '$* is already built, run "make $*-clean" first' >&2; \
+		exit 1; \
+	fi
+	@$(call MESSAGE,Extracting SDK)
+	@mkdir -p '$(TARGET_OUTPUT_DIR)/host'
+	@tar xf '$(SDK_DIR)/$*.tar.gz' --strip-components=1 -C '$(TARGET_OUTPUT_DIR)/host'
+	@'$(TARGET_OUTPUT_DIR)/host/relocate-sdk.sh' '$(if $(DIRECT_BUILD),$(TARGET_OUTPUT_DIR),/$*)/host'
+	@$(MAKE) $*-build CMD=restore-sdk-stamps BUILD_MESSAGE='Restoring host packages'
 
 %-find-build-dups: %-supported _check_find
 	@$(FIND) $(TARGET_OUTPUT_DIR)/build -maxdepth 1 -type d -printf '%T@ %p %f\n' | sed -r 's:\-[0-9a-f\.]+$$::' | sort -k3 -k1 | uniq -f 2 -d | cut -d' ' -f2
