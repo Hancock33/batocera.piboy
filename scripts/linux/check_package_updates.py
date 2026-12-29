@@ -916,7 +916,7 @@ def get_pkg_versions(pkg, props):
     # Legacy blacklists
     no_site_patterns = [
         "-legacy", "qtsixa", "gpicase", "aml-dtbtools",
-        "img-gpu-powervr", "noto-cjk-fonts", "uboot-powkiddy-a13", "uboot-visionfive2"
+        "img-gpu-powervr", "noto-cjk-fonts", "uboot-powkiddy-a13"
     ]
     is_no_site = any(pat in pkg or pat in props["file"] for pat in no_site_patterns)
 
@@ -990,7 +990,14 @@ def get_pkg_versions(pkg, props):
                 cur_date = github_commit_info(repo, cur_version_raw)
                 cur_version_display = combine_ver_date(cur_version_raw, cur_date)
             else:
-                tag, date = github_latest_tag_filtered(repo, r'proton-wine-[0-9]') if pkg.startswith("wine-proton") else github_latest_tag(repo)
+                if pkg == "uboot-visionfive2":
+                    # one tag per kernel: JH7110_VF2_<kernel>_v<version>
+                    tag, date = github_latest_tag_filtered(repo, r'^JH7110_VF2_[0-9.]+_v[0-9]')
+                    tag = tag.rsplit("_v", 1)[-1]
+                elif pkg.startswith("wine-proton"):
+                    tag, date = github_latest_tag_filtered(repo, r'proton-wine-[0-9]')
+                else:
+                    tag, date = github_latest_tag(repo)
                 net_version = combine_ver_date(tag, date)
                 cur_date = github_tag_info(repo, cur_version_raw) or github_tag_info(repo, f"v{cur_version_raw}")
                 cur_version_display = combine_ver_date(cur_version_raw, cur_date)
