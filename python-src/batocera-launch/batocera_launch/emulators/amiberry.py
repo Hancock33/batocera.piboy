@@ -387,8 +387,7 @@ class Amiberry(Emulator):
         _logger.debug('romType: %s', rom_type)
 
         if rom_type == 'UNKNOWN':
-            # otherwise, unknown format
-            return Command([])
+            raise BatoceraException(f'Unsupported Amiga file: {self.rom.name}')
 
         env: dict[str, str | Path] = {
             'AMIBERRY_DATA_DIR': _AMIBERRY_DATA,

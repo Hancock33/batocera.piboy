@@ -59,7 +59,7 @@ rs_fix_min_dates() {
   # I won't force a fixed date as having the same date (at 2 seconds, means being the same content)
   # so, the touch to the current time is a way to randomise dates
   # keep this as some people could have some old files while the batocera got date from 1970 before
-  find /userdata ! -newer /tmp/min_timestamp | while read X; do touch "${X}"; done
+  find /userdata ! -newer /tmp/min_timestamp | while IFS= read -r X; do touch -c "${X}"; done
 }
 
 rs_sync() {

@@ -167,13 +167,23 @@ class EvmapyManager(AbstractAsyncContextManager['EvmapyManager', None]):
     @contextlib.asynccontextmanager
     async def monitor_controllers(self) -> AsyncGenerator[None]:
         await self.__wait_started()
-        task = await create_ready_task(self._monitor_controllers_loop)
+        # the game is playable without it, only a pad plugged in again is not picked up
+        task: asyncio.Task[None] | None = None
+        try:
+            task = await create_ready_task(self._monitor_controllers_loop)
+        except Exception:
+            _logger.exception('controller monitoring could not start')
         try:
             yield
         finally:
-            task.cancel()
-            with contextlib.suppress(asyncio.CancelledError):
-                await task
+            if task is not None:
+                task.cancel()
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
+                except Exception:
+                    _logger.exception('controller monitoring failed')
 
     async def _monitor_controllers_loop(self, ready: asyncio.Event) -> None:
         # Runs in the background, watching for controller add/remove events.

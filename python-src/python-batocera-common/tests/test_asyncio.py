@@ -244,6 +244,13 @@ class TestCreateReadyTask:
 
         assert await task == 42
 
+    async def test_exception_before_ready_is_raised(self) -> None:
+        async def worker(ready: asyncio.Event) -> None:
+            raise RuntimeError('boom')
+
+        with pytest.raises(RuntimeError, match='boom'):
+            await asyncio.wait_for(create_ready_task(worker), 1)
+
     async def test_exception_after_ready_propagates_via_task(self) -> None:
         async def worker(ready: asyncio.Event) -> None:
             ready.set()

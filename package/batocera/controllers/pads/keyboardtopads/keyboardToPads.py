@@ -10,6 +10,7 @@ import pyudev
 import evdev
 import re
 from pathlib import Path
+from xml.sax.saxutils import quoteattr
 
 class KeyboardController:
 
@@ -77,16 +78,16 @@ class KeyboardController:
 
         fancy_name = self.getConfigFancyName(config_name)
 
-        print(f"<keyboardtopad name=\"{fancy_name}\" config=\"{config_name}\">")
+        print(f"<keyboardtopad name={quoteattr(fancy_name)} config={quoteattr(config_name)}>")
         if "target_devices" in config:
             for infos in config["target_devices"]:
                 if "name" in infos and "type" in infos and "mapping" in infos:
                     device_name = infos["name"]
                     device_type = infos["type"]
-                    print(f"  <device name=\"{device_name}\" type=\"{device_type}\">")
+                    print(f"  <device name={quoteattr(device_name)} type={quoteattr(device_type)}>")
                     for key in infos["mapping"]:
                         key_value = infos["mapping"][key]
-                        print(f"    <key name=\"{key}\" value=\"{key_value}\" />")
+                        print(f"    <key name={quoteattr(key)} value={quoteattr(key_value)} />")
                     print("  </device>")
         print("</keyboardtopad>")
 
@@ -164,7 +165,7 @@ class KeyboardController:
                     device_name = re.sub(r'[^a-zA-Z0-9]', '', dev.name)
                     safe_name = device_name + f".v{dev.info.vendor:04x}.p{dev.info.product:04x}.yml"
                     if not sys.stdout.isatty():
-                        print(f"  <device name=\"{dev.name}\" config=\"{safe_name}\" device=\"{device.device_node}\" />");
+                        print(f"  <device name={quoteattr(dev.name)} config=\"{safe_name}\" device=\"{device.device_node}\" />");
                     if sys.stdout.isatty():
                         print(f"device {device.device_node} : \"{dev.name}\"")
                         print(f"  config file name : {safe_name}")
@@ -215,7 +216,7 @@ class KeyboardController:
                 if d["type"] == device_type:
                     ndevices += 1
             for i in range(device_number-ndevices+1):
-                config["target_devices"].append({"name": "", "type": device_type, "mapping": []})
+                config["target_devices"].append({"name": "", "type": device_type, "mapping": {}})
 
             # assign values
             ndevices = 0

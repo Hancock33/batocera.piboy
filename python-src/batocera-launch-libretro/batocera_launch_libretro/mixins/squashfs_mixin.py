@@ -24,6 +24,7 @@ import itertools
 from typing import TYPE_CHECKING, ClassVar
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_launch import BatoceraException
 
 from ..core import Core
 
@@ -43,6 +44,9 @@ class SquashFSMixin(Core):
             and 'squashfs' in str(self.rom)
             and self.rom.is_dir()
         ):
-            return next(itertools.chain(*(self.rom.glob(glob) for glob in globs)))
+            rom = next(itertools.chain(*(self.rom.glob(glob) for glob in globs)), None)
+            if rom is None:
+                raise BatoceraException(f'No game found in {self.rom.name}')
+            return rom
 
         return self.rom
