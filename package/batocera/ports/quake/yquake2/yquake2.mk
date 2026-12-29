@@ -3,8 +3,8 @@
 # yquake2
 #
 ################################################################################
-# Version: Commits on Dec 26, 2026
-YQUAKE2_VERSION = e8fff2ee83917419923db951da74c9a80a0e0124
+# Version: Commits on Dec 28, 2026
+YQUAKE2_VERSION = 68150cd4ed4232d9c9f4f59d0bf8e0882036ff33
 YQUAKE2_SITE = $(call github,yquake2,yquake2remaster,$(YQUAKE2_VERSION))
 YQUAKE2_LICENSE = GPL-2.0
 YQUAKE2_LICENSE_FILES = LICENSE

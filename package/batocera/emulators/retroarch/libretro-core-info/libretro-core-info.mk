@@ -3,8 +3,8 @@
 # libretro-core-info
 #
 ################################################################################
-# Version: Commits on Dec 28, 2026
-LIBRETRO_CORE_INFO_VERSION = 255fe20172fb40ff29bc306b0990d696e0481baf
+# Version: Commits on Dec 29, 2026
+LIBRETRO_CORE_INFO_VERSION = 8fb16ee3761f479c9357b83c773a84579eb31888
 LIBRETRO_CORE_INFO_SITE = $(call github,libretro,libretro-super,$(LIBRETRO_CORE_INFO_VERSION))
 LIBRETRO_CORE_INFO_LICENSE = MIT
 

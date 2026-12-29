@@ -3,8 +3,8 @@
 # sonic2013
 #
 ################################################################################
-# Version: Commits on Dec 23, 2026
-SONIC2013_VERSION = 31eb802fc9ae9d23700e240a7ab6963be2f0c737
+# Version: Commits on Dec 28, 2026
+SONIC2013_VERSION = 2abc06cb3bef32c77a7cacdb4e9ebb3a59459401
 SONIC2013_SITE = $(call github,RSDKModding,RSDKv4-Decompilation,$(SONIC2013_VERSION))
 SONIC2013_LICENSE = Custom
 SONIC2013_DEPENDENCIES = asio libogg libvorbis sdl2 stb tinyxml2

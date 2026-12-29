@@ -3,8 +3,8 @@
 # switchres
 #
 ################################################################################
-# Version: Commits on Mar 19, 2026
-SWITCHRES_VERSION = v2.2.2
+# Version: Commits on Dec 28, 2026
+SWITCHRES_VERSION = v2.2.3
 SWITCHRES_SITE = $(call github,antonioginer,switchres,$(SWITCHRES_VERSION))
 SWITCHRES_LICENSE = GPL-2.0+
 SWITCHRES_DEPENDENCIES = libdrm sdl2 sdl2_ttf

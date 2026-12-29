@@ -3,8 +3,8 @@
 # soniccd
 #
 ################################################################################
-# Version: Commits on Dec 23, 2026
-SONICCD_VERSION = c547a9862b9bea1f39acddd71627125a6f01ecbd
+# Version: Commits on Dec 28, 2026
+SONICCD_VERSION = 2fb3457e4e53abd53a9efb0b37e7d57de1fd0623
 SONICCD_SITE = $(call github,RSDKModding,RSDKv3-Decompilation,$(SONICCD_VERSION))
 SONICCD_LICENSE = Custom
 SONICCD_DEPENDENCIES = libogg libtheora libvorbis sdl2 tinyxml2

@@ -3,8 +3,8 @@
 # libretro-gearboy
 #
 ################################################################################
-# Version: Commits on Dec 26, 2026
-LIBRETRO_GEARBOY_VERSION = 9d3a621da037223d4c77754f2dcea71ee367234b
+# Version: Commits on Dec 28, 2026
+LIBRETRO_GEARBOY_VERSION = cb251628146d40d4c493c61ef8ad21dd9826ddda
 LIBRETRO_GEARBOY_SITE = $(call github,drhelius,Gearboy,$(LIBRETRO_GEARBOY_VERSION))
 LIBRETRO_GEARBOY_LICENSE = GPL-3.0
 LIBRETRO_GEARBOY_EMULATOR_INFO = gearboy.libretro.core.yml

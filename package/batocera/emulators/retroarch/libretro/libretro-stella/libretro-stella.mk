@@ -3,8 +3,8 @@
 # libretro-stella
 #
 ################################################################################
-# Version: Commits on Dec 26, 2026
-LIBRETRO_STELLA_VERSION = c0541eba79d8031345a6f35fb0a68dfbe418e7e0
+# Version: Commits on Dec 28, 2026
+LIBRETRO_STELLA_VERSION = 704b63a3ed3bec2d9a583fe9ba84be8ce9f465f0
 LIBRETRO_STELLA_SITE = $(call github,stella-emu,stella,$(LIBRETRO_STELLA_VERSION))
 LIBRETRO_STELLA_LICENSE = GPL-2.0
 LIBRETRO_STELLA_EMULATOR_INFO = stella.libretro.core.yml
