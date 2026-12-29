@@ -20,12 +20,12 @@ class SNES:
 
     def __init__(self):
 
-        #GPIOs
-        self.led_pin = 7
-        self.fan_pin = 8
-        self.reset_pin = 3
-        self.power_pin = 5
-        self.check_pin = 10
+        #GPIO numbers, not the header's pin numbers
+        self.led_pin = 4    # pin 7
+        self.fan_pin = 14   # pin 8
+        self.reset_pin = 2  # pin 3
+        self.power_pin = 3  # pin 5
+        self.check_pin = 15 # pin 10
 
         #vars
         self.fan_hysteresis = 20

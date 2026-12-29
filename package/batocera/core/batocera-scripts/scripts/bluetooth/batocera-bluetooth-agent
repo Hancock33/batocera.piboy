@@ -504,8 +504,9 @@ def isAudioDevice(properties):
 
 def refresh_audio_output():
   try:
-    current_output = subprocess.check_output(["batocera-audio", "get"], encoding='utf-8').strip()
-    subprocess.run(["batocera-audio", "set", current_output])
+    # the chosen output as at startup, auto prefers a bluetooth one
+    device = subprocess.run(["batocera-settings-get-master", "audio.device"], stdout=subprocess.PIPE, encoding='utf-8').stdout.strip()
+    subprocess.run(["batocera-audio", "set", device or "auto"])
   except Exception as e:
     logging.error("unable to refresh the audio output: {}".format(e))
 

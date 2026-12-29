@@ -118,7 +118,7 @@ Extract_Game() {
   [[ -e "$gname" ]] && gname="$(printf '%x' $(date +%s))_$gname"  # some unique name
   case "${ext,,}" in
     wsquashfs) unsquashfs -li -d "$gname" "$2" | yad --text-info --tail --fontname="${f[0]}";;
-    wtgz)      tar -xzf "$2" -C "$gname" | yad --text-info --tail --fontname="${f[0]}";;
+    wtgz)      { mkdir -p "$gname" && tar -xvzf "$2" -C "$gname"; } 2>&1 | yad --text-info --tail --fontname="${f[0]}";;
   esac
 }
 

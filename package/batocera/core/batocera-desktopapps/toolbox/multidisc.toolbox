@@ -24,6 +24,15 @@ import re
 import sys
 from collections import defaultdict
 
+# Keep the .cue of a disc rather than its .bin/.img tracks, and only games with several discs
+def select_discs(cds):
+    with_cue = {(cd['directory'], cd['cd_number']) for cd in cds if cd['path'].lower().endswith('.cue')}
+    discs = [
+        cd for cd in cds
+        if not cd['path'].lower().endswith(('.bin', '.img')) or (cd['directory'], cd['cd_number']) not in with_cue
+    ]
+    return discs if len({cd['cd_number'] for cd in discs}) > 1 else []
+
 def find_multi_cd_games(root_dir):
     #Find all multi-CD game files and group them by base name.
     # Pattern to detect CD1, CD2, Disc 1, Disc 2, etc. and capture everything before it
@@ -52,7 +61,7 @@ def find_multi_cd_games(root_dir):
                         'directory': root
                     })
 
-    return games
+    return {game_name: discs for game_name, cds in games.items() if (discs := select_discs(cds))}
 
 # Create .m3u files for each multi-CD game.
 def create_m3u_files(root_dir, games):
