@@ -727,13 +727,17 @@ def cabextract_latest():
     return ""
 
 
-def pacman_latest():
-    html = fetch_url("https://sources.archlinux.org/other/pacman/")
-    if html:
-        matches = re.findall(r'pacman-(.*?)\.tar', html)
-        if matches:
-            return matches[-1]
-    return ""
+def pacman_latest(url):
+    """Highest release tag of the git repository, the web pages and the API of
+    the Arch GitLab are behind an anti-bot challenge."""
+    try:
+        res = subprocess.run(["git", "ls-remote", "--tags", "--refs", url],
+                             capture_output=True, text=True, timeout=30,
+                             env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    tags = re.findall(r'refs/tags/(v\d+(?:\.\d+)+)$', res.stdout, re.M)
+    return max(tags, key=lambda t: [int(x) for x in t[1:].split(".")], default="")
 
 
 def pmutils_latest():
@@ -1160,7 +1164,7 @@ def get_pkg_versions(pkg, props):
     elif "cabextract.org.uk" in site:
         net_version = cabextract_latest()
     elif "/pacman" in site:
-        net_version = pacman_latest()
+        net_version = pacman_latest(site)
     elif "pm-utils.freedesktop.org" in site:
         net_version = pmutils_latest()
 
@@ -1203,10 +1207,8 @@ def get_pkg_versions(pkg, props):
                     cur_date = m_d.group(1)
             cur_version_display = combine_ver_date(cur_version_raw, cur_date)
 
-    normalized_cur = cur_version_display
-    if normalized_cur.startswith("v"):
-        normalized_cur = normalized_cur[1:]
-    if net_version.startswith("v") and not normalized_cur.startswith("v"):
+    # Keep the "v" when the current version has one, --update writes it back
+    if net_version.startswith("v") and not cur_version_raw.startswith("v"):
         net_version = net_version[1:]
 
     return cur_version_display, net_version
