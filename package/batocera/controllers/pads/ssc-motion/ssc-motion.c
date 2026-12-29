@@ -24,7 +24,9 @@
  * Exposes the gyro and accelerometer behind a Qualcomm Snapdragon Sensor Core
  * (SSC) as the motion sensor of the built-in gamepad. The sensors only run
  * while something has the motion device open, and stop between SIGUSR1 and
- * SIGUSR2, since their samples would wake the system from suspend.
+ * SIGUSR2, since their samples would wake the system from suspend. SIGHUP
+ * calibrates them: lying still for the gyro, then held in a few positions for
+ * the accelerometer, which has to read the same gravity in all of them.
  */
 
 #include <dirent.h>
@@ -70,11 +72,27 @@
 #define MSG_CAL_EVENT 1022
 #define MSG_SENSOR_EVENT 1025
 
+#define STATUS_UNRELIABLE 0
+
+/* Where batocera-gyro follows a calibration, there once the sensors are found */
+#define STEP_PATH "/var/run/ssc-motion.step"
+
 #define SUID_LOOKUP 0xababababababababULL
 
 #define SAMPLE_RATE 200.0f
 #define TICKS_PER_10US 192
 #define STANDARD_GRAVITY 9.80665f
+
+/* A second in each position within half a minute, and how far the sensors may stray in it */
+#define CALIBRATION_SAMPLES 200
+#define CALIBRATION_TIMEOUT 6000
+#define STILL_ACCEL 0.5f
+#define STILL_GYRO 0.05f
+/* The first position has to be lying down, the others may be held by hand */
+#define HELD_STILL 4
+#define MIN_ALIGNMENT 0.8f
+#define MAX_ACCEL_BIAS 3.0f
+#define MAX_FIT_ERROR 0.3f
 
 /* The scales and ranges hid-playstation uses */
 #define ACCEL_PER_G 8192
@@ -90,6 +108,19 @@ struct sensor {
 	uint64_t suid[2];
 	int fd;
 	float value[3];
+};
+
+struct average {
+	int count;
+	float sum[3], min[3], max[3];
+};
+
+struct calibration {
+	bool running;
+	int position;
+	int samples;
+	struct average averages[GYRO + 1];
+	float accel[5][3], gyro[3];
 };
 
 struct buffer {
@@ -110,11 +141,28 @@ static struct sensor sensors[SENSORS] = {
 	[GYRO_CAL] = { .type = "gyro_cal", .request = MSG_ON_CHANGE, .fd = -1 },
 };
 
+/* Which way is up in each position, the way the device is held */
+static const struct {
+	const char *step;
+	float up[3];
+} positions[] = {
+	{ "flat", { 0, 0, 1 } },
+	{ "upright", { 0, 1, 0 } },
+	{ "left", { 1, 0, 0 } },
+	{ "right", { -1, 0, 0 } },
+	{ "down", { 0, 0, -1 } },
+};
+
+#define POSITIONS (int)(sizeof(positions) / sizeof(positions[0]))
+
 static struct sockaddr_qrtr service;
 static int uinput_fd;
+static int gamepad_fd;
 static int rotation;
 static const char *bias_path;
-static float saved_bias[3];
+static float accel_bias[3];
+static float saved_bias[2][3];
+static struct calibration calibration;
 
 static void put(struct buffer *b, const void *data, size_t len)
 {
@@ -252,38 +300,216 @@ static void emit(int type, int code, int value)
 
 /*
  * The SSC reports in the panel's own orientation: x right, y up, z out of the
- * screen. Turn that to the way the device is held, then to a gamepad's axes:
- * x right, y out of its face, z towards the player.
+ * screen. Turn that to the way the device is held.
  */
+static void turn_upright(const float value[3], float held[3])
+{
+	memcpy(held, value, 3 * sizeof(*held));
+	for (int turned = 0; turned < rotation; turned += 90) {
+		float previous = held[0];
+
+		held[0] = -held[1];
+		held[1] = previous;
+	}
+}
+
+/* A gamepad's axes: x right, y out of its face, z towards the player */
 static void emit_axes(int code, const float value[3], float scale, int range)
 {
-	float x = value[0], y = value[1], axes[3];
+	float held[3], axes[3];
 
-	for (int turned = 0; turned < rotation; turned += 90) {
-		float previous = x;
-
-		x = -y;
-		y = previous;
-	}
-
-	axes[0] = x;
-	axes[1] = value[2];
-	axes[2] = -y;
+	turn_upright(value, held);
+	axes[0] = held[0];
+	axes[1] = held[2];
+	axes[2] = -held[1];
 	for (int i = 0; i < 3; i++)
 		emit(EV_ABS, code + i, lrintf(fmaxf(-range, fminf(range, axes[i] * scale))));
 }
 
 static void emit_motion(uint64_t ticks)
 {
-	float rate[3];
+	float accel[3], rate[3];
 
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 3; i++) {
+		accel[i] = sensors[ACCEL].value[i] - accel_bias[i];
 		rate[i] = sensors[GYRO].value[i] - sensors[GYRO_CAL].value[i];
+	}
 
-	emit_axes(ABS_X, sensors[ACCEL].value, ACCEL_PER_G / STANDARD_GRAVITY, ACCEL_RANGE);
+	emit_axes(ABS_X, accel, ACCEL_PER_G / STANDARD_GRAVITY, ACCEL_RANGE);
 	emit_axes(ABS_RX, rate, GYRO_PER_DEG * 180 / M_PI, GYRO_RANGE);
 	emit(EV_MSC, MSC_TIMESTAMP, (uint32_t)(ticks * 10 / TICKS_PER_10US));
 	emit(EV_SYN, SYN_REPORT, 0);
+}
+
+/* The SSC forgets the gyro's bias at power-off, and never corrects the accelerometer */
+static void load_bias(void)
+{
+	float *gyro = sensors[GYRO_CAL].value;
+	FILE *file = fopen(bias_path, "r");
+
+	if (!file)
+		return;
+	if (fscanf(file, "%f %f %f", &gyro[0], &gyro[1], &gyro[2]) != 3)
+		memset(gyro, 0, sizeof(saved_bias[0]));
+	if (fscanf(file, "%f %f %f", &accel_bias[0], &accel_bias[1], &accel_bias[2]) != 3)
+		memset(accel_bias, 0, sizeof(accel_bias));
+	memcpy(saved_bias[0], gyro, sizeof(saved_bias[0]));
+	memcpy(saved_bias[1], accel_bias, sizeof(saved_bias[1]));
+	fclose(file);
+}
+
+static void save_bias(void)
+{
+	const float *gyro = sensors[GYRO_CAL].value;
+	FILE *file;
+
+	if (!memcmp(saved_bias[0], gyro, sizeof(saved_bias[0])) &&
+	    !memcmp(saved_bias[1], accel_bias, sizeof(saved_bias[1])))
+		return;
+	file = fopen(bias_path, "w");
+	if (!file) {
+		perror("ssc-motion: bias");
+		return;
+	}
+	fprintf(file, "%f %f %f\n%f %f %f\n", gyro[0], gyro[1], gyro[2],
+		accel_bias[0], accel_bias[1], accel_bias[2]);
+	fclose(file);
+	memcpy(saved_bias[0], gyro, sizeof(saved_bias[0]));
+	memcpy(saved_bias[1], accel_bias, sizeof(saved_bias[1]));
+}
+
+static void report_step(const char *step)
+{
+	FILE *file = fopen(STEP_PATH, "w");
+
+	if (!file) {
+		perror("ssc-motion: " STEP_PATH);
+		return;
+	}
+	fprintf(file, "%s\n", step);
+	fclose(file);
+}
+
+/* Not every gamepad has motors */
+static void rumble(void)
+{
+	static struct ff_effect effect = {
+		.type = FF_RUMBLE,
+		.id = -1,
+		.u.rumble = { .strong_magnitude = 0xffff, .weak_magnitude = 0xffff },
+		.replay.length = 1000,
+	};
+	struct input_event event = { .type = EV_FF, .value = 1 };
+
+	/* Some drivers time an effect from its upload */
+	if (ioctl(gamepad_fd, EVIOCSFF, &effect) < 0)
+		return;
+	event.code = effect.id;
+	if (write(gamepad_fd, &event, sizeof(event)) < 0)
+		perror("ssc-motion: rumble");
+}
+
+static float distance(const float a[3], const float b[3])
+{
+	return sqrtf((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2]));
+}
+
+/*
+ * Whichever way the device faces, gravity is as strong. So the readings lie on
+ * a sphere, and its centre is the accelerometer's bias.
+ */
+static bool fit_accel_bias(float bias[3])
+{
+	static const float zero[3];
+	float gravity = 0;
+
+	memset(bias, 0, 3 * sizeof(*bias));
+	for (int round = 0; round < 1000; round++) {
+		float centre[3] = { 0 };
+
+		gravity = 0;
+		for (int i = 0; i < POSITIONS; i++)
+			gravity += distance(calibration.accel[i], bias) / POSITIONS;
+		for (int i = 0; i < POSITIONS; i++) {
+			const float *accel = calibration.accel[i];
+			float length = distance(accel, bias);
+
+			for (int j = 0; j < 3; j++)
+				centre[j] += (accel[j] - gravity * (accel[j] - bias[j]) / length) / POSITIONS;
+		}
+		memcpy(bias, centre, sizeof(centre));
+	}
+
+	for (int i = 0; i < POSITIONS; i++)
+		if (fabsf(distance(calibration.accel[i], bias) - gravity) > MAX_FIT_ERROR)
+			return false;
+	return distance(bias, zero) < MAX_ACCEL_BIAS;
+}
+
+static void finish_position(void)
+{
+	const struct average *averages = calibration.averages;
+	float bias[3];
+
+	for (int i = 0; i < 3; i++) {
+		calibration.accel[calibration.position][i] = averages[ACCEL].sum[i] / averages[ACCEL].count;
+		if (calibration.position == 0)
+			calibration.gyro[i] = averages[GYRO].sum[i] / averages[GYRO].count;
+	}
+	calibration.samples = 0;
+	if (++calibration.position < POSITIONS) {
+		rumble();
+		report_step(positions[calibration.position].step);
+		return;
+	}
+
+	calibration.running = false;
+	if (!fit_accel_bias(bias)) {
+		report_step("failed");
+		return;
+	}
+	memcpy(accel_bias, bias, sizeof(accel_bias));
+	memcpy(sensors[GYRO_CAL].value, calibration.gyro, sizeof(calibration.gyro));
+	save_bias();
+	rumble();
+	report_step("done");
+}
+
+static void calibrate(int sensor)
+{
+	struct average *averages = calibration.averages, *average = &averages[sensor];
+	const float *value = sensors[sensor].value;
+	float still = sensor == ACCEL ? STILL_ACCEL : STILL_GYRO;
+	bool steady = true;
+
+	if (sensor == GYRO && ++calibration.samples > CALIBRATION_TIMEOUT) {
+		calibration.running = false;
+		report_step("failed");
+		return;
+	}
+
+	if (calibration.position > 0)
+		still *= HELD_STILL;
+	for (int i = 0; i < 3; i++) {
+		average->sum[i] += value[i];
+		average->min[i] = average->count ? fminf(average->min[i], value[i]) : value[i];
+		average->max[i] = average->count ? fmaxf(average->max[i], value[i]) : value[i];
+		steady &= average->max[i] - average->min[i] <= still;
+	}
+	average->count++;
+
+	if (sensor == ACCEL) {
+		const float *up = positions[calibration.position].up;
+		float held[3];
+
+		turn_upright(value, held);
+		steady &= held[0] * up[0] + held[1] * up[1] + held[2] * up[2] > MIN_ALIGNMENT * STANDARD_GRAVITY;
+	}
+	if (steady && (averages[ACCEL].count < CALIBRATION_SAMPLES || averages[GYRO].count < CALIBRATION_SAMPLES))
+		return;
+	if (steady)
+		finish_position();
+	memset(averages, 0, sizeof(calibration.averages));
 }
 
 static void handle_event(struct sensor *sensor, const uint8_t *p, size_t len)
@@ -310,6 +536,13 @@ static void handle_event(struct sensor *sensor, const uint8_t *p, size_t len)
 
 	p = payload;
 	end = payload + payload_len;
+	if (id == MSG_SENSOR_EVENT) {
+		const uint8_t *status = payload;
+
+		while (get_field(&status, end, &f))
+			if (f.number == 2 && f.value == STATUS_UNRELIABLE)
+				return;
+	}
 	while (get_field(&p, end, &f)) {
 		if (id == MSG_SUID_EVENT && f.number == 2) {
 			const uint8_t *suid = f.data;
@@ -323,6 +556,8 @@ static void handle_event(struct sensor *sensor, const uint8_t *p, size_t len)
 		if (f.number == 1 && f.len >= sizeof(sensor->value) &&
 		    id == (sensor == &sensors[GYRO_CAL] ? MSG_CAL_EVENT : MSG_SENSOR_EVENT)) {
 			memcpy(sensor->value, f.data, sizeof(sensor->value));
+			if (calibration.running && sensor != &sensors[GYRO_CAL])
+				calibrate(sensor - sensors);
 			if (sensor == &sensors[GYRO])
 				emit_motion(ticks);
 			return;
@@ -411,37 +646,6 @@ static void start_sensor(struct sensor *sensor)
 	send_request(sensor->fd, sensor->suid, sensor->request, &payload);
 }
 
-/* The SSC only finds the gyro's bias while the device lies still, and forgets it at power-off */
-static void load_bias(void)
-{
-	float *bias = sensors[GYRO_CAL].value;
-	FILE *file = fopen(bias_path, "r");
-
-	if (!file)
-		return;
-	if (fscanf(file, "%f %f %f", &bias[0], &bias[1], &bias[2]) != 3)
-		memset(bias, 0, sizeof(saved_bias));
-	memcpy(saved_bias, bias, sizeof(saved_bias));
-	fclose(file);
-}
-
-static void save_bias(void)
-{
-	const float *bias = sensors[GYRO_CAL].value;
-	FILE *file;
-
-	if (!memcmp(saved_bias, bias, sizeof(saved_bias)))
-		return;
-	file = fopen(bias_path, "w");
-	if (!file) {
-		perror("ssc-motion: bias");
-		return;
-	}
-	fprintf(file, "%f %f %f\n", bias[0], bias[1], bias[2]);
-	fclose(file);
-	memcpy(saved_bias, bias, sizeof(saved_bias));
-}
-
 static bool sensors_found(void)
 {
 	for (int i = 0; i < SENSORS; i++)
@@ -450,29 +654,31 @@ static bool sensors_found(void)
 	return true;
 }
 
-static bool find_gamepad(const char *phys, char *name, char *uniq, size_t size)
+static int open_gamepad(const char *phys, char *name, char *uniq, size_t size)
 {
 	struct dirent *entry;
-	bool found = false;
+	int gamepad = -1;
 	DIR *dir = opendir("/dev/input");
 
-	while (dir && !found && (entry = readdir(dir))) {
+	while (dir && gamepad < 0 && (entry = readdir(dir))) {
 		char value[256] = "";
 		int fd;
 
 		if (strncmp(entry->d_name, "event", 5))
 			continue;
-		fd = openat(dirfd(dir), entry->d_name, O_RDONLY | O_CLOEXEC);
+		fd = openat(dirfd(dir), entry->d_name, O_RDWR | O_CLOEXEC);
 		if (fd < 0)
 			continue;
-		found = ioctl(fd, EVIOCGPHYS(sizeof(value) - 1), value) >= 0 && !strcmp(value, phys) &&
-			ioctl(fd, EVIOCGNAME(size - 1), name) >= 0 &&
-			ioctl(fd, EVIOCGUNIQ(size - 1), uniq) >= 0;
-		close(fd);
+		if (ioctl(fd, EVIOCGPHYS(sizeof(value) - 1), value) >= 0 && !strcmp(value, phys) &&
+		    ioctl(fd, EVIOCGNAME(size - 1), name) >= 0 &&
+		    ioctl(fd, EVIOCGUNIQ(size - 1), uniq) >= 0)
+			gamepad = fd;
+		else
+			close(fd);
 	}
 	if (dir)
 		closedir(dir);
-	return found;
+	return gamepad;
 }
 
 static void setup_axis(int code, int range, int resolution)
@@ -573,20 +779,25 @@ int main(int argc, char *argv[])
 	int lookup_fd, signal_fd, watch = -1, users = 0;
 	sigset_t signals;
 
-	if (argc != 4) {
-		fprintf(stderr, "Usage: %s <gamepad phys> <0|90|180|270> <bias file>\n", argv[0]);
+	if (argc < 4) {
+		fprintf(stderr, "Usage: %s <0|90|180|270> <bias file> <gamepad phys>...\n", argv[0]);
 		return 1;
 	}
-	rotation = atoi(argv[2]);
-	bias_path = argv[3];
+	rotation = atoi(argv[1]);
+	bias_path = argv[2];
 	load_bias();
+	unlink(STEP_PATH);
 
-	if (!find_gamepad(argv[1], name, uniq, sizeof(name))) {
-		fprintf(stderr, "ssc-motion: no gamepad with a uniq at %s\n", argv[1]);
+	gamepad_fd = -1;
+	for (int i = 3; i < argc && gamepad_fd < 0; i++)
+		gamepad_fd = open_gamepad(argv[i], name, uniq, sizeof(name));
+	if (gamepad_fd < 0) {
+		fprintf(stderr, "ssc-motion: no built-in gamepad with a uniq\n");
 		return 1;
 	}
 
 	sigemptyset(&signals);
+	sigaddset(&signals, SIGHUP);
 	sigaddset(&signals, SIGUSR1);
 	sigaddset(&signals, SIGUSR2);
 	sigprocmask(SIG_BLOCK, &signals, NULL);
@@ -654,15 +865,23 @@ int main(int argc, char *argv[])
 			}
 		}
 
-		if (fds[SENSORS + 2].revents && read(signal_fd, &info, sizeof(info)) == sizeof(info))
-			suspended = info.ssi_signo == SIGUSR1;
+		if (fds[SENSORS + 2].revents && read(signal_fd, &info, sizeof(info)) == sizeof(info)) {
+			if (info.ssi_signo == SIGHUP) {
+				calibration = (struct calibration){ .running = true };
+				report_step(positions[0].step);
+			} else {
+				suspended = info.ssi_signo == SIGUSR1;
+			}
+		}
 
-		if (watch < 0 && sensors_found())
+		if (watch < 0 && sensors_found()) {
 			watch = create_device(name, uniq);
+			report_step("ready");
+		}
 		if (watch >= 0)
 			users = count_users(watch, users);
 
-		if (streaming != (users > 0 && !suspended) && sensors_found()) {
+		if (streaming != ((users > 0 || calibration.running) && !suspended) && sensors_found()) {
 			streaming = !streaming;
 			for (int i = 0; i < SENSORS; i++) {
 				if (streaming)

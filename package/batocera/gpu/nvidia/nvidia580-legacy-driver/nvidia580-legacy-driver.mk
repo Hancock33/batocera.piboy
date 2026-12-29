@@ -263,7 +263,7 @@ define NVIDIA580_LEGACY_DRIVER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_layers.json $(TARGET_DIR)/usr/share/vulkan/implicit_layer.d/nvidia580_legacy_layers.json
 
 # batocera install files needed by libglvnd etc
-	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json $(TARGET_DIR)/usr/share/glvnd/egl_vendor.d/10_nvidia580_legacy.json
+	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json $(TARGET_DIR)/usr/lib/nvidia/egl/10_nvidia580_legacy.json
 	$(INSTALL) -D -m 0644 $(@D)/10_nvidia_wayland.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json
 	$(INSTALL) -D -m 0644 $(@D)/15_nvidia_gbm.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json
 	$(INSTALL) -D -m 0644 $(@D)/20_nvidia_xcb.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/20_nvidia_xcb.json

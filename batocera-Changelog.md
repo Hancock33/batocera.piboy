@@ -20,6 +20,7 @@
 - Initial support for the Avaota A1
 - Initial support for the Radxa Cubie A5E
 - Initial support for the Orange Pi 6 and Orange Pi 6 Plus (Needs user testing). Boots through the factory UEFI firmware, which must be set to ACPI with Secure Boot disabled
+- Initial support for the XiFan R36Max2 / XF45V / DC45V (Needs user testing). Boots by renaming extlinux.conf.r36max2 to extlinux.conf
 ### Added
 - Amlogic A311D2 Vulkan support through PanVK
 - Vulkan 1.4 on Mali-G52 and G31 (Bifrost) devices through PanVK
@@ -223,7 +224,7 @@
 - Ikemen GO to v1.0.0
 - IOQuake3 to Nov 4, 2026 build
 - Jazz2 to 3.9.0
-- Keisho (formerly SM2-Emu) to v0.9.65
+- Keisho (formerly SM2-Emu) to v0.9.66
 - Libretro-Arduous to Sep 20, 2026 build
 - Libretro-Atari800 to Nov 28, 2026 build
 - Libretro-Beetle-PCE to Nov 22, 2026 build
@@ -362,6 +363,7 @@
 - Qualcomm SM8650 device kernel updated to 7.3.7
 - Qualcomm SM8750 device kernel updated to 7.4
 - Rockchip RK3326 device kernel updated to 7.4
+- RK3326 memory now scales up to 666MHz under load instead of staying at 333MHz (all except the GKD Pixel2)
 - Rockchip RK3328 device kernel updated to 7.4
 - Rockchip RK3562 device kernel updated to 7.4
 - Rockchip RK3568 device kernel updated to 7.4
