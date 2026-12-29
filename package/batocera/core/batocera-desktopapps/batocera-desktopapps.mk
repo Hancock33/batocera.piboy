@@ -132,11 +132,6 @@ BATOCERA_DESKTOPAPPS_APPS += cemu-config.desktop
 BATOCERA_DESKTOPAPPS_ICONS += cemu.png
 endif
 
-# flatpak
-ifeq ($(BR2_PACKAGE_BAUH),y)
-BATOCERA_DESKTOPAPPS_APPS += flatpak-config.desktop
-endif
-
 # eden
 ifeq ($(BR2_PACKAGE_EDEN),y)
 BATOCERA_DESKTOPAPPS_SCRIPTS += batocera-config-eden

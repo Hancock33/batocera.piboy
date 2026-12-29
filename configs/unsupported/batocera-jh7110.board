@@ -33,7 +33,6 @@ BR2_LINUX_KERNEL_DTS_SUPPORT=y
 BR2_LINUX_KERNEL_INTREE_DTS_NAME="starfive/jh7110-starfive-visionfive-2-v1.3b"
 
 # use blob + patched mesa
-BR2_PACKAGE_IMG_GPU_POWERVR=y
 BR2_PACKAGE_BATOCERA_WAYLAND_LABWC=y
 
 # wave5 V4L2 video decoder
