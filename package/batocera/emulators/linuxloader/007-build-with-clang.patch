@@ -1,0 +1,188 @@
+Build with clang
+
+Clang doesn't have GCC's -mincoming-stack-boundary:
+
+  clang: error: unknown argument: '-mincoming-stack-boundary=2'
+
+Use -mstackrealign with clang, which also realigns the stack on entry to
+every function. GCC keeps its flag.
+
+The OutRun 2 texture hooks are naked functions whose asm has operands. With
+-fPIC, the compiler loads the address of those operands into a register of
+its choice before the asm saves the registers, so the game loses the value of
+that register. GCC picks edx or eax, and clang may pick another one. Write
+the hooks without operands so that they keep all registers with any compiler.
+
+Upstream: not submitted
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -58,8 +58,15 @@
+     set_target_properties(linuxloader_exe PROPERTIES OUTPUT_NAME "linuxloader")
+     target_compile_options(linuxloader_exe PRIVATE ${LINUXLOADER_EXE_C_FLAGS})
+ 
++    # The games do not keep the stack 16-byte aligned, so realign it on entry
++    if(CMAKE_C_COMPILER_ID MATCHES "Clang")
++        set(STACK_REALIGN_FLAG -mstackrealign)
++    else()
++        set(STACK_REALIGN_FLAG -mincoming-stack-boundary=2)
++    endif()
++
+     # Common options for shared libraries
+-    set(LIBS_C_FLAGS -m32 -mincoming-stack-boundary=2 -fPIC -shared)
++    set(LIBS_C_FLAGS -m32 ${STACK_REALIGN_FLAG} -fPIC -shared)
+     set(SHARED_LINKER_FLAGS -m32 -Wl,-z,defs -rdynamic)
+ 
+     # libkswapapi.so
+@@ -75,14 +82,14 @@
+ 
+     # libsegaapi.so
+     add_library(segaapi SHARED src/loader/audio/lindbergh/libsegaapi/libsegaapi.c)
+-    set(LIBSEGAAPI_C_FLAGS -m32 -mincoming-stack-boundary=2 -fPIC -shared)
++    set(LIBSEGAAPI_C_FLAGS -m32 ${STACK_REALIGN_FLAG} -fPIC -shared)
+     set(LIBSEGAAPI_LINKER_FLAGS -O0 -g -m32 -Wl,-Bstatic -lFAudio -Wl,-Bdynamic -fPIC -shared)
+     target_link_libraries(segaapi ${LIBSEGAAPI_LINKER_FLAGS})
+     target_compile_options(segaapi PRIVATE ${LIBSEGAAPI_C_FLAGS})
+ 
+     # linuxloader.so
+     set(LINUX_LOADER_SO_LINKER_FLAGS -m32 -Wl,-z,defs -rdynamic -static-libstdc++ -static-libgcc -lc -ldl -lGL -lglut -lX11 -lXcursor -lSDL3 -lSDL3_ttf -lSDL3_image -ludev -lm -lpthread -shared -lstdc++ -nostdlib)
+-    set(LINUX_LOADER_SO_C_FLAGS -g -fPIC -m32 -mincoming-stack-boundary=2 -Wall -Wno-unused-variable -Wno-unused-function -D_GNU_SOURCE -Wno-format-truncation -Wno-strict-aliasing -Wno-discarded-qualifiers -Wno-stringop-truncation -Wno-format-overflow)
++    set(LINUX_LOADER_SO_C_FLAGS -g -fPIC -m32 ${STACK_REALIGN_FLAG} -Wall -Wno-unused-variable -Wno-unused-function -D_GNU_SOURCE -Wno-format-truncation -Wno-strict-aliasing -Wno-discarded-qualifiers -Wno-stringop-truncation -Wno-format-overflow)
+     file(GLOB LINUX_LOADER_OBJS
+         src/loader/init.c
+         src/loader/mainL.c
+--- a/src/loader/patching/patchResolution.c
++++ b/src/loader/patching/patchResolution.c
+@@ -103,15 +103,12 @@
+ // ani files
+ static void *trampolineSprani = NULL;
+ static void **aniset = (void **)0x0836EF00;
+-static uint32_t gEbxSprani;
+ 
+ // xst files ----
+ static uintptr_t readXstsetSubOri = 0;
+-static uint32_t gEbxXst;
+ 
+ // xmt texture files (obj_* / cs_*) ----
+ static void *trampolineXmtTexture = NULL;
+-static uint32_t gEsiXmt;
+ 
+ // ID4 / ID5
+ void *idDisplayTextureCAVEAddress;
+@@ -2329,11 +2326,11 @@
+     }
+ }
+ 
+-__attribute__((used)) static void checkMagicSprani(void)
++__attribute__((used)) static void *checkMagicSprani(uint32_t ebx)
+ {
+-    uint32_t ebx = gEbxSprani;
+     void *buf = aniset[ebx];
+     decryptOr2Buffer(buf);
++    return trampolineSprani;
+ }
+ 
+ static uint32_t read32le(const uint8_t *p)
+@@ -2341,9 +2338,9 @@
+     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+ }
+ 
+-__attribute__((used)) static void checkMagicXst(void)
++__attribute__((used)) static void *checkMagicXst(uint32_t ebx)
+ {
+-    void *buf = *(void **)(gEbxXst + 4);
++    void *buf = *(void **)(ebx + 4);
+     decryptOr2Buffer(buf);
+     if (sprFontXstLoaded)
+     {
+@@ -2373,65 +2370,67 @@
+         }
+         sprFontXstLoaded = false;
+     }
++    return (void *)readXstsetSubOri;
+ }
+ 
++// The hooks below must leave every register as they found it. The asm uses no operands, because with
++// -fPIC the compiler would load their address into a register before the pusha. Instead, the C
++// function returns the address to continue at, which goes in the slot pushed first and is used by ret.
+ __attribute__((naked)) static void replacementSprani(void)
+ {
+-    __asm__("pusha\n"
+-            "movl 16(%%esp), %%eax\n"
+-            "movl %%eax, %0\n"
++    __asm__("pushl $0\n"
++            "pusha\n"
++            "pushl %ebx\n"
+ #ifdef _WIN32
+             "call _checkMagicSprani\n"
+ #else
+             "call checkMagicSprani\n"
+ #endif
++            "addl $4, %esp\n"
++            "movl %eax, 32(%esp)\n"
+             "popa\n"
+-            "jmp *%1\n"
+-            : "=m"(gEbxSprani)
+-            : "m"(trampolineSprani)
+-            : "eax");
++            "ret\n");
+ }
+ 
+ __attribute__((naked)) static void myReadXstsetSub(void)
+ {
+-    __asm__("pusha\n"
+-            "movl 16(%%esp), %%eax\n"
+-            "movl %%eax, %0\n"
++    __asm__("pushl $0\n"
++            "pusha\n"
++            "pushl %ebx\n"
+ #ifdef _WIN32
+             "call _checkMagicXst\n"
+ #else
+             "call checkMagicXst\n"
+ #endif
++            "addl $4, %esp\n"
++            "movl %eax, 32(%esp)\n"
+             "popa\n"
+-            "jmp *%1\n"
+-            : "=m"(gEbxXst)
+-            : "m"(readXstsetSubOri)
+-            : "eax");
++            "ret\n");
+ }
+ 
+-__attribute__((used)) static void checkMagicXmtTexture(void)
++__attribute__((used)) static void *checkMagicXmtTexture(uint32_t esi)
+ {
+-    uint32_t esi = gEsiXmt;
+     uint32_t hdr = *(uint32_t *)esi;
+     void *buf = *(void **)((uint8_t *)(uintptr_t)hdr + 0x10);
+     decryptOr2Buffer(buf);
++    return trampolineXmtTexture;
+ }
+ 
+ __attribute__((naked)) static void replacementXmtTexture(void)
+ {
+-    __asm__("pusha\n"
+-            "movl %%esi, %0\n"
++    __asm__("pushl $0\n"
++            "pusha\n"
++            "pushl %esi\n"
+ #ifdef _WIN32
+             "call _checkMagicXmtTexture\n"
+ #else
+             "call checkMagicXmtTexture\n"
+ #endif
++            "addl $4, %esp\n"
++            "movl %eax, 32(%esp)\n"
+             "popa\n"
+-            "movl $6, 0x14(%%esi)\n" // original: state = 6 (LoadTextures)
+-            "jmp *%1\n"
+-            : "=m"(gEsiXmt)
+-            : "m"(trampolineXmtTexture)
+-            : "esi");
++            "movl $6, 0x14(%esi)\n" // original: state = 6 (LoadTextures)
++            "ret\n");
+ }
+ 
+ int initResolutionPatches()

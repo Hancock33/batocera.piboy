@@ -9,7 +9,6 @@ LINUXLOADER_SITE = $(call github,lindbergh-loader,linuxloader,$(LINUXLOADER_VERS
 LINUXLOADER_LICENSE = CC-BY-SA-4.0
 LINUXLOADER_LICENSE_FILES = LICENSE.md
 LINUXLOADER_EMULATOR_INFO = linuxloader.emulator.yml
-LINUXLOADER_USE_GCC = YES
 
 ifeq ($(BR2_x86_64),y)
 LINUXLOADER_DEPENDENCIES += dmidecode ossp wine-x86
