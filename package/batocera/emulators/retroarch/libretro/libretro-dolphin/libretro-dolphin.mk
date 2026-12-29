@@ -51,6 +51,16 @@ else
 LIBRETRO_DOLPHIN_CONF_OPTS += -DENABLE_VULKAN=OFF
 endif
 
+# CMake FetchContent dependencies, fetched at the commits pinned in CMakeLists.txt
+LIBRETRO_DOLPHIN_SUBPROJECTS = mgba
+LIBRETRO_DOLPHIN_CONF_OPTS += $(foreach s,$(LIBRETRO_DOLPHIN_SUBPROJECTS),-DFETCHCONTENT_SOURCE_DIR_$(call UPPERCASE,$(s))=$(@D)/subprojects/$(s))
+
+define LIBRETRO_DOLPHIN_GET_SUBPROJECTS
+	$(BR2_EXTERNAL_BATOCERA_PATH)/scripts/dev/fetch_cmake_subprojects.sh $(@D) $(LIBRETRO_DOLPHIN_DL_DIR)/subprojects $(LIBRETRO_DOLPHIN_SUBPROJECTS)
+endef
+
+LIBRETRO_DOLPHIN_PRE_PATCH_HOOKS += LIBRETRO_DOLPHIN_GET_SUBPROJECTS
+
 define LIBRETRO_DOLPHIN_INSTALL_TARGET_CMDS
 	$(INSTALL) -D $(@D)/dolphin_libretro.so $(TARGET_DIR)/usr/lib/libretro/dolphin_libretro.so
 endef

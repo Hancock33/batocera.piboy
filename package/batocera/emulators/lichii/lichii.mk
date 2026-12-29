@@ -35,6 +35,16 @@ LICHII_CONF_OPTS += -DQuaZip-Qt6_FORCE_BUNDLED=ON
 LICHII_CONF_OPTS += -DUSE_DISCORD_PRESENCE=OFF
 LICHII_CONF_OPTS += -Dhttplib_FORCE_BUNDLED=ON
 
+# CPMUtil dependencies, fetched at the versions pinned in cpmfile.json
+LICHII_SUBPROJECTS = cpp-jwt frozen gamemode httplib libarchive opus quazip reshade simpleini
+LICHII_SUBPROJECTS += sirit tzdb vulkan-memory-allocator xbyak xxhash xz zbic zstd
+
+define LICHII_GET_SUBPROJECTS
+	$(BR2_EXTERNAL_BATOCERA_PATH)/scripts/dev/fetch_cpm_subprojects.py $(@D) $(LICHII_DL_DIR)/subprojects $(LICHII_SUBPROJECTS)
+endef
+
+LICHII_PRE_PATCH_HOOKS += LICHII_GET_SUBPROJECTS
+
 define LICHII_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/lichii $(TARGET_DIR)/usr/bin/lichii
 endef

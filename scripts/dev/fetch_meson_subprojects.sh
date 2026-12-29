@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# Populate xemu meson subprojects from their .wrap files.
+# Populate meson subprojects from their .wrap files. Also used by other packages.
 #
-# Usage: fetch-subprojects.sh <source-dir> <cache-dir> <wrap-name>...
+# Usage: fetch_meson_subprojects.sh <source-dir> <cache-dir> <wrap-name>...
 #
 # Revisions, URLs and hashes are read from <source-dir>/subprojects/<name>.wrap,
-# so each xemu fork gets exactly the versions it pins. Archives are cached in
+# so each package gets exactly the versions it pins. Archives are cached in
 # <cache-dir> and reused on rebuilds.
 
 set -euo pipefail
@@ -34,7 +34,7 @@ fetch() {
 	[ -s "${out}" ] && return 0
 	for url in "$@"; do
 		[ -n "${url}" ] || continue
-		echo ">>> xemu subprojects: downloading ${url}"
+		echo ">>> subprojects: downloading ${url}"
 		if curl -fsSL --retry 3 --connect-timeout 30 -o "${out}.tmp" "${url}"; then
 			mv "${out}.tmp" "${out}"
 			return 0
@@ -83,7 +83,7 @@ fetch_git_wrap() {
 	https://github.com/*)
 		archive_url="${url}/archive/${rev}.tar.gz"
 		;;
-	https://gitlab.com/*)
+	https://gitlab.*)
 		archive_url="${url}/-/archive/${rev}/${url##*/}-${rev}.tar.gz"
 		;;
 	*)

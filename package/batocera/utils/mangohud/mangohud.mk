@@ -23,6 +23,15 @@ ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
 MANGOHUD_DEPENDENCIES += xserver_xorg-server
 endif
 
+# Meson subprojects, fetched at the versions pinned in subprojects/*.wrap
+MANGOHUD_SUBPROJECTS = imgui implot spdlog vulkan-headers vulkan-utility-libraries
+
+define MANGOHUD_GET_SUBPROJECTS
+	$(BR2_EXTERNAL_BATOCERA_PATH)/scripts/dev/fetch_meson_subprojects.sh $(@D) $(MANGOHUD_DL_DIR)/subprojects $(MANGOHUD_SUBPROJECTS)
+endef
+
+MANGOHUD_PRE_PATCH_HOOKS += MANGOHUD_GET_SUBPROJECTS
+
 # mangoplot needs matplotlib, which is not in the image
 MANGOHUD_CONF_OPTS += -Dmangoplot=disabled
 MANGOHUD_CONF_OPTS += -Dtests=disabled

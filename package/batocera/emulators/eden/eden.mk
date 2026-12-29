@@ -34,6 +34,16 @@ EDEN_CONF_OPTS += -DYUZU_USE_BUNDLED_QT=OFF
 EDEN_CONF_OPTS += -DYUZU_USE_BUNDLED_SDL3=OFF
 EDEN_CONF_OPTS += -DYUZU_USE_BUNDLED_SIRIT=OFF
 
+# CPMUtil dependencies, fetched at the versions pinned in cpmfile.json
+EDEN_SUBPROJECTS = gamemode hydrocarbon jacinth openssl openssl-cmake quazip reshade simpleini
+EDEN_SUBPROJECTS += sirit tzdb vulkan-memory-allocator xbyak zbic
+
+define EDEN_GET_SUBPROJECTS
+	$(BR2_EXTERNAL_BATOCERA_PATH)/scripts/dev/fetch_cpm_subprojects.py $(@D) $(EDEN_DL_DIR)/subprojects $(EDEN_SUBPROJECTS)
+endef
+
+EDEN_PRE_PATCH_HOOKS += EDEN_GET_SUBPROJECTS
+
 define EDEN_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/bin/eden $(TARGET_DIR)/usr/bin/eden
 endef

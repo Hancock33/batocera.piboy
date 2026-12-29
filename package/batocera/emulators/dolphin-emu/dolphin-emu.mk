@@ -73,6 +73,16 @@ else
 DOLPHIN_EMU_CONF_OPTS += -DENABLE_VULKAN=OFF
 endif
 
+# CMake FetchContent dependencies, fetched at the commits pinned in CMakeLists.txt
+DOLPHIN_EMU_SUBPROJECTS = mgba
+DOLPHIN_EMU_CONF_OPTS += $(foreach s,$(DOLPHIN_EMU_SUBPROJECTS),-DFETCHCONTENT_SOURCE_DIR_$(call UPPERCASE,$(s))=$(@D)/subprojects/$(s))
+
+define DOLPHIN_EMU_GET_SUBPROJECTS
+	$(BR2_EXTERNAL_BATOCERA_PATH)/scripts/dev/fetch_cmake_subprojects.sh $(@D) $(DOLPHIN_EMU_DL_DIR)/subprojects $(DOLPHIN_EMU_SUBPROJECTS)
+endef
+
+DOLPHIN_EMU_PRE_PATCH_HOOKS += DOLPHIN_EMU_GET_SUBPROJECTS
+
 define DOLPHIN_EMU_PRE_CONFIGURE_HOOK
 	$(SED) 's/set(DOLPHIN_VERSION_MAJOR .*)/set(DOLPHIN_VERSION_MAJOR "$(DOLPHIN_EMU_VERSION_MAJOR)")/' $(@D)/CMake/ScmRevGen.cmake
 	$(SED) 's/set(DOLPHIN_VERSION_MINOR .*)/set(DOLPHIN_VERSION_MINOR "$(DOLPHIN_EMU_VERSION_MINOR)")/' $(@D)/CMake/ScmRevGen.cmake

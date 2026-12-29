@@ -56,7 +56,7 @@ XEMU_CHIHIRO_SUBPROJECTS = SPIRV-Reflect VulkanMemoryAllocator berkeley-softfloa
 XEMU_CHIHIRO_SUBPROJECTS += genconfig glslang imgui implot keycodemapdb nv2a_vsh_cpu tomlplusplus volk xxhash
 
 define XEMU_CHIHIRO_GET_SUBPROJECTS
-	$(XEMU_PKGDIR)/fetch-subprojects.sh \
+	$(BR2_EXTERNAL_BATOCERA_PATH)/scripts/dev/fetch_meson_subprojects.sh \
 		$(@D) $(XEMU_CHIHIRO_DL_DIR)/subprojects $(XEMU_CHIHIRO_SUBPROJECTS)
 endef
 

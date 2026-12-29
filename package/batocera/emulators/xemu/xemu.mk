@@ -57,7 +57,7 @@ XEMU_SUBPROJECTS = SPIRV-Reflect VulkanMemoryAllocator berkeley-softfloat-3 berk
 XEMU_SUBPROJECTS += genconfig glslang imgui implot keycodemapdb nv2a_vsh_cpu tomlplusplus volk xxhash
 
 define XEMU_GET_SUBPROJECTS
-	$(XEMU_PKGDIR)/fetch-subprojects.sh $(@D) $(XEMU_DL_DIR)/subprojects $(XEMU_SUBPROJECTS)
+	$(BR2_EXTERNAL_BATOCERA_PATH)/scripts/dev/fetch_meson_subprojects.sh $(@D) $(XEMU_DL_DIR)/subprojects $(XEMU_SUBPROJECTS)
 endef
 
 XEMU_PRE_PATCH_HOOKS += XEMU_VERSION_DETAILS XEMU_GET_SUBPROJECTS

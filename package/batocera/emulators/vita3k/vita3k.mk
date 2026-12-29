@@ -36,6 +36,25 @@ else
 VITA3K_CONF_OPTS += -DXXH_X86DISPATCH_ALLOW_AVX=OFF
 endif
 
+# Prebuilt ffmpeg, fetched at the commit of the external/ffmpeg submodule
+VITA3K_FFMPEG_ARCH = $(if $(BR2_aarch64),arm64,x64)
+
+define VITA3K_GET_FFMPEG
+	set -e; \
+	sha=$$(git -C $(VITA3K_DL_DIR)/git rev-parse --verify $(VITA3K_VERSION):external/ffmpeg); \
+	sha=$$(echo $$sha | cut -c 1-7); \
+	zip=$(VITA3K_DL_DIR)/subprojects/ffmpeg-linux-$(VITA3K_FFMPEG_ARCH)-$$sha.zip; \
+	mkdir -p $(VITA3K_DL_DIR)/subprojects; \
+	if ! test -s $$zip; then \
+		curl -fsSL --retry 3 --connect-timeout 30 -o $$zip.tmp \
+			https://github.com/Vita3K/ffmpeg-core/releases/download/$$sha/ffmpeg-linux-$(VITA3K_FFMPEG_ARCH).zip; \
+		mv $$zip.tmp $$zip; \
+	fi; \
+	$(INSTALL) -D -m 0644 $$zip $(@D)/buildroot-build/external/ffmpeg.zip
+endef
+
+VITA3K_PRE_PATCH_HOOKS += VITA3K_GET_FFMPEG
+
 define VITA3K_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/vita3k/
 	cp -r $(@D)/buildroot-build/bin/* $(TARGET_DIR)/usr/bin/vita3k/
