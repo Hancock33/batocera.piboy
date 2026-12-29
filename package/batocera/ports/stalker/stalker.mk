@@ -12,11 +12,9 @@ STALKER_GIT_SUBMODULES = YES
 STALKER_LICENSE = GPL-2.0
 STALKER_DEPENDENCIES = jpeg libogg libtheora libvorbis lzo openal sdl2
 STALKER_EMULATOR_INFO = stalker.emulator.yml
+STALKER_USE_GCC = YES
 
 STALKER_SUPPORTS_IN_SOURCE_BUILD = NO
-
-STALKER_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
-STALKER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

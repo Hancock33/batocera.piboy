@@ -12,12 +12,11 @@ SERIOUSSAM_DEPENDENCIES = libogg libvorbis sdl2 vulkan-headers vulkan-loader zli
 SERIOUSSAM_DEPENDENCIES += host-bison host-flex host-imagemagick host-serioussam
 HOST_SERIOUSSAM_DEPENDENCIES = host-bison host-flex
 SERIOUSSAM_EMULATOR_INFO = serioussam.emulator.yml
+SERIOUSSAM_USE_GCC = YES
 
 SERIOUSSAM_SUPPORTS_IN_SOURCE_BUILD = NO
 
-SERIOUSSAM_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
 SERIOUSSAM_CONF_OPTS += -DCMAKE_CXX_FLAGS="$(TARGET_CXXFLAGS) -DYY_C_BUFFER_STATE_TAG=yy_buffer_state"
-SERIOUSSAM_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 SERIOUSSAM_CONF_OPTS += -DImageMagick_EXECUTABLE_DIR=$(HOST_DIR)/bin
 
 # The host build only makes the entity class compiler (ecc), which needs none of the game's libraries.

@@ -11,6 +11,7 @@ UBOOT_RK3576_LICENSE = GPL-2.0+
 UBOOT_RK3576_LICENSE_FILES = Licenses/README
 UBOOT_RK3576_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls host-openssl
 UBOOT_RK3576_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
+UBOOT_RK3576_USE_GCC = YES
 
 UBOOT_RK3576_DL_SUBDIR = uboot
 UBOOT_RK3576_INSTALL_IMAGES = YES

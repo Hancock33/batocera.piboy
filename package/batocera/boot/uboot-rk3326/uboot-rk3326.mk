@@ -9,6 +9,7 @@ UBOOT_RK3326_SITE = $(call github,ROCKNIX,hardkernel-uboot,$(UBOOT_RK3326_VERSIO
 UBOOT_RK3326_LICENSE = GPL-2.0+
 UBOOT_RK3326_LICENSE_FILES = Licenses/README
 UBOOT_RK3326_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-openssl host-pkgconf
+UBOOT_RK3326_USE_GCC = YES
 
 UBOOT_RK3326_INSTALL_IMAGES = YES
 

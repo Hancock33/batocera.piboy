@@ -9,6 +9,8 @@ GAELCO_LOADER_SITE = $(call github,bobbydilley,gaelco-loader,$(GAELCO_LOADER_VER
 GAELCO_LOADER_LICENSE = CC-BY-NC-SA-4.0
 GAELCO_LOADER_LICENSE_FILES = LICENSE
 GAELCO_LOADER_EMULATOR_INFO = gaelco-loader.emulator.yml
+# -mincoming-stack-boundary is GCC-only
+GAELCO_LOADER_USE_GCC = YES
 
 ifeq ($(BR2_x86_64)$(BR2_aarch64),y)
 # The 32-bit binaries are built by the wow64 (i386) pass and shipped in the wine-x86 bundle
@@ -37,9 +39,6 @@ GAELCO_LOADER_CONF_OPTS += -DSDL2_CONFIG=$(STAGING_DIR)/usr/bin/sdl2-config
 
 # The preload wraps both open and open64, which 64-bit off_t would turn into one symbol
 GAELCO_LOADER_CONF_OPTS += -DCMAKE_C_FLAGS="$(filter-out -D_FILE_OFFSET_BITS=64,$(TARGET_CFLAGS))"
-
-# -mincoming-stack-boundary is GCC-only
-GAELCO_LOADER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 
 define GAELCO_LOADER_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/gaelco-loader

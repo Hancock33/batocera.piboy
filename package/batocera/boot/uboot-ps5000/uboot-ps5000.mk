@@ -10,6 +10,7 @@ UBOOT_PS5000_SITE = $(call github,rk3128-cfw,caesar-u-boot,$(UBOOT_PS5000_VERSIO
 UBOOT_PS5000_LICENSE = GPL-2.0
 UBOOT_PS5000_BOOT_SRC = idbloader.img uboot.img:uboot-ps5000.img trust.img
 UBOOT_PS5000_BINARIES_SUBDIR =
+UBOOT_PS5000_USE_GCC = YES
 
 UBOOT_PS5000_DEPENDENCIES = host-batocera-rkbin
 
