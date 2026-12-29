@@ -1,2 +1,4 @@
-# Locally computed:
-sha256  ba9b5d80e5d886c30664f2bebfb5c2fcce3b9b40f16fc46cba49c19a91c8059c  shim-signed_1.58+15.8-0ubuntu1_amd64.deb
+# From https://snapshot.debian.org/archive/debian/20260627T023159Z/pool/main/s/shim-signed/shim-signed_1.51~1+deb12u1+16.1-2~deb12u1_amd64.deb :
+sha256  c2acf5e559664bbadb7ce5789f9a321f39754a34854d3097b8cc0369df513b3b  shim-signed_1.51~1+deb12u1+16.1-2~deb12u1_amd64.deb
+# From https://snapshot.debian.org/archive/debian/20260627T023159Z/pool/main/s/shim-helpers-amd64-signed/shim-helpers-amd64-signed_1+16.1+2~deb12u1_amd64.deb :
+sha256  26acac35133946c1642a09f3fda353ee3b849e5fc643fadb97a8dfec9e2b55fb  shim-helpers-amd64-signed_1+16.1+2~deb12u1_amd64.deb

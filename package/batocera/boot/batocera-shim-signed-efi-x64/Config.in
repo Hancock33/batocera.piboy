@@ -4,4 +4,4 @@ config BR2_PACKAGE_BATOCERA_SHIM_SIGNED_EFI_X64
 	help
 	  Signed EFI shim binaries
 
-	  https://launchpad.net/ubuntu/+source/shim-signed
+	  https://packages.debian.org/bookworm/amd64/shim-signed
