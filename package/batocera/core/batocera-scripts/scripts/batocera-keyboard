@@ -34,7 +34,7 @@ function get_default_layout() {
         sv*)              layout=se ;;
         zh*)              layout=cn ;;
         # their layouts can't type latin letters or plain digits, needed for passwords and searches
-        ar*|el*|he*|uk*|vi*) layout=us ;;
+        ar*|el*|he*|ru*|uk*|vi*) layout=us ;;
         *)                layout="${lang:0:2}" ;;
     esac
 
