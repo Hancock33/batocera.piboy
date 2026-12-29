@@ -5,13 +5,37 @@ Subject: [PATCH] cmake: use the system libraries
 
 Do not require the prebuilt dependencies of DuckStation.
 ---
+ CMakeLists.txt                             |   11 ++---------
  CMakeModules/DuckStationDependencies.cmake |   99 ++++++----------------------
  CMakeModules/FindLibbacktrace.cmake        |    2 -
  dep/imgui/CMakeLists.txt                   |    4 +
  src/core/CMakeLists.txt                    |    6 +-
  src/util/CMakeLists.txt                    |   14 ++--
- 5 files changed, 35 insertions(+), 90 deletions(-)
+ 6 files changed, 37 insertions(+), 99 deletions(-)
 
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -88,17 +88,10 @@
+ # Write binaries to a seperate directory.
+ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+ 
+-# Locate the prebuilt dependencies relative to the binary, instead of using the absolute
+-# paths that CMake adds to the RUNPATH by default, which leak the source directory.
++# Batocera: the libraries are in the default search path, so no RPATH is needed.
++# Without this, CMake would add the path of the staging directory.
+ if(LINUX)
+-  get_origin_relative_path(deps_rpath "${DEPS_PATH}/lib")
+   set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+-  set(CMAKE_INSTALL_RPATH "${deps_rpath}")
+-
+-  # Use DT_RPATH instead of DT_RUNPATH. dlopen() only searches the RUNPATH of the calling object, so a preloaded
+-  # library that interposes dlopen() (e.g. NoMachine's libnxegl.so) stops us from finding our own libraries.
+-  # The executable's RPATH is searched regardless of the caller.
+-  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--disable-new-dtags")
+ endif()
+ 
+ # Enable large file support on Linux 32-bit platforms.
 diff --git a/CMakeModules/DuckStationDependencies.cmake b/CMakeModules/DuckStationDependencies.cmake
 index 460fb3ab9..aaee84249 100644
 --- a/CMakeModules/DuckStationDependencies.cmake
