@@ -128,13 +128,15 @@ Boot|[batocera-rkbin](http://github.com/batocera-linux/batocera-rkbin)|7329785bb
 Emulationstation|[batocera-emulationstation](http://github.com/batocera-linux/batocera-emulationstation)|d1988c08ab56f79fa7a4aaa4bffaa8a78b576a11|Dec 29, 2026
 Emulators|[duckstation-patches](http://github.com/duckstation/chtdb)|6b9645b18abf2cf4df06d5d48e342a654476e3ea|Dec 29, 2026
 Emulators|[eden](https://git.eden-emu.dev/eden-emu/eden)|276b9eff703cb03192d2f8a6076aab7a4dec516f|Dec 29, 2026
-Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|6bfb2d5cb43878cff8aa02083b9de6d8d66d2762|Dec 29, 2026
+Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|811097ac5d59a6369113aee3abb5346ab9325231|Dec 29, 2026
 Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|06f3bc3f4d6bd83c354eef93d6150821ca834a21|Dec 29, 2026
 Ports|[fallout2-ce](http://github.com/fallout2-ce/fallout2-ce)|12eeb4f5148a0c0c5df0244f48b84df12f5eba42|Dec 29, 2026
 Streaming|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|814b60ba7fa32b7cffbc2f17f1372f0360f672cc|Dec 29, 2026
 Controllers|[xone](http://github.com/dlundqvist/xone)|071ad3ef7eb1a8c1a59bb4690c1d56c2e6381f89|Dec 29, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|8fb16ee3761f479c9357b83c773a84579eb31888|Dec 29, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|789b196f755fd89ebae1c128a5c4f561a7a7fb8f|Dec 29, 2026
+Engines|[libpinmame](http://github.com/vpinball/pinmame)|9821572f6c1ece729ca10cd6b4c981e482e5cfbb|Dec 29, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|fe6399fa61045e7fb75c9989cc3991a40a2f5e06|Dec 29, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|6592c98bac6e84bbd37bdddb0e9fa7cadf3c0356|Dec 29, 2026
 Emulators|[libretro-beetle-psx](http://github.com/libretro/beetle-psx-libretro)|1f313ad6c72f971ce76676c34e273a29b5d74443|Dec 29, 2026
 Emulators|[libretro-boom3](http://github.com/libretro/boom3)|ba3fedd8a766f1fef8637c22066b7d42279172cd|Dec 29, 2026
@@ -150,9 +152,9 @@ Emulators|[libretro-puae2021](http://github.com/sonninnos/libretro-uae)|7a985e93
 Emulators|[libretro-quicknes](http://github.com/libretro/QuickNES_Core)|19249b49fc7432598faad0989ee2fd4d5df6b257|Dec 29, 2026
 Emulators|[libretro-snes9x-next](http://github.com/libretro/snes9x2010)|2c265f9924173bf486602a67c1d4f25ff689cb85|Dec 29, 2026
 Emulators|[libretro-supermodel](http://github.com/libretro/Libretro-Supermodel)|e2123bdf2d9864b8b1786d33e61a13b85b8d46bc|Dec 29, 2026
-Emulators|[libretro-theodore](https://github.com/Zlika/theodore.git)|442462f40b63be243574bfe16b9c25805e109d58|Dec 29, 2026
+Emulators|[libretro-theodore](https://github.com/Zlika/theodore.git)|ad92cd3fab38af85e7c8908cc007fc229a1c3c67|Dec 29, 2026
 Emulators|[libretro-tyrquake](http://github.com/libretro/tyrquake)|86aeac46b355019ae34da77158d748b99e6cfafb|Dec 29, 2026
-Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|6f8c3731b56c2882e963cef5edf53c5e26c969a7|Dec 29, 2026
+Emulators|[libretro-vba-m](https://github.com/visualboyadvance-m/visualboyadvance-m)|6f8c3731b56c2882e963cef5edf53c5e26c969a7|Dec 29, 2026
 Emulators|[libretro-vitaquake2](http://github.com/libretro/vitaquake2)|ac0e79a2e4a067f6f4b1b41c3b9632cfc772724f|Dec 29, 2026
 Emulators|[libretro-vitaquake3](http://github.com/libretro/vitaquake3)|2fdd74ecda1add9aff8f2820ac7acf81e3c6bdb3|Dec 29, 2026
 Emulators|[slang-shaders](http://github.com/libretro/slang-shaders)|4020ae98fbfe32e0e45938a65efa232d89bf7d03|Dec 29, 2026
@@ -171,8 +173,6 @@ Ports|[jazz2-native](http://github.com/deathkiller/jazz2-native)|1544138f874e473
 Utils|[switchres](http://github.com/antonioginer/switchres)|v2.2.3|Dec 28, 2026
 Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261228|Dec 28, 2026
 Controllers|[xpad-noone](http://github.com/forkymcforkface/xpad-noone)|89e50526fa1f3e4350388bbf1aa3f3a8c26099b4|Dec 28, 2026
-Engines|[libpinmame](http://github.com/vpinball/pinmame)|f8e491dfc574fb4c13facf0fc5ac1f6938db44c2|Dec 28, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|d7ad4c8a6c68bc1cdefa8811838988648ca1eb6e|Dec 28, 2026
 Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|68150cd4ed4232d9c9f4f59d0bf8e0882036ff33|Dec 28, 2026
 Ports|[sonic2013](http://github.com/RSDKModding/RSDKv4-Decompilation)|2abc06cb3bef32c77a7cacdb4e9ebb3a59459401|Dec 28, 2026
 Ports|[soniccd](http://github.com/RSDKModding/RSDKv3-Decompilation)|2fb3457e4e53abd53a9efb0b37e7d57de1fd0623|Dec 28, 2026

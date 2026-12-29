@@ -250,14 +250,14 @@ Emulators|[libretro-supermodel](http://github.com/libretro/Libretro-Supermodel)|
 Emulators|[libretro-swanstation](http://github.com/libretro/swanstation)|b3ba8349cb284da25ee05404818bfc533711fa47|Dec 27, 2026
 Emulators|[libretro-tamalibretro](https://github.com/celerizer/tamalibretro.git)|ea8dd612eaab375a04f976149dc693cb5d208b27|Jul 27, 2026
 Emulators|[libretro-tgbdual](http://github.com/libretro/tgbdual-libretro)|0392c9c469e653205e471114c7949c07c83bfce9|Aug 23, 2026
-Emulators|[libretro-theodore](https://github.com/Zlika/theodore.git)|442462f40b63be243574bfe16b9c25805e109d58|Dec 29, 2026
+Emulators|[libretro-theodore](https://github.com/Zlika/theodore.git)|ad92cd3fab38af85e7c8908cc007fc229a1c3c67|Dec 29, 2026
 Emulators|[libretro-tic80](https://github.com/nesbox/TIC-80.git)|3f80fb39cdb07e1d4d71ec631edae0b6dc94dd21|Dec 13, 2026
 Emulators|[libretro-tyrquake](http://github.com/libretro/tyrquake)|86aeac46b355019ae34da77158d748b99e6cfafb|Dec 29, 2026
 Emulators|[libretro-uae4arm](http://github.com/chips-fr/uae4arm-rpi)|fc1cb90afd6b5c6d9bb933d111c4c99c90f37688|Sept 06, 2026
 Emulators|[libretro-uzdoom](https://github.com/cscd98/UZDoom-libretro.git)|a1b4c5f09288a30881d88c592e6f1b6263c581e1|Dec 01, 2026
 Emulators|[libretro-uzem](http://github.com/libretro/libretro-uzem)|d991ee94547c8294abc1c4cb73d63116aa58b5bc|Aug 23, 2026
 Emulators|[libretro-vaporspec](https://github.com/minkcv/vm.git)|11f63848a592644722ea1240b4b96785db9b009f|Aug 15, 2026
-Emulators|[libretro-vba-m](http://github.com/visualboyadvance-m/visualboyadvance-m)|6f8c3731b56c2882e963cef5edf53c5e26c969a7|Dec 29, 2026
+Emulators|[libretro-vba-m](https://github.com/visualboyadvance-m/visualboyadvance-m)|6f8c3731b56c2882e963cef5edf53c5e26c969a7|Dec 29, 2026
 Emulators|[libretro-vecx](http://github.com/libretro/libretro-vecx)|12140f798801cff7e4d132b4eb6f0483538ed243|Dec 26, 2026
 Emulators|[libretro-vemulator](http://github.com/libretro/vemulator-libretro)|27a062f6ae532e5028e4fb54f523cc689e78146a|Aug 23, 2026
 Emulators|[libretro-vice](http://github.com/sonninnos/libretro-vice)|824cf3bf41f6c56c2e98a61d2a0f9c5d31e17a07|Dec 28, 2026
@@ -302,7 +302,7 @@ Emulators|[redream](https://redream.io/download)|1.5.0-1240-gc41f7f2|Aug 31, 202
 Emulators|[retroarch-assets](http://github.com/libretro/retroarch-assets)|dd61d066d981ee34a7dc9ca56d98b78dcaa30855|Dec 16, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|789b196f755fd89ebae1c128a5c4f561a7a7fb8f|Dec 29, 2026
 Emulators|[retrocrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC/releases)|20260927|Sept 27, 2026
-Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|6bfb2d5cb43878cff8aa02083b9de6d8d66d2762|Dec 29, 2026
+Emulators|[rpcs3](https://github.com/RPCS3/rpcs3.git)|811097ac5d59a6369113aee3abb5346ab9325231|Dec 29, 2026
 Emulators|[ryujinx](https://git.ryujinx.app/projects/Kenji-NX.git)|b3ac3f61d2581e1c94eb1181d01b52030e499b88|Dec 26, 2026
 Emulators|[shadps4-qtlauncher](https://github.com/shadps4-emu/shadps4-qtlauncher.git)|3bf20a1c80e8d8aa582479c2c0318ffc4abe5c91|Dec 26, 2026
 Emulators|[shadps4](https://github.com/shadps4-emu/shadPS4.git)|v.0.22.0|Dec 23, 2026
@@ -336,7 +336,7 @@ Engines|[libframeutil](http://github.com/ppuc/libframeutil)|aa2a26dc8e852cff710e
 Engines|[libfreeimage](http://github.com/toxieainc/freeimage)|83518b2ad1d03c46274531cc28cd262bc19f59dc|Dec 11, 2026
 Engines|[liblcf](http://github.com/EasyRPG/liblcf)|2df84eb9dc9ce239dc0627763f7e4c92e9a2aabb|Dec 22, 2026
 Engines|[libmysofa](http://github.com/hoene/libmysofa)|648eed03472e6720a1ea45d1a1f86c4efb569ff9|Sept 08, 2026
-Engines|[libpinmame](http://github.com/vpinball/pinmame)|f8e491dfc574fb4c13facf0fc5ac1f6938db44c2|Dec 28, 2026
+Engines|[libpinmame](http://github.com/vpinball/pinmame)|9821572f6c1ece729ca10cd6b4c981e482e5cfbb|Dec 29, 2026
 Engines|[libpupdmd](http://github.com/PPUC/libpupdmd)|64f98eab4713d6c20e11dc552a3147e6de90635d|Sept 09, 2026
 Engines|[libserum](http://github.com/PPUC/libserum)|v3.0.0|Dec 12, 2026
 Engines|[libspatialaudio](http://github.com/videolan/libspatialaudio)|d149ed9744fd399b835c6f2920511f8cbcfce5ea|Jul 01, 2026
@@ -352,7 +352,7 @@ Engines|[sockpp](http://github.com/fpagliughi/sockpp)|v1.0.0|Dec 17, 2023
 Engines|[solarus-engine](http://gitlab.com/solarus-games/solarus)|v2.1.4|Sept 08, 2026
 Engines|[thextech](https://github.com/TheXTech/TheXTech)|v1.7.4.3|Dec 13, 2026
 Engines|[tic80](https://github.com/nesbox/TIC-80.git)|3f80fb39cdb07e1d4d71ec631edae0b6dc94dd21|Dec 13, 2026
-Engines|[vpinball](http://github.com/vpinball/vpinball)|d7ad4c8a6c68bc1cdefa8811838988648ca1eb6e|Dec 28, 2026
+Engines|[vpinball](http://github.com/vpinball/vpinball)|fe6399fa61045e7fb75c9989cc3991a40a2f5e06|Dec 29, 2026
 Firmwares|[alllinuxfirmwares](https://www.kernel.org/pub/linux/kernel/firmware)|20261224|Dec 24, 2026
 Firmwares|[broadcom-bt-firmware](http://github.com/winterheart/broadcom-bt-firmware)|v12.0.1.1105_p5|Jul 29, 2026
 Firmwares|[extralinuxfirmwares](http://github.com/batocera-linux/extralinuxfirmwares)|e9c1d95f2d707ddd7bb0ef9e4711914de3cb60c2|May 10, 2024
