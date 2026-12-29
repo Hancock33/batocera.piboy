@@ -75,7 +75,7 @@ class DSperate(Emulator):
         # keep what the user set in DSperate's own menu, only the keys below are rewritten every launch
         ini = CaseSensitiveConfigParser(interpolation=None)
         if _DSPERATE_INI.exists():
-            ini.read(_DSPERATE_INI)
+            ini.read_or_reset(_DSPERATE_INI)
 
         def section(name: str, /) -> configparser.SectionProxy:
             if not ini.has_section(name):

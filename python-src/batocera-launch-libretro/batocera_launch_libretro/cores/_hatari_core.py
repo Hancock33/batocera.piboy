@@ -35,7 +35,7 @@ class HatariConfigMixin(Core):
             hatari_config = CaseSensitiveConfigParser(interpolation=None)
 
             if hatari_conf.exists():
-                hatari_config.read(hatari_conf)
+                hatari_config.read_or_reset(hatari_conf)
 
             # update the configuration file
             hatari_conf.parent.mkdir(parents=True, exist_ok=True)

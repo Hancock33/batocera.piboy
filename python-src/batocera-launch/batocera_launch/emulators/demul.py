@@ -113,8 +113,7 @@ class Demul(Emulator):
         config_file = emupath / 'Demul.ini'
         config = CaseSensitiveRawConfigParser()
         if config_file.exists():
-            with config_file.open(encoding='utf_8_sig') as fp:
-                config.read_file(fp)
+            config.read_or_reset(config_file, encoding='utf_8_sig')
 
         plugins = SAVES / 'demul' / 'demul' / 'plugins'
         if not plugins.exists():
@@ -145,8 +144,7 @@ class Demul(Emulator):
         gpu_config_file = emupath / 'gpuDX11old.ini'
         gpu_config = CaseSensitiveRawConfigParser()
         if gpu_config_file.exists():
-            with gpu_config_file.open(encoding='utf_8_sig') as fp:
-                gpu_config.read_file(fp)
+            gpu_config.read_or_reset(gpu_config_file, encoding='utf_8_sig')
 
         if not gpu_config.has_section('main'):
             gpu_config.add_section('main')

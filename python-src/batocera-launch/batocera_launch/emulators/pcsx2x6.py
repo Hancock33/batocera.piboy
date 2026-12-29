@@ -315,7 +315,7 @@ async def _configure_ini(
     pcsx2x6_ini_config = CaseSensitiveConfigParser(interpolation=None, strict=False)
 
     if config_file_name.is_file():
-        pcsx2x6_ini_config.read(config_file_name)
+        pcsx2x6_ini_config.read_or_reset(config_file_name)
 
     ## [UI]
     if not pcsx2x6_ini_config.has_section('UI'):

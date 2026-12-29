@@ -226,7 +226,7 @@ class Duckstation(Emulator):
         settings = CaseSensitiveConfigParser(interpolation=None, strict=False)
         settings_path = self.config_dir / 'settings.ini'
         if settings_path.exists():
-            settings.read(settings_path)
+            settings.read_or_reset(settings_path)
 
         for section in (
             'Main',

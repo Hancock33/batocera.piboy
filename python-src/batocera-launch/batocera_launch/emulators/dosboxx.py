@@ -20,7 +20,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+import logging
+from configparser import Error
+from typing import TYPE_CHECKING, Final
 
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
@@ -33,6 +35,9 @@ from batocera_launch import (
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+
+_logger: Final = logging.getLogger(__name__)
 
 
 def _split_autoexec(text: str, /) -> tuple[str, str]:
@@ -78,7 +83,12 @@ class DosBoxx(Emulator):
         autoexec = ''
         if config_file.exists():
             settings, autoexec = _split_autoexec(config_file.read_text(errors='surrogateescape'))
-            ini_settings.read_string(settings, source=str(config_file))
+            try:
+                ini_settings.read_string(settings, source=str(config_file))
+            except Error as e:
+                # this file is never written back, so there is nothing to keep a copy of
+                _logger.warning('Could not read %s, its settings are ignored: %s', config_file, e)
+                ini_settings.clear()
 
         if not ini_settings.has_section('sdl'):
             ini_settings.add_section('sdl')

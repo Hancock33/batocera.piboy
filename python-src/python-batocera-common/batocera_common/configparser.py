@@ -20,12 +20,32 @@
 
 from __future__ import annotations
 
-from configparser import ConfigParser, RawConfigParser
+from configparser import ConfigParser, Error, RawConfigParser
+from typing import TYPE_CHECKING
+
+from .fs import keep_damaged_copy
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 class CaseSensitiveRawConfigParser(RawConfigParser):
     def optionxform(self, optionstr: str) -> str:
         return optionstr
+
+    def read_or_reset(self, file: Path, /, encoding: str | None = None) -> bool:
+        """Read a settings file the caller writes back, starting empty if it is damaged.
+
+        Returns:
+            False if the file was damaged; a copy of it is kept.
+        """
+        try:
+            self.read(file, encoding)
+        except (Error, UnicodeDecodeError) as e:
+            keep_damaged_copy(file, e)
+            self.clear()
+            return False
+        return True
 
 
 class CaseSensitiveConfigParser(CaseSensitiveRawConfigParser, ConfigParser): ...

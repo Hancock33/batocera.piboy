@@ -190,7 +190,7 @@ class Azahar(Emulator):
         # ini file
         azahar_config = CaseSensitiveRawConfigParser(strict=False)
         if config_file.exists():
-            azahar_config.read(config_file)
+            azahar_config.read_or_reset(config_file)
 
         ## [LAYOUT]
         if not azahar_config.has_section('Layout'):

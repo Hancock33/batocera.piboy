@@ -73,7 +73,7 @@ class TheForceEngine(Emulator):
         force_config = CaseSensitiveConfigParser(interpolation=None)
         settings_file = self.config_dir / 'settings.ini'
         if settings_file.exists():
-            force_config.read(settings_file)
+            force_config.read_or_reset(settings_file)
 
         if not force_config.has_section('Window'):
             force_config.add_section('Window')

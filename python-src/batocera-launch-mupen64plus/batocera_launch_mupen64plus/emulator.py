@@ -90,7 +90,7 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
         ini_config = CaseSensitiveConfigParser(interpolation=None)
         self.config_dir.mkdir(parents=True, exist_ok=True)
         if self.custom_cfg.exists():
-            ini_config.read(self.custom_cfg)
+            ini_config.read_or_reset(self.custom_cfg)
 
         self._set_mupen_config(ini_config)
         self.set_controllers_config(ini_config)

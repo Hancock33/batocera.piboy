@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 import math
 import os
@@ -415,11 +416,15 @@ async def _reconfigure_angle_rotation(
 
     _logger.info(cmd)
 
-    proc = await asyncio.create_subprocess_exec(
-        *cmd,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-    )
+    try:
+        proc = await asyncio.create_subprocess_exec(
+            *cmd,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+    except OSError as e:
+        _logger.error('unable to start the wheel calibrator, using the wheel as it is: %s', e)
+        return None
 
     try:
         assert proc.stdout is not None
@@ -430,6 +435,15 @@ async def _reconfigure_angle_rotation(
         await proc.communicate()
         await proc.wait()
         raise
+
+    if input_event_path_to_id(new_dev) is None:
+        with contextlib.suppress(ProcessLookupError):
+            proc.terminate()
+        _, stderr = await proc.communicate()
+        _logger.error(
+            'the wheel calibrator gave no device, using the wheel as it is: %s', stderr.decode(errors='replace').strip()
+        )
+        return None
 
     return new_dev, proc
 

@@ -107,7 +107,7 @@ class Vice(Emulator):
 
         config = CaseSensitiveRawConfigParser(interpolation=None)
         if vicerc.exists():
-            config.read(vicerc)
+            config.read_or_reset(vicerc)
 
         system_core = _SYSTEM_CORE_MAP.get(self.core, 'C128')
 

@@ -27,6 +27,30 @@ getMaxTryConfig() {
 	echo 15 # default value
 }
 
+# move the content of $1 into $2, merging the folders found in both
+# files that differ from the ones already in $2 go to $3
+# runs in a subshell, as it calls itself and sh has no local variables
+mergeInto() (
+	RET=0
+	for ITEM in "$1"/* "$1"/.[!.]* "$1"/..?*
+	do
+		[ -e "$ITEM" ] || [ -L "$ITEM" ] || continue
+		NAME="${ITEM##*/}"
+		TARGET="$2/$NAME"
+		if [ -d "$ITEM" ] && [ ! -L "$ITEM" ] && [ -d "$TARGET" ] && [ ! -L "$TARGET" ]; then
+			mergeInto "$ITEM" "$TARGET" "$3/$NAME" || RET=1
+			rmdir "$ITEM" 2>/dev/null
+		elif [ ! -e "$TARGET" ] && [ ! -L "$TARGET" ]; then
+			mv "$ITEM" "$TARGET" || RET=1
+		elif [ -f "$ITEM" ] && [ -f "$TARGET" ] && cmp -s "$ITEM" "$TARGET"; then
+			rm -f "$ITEM" || RET=1
+		else
+			mkdir -p "$3" && mv "$ITEM" "$3/$NAME" || RET=1
+		fi
+	done
+	exit $RET
+)
+
 MAXTRY=$(getMaxTryConfig "${SHARECONFFILE}")
 
 if [ "$1" = "stop" ]
@@ -85,8 +109,9 @@ if ! grep -E '^[ ]*mergerfs[a-zA-Z0-9_-]*[ ]*=' "${SHARECONFFILE}" |
 		if [ -d "$POOL" ] && ! findmnt -nt fuse.mergerfs "$POOL" >/dev/null 2>&1; then
 			if [ "$(ls -A "$POOL" 2>/dev/null)" ]; then
 				echo "Moving existing content from $POOL to $BASE"
-				mv "$POOL"/* "$BASE/" 2>/dev/null || true
-				mv "$POOL"/.[!.]* "$BASE/" 2>/dev/null || true
+				CONFLICTS="${POOL}_conflicts/$(date +%Y%m%d-%H%M%S)"
+				mergeInto "$POOL" "$BASE" "$CONFLICTS" || echo "Some files of $POOL could not be moved, the pool hides them"
+				[ -d "$CONFLICTS" ] && echo "Files that differ from the ones in $BASE were moved to $CONFLICTS"
 			fi
 		fi
 		mkdir -p "$POOL"

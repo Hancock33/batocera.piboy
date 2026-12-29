@@ -20,7 +20,6 @@
 
 from __future__ import annotations
 
-import configparser
 import logging
 from typing import TYPE_CHECKING
 
@@ -104,15 +103,8 @@ class VPinball(Emulator):
             log_file.rename(log_file.with_suffix(f'{log_file.suffix}.1'))
 
         ## [ VPinballX.ini ] ##
-        try:
-            settings = CaseSensitiveConfigParser(interpolation=None, allow_no_value=True)
-            settings.read(config_file)
-        except configparser.DuplicateOptionError as e:
-            _logger.debug('Error reading VPinballX.ini: %s', e)
-            _logger.debug('*** Recreating a fresh VPinballX.ini file ***')
-            config_file.write_text('')
-            settings = CaseSensitiveConfigParser(interpolation=None, allow_no_value=True)
-            settings.read(config_file)
+        settings = CaseSensitiveConfigParser(interpolation=None, allow_no_value=True)
+        settings.read_or_reset(config_file)
 
         # plugins to enable
         for plugin in _PLUGINS_TO_ENABLE:

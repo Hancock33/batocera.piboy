@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.fs import keep_damaged_copy
 from batocera_common.paths import CONFIGS, SAVES
 from batocera_launch import Command, Emulator, HotkeysContext
 
@@ -77,12 +78,14 @@ class Sonic3AIR(Emulator):
         json_text = json_text.replace(f'"WindowSize": "{current_resolution}"', f'"WindowSize": "{new_resolution}"')
         config_dest_file.write_text(json_text)
 
+        settings_data = {}
         if settings_file.exists():
-            settings_data = json.loads(settings_file.read_text())
-            # The game keeps this in a Display object, and only reads the old flat layout without one
-            settings_data.get('Display', settings_data)['Fullscreen'] = 1
-        else:
-            settings_data = {'Fullscreen': 1}
+            try:
+                settings_data = json.loads(settings_file.read_text())
+            except ValueError as e:
+                keep_damaged_copy(settings_file, e)
+        # The game keeps this in a Display object, and only reads the old flat layout without one
+        settings_data.get('Display', settings_data)['Fullscreen'] = 1
 
         settings_file.write_text(json.dumps(settings_data, indent=4))
 

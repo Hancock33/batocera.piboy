@@ -247,7 +247,7 @@ class Pcsx2(Emulator):
 
         # PCSX2 repeats a key that has several values, which a strict parser rejects
         pcsx2_ini_config = CaseSensitiveConfigParser(interpolation=None, strict=False)
-        pcsx2_ini_config.read(config_file_name)
+        pcsx2_ini_config.read_or_reset(config_file_name)
 
         ## [UI]
         if not pcsx2_ini_config.has_section('UI'):

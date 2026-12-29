@@ -346,6 +346,40 @@ keep_conflicts() {
     return 0
 }
 
+# move the content of $1 into $2, merging the folders found in both
+# files that differ from the ones already in $2 go to $3
+merge_into() {
+    local src=$1 dst=$2 conflicts=$3 item name target ret=0
+
+    while IFS= read -r -d '' item; do
+        name="${item##*/}"
+        target="$dst/$name"
+        if [ -d "$item" ] && [ ! -L "$item" ] && [ -d "$target" ] && [ ! -L "$target" ]; then
+            merge_into "$item" "$target" "$conflicts/$name" || ret=1
+            rmdir "$item" 2>/dev/null
+        elif [ ! -e "$target" ] && [ ! -L "$target" ]; then
+            mv "$item" "$target" || ret=1
+        elif [ -f "$item" ] && [ -f "$target" ] && cmp -s "$item" "$target"; then
+            rm -f "$item" || ret=1
+        else
+            mkdir -p "$conflicts" && mv "$item" "$conflicts/$name" || ret=1
+        fi
+    done < <(find "$src" -mindepth 1 -maxdepth 1 -print0)
+    return $ret
+}
+
+# move the internal roms out of the pool folder, which the pool is about to cover
+move_internal_roms() {
+    local conflicts="/userdata/roms_conflicts/$(date +%Y%m%d-%H%M%S)"
+
+    if ! merge_into "$POOL_PATH" "$BASE_DIR" "$conflicts" 2>> "$LOG_FILE"; then
+        log_msg "ERROR: Some files of $POOL_PATH could not be moved to $BASE_DIR, the pool hides them."
+        send_notification "NOTIFY:Error: Some internal games are hidden"
+    fi
+    [ -d "$conflicts" ] && log_msg "POOL: Files that differ from the ones in $BASE_DIR were moved to $conflicts."
+    return 0
+}
+
 handle_partition_event() {
     local devname=$1
     local parent=$2
@@ -651,8 +685,7 @@ case "$COMMAND" in
 
     # Safe to move now â?" pool is confirmed down, POOL_PATH is raw internal only
     if [ -n "$(ls -A "$POOL_PATH" 2>/dev/null)" ]; then
-        mv "$POOL_PATH"/* "$BASE_DIR"/ 2>/dev/null
-        mv "$POOL_PATH"/.[!.]* "$BASE_DIR"/ 2>/dev/null
+        move_internal_roms
     fi
 
     # Build Branch List
@@ -838,10 +871,7 @@ case "$COMMAND" in
     # so they can be part of the pool instead of being masked by the mount.
     if [ -n "$(ls -A "$POOL_PATH" 2>/dev/null)" ]; then
         log_msg "MERGE: Moving internal ROMs to base directory ($BASE_DIR) to prevent masking..."
-        # Move visible contents
-        mv "$POOL_PATH"/* "$BASE_DIR"/ 2>/dev/null
-        # Move hidden files (like .scrapers)
-        mv "$POOL_PATH"/.[!.]* "$BASE_DIR"/ 2>/dev/null
+        move_internal_roms
     fi
 
     FULL_BRANCHES=$(batocera-settings-get -f "$BOOT_CONF_FILE" "$CONFIG_KEY" | cut -d'@' -f2)

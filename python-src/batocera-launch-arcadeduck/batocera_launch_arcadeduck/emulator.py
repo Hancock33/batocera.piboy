@@ -166,7 +166,7 @@ class ArcadeDuck(Emulator):
         settings = CaseSensitiveConfigParser(interpolation=None, strict=False)
         settings_path = self.config_dir / 'settings.ini'
         if settings_path.exists():
-            settings.read(settings_path)
+            settings.read_or_reset(settings_path)
 
         for section in (
             'Main',
@@ -314,7 +314,7 @@ class ArcadeDuck(Emulator):
         game_path = self.config_dir / 'gamesettings' / f'{self._set_name}.ini'
         game = CaseSensitiveConfigParser(interpolation=None, strict=False)
         if game_path.exists():
-            game.read(game_path)
+            game.read_or_reset(game_path)
 
         for port in range(1, _PORTS + 1):
             game.remove_section(f'ArcadeControllerPort{port}')

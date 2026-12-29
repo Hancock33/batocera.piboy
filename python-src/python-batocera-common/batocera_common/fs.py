@@ -23,6 +23,7 @@ from __future__ import annotations
 import asyncio
 import filecmp
 import logging
+import shutil
 from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -37,6 +38,16 @@ if TYPE_CHECKING:
 
 
 _logger = logging.getLogger(__name__)
+
+
+def keep_damaged_copy(file: Path, error: Exception, /) -> None:
+    """Log that ``file`` can't be read and copy it to ``<name>.damaged``, before the caller overwrites it."""
+    copy = file.with_name(f'{file.name}.damaged')
+    _logger.warning('%s is damaged, its settings are reset and it is kept as %s: %s', file, copy.name, error)
+    try:
+        shutil.copyfile(file, copy)
+    except OSError as e:
+        _logger.warning('Could not copy %s: %s', file, e)
 
 
 type Difference = tuple[None, Path] | tuple[Path, None] | tuple[Path, Path]

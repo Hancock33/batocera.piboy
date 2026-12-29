@@ -96,7 +96,7 @@ class DevilutionX(Emulator):
     async def _write_config(self, config_file: Path, /) -> None:
         cfg = CaseSensitiveRawConfigParser()
         if config_file.exists():
-            cfg.read(config_file)
+            cfg.read_or_reset(config_file)
 
         # Graphics
         _set(cfg, 'Graphics', 'Fit to Screen', self.config.get_bool('devilutionx_stretch', return_values=('1', '0')))
