@@ -44,7 +44,6 @@ opengoal.mk
 openmsx.mk
 pcsx2.mk
 picom.mk
-pysdl2.mk
 python-glslang.mk
 rapidyaml.mk
 rclone.mk

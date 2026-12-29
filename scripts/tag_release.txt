@@ -86,7 +86,6 @@ sonic3-air.mk
 spirv-cross.mk
 spirv-llvm-translator.mk
 spirv-reflect.mk
-swh-plugins.mk
 tarvos.mk
 tekwar.mk
 theforceengine.mk
