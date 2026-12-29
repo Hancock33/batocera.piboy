@@ -5,22 +5,22 @@ Subject: [PATCH] xpad: leave the guide button to the Legion Go S driver
 
 Let the Legion Go S driver own the guide button, the xinput report never sets it
 ---
- xpad.c |    7 +++++--
+ drivers/input/joystick/xpad.c | 7 +++++--
  1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/xpad.c b/xpad.c
-index 6c7d67d..4c5b47f 100644
---- a/xpad.c
-+++ b/xpad.c
-@@ -60,6 +60,7 @@
- #define MAP_PADDLES			BIT(4)
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index d3be829..7802e25 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -51,6 +51,7 @@
  #define MAP_PROFILE_BUTTON		BIT(5)
  #define MAP_SHARE_OFFSET		BIT(6)
+ #define MAP_THRUSTMASTER_WHEEL		(1 << 6)
 +#define MAP_EXTERNAL_GUIDE		BIT(7)
  
  #define DANCEPAD_MAP_CONFIG	(MAP_DPAD_TO_BUTTONS |			\
  				MAP_TRIGGERS_TO_BUTTONS | MAP_STICKS_TO_NULL)
-@@ -324,7 +325,7 @@ static const struct xpad_device {
+@@ -306,7 +307,7 @@ static const struct xpad_device {
  	{ 0x17ef, 0x6182, "Lenovo Legion Controller for Windows", 0, XTYPE_XBOX360 },
  	{ 0x17ef, 0x61eb, "Lenovo Legion Go", 0, XTYPE_XBOX360 },
  	{ 0x1949, 0x041a, "Amazon Game Controller", 0, XTYPE_XBOX360 },
@@ -29,7 +29,7 @@ index 6c7d67d..4c5b47f 100644
  	{ 0x1b1c, 0x2b1f, "Corsair Novablade Pro (Wired)", 0, XTYPE_XBOX360 },
  	{ 0x1b1c, 0x2b2b, "Corsair Novablade Pro (2.4 GHz Receiver)", 0, XTYPE_XBOX360 },
  	{ 0x1bad, 0x0002, "Harmonix Rock Band Guitar", 0, XTYPE_XBOX360 },
-@@ -1028,7 +1029,9 @@ static void xpad360_process_packet(struct usb_xpad *xpad, struct input_dev *dev,
+@@ -939,7 +940,9 @@ static void xpad360_process_packet(struct usb_xpad *xpad, struct input_dev *dev,
  	input_report_key(dev, BTN_Y,	data[3] & BIT(7));
  	input_report_key(dev, BTN_TL,	data[3] & BIT(0));
  	input_report_key(dev, BTN_TR,	data[3] & BIT(1));

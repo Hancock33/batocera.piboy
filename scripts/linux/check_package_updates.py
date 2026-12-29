@@ -100,8 +100,7 @@ GROUPS = {
         "mk_arcade_joystick_rpi", "new-lg4ff", "openfire-guns", "onehit-guns", "qtsixa",
         "qtsixa-shanwan", "retrogame", "retroshooter-guns", "samco-guns", "sinden-guns",
         "sinden-guns-libs", "steamdeckgun", "uinput-joystick", "umtool", "wiimote-3rdparty",
-        "wiimotes-rules", "xgunner-lightguns", "xone", "xpadneo",
-        "xpad-noone"
+        "wiimotes-rules", "xgunner-lightguns", "xone", "xpadneo"
     ],
     "UTILS": [
         "box64", "btop", "mangohud", "moonlight-embedded", "moonlight-qt", "ryzenadj",

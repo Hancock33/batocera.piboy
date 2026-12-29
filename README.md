@@ -183,7 +183,6 @@ Hardware|[pironman5](http://github.com/sunfounder/pironman5)|v1.4.4|Dec 28, 2026
 Libraries|[pm_auto](http://github.com/sunfounder/pm_auto)|2.0.10|Dec 28, 2026
 Ports|[jazz2-native](http://github.com/deathkiller/jazz2-native)|1544138f874e473b1c7ebe568cb6992b05d5dd2d|Dec 28, 2026
 Utils|[switchres](http://github.com/antonioginer/switchres)|v2.2.3|Dec 28, 2026
-Controllers|[xpad-noone](http://github.com/forkymcforkface/xpad-noone)|89e50526fa1f3e4350388bbf1aa3f3a8c26099b4|Dec 28, 2026
 Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|68150cd4ed4232d9c9f4f59d0bf8e0882036ff33|Dec 28, 2026
 Ports|[sonic2013](http://github.com/RSDKModding/RSDKv4-Decompilation)|2abc06cb3bef32c77a7cacdb4e9ebb3a59459401|Dec 28, 2026
 Ports|[soniccd](http://github.com/RSDKModding/RSDKv3-Decompilation)|2fb3457e4e53abd53a9efb0b37e7d57de1fd0623|Dec 28, 2026

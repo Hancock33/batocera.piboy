@@ -5,14 +5,14 @@ Subject: [PATCH] xpad: add the Lenovo Legion Go
 
 Recognise its controllers as an Xbox 360 pad.
 ---
- xpad.c |    1 +
+ drivers/input/joystick/xpad.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/xpad.c b/xpad.c
-index 1bd3ac0..6f3270b 100644
---- a/xpad.c
-+++ b/xpad.c
-@@ -322,6 +322,7 @@ static const struct xpad_device {
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index a1c6a73..d3be829 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -304,6 +304,7 @@ static const struct xpad_device {
  	{ 0x16d0, 0x12f7, "Azeron Cyborg II", 0, XTYPE_XBOX360 },
  	{ 0x16d0, 0x13ea, "Azeron Keyzen", 0, XTYPE_XBOX360 },
  	{ 0x17ef, 0x6182, "Lenovo Legion Controller for Windows", 0, XTYPE_XBOX360 },

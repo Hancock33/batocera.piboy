@@ -60,7 +60,6 @@ Controllers|[uinput-joystick](http://github.com/shantigilbert/uinput_joystick)|b
 Controllers|[umtool](http://github.com/katie-snow/Ultimarc-linux)|8585b7c5c74058aade9e5af753af887d751eed0d|Dec 10, 2026
 Controllers|[wii-u-gc-adapter](http://github.com/ToadKing/wii-u-gc-adapter)|fa098efa7f6b34f8cd82e2c249c81c629901976c|Sept 06, 2021
 Controllers|[xone](http://github.com/dlundqvist/xone)|071ad3ef7eb1a8c1a59bb4690c1d56c2e6381f89|Dec 29, 2026
-Controllers|[xpad-noone](http://github.com/forkymcforkface/xpad-noone)|89e50526fa1f3e4350388bbf1aa3f3a8c26099b4|Dec 28, 2026
 Controllers|[xpadneo](http://github.com/atar-axis/xpadneo)|b4af7636ed62c952e8ac1c7e224cc57709afc01c|Dec 08, 2026
 Controllers|[xpi_gamecon_rpi](http://github.com/hancock33/piboycontrols)|8b2ec9b36c0c7aee7a51edd88388b145594ae0d7|Dec 27, 2026
 Controllers|[xwiimote](http://github.com/xwiimote/xwiimote)|4df713d9037d814cc0c64197f69e5c78d55caaf1|Feb 28, 2024

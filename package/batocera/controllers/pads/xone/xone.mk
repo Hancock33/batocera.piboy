@@ -68,6 +68,8 @@ XONE_PRE_INSTALL_TARGET_HOOKS += XONE_PREPARE_FIRMWARE
 
 define XONE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/install/modprobe.conf $(TARGET_DIR)/etc/modprobe.d/xone-blacklist.conf
+	# older xone blacklists xpad, load xone first instead so xpad keeps the Xbox 360 pads
+	$(SED) 's/^blacklist xpad$$/softdep xpad pre: xone_wired/' $(TARGET_DIR)/etc/modprobe.d/xone-blacklist.conf
 	$(INSTALL) -d $(TARGET_DIR)/lib/firmware
 	cp -a $(@D)/firmware_files/. $(TARGET_DIR)/lib/firmware/
 endef
