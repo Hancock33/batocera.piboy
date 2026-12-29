@@ -1,6 +1,5 @@
 /output
 /dl
-/sdk
 /configs/batocera-*_defconfig
 /configs/batocera-board.local.common
 /configs/.user_defconfig
