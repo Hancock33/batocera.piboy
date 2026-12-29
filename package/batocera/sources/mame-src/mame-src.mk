@@ -81,7 +81,6 @@ define MAME_SRC_BUILD_CMDS
 
 	# Compile emulation target (MAME)
 	cd $(@D); \
-	CCACHE_COMPILERCHECK="$(TARGET_CLANG_CCACHE_CHECK)" \
 	CCACHE_SLOPPINESS="pch_defines,time_macros,include_file_ctime,include_file_mtime" \
 	CFLAGS="--sysroot=$(STAGING_DIR) $(MAME_SRC_CFLAGS)" \
 	CXXFLAGS="--sysroot=$(STAGING_DIR) $(MAME_SRC_CFLAGS)" \
@@ -97,9 +96,9 @@ define MAME_SRC_BUILD_CMDS
 	LDOPTS="-lasound -lfontconfig $(MAME_SRC_THINLTO_LDOPTS)" \
 	NOWERROR=1 \
 	OPENMP=0 \
-	AR="$(HOST_DIR)/bin/llvm-ar" \
-	CC="$(HOST_DIR)/bin/ccache $(HOST_DIR)/bin/clang" \
-	CXX="$(HOST_DIR)/bin/ccache $(HOST_DIR)/bin/clang++" \
+	AR="$(TARGET_AR)" \
+	CC="$(TARGET_CC)" \
+	CXX="$(TARGET_CXX)" \
 	LD="$(TARGET_LD)" \
 	SDL_INSTALL_ROOT="$(STAGING_DIR)/usr" \
 	SDL_PKGCONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
