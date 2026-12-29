@@ -6,13 +6,14 @@ Subject: [PATCH] Add PIBOY and NOUPDATE build options
 PIBOY enables the DMG PiBoy compatibility and NOUPDATE disables the
 system updates.
 ---
- CMakeLists.txt                 |   12 +++++++++
- es-app/src/guis/GuiMenu.cpp    |   17 ++++++++++++
- es-core/src/utils/Platform.cpp |   56 ++++++++++++++++++++++++++++++++++++++--
- 3 files changed, 82 insertions(+), 3 deletions(-)
+ CMakeLists.txt                         |   12 ++++++++++++
+ es-app/src/guis/GuiMenu.cpp            |   11 +++++++++++
+ es-app/src/guis/GuiUpdatesSettings.cpp |    6 ++++++
+ es-core/src/utils/Platform.cpp         |    5 +++++
+ 4 files changed, 34 insertions(+)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 19b1625..2d826f1 100644
+index 28b573f..08214ac 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -20,6 +20,8 @@ option(BCM "BCM host" OFF)
@@ -24,7 +25,7 @@ index 19b1625..2d826f1 100644
  
  option(ENABLE_FILEMANAGER "Set to ON to enable f1 shortcut for filesystem" OFF)
  option(DISABLE_KODI "Set to ON to disable kodi in menu" OFF)
-@@ -110,6 +112,16 @@ if(RETROBAT)
+@@ -104,6 +106,16 @@ if(RETROBAT)
    add_definitions(-DRETROBAT)
  endif()
  
@@ -42,10 +43,10 @@ index 19b1625..2d826f1 100644
  if(DISABLE_KODI)
    MESSAGE("Kodi disabled")
 diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
-index 33ab2c5..22e8c7c 100644
+index 023baf9..91ec7f3 100644
 --- a/es-app/src/guis/GuiMenu.cpp
 +++ b/es-app/src/guis/GuiMenu.cpp
-@@ -94,8 +94,15 @@
+@@ -102,8 +102,15 @@
  #define fake_gettext_architecture _("Architecture")
  #define fake_gettext_diskformat   _("Disk format")
  #define fake_gettext_temperature  _("Temperature")
@@ -61,7 +62,7 @@ index 33ab2c5..22e8c7c 100644
  #define fake_gettext_model        _("Model")
  #define fake_gettext_cpu_model    _("Cpu model")
  #define fake_gettext_cpu_number   _("Cpu number")
-@@ -217,7 +224,11 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
+@@ -225,7 +232,11 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
  		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE) || ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEMESDOWNLOADER) ||
  			(ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEBEZELPROJECT) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS)) ||
  			ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
@@ -73,39 +74,37 @@ index 33ab2c5..22e8c7c 100644
  
  		addEntry(_("SYSTEM SETTINGS").c_str(), true, [this] { openSystemSettings(); }, "iconSystem");
  	}
-@@ -1230,7 +1241,11 @@ void GuiMenu::openDeveloperSettings()
+diff --git a/es-app/src/guis/GuiUpdatesSettings.cpp b/es-app/src/guis/GuiUpdatesSettings.cpp
+index 4ed64e0..ec55dc1 100644
+--- a/es-app/src/guis/GuiUpdatesSettings.cpp
++++ b/es-app/src/guis/GuiUpdatesSettings.cpp
+@@ -17,15 +17,21 @@
+ #include "Window.h"
  
- void GuiMenu::openUpdatesSettings(bool selectTorrentService)
- {
+ GuiUpdatesSettings::GuiUpdatesSettings(Window* window, bool selectTorrentService)
 +#if !NOUPDATE
- 	GuiSettings *updateGui = new GuiSettings(mWindow, _("UPDATES & DOWNLOADS").c_str());
+ 	: GuiSettings(window, _("UPDATES & DOWNLOADS").c_str())
 +#else
-+	GuiSettings *updateGui = new GuiSettings(mWindow, _("DOWNLOADS").c_str());
++	: GuiSettings(window, _("DOWNLOADS").c_str())
 +#endif
+ {
+ 	addDownloadOptions();
  
- 	updateGui->addGroup(_("DOWNLOADS"));
- 
-@@ -1271,6 +1286,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
- 
- 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
- 	{
 +#if !NOUPDATE
- 		updateGui->addGroup(_("SOFTWARE UPDATES"));
+ 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
+ 		addSoftwareUpdateOptions();
  
- 		// Enable updates
-@@ -1401,6 +1417,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
- 	        updateGui->addWithLabel(_("DOWNLOAD STATUS"), std::make_shared<TextComponent>(mWindow, torrent_status, ThemeData::getMenuTheme()->Text.font, ThemeData::getMenuTheme()->Text.color));
- 	    }
- 	  }
+ 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADEVIATORRENT))
+ 		addTorrentOptions(selectTorrentService);
 +#endif
- 	}
+ }
  
- 	mWindow->pushGui(updateGui);
+ void GuiUpdatesSettings::addDownloadOptions()
 diff --git a/es-core/src/utils/Platform.cpp b/es-core/src/utils/Platform.cpp
-index cfb3dc1..f545804 100644
+index 4e619c9..2a43504 100644
 --- a/es-core/src/utils/Platform.cpp
 +++ b/es-core/src/utils/Platform.cpp
-@@ -26,6 +26,7 @@
+@@ -27,6 +27,7 @@
  #include "Paths.h"
  #include <fstream>
  #include <string>
@@ -113,7 +112,7 @@ index cfb3dc1..f545804 100644
  #include "renderers/Renderer.h"
  
  // #define DEVTEST
-@@ -199,6 +200,8 @@ namespace Utils
+@@ -200,6 +201,8 @@ namespace Utils
  		{
  #ifdef WIN32 // windows
  			return system("shutdown -s -t 0");
@@ -122,7 +121,7 @@ index cfb3dc1..f545804 100644
  #else // osx / linux
  			return system("shutdown -t1 now -h");
  #endif
-@@ -208,6 +211,8 @@ namespace Utils
+@@ -209,6 +212,8 @@ namespace Utils
  		{
  #ifdef WIN32 // windows
  			return system("shutdown -r -t 0");
@@ -131,4 +130,3 @@ index cfb3dc1..f545804 100644
  #else // osx / linux
  			return system("shutdown -t1 now -r");
  #endif
-
