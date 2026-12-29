@@ -67,6 +67,7 @@ single space on each side of `=` (no alignment padding):
 4. `_LICENSE`, `_LICENSE_FILES`
 5. `_DEPENDENCIES` (see below)
 6. `_EMULATOR_INFO` for emulators
+7. `_USE_GCC = YES`, only for packages that must be built with GCC (see below)
 
 A helper variable that belongs to the version, such as
 `DUCKSTATION_BUILD_NUMBER`, goes straight after `_VERSION`.
@@ -74,6 +75,19 @@ A helper variable that belongs to the version, such as
 Fetch GitHub sources as a tarball with `$(call github,...)`. Only use
 `_SITE_METHOD = git` for a GitHub repository when the build needs its
 submodules, together with `_GIT_SUBMODULES = YES`.
+
+Target packages are built with clang by default. `_USE_GCC = YES` switches a
+package back to GCC. It is the last line of the block, straight after
+`_EMULATOR_INFO`, or after whichever earlier variable comes last if the package
+has none, as in `package/batocera/emulators/amiberry`:
+
+```make
+AMIBERRY_DEPENDENCIES += host-pkgconf
+AMIBERRY_EMULATOR_INFO = amiberry.emulator.yml
+AMIBERRY_USE_GCC = YES
+
+AMIBERRY_SUPPORTS_IN_SOURCE_BUILD = NO
+```
 
 Leave a blank line before the next group (build options, conditionals,
 `define` blocks).
