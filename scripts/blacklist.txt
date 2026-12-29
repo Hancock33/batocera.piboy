@@ -27,6 +27,7 @@ munt.mk
 noto-cjk-fonts.mk
 openxr-sdk.mk
 pipewire-ffmpeg-plugins.mk
+pm_auto.mk
 sockpp.mk
 vpinball.mk
 wine-proton.mk
