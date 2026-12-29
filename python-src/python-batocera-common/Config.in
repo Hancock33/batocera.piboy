@@ -1,5 +1,5 @@
 config BR2_PACKAGE_PYTHON_BATOCERA_COMMON
-	bool "batocera python common"
+	bool "python-batocera-common"
 	select BR2_PACKAGE_PYTHON3
 	select BR2_PACKAGE_PYTHON_AIODNS # part of the "speedups" optional dependencies for aiohttp
 	select BR2_PACKAGE_PYTHON_AIOHTTP
