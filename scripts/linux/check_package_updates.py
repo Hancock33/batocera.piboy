@@ -587,24 +587,17 @@ def initramfs_latest(url):
     return ""
 
 
-def shim_signed_efi_ia32_latest(url):
-    html = fetch_url(url)
-    if html:
-        links = re.findall(r'_([^\s<>"]+?)_i386\.deb', html)
-        non_deb = [l for l in links if "~deb" not in l]
-        if non_deb:
-            return non_deb[-1]
-    return ""
-
-
-def shim_signed_efi_x64_latest():
-    html = fetch_url("https://packages.ubuntu.com/search?keywords=shim-signed&searchon=names")
-    if html:
-        matches = re.findall(r'<br>([^:]+?):', html)
-        filtered = [m for m in matches if "-0ubuntu1" in m]
-        if filtered:
-            return filtered[-1]
-    return ""
+def debian_latest(source):
+    """Latest version of a .deb named package_version_arch.deb. The shims are
+    taken from bookworm, the last release to ship them for i386."""
+    m = re.match(r'([^_]+)_.*_([^_]+)\.deb$', source or "")
+    if not m:
+        return ""
+    pkg, arch = m.groups()
+    text = fetch_url("https://api.ftp-master.debian.org/madison"
+                     f"?package={pkg}&a={arch}&s=bookworm&text=on")
+    versions = re.findall(rf'^{re.escape(pkg)} \| (\S+)', text or "", re.M)
+    return versions[-1] if versions else ""
 
 
 def hatari_latest(url):
@@ -884,6 +877,7 @@ def parse_mk_properties(pkg_name):
     version = variables.get(f"{var_prefix}_VERSION")
     site = variables.get(f"{var_prefix}_SITE")
     branch = variables.get(f"{var_prefix}_BRANCH")
+    source = variables.get(f"{var_prefix}_SOURCE")
 
     if version:
         version = resolve_macros(version)
@@ -891,12 +885,15 @@ def parse_mk_properties(pkg_name):
         site = resolve_macros(site)
     if branch:
         branch = resolve_macros(branch)
+    if source:
+        source = resolve_macros(source)
 
     return {
         "file": mk_file,
         "version": version,
         "site": site,
-        "branch": branch
+        "branch": branch,
+        "source": source
     }
 
 
@@ -1118,10 +1115,8 @@ def get_pkg_versions(pkg, props):
         net_version = uboot_multiboard_latest(site)
     elif "busybox.net" in site:
         net_version = initramfs_latest(site)
-    elif "ftp.debian.org" in site:
-        net_version = shim_signed_efi_ia32_latest(site)
-    elif "launchpad.net/ubuntu" in site:
-        net_version = shim_signed_efi_x64_latest()
+    elif "snapshot.debian.org" in site:
+        net_version = debian_latest(props["source"])
 
     elif "git.tuxfamily.org" in site:
         tag, date = hatari_latest(site)
@@ -1382,7 +1377,9 @@ def run_update(packages):
                 print(f"  Ignoring older version: {net_str}")
             elif net_str != cur_str:
                 print(f"  New version found: {net_str}")
-                if base_update(pkg, net_str):
+                if "snapshot.debian.org" in (props["site"] or ""):
+                    print("  Not updated, the snapshot date and hash must be changed by hand too.")
+                elif base_update(pkg, net_str):
                     print("  Updated successfully.")
                 else:
                     print("  Failed to update variable in file.")
