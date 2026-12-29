@@ -369,10 +369,12 @@ _get_gpu_governor_path() {
 
 set_low_power_governor() {
     echo "INFO: Saving original CPU max frequencies..."
+    # each value is saved with its file: the glob sorts cpu10 before cpu2
+    rm -f "${CPU_MAX_FREQ_STATE_FILE}" "${CPU_GOV_STATE_FILE}"
     for cpu_policy_dir in /sys/devices/system/cpu/cpu*/cpufreq; do
         if [ -d "${cpu_policy_dir}" ]; then
             local max_freq_file="${cpu_policy_dir}/scaling_max_freq"
-            cat "${max_freq_file}" >> "${CPU_MAX_FREQ_STATE_FILE}"
+            echo "${max_freq_file} $(cat "${max_freq_file}")" >> "${CPU_MAX_FREQ_STATE_FILE}"
         fi
     done
 
@@ -389,8 +391,9 @@ set_low_power_governor() {
     done
 
     echo "INFO: Setting CPU/GPU to low power mode..."
-    cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > "${CPU_GOV_STATE_FILE}"
     for cpu_gov in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
+	    [ -f "${cpu_gov}" ] || continue
+	    echo "${cpu_gov} $(cat "${cpu_gov}")" >> "${CPU_GOV_STATE_FILE}"
 	    echo "powersave" > "${cpu_gov}"
 	done
 
@@ -408,22 +411,19 @@ restore_default_governor() {
     echo "INFO: Restoring CPU/GPU to default power mode..."
     if [ -f "${CPU_MAX_FREQ_STATE_FILE}" ]; then
         echo "INFO: Restoring original CPU max frequencies..."
-        local i=0
-        while IFS= read -r original_max_freq; do
-            local max_freq_file="/sys/devices/system/cpu/cpu${i}/cpufreq/scaling_max_freq"
+        local max_freq_file original_max_freq
+        while read -r max_freq_file original_max_freq; do
             if [ -f "${max_freq_file}" ]; then
-                echo "INFO: Restoring max freq for cpu${i} to ${original_max_freq}"
+                echo "INFO: Restoring ${max_freq_file} to ${original_max_freq}"
                 echo "${original_max_freq}" > "${max_freq_file}"
             fi
-            i=$((i + 1))
         done < "${CPU_MAX_FREQ_STATE_FILE}"
         rm -f "${CPU_MAX_FREQ_STATE_FILE}"
     fi
     if [ -f "${CPU_GOV_STATE_FILE}" ]; then
-        i=0
-		while IFS= read -r gov; do
-		    echo "${gov}" > "/sys/devices/system/cpu/cpu${i}/cpufreq/scaling_governor"
-			i=$((i+1))
+		local cpu_gov gov
+		while read -r cpu_gov gov; do
+			[ -f "${cpu_gov}" ] && echo "${gov}" > "${cpu_gov}"
 		done < "${CPU_GOV_STATE_FILE}"
 		rm -f "${CPU_GOV_STATE_FILE}"
     fi
@@ -842,13 +842,16 @@ is_external_display_connected() {
         outputs=\$(xrandr | grep " connected " | awk '{print \$1}')
     fi
     while IFS= read -r o; do
+        # no active output at all once undocked, the internal screen is off
+        [ -n "\${o}" ] || continue
         _is_internal_display "\${o}" || return 0
     done <<< "\${outputs}"
     return 1
 }
 
+# undocked only once both the charger and the external display are gone
 is_docked() {
-    is_power_connected && is_external_display_connected
+    is_power_connected || is_external_display_connected
 }
 
 COUNTDOWN_ACTIVE=0
@@ -858,7 +861,12 @@ UNDOCK_TIME=0
 udevadm monitor --udev \
     --subsystem-match=power_supply \
     --subsystem-match=drm \
-    2>/dev/null | while IFS= read -t 60 -r _event_line; do
+    2>/dev/null | while true; do
+
+    # wake up every minute without an event too, above 128 is a timeout, else udevadm is gone
+    IFS= read -t 60 -r _event_line
+    READ_RET=\$?
+    [ \${READ_RET} -gt 0 ] && [ \${READ_RET} -le 128 ] && break
 
     # If the flag is gone the main script has already resumed - exit cleanly.
     if [ ! -f "\${PLUGGED_SCREEN_OFF_FLAG}" ]; then
@@ -893,7 +901,7 @@ udevadm monitor --udev \
                     /usr/bin/batocera-shutdown shutdown
                 else
                     echo "INFO: [undock-monitor] Countdown elapsed. Escalating to full fake suspend."
-                    /usr/bin/batocera-shutdown 1
+                    /usr/bin/batocera-shutdown undocked
                 fi
                 exit 0
             fi
@@ -935,6 +943,21 @@ echo "called with '${SETACTION}' (mode=${SUSPEND_MODE}) by $(ps -o comm= -p ${PP
 
 if [ "${SETACTION}" = "shutdown" ]; then
     do_shutdown
+    exit 0
+fi
+
+# from the undock monitor: a press would only turn the internal screen back on
+if [ "${SETACTION}" = "undocked" ]; then
+    [ -f "${PLUGGED_SCREEN_OFF_FLAG}" ] || exit 0
+    stop_undock_monitor
+    if [ "$(get_battery_level)" -le 10 ]; then
+        echo "Battery too low for fake suspend, shutting down instead."
+        do_shutdown
+        exit 0
+    fi
+    # bring the screen and its backlight back first, so that the suspend saves their real state
+    do_plugged_screen_on
+    do_fake_suspend
     exit 0
 fi
 

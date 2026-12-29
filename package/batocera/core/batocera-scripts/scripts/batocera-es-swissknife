@@ -6,7 +6,7 @@
 # Added --reset-ra to reset all settings from RetroArch cores                      // 27.06.2021
 # Small rewrite, rather use hotkeygen --send exit, errorcode emulator was finished // cyperghost
 # ec: 20-hotkeygen, 25-wine based emu, 22-cpid SIGKILL, 21-no emulator found       // 13.06.2025
-# ec: 10-poweroff, 11-reboot, 1-general error, 0-okay
+# ec: 10-reboot, 11-poweroff, 1-general error, 0-okay
 #
 # - mimics update code, since v44 it is added to batocera-upgrade
 
@@ -173,7 +173,7 @@ case ${1,,} in
 		  --update        Will check updates, add 'stable' or 'butterfly'
 
 		EC: 20-hotkeygen, 25-wine based emu, 22-cpid SIGKILL, 21-no emulator found
-		    10-poweroff, 11-reboot, 1-general error, 0-okay
+		    10-reboot, 11-poweroff, 1-general error, 0-okay
 
 		_EOF_
     ;;

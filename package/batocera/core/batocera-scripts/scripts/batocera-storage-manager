@@ -333,6 +333,19 @@ is_manual_drive() {
     return 1 # False
 }
 
+# move the files of $1 that differ from the ones already in $2 to $3
+keep_conflicts() {
+    local src=$1 dst=$2 conflicts=$3 file rel
+
+    while IFS= read -r -d '' file; do
+        rel="${file#"$src"/}"
+        [ -e "$dst/$rel" ] || [ -L "$dst/$rel" ] || continue
+        cmp -s "$file" "$dst/$rel" && continue
+        mkdir -p "$(dirname "$conflicts/$rel")" && mv "$file" "$conflicts/$rel" || return 1
+    done < <(find "$src" ! -type d -print0)
+    return 0
+}
+
 handle_partition_event() {
     local devname=$1
     local parent=$2
@@ -369,7 +382,7 @@ handle_partition_event() {
         exit 0
     fi
 
-    # Label-based filtering
+    # Partition name filtering
     local android_regex=""
     android_regex+="dsp|vm-|modem|bluetooth|qmcs|"      # Connectivity & Virtualization
     android_regex+="persist|metadata|fsc|fsg|cdt|ddr|"  # Hardware & Config
@@ -406,11 +419,9 @@ handle_partition_event() {
         exit 0
     fi
 
-    # Comprehensive Android/Qualcomm check
+    # Comprehensive Android/Qualcomm check, on the GPT name only: users name their own drives "Tools" or "Features"
     shopt -s nocasematch
-    local combined_test="$label $part_label"
-
-    if [[ "$combined_test" =~ $android_regex ]]; then
+    if [[ "$part_label" =~ $android_regex ]]; then
         shopt -u nocasematch
         log_msg "SKIP: [$devname] Android system partition detected (Label: $label, PartLabel: $part_label)."
         exit 0
@@ -909,6 +920,15 @@ case "$COMMAND" in
         if [ -d "$BASE_DIR" ]; then
             log_msg "POOL: No external drives remaining. Restoring internal ROMs..."
             send_notification "NOTIFY:Restoring Internal Games..."
+
+            # rsync skips the files already in the roms folder, set them aside so they are not deleted with the base dir
+            CONFLICT_DIR="/userdata/roms_conflicts/$(date +%Y%m%d-%H%M%S)"
+            if ! keep_conflicts "$BASE_DIR" "$POOL_PATH" "$CONFLICT_DIR"; then
+                log_msg "ERROR: Could not set the conflicting files aside. BASE_DIR preserved at $BASE_DIR for safety."
+                send_notification "NOTIFY:Error: Restore incomplete, data preserved in .roms_base"
+                exit 1
+            fi
+            [ -d "$CONFLICT_DIR" ] && log_msg "POOL: Files already present in $POOL_PATH were moved to $CONFLICT_DIR."
 
             if rsync -a --ignore-existing "$BASE_DIR"/ "$POOL_PATH"/ >> "$LOG_FILE" 2>&1; then
                 log_msg "POOL: Restoration complete. Cleaning up base dir..."
