@@ -107,7 +107,7 @@ class DosBoxx(Emulator):
                 config.write(f'[autoexec]\n{autoexec.rstrip()}\n')
 
         # -fullscreen removed as it crashes on N2
-        args: list[str | Path] = ['/usr/bin/dosbox-x', '-exit']
+        args: list[str | Path] = ['/usr/bin/dosbox-x']
 
         autoexec_file = self.rom / 'dosbox.aut'
         if autoexec_file.exists():
@@ -118,19 +118,16 @@ class DosBoxx(Emulator):
             # Setting the defaultdir to the rom dir.
             # This way we can use relative paths to the rom directory
             # in dosbox.auto
-            args.extend(['-defaultdir', str(self.rom)])
+            args.extend(['-exit', '-defaultdir', str(self.rom)])
         else:
             # Otherwise, mount the rom directory as c: and run dosbox.bat
-            args.extend(
-                [
-                    '-c',
-                    f'mount c "{self.rom}"',
-                    '-c',
-                    'c:',
-                    '-c',
-                    'dosbox.bat',
-                ]
-            )
+            args.extend(['-c', f'mount c "{self.rom}"', '-c', 'c:'])
+            has_bat = self.rom.is_dir() and any(file.name.lower() == 'dosbox.bat' for file in self.rom.iterdir())
+            if has_bat:
+                args.extend(['-c', 'dosbox.bat'])
+            # Without anything to run, stay at the DOS prompt so that the game can be started by hand
+            if has_bat or (autoexec and config_file == game_conf_file):
+                args.append('-exit')
 
         args.extend(['-fastbioslogo', '-conf', str(custom_config_file)])
 
