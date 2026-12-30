@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] paths: never run as a portable install
+
+Any settings.ini in the current folder, such as one of another program,
+made the game look for its data only there.
+---
+ TheForceEngine/TFE_FileSystem/paths-posix.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/TheForceEngine/TFE_FileSystem/paths-posix.cpp b/TheForceEngine/TFE_FileSystem/paths-posix.cpp
+index d39c337..dde7834 100644
+--- a/TheForceEngine/TFE_FileSystem/paths-posix.cpp
++++ b/TheForceEngine/TFE_FileSystem/paths-posix.cpp
+@@ -402,7 +402,7 @@ namespace TFE_Paths
+ 	// TFE directory.
+ 	bool isPortableInstall()
+ 	{
+-		return FileUtil::exists("settings.ini");
++		return false;
+ 	}
+ 
+ 	void getAllFilesFromSearchPaths(const char* subdirectory, const char* ext, FileList& allFiles)
