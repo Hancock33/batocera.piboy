@@ -98,6 +98,8 @@ class DosBoxx(Emulator):
         if not ini_settings.has_section('dosbox'):
             ini_settings.add_section('dosbox')
         ini_settings.set('dosbox', 'working directory option', 'noprompt')
+        # nor for a confirmation when the exit hotkey is used
+        ini_settings.set('dosbox', 'quit warning', 'false')
 
         with custom_config_file.open('w', errors='surrogateescape') as config:
             ini_settings.write(config)
