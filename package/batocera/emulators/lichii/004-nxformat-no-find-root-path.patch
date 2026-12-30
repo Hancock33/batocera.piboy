@@ -10,7 +10,7 @@ Do not limit the search to the CMake root path.
 
 --- a/CMakeModules/NxFormat.cmake
 +++ b/CMakeModules/NxFormat.cmake
-@@ -80,7 +80,7 @@
+@@ -112,7 +112,7 @@ function(lichii_find_nxformat)
          endif()
      endif()
  

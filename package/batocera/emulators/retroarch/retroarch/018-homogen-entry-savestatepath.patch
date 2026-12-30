@@ -9,10 +9,10 @@ Use the same names as the normal save states.
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/runloop.c b/runloop.c
-index e8e0dbb..9ea2618 100644
+index 3764197..72b6011 100644
 --- a/runloop.c
 +++ b/runloop.c
-@@ -12422,7 +12422,10 @@ bool runloop_get_entry_state_path(char *s, size_t len, int slot)
+@@ -12479,7 +12479,10 @@ bool runloop_get_entry_state_path(char *s, size_t len, int slot)
     if (!name_savestate || !*name_savestate)
        return false;
     _len = strlcpy(s, name_savestate, len);

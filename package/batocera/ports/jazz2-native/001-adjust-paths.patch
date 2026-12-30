@@ -12,7 +12,7 @@ Change the cache, source and configuration paths.
 diff --git a/Sources/Jazz2/ContentResolver.cpp b/Sources/Jazz2/ContentResolver.cpp
 --- a/Sources/Jazz2/ContentResolver.cpp
 +++ b/Sources/Jazz2/ContentResolver.cpp
-@@ -634,17 +634,16 @@ namespace Jazz2
+@@ -650,17 +650,16 @@ namespace Jazz2
  			auto localStorage = fs::GetLocalStorage();
  			if (!localStorage.empty()) {
  				// Use "$XDG_DATA_HOME/Jazz² Resurrection/" if exists (for backward compatibility), otherwise "$XDG_DATA_HOME/{NCINE_LINUX_PACKAGE}/"
@@ -36,7 +36,7 @@ diff --git a/Sources/Jazz2/ContentResolver.cpp b/Sources/Jazz2/ContentResolver.c
 diff --git a/Sources/Shared/IO/FileSystem.cpp b/Sources/Shared/IO/FileSystem.cpp
 --- a/Sources/Shared/IO/FileSystem.cpp
 +++ b/Sources/Shared/IO/FileSystem.cpp
-@@ -1954,7 +1954,7 @@ namespace Death { namespace IO {
+@@ -2016,7 +2016,7 @@ namespace Death { namespace IO {
  #elif defined(DEATH_TARGET_UNIX) || defined(DEATH_TARGET_EMSCRIPTEN) || defined(DEATH_TARGET_VITA)
  		StringView config = ::getenv("XDG_CONFIG_HOME");
  		if (IsAbsolutePath(config)) {

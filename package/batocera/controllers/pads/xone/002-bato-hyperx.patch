@@ -9,10 +9,10 @@ Add the HyperX vendor ID to the list of wired controllers.
  1 file changed, 1 insertion(+)
 
 diff --git a/transport/wired.c b/transport/wired.c
-index ad701b0..8b3597f 100644
+index baf8d68..202d277 100644
 --- a/transport/wired.c
 +++ b/transport/wired.c
-@@ -566,6 +566,7 @@ static const struct usb_device_id xone_wired_id_table[] = {
+@@ -659,6 +659,7 @@ static const struct usb_device_id xone_wired_id_table[] = {
  	{ XONE_WIRED_VENDOR(0x0738) }, /* Mad Catz */
  	{ XONE_WIRED_VENDOR(0x0e6f) }, /* PDP */
  	{ XONE_WIRED_VENDOR(0x0f0d) }, /* Hori */

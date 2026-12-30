@@ -9,10 +9,10 @@ Undo upstream changes to the detection of the game folder.
  1 file changed, 12 insertions(+), 24 deletions(-)
 
 diff --git a/rpcs3/Emu/System.cpp b/rpcs3/Emu/System.cpp
-index 4deb093ee..92a0a0ba7 100644
+index b79ed73..5828e63 100644
 --- a/rpcs3/Emu/System.cpp
 +++ b/rpcs3/Emu/System.cpp
-@@ -1632,14 +1632,14 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
+@@ -1638,14 +1638,14 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
  
  				if (argv[0].starts_with(game0_path) && !fs::is_file(vfs::get(argv[0])))
  				{
@@ -30,7 +30,7 @@ index 4deb093ee..92a0a0ba7 100644
  					}
  				}
  			}
-@@ -1970,7 +1970,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
+@@ -1976,7 +1976,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
  			// Fake arg (workaround)
  			argv.resize(1);
  			argv[0] = "/dev_bdvd/PS3_GAME/USRDIR/EBOOT.BIN";
@@ -39,7 +39,7 @@ index 4deb093ee..92a0a0ba7 100644
  
  			std::string path;
  			std::vector<std::string> dir_queue;
-@@ -2241,9 +2241,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
+@@ -2247,9 +2247,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
  			// PS1 Classic located in dev_hdd0/game
  			sys_log.notice("PS1 Game: %s, %s", m_title_id, m_title);
  
@@ -50,7 +50,7 @@ index 4deb093ee..92a0a0ba7 100644
  
  			argv.resize(9);
  			argv[0] = "/dev_flash/ps1emu/ps1_newemu.self";
-@@ -2269,9 +2267,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
+@@ -2275,9 +2273,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
  			// PSP Remaster located in dev_hdd0/game
  			sys_log.notice("PSP Remaster Game: %s, %s", m_title_id, m_title);
  
@@ -61,7 +61,7 @@ index 4deb093ee..92a0a0ba7 100644
  
  			argv.resize(2);
  			argv[0] = "/dev_flash/pspemu/psp_emulator.self";
-@@ -2288,8 +2284,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
+@@ -2294,8 +2290,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
  				// Add HG games not in HDD0 to games.yml
  				[[maybe_unused]] const games_config::result res = m_games_config.add_external_hdd_game(m_title_id, game_dir);
  
@@ -71,7 +71,7 @@ index 4deb093ee..92a0a0ba7 100644
  			}
  		}
  		else if (!inherited_ps3_game_path.empty() || (from_hdd0_game && m_cat == "DG" && disc.empty()))
-@@ -2667,19 +2662,14 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
+@@ -2673,19 +2668,14 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
  
  				if (from_hdd0_game && m_cat == "DG")
  				{
@@ -95,7 +95,7 @@ index 4deb093ee..92a0a0ba7 100644
  					sys_log.notice("Boot path: %s", m_dir);
  				}
  				else if (!bdvd_dir.empty() && fs::is_dir(bdvd_dir))
-@@ -2706,9 +2696,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
+@@ -2712,9 +2702,7 @@ game_boot_result Emulator::Load(const std::string& title_id, bool is_disc_patch,
  						game_dir = game_dir.substr(0, game_dir.size() - 4);
  					}
  

@@ -43,10 +43,10 @@ additional scrapers.
  create mode 100644 es-app/src/scrapers/SteamGridDBScraper.h
 
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
-index c85eeef..4ab579b 100644
+index 15d2e30..df51f1d 100644
 --- a/es-app/CMakeLists.txt
 +++ b/es-app/CMakeLists.txt
-@@ -147,6 +147,12 @@ set(ES_HEADERS
+@@ -145,6 +145,12 @@ set(ES_HEADERS
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ArcadeDBJSONScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/HfsDBScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/IGDBScraper.h
@@ -59,7 +59,7 @@ index c85eeef..4ab579b 100644
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.h    
  
      # Views
-@@ -288,6 +294,12 @@ set(ES_SOURCES
+@@ -284,6 +290,12 @@ set(ES_SOURCES
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ArcadeDBJSONScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/HfsDBScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/IGDBScraper.cpp

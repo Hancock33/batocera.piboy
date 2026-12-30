@@ -9,7 +9,7 @@ Remove the UTF-8 text input code.
  1 file changed, 4 insertions(+), 17 deletions(-)
 
 diff --git a/gfx/common/x11_common.c b/gfx/common/x11_common.c
-index f04be02..ebd7ed7 100644
+index cb33f94..c90d404 100644
 --- a/gfx/common/x11_common.c
 +++ b/gfx/common/x11_common.c
 @@ -1324,22 +1324,10 @@ static void x11_handle_key_event(unsigned keycode, XEvent *event,
@@ -35,7 +35,7 @@ index f04be02..ebd7ed7 100644
        }
        else
           keysym = XLookupKeysym(&event->xkey,
-@@ -3001,12 +2989,13 @@ bool x11_presentable(void *data)
+@@ -3009,12 +2997,13 @@ bool x11_presentable(void *data)
  
  bool x11_has_focus(void *data)
  {
@@ -51,7 +51,7 @@ index f04be02..ebd7ed7 100644
  }
  
  bool x11_connect(void)
-@@ -3099,9 +3088,7 @@ void x11_update_title(void *data)
+@@ -3108,9 +3097,7 @@ void x11_update_title(void *data)
  
  bool x11_input_ctx_new(bool true_full)
  {

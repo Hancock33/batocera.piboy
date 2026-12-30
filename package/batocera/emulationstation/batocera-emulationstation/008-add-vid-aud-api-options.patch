@@ -49,10 +49,10 @@ index 53c5412..e67cc8b 100644
  	};
  
 diff --git a/es-app/src/guis/GuiGamesSettings.cpp b/es-app/src/guis/GuiGamesSettings.cpp
-index 701ae02..0bc9114 100644
+index dd2aa91..75c213c 100644
 --- a/es-app/src/guis/GuiGamesSettings.cpp
 +++ b/es-app/src/guis/GuiGamesSettings.cpp
-@@ -91,7 +91,7 @@ GuiGamesSettings::GuiGamesSettings(Window* window) : GuiSettings(window, _("GAME
+@@ -131,7 +131,7 @@ void GuiGamesSettings::addSettingsOptions()
  	addWithDescription(_("SHOW SAVESTATE MANAGER"), _("Display savestate manager before launching a game."), showSaveStates);
  	addSaveFunc([showSaveStates] { SystemConf::getInstance()->set("global.savestates", showSaveStates->getSelected()); });
  
@@ -61,7 +61,7 @@ index 701ae02..0bc9114 100644
  
  	// Screen ratio choice
  	if (!hasGlobalFeature("ratio"))
-@@ -109,6 +109,43 @@ GuiGamesSettings::GuiGamesSettings(Window* window) : GuiSettings(window, _("GAME
+@@ -149,6 +149,43 @@ void GuiGamesSettings::addSettingsOptions()
  		addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("global.videomode", videoModeOptionList->getSelected()); });
  	}
  

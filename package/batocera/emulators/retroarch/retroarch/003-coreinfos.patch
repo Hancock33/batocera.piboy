@@ -9,10 +9,10 @@ Print the information of the given cores as JSON with -x.
  1 file changed, 30 insertions(+)
 
 diff --git a/retroarch.c b/retroarch.c
-index 16e1faf..75f8f53 100644
+index 79b5fc2..fece301 100644
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -9336,6 +9336,36 @@ static bool retroarch_parse_input_and_config(
+@@ -9278,6 +9278,36 @@ static bool retroarch_parse_input_and_config(
        { NULL, 0, NULL, 0 }
     };
  

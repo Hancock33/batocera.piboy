@@ -10,7 +10,7 @@ microcode.
  1 file changed, 4 insertions(+)
 
 diff --git a/mupen64plus-rsp-hle/src/hle.c b/mupen64plus-rsp-hle/src/hle.c
-index 403df74..5a459a4 100644
+index 2de5e99..c570bb9 100644
 --- a/mupen64plus-rsp-hle/src/hle.c
 +++ b/mupen64plus-rsp-hle/src/hle.c
 @@ -36,6 +36,7 @@
@@ -21,7 +21,7 @@ index 403df74..5a459a4 100644
  
  #define min(a,b) (((a) < (b)) ? (a) : (b))
  
-@@ -707,6 +708,9 @@ static ucode_func_t try_normal_task_detection(struct hle_t* hle)
+@@ -695,6 +696,9 @@ static ucode_func_t try_normal_task_detection(struct hle_t* hle)
       * Gauntlet Legends' custom F3DEX2 derivative, and the BOSS Game
       * Studios microcode (World Driver Championship, Stunt Racer 64). */
      case 0x28b9e:

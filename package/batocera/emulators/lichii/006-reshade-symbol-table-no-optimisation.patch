@@ -10,10 +10,10 @@ file.
  1 file changed, 3 insertions(+)
 
 diff --git a/externals/CMakeLists.txt b/externals/CMakeLists.txt
-index 352faa4..aa14d80 100644
+index 69fdff2..20342fa 100644
 --- a/externals/CMakeLists.txt
 +++ b/externals/CMakeLists.txt
-@@ -241,6 +241,9 @@ if (ENABLE_RESHADE)
+@@ -245,6 +245,9 @@ if (ENABLE_RESHADE)
  
      if (NOT MSVC)
          target_compile_options(reshadefx PRIVATE -w -fno-char8_t)

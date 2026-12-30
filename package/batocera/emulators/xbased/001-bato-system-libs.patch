@@ -15,7 +15,7 @@ Subject: [PATCH] cmake: build against the system's libraries
  7 files changed, 148 insertions(+), 87 deletions(-)
 
 diff --git a/hw/xbox/hle/pb/pbdraw.c b/hw/xbox/hle/pb/pbdraw.c
-index 70d0dc4..c4e6346 100644
+index 9246731..a7e9292 100644
 --- a/hw/xbox/hle/pb/pbdraw.c
 +++ b/hw/xbox/hle/pb/pbdraw.c
 @@ -32,7 +32,7 @@
@@ -28,7 +28,7 @@ index 70d0dc4..c4e6346 100644
  #define XXH_INLINE_ALL
  #include "xxhash.h"                     /* span_hash */
 diff --git a/hw/xbox/hle/shader/uber.c b/hw/xbox/hle/shader/uber.c
-index b62a4bd..14e34e8 100644
+index 26c20bf..3384dd7 100644
 --- a/hw/xbox/hle/shader/uber.c
 +++ b/hw/xbox/hle/shader/uber.c
 @@ -17,7 +17,7 @@
@@ -41,7 +41,7 @@ index b62a4bd..14e34e8 100644
  typedef struct Buf {
      char *p;
 diff --git a/hw/xbox/hle/shader/vsh.c b/hw/xbox/hle/shader/vsh.c
-index a05cb12..e7a815f 100644
+index cc8c612..acec467 100644
 --- a/hw/xbox/hle/shader/vsh.c
 +++ b/hw/xbox/hle/shader/vsh.c
 @@ -18,7 +18,7 @@
@@ -54,7 +54,7 @@ index a05cb12..e7a815f 100644
  typedef struct Buf {
      char *p;
 diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
-index 620f5f1..6a1eb9c 100644
+index 9b0bb69..af55d5a 100644
 --- a/native/CMakeLists.txt
 +++ b/native/CMakeLists.txt
 @@ -16,6 +16,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -162,7 +162,7 @@ index 620f5f1..6a1eb9c 100644
  endif()
  
  # NC_INTERP_SOURCES: the interpreter as another back end's fallback (interp.h);
-@@ -268,7 +278,7 @@ add_library(xbased_native STATIC
+@@ -270,7 +280,7 @@ add_library(xbased_native STATIC
  )
  target_include_directories(xbased_native PUBLIC "${NC_REPO}")
  # xxhash (single header): the savestates' blob store (state/cache.c)
@@ -171,7 +171,7 @@ index 620f5f1..6a1eb9c 100644
  # hw/xbox/hle/core/xbe.c here as in the host tests (hle_pure.h: the C library alone)
  target_compile_definitions(xbased_native PRIVATE HLE_HOST_TEST)
  # Zydis: the translator's, and the guest code the mods fit (app/mod_fit.c) on every host
-@@ -279,7 +289,12 @@ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold
+@@ -282,7 +292,12 @@ target_sources(xbased_native PRIVATE core/cci_image.c core/chd_image.c core/fold
  # libchdr (NC_DEPS/libchdr, BSD-3, unmodified): CHD disc images
  # (core/chd_image.c), with its own LZMA, Zstandard and FLAC decoders and the
  # system's zlib. Without it, CHD files aren't read.
@@ -185,7 +185,7 @@ index 620f5f1..6a1eb9c 100644
    set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
    set(WITH_SYSTEM_ZLIB ON CACHE BOOL "" FORCE)
    set(CHDR_WANT_TESTS OFF CACHE BOOL "" FORCE)
-@@ -382,7 +397,9 @@ target_sources(xbased_native PRIVATE arcade/gdrom.c arcade/des.c arcade/pic.c ar
+@@ -385,7 +400,9 @@ target_sources(xbased_native PRIVATE arcade/gdrom.c arcade/des.c arcade/pic.c ar
                                       arcade/arcstate.c)
  
  target_link_libraries(xbased_hle PUBLIC xbased_native)
@@ -196,7 +196,7 @@ index 620f5f1..6a1eb9c 100644
  
  # The xbased executable (native/app/win_main.c, cmake/app_win.cmake).
  include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/app_win.cmake")
-@@ -473,7 +490,10 @@ if(WIN32)
+@@ -476,7 +493,10 @@ if(WIN32)
      nc_win_compat(a64diff)
    endif()
  elseif(NC_LINUX)
@@ -390,7 +390,7 @@ index 7ffd3e6..b465e2a 100644
 +  add_subdirectory("${NC_DEPS}/SDL3" sdl3 EXCLUDE_FROM_ALL)
 +endif()
 diff --git a/tests/hle/CMakeLists.txt b/tests/hle/CMakeLists.txt
-index b040557..a3c34e8 100644
+index e10a319..de48f37 100644
 --- a/tests/hle/CMakeLists.txt
 +++ b/tests/hle/CMakeLists.txt
 @@ -7,7 +7,7 @@ get_filename_component(REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)

@@ -9,10 +9,10 @@ It is used when the list of file systems cannot be read.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/es-app/src/guis/GuiSystemSettings.cpp b/es-app/src/guis/GuiSystemSettings.cpp
-index 86cb50f..aa20155 100644
+index 7fd49f3..530f615 100644
 --- a/es-app/src/guis/GuiSystemSettings.cpp
 +++ b/es-app/src/guis/GuiSystemSettings.cpp
-@@ -928,7 +928,7 @@ void GuiSystemSettings::addExternalDiskFormatOption()
+@@ -910,7 +910,7 @@ void GuiSystemSettings::addExternalDiskFormatOption()
  
  	std::vector<std::string> fstypes = ApiSystem::getInstance()->getFormatFileSystems();
  	if (fstypes.empty())

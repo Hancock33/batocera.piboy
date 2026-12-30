@@ -11,7 +11,7 @@ Set the compiler options for the Cortex-A76.
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -287,6 +287,15 @@ else ifeq ($(platform), rpi4_64)
+@@ -284,6 +284,15 @@ else ifeq ($(platform), rpi4_64)
          CFLAGS += -march=armv8-a+crc+simd -mtune=cortex-a72
          CFLAGS += -fomit-frame-pointer
  

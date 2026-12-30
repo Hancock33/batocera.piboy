@@ -389,7 +389,7 @@ index 0000000..f91a8ff
 +
 +#endif
 diff --git a/Source/Core/VideoCommon/Present.c b/Source/Core/VideoCommon/Present.c
-index ac1a743..814ba77 100644
+index 98ba1fa..7261f7e 100644
 --- a/Source/Core/VideoCommon/Present.c
 +++ b/Source/Core/VideoCommon/Present.c
 @@ -17,6 +17,7 @@
@@ -427,7 +427,7 @@ index ac1a743..814ba77 100644
     info.present_count = s_present.present_count++;
     info.emulated_timestamp = ticks;
     info.frame_buffer_width = fb_width;
-@@ -852,6 +863,8 @@ void presenter_do_state(struct pointer_wrap *p)
+@@ -858,6 +869,8 @@ void presenter_do_state(struct pointer_wrap *p)
     if (!pointer_wrap_is_read(p) || s_present.last_xfb_stride == 0)
        return;
  
@@ -460,7 +460,7 @@ index 3c1076d..2b3983e 100644
     {
        check_cp_configuration(vtx_attr_group);
 diff --git a/Source/Core/VideoCommon/VideoConfig.c b/Source/Core/VideoCommon/VideoConfig.c
-index 453cdd3..d9b816d 100644
+index dc10720..b9ecc34 100644
 --- a/Source/Core/VideoCommon/VideoConfig.c
 +++ b/Source/Core/VideoCommon/VideoConfig.c
 @@ -182,6 +182,7 @@ void video_config_refresh(video_config_t *config)

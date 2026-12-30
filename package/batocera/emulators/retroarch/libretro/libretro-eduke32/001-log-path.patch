@@ -11,7 +11,7 @@ Use the Batocera log folder.
 diff --git a/platform/Libretro/core.cpp b/platform/Libretro/core.cpp
 --- a/platform/Libretro/core.cpp
 +++ b/platform/Libretro/core.cpp
-@@ -583,7 +583,7 @@
+@@ -597,7 +597,7 @@ RETRO_API void retro_init(void)
      engineSetupAllocator();
      engineSetupLogging(fake_argc, const_cast<char **>(fake_argv));
      loguru::add_callback("libretro", frontend_engine_log, nullptr, LOG_GAME_MAX);

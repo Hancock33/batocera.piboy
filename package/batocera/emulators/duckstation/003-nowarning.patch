@@ -11,10 +11,10 @@ Hide the texture cache, environment and unofficial build messages.
  3 files changed, 2 insertions(+), 15 deletions(-)
 
 diff --git a/src/core/system.cpp b/src/core/system.cpp
-index 74dc187..16bd238 100644
+index 613d953..2bc97dd 100644
 --- a/src/core/system.cpp
 +++ b/src/core/system.cpp
-@@ -5902,13 +5902,6 @@ void System::WarnAboutUnsafeSettings()
+@@ -5925,13 +5925,6 @@ void System::WarnAboutUnsafeSettings()
      if (g_settings.spu_immediate_key_on_off)
        append(TRANSLATE_SV("System", "SPU immediate key on/off is enabled. This may break sound in some games."));
  
@@ -29,10 +29,10 @@ index 74dc187..16bd238 100644
      if (g_settings.cpu_fastmem_mode != Settings::DEFAULT_CPU_FASTMEM_MODE)
      {
 diff --git a/src/duckstation-qt/qthost.cpp b/src/duckstation-qt/qthost.cpp
-index 9c07a13..0bb328d 100644
+index 47ee387..09edb0b 100644
 --- a/src/duckstation-qt/qthost.cpp
 +++ b/src/duckstation-qt/qthost.cpp
-@@ -3435,7 +3435,7 @@ int main(int argc, char* argv[])
+@@ -3597,7 +3597,7 @@ int main(int argc, char* argv[])
    // Set theme before creating any windows.
    UpdateApplicationTheme();
  
@@ -41,7 +41,7 @@ index 9c07a13..0bb328d 100644
    // Overriding LD_LIBRARY_PATH breaks a bunch of shit, since it'll use out-of-date system libraries.
    WarnAboutLDLibraryPath();
  
-@@ -3443,9 +3443,6 @@ int main(int argc, char* argv[])
+@@ -3605,9 +3605,6 @@ int main(int argc, char* argv[])
    CheckDesktopFile();
  #endif
  
@@ -51,7 +51,7 @@ index 9c07a13..0bb328d 100644
    // Setting/folder migrations.
    ApplyMigrations();
  
-@@ -3503,9 +3500,6 @@ int main(int argc, char* argv[])
+@@ -3666,9 +3663,6 @@ int main(int argc, char* argv[])
    else
      s_state.start_fullscreen_ui_fullscreen = false;
  

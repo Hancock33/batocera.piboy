@@ -9,10 +9,10 @@ Change the default BIOS, save, cache and other data folders.
  1 file changed, 24 insertions(+), 25 deletions(-)
 
 diff --git a/src/core/settings.cpp b/src/core/settings.cpp
-index 1835822..f1853b2 100644
+index c31ab04..503b0f1 100644
 --- a/src/core/settings.cpp
 +++ b/src/core/settings.cpp
-@@ -3004,22 +3004,22 @@ std::string EmuFolders::LoadPathFromSettings(const SettingsInterface& si, const
+@@ -3009,22 +3009,22 @@ std::string EmuFolders::LoadPathFromSettings(const SettingsInterface& si, const
  
  void EmuFolders::LoadConfig(const SettingsInterface& si)
  {
@@ -47,7 +47,7 @@ index 1835822..f1853b2 100644
    UserResources = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "UserResources", "resources");
    Videos = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Videos", "videos");
  
-@@ -3046,22 +3046,21 @@ void EmuFolders::LoadConfig(const SettingsInterface& si)
+@@ -3051,22 +3051,21 @@ void EmuFolders::LoadConfig(const SettingsInterface& si)
  void EmuFolders::Save(SettingsInterface& si)
  {
    // convert back to relative

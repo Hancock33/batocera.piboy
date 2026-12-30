@@ -9,7 +9,7 @@ Upstream: not submitted
 
 --- a/es-core/src/components/ImageGridComponent.h
 +++ b/es-core/src/components/ImageGridComponent.h
-@@ -94,7 +94,7 @@
+@@ -104,7 +104,7 @@ protected:
  	using IList<ImageGridData, T>::mCursor;
  	using IList<ImageGridData, T>::mShowing;
  	using IList<ImageGridData, T>::mVisible;
@@ -20,7 +20,7 @@ Upstream: not submitted
  public:
 --- a/es-core/src/components/TextListComponent.h
 +++ b/es-core/src/components/TextListComponent.h
-@@ -58,7 +58,7 @@
+@@ -58,7 +58,7 @@ protected:
  	using IList<TextListData, T>::mIsMouseOver;
  	using IList<TextListData, T>::mScrollVelocity;
  	using IList<TextListData, T>::mWindow;

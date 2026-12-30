@@ -9,10 +9,10 @@ Remove the vendor ID so that the xpad driver handles them.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/transport/wired.c b/transport/wired.c
-index 9c572a6..ad701b0 100644
+index 69af72c..baf8d68 100644
 --- a/transport/wired.c
 +++ b/transport/wired.c
-@@ -569,7 +569,7 @@ static const struct usb_device_id xone_wired_id_table[] = {
+@@ -662,7 +662,7 @@ static const struct usb_device_id xone_wired_id_table[] = {
  	{ XONE_WIRED_VENDOR(0x1532) }, /* Razer */
  	{ XONE_WIRED_VENDOR(0x24c6) }, /* PowerA */
  	{ XONE_WIRED_VENDOR(0x20d6) }, /* BDA */

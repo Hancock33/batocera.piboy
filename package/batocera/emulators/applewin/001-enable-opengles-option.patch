@@ -9,12 +9,12 @@ Offer SA2_OPENGL on every system and link with the matching libraries.
  1 file changed, 18 insertions(+), 7 deletions(-)
 
 diff --git a/source/frontends/sdl/CMakeLists.txt b/source/frontends/sdl/CMakeLists.txt
-index b2764c2..c3ae312 100644
+index 885162a..7c4162a 100644
 --- a/source/frontends/sdl/CMakeLists.txt
 +++ b/source/frontends/sdl/CMakeLists.txt
-@@ -49,12 +49,7 @@ else()
-   )
- endif()
+@@ -18,12 +18,7 @@ target_sources(sa2 PRIVATE
+   ${IMGUI_PATH}/backends/imgui_impl_sdl3.cpp
+ )
  
 -if ((${CMAKE_SYSTEM_NAME} MATCHES "Darwin") OR (${CMAKE_SYSTEM_NAME} MATCHES "Windows"))
 -  # only OpenGL supported on MacOS and Windows
@@ -26,7 +26,7 @@ index b2764c2..c3ae312 100644
  
  if (SA2_OPENGL)
    find_package(OpenGL REQUIRED)
-@@ -93,15 +88,31 @@ target_include_directories(sa2 PRIVATE
+@@ -62,15 +57,31 @@ target_include_directories(sa2 PRIVATE
    ${GLES2_INCLUDE_DIRS}
    )
  
