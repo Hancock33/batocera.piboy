@@ -385,7 +385,7 @@ Emulators|[gaelco-loader](http://github.com/bobbydilley/gaelco-loader)|d6d8bc4ae
 Gpu|[spirv-cross](http://github.com/KhronosGroup/SPIRV-Cross)|vulkan-sdk-1.4.370.0|Dec 02, 2026
 Emulators|[libretro-fuse](http://github.com/libretro/fuse-libretro)|17dc5532aa29448a764a922a1b99f57d5e308dde|Dec 02, 2026
 Audio|[faudio](http://github.com/FNA-XNA/FAudio)|26.12|Dec 01, 2026
-Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.12.01-osfree|Dec 01, 2026
+Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.12.01|Dec 01, 2026
 Ports|[openjk](http://github.com/JACoders/OpenJK)|e0d2d8ed1901bd274dfff43bfd8ec293e069714b|Dec 01, 2026
 Gpu|[glslang](http://github.com/KhronosGroup/glslang)|vulkan-sdk-1.4.370.0|Dec 01, 2026
 Emulators|[libretro-geolith](http://github.com/libretro/geolith-libretro)|b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43|Dec 01, 2026

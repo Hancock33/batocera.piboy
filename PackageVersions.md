@@ -92,7 +92,7 @@ Emulators|[common-shaders](http://github.com/libretro/common-shaders)|9c0d839a19
 Emulators|[demul]()|demul_251220|Dec 11, 2025 (v0.7 BUILD 251220)
 Emulators|[dolphin-emu](https://github.com/dolphin-emu/dolphin)|eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0|Dec 29, 2026
 Emulators|[dosbox-staging](http://github.com/dosbox-staging/dosbox-staging)|v0.83.1|Oct 31, 2026
-Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.12.01-osfree|Dec 01, 2026
+Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.12.01|Dec 01, 2026
 Emulators|[dosbox](http://github.com/duganchen/dosbox)|e6b88ad03202d1f74e329f54f213d3b070bd6202|Jan 11, 2020
 Emulators|[dsperate](http://github.com/beebono/DSperate)|v4.6.0|Dec 13, 2026
 Emulators|[duckstation-patches](http://github.com/duckstation/chtdb)|9d0629204cf34f37468bc0cd4add8902c5801bbc|Dec 29, 2026

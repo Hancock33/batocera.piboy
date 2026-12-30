@@ -934,7 +934,13 @@ def get_pkg_versions(pkg, props):
                 cur_date = github_commit_info(repo, cur_version_raw)
                 cur_version_display = combine_ver_date(cur_version_raw, cur_date)
             else:
-                tag, date = github_latest_tag_filtered(repo, r'proton-wine-[0-9]') if pkg.startswith("wine-proton") else github_latest_tag(repo)
+                if pkg.startswith("wine-proton"):
+                    tag, date = github_latest_tag_filtered(repo, r'proton-wine-[0-9]')
+                elif pkg == "dosbox-x":
+                    # skip the -osfree tags, they have no built-in DOS
+                    tag, date = github_latest_tag_filtered(repo, r'^dosbox-x-v[0-9.]+$')
+                else:
+                    tag, date = github_latest_tag(repo)
                 net_version = combine_ver_date(tag, date)
                 cur_date = github_tag_info(repo, cur_version_raw) or github_tag_info(repo, f"v{cur_version_raw}")
                 cur_version_display = combine_ver_date(cur_version_raw, cur_date)
