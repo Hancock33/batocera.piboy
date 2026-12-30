@@ -63,7 +63,7 @@ class DosBoxx(Emulator):
     def hotkeygen_context(self) -> HotkeysContext:
         return {
             'name': 'dosboxx',
-            'keys': {'exit': ['KEY_LEFTCTRL', 'KEY_PAUSE']},
+            'keys': {'exit': ['KEY_LEFTCTRL', 'KEY_F9']},
         }
 
     @cached_property
