@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] flash: initialise the save file pointer
+
+It is only set for .bin files, so closing the core with a .vms or .dci
+file loaded closed a random pointer and crashed.
+---
+ flash.cpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/flash.cpp b/flash.cpp
+index 80f048b..da2b9c6 100644
+--- a/flash.cpp
++++ b/flash.cpp
+@@ -34,6 +34,8 @@ VE_VMS_FLASH::VE_VMS_FLASH(VE_VMS_RAM *_ram)
+ 	rootBlock     = new byte[0x200];
+ 	data          = new byte[0x20000];
+ 	
++	flashWriter   = NULL;
++
+ 	IsRealFlash   = true;
+ 	IsSaveEnabled = true;
+ 	
