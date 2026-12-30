@@ -3319,6 +3319,17 @@ freedroid:
   group:                ports
   path:                 /usr/share/emulationstation/ports/freedroid
 
+goldenaxe:
+  name:                 Golden Axe Recomp HD
+  manufacturer:         Ports
+  release:              1989
+  hardware:             port
+  platform:             pc
+  group:                ports
+  path:                 /userdata/roms/ports/goldenaxe
+  comment_en:           |
+                        Add the Mega Drive ROM of Golden Axe (World), revision 00 (CRC32 E8182B90) to this directory. Other revisions do not work.
+
 halflife:
   name:                 Half-Life
   manufacturer:         Ports

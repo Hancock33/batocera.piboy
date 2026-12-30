@@ -621,6 +621,7 @@ menu "batocera.linux"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/fallout1-ce/Config.in"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/fallout2-ce/Config.in"
     source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/freedroid/Config.in"
+    source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/goldenaxe/Config.in"
 
     menu "Halflife"
       source "$BR2_EXTERNAL_BATOCERA_PATH/package/batocera/ports/xash3d/cs16-client/Config.in"

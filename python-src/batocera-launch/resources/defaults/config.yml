@@ -398,6 +398,9 @@ gbc2players:
 gmaster:
   emulator: libretro
   core:     mame
+goldenaxe:
+  emulator: goldenaxe
+  core:     goldenaxe
 gong:
   emulator: libretro
   core:     gong
