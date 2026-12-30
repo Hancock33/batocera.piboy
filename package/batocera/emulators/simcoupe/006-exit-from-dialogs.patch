@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] Input: exit from a dialog too
+
+The function keys are ignored while a dialog is open, so the exit
+hotkey did nothing there.
+---
+ SDL/Input.cpp |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/SDL/Input.cpp b/SDL/Input.cpp
+--- a/SDL/Input.cpp
++++ b/SDL/Input.cpp
+@@ -238,6 +238,13 @@
+ 
+         if (GUI::IsActive())
+         {
++            // The dialogs ignore function keys, but the exit keys must always work
++            if (fPress && nKey == HK_F12 && fCtrl)
++            {
++                Actions::Do(Action::ExitApp);
++                break;
++            }
++
+             if (fPress && nChr)
+                 GUI::SendMessage(GM_CHAR, nChr, nMods);
+             break;
