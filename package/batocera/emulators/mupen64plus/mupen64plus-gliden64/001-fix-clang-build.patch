@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hancock33 <63157658+Hancock33@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 00:00:00 +0000
+Subject: [PATCH] GBI: pass a function pointer to std::fill
+
+std::fill takes the value by reference, so its type is deduced as a
+function instead of a pointer. libstdc++ applies sizeof to that type,
+which clang rejects.
+---
+ src/GBI.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/GBI.cpp b/src/GBI.cpp
+--- a/src/GBI.cpp
++++ b/src/GBI.cpp
+@@ -187,7 +187,7 @@ void GBIInfo::setHWLSupported(bool _supported)
+ 
+ void GBIInfo::_flushCommands()
+ {
+-	std::fill(std::begin(cmd), std::end(cmd), GBI_Unknown);
++	std::fill(std::begin(cmd), std::end(cmd), &GBI_Unknown);
+ }
+ 
+ void GBIInfo::_makeCurrent(MicrocodeInfo * _pCurrent)
