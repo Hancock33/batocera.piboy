@@ -33,6 +33,10 @@ def configure_options(settings: CaseSensitiveConfigParser, config: SystemConfig)
         if not settings.has_section(section):
             settings.add_section(section)
 
+    # the display setup is done here: don't let VPX's first-run wizard open over the table and replace it
+    # (compared for equality with StartupWizardModel::kStartupWizardVersion)
+    settings.set('Player', 'StartupWizardVersion', '1')
+
     # Ball trail
     balltrail = config.get_str('vpinball_balltrail', '0')
     settings.set('Player', 'BallTrail', '0' if balltrail == '0' else '1')
