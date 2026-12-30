@@ -4,13 +4,13 @@
 #
 ################################################################################
 # Version: Commits on Jun 27, 2026
-BATOCERA_SHIM_SIGNED_EFI_X64_VERSION = 1.51~1+deb12u1+16.1-2~deb12u1
+BATOCERA_SHIM_SIGNED_EFI_X64_VERSION = 1.51~1+deb13u1+16.1-2~deb13u1
 BATOCERA_SHIM_SIGNED_EFI_X64_SOURCE = shim-signed_$(BATOCERA_SHIM_SIGNED_EFI_X64_VERSION)_amd64.deb
 BATOCERA_SHIM_SIGNED_EFI_X64_SITE = https://snapshot.debian.org/archive/debian/20260627T023159Z/pool/main/s/shim-signed
 BATOCERA_SHIM_SIGNED_EFI_X64_LICENSE = BSD-2-Clause
 
 # the shim only trusts a MokManager signed by the same vendor, bump both together
-BATOCERA_SHIM_SIGNED_EFI_X64_HELPERS_VERSION = 1+16.1+2~deb12u1
+BATOCERA_SHIM_SIGNED_EFI_X64_HELPERS_VERSION = 1+16.1+2~deb13u1
 BATOCERA_SHIM_SIGNED_EFI_X64_HELPERS_SOURCE = shim-helpers-amd64-signed_$(BATOCERA_SHIM_SIGNED_EFI_X64_HELPERS_VERSION)_amd64.deb
 BATOCERA_SHIM_SIGNED_EFI_X64_EXTRA_DOWNLOADS = https://snapshot.debian.org/archive/debian/20260627T023159Z/pool/main/s/shim-helpers-amd64-signed/$(BATOCERA_SHIM_SIGNED_EFI_X64_HELPERS_SOURCE)
 

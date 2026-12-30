@@ -1,4 +1,4 @@
-# From https://snapshot.debian.org/archive/debian/20260627T023159Z/pool/main/s/shim-signed/shim-signed_1.51~1+deb12u1+16.1-2~deb12u1_amd64.deb :
-sha256  c2acf5e559664bbadb7ce5789f9a321f39754a34854d3097b8cc0369df513b3b  shim-signed_1.51~1+deb12u1+16.1-2~deb12u1_amd64.deb
-# From https://snapshot.debian.org/archive/debian/20260627T023159Z/pool/main/s/shim-helpers-amd64-signed/shim-helpers-amd64-signed_1+16.1+2~deb12u1_amd64.deb :
-sha256  26acac35133946c1642a09f3fda353ee3b849e5fc643fadb97a8dfec9e2b55fb  shim-helpers-amd64-signed_1+16.1+2~deb12u1_amd64.deb
+# From https://snapshot.debian.org/archive/debian/20260627T023159Z/pool/main/s/shim-signed/shim-signed_1.51~1+deb13u1+16.1-2~deb13u1_amd64.deb :
+sha256  3c802fa303c0e6bf126adee74028d1042e3120360d159c2c05181dc9b2f61005  shim-signed_1.51~1+deb13u1+16.1-2~deb13u1_amd64.deb
+# From https://snapshot.debian.org/archive/debian/20260627T023159Z/pool/main/s/shim-helpers-amd64-signed/shim-helpers-amd64-signed_1+16.1+2~deb13u1_amd64.deb :
+sha256  7e950d75d5a40ecc0a99f727452ce35780b47a04d9a2cc3b1ff7c2bb316c033e  shim-helpers-amd64-signed_1+16.1+2~deb13u1_amd64.deb
