@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] mupen64plus: fall back to OpenGL ES 3.0
+
+The Raspberry Pi 4 has OpenGL 3.1 but not the 3.3 that is asked for. It does
+have OpenGL ES 3.1, which the renderer supports.
+---
+ .../OpenGLContext/mupen64plus/mupen64plus_DisplayWindow.cpp      | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/src/Graphics/OpenGLContext/mupen64plus/mupen64plus_DisplayWindow.cpp b/src/Graphics/OpenGLContext/mupen64plus/mupen64plus_DisplayWindow.cpp
+index 9392a18..3619b97 100644
+--- a/src/Graphics/OpenGLContext/mupen64plus/mupen64plus_DisplayWindow.cpp
++++ b/src/Graphics/OpenGLContext/mupen64plus/mupen64plus_DisplayWindow.cpp
+@@ -109,6 +109,15 @@ bool DisplayWindowMupen64plus::_start()
+ #ifdef M64P_GLIDENUI
+ 	}
+ #endif // M64P_GLIDENUI
++#ifdef EGL
++	if (returnValue != M64ERR_SUCCESS) {
++		LOG(LOG_WARNING, "No OpenGL 3.3 context, trying OpenGL ES 3.0");
++		FunctionWrapper::CoreVideo_GL_SetAttribute(M64P_GL_CONTEXT_PROFILE_MASK, M64P_GL_CONTEXT_PROFILE_ES);
++		FunctionWrapper::CoreVideo_GL_SetAttribute(M64P_GL_CONTEXT_MAJOR_VERSION, 3);
++		FunctionWrapper::CoreVideo_GL_SetAttribute(M64P_GL_CONTEXT_MINOR_VERSION, 0);
++		returnValue = FunctionWrapper::CoreVideo_SetVideoMode(m_screenWidth, m_screenHeight, 0, m_bFullscreen ? M64VIDEO_FULLSCREEN : M64VIDEO_WINDOWED, flags);
++	}
++#endif // EGL
+ 	if (returnValue != M64ERR_SUCCESS) {
+ 		LOG(LOG_ERROR, "Error setting videomode %dx%d @ %d. Error code: %d", m_screenWidth, m_screenHeight, m_screenRefresh, returnValue);
+ 		FunctionWrapper::CoreVideo_Quit();
