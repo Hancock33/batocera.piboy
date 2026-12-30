@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] cmake: do not set an rpath
+
+No library is installed next to the program, and it no longer starts
+after patchelf has changed the rpath.
+---
+ vita3k/CMakeLists.txt | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/vita3k/CMakeLists.txt b/vita3k/CMakeLists.txt
+index a364b3c..e07d971 100644
+--- a/vita3k/CMakeLists.txt
++++ b/vita3k/CMakeLists.txt
+@@ -324,7 +324,6 @@ if(APPLE)
+ 		COMMAND codesign --force --deep --preserve-metadata=entitlements,requirements,flags,runtime --sign - "$<TARGET_FILE_DIR:vita3k>/../..")
+ elseif(LINUX)
+ 	include("${CMAKE_SOURCE_DIR}/cmake/generate_metainfo.cmake")
+-	set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-rpath='$ORIGIN'")
+ 	include(GNUInstallDirs)
+ 	install(TARGETS vita3k BUNDLE RUNTIME
+ 		PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ GROUP_EXECUTE GROUP_READ WORLD_EXECUTE WORLD_READ)
