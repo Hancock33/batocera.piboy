@@ -11,6 +11,9 @@ ba_keyboard_lang() {
         settings_kb="$(/usr/bin/batocera-settings-get system.language | cut -c1-2)"
     fi
 
+    # the console keymap has another name than the xkb layout
+    [ "$settings_kb" = "gb" ] && settings_kb="uk"
+
     # there is no console keymap for some languages (en, zh...)
     loadkeys "${settings_kb:-us}" >> $log 2>&1 || loadkeys us >> $log 2>&1
 }
