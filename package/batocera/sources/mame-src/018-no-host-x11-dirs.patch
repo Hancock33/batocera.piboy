@@ -6,9 +6,11 @@ Subject: [PATCH] sdl: do not use the X11 directories of the host
 The toolchain wrapper rejects them when cross-compiling. The X11 headers
 and libraries are found in the sysroot.
 ---
- scripts/src/osd/sdl.lua     | 6 ------
- scripts/src/osd/sdl_cfg.lua | 5 -----
- 2 files changed, 11 deletions(-)
+ scripts/src/osd/sdl.lua      | 6 ------
+ scripts/src/osd/sdl3.lua     | 6 ------
+ scripts/src/osd/sdl3_cfg.lua | 5 -----
+ scripts/src/osd/sdl_cfg.lua  | 5 -----
+ 4 files changed, 22 deletions(-)
 
 diff --git a/scripts/src/osd/sdl.lua b/scripts/src/osd/sdl.lua
 index a53b7fe858f..d4e9e91d3ca 100644
@@ -27,6 +29,39 @@ index a53b7fe858f..d4e9e91d3ca 100644
  		end
  		local str = backtick(sdlconfigcmd() .. " --libs")
  		addlibfromstring(str)
+diff --git a/scripts/src/osd/sdl3.lua b/scripts/src/osd/sdl3.lua
+index 7446f6e475e..bac7f1a1114 100644
+--- a/scripts/src/osd/sdl3.lua
++++ b/scripts/src/osd/sdl3.lua
+@@ -285,12 +285,6 @@ if BASE_TARGETOS=="unix" then
+ 	else
+ 		if _OPTIONS["NO_X11"]=="1" then
+ 			_OPTIONS["USE_QTDEBUG"] = "0"
+-		else
+-			libdirs {
+-				"/usr/X11/lib",
+-				"/usr/X11R6/lib",
+-				"/usr/openwin/lib",
+-			}
+ 		end
+ 		local str = backtick(sdlconfigcmd() .. " --libs")
+ 		addlibfromstring(str)
+diff --git a/scripts/src/osd/sdl3_cfg.lua b/scripts/src/osd/sdl3_cfg.lua
+index 8bd6537d137..13895bc9cf4 100644
+--- a/scripts/src/osd/sdl3_cfg.lua
++++ b/scripts/src/osd/sdl3_cfg.lua
+@@ -43,11 +43,6 @@ else
+ 	defines {
+ 		"SDLMAME_X11",
+ 	}
+-	includedirs {
+-		"/usr/X11/include",
+-		"/usr/X11R6/include",
+-		"/usr/openwin/include",
+-	}
+ end
+ 
+ if _OPTIONS["NO_USE_XINPUT"]=="1" then
 diff --git a/scripts/src/osd/sdl_cfg.lua b/scripts/src/osd/sdl_cfg.lua
 index a5f0d79e159..98b3e9914b3 100644
 --- a/scripts/src/osd/sdl_cfg.lua

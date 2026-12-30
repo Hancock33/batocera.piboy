@@ -8,8 +8,8 @@ MAME_SRC_VERSION = mame0289
 MAME_SRC_SITE = $(call github,mamedev,mame,$(MAME_SRC_VERSION))
 MAME_SRC_LICENSE = MAME
 MAME_SRC_DEPENDENCIES = alsa-lib asio expat flac fontconfig glm
-MAME_SRC_DEPENDENCIES += jpeg libpng libportmidi portaudio pugixml rapidjson
-MAME_SRC_DEPENDENCIES += sdl2 sdl2_ttf sqlite zlib zstd
+MAME_SRC_DEPENDENCIES += jpeg libportmidi portaudio pugixml rapidjson
+MAME_SRC_DEPENDENCIES += sdl3 sdl3_ttf sqlite zlib zstd
 MAME_SRC_DEPENDENCIES += host-python3
 
 MAME_SRC_CROSS_ARCH = unknown
@@ -48,8 +48,19 @@ MAME_SRC_CROSS_OPTS += USE_WAYLAND=0
 endif
 
 # Disable OpenGL if we don't have it
-ifneq ($(BR2_PACKAGE_HAS_LIBGL),y)
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+MAME_SRC_DEPENDENCIES += libgl
+else
 MAME_SRC_CROSS_OPTS += NO_OPENGL=1 NO_USE_BGFX_KHRONOS=1
+endif
+
+# Lightgun and mouse drivers
+ifeq ($(BR2_PACKAGE_HAS_UDEV),y)
+MAME_SRC_DEPENDENCIES += udev
+endif
+
+ifeq ($(BR2_PACKAGE_XORG7),y)
+MAME_SRC_DEPENDENCIES += xlib_libX11 xlib_libXext xlib_libXi xlib_libXinerama
 endif
 
 # Handle alsa vs pulse/pipewire audio stack
@@ -74,7 +85,7 @@ define MAME_SRC_BUILD_CMDS
 	# First, we need to build genie for host
 	cd $(@D); \
 	PATH="$(HOST_DIR)/bin:$$PATH" \
-	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl genie \
+	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl3 genie \
 	TARGET=mame SUBTARGET=tiny \
 	NO_X11=1 USE_SDL=0 \
 	USE_QTDEBUG=0 DEBUG=0 IGNORE_GIT=1 MPARAM=""
@@ -89,7 +100,7 @@ define MAME_SRC_BUILD_CMDS
 	PKG_CONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
 	PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY) --define-prefix" \
 	SYSROOT="$(STAGING_DIR)" \
-	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl \
+	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl3 \
 	$(MAME_SRC_EXTRA_ARGS) \
 	$(MAME_SRC_CROSS_OPTS) \
 	ARCHOPTS=-fuse-ld=mold \
@@ -100,8 +111,6 @@ define MAME_SRC_BUILD_CMDS
 	CC="$(TARGET_CC)" \
 	CXX="$(TARGET_CXX)" \
 	LD="$(TARGET_LD)" \
-	SDL_INSTALL_ROOT="$(STAGING_DIR)/usr" \
-	SDL_PKGCONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
 	SUBTARGET=mame \
 	TARGET=mame \
 	TOOLS=1 \
