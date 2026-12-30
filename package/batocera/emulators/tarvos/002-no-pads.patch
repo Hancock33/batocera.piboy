@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] InputManager: start without a pad in the key map
+
+The launcher writes an empty key map when no pad is configured. Reading
+the pad mode of player 1 from it threw an exception and aborted.
+---
+ yabause/src/retro_arena/InputManager.cpp | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/yabause/src/retro_arena/InputManager.cpp b/yabause/src/retro_arena/InputManager.cpp
+index 6c3c5c9..832a673 100644
+--- a/yabause/src/retro_arena/InputManager.cpp
++++ b/yabause/src/retro_arena/InputManager.cpp
+@@ -333,7 +333,7 @@ int mapKeys( const json & configs ){
+       return setDefalutSettings(padbits);
+     }
+     json p = configs["player1"];
+-    if( p["DeviceID"].get<int>() == -1 ){
++    if( p.contains("DeviceID") && p["DeviceID"] == -1 ){
+       std::string guid = p["deviceGUID"];
+       if( configs.find(guid) != configs.end() ){
+         json dev = configs[ guid ];
+@@ -489,7 +489,11 @@ int InputManager::getCurrentPadMode( int user ){
+   fin >> j;
+   fin.close();
+   if( user == 0 ){
+-    return j["player1"]["padmode"];
++    // a key map without pads has no player1
++    const auto p = j.find("player1");
++    if( p == j.end() || !p->is_object() ) return 0;
++    const auto mode = p->find("padmode");
++    if( mode != p->end() && mode->is_number() ) return mode->get<int>();
+   }
+   return 0;
+ }
