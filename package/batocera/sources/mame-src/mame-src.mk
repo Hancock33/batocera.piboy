@@ -14,7 +14,6 @@ MAME_SRC_DEPENDENCIES += host-python3
 
 MAME_SRC_CROSS_ARCH = unknown
 MAME_SRC_CROSS_OPTS = PRECOMPILE=1
-MAME_SRC_CFLAGS += -I$(@D)/3rdparty/asio/include -pipe -w
 
 # Follow BR2_JLEVEL (nproc + 1 when unset)
 MAME_SRC_JOBS = $(PARALLEL_JOBS)
