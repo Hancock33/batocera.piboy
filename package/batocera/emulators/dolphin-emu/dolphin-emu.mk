@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 30, 2026
-DOLPHIN_EMU_VERSION = 0eda94a58a31f5733e89206bff0863405d308b62
+DOLPHIN_EMU_VERSION = c0e9ed325a686c258f027355a357ca069d0a6229
 DOLPHIN_EMU_VERSION_MAJOR = 2612
 DOLPHIN_EMU_VERSION_MINOR = 112
 DOLPHIN_EMU_SITE = https://github.com/dolphin-emu/dolphin
