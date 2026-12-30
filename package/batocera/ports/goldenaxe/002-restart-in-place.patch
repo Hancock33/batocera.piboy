@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 22:30:00 +0000
+Subject: [PATCH] ga_update: restart in the same process
+
+The game restarts after it has downloaded the HD textures. It started a child
+and exited, so the launcher took the game as closed while it was running.
+---
+diff --git a/src/host/ga_update.c b/src/host/ga_update.c
+index 2dae19e7c58f21450c398023b577211cf2c7ebbe..3fbb7f6fd5d34abf45686b1b758c8c25675d4cd9 100644
+--- a/src/host/ga_update.c
++++ b/src/host/ga_update.c
+@@ -155,6 +155,7 @@ void ga_update_restart(void)
+ }
+ 
+ #elif defined(__linux__) && !defined(__ANDROID__)
++#include <SDL.h>
+ #include <sys/wait.h>
+ #include <unistd.h>
+ 
+@@ -274,18 +275,14 @@ int ga_update_pack_installed(int which)
+     return access("data/hd_bg_v8", F_OK) == 0 && access("data/hdobj/pack-2.txt", F_OK) == 0;
+ }
+ 
+-/* The window is still open here: the new copy is started as a child, like on Windows. */
++/* Replaces this process, so that a launcher waiting for it does not think the game was closed. */
+ void ga_update_restart(void)
+ {
+-    pid_t pid;
+     if (!g_argv || !g_exe[0]) return;
+-    pid = fork();
+-    if (pid == 0) {
+-        /* arguments may hold paths relative to the folder the game was started from */
+-        if (g_cwd[0] && chdir(g_cwd) != 0) _exit(127);
+-        execv(g_exe, g_argv);
+-        _exit(127);
+-    }
++    SDL_Quit();
++    /* arguments may hold paths relative to the folder the game was started from */
++    if (g_cwd[0] && chdir(g_cwd) != 0) return;
++    execv(g_exe, g_argv);
+ }
+ 
+ #else  /* Android has its own launcher for downloads */

@@ -1,31 +1,21 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Cyberdyne Systems <model101@skynet.com>
-Date: Wed, 30 Dec 2026 12:00:00 +0000
-Subject: [PATCH] main_intro: build on Linux and allow another save folder
-
-access() needs unistd.h, without it the build fails with current compilers.
+Date: Wed, 30 Dec 2026 22:30:00 +0000
+Subject: [PATCH] main_intro: allow another save folder
 
 The save states are written to the current folder, which is the one with the
 ROM. Take the folder from GA_SAVE_DIR if it is set.
 ---
 diff --git a/src/host/main_intro.c b/src/host/main_intro.c
-index 0a65588243326053fd6e61684e6126d8e7eb39ed..6aa20805a9364a30c6ad38818a801140fd83801d 100644
+index 29fe13b8bee043a0b598ecc3d7664843f48cf962..49f49e9af906cb45349e9285ec178bfbb7a60ef8 100644
 --- a/src/host/main_intro.c
 +++ b/src/host/main_intro.c
-@@ -182,6 +182,7 @@
- #include <commdlg.h>
- #else
- #include <sys/stat.h>
-+#include <unistd.h>
- #define _mkdir(p) mkdir((p), 0755)
- #endif
- 
-@@ -936,9 +937,16 @@ static void present(IntroHost *h)
+@@ -938,9 +938,16 @@ static void present(IntroHost *h)
  }
  
  /* ---- save states (F9) ----------------------------------------------------- */
 +/* GA_SAVE_DIR: folder of the save states, instead of savestates/ */
-+static const char *state_dir(void)
++static const char *state_folder(void)
 +{
 +    const char *dir = getenv("GA_SAVE_DIR");
 +    return dir && *dir ? dir : "savestates";
@@ -34,16 +24,16 @@ index 0a65588243326053fd6e61684e6126d8e7eb39ed..6aa20805a9364a30c6ad38818a801140
  static void state_filename(char *dst, size_t n, int slot)
  {
 -    snprintf(dst, n, "savestates/slot%d.gas", slot + 1);
-+    snprintf(dst, n, "%s/slot%d.gas", state_dir(), slot + 1);
++    snprintf(dst, n, "%s/slot%d.gas", state_folder(), slot + 1);
  }
  
  static int state_read_preview(IntroHost *h, int slot)
-@@ -963,7 +971,7 @@ static int state_save(IntroHost *h, int slot)
+@@ -965,7 +972,7 @@ static int state_save(IntroHost *h, int slot)
      int x, y, S = h->render_scale > 0 ? h->render_scale : 1;
      int w = h->base_w * S, hh = SCR_H * S;
      if (!h->mach) return 0;
 -    _mkdir("savestates");
-+    _mkdir(state_dir());
++    _mkdir(state_folder());
      state_filename(path, sizeof path, slot);
      f = fopen(path, "wb");
      if (!f) return 0;
