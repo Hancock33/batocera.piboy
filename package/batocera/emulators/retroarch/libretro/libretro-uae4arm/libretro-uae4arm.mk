@@ -24,19 +24,9 @@ else
 LIBRETRO_UAE4ARM_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
-# clang rejects code that gcc accepts with -fpermissive: a thread function with
-# the wrong return type, and the CDTV SRAM settings in the wrong struct field.
-# The sources have CRLF line endings, so use sed instead of a patch.
-define LIBRETRO_UAE4ARM_FIX_CLANG_BUILD
-	$(SED) 's/^static int \*cdda_play_func/static int cdda_play_func/' $(@D)/src/blkdev_cdimage.cpp
-	$(SED) '/_T("cdtvsram")/,/cdtvsram_settings/{/0, 0, 0, false, NULL,/d;s/false, 0, cdtvsram_settings/cdtvsram_settings/}' \
-		$(@D)/src/expansion.cpp
-endef
-LIBRETRO_UAE4ARM_POST_PATCH_HOOKS += LIBRETRO_UAE4ARM_FIX_CLANG_BUILD
-
 define LIBRETRO_UAE4ARM_BUILD_CMDS
 	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/Makefile.libretro
-	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX) -Wno-c++11-narrowing" CC="$(TARGET_CC)" -C $(@D)/ -f Makefile.libretro platform="$(LIBRETRO_UAE4ARM_PLATFORM)"
+	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D)/ -f Makefile.libretro platform="$(LIBRETRO_UAE4ARM_PLATFORM)"
 endef
 
 define LIBRETRO_UAE4ARM_INSTALL_TARGET_CMDS
