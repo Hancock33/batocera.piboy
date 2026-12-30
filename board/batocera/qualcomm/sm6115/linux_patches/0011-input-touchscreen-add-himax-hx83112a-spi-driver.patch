@@ -7,7 +7,7 @@ Noorman.
 Sources:
   - Upstream HX83112B I2C driver: https://lwn.net/Articles/910877/
   - Himax example driver https://github.com/HimaxSoftware/HX83112_Android_Driver
-  - Android paritions: himax_mmi_ts.ko kallsyms, ftrace SPI traces from android
+  - Android partitions: himax_mmi_ts.ko kallsyms, ftrace SPI traces from android
 
 ---
  create mode 100644 drivers/input/touchscreen/himax_hx83112a.c

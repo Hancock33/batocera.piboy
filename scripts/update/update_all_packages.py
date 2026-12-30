@@ -265,7 +265,7 @@ def main():
     if counts["update"] and not args.update:
         print("Run again without --check to apply.")
     elif counts["update"]:
-        print("Review the diff: patches, dependencies and license files may need attention after a version bump.")
+        print("Review the diff: patches, dependencies and licence files may need attention after a version bump.")
     log = other.log_path(args)
     if log:
         other.write_cleanup_log(log, updated, args.dl_dir, args.build_dir, args.update, Path(__file__).name)

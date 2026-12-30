@@ -683,7 +683,7 @@ case "${ACTION}" in
 
         # Check for the specific model
         if [ "${DISPLAY_POSITION}" = "top-bottom" ]; then
-            _log "repositionOutputs: Arranging outputs vertically with centering."
+            _log "repositionOutputs: Arranging outputs vertically with centring."
 
             MAX_WIDTH=0
             for target in "$@"; do

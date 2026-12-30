@@ -135,7 +135,7 @@ class OpenJK(Emulator):
             outcast = True
         else:
             _logger.info("Could not determine which game you're using!")
-            _logger.info('Rename your .jedi file as per the _infot.txt file')
+            _logger.info('Rename your .jedi file as per the _info.txt file')
             raise BatoceraException('Could not determine game')
 
         config_file.parent.mkdir(parents=True, exist_ok=True)

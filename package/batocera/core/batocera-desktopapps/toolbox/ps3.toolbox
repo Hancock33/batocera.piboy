@@ -735,7 +735,7 @@ def process_group(game_id, pkg_paths, rap_paths, edat_paths, root_dir, database,
     elif source is None:
         print(f"[unknown] {game_id}: not in NPS database and no PARAM.SFO title")
     if unlocked:
-        print(f"[license] {game_id}: license present > unlocked (Trial/Demo dropped)")
+        print(f"[licence] {game_id}: licence present > unlocked (Trial/Demo dropped)")
 
     merging = os.path.exists(out_path)
     print(f"\n=== {game_id} > {out_name}{' (merge)' if merging else ''} ===")

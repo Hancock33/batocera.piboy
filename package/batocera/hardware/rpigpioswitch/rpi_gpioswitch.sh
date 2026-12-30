@@ -545,7 +545,7 @@ function pistation_start()
         echo "" >> "/boot/config.txt"
         echo "# PiStation LCD" >> "/boot/config.txt"
         echo "[all]" >> "/boot/config.txt"
-        echo "# we have the use 'fake' kms for the PiStation LCD panel" >> "/boot/config.txt"
+        echo "# we have to use 'fake' kms for the PiStation LCD panel" >> "/boot/config.txt"
         echo "dtoverlay=vc4-fkms-v3d" >> "/boot/config.txt"
     fi
     # Check config.txt for EDID

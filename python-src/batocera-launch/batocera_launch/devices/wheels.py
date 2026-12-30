@@ -333,7 +333,7 @@ async def configure_wheels(
         try:
             await _reset_controllers(procs)
         except Exception:
-            _logger.error('hum, unable to reset wheel controllers !')
+            _logger.error('unable to reset wheel controllers')
             # don't fail
         _restore_wheel_ranges(saved_ranges)
 

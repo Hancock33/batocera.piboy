@@ -1992,7 +1992,7 @@ dos:
                         To quit a game, press CTRL + F9.
 
                         MIDI:
-                        SoundFonts (.sf2) files need to be placed in the /userdata/bios folder.
+                        SoundFont (.sf2) files need to be placed in the /userdata/bios folder.
                         MT32_CONTROL.ROM file needs to be present inside /userdata/bios/scummvm/extra.
 
                         For more info: https://wiki.batocera.org/systems:dos
@@ -2784,7 +2784,7 @@ wii:
   hardware:             console
   comment_en:           |
                         To use a virtual horizontal wiimote, include ".side." in the filename (for example ".side.iso").
-                        You can choose the axis controls among i(nfrared), s(wing), t(ilt) or n(unchuk) :
+                        You can choose the axis controls among i(nfrared), s(wing), t(ilt) or n(unchuk):
                         for example, to play mariokart wii, rename it mario_kart.side.ti.iso (to get the tilt on the first axis and infrared on the 2nd one (ti))
                         for example, to play mario galaxy, rename it mario_galaxy.ni.iso (to get the nunchuk on the first axis and infrared on the 2nd one (ni))
                         To use custom textures, put them in /userdata/saves/dolphin-emu/Load/Textures/<game id>.
@@ -3166,7 +3166,7 @@ dxx-rebirth:
 
                         Do the same for Descent 2 however using a blank file Descent2.d2x in /userdata/roms/ports/dxx-rebirth/Descent2 accordingly.
 
-                        A mouse & keyboard is required initially but you can configure a controller per user.
+                        A mouse & keyboard are required initially but you can configure a controller per user.
 
                         For more info: https://wiki.batocera.org/systems:dxx-rebirth
   comment_fr:           |
@@ -3194,7 +3194,7 @@ etlegacy:
   comment_en:           |
                         Play the multiplayer online game - Wolfenstein: Enemy Territory.
                         You need the original game .pk3 data files from your copy purchased from GOG or Steam.
-                        Alternatively, you can get the game files from :
+                        Alternatively, you can get the game files from:
                         https://www.splashdamage.com/games/wolfenstein-enemy-territory/
 
                         Copy the .pk3 files from the folder `etmain` from your installation into this rom folder ensuring they're added to their own `etmain` folder.
@@ -3240,7 +3240,7 @@ fallout1-ce:
                         Copy the contents of your Fallout folder from your Windows installation to your roms folder:
                         /userdata/roms/ports/fallout1
 
-                        Create a blank file called `Fallout.game` this allows for scraping & helps launch the game via EmulationStation.
+                        Create a blank file called `Fallout.game`. This allows for scraping & helps launch the game via EmulationStation.
 
                         Note: The left stick moves the cursor and A selects. A mouse and keyboard also work.
 
@@ -3267,7 +3267,7 @@ fallout2-ce:
                         Copy the contents of your Fallout 2 folder from your Windows installation to your roms folder:
                         /userdata/roms/ports/fallout2
 
-                        Create a blank file called `Fallout 2.game` this allows for scraping & helps launch the game via EmulationStation.
+                        Create a blank file called `Fallout 2.game`. This allows for scraping & helps launch the game via EmulationStation.
 
                         Note: The left stick moves the cursor and A selects. A mouse and keyboard also work.
 
@@ -3959,13 +3959,13 @@ theforceengine:
                         A good source of missions to try is available here: https://df-21.net/downloads/levels/
 
                         Dark Forces HD Textures:
-                        To use HD textures you need to have a copy of the Remaster version of the games also.
+                        To use HD textures you need to have a copy of the Remaster version of the games.
                         Copy the `enhanced.gob` file from the Remaster installation into the previous `Star Wars - Dark Forces` folder.
 
                         Notes:
 
                         It is important to use the exact directory name above.
-                        A keyboard and mouse / touchscreen is required to create the initial user profile & game start.
+                        A keyboard and mouse / touchscreen are required to create the initial user profile & game start.
 
                         For more info: https://wiki.batocera.org/systems:theforceengine
   comment_fr:           |
@@ -5122,12 +5122,12 @@ naomi2:
 
                         Demul uses decimal for pad configuration in the padDemul.ini
                         To determine the decimal we have to convert the hexadecimal to decimal.
-                        You can edit arcade controls they're under the [JAMMAx_x] headings depending on the number of controllers.
+                        You can edit arcade controls: they're under the [JAMMAx_x] headings depending on the number of controllers.
 
                         Controller 1 = 0x100 & 0x200 for the buttons & the 2x analogue sticks.
                         Controller 2 = 0x101 & 0x201 etc.
 
-                        Device input hex codes are listed in the appropriate linux kernel input.h depending on the controller type.
+                        Device input hex codes are listed in the appropriate Linux kernel input.h depending on the controller type.
                         i.e. A gamepad's 'start' button is 0x13b
                         Therefore controller 1's start button is 0100013b in hex or 16777531 in decimal.
                         Controller 2 would be 0101013b / 16843067 accordingly.

@@ -528,7 +528,7 @@ def generate_controller_config_guns(
                         if gun_buttons[mapped]['button'] in buttons:
                             val = gun_buttons[mapped]['code']
                         else:
-                            _logger.debug('gun has not the button %s', gun_buttons[mapped]['button'])
+                            _logger.debug('gun does not have the button %s', gun_buttons[mapped]['button'])
                     else:
                         _logger.debug('cannot map the button %s', mapped)
                 f.write(f'{dolphin_name} = `{val}`\n')

@@ -207,15 +207,15 @@ do_packages() {
         # Without it RPCS3 cannot decrypt the game's EBOOT and the game will not start;
         # DLC without its licence still installs, the game only reports it missing when used
         case $kind in
-        base | update) [[ " $missing" == *" $cid.rap "* ]] || missing+="$cid.rap "; echo "Missing license $cid.rap for $(basename "$f")" ;;
-        *) echo "Warning: no license $cid.rap for $(basename "$f")" ;;
+        base | update) [[ " $missing" == *" $cid.rap "* ]] || missing+="$cid.rap "; echo "Missing licence $cid.rap for $(basename "$f")" ;;
+        *) echo "Warning: no licence $cid.rap for $(basename "$f")" ;;
         esac
       fi
     fi
   done < <(find "$folder" -type f -iname '*.pkg' -print0; [ ${#DISC_PKGS[@]} -eq 0 ] || printf '%s\0' "${DISC_PKGS[@]}")
 
   [ -s "$list" ] || { rm -f "$list"; fail 2 "No PS3 package in $folder"; }
-  [ -z "$missing" ] || { rm -f "$list"; fail 3 "Installation failed, $folder kept: missing license ${missing% }"; }
+  [ -z "$missing" ] || { rm -f "$list"; fail 3 "Installation failed, $folder kept: missing licence ${missing% }"; }
   if [ "$need_base" = 1 ]; then
     BASE_ID=$(awk -F'\t' '$1 == 1 { print $2; exit }' "$list")
     [ -n "$BASE_ID" ] || { rm -f "$list"; fail 2 "No game package in $folder"; }

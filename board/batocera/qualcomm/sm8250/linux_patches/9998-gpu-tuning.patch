@@ -1,17 +1,17 @@
 GPU tuning for SM8250: frequency ladder, ACD, and memory bandwidth.
 
 
-1. Overclock and use KonaBess frequency lader
+1. Overclock and use KonaBess frequency ladder
 Matches speedbin extracted from stock firmware and included extra steps in the
 ladder that are exposed in android by KonaBess mod.
 
 
-2. Enalbe ACD
-Enable ACD it was not enabled before. 
+2. Enable ACD
+Enable ACD, which was not enabled before. 
 
 
 3. Allow voting for memory bandwidth
-Matches stock memory bandwith votes. 
+Matches stock memory bandwidth votes. 
 
 Idle voted at higher bandwidth now may have negative effect
 on battery life. 

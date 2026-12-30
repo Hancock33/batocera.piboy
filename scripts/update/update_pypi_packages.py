@@ -258,7 +258,7 @@ def main():
     if args.update:
         print(f"\nupdated {updated} package(s), {failures} failure(s)")
         if updated:
-            print("Review the diff: dependencies and license files may have changed between versions.")
+            print("Review the diff: dependencies and licence files may have changed between versions.")
     return 1 if failures else 0
 
 

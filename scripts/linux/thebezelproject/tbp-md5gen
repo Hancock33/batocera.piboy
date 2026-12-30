@@ -5,10 +5,10 @@
 # @evoflash and @lbrpdx on Batocera Forums and Discord
 #
 # Usage:
-# tbp-md5gen 'list', 'generate' all or <system>'
+# tbp-md5gen 'list', 'generate all' or 'generate <system>'
 #
 # 20190801 Initial release
-# 20210130 Add : New systems list configuration file (Batocera 30+)
+# 20210130 Add: New systems list configuration file (Batocera 30+)
 #
 
 readonly VERSION="20210130"
@@ -28,7 +28,7 @@ function usage() {
 		record "Showing usage for '$TITLE'"
 		record "$(basename $0) - $TITLE" "2"
 		record " " "2"
-		record "It accepts two modes: 'list', 'generate' all or <system>'" "2"
+		record "It accepts two modes: 'list', 'generate all' or 'generate <system>'" "2"
 		record "- 'list' to list systems which are available within TheBezelProject" "2"
 		record "- 'generate <system>' to create index for this <system>." "2"
 		record "- 'generate all' to create index for all systems." "2"
@@ -135,20 +135,20 @@ function gen_index {
 
 		# extract git_name from the url
 		git_name=$(git_name "$url")
-		record "URL : $url"
-		record "Git repository : $git_name"
-		record "Git bezels path : $git_path"
-		record "Git default bezel file : $file"
-		record "Download dir : $TMP_DOWNLOAD_DIR"
+		record "URL: $url"
+		record "Git repository: $git_name"
+		record "Git bezels path: $git_path"
+		record "Git default bezel file: $file"
+		record "Download dir: $TMP_DOWNLOAD_DIR"
 		cd "$TMP_DOWNLOAD_DIR"
 		record "Installing system for $system_to_install" "1"
 
 		file_zip="${url}/archive/master.zip"
-		record "File zip : $file_zip"
+		record "File zip: $file_zip"
 		record "Downloading file. Please wait..." "1"
 		curl -sfL "$file_zip" -o "$git_name.zip"
 		if [ "$?" -ne 0 ]; then
-				record "Error : file $(basename $file_zip) could not be downloaded from $(dirname $url)" "1"
+				record "Error: file $(basename $file_zip) could not be downloaded from $(dirname $url)" "1"
 				return 1
 		fi
 
@@ -202,7 +202,7 @@ function gen_index {
 
 				return 0
 		else
-				record "Error : file $(basename $file_zip) could not be downloaded from $(dirname $url)" "1"
+				record "Error: file $(basename $file_zip) could not be downloaded from $(dirname $url)" "1"
 				return 1
 		fi
 
@@ -236,7 +236,7 @@ function generate() {
 						# check if url is valid and return [A] else [?]
 						ia=$(check_url "$url")
 						if [ "$ia" != "[A]" ]; then
-								record "Error : invalid bezels URL $url" "1"
+								record "Error: invalid bezels URL $url" "1"
 								return 1
 						else
 								record "Found system #$systems_count $system_name"
@@ -254,7 +254,7 @@ function generate() {
 						# check if url is valid and returns [A] or [?]
 						ia=$(check_url "$url")
 						if [ "$ia" != "[A]" ]; then
-								record "Error : invalid bezels URL $url" "1"
+								record "Error: invalid bezels URL $url" "1"
 								return 1
 						else
 								record "Current system #$systems_count $system_name"
@@ -268,7 +268,7 @@ function generate() {
 
 		# In case TheBezelProject doesn't provide the system we want to install
 		if [[ "$system_to_install" != "all" && "$system_found" -eq 0 ]]; then
-				record  "Error : system $system_to_install could not be found" "1"
+				record  "Error: system $system_to_install could not be found" "1"
 				return 1
 		fi
 

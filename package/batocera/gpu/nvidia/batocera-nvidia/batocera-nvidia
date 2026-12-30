@@ -75,7 +75,7 @@ if [ "${MODE}" = "auto" ]; then
 
     # If no card is detected or the card is unsupported, revert to Nouveau
     if [ "${DETECTED_MODE}" = "none" ] || [ "${DETECTED_MODE}" = "unsupported" ]; then
-        echo "Falling back to the OpenSource Mesa Nouveau driver (Reason: ${DETECTED_MODE})" >> "$log"
+        echo "Falling back to the open-source Mesa Nouveau driver (Reason: ${DETECTED_MODE})" >> "$log"
         test -e /var/run/nvidia/modprobe/blacklist-nouveau.conf && rm -f /var/run/nvidia/modprobe/blacklist-nouveau.conf
         test -e /var/run/nvidia/modprobe/nvidia-drm.conf        && rm -f /var/run/nvidia/modprobe/nvidia-drm.conf
         # Remove the NVIDIA GBM symlink so it defaults back to Mesa
@@ -553,7 +553,7 @@ elif [ "$MODE" = "legacy580" ]; then
     done
 
 elif test "${MODE}" = "nouveau"; then
-    echo "Using OpenSource Mesa Nouveau driver" >> $log
+    echo "Using open-source Mesa Nouveau driver" >> $log
     test -e /var/run/nvidia/modprobe/blacklist-nouveau.conf && rm -f /var/run/nvidia/modprobe/blacklist-nouveau.conf
     test -e /var/run/nvidia/modprobe/nvidia-drm.conf        && rm -f /var/run/nvidia/modprobe/nvidia-drm.conf
     # Remove the NVIDIA GBM symlink so it defaults back to Mesa
