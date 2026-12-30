@@ -31,6 +31,9 @@ SHADPS4_CONF_OPTS += -DENABLE_SYSTEM_LIBRARIES=ON
 SHADPS4_CONF_OPTS += -DENABLE_TESTS=OFF
 SHADPS4_CONF_OPTS += -DENABLE_UPDATER=OFF
 
+# clang calls libatomic for the std::atomic struct in ime_keyboard.cpp
+SHADPS4_CONF_OPTS += -DCMAKE_CXX_STANDARD_LIBRARIES=-latomic
+
 # Code generators must run on the build machine, not the target:
 # - 002-Allow-using-system-protobuf-and-a-host-protoc.patch
 # - 003-host_shaders-allow-overriding-GLSLANG_COMPILER.patch
