@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] audio: fix a hang with cores that send single samples
+
+When only a part of the samples fitted and the ring started over, the
+rest was never accepted and the loop did not end.
+---
+ audio/audio_driver.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/audio/audio_driver.c b/audio/audio_driver.c
+index 080fe9f..1206302 100644
+--- a/audio/audio_driver.c
++++ b/audio/audio_driver.c
+@@ -11764,8 +11764,13 @@ static size_t audio_driver_pipe_commit_lent(audio_driver_state_t *audio_st,
+       const uint8_t *p, size_t bytes)
+ {
+    void *dst;
+-   if (     !retro_spsc_write_reserve(&audio_st->pipe_ring, &dst, bytes)
+-         || dst != (const void*)p)
++   if (!retro_spsc_write_reserve(&audio_st->pipe_ring, &dst, bytes))
++      return 0;
++   /* After a partial commit that passed the end of a mirrored ring, the
++    * ring starts over and p is still in the second mapping. */
++   if (     dst != (const void*)p
++         && (  !audio_st->pipe_ring.mirror
++            || (const uint8_t*)dst + audio_st->pipe_ring.mirror != p))
+       return 0;
+    retro_spsc_write_end(&audio_st->pipe_ring, bytes);
+    return bytes;
