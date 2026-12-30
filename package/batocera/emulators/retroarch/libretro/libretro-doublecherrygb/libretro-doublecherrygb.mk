@@ -3,8 +3,8 @@
 # libretro-doublecherrygb
 #
 ################################################################################
-# Version: Commits on Dec 18, 2026
-LIBRETRO_DOUBLECHERRYGB_VERSION = 6be19af844e7d443aeaeae5bde9bb5d8714fa4f8
+# Version: Commits on Dec 30, 2026
+LIBRETRO_DOUBLECHERRYGB_VERSION = 77c9cb499eba6ad133c03cbc74a3583325a3d1ab
 LIBRETRO_DOUBLECHERRYGB_SITE = $(call github,TimOelrichs,doublecherryGB-libretro,$(LIBRETRO_DOUBLECHERRYGB_VERSION))
 LIBRETRO_DOUBLECHERRYGB_LICENSE = GPL-2.0
 LIBRETRO_DOUBLECHERRYGB_EMULATOR_INFO = doublecherrygb.libretro.core.yml

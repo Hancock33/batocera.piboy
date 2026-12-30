@@ -3,8 +3,8 @@
 # box64
 #
 ################################################################################
-# Version: Commits on Dec 03, 2026
-BOX64_VERSION = v0.4.5-2
+# Version: Commits on Dec 30, 2026
+BOX64_VERSION = v0.4.6
 BOX64_SITE = $(call github,ptitseb,box64,$(BOX64_VERSION))
 BOX64_LICENSE = MIT
 BOX64_LICENSE_FILES = LICENSE

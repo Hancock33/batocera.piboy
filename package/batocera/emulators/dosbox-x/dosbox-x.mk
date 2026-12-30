@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 01, 2026
-DOSBOX_X_VERSION = dosbox-x-v2026.12.01
+DOSBOX_X_VERSION = dosbox-x-v2026.12.01-osfree
 DOSBOX_X_SITE = $(call github,joncampbell123,dosbox-x,$(DOSBOX_X_VERSION))
 DOSBOX_X_LICENSE = GPL-2.0
 DOSBOX_X_DEPENDENCIES = alsa-lib fluidsynth freetype libpcap libpng linux-headers sdl2
