@@ -35,11 +35,19 @@ def gtk_init_check():
         return False
 
 def build_fullscreen_flash(color: str) -> Gtk.Window:
-    win = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
+    # A game that loses the focus may minimise itself, and then misses the hotkeys. On X11, a popup
+    # bypasses the window manager and leaves the focus alone.
+    is_wayland = bool(os.environ.get("WAYLAND_DISPLAY"))
+    win = Gtk.Window(type=Gtk.WindowType.TOPLEVEL if is_wayland else Gtk.WindowType.POPUP)
     win.set_title(WINDOW_TITLE_FLASH)
     win.set_decorated(False)
     win.set_app_paintable(True)
-    win.fullscreen()
+    if is_wayland:
+        win.fullscreen()
+    else:
+        x, y, width, height = get_primary_geometry()
+        win.move(x, y)
+        win.set_default_size(width, height)
 
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     box.set_hexpand(True)
