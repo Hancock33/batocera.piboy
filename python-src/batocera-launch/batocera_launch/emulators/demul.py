@@ -48,7 +48,9 @@ while [ -z "$win" ] && [ $n -lt 20 ]; do
 done
 [ -n "$win" ] || exit 0
 set -- $(xdotool getdisplaygeometry)
-while geometry=$(xdotool getwindowgeometry --shell "$win" 2>/dev/null); do
+# X may give the number of a closed window to another one, so look for the name as well
+while xdotool search --name gpuDX11 2>/dev/null | grep -qx "$win"; do
+    geometry=$(xdotool getwindowgeometry --shell "$win" 2>/dev/null) || break
     eval "$geometry"
     x=$((($1 - WIDTH) / 2))
     y=$(($2 - HEIGHT))
