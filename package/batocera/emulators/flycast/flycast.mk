@@ -24,6 +24,11 @@ FLYCAST_CONF_OPTS += -DUSE_HOST_LIBZIP=ON
 FLYCAST_CONF_OPTS += -DUSE_HOST_SDL=ON
 FLYCAST_CONF_OPTS += -DUSE_OPENMP=ON
 
+# clang uses the OpenMP runtime of LLVM instead of libgomp
+ifeq ($(BR2_PACKAGE_LLVM_OPENMP),y)
+FLYCAST_DEPENDENCIES += llvm-openmp
+endif
+
 # The tarball has no .git, so pass the version in (see 002-add-version.patch)
 FLYCAST_GIT_HASH = $(shell echo $(FLYCAST_VERSION) | cut -c1-9)
 FLYCAST_GIT_TAG = $(shell $(BR2_GIT) -C $(FLYCAST_DL_DIR)/git describe --tags --always $(FLYCAST_VERSION) 2>/dev/null || echo $(FLYCAST_GIT_HASH))

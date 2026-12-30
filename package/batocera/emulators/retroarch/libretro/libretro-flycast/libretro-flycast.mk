@@ -22,6 +22,11 @@ LIBRETRO_FLYCAST_CONF_OPTS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
 LIBRETRO_FLYCAST_CONF_OPTS += -DLIBRETRO=ON
 LIBRETRO_FLYCAST_CONF_OPTS += -DUSE_OPENMP=ON
 
+# clang uses the OpenMP runtime of LLVM instead of libgomp
+ifeq ($(BR2_PACKAGE_LLVM_OPENMP),y)
+LIBRETRO_FLYCAST_DEPENDENCIES += llvm-openmp
+endif
+
 # The tarball has no .git, so pass the version in (see 001-add-version.patch)
 LIBRETRO_FLYCAST_GIT_HASH = $(shell echo $(LIBRETRO_FLYCAST_VERSION) | cut -c1-9)
 LIBRETRO_FLYCAST_GIT_TAG = $(shell $(BR2_GIT) -C $(LIBRETRO_FLYCAST_DL_DIR)/git describe --tags --always $(LIBRETRO_FLYCAST_VERSION) 2>/dev/null || echo $(LIBRETRO_FLYCAST_GIT_HASH))
