@@ -3,8 +3,8 @@
 # jstest2
 #
 ################################################################################
-# Version: Commits on Oct 30, 2026
-JSTEST2_VERSION = fb44667c08aeca839a63bef6464aeade2c2d4e27
+# Version: Commits on Nov 20, 2026
+JSTEST2_VERSION = 3f4933865fb0e01c789bc78d3b42eb8626790294
 JSTEST2_SITE = $(call github,Grumbel,sdl-jstest,$(JSTEST2_VERSION))
 JSTEST2_LICENSE = GPL-3.0+
 JSTEST2_DEPENDENCIES = ncurses sdl2 sdl3

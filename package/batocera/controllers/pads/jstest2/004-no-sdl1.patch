@@ -9,10 +9,10 @@ Turn off BUILD_SDL_JSTEST by default.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 8df3d37..594c91b 100644
+index 2b01597..1e80518 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -9,7 +9,7 @@ project(sdl-jstest)
+@@ -18,7 +18,7 @@ endif ()
  
  option(WARNINGS "Switch on extra warnings" OFF)
  option(WERROR "Turn warnings into errors" OFF)
@@ -20,4 +20,4 @@ index 8df3d37..594c91b 100644
 +option(BUILD_SDL_JSTEST "Build sdl1-jstest" OFF)
  option(BUILD_SDL2_JSTEST "Build sdl2-jstest" ON)
  option(BUILD_SDL3_JSTEST "Build sdl3-jstest" ON)
- 
+ option(SDL_JSTEST_NCURSES "Terminal UI through ncurses (else the window UI is the default)" ON)
