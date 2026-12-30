@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] GameMP: fix the type of GameDifficulty for clang
+
+The high score table marks empty entries with the difficulty -100, which
+is outside the range of the enum. clang rejects it as a case value. Give
+the enum a fixed type, so that every int is a valid value.
+---
+ SamTFE/Sources/GameMP/SessionProperties.h |    2 +-
+ SamTSE/Sources/GameMP/SessionProperties.h |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/SamTFE/Sources/GameMP/SessionProperties.h b/SamTFE/Sources/GameMP/SessionProperties.h
+index ef8d848..267b354 100644
+--- a/SamTFE/Sources/GameMP/SessionProperties.h
++++ b/SamTFE/Sources/GameMP/SessionProperties.h
+@@ -24,7 +24,7 @@ public:
+     GM_SCOREMATCH,
+     GM_FRAGMATCH,
+   };
+-  enum GameDifficulty {
++  enum GameDifficulty : int {
+     GD_TOURIST = -1,
+     GD_EASY = 0,
+     GD_NORMAL,
+diff --git a/SamTSE/Sources/GameMP/SessionProperties.h b/SamTSE/Sources/GameMP/SessionProperties.h
+index ef8d848..267b354 100644
+--- a/SamTSE/Sources/GameMP/SessionProperties.h
++++ b/SamTSE/Sources/GameMP/SessionProperties.h
+@@ -24,7 +24,7 @@ public:
+     GM_SCOREMATCH,
+     GM_FRAGMATCH,
+   };
+-  enum GameDifficulty {
++  enum GameDifficulty : int {
+     GD_TOURIST = -1,
+     GD_EASY = 0,
+     GD_NORMAL,
