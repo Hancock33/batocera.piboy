@@ -12,7 +12,6 @@ SERIOUSSAM_DEPENDENCIES = libogg libvorbis sdl2 vulkan-headers vulkan-loader zli
 SERIOUSSAM_DEPENDENCIES += host-bison host-flex host-imagemagick host-serioussam
 HOST_SERIOUSSAM_DEPENDENCIES = host-bison host-flex
 SERIOUSSAM_EMULATOR_INFO = serioussam.emulator.yml
-SERIOUSSAM_USE_GCC = YES
 
 SERIOUSSAM_SUPPORTS_IN_SOURCE_BUILD = NO
 

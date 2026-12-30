@@ -11,7 +11,6 @@ AMIBERRY_DEPENDENCIES += enet flac json-for-modern-cpp libcurl libmpeg2 libpcap 
 AMIBERRY_DEPENDENCIES += libportmidi libserialport mpg123 sdl3 sdl3_image zlib zstd
 AMIBERRY_DEPENDENCIES += host-pkgconf
 AMIBERRY_EMULATOR_INFO = amiberry.emulator.yml
-AMIBERRY_USE_GCC = YES
 
 AMIBERRY_SUPPORTS_IN_SOURCE_BUILD = NO
 
