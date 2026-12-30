@@ -4,11 +4,12 @@ Date: Sun, 22 Nov 2026 15:00:46 +0000
 Subject: [PATCH] cmake: make the static libraries optional
 
 Add a BUILD_STATIC_LIBS option so that shared builds can also install
-the static libraries.
+the static libraries. Build these as position independent code, as
+shared objects link them too.
 ---
  CMakeLists.txt     |    2 +
- lib/CMakeLists.txt |  114 +++++++++++++++++++++++++++++++++++-----------------
- 2 files changed, 79 insertions(+), 37 deletions(-)
+ lib/CMakeLists.txt |  116 +++++++++++++++++++++++++++++++++++-----------------
+ 2 files changed, 81 insertions(+), 37 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index f377c42..3b7c64c 100644
@@ -48,7 +49,7 @@ index 7cd68e5..6aaed3b 100644
  endif()
  
  if(MSVC)
-@@ -74,47 +75,86 @@ if(MSVC)
+@@ -74,47 +75,88 @@ if(MSVC)
  endif()
  
  if (NOT BUILD_FRAMEWORK)
@@ -116,6 +117,8 @@ index 7cd68e5..6aaed3b 100644
 +            set_target_properties(${_vorbis} PROPERTIES OUTPUT_NAME vorbis)
 +            set_target_properties(${_vorbisenc} PROPERTIES OUTPUT_NAME vorbisenc)
 +            set_target_properties(${_vorbisfile} PROPERTIES OUTPUT_NAME vorbisfile)
++            set_target_properties(${_vorbis} ${_vorbisenc} ${_vorbisfile} PROPERTIES
++                POSITION_INDEPENDENT_CODE ON)
 +        endif()
 +
 +        target_include_directories(${_vorbis}
