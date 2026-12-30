@@ -124,6 +124,7 @@ Built with ![love](.github/love.png)
 
 **Package Type**|**Package**|**Version**|**Last Update**
 -----|:-----:|:-----:|:-----:
+Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261231|Dec 31, 2026
 Emulators|[libretro-beetle-psx](http://github.com/libretro/beetle-psx-libretro)|9fafcc4f8ce73418b6db6d763fdfb94d85233584|Dec 31, 2026
 Emulationstation|[batocera-emulationstation](http://github.com/batocera-linux/batocera-emulationstation)|ea6f1bb4ef203dd1d669d814266b8606f1c26a2c|Dec 30, 2026
 Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|8a4b5150dab502409e76d2b5bb3fa8501ed6c6ee|Dec 30, 2026
@@ -149,7 +150,6 @@ Ports|[stuntcar](http://github.com/ptitSeb/stuntcarremake)|84dc83c516c3a55d706dd
 Python|[python-adafruit-platformdetect](https://files.pythonhosted.org/packages/67/82/ea37ef7f3982690f987ed186fc9c4151cef0478885c3d9ad6f2df86a224f)|3.92.0|Dec 30, 2026
 Streaming|[moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)|d38b7c7ec08c4cb260dfdfc543cfa82f45bb5786|Dec 30, 2026
 Utils|[box64](http://github.com/ptitseb/box64)|v0.4.6|Dec 30, 2026
-Wine|[wine-x86](https://github.com/Hancock33/batocera-32bit-libs/releases)|20261230|Dec 30, 2026
 Controllers|[xone](http://github.com/dlundqvist/xone)|2177538430140fcf010968931fc2a8b5745da020|Dec 30, 2026
 Emulators|[libretro-core-info](http://github.com/libretro/libretro-super)|6ed37d4bc8dd4bf0f3907dd1f098279e3c153911|Dec 30, 2026
 Emulators|[retroarch](http://github.com/libretro/RetroArch)|224e260a64ce713b4014e72db36a224a47fa6ad7|Dec 30, 2026
