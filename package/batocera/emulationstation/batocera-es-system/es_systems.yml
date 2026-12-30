@@ -2401,6 +2401,7 @@ imageviewer:
   manufacturer:         Misc. System
   release:
   hardware:             system
+  file_extensions:      [jpg, jpeg, png, bmp, psd, tga, gif, hdr, pic, ppm, pgm, mkv, pdf, mp4, avi, webm]
   path:                 /userdata/screenshots
   platform:             imageviewer
   force:                True
@@ -2417,6 +2418,7 @@ library:
   manufacturer:         Misc. System
   release:
   hardware:             system
+  file_extensions:      [jpg, jpeg, png, bmp, psd, tga, gif, hdr, pic, ppm, pgm, mkv, pdf, mp4, avi, webm, cbz, mp3, wav, ogg, flac, mod, xm, stm, s3m, far, it, '669', mtm]
   path:                 /userdata/library
   platform:             imageviewer
   force:                True
@@ -2438,6 +2440,7 @@ recordings:
   manufacturer:         Misc. System
   release:
   hardware:             system
+  file_extensions:      [mkv, mp4, avi, webm, mp3, wav, ogg, flac]
   path:                 /userdata/recordings
   platform:             imageviewer
   force:                True
