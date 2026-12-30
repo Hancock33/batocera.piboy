@@ -44,7 +44,7 @@ index 2417538460c1..0361a547eb33 100644
  obj-$(CONFIG_GPIO_REGMAP)	+= gpio-regmap.o
 diff --git a/drivers/gpio/xpi_gamecon.c b/drivers/gpio/xpi_gamecon.c
 new file mode 100644
-index 000000000000..4674e9fcadb9
+index 000000000000..10042da18869
 --- /dev/null
 +++ b/drivers/gpio/xpi_gamecon.c
 @@ -0,0 +1,856 @@
@@ -639,8 +639,8 @@ index 000000000000..4674e9fcadb9
 +	unsigned long start;
 +	long delay;
 +
-+	/* normal tasks must not preempt a frame, a long gap in it is a CRC error */
-+	sched_set_fifo_low(current);
++	/* not real-time: that never looks for an idle core and stalls audio threads */
++	set_user_nice(current, MIN_NICE);
 +
 +	while (!kthread_should_stop()) {
 +		start = jiffies;
