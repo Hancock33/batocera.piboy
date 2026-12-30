@@ -104,8 +104,9 @@ batocera-test --group emulators --system psx ps2 --skip duckstation
 ## Choosing the games
 
 By default, the first game in alphabetical order is used, from the folder
-closest to the top of the system's ROM folder. If that is a bad choice, such as
-a BIOS file or a game known not to work, set the games in
+closest to the top of the system's ROM folder. MAME BIOS and device files are
+skipped, and Doom add-ons (PWAD), unlicensed games and bad dumps are only used
+when there is nothing else. If the choice is still a bad one, set the games in
 `/userdata/system/gamesToTest.yml`:
 
 ```yaml
@@ -115,6 +116,9 @@ fbneo:
 psx:
   - /userdata/roms/psx/Road Rash.PBP
 ```
+
+The `piboy` system is never tested, as its scripts control the machine, such as
+the fan.
 
 Every game listed for the system is tested. Systems not in the file still use
 the first game found.
@@ -190,6 +194,7 @@ something again, start a new run with `--emulator` or `--core`.
 | `START FAILED` with `no emulator started` | Slow storage or a first start of Wine: raise `--start-timeout` |
 | `START FAILED` with `exited by itself` | Often a missing BIOS or a bad game: read the log of the test |
 | `EXIT FAILED` on a slow machine | Raise `--exit-timeout`, or `--time` if the game is still loading when asked to quit |
+| `EXIT FAILED` although the hotkey works in the game | Try `--no-screenshots`: before December 31, 2026, the flash of a screenshot took the keyboard focus from the game |
 | No screenshots | Run `batocera-screenshot /tmp/test.png` while a game runs, to see if it works on this board |
 | EmulationStation does not come back after `--stop-es` | Run `/etc/init.d/S31emulationstation restart` |
 

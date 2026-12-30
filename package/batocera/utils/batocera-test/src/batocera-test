@@ -50,6 +50,9 @@ REPORTS_DIR = Path('/userdata/reportTest')
 GAMES_FILE = Path('/userdata/system/gamesToTest.yml')
 # the user files last: a system they name replaces the one of the image, as in ES
 ES_DIRS = (Path('/usr/share/emulationstation'), Path('/userdata/system/configs/emulationstation'))
+# the arcade sets, with those that are a BIOS or a device
+ARCADE_LIST = Path('/usr/share/emulationstation/resources/arcaderoms.xml')
+RETROARCH = Path('/usr/bin/retroarch')
 LIBRETRO_DIR = Path('/usr/lib/libretro')
 VERSION_FILE = Path('/usr/share/batocera/batocera.version')
 ES_SERVICE = '/etc/init.d/S31emulationstation'
@@ -114,6 +117,10 @@ LAUNCHER_ERRORS = {
 
 # parts of a disc or a tape that another file of the folder describes
 PART_EXTENSIONS = {'.bin', '.img', '.raw', '.sub'}
+# their scripts control the machine: the fan, the screen...
+IGNORED_SYSTEMS = {'piboy'}
+# dumps an accurate emulator may refuse
+ODD_DUMP = re.compile(r'\((?:Unl|Pirate)\b|\[b', re.IGNORECASE)
 IGNORED_NAMES = {'images', 'videos', 'manuals', 'media', 'downloaded_images', 'gamelist.xml', '_info.txt'}
 
 EMULATOR_STARTED = re.compile(r'\(batocera_launch\.command:\w+:\d+\): Running command:')
@@ -191,6 +198,8 @@ def load_entries(es_dirs: tuple[Path, ...] = ES_DIRS) -> list[Entry]:
 
     entries: list[Entry] = []
     for name, system in sorted(systems.items()):
+        if name in IGNORED_SYSTEMS:
+            continue
         path = system.findtext('path')
         extensions = frozenset((system.findtext('extension') or '').lower().split())
         if not path or not extensions:
@@ -230,9 +239,39 @@ def load_listed_games(games_file: Path = GAMES_FILE) -> dict[str, list[str]]:
     return {system: [paths] if isinstance(paths, str) else list(paths or []) for system, paths in games.items()}
 
 
+def load_arcade_non_games(path: Path = ARCADE_LIST) -> set[str]:
+    try:
+        roms = ET.parse(path).getroot()
+    except (ET.ParseError, OSError):
+        return set()
+    return {rom.get('id', '').lower() for rom in roms if 'true' in (rom.get('bios'), rom.get('device'))}
+
+
+def is_doom_addon(path: Path) -> bool:
+    """A PWAD, which needs the IWAD of a game."""
+    if path.suffix.lower() != '.wad':
+        return False
+    try:
+        with path.open('rb') as f:
+            return f.read(4) == b'PWAD'
+    except OSError:
+        return False
+
+
+def game_rank(game: Path) -> tuple[bool, bool, bool, str]:
+    """Sorts the games most likely to run first."""
+    return (
+        game.suffix.lower() in PART_EXTENSIONS,
+        is_doom_addon(game),
+        ODD_DUMP.search(game.name) is not None,
+        game.name,
+    )
+
+
 class GameFinder:
-    def __init__(self, listed: dict[str, list[str]]) -> None:
+    def __init__(self, listed: dict[str, list[str]], non_games: set[str] | None = None) -> None:
         self.listed = listed
+        self.non_games = non_games or set()
         self.cache: dict[tuple[Path, frozenset[str]], Path | None] = {}
 
     def games(self, entry: Entry) -> list[Path]:
@@ -248,8 +287,7 @@ class GameFinder:
         game = self.cache[key]
         return [] if game is None else [game]
 
-    @staticmethod
-    def find(directory: Path, extensions: frozenset[str]) -> Path | None:
+    def find(self, directory: Path, extensions: frozenset[str]) -> Path | None:
         """The first game of the folder closest to the top. A game can be a folder, such as game.pc."""
         pending = [directory]
         while pending:
@@ -265,12 +303,13 @@ class GameFinder:
                     if child.name.startswith('.') or child.name.lower() in IGNORED_NAMES:
                         continue
                     if child.suffix.lower() in extensions:
-                        games.append(child)
+                        if child.suffix.lower() not in ('.zip', '.7z') or child.stem.lower() not in self.non_games:
+                            games.append(child)
                     elif child.is_dir() and not child.is_symlink():
                         subdirs.append(child)
 
                 if games:
-                    return min(games, key=lambda game: (game.suffix.lower() in PART_EXTENSIONS, game.name))
+                    return min(games, key=game_rank)
             pending = subdirs
         return None
 
@@ -556,6 +595,14 @@ def clean_up(proc: subprocess.Popen[bytes], run_id: str, result: Result) -> None
         time.sleep(0.5)
 
 
+def retroarch_gl_libraries() -> list[str]:
+    try:
+        binary = RETROARCH.read_bytes()
+    except OSError:
+        return []
+    return [name for name in ('libGL.so.1', 'libGLESv2.so.2') if f'\0{name}\0'.encode() in binary]
+
+
 def test_core(core: str, result: Result) -> None:
     """Loads a libretro core, in another process as it can crash."""
     path = LIBRETRO_DIR / f'{core}_libretro.so'
@@ -563,10 +610,19 @@ def test_core(core: str, result: Result) -> None:
         result.status, result.detail = START_FAILED, f'{path} is missing'
         return
 
-    code = 'import ctypes, os, sys; ctypes.CDLL(sys.argv[1], mode=os.RTLD_NOW).retro_api_version()'
+    # a core may use the OpenGL library of RetroArch without linking to it
+    code = (
+        'import ctypes, os, sys\n'
+        'for library in sys.argv[2:]: ctypes.CDLL(library, mode=ctypes.RTLD_GLOBAL)\n'
+        'ctypes.CDLL(sys.argv[1], mode=os.RTLD_NOW).retro_api_version()'
+    )
     try:
         proc = subprocess.run(
-            [sys.executable, '-c', code, str(path)], capture_output=True, text=True, timeout=60, check=False
+            [sys.executable, '-c', code, str(path), *retroarch_gl_libraries()],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
         )
     except subprocess.TimeoutExpired:
         result.status, result.detail = START_FAILED, 'the core takes too long to load'
@@ -805,7 +861,7 @@ def main() -> int:
     args = parse_arguments()
 
     entries = [entry for entry in load_entries() if wanted(entry, args)]
-    finder = GameFinder(load_listed_games())
+    finder = GameFinder(load_listed_games(), load_arcade_non_games())
     tests: list[tuple[Entry, Path | None]] = [
         (entry, game)
         for entry, games in select_tests(entries, finder, args.all_systems)

@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 30, 2026
-BATOCERA_TEST_VERSION = 2
+BATOCERA_TEST_VERSION = 3
 BATOCERA_TEST_SOURCE =
 BATOCERA_TEST_LICENSE = GPL
 BATOCERA_TEST_DEPENDENCIES = python-pyyaml python-requests
