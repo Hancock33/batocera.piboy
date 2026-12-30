@@ -41,6 +41,10 @@ YMIR_CONF_OPTS += -DYmir_ENABLE_YMDASM=OFF
 
 YMIR_CONF_OPTS += -DCMAKE_DISABLE_FIND_PACKAGE_Vulkan=ON
 
+# No C++ modules here. With clang the scan for them skips our compiler wrapper
+# and then rejects the precompiled header, as its PIE setting differs.
+YMIR_CONF_OPTS += -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
+
 ifeq ($(BR2_X86_CPU_HAS_AVX2),y)
 YMIR_CONF_OPTS += -DYmir_AVX2=ON
 endif
