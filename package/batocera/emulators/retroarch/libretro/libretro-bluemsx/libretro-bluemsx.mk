@@ -21,9 +21,13 @@ else
 LIBRETRO_BLUEMSX_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
+# The device callbacks take a typed pointer instead of void *. gcc allows this
+# with -std=gnu89, but it is an error with clang, even with -w.
+LIBRETRO_BLUEMSX_CC_FLAGS = -Wno-incompatible-pointer-types
+
 define LIBRETRO_BLUEMSX_BUILD_CMDS
 	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/Makefile.libretro
-	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D) -f Makefile.libretro platform="$(LIBRETRO_BLUEMSX_PLATFORM)" \
+	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC) $(LIBRETRO_BLUEMSX_CC_FLAGS)" -C $(@D) -f Makefile.libretro platform="$(LIBRETRO_BLUEMSX_PLATFORM)" \
 		GIT_VERSION="-$(shell echo $(LIBRETRO_BLUEMSX_VERSION) | cut -c 1-7)"
 endef
 
