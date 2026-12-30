@@ -5,26 +5,26 @@ Subject: [PATCH] libretro: add frame skipping
 
 Skip frames when the audio buffer of the frontend runs low.
 ---
- Makefile.common                               |    1 
- Source/Core/Core/Config/GraphicsSettings.c    |    1 
- Source/Core/Core/Config/GraphicsSettings.h    |    1 
- Source/Core/DolphinLibretro/Boot.c            |   11 ++
- Source/Core/DolphinLibretro/Common/Options.c  |   14 +++
- Source/Core/DolphinLibretro/Common/OptionsC.h |    1 
- Source/Core/DolphinLibretro/Settings.c        |    1 
- Source/Core/VideoCommon/BPStructs.c           |   22 ++++-
- Source/Core/VideoCommon/FrameSkip.c           |  112 +++++++++++++++++++++++++
- Source/Core/VideoCommon/FrameSkip.h           |   40 +++++++++
- Source/Core/VideoCommon/Present.c             |   15 +++
- Source/Core/VideoCommon/VertexLoaderManager.c |    5 +
- Source/Core/VideoCommon/VideoConfig.c         |    1 
- Source/Core/VideoCommon/VideoConfigC.h        |    1 
+ Makefile.common                               |   1 +
+ Source/Core/Core/Config/GraphicsSettings.c    |   1 +
+ Source/Core/Core/Config/GraphicsSettings.h    |   1 +
+ Source/Core/DolphinLibretro/Boot.c            |  11 +++++
+ Source/Core/DolphinLibretro/Common/Options.c  |  14 ++++++
+ Source/Core/DolphinLibretro/Common/OptionsC.h |   1 +
+ Source/Core/DolphinLibretro/Settings.c        |   1 +
+ Source/Core/VideoCommon/BPStructs.c           |  22 +++++++--
+ Source/Core/VideoCommon/FrameSkip.c           | 112 ++++++++++++++++++++++++++++++++++++++++++++++
+ Source/Core/VideoCommon/FrameSkip.h           |  40 +++++++++++++++++
+ Source/Core/VideoCommon/Present.c             |  15 ++++++-
+ Source/Core/VideoCommon/VertexLoaderManager.c |   5 +++
+ Source/Core/VideoCommon/VideoConfig.c         |   1 +
+ Source/Core/VideoCommon/VideoConfigC.h        |   1 +
  14 files changed, 221 insertions(+), 5 deletions(-)
  create mode 100644 Source/Core/VideoCommon/FrameSkip.c
  create mode 100644 Source/Core/VideoCommon/FrameSkip.h
 
 diff --git a/Makefile.common b/Makefile.common
-index ccdbf1c..925cc90 100644
+index 7059d44..7f5cde0 100644
 --- a/Makefile.common
 +++ b/Makefile.common
 @@ -420,6 +420,7 @@ DOLPHIN_SOURCES_C += \
@@ -60,7 +60,7 @@ index c971940..373f8e9 100644
  extern config_bool_t GFX_HACK_COPY_EFB_SCALED;
  extern config_bool_t GFX_HACK_EFB_EMULATE_FORMAT_CHANGES;
 diff --git a/Source/Core/DolphinLibretro/Boot.c b/Source/Core/DolphinLibretro/Boot.c
-index bc7dba9..0961dcf 100644
+index d40d349..84d0c4a 100644
 --- a/Source/Core/DolphinLibretro/Boot.c
 +++ b/Source/Core/DolphinLibretro/Boot.c
 @@ -48,6 +48,7 @@
@@ -142,7 +142,7 @@ index ab20c35..442b696 100644
  extern const char libretro_option_gfx_hacks_efb_scaled_copy[];
  extern const char libretro_option_gfx_hacks_efb_emulate_format_changes[];
 diff --git a/Source/Core/DolphinLibretro/Settings.c b/Source/Core/DolphinLibretro/Settings.c
-index 49454b0..bf6f974 100644
+index 0b07dea..548ccd8 100644
 --- a/Source/Core/DolphinLibretro/Settings.c
 +++ b/Source/Core/DolphinLibretro/Settings.c
 @@ -135,6 +135,7 @@ static const int_option_t s_int_options[] = {
@@ -154,7 +154,7 @@ index 49454b0..bf6f974 100644
  
  #define COUNT(array) (sizeof(array) / sizeof((array)[0]))
 diff --git a/Source/Core/VideoCommon/BPStructs.c b/Source/Core/VideoCommon/BPStructs.c
-index 3f56e77..c113fd3 100644
+index df384a6..9dcfed2 100644
 --- a/Source/Core/VideoCommon/BPStructs.c
 +++ b/Source/Core/VideoCommon/BPStructs.c
 @@ -20,6 +20,7 @@
@@ -165,7 +165,7 @@ index 3f56e77..c113fd3 100644
  #include "VideoCommon/FramebufferManager.h"
  #include "VideoCommon/GeometryShaderManager.h"
  #include "VideoCommon/Gfx.h"
-@@ -181,6 +182,7 @@ static void end_upscaled_frame(const struct efb_copy *copy, bool clear)
+@@ -182,6 +183,7 @@ static void end_upscaled_frame(const struct efb_copy *copy, bool clear)
  static void copy_to_xfb(struct efb_copy *copy, UPE_Copy trigger)
  {
     core_system_t *const system = core_system_instance();
@@ -173,7 +173,7 @@ index 3f56e77..c113fd3 100644
  
     /* The bounding box is of what was drawn until here: maybe there is a better place for it */
     bounding_box_set_active(core_system_pixel_shader_manager(system), false);
-@@ -199,8 +201,11 @@ static void copy_to_xfb(struct efb_copy *copy, UPE_Copy trigger)
+@@ -200,8 +202,11 @@ static void copy_to_xfb(struct efb_copy *copy, UPE_Copy trigger)
           (unsigned)copy->address, copy->rect.left, copy->rect.top, copy->rect.right,
           copy->rect.bottom, (unsigned)copy->stride, (unsigned)copy->height, (double)copy->y_scale);
  #endif
@@ -184,10 +184,10 @@ index 3f56e77..c113fd3 100644
 +      texture_cache_copy_efb(copy);
 +      end_upscaled_frame(copy, trigger.clear);
 +   }
+    vr_camera_end_picture(copy->address, copy->stride * copy->height);
  
     /* As close to the end of the frame as there is, which it nearly always is. But some games show
-     * an XFB larger than the EFB, more so with the 3xMSAA mode, which cuts the EFB to 640x264: they
-@@ -208,6 +213,13 @@ static void copy_to_xfb(struct efb_copy *copy, UPE_Copy trigger)
+@@ -210,6 +215,13 @@ static void copy_to_xfb(struct efb_copy *copy, UPE_Copy trigger)
      * https://dolphin-emu.org/blog/2017/11/19/hybridxfb/ */
     hookable_event_trigger(&video_events_get()->after_frame_event, NULL);
  
@@ -201,7 +201,7 @@ index 3f56e77..c113fd3 100644
     /* TODO: the VI's configuration might tell which copy is a frame's last. ImmediateXFB would then
      * work for these games too, and for copies not meant to be shown. */
     if (g_ActiveConfig.bImmediateXFB)
-@@ -223,6 +235,8 @@ static void trigger_efb_copy(void)
+@@ -225,6 +237,8 @@ static void trigger_efb_copy(void)
  {
     static const float gammas[4] = {1.0f, 1.7f, 2.2f, 2.2f};
     const UPE_Copy trigger = bpmem.triggerEFBCopy;
@@ -210,7 +210,7 @@ index 3f56e77..c113fd3 100644
     struct efb_copy copy;
  
     copy.address = bpmem.copyTexDest << 5;
-@@ -271,11 +285,11 @@ static void trigger_efb_copy(void)
+@@ -273,11 +287,11 @@ static void trigger_efb_copy(void)
        copy.filter = copy_filter_weights(bpmem.copyfilter);
        if (trigger.copy_to_xfb)
           copy_to_xfb(&copy, trigger);
@@ -389,7 +389,7 @@ index 0000000..f91a8ff
 +
 +#endif
 diff --git a/Source/Core/VideoCommon/Present.c b/Source/Core/VideoCommon/Present.c
-index d0c5e4d..32ddcd8 100644
+index ac1a743..814ba77 100644
 --- a/Source/Core/VideoCommon/Present.c
 +++ b/Source/Core/VideoCommon/Present.c
 @@ -17,6 +17,7 @@
@@ -400,15 +400,15 @@ index d0c5e4d..32ddcd8 100644
  #include "VideoCommon/FramebufferManager.h"
  #include "VideoCommon/GBAScreens.h"
  #include "VideoCommon/Gfx.h"
-@@ -450,6 +451,7 @@ bool presenter_init(void)
-       s_present.backbuffer_format = info.format;
+@@ -458,6 +459,7 @@ bool presenter_init(void)
+       s_present.backbuffer_format = gfx_get_surface_info().format;
     }
     update_target_rect();
 +   frame_skip_init();
     return gfx_is_headless() || post_processing_init(s_present.backbuffer_format);
  }
  
-@@ -734,8 +736,17 @@ static void present(void)
+@@ -754,8 +756,17 @@ static void present(void)
  
  void presenter_vi_swap(u32 xfb_addr, u32 fb_width, u32 fb_stride, u32 fb_height, u64 ticks)
  {
@@ -427,7 +427,7 @@ index d0c5e4d..32ddcd8 100644
     info.present_count = s_present.present_count++;
     info.emulated_timestamp = ticks;
     info.frame_buffer_width = fb_width;
-@@ -831,6 +842,8 @@ void presenter_do_state(struct pointer_wrap *p)
+@@ -852,6 +863,8 @@ void presenter_do_state(struct pointer_wrap *p)
     if (!pointer_wrap_is_read(p) || s_present.last_xfb_stride == 0)
        return;
  
@@ -460,7 +460,7 @@ index 3c1076d..2b3983e 100644
     {
        check_cp_configuration(vtx_attr_group);
 diff --git a/Source/Core/VideoCommon/VideoConfig.c b/Source/Core/VideoCommon/VideoConfig.c
-index 82c04ca..fd5b7e0 100644
+index 453cdd3..d9b816d 100644
 --- a/Source/Core/VideoCommon/VideoConfig.c
 +++ b/Source/Core/VideoCommon/VideoConfig.c
 @@ -182,6 +182,7 @@ void video_config_refresh(video_config_t *config)
