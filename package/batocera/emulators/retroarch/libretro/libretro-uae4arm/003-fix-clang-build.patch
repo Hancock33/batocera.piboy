@@ -8,11 +8,14 @@ gcc accepts this code with -fpermissive, but clang does not:
 - the CDTV SRAM settings are in the wrong struct field, so gcc dropped
   them and the SRAM size option had no effect
 - narrowing conversions in the trap tables
+- two functions are static, but the headers declare them extern
 ---
- src/blkdev_cdimage.cpp |    2 +-
- src/expansion.cpp      |    3 +--
- src/filesys.cpp        |    4 ++--
- 3 files changed, 4 insertions(+), 5 deletions(-)
+ src/blkdev_cdimage.cpp     |    2 +-
+ src/expansion.cpp          |    3 +--
+ src/filesys.cpp            |    4 ++--
+ src/newcpu_common.cpp      |    2 +-
+ src/od-pandora/pandora.cpp |    2 +-
+ 5 files changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/src/blkdev_cdimage.cpp b/src/blkdev_cdimage.cpp
 index 174dfa2..aba7751 100644
@@ -63,3 +66,29 @@ index 5549314..30065a6 100644
  	};
  	trap_multi(ctx, md, sizeof md / sizeof(struct trapmd));
  
+diff --git a/src/newcpu_common.cpp b/src/newcpu_common.cpp
+index b1af74d..a2dee3f 100644
+--- a/src/newcpu_common.cpp
++++ b/src/newcpu_common.cpp
+@@ -4,7 +4,7 @@
+ #include "memory.h"
+ #include "newcpu.h"
+ 
+-static int movec_illg (int regno)
++int movec_illg (int regno)
+ {
+   int regno2 = regno & 0x7ff;
+ 
+diff --git a/src/od-pandora/pandora.cpp b/src/od-pandora/pandora.cpp
+index 92c6bd0..f442048 100644
+--- a/src/od-pandora/pandora.cpp
++++ b/src/od-pandora/pandora.cpp
+@@ -270,7 +270,7 @@ void target_quit (void)
+ }
+ 
+ 
+-static void fix_apmodes(struct uae_prefs *p)
++void fix_apmodes(struct uae_prefs *p)
+ {
+   if(p->ntscmode)
+   {
