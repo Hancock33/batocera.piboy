@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 30, 2026
-GOLDENAXE_VERSION = v0.9.1-linux
+GOLDENAXE_VERSION = v0.9.2-linux
 GOLDENAXE_SITE = $(call github,Hancock33,Golden-Axe_Recomp_HD,$(GOLDENAXE_VERSION))
 # The README says that no licence has been chosen for the code yet
 GOLDENAXE_LICENSE = Unspecified
