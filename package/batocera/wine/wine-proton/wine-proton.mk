@@ -8,6 +8,8 @@ WINE_PROTON_VERSION = cachyos-11.0-20261221-proton-dev
 WINE_PROTON_SITE = $(call github,CachyOS,wine-cachyos,$(WINE_PROTON_VERSION))
 WINE_PROTON_LICENSE = LGPL-2.1+
 WINE_PROTON_LICENSE_FILES = COPYING.LIB LICENSE
+# clang does not support -mabi=ms, which wine needs without mingw
+WINE_PROTON_USE_GCC = YES
 
 WINE_PROTON_SELINUX_MODULES = wine
 # the wine-mono version this Proton asks for, it also runs fine on the newer system one
