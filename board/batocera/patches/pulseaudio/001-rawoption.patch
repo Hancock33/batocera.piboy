@@ -5,21 +5,20 @@ Subject: [PATCH] pactl: add a raw sink information command
 
 Print sink details in a simple format that scripts can parse.
 ---
- src/utils/pactl.c |   36 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 35 insertions(+), 1 deletion(-)
+ src/utils/pactl.c |   32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
 diff --git a/src/utils/pactl.c b/src/utils/pactl.c
 index 9af1fc5..9db1d6a 100644
 --- a/src/utils/pactl.c
 +++ b/src/utils/pactl.c
-@@ -727,6 +727,38 @@ static void get_sink_info_callback(pa_context *c, const pa_sink_info *i, int is_
+@@ -727,6 +727,34 @@ static void get_sink_info_callback(pa_context *c, const pa_sink_info *i, int is_
      pa_xfree(pl);
  }
  
 +static void get_sink_raw_info_callback(pa_context *c, const pa_sink_info *i, int is_last, void *userdata) {
 +
 +    char cv[PA_CVOLUME_SNPRINT_VERBOSE_MAX];
-+    char *pl;
 +
 +    if (is_last < 0) {
 +        pa_log(_("Failed to get sink information: %s"), pa_strerror(pa_context_errno(c)));
@@ -43,15 +42,12 @@ index 9af1fc5..9db1d6a 100644
 +	   (unsigned)(((uint64_t) i->volume.values[channel] * 100 + (uint64_t)PA_VOLUME_NORM / 2) / (uint64_t)PA_VOLUME_NORM),
 +	   pa_strnull(i->description)
 +	   );
-+
-+    pa_xfree(pl);
-+
 +}
 +
  static void get_source_info_callback(pa_context *c, const pa_source_info *i, int is_last, void *userdata) {
  
      static const char *state_table[] = {
-@@ -1279,6 +1311,8 @@ static void context_state_callback(pa_context *c, void *userdata) {
+@@ -1279,6 +1307,8 @@ static void context_state_callback(pa_context *c, void *userdata) {
                              o = pa_context_get_module_info_list(c, get_module_info_callback, NULL);
                          else if (pa_streq(list_type, "sinks"))
                              o = pa_context_get_sink_info_list(c, get_sink_info_callback, NULL);
@@ -60,7 +56,7 @@ index 9af1fc5..9db1d6a 100644
                          else if (pa_streq(list_type, "sources"))
                              o = pa_context_get_source_info_list(c, get_source_info_callback, NULL);
                          else if (pa_streq(list_type, "sink-inputs"))
-@@ -2783,7 +2815,7 @@ int main(int argc, char *argv[]) {
+@@ -2783,7 +2813,7 @@ int main(int argc, char *argv[]) {
  
              for (int i = optind+1; i < argc; i++) {
                  if (pa_streq(argv[i], "modules") || pa_streq(argv[i], "clients") ||
