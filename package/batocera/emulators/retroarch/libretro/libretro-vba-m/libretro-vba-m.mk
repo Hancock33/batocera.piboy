@@ -3,8 +3,8 @@
 # libretro-vba-m
 #
 ################################################################################
-# Version: Commits on Dec 29, 2026
-LIBRETRO_VBA_M_VERSION = 7e491028d0f2ec4c9eeea791dc7d70fd1e258350
+# Version: Commits on Dec 30, 2026
+LIBRETRO_VBA_M_VERSION = 0e5247ab5b9cc7b6a2c0274f18ce4b93b4850db3
 LIBRETRO_VBA_M_SITE = https://github.com/visualboyadvance-m/visualboyadvance-m
 LIBRETRO_VBA_M_SITE_METHOD = git
 # No GIT_SUBMODULES: git is only used to avoid a 222MB archive on every version bump

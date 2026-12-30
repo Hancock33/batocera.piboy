@@ -3,8 +3,8 @@
 # fallout2-ce
 #
 ################################################################################
-# Version: Commits on Dec 29, 2026
-FALLOUT2_CE_VERSION = e18e262d406caf5aa31d3e55cd471475418a0488
+# Version: Commits on Dec 30, 2026
+FALLOUT2_CE_VERSION = b34d6d064a5dba9984f07b0147c928462f49f406
 FALLOUT2_CE_SITE = $(call github,fallout2-ce,fallout2-ce,$(FALLOUT2_CE_VERSION))
 FALLOUT2_CE_LICENSE = Sustainable Use License
 FALLOUT2_CE_LICENSE_FILES = LICENSE.md

@@ -3,8 +3,8 @@
 # etlegacy
 #
 ################################################################################
-# Version: Commits on Dec 29, 2026
-ETLEGACY_VERSION = 28403bc26ad3a29d9ae7914afb6fe0891e7e4c04
+# Version: Commits on Dec 30, 2026
+ETLEGACY_VERSION = d46c309b89c7f6587e2c784105f5aca2b44caa5c
 ETLEGACY_SITE = https://github.com/etlegacy/etlegacy.git
 ETLEGACY_SITE_METHOD = git
 ETLEGACY_GIT_SUBMODULES = YES
