@@ -3,7 +3,7 @@
 # sky1-firmware
 #
 ################################################################################
-
+# Version: Commits on Feb 10, 2026
 SKY1_FIRMWARE_VERSION = dd81690747ddb092bcc2a221daa0f8f679ee4bc4
 SKY1_FIRMWARE_SITE = $(call github,Sky1-Linux,sky1-firmware,$(SKY1_FIRMWARE_VERSION))
 SKY1_FIRMWARE_LICENSE = Proprietary

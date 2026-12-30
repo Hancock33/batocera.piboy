@@ -8,6 +8,7 @@ WINE_PROTON_VERSION = cachyos-11.0-20261221-proton-dev
 WINE_PROTON_SITE = $(call github,CachyOS,wine-cachyos,$(WINE_PROTON_VERSION))
 WINE_PROTON_LICENSE = LGPL-2.1+
 WINE_PROTON_LICENSE_FILES = COPYING.LIB LICENSE
+WINE_PROTON_DEPENDENCIES = host-bison host-flex host-wine-proton
 # clang does not support -mabi=ms, which wine needs without mingw
 WINE_PROTON_USE_GCC = YES
 
@@ -15,7 +16,6 @@ WINE_PROTON_SELINUX_MODULES = wine
 # the wine-mono version this Proton asks for, it also runs fine on the newer system one
 # check dlls/appwiz.cpl/addons.c
 WINE_PROTON_MONO_VERSION = 10.4.1
-WINE_PROTON_DEPENDENCIES = host-bison host-flex host-wine-proton
 HOST_WINE_PROTON_DEPENDENCIES = host-bison host-flex
 
 define WINE_PROTON_AUTOGEN

@@ -8,10 +8,10 @@ WINE_CUSTOM_VERSION = 12.0rc3
 WINE_CUSTOM_SITE = $(call github,Hancock33,wine-tkg-batocera,$(WINE_CUSTOM_VERSION))
 WINE_CUSTOM_LICENSE = LGPL-2.1+
 WINE_CUSTOM_LICENSE_FILES = COPYING.LIB LICENSE
-# clang does not support -mabi=ms, which wine needs without mingw
-WINE_CUSTOM_USE_GCC = YES
 WINE_CUSTOM_DEPENDENCIES = host-bison host-flex host-wine-custom
 WINE_CUSTOM_EMULATOR_INFO = wine-custom.wine.core.yml wine-custom.mugen.core.yml
+# clang does not support -mabi=ms, which wine needs without mingw
+WINE_CUSTOM_USE_GCC = YES
 
 WINE_CUSTOM_SELINUX_MODULES = wine
 HOST_WINE_CUSTOM_DEPENDENCIES = host-bison host-flex

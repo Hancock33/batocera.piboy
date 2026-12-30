@@ -9,6 +9,8 @@ UBOOT_RK3588_SOURCE = u-boot-$(UBOOT_RK3588_VERSION).tar.bz2
 UBOOT_RK3588_SITE = https://u-boot.osuosl.org
 UBOOT_RK3588_LICENSE = GPL-2.0+
 UBOOT_RK3588_LICENSE_FILES = Licenses/README
+UBOOT_RK3588_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls host-openssl
+UBOOT_RK3588_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 UBOOT_RK3588_USE_GCC = YES
 
 UBOOT_RK3588_DL_SUBDIR = uboot
@@ -22,10 +24,6 @@ UBOOT_RK3588_EXTRA_DOWNLOADS = https://github.com/ARM-software/arm-trusted-firmw
 UBOOT_RK3588_DDR118 = rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin
 UBOOT_RK3588_EXTRA_DOWNLOADS += \
 	https://github.com/rockchip-linux/rkbin/raw/b9183559cabebed120ad431a614b291fee04c498/bin/rk35/$(UBOOT_RK3588_DDR118)
-
-# Modern U-Boot dependencies
-UBOOT_RK3588_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls host-openssl
-UBOOT_RK3588_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
 define UBOOT_RK3588_EXTRACT_TFA
 	$(INSTALL) -d $(@D)/tf-a
