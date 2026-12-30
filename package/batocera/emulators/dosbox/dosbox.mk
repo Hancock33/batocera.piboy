@@ -13,9 +13,6 @@ DOSBOX_EMULATOR_INFO = dosbox.emulator.yml
 
 DOSBOX_AUTORECONF = YES
 
-# clang rejects the register keyword in C++17
-DOSBOX_CONF_ENV += CXXFLAGS="$(TARGET_CXXFLAGS) -Wno-register"
-
 DOSBOX_CONF_OPTS += --enable-core-inline
 DOSBOX_CONF_OPTS += --enable-dynrec
 DOSBOX_CONF_OPTS += --enable-unaligned_memory
