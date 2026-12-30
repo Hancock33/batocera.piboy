@@ -96,10 +96,3 @@ systems:
     file_extensions:
       add:
         - squashfs
-  - name: satellaview
-    file_extensions:
-      add:
-        - 7z
-        - bs
-        - squashfs
-        - zip
