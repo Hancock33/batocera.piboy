@@ -3,8 +3,8 @@
 # applewin
 #
 ################################################################################
-# Version: Commits on Dec 28, 2026
-APPLEWIN_VERSION = 70cad20b2f603785f7871cf5dc14559a68097f36
+# Version: Commits on Dec 30, 2026
+APPLEWIN_VERSION = 42713738186d9f87bba8297bdfa9a664358e1601
 APPLEWIN_SITE = https://github.com/audetto/AppleWin.git
 APPLEWIN_SITE_METHOD = git
 APPLEWIN_GIT_SUBMODULES = YES

@@ -3,8 +3,8 @@
 # devilutionx
 #
 ################################################################################
-# Version: Commits on Dec 30, 2026
-DEVILUTIONX_VERSION = 2f3b12ee3c4108ca8c3a6f41730f1ebcf25b1071
+# Version: Commits on Oct 21, 2026
+DEVILUTIONX_VERSION = c73fe7ef2a05da3dbe180fe46a30c46073fa9f62
 DEVILUTIONX_SITE = $(call github,diasurgical,devilutionX,$(DEVILUTIONX_VERSION))
 DEVILUTIONX_LICENSE = Sustainable Use License
 DEVILUTIONX_LICENSE_FILES = LICENSE.md

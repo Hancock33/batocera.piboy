@@ -3,8 +3,8 @@
 # yquake2-rogue
 #
 ################################################################################
-# Version: Commits on Dec 28, 2026
-YQUAKE2_ROGUE_VERSION = 26c831c56e9954169e3b98e98cce33f34159430f
+# Version: Commits on Dec 30, 2026
+YQUAKE2_ROGUE_VERSION = aaa71cc872c40aee3f1f7f397637f7c54a0cf1c9
 YQUAKE2_ROGUE_SITE = $(call github,yquake2,rogue,$(YQUAKE2_ROGUE_VERSION))
 YQUAKE2_ROGUE_LICENSE = GPL-2.0
 YQUAKE2_ROGUE_LICENSE_FILES = LICENSE
