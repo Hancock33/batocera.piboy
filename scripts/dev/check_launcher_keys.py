@@ -38,8 +38,10 @@ from __future__ import annotations
 
 import argparse
 import ast
+import os
 import re
 import shutil
+import string
 import subprocess
 import sys
 import tarfile
@@ -76,6 +78,8 @@ CORE_OPTIONS = re.compile(r'core_?(options|settings)', re.I)
 BINARY_ONLY = {'bigpemu', 'demul'}
 # Emulators built from more packages than the one beside their yml
 MORE_PACKAGES = {'mupen64plus': 'mupen64plus-*.mk'}
+ALNUM = frozenset(string.ascii_letters + string.digits)
+QUOTES = ('"', "'")
 SOURCE_SUFFIXES = frozenset(
     '.c .cc .cpp .cxx .h .hh .hpp .hxx .inc .inl .m .mm .java .kt .rs .go .cs .py .js .ts .lua .sh .nim .d .zig '
     '.pas .qml .ui .xml .json .ini .cfg .toml .yml .yaml .info .def .in .txt'.split()
@@ -241,9 +245,15 @@ def package_names() -> frozenset[str]:
 @cache
 def source_text(directory: Path) -> str:
     parts: list[str] = []
-    for path in directory.rglob('*'):
-        if path.suffix.lower() in SOURCE_SUFFIXES and '.git' not in path.parts and path.is_file():
-            parts.append(path.read_text(encoding='utf-8', errors='ignore'))
+    for folder, folders, names in os.walk(directory):
+        folders[:] = [name for name in folders if name != '.git']
+        for name in names:
+            if os.path.splitext(name)[1].lower() not in SOURCE_SUFFIXES:
+                continue
+            path = os.path.join(folder, name)
+            if os.path.isfile(path):
+                with open(path, encoding='utf-8', errors='ignore') as source:
+                    parts.append(source.read())
     return '\n'.join(parts)
 
 
@@ -258,8 +268,30 @@ def patch_text(makefile: Path) -> str:
     )
 
 
-def has_word(word: str, text: str) -> bool:
-    return word in text and re.search(rf'(?<![A-Za-z0-9]){re.escape(word)}(?![A-Za-z0-9])', text) is not None
+def has_word(word: str, text: str, *, start_only: bool = False) -> bool:
+    """Return whether a word occurs without a letter or digit on either side.
+
+    A pattern starting with a lookbehind makes re try every position of the text,
+    str.find jumps between the matches.
+    """
+    index = text.find(word)
+    while index != -1:
+        end = index + len(word)
+        if (start_only or text[index - 1 : index] not in ALNUM) and text[end : end + 1] not in ALNUM:
+            return True
+        index = text.find(word, index + 1)
+    return False
+
+
+@cache
+def quoted(text: str) -> frozenset[str]:
+    """Return what stands between two quotes, indexed once as each search reads the whole tree."""
+    return frozenset(part for part in re.split('["\']', text) if len(part) <= 80)
+
+
+def is_quoted(word: str, texts: list[str], separators: tuple[str, ...] = ('',)) -> bool:
+    """Return whether a text holds the word as a whole string."""
+    return any(separator + word in quoted(text) for text in texts for separator in separators)
 
 
 def lookup(key: str, texts: list[str]) -> str:
@@ -270,7 +302,7 @@ def lookup(key: str, texts: list[str]) -> str:
         return 'found'
     # numbered keys such as ISOPath0 are often written as "ISOPath{}"
     if (stem := key.rstrip('0123456789')) != key and len(stem) >= 4:
-        if any(re.search(rf'["\']{re.escape(stem)}(?![A-Za-z0-9])', text) for text in texts):
+        if any(has_word(quote + stem, text, start_only=True) for text in texts for quote in QUOTES):
             return 'composed'
     # the key may be joined from a prefix and a name, or a name and a player number
     parts = re.split(r'([_\-.])', key)
@@ -279,10 +311,10 @@ def lookup(key: str, texts: list[str]) -> str:
         tails.append(re.split(r'\d+', key)[-1].lstrip('_-.'))
     # a short end only counts with its separator, as in PREFIX "_rom"
     end = ''.join(parts[-2:])
-    if len(parts) > 2 and any(re.search(rf'["\']{re.escape(end)}["\']', text) for text in texts):
+    if len(parts) > 2 and is_quoted(end, texts):
         return 'composed'
     for tail in tails:
-        if len(tail) >= 4 and any(re.search(rf'["\'][_\-.]?{re.escape(tail)}["\']', text) for text in texts):
+        if len(tail) >= 4 and is_quoted(tail, texts, ('', '_', '-', '.')):
             return 'composed'
     return 'missing'
 
