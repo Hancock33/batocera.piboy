@@ -3,16 +3,18 @@ From: Cyberdyne Systems <model101@skynet.com>
 Date: Mon, 17 Apr 2023 23:10:09 +0100
 Subject: [PATCH] settings: use the Batocera folders
 
-Change the default BIOS, save, cache and other data folders.
+Change the default BIOS, save, cache and other data folders. The folders the
+launcher writes to settings.ini (cache, cheats, memory cards, save states and
+screenshots) are still read from there.
 ---
- src/core/settings.cpp |   49 ++++++++++++++++++++++++-------------------------
- 1 file changed, 24 insertions(+), 25 deletions(-)
+ src/core/settings.cpp |   26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
 diff --git a/src/core/settings.cpp b/src/core/settings.cpp
-index c31ab04..503b0f1 100644
+index f656258..e5c591d 100644
 --- a/src/core/settings.cpp
 +++ b/src/core/settings.cpp
-@@ -3009,22 +3009,22 @@ std::string EmuFolders::LoadPathFromSettings(const SettingsInterface& si, const
+@@ -3009,22 +3009,24 @@ std::string EmuFolders::LoadPathFromSettings(const SettingsInterface& si, const
  
  void EmuFolders::LoadConfig(const SettingsInterface& si)
  {
@@ -25,21 +27,23 @@ index c31ab04..503b0f1 100644
 -  InputProfiles = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "InputProfiles", "inputprofiles");
 -  MemoryCards = LoadPathFromSettings(si, DataRoot, Settings::MEMORY_CARDS_SECTION_NAME, "Directory", "memcards");
 +  Bios = "/userdata/bios";
-+  Cache = "/userdata/system/cache/psx";
-+  Cheats = "/userdata/cheats/psx";
++  Cache = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Cache", "/userdata/system/cache/duckstation");
++  Cheats = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Cheats", "/userdata/cheats/duckstation");
 +  Covers = "/userdata/system/configs/duckstation/covers";
 +  GameIcons = "/userdata/system/configs/duckstation/gameicons";
 +  GameSettings = "/userdata/system/configs/duckstation/gamesettings";
 +  InputProfiles = "/userdata/system/configs/duckstation/inputprofiles";
-+  MemoryCards = "/userdata/saves/psx";
++  MemoryCards =
++    LoadPathFromSettings(si, DataRoot, Settings::MEMORY_CARDS_SECTION_NAME, "Directory",
++                         "/userdata/saves/duckstation/memcards");
    Overlays =
      LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Overlays", "resources" FS_OSPATH_SEPARATOR_STR "overlays");
    Patches = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Patches", "patches");
 -  SaveStates = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "SaveStates", "savestates");
 -  Screenshots = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Screenshots", "screenshots");
 -  Shaders = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Shaders", "shaders");
-+  SaveStates = "/userdata/saves/psx";
-+  Screenshots = "/userdata/screenshots";
++  SaveStates = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "SaveStates", "/userdata/saves/duckstation");
++  Screenshots = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Screenshots", "/userdata/screenshots");
 +  Shaders = "/usr/bin/duckstation/resources/shaders";
    Subchannels = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Subchannels", "subchannels");
 -  Textures = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Textures", "textures");
@@ -47,38 +51,3 @@ index c31ab04..503b0f1 100644
    UserResources = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "UserResources", "resources");
    Videos = LoadPathFromSettings(si, DataRoot, CONFIG_SECTION_NAME, "Videos", "videos");
  
-@@ -3051,22 +3051,21 @@ void EmuFolders::LoadConfig(const SettingsInterface& si)
- void EmuFolders::Save(SettingsInterface& si)
- {
-   // convert back to relative
--  si.SetStringValue(Settings::BIOS_SECTION_NAME, "SearchDirectory", Path::MakeRelative(Bios, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "Cache", Path::MakeRelative(Cache, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "Cheats", Path::MakeRelative(Cheats, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "Covers", Path::MakeRelative(Covers, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "GameIcons", Path::MakeRelative(GameIcons, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "GameSettings", Path::MakeRelative(GameSettings, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "InputProfiles", Path::MakeRelative(InputProfiles, DataRoot).c_str());
--  si.SetStringValue(Settings::MEMORY_CARDS_SECTION_NAME, "Directory",
--                    Path::MakeRelative(MemoryCards, DataRoot).c_str());
-+  si.SetStringValue("BIOS", "SearchDirectory", Bios.c_str());
-+  si.SetStringValue("Folders", "Cache", Cache.c_str());
-+  si.SetStringValue("Folders", "Cheats", Cheats.c_str());
-+  si.SetStringValue("Folders", "Covers", Covers.c_str());
-+  si.SetStringValue("Folders", "GameIcons", GameIcons.c_str());
-+  si.SetStringValue("Folders", "GameSettings", GameSettings.c_str());
-+  si.SetStringValue("Folders", "InputProfiles", InputProfiles.c_str());
-+  si.SetStringValue("MemoryCards", "Directory", MemoryCards.c_str());
-   si.SetStringValue(CONFIG_SECTION_NAME, "Overlays", Path::MakeRelative(Overlays, DataRoot).c_str());
-   si.SetStringValue(CONFIG_SECTION_NAME, "Patches", Path::MakeRelative(Patches, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "SaveStates", Path::MakeRelative(SaveStates, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "Screenshots", Path::MakeRelative(Screenshots, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "Shaders", Path::MakeRelative(Shaders, DataRoot).c_str());
-+  si.SetStringValue("Folders", "SaveStates", SaveStates.c_str());
-+  si.SetStringValue("Folders", "Screenshots", Screenshots.c_str());
-+  si.SetStringValue("Folders", "Shaders", Shaders.c_str());
-   si.SetStringValue(CONFIG_SECTION_NAME, "Subchannels", Path::MakeRelative(Subchannels, DataRoot).c_str());
--  si.SetStringValue(CONFIG_SECTION_NAME, "Textures", Path::MakeRelative(Textures, DataRoot).c_str());
-+  si.SetStringValue("Folders", "Textures", Textures.c_str());
-   si.SetStringValue(CONFIG_SECTION_NAME, "UserResources", Path::MakeRelative(UserResources, DataRoot).c_str());
-   si.SetStringValue(CONFIG_SECTION_NAME, "Videos", Path::MakeRelative(Videos, DataRoot).c_str());
- }
