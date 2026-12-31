@@ -41,8 +41,15 @@ class Supermodel(RACore):
         return 256
 
     def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
-        # The core makes RetroArch switch to glcore, which draws black with a glslp shader
-        if default_gfx_backend == 'gl':
+        renderer = self.config.get_str('supermodel_renderer', 'auto')
+        # ARB2 needs a compatibility context, which glcore cannot give
+        if renderer == 'arb2':
+            return 'gl'
+        if renderer == 'vulkan':
+            return 'vulkan'
+        # The OpenGL renderer makes RetroArch switch to glcore, which draws black with a glslp shader.
+        # Auto on gl would take ARB2 on x86_64, so it moves to glcore too.
+        if renderer == 'opengl' or default_gfx_backend == 'gl':
             return 'glcore'
 
         return super().force_gfx_backend(default_gfx_backend)
@@ -52,6 +59,7 @@ class Supermodel(RACore):
         core_options.set_from_config('supermodel_initial_nvram_setup', default='enabled')
 
         # Display
+        core_options.set_from_config('supermodel_renderer', default='auto')
         core_options.set_from_config('supermodel_resolution', default='native')
         core_options.set_from_config('supermodel_upscale_mode', default='2')
         core_options.set_from_config('supermodel_crt_colors', default='0')

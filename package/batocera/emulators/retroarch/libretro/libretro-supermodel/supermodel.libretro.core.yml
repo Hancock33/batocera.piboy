@@ -11,6 +11,15 @@ custom_features:
       Enabled (Default): enabled
       Disabled: disabled
   # Display
+  supermodel_renderer:
+    group: DISPLAY
+    prompt: RENDERER
+    description: Auto follows the Graphics API setting. ARB2 is x86_64 only.
+    choices:
+      Auto (Default): auto
+      OpenGL: opengl
+      OpenGL (ARB2): arb2
+      Vulkan: vulkan
   supermodel_resolution:
     group: DISPLAY
     prompt: INTERNAL RESOLUTION

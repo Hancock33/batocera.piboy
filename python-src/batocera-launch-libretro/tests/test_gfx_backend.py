@@ -46,6 +46,13 @@ def test_armsx2_forces_vulkan(mocker: MockerFixture, backend: str) -> None:
         ({}, 'gl', 'glcore'),
         ({}, 'glcore', None),
         ({}, 'vulkan', None),
+        ({'supermodel_renderer': 'auto'}, 'gl', 'glcore'),
+        ({'supermodel_renderer': 'opengl'}, 'gl', 'glcore'),
+        ({'supermodel_renderer': 'opengl'}, 'vulkan', 'glcore'),
+        ({'supermodel_renderer': 'arb2'}, 'glcore', 'gl'),
+        ({'supermodel_renderer': 'arb2'}, 'vulkan', 'gl'),
+        ({'supermodel_renderer': 'vulkan'}, 'gl', 'vulkan'),
+        ({'supermodel_renderer': 'vulkan'}, 'glcore', 'vulkan'),
     ],
 )
 def test_supermodel_forced_backend(
