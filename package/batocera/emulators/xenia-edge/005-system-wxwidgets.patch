@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 31 Dec 2026 12:00:00 +0000
+Subject: [PATCH] Add an option to use the system wxWidgets
+
+With -DXENIA_SYSTEM_WXWIDGETS=ON, find an installed wxWidgets through
+wx-config instead of building the bundled submodule. adv is not listed
+since wxWidgets 3.3 merged it into core. The system library has to be
+built with AUI and wxWebRequest.
+---
+ third_party/CMakeLists.txt |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
+--- a/third_party/CMakeLists.txt
++++ b/third_party/CMakeLists.txt
+@@ -1268,7 +1268,15 @@ ffmpeg_common(libswresample)
+ # ==============================================================================
+ # wxWidgets
+ # ==============================================================================
+-if(NOT CMAKE_SYSTEM_NAME STREQUAL "Android")
++if(XENIA_SYSTEM_WXWIDGETS)
++    find_package(wxWidgets REQUIRED COMPONENTS aui core net base)
++    add_library(xe-wxWidgets INTERFACE)
++    target_link_libraries(xe-wxWidgets INTERFACE ${wxWidgets_LIBRARIES})
++    target_include_directories(xe-wxWidgets SYSTEM INTERFACE
++        ${wxWidgets_INCLUDE_DIRS})
++    target_compile_definitions(xe-wxWidgets INTERFACE ${wxWidgets_DEFINITIONS})
++    target_compile_options(xe-wxWidgets INTERFACE ${wxWidgets_CXX_FLAGS})
++elseif(NOT CMAKE_SYSTEM_NAME STREQUAL "Android")
+     # Build from vendored source — matches what we ship on Windows/macOS, and
+     # on Linux gives us a known-good 3.3 (system 3.2 has GTK3/Wayland issues).
+     # Strip the directory-level /W0 (or -w) so wxWidgets's own /W3 doesn't

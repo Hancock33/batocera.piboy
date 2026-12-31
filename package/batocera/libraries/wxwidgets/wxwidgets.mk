@@ -10,7 +10,7 @@ WXWIDGETS_SITE_METHOD = git
 WXWIDGETS_GIT_SUBMODULES = YES
 WXWIDGETS_LICENSE = wxWindows
 WXWIDGETS_LICENSE_FILES = docs/licence.txt docs/lgpl.txt
-WXWIDGETS_DEPENDENCIES = cairo expat gdk-pixbuf jpeg libgl libglib2 libglu libgtk3
+WXWIDGETS_DEPENDENCIES = cairo expat gdk-pixbuf jpeg libgl libcurl libglib2 libglu libgtk3
 WXWIDGETS_DEPENDENCIES += libpng pango zlib
 WXWIDGETS_DEPENDENCIES += host-libgtk3
 
@@ -19,7 +19,7 @@ WXWIDGETS_INSTALL_STAGING = YES
 
 WXWIDGETS_CONF_OPTS += -DwxBUILD_PRECOMP=OFF
 
-# Cemu is the only user. Anything it does not need is off, so that the result
+# Used by cemu and xenia-edge. Anything they do not need is off, so that the result
 # does not depend on which libraries happen to be in staging.
 WXWIDGETS_CONF_OPTS += -DwxUSE_APPINDICATOR=OFF
 WXWIDGETS_CONF_OPTS += -DwxUSE_EXPAT=sys
@@ -38,7 +38,8 @@ WXWIDGETS_CONF_OPTS += -DwxUSE_REGEX=builtin
 WXWIDGETS_CONF_OPTS += -DwxUSE_SECRETSTORE=OFF
 WXWIDGETS_CONF_OPTS += -DwxUSE_SPELLCHECK=OFF
 WXWIDGETS_CONF_OPTS += -DwxUSE_UIACTIONSIMULATOR=OFF
-WXWIDGETS_CONF_OPTS += -DwxUSE_WEBREQUEST=OFF
+WXWIDGETS_CONF_OPTS += -DwxUSE_WEBREQUEST=ON
+WXWIDGETS_CONF_OPTS += -DwxUSE_WEBREQUEST_CURL=ON
 WXWIDGETS_CONF_OPTS += -DwxUSE_WEBVIEW=OFF
 WXWIDGETS_CONF_OPTS += -DwxUSE_XTEST=OFF
 WXWIDGETS_CONF_OPTS += -DwxUSE_ZLIB=sys

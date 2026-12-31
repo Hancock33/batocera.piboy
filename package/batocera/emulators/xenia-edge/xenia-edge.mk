@@ -20,7 +20,7 @@ XENIA_EDGE_LICENSE = BSD-3-Clause
 XENIA_EDGE_LICENSE_FILES = LICENSE
 XENIA_EDGE_DEPENDENCIES += at-spi2-core cairo expat fontconfig gdk-pixbuf libcurl libgl
 XENIA_EDGE_DEPENDENCIES += libglib2 libgtk3 libpng libxcb libxkbcommon lz4 pango
-XENIA_EDGE_DEPENDENCIES += sdl2-gamecontrollerdb sdl3 x360db xenia-edge-patches
+XENIA_EDGE_DEPENDENCIES += sdl2-gamecontrollerdb sdl3 wxwidgets x360db xenia-edge-patches
 XENIA_EDGE_DEPENDENCIES += xenia-edge-xstorage xlib_libSM xlib_libX11 zlib
 XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
 XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
@@ -30,6 +30,7 @@ XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_MISC=OFF
 XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_TESTS=OFF
 XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_LTO=ON
 XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_PROFILER=OFF
+XENIA_EDGE_CONF_OPTS += -DXENIA_SYSTEM_WXWIDGETS=ON
 
 XENIA_EDGE_SLANG_VERSION = 2026.8
 XENIA_EDGE_SLANG_SOURCE = slang-$(XENIA_EDGE_SLANG_VERSION)-linux-$(HOSTARCH).tar.gz
