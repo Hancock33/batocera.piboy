@@ -442,7 +442,8 @@ systems = {
         { "md5": "be09394f0576cf81fa8bacf634daf9a2", "file": "bios/vice/JiffyDOS_C64.bin", "emulator": "libretro" },
         { "md5": "1b1e985ea5325a1f46eb7fd9681707bf", "file": "bios/vice/JiffyDOS_1541-II.bin", "emulator": "libretro" },
         { "md5": "41c6cc528e9515ffd0ed9b180f8467c0", "file": "bios/vice/JiffyDOS_1571_repl310654.bin", "emulator": "libretro" },
-        { "md5": "20b6885c6dc2d42c38754a365b043d71", "file": "bios/vice/JiffyDOS_1581.bin", "emulator": "libretro" }
+        { "md5": "20b6885c6dc2d42c38754a365b043d71", "file": "bios/vice/JiffyDOS_1581.bin", "emulator": "libretro" },
+        { "md5": "f0d3aa7c5a81d1e1d3e8eeda84e9dbbe", "file": "bios/vice/JiffyDOS_SX-64.bin", "emulator": "libretro" }
     ] },
 
     "camplynx": { "name": "Camputers Lynx", "biosFiles": [
@@ -476,7 +477,14 @@ systems = {
         { "md5": "2969341396aa61e0143dc2351aaa6ef6", "file": "bios/cdi200.rom", "emulator": "libretro", "core": "zcdi" },
         { "md5": "ac0d468be366779c9df633be98da250a", "file": "bios/cdi220b.rom", "emulator": "libretro", "core": "zcdi" },
         { "md5": "53ba3bf7443187a657baa272d01d3771", "file": "bios/vmpega.rom", "emulator": "libretro", "core": "zcdi" },
-        { "md5": "53ba3bf7443187a657baa272d01d3771", "file": "bios/vmpega.rom", "emulator": "opencdi" }
+        { "md5": "53ba3bf7443187a657baa272d01d3771", "file": "bios/vmpega.rom", "emulator": "opencdi" },
+        # cdi220.rom is a truncated dump opencdi only falls back on, so any other system ROM will do
+        { "md5": "ac80a92c988ce07fbd6a8f21ded34cf1", "file": "bios/cdi220.rom", "anyOf": [
+            "bios/cdi220b.rom", "bios/cdi200.rom", "bios/cdimono1.zip", "bios/cdibios.zip", "bios/cdi.rom"
+        ], "emulator": "libretro", "core": "opencdi" },
+        # optional: the CD-i 490 (core option "CD-i 490 BIOS") and its Digital Video cartridge
+        { "md5": [ "f0f4e0bf948930b50be8f97730463e34", "0e341073c04879b8dfb690c1b9568275" ], "file": "bios/cdi490a.rom", "emulator": "libretro", "core": "opencdi" },
+        { "md5": "05130da2e9fbb72d6e761534973d09fc", "file": "bios/impega.rom", "emulator": "libretro", "core": "opencdi" }
     ] },
 
     "cgenie": { "name": "Colour Genie", "biosFiles": [
@@ -1509,6 +1517,13 @@ systems = {
         { "md5": "1cd19988d1d72a3e7caa0b73234c96b4", "file": "bios/mpr-19367-mx.ic1" },
         { "md5": "af5828fdff51384f99b3c4926be27762", "file": "bios/saturn_bios.bin" },
         { "md5": "af5828fdff51384f99b3c4926be27762", "file": "bios/kronos/saturn_bios.bin", "emulator": "libretro", "core": "kronos" },
+        # optional: Video CD card, any version
+        { "md5": [
+            "b3841bb91201eee6c0db229b2c66d54c", "3fee63d472f171e42220549768b6040a",
+            "80179c493258d4ebbfc1091910bbbcd9", "b74508128abcc2aea6e449e90044740f",
+            "b60e88665fe63a49ce2629e8a3a01e4c", "821af2bdf04d9016a4149245f3bed058",
+            "ee821d3f07b4af6168876bc64673e6cb", "ef9de84552b8ade7fc727c200ace8d46"
+        ], "file": "bios/mpeg_card.bin", "emulator": "libretro", "core": "beetle-saturn" },
         { "md5": "2acf0ded355fc197bd52b6f6d2c638ec", "file": "bios/kronos/stvbios.zip", "emulator": "libretro", "core": "kronos" }
     ] },
 
