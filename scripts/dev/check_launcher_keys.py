@@ -230,15 +230,21 @@ def load_packages() -> dict[tuple[str, str | None], set[Path]]:
     """Return the .mk files of each (emulator, core), found by the yml files beside them."""
     packages: dict[tuple[str, str | None], set[Path]] = defaultdict(set)
     aliases = load_aliases()
+    core_only: dict[str, set[Path]] = defaultdict(set)
     for path in [*PACKAGES.rglob('*.emulator.yml'), *PACKAGES.rglob('*.core.yml')]:
         *names, emulator, kind = path.stem.split('.')
         core = names[-1] if kind == 'core' else None
         makefiles = set(path.parent.glob('*.mk'))
         packages[(aliases.get(emulator, emulator), core)] |= makefiles
         if core:
-            packages[(core, None)] |= makefiles
+            core_only[core] |= makefiles
     for emulator, pattern in MORE_PACKAGES.items():
         packages[(emulator, None)] |= set(PACKAGES.rglob(pattern))
+    # a standalone emulator can share its name with a core, as amiberry does, and
+    # then only its own package counts
+    for name, makefiles in core_only.items():
+        if not packages.get((name, None)):
+            packages[(name, None)] = makefiles
     return packages
 
 
@@ -277,7 +283,9 @@ def fetch(makefile: Path, cache_dir: Path) -> Path | None:
         elif variable(package, 'SITE_METHOD', text) == 'git' or site.endswith('.git'):
             git = ['git', '-C', str(partial)]
             subprocess.run([*git, 'init', '-q'], check=True)
-            subprocess.run([*git, 'fetch', '-q', '--depth=1', expand(package, site, text), version], check=True)
+            # submodules with relative addresses are found from origin
+            subprocess.run([*git, 'remote', 'add', 'origin', expand(package, site, text)], check=True)
+            subprocess.run([*git, 'fetch', '-q', '--depth=1', 'origin', version], check=True)
             subprocess.run([*git, 'checkout', '-q', 'FETCH_HEAD'], check=True)
             if variable(package, 'GIT_SUBMODULES', text) == 'YES':
                 subprocess.run([*git, 'submodule', 'update', '-q', '--init', '--recursive', '--depth=1'], check=True)
@@ -476,7 +484,7 @@ def main() -> int:
             progress(f'[{number}/{len(cores)}] {core}')
             if (args.names and core not in args.names) or (not args.names and not args.mame and core in MAME):
                 continue
-            texts = sources(core, packages.get(('libretro', core), set()) | packages.get((core, None), set()))
+            texts = sources(core, packages.get(('libretro', core)) or packages.get((core, None), set()))
             if not texts:
                 silent.append(f'{core}: no source')
                 continue
@@ -523,7 +531,7 @@ def main() -> int:
             if not keys:
                 continue
             if core and is_core:
-                texts = sources(core, packages.get(('libretro', core), set()) | packages.get((core, None), set()))
+                texts = sources(core, packages.get(('libretro', core)) or packages.get((core, None), set()))
             elif emulator == 'libretro':
                 texts = sources('retroarch', {retroarch})
             else:
