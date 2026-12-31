@@ -3,8 +3,8 @@
 # uzdoom
 #
 ################################################################################
-# Version: Commits on Aug 29, 2026
-UZDOOM_VERSION = b3a66d026a193af8dd149fa5029240a3f4ab3339
+# Version: Commits on Dec 30, 2026
+UZDOOM_VERSION = 85237e7b707954bbbeb05784a9767e0949e78aa5
 UZDOOM_SITE = $(call github,UZDoom,UZDoom,$(UZDOOM_VERSION))
 UZDOOM_LICENSE = GPL-3.0
 UZDOOM_DEPENDENCIES = alsa-lib bzip2 libgles libpng libsndfile libvpx mpg123 openal

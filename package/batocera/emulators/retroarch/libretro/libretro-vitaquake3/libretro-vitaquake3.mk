@@ -3,8 +3,8 @@
 # libretro-vitaquake3
 #
 ################################################################################
-# Version: Commits on Dec 30, 2026
-LIBRETRO_VITAQUAKE3_VERSION = c465ba0b19a03f6648e9d1f1d6ec63076e6a1492
+# Version: Commits on Dec 31, 2026
+LIBRETRO_VITAQUAKE3_VERSION = f38d28eeae6c6435b4e3c8e539449d42976ce315
 LIBRETRO_VITAQUAKE3_SITE = $(call github,libretro,vitaquake3,$(LIBRETRO_VITAQUAKE3_VERSION))
 LIBRETRO_VITAQUAKE3_LICENSE = GPL-2.0
 LIBRETRO_VITAQUAKE3_DEPENDENCIES = libgl

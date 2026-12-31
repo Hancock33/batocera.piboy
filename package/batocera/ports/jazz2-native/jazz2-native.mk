@@ -3,8 +3,8 @@
 # jazz2-native
 #
 ################################################################################
-# Version: Commits on Dec 29, 2026
-JAZZ2_NATIVE_VERSION = 9e9bb55522566dfbd016b80638a8005ae56d773d
+# Version: Commits on Dec 30, 2026
+JAZZ2_NATIVE_VERSION = 3b7b450adfa1200934fac8797404e53c6d934091
 JAZZ2_NATIVE_SITE = $(call github,deathkiller,jazz2-native,$(JAZZ2_NATIVE_VERSION))
 JAZZ2_NATIVE_LICENSE = GPL-3.0
 JAZZ2_NATIVE_LICENSE_FILES = LICENSE
