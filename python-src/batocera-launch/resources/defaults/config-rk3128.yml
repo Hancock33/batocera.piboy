@@ -50,6 +50,9 @@ mastersystem:
 megadrive:
   emulator: libretro
   core:     picodrive
+n64dd:
+  emulator: libretro
+  core:     parallel_n64
 namco10:
   emulator: libretro
   core:     mame

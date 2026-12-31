@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
-from batocera_common.paths import BIOS, CONFIGS, SAVES, SCREENSHOTS
+from batocera_common.paths import CONFIGS, SAVES, SCREENSHOTS
 from batocera_launch import Command, Emulator, HotkeysContext, state_manager
 
 from .controllers import Mupen64PlusControllersMixin
@@ -321,11 +321,8 @@ class Mupen64Plus(Mupen64PlusControllersMixin, Emulator):
         # 64DD
         if not ini_config.has_section('64DD'):
             ini_config.add_section('64DD')
-        # Filename of the 64DD IPL ROM
-        if self.system == 'n64dd':
-            ini_config.set('64DD', 'IPL-ROM', str(BIOS / '64DD_IPL.bin'))
-        else:
-            ini_config.set('64DD', 'IPL-ROM', '')
+        # The console front end cannot start a disk, so n64dd is left to the libretro cores
+        ini_config.set('64DD', 'IPL-ROM', '')
         ini_config.set('64DD', 'Disk', '')
 
         # Display FPS

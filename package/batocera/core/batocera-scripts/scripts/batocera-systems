@@ -1146,7 +1146,8 @@ systems = {
     ] },
 
     "n64dd": { "name": "Nintendo 64DD", "biosFiles": [
-        { "md5": "8d3d9f294b6e174bc7b1d2fd1c727530", "file": "bios/64DD_IPL.bin" }
+        { "md5": "8d3d9f294b6e174bc7b1d2fd1c727530", "file": "bios/Mupen64plus/IPL.n64", "emulator": "libretro", "core": "mupen64plus-next" },
+        { "md5": "8d3d9f294b6e174bc7b1d2fd1c727530", "file": "bios/64DD_IPL.bin", "emulator": "libretro", "core": "parallel_n64" }
     ] },
 
     "namco11": { "name": "Namco System 11", "biosFiles": [

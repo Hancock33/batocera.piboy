@@ -241,7 +241,5 @@ systems:
     file_extensions:
       add:
         - v64
-  - name: n64dd
-    file_extensions:
-      add:
-        - ndd
+  # Cannot start a disk on its own: needs game.z64 with game.z64.ndd next to it
+  - n64dd
