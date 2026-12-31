@@ -62,6 +62,8 @@ systems = {
     ] },
 
     "amiga1200": { "name": "Amiga 1200", "biosFiles": [
+        # optional: Kickstart 1.1, for the WHDLoad games that want it
+        { "md5": "0b8442c311caa54fb12ec88eaaa9facf", "file": "bios/amiga/kick31034.A1000" },
         { "md5": "b7cc148386aa631136f510cd29e42fc3", "file": "bios/amiga/kick39106.A1200" },
         { "md5": "646773759326fbac3b2311fd8c8793ee", "file": "bios/amiga/kick40068.A1200" },
         { "md5": "9bdedde6a4f33555b4a270c8ca53297d", "file": "bios/amiga/kick40068.A4000" },
@@ -74,7 +76,7 @@ systems = {
         { "md5": "82a21c1890cae844b3df741f2762d48d", "file": "bios/amiga/kick34005.A500", "emulator": "libretro" },
         { "md5": "465646c9b6729f77eea5314d1f057951", "file": "bios/amiga/kick37350.A600", "emulator": "libretro" },
         { "md5": "85ad74194e87c08904327de1a9443b7a", "file": "bios/amiga/kick33180.A500", "emulator": "libretro" },
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext", "emulator": "libretro" },
         { "md5": "dc10d7bdd1b6f450773dfb558477c230", "file": "bios/amiga/kick37175.A500", "emulator": "libretro" },
         { "md5": "e40a5dfb3d017ba8779faba30cbd1c8e", "file": "bios/amiga/kick40063.A600", "emulator": "libretro" },
@@ -86,6 +88,8 @@ systems = {
     # https://github.com/midwan/amiberry/wiki/Kickstart-ROMs-(BIOS)
     # https://fs-uae.net/docs/kickstarts
     "amiga500": { "name": "Amiga 500", "biosFiles": [
+        # optional: Kickstart 1.1, for the WHDLoad games that want it
+        { "md5": "0b8442c311caa54fb12ec88eaaa9facf", "file": "bios/amiga/kick31034.A1000" },
         { "md5": "85ad74194e87c08904327de1a9443b7a", "file": "bios/amiga/kick33180.A500" },
         { "md5": "dc10d7bdd1b6f450773dfb558477c230", "file": "bios/amiga/kick37175.A500" },
         { "md5": "82a21c1890cae844b3df741f2762d48d", "file": "bios/amiga/kick34005.A500" },
@@ -100,7 +104,7 @@ systems = {
         { "md5": "e40a5dfb3d017ba8779faba30cbd1c8e", "file": "bios/amiga/amiga-os-310-a600.rom" },
         { "md5": "646773759326fbac3b2311fd8c8793ee", "file": "bios/amiga/kick40068.A1200", "emulator": "libretro" },
         { "md5": "9bdedde6a4f33555b4a270c8ca53297d", "file": "bios/amiga/kick40068.A4000", "emulator": "libretro" },
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext", "emulator": "libretro" },
         { "md5": "b7cc148386aa631136f510cd29e42fc3", "file": "bios/amiga/kick39106.A1200", "emulator": "libretro" },
         { "md5": "9b8bdd5a3fd32c2a5a6f5b1aefc799a5", "file": "bios/amiga/kick39106.A4000", "emulator": "libretro" },
@@ -108,7 +112,7 @@ systems = {
     ] },
 
     "amigacd32": { "name": "Amiga CD32", "biosFiles": [
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext" },
         # Unlike the CDTV, CD32 does not need the Amiga 1200 kickstart.
         # But, it has its own unique "base" anyway, which is required in addition to its extended.
@@ -136,7 +140,7 @@ systems = {
         { "md5": "646773759326fbac3b2311fd8c8793ee", "file": "bios/amiga/kick40068.A1200", "emulator": "libretro" },
         { "md5": "85ad74194e87c08904327de1a9443b7a", "file": "bios/amiga/kick33180.A500", "emulator": "libretro" },
         { "md5": "9bdedde6a4f33555b4a270c8ca53297d", "file": "bios/amiga/kick40068.A4000", "emulator": "libretro" },
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext", "emulator": "libretro" },
         { "md5": "dc10d7bdd1b6f450773dfb558477c230", "file": "bios/amiga/kick37175.A500", "emulator": "libretro" },
         { "md5": "e40a5dfb3d017ba8779faba30cbd1c8e", "file": "bios/amiga/kick40063.A600", "emulator": "libretro" },
@@ -151,7 +155,7 @@ systems = {
         { "md5": "646773759326fbac3b2311fd8c8793ee", "file": "bios/amiga/kick40068.A1200", "emulator": "libretro" },
         { "md5": "85ad74194e87c08904327de1a9443b7a", "file": "bios/amiga/kick33180.A500", "emulator": "libretro" },
         { "md5": "9bdedde6a4f33555b4a270c8ca53297d", "file": "bios/amiga/kick40068.A4000", "emulator": "libretro" },
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext", "emulator": "libretro" },
         { "md5": "dc10d7bdd1b6f450773dfb558477c230", "file": "bios/amiga/kick37175.A500", "emulator": "libretro" },
         { "md5": "e40a5dfb3d017ba8779faba30cbd1c8e", "file": "bios/amiga/kick40063.A600", "emulator": "libretro" },
