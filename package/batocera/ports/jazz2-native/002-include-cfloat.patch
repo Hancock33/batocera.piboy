@@ -1,0 +1,54 @@
+From: Hancock33 <lee.hancock3@gmail.com>
+Subject: [PATCH] Include <cfloat> where FLT_MAX is used
+
+Clang with libstdc++ does not pull FLT_MAX in transitively.
+---
+diff --git a/Sources/Jazz2/Multiplayer/MpLevelHandler.h b/Sources/Jazz2/Multiplayer/MpLevelHandler.h
+index 9f91125a..77ea0db3 100644
+--- a/Sources/Jazz2/Multiplayer/MpLevelHandler.h
++++ b/Sources/Jazz2/Multiplayer/MpLevelHandler.h
+@@ -16,6 +16,7 @@
+ #include "../UI/InGameConsole.h"
+ 
+ #include <atomic>
++#include <cfloat>
+ 
+ #include <Threading/Spinlock.h>
+ 
+diff --git a/Sources/Jazz2/Rendering/DynamicSplitscreen.cpp b/Sources/Jazz2/Rendering/DynamicSplitscreen.cpp
+index bd66e2fb..55d8b544 100644
+--- a/Sources/Jazz2/Rendering/DynamicSplitscreen.cpp
++++ b/Sources/Jazz2/Rendering/DynamicSplitscreen.cpp
+@@ -12,6 +12,7 @@
+ #include "../../nCine/Base/Algorithms.h"
+ #include "../../nCine/Graphics/RenderQueue.h"
+ 
++#include <cfloat>
+ #include <algorithm>
+ #include <cmath>
+ 
+diff --git a/Sources/Jazz2/Rendering/SplitscreenLayout.cpp b/Sources/Jazz2/Rendering/SplitscreenLayout.cpp
+index 334085d2..976e6b05 100644
+--- a/Sources/Jazz2/Rendering/SplitscreenLayout.cpp
++++ b/Sources/Jazz2/Rendering/SplitscreenLayout.cpp
+@@ -4,6 +4,7 @@
+ 
+ #include "../../nCine/Base/Algorithms.h"
+ 
++#include <cfloat>
+ #include <algorithm>
+ #include <cmath>
+ 
+diff --git a/Sources/Jazz2/Scripting/LevelScriptLoader.cpp b/Sources/Jazz2/Scripting/LevelScriptLoader.cpp
+index cebe15ba..e2dedbe7 100644
+--- a/Sources/Jazz2/Scripting/LevelScriptLoader.cpp
++++ b/Sources/Jazz2/Scripting/LevelScriptLoader.cpp
+@@ -1,6 +1,8 @@
+ ﻿#if defined(WITH_ANGELSCRIPT)
+ 
+ #include "LevelScriptLoader.h"
++
++#include <cfloat>
+ #include "Legacy/AnimationTables.h"
+ #include "Legacy/Common.h"
+ #include "Legacy/EventTranslator.h"
