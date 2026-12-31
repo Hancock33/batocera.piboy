@@ -8,6 +8,7 @@ cargs.mk
 cdogs.mk
 clk.mk
 d7vk.mk
+devilutionx.mk
 dhewm3.mk
 dosbox-x.mk
 dsp56300.mk

@@ -462,7 +462,7 @@ Ports|[cs16-client](https://github.com/FWGS/cs16-client.git)|95d69f01dfb117605fe
 Ports|[d3le](http://github.com/dhewm/dhewm3-sdk)|b6a499a246496429091b91495792d488ea6e2b60|Jun 07, 2026
 Ports|[dentonmod](http://github.com/dhewm/dhewm3-sdk)|9342a53e63e2b281735241f4bff67bcd7612a7b5|Jun 07, 2026
 Ports|[desolated](http://github.com/dhewm/dhewm3-sdk)|e5501815ca7181b52432c4620dcd48ed2fa62402|Jun 07, 2026
-Ports|[devilutionx](http://github.com/diasurgical/devilutionX)|cc73da31dc05d4a5398125af2f176bdbc7cf366a|Dec 31, 2026
+Ports|[devilutionx](http://github.com/diasurgical/devilutionX)|1.5.6|Dec 31, 2026
 Ports|[dhewm3](http://github.com/dhewm/dhewm3)|1.5.5|Jun 08, 2026
 Ports|[doomretro](http://github.com/bradharding/doomretro)|53e0cbc90f5a1d8599e224dc66384c3d9c9440f2|Dec 31, 2026
 Ports|[dxx-rebirth](http://github.com/dxx-rebirth/dxx-rebirth)|3701664cf381e2ddef28c79ee9aa304b3d08d293|Dec 27, 2026

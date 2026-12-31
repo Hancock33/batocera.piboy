@@ -130,7 +130,7 @@ Emulators|[duckstation](http://github.com/stenzek/duckstation)|3c143e0879123e135
 Emulators|[shadps4-qtlauncher](https://github.com/shadps4-emu/shadps4-qtlauncher.git)|806b4d039d1064fbcf7960451b4058f11b0dd550|Dec 31, 2026
 Emulators|[vita3k](https://github.com/vita3k/vita3k)|04801cb99cbdb0e0b53658b6b347155dc514609c|Dec 31, 2026
 Emulators|[xbased](http://github.com/crazyriddler/xbased)|v1.4.13|Dec 31, 2026
-Ports|[devilutionx](http://github.com/diasurgical/devilutionX)|cc73da31dc05d4a5398125af2f176bdbc7cf366a|Dec 31, 2026
+Ports|[devilutionx](http://github.com/diasurgical/devilutionX)|1.5.6|Dec 31, 2026
 Ports|[fallout2-ce](http://github.com/fallout2-ce/fallout2-ce)|74fee5b96d34a52480a836772c9f118482d7efb3|Dec 31, 2026
 Ports|[stuntcar](http://github.com/ptitSeb/stuntcarremake)|ed2476f80c8d9482fccb69f7c5119a3d2f292afb|Dec 31, 2026
 Ports|[supertux2](https://github.com/SuperTux/supertux.git)|c22f87dd9fa3f70d8be8ee933a160a9a1acf645c|Dec 31, 2026
