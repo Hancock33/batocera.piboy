@@ -5,14 +5,14 @@ Subject: [PATCH] retroarch: add an option to list core details
 
 Print the information of the given cores as JSON with -x.
 ---
- retroarch.c |   30 ++++++++++++++++++++++++++++++
+ retroarch.c | 30 ++++++++++++++++++++++++++++++
  1 file changed, 30 insertions(+)
 
 diff --git a/retroarch.c b/retroarch.c
-index 79b5fc2..fece301 100644
+index eeab382..f4d67c9 100644
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -9278,6 +9278,36 @@ static bool retroarch_parse_input_and_config(
+@@ -9282,6 +9282,36 @@ static bool retroarch_parse_input_and_config(
        { NULL, 0, NULL, 0 }
     };
  

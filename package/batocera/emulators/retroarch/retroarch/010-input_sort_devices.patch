@@ -6,7 +6,7 @@ Subject: [PATCH] udev_input: sort the mice by device number
 List the devices in numerical order of their event node so that their
 order is stable.
 ---
- input/drivers/udev_input.c |   87 +++++++++++++++++++++++++++++++++++++++++++-
+ input/drivers/udev_input.c | 87 +++++++++++++++++++++++++++++++++++++-
  1 file changed, 85 insertions(+), 2 deletions(-)
 
 diff --git a/input/drivers/udev_input.c b/input/drivers/udev_input.c
