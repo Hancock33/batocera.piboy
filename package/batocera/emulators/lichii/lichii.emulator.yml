@@ -178,6 +178,13 @@ custom_features:
       Dual Joy-Cons: 1
       Left Joy-Con: 2
       Right Joy-Con: 3
+  lichii_single_window:
+    group: ADVANCED OPTIONS
+    prompt: SINGLE WINDOW MODE
+    description: Show the game in the main emulator window instead of a separate one.
+    choices:
+      'Off': 0
+      On (Default): 1
 file_extensions:
   - nsp
   - nx

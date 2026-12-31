@@ -109,6 +109,13 @@ custom_features:
       2x SSAA: 4
       4x SSAA: 5
       8x SSAA: 6
+  wii_osd:
+    group: ADVANCED OPTIONS
+    prompt: OSD MESSAGES
+    description: Enables or disable on screen messages.
+    choices:
+      Disabled: disabled
+      Enabled: enabled
 file_extensions:
   - ciso
   - dol

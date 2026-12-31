@@ -143,6 +143,12 @@ custom_features:
     description: Set the on-screen keyboard transparency (0-100%).
     preset: sliderauto
     preset_parameters: 0 100 5 60
+  altlayout:
+    prompt: SPECIAL CONTROL LAYOUTS
+    description: Controls for 5/6 button games and other unique controls
+    choices:
+      Default Only: default
+      Modern Fightstick Style: fightstick
 file_extensions:
   - adf
   - adz

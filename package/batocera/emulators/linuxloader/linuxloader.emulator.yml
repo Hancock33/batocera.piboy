@@ -166,6 +166,20 @@ custom_features:
     choices:
       Off (Default): 0
       'On': 1
+  linuxloader_fullscreen:
+    group: ADVANCED OPTIONS
+    prompt: FULLSCREEN
+    description: Run the game fullscreen.
+    choices:
+      'Off': 0
+      On (Default): 1
+  linuxloader_hide_cursor:
+    group: ADVANCED OPTIONS
+    prompt: HIDE CURSOR
+    description: Hide the mouse cursor during the game.
+    choices:
+      'Off': 0
+      On (Default): 1
 file_extensions:
   - game
   - squashfs
