@@ -178,6 +178,48 @@ def replaced_lines(files: set[Path]) -> set[tuple[Path, int]]:
     return lines
 
 
+def outcome(test: ast.expr, name: str, siblings: set[str]) -> bool | None:
+    """Return how a test comes out for one launcher, or None if it depends on more.
+
+    Only comparisons of an emulator or core name with the names of the launchers
+    sharing the file are decided, as in `self.config.core == 'bsnes_hd'`.
+    """
+    if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not):
+        value = outcome(test.operand, name, siblings)
+        return None if value is None else not value
+    if isinstance(test, ast.BoolOp):
+        values = [outcome(value, name, siblings) for value in test.values]
+        # one operand settles it: False for and, True for or
+        decisive = isinstance(test.op, ast.Or)
+        if decisive in values:
+            return decisive
+        return None if None in values else not decisive
+    if not (isinstance(test, ast.Compare) and len(test.ops) == 1):
+        return None
+    if not re.search(r'core|emu', ast.unparse(test.left)):
+        return None
+    right = test.comparators[0]
+    items = right.elts if isinstance(right, ast.Tuple | ast.List | ast.Set) else [right]
+    names = {item.value for item in items if isinstance(item, ast.Constant) and isinstance(item.value, str)}
+    if not names or len(names) != len(items) or not names <= siblings:
+        return None
+    if isinstance(test.ops[0], ast.Eq | ast.In):
+        return name in names
+    if isinstance(test.ops[0], ast.NotEq | ast.NotIn):
+        return name not in names
+    return None
+
+
+def untaken_lines(path: Path, name: str, siblings: set[str]) -> set[int]:
+    """Return the lines of the branches in a shared file that one launcher never takes."""
+    lines: set[int] = set()
+    for node in ast.walk(parse(path)):
+        if isinstance(node, ast.If) and (value := outcome(node.test, name, siblings)) is not None:
+            for statement in node.orelse if value else node.body:
+                lines.update(range(statement.lineno, (statement.end_lineno or statement.lineno) + 1))
+    return lines
+
+
 def variable(package: str, name: str, text: str) -> str | None:
     prefix = package.upper().replace('-', '_')
     match = re.search(rf'^{prefix}_{name}\s*=\s*(.+?)\s*$', text, re.M)
@@ -470,8 +512,10 @@ def main() -> int:
         groups: dict[bool, dict[str, str]] = {True: {}, False: {}}
         replaced = replaced_lines(files)
         for path in sorted(files):
+            launchers = cores if core else emulators
+            untaken = untaken_lines(path, name, {other for other, used in launchers.items() if path in used})
             for key, line, is_core in writes_in(path):
-                if (path, line) in replaced:
+                if (path, line) in replaced or line in untaken:
                     continue
                 groups[is_core and core is not None].setdefault(key, f'{path.relative_to(ROOT).as_posix()}:{line}')
 
