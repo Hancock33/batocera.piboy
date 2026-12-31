@@ -267,7 +267,7 @@ systems = {
         { "md5": "281f20ea4320404ec820fb7ec0693b38", "file": "bios/5200.rom" },
         { "md5": "0bac0c6a50104045d902df4503a4c30b", "file": "bios/ATARIBAS.ROM", "emulator": "libretro", "core": "atari800" },
         { "md5": "eb1f32f5d9f382db1bbfb8d7f9cb343a", "file": "bios/ATARIOSA.ROM", "emulator": "libretro", "core": "atari800" },
-        { "md5": [ "4177f386a3bac989a981d3fe3388cb6c", "a3e8d617c95d08031fe1b20d541434b2" ], "file": "bios/ATARIOSB.ROM", "emulator": "libretro", "core": "atari800" },
+        { "md5": "4177f386a3bac989a981d3fe3388cb6c", "file": "bios/ATARIOSB.ROM", "emulator": "libretro", "core": "atari800" },
         { "md5": "06daac977823773a3eea3422fd26a703", "file": "bios/ATARIXL.ROM", "emulator": "libretro", "core": "atari800" },
         { "md5": "b7a2a04677d34f069eeb643d5238bf86", "file": "bios/BB01R4_OS.ROM", "emulator": "libretro", "core": "atari800" },
         { "md5": "d7eb37aec6960cba36bc500e0e5d00bc", "file": "bios/XEGAME.ROM", "emulator": "libretro", "core": "atari800" }
