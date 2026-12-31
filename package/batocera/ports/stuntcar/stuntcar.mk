@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 31, 2026
-STUNTCAR_VERSION = ed2476f80c8d9482fccb69f7c5119a3d2f292afb
+STUNTCAR_VERSION = ad6a8c6c4e0c1eab033f2e0df9a440e54beda853
 STUNTCAR_SITE = $(call github,ptitSeb,stuntcarremake,$(STUNTCAR_VERSION))
 STUNTCAR_LICENSE = LGPL-3.0+
 STUNTCAR_LICENSE_FILES = LICENSE

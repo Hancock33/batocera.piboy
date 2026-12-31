@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 31, 2026
-LIBRETRO_THEODORE_VERSION = e9b22ca19708d7b47f9971e44c3de7572161d166
+LIBRETRO_THEODORE_VERSION = 8601eb4c1679c7fbde39f525c00afecfc0bffb21
 LIBRETRO_THEODORE_SITE = https://github.com/Zlika/theodore.git
 LIBRETRO_THEODORE_SITE_METHOD = git
 LIBRETRO_THEODORE_GIT_SUBMODULES = YES

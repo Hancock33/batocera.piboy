@@ -3,8 +3,8 @@
 # amiberry
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-AMIBERRY_VERSION = v8.6.1
+# Version: Commits on Dec 31, 2026
+AMIBERRY_VERSION = v8.6.2
 AMIBERRY_SITE = $(call github,BlitterStudio,amiberry,$(AMIBERRY_VERSION))
 AMIBERRY_LICENSE = GPL-3.0
 AMIBERRY_DEPENDENCIES += enet flac json-for-modern-cpp libcurl libmpeg2 libpcap libpng
