@@ -482,7 +482,7 @@ class Duckstation(Emulator):
             digitalmode = self.config.get_bool('duckstation_digitalmode')
             settings.set(section, 'AnalogDPadInDigitalMode', 'true' if digitalmode else 'false')
             if digitalmode and controller_type == 'AnalogController':
-                # the legacy core needs a chord, the current one toggles on Guide alone
+                # toggle analog mode on Guide alone
                 settings.set(section, 'Analog', f'{sdl}/Guide')
 
             if controller_type in ('NeGcon', 'NeGconRumble'):
