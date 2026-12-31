@@ -20,9 +20,13 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+import logging
+import shutil
+from pathlib import Path
+from typing import TYPE_CHECKING, ClassVar, Final
 
-from batocera_common.dataclasses import cached_dataclass
+from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.paths import BIOS, ROMS
 from batocera_launch_libretro import GLCoreOverrideMixin, RACore
 
 from ._n64_core import N64ControllerRemapMixin
@@ -30,11 +34,92 @@ from ._n64_core import N64ControllerRemapMixin
 if TYPE_CHECKING:
     from batocera_launch import LibretroConfig
 
+_logger = logging.getLogger(__name__)
+
+_CARTRIDGE_SUFFIXES: Final = ('.z64', '.n64', '.v64')
+_BLANK_CARTRIDGE: Final = Path('/var/run/mupen64plus-next/blank.z64')
+_BLANK_CARTRIDGE_SIZE: Final = 1024 * 1024
+
+
+def _write_blank_cartridge(path: Path, /) -> None:
+    """Write a cartridge without a program, for the disks which do not need one.
+
+    The core does not start without a cartridge, but it boots from the disk drive
+    unless the media type in the header of the cartridge is C (cartridge and disk).
+    """
+    header = bytearray(0x40)
+    header[0x00:0x04] = b'\x80\x37\x12\x40'
+    header[0x20:0x34] = b'BLANK CARTRIDGE'.ljust(20)
+    header[0x3B] = ord('N')  # media type: cartridge
+    header[0x3E] = ord('J')  # region, the drive was only sold in Japan
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(header.ljust(_BLANK_CARTRIDGE_SIZE, b'\0'))
+
 
 @cached_dataclass
 class Mupen64PlusNext(GLCoreOverrideMixin, N64ControllerRemapMixin, RACore):
     force_slang_shaders: ClassVar = True
     n64_controller_option: ClassVar = 'mupen64plus'
+
+    @cached_property
+    def _is_disk(self) -> bool:
+        return self.rom.suffix.lower() == '.ndd'
+
+    @cached_property
+    def _disk_cartridge(self) -> Path | None:
+        """The cartridge with the name of the disk: game.z64 for game.ndd or game.z64.ndd."""
+        name = self.rom.stem.lower()
+        names = [f'{name}{suffix}' for suffix in _CARTRIDGE_SUFFIXES]
+        if name.endswith(_CARTRIDGE_SUFFIXES):
+            names.insert(0, name)
+
+        for directory in (self.rom.parent, ROMS / 'n64'):
+            if not directory.is_dir():
+                continue
+
+            files = {file.name.lower(): file for file in directory.iterdir() if file.is_file()}
+            for cartridge in names:
+                if cartridge in files:
+                    return files[cartridge]
+
+        return None
+
+    def _install_ipl(self) -> None:
+        # The other cores read the same file from another place
+        ipl = BIOS / 'Mupen64plus' / 'IPL.n64'
+        source = BIOS / '64DD_IPL.bin'
+
+        if ipl.exists():
+            return
+
+        if not source.exists():
+            _logger.warning('No 64DD IPL found, neither %s nor %s', ipl, source)
+            return
+
+        ipl.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, ipl)
+
+    @cached_property
+    def rom_argument(self) -> str | Path | None:
+        # A disk is given with its cartridge in get_command_arguments()
+        return None if self._is_disk else self.rom
+
+    def get_command_arguments(self) -> list[str | Path] | None:
+        if self._is_disk or self.system == 'n64dd':
+            self._install_ipl()
+
+        if not self._is_disk:
+            return None
+
+        cartridge = self._disk_cartridge
+        if cartridge is None:
+            cartridge = _BLANK_CARTRIDGE
+            _write_blank_cartridge(cartridge)
+
+        _logger.info('Starting the disk with the cartridge %s', cartridge)
+
+        return [self.rom, '--subsystem', 'ndd', cartridge]
 
     def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
         # the core switches RetroArch to vulkan for this plugin
