@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Check the settings batocera-launch writes against the emulator source code.
+
+check_launcher_options.py checks the ES options against batocera-launch. This
+checks the other side: that each core option and config key batocera-launch
+writes is still known to the emulator, core or port it is written for.
+
+    check_launcher_keys.py --build-dir output/x86_64/build      after a build
+    check_launcher_keys.py --fetch snes9x ppsspp                download the sources
+    check_launcher_keys.py --source ppsspp=../ppsspp ppsspp     use a checkout
+
+A --build-dir is preferred, as its sources have the patches applied. --fetch
+keeps its downloads in --cache and does not apply patches, it only counts a key
+found in a patch of the package.
+
+Reports:
+
+  * missing: a key that appears nowhere in the source, so probably does nothing
+  * composed: only the end of the key appears, as when the source joins a prefix
+    and a name (check by hand, only listed with --composed)
+  * unchecked: an emulator or core with no source to check against
+
+A key that is found may still be ignored: short names such as "width" match
+almost any source. Values are not checked, and neither are keys built at run
+time.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import urllib.request
+from collections import defaultdict
+from functools import cache
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from check_launcher_options import (  # noqa: E402
+    CORES,
+    LIBRETRO,
+    MAME,
+    ROOT,
+    load_aliases,
+    load_launchers,
+    parse,
+    python_files,
+)
+
+PACKAGES = ROOT / 'package'
+SETTERS = {'set', 'set_from_config', 'set_bool_from_config', 'set_int_from_config', 'set_float_from_config'}
+# Objects holding settings, as opposed to environment variables, events and images
+CONFIG_NAME = re.compile(r'conf|cfg|ini|settings|options|toml|yml|yaml|json|hotkeys|^gfx$', re.I)
+CORE_OPTIONS = re.compile(r'core_?(options|settings)', re.I)
+SOURCE_SUFFIXES = frozenset(
+    '.c .cc .cpp .cxx .h .hh .hpp .hxx .inc .inl .m .mm .java .kt .rs .go .cs .py .js .ts .lua .sh .nim .d .zig '
+    '.pas .qml .ui .xml .json .ini .cfg .toml .yml .yaml .info .def .in .txt'.split()
+)
+
+
+def root_name(node: ast.expr) -> str:
+    """Return the name of the object in an expression such as self.config['a']['b']."""
+    while isinstance(node, ast.Subscript):
+        node = node.value
+    if isinstance(node, ast.Attribute):
+        return node.attr
+    return node.id if isinstance(node, ast.Name) else ''
+
+
+def text_of(node: ast.expr) -> str | None:
+    return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+@cache
+def writes_in(path: Path) -> tuple[tuple[str, int, bool], ...]:
+    """Return (key, line, is a core option) for each fixed key a file writes."""
+    writes: list[tuple[str, int, bool]] = []
+
+    def add(node: ast.expr, is_core: bool) -> None:
+        if key := text_of(node):
+            writes.append((key, node.lineno, is_core))
+
+    for node in ast.walk(parse(path)):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in SETTERS:
+            name = root_name(node.func.value)
+            if not CONFIG_NAME.search(name) or not node.args:
+                continue
+            is_core = bool(CORE_OPTIONS.search(name))
+            if node.func.attr != 'set':
+                # (name, config_name)
+                add(node.args[0], is_core)
+            elif len(node.args) >= 3:
+                # (section, key, value)
+                add(node.args[1], is_core)
+            elif len(node.args) == 2:
+                add(node.args[0], is_core)
+        elif isinstance(node, ast.Subscript) and isinstance(node.ctx, ast.Store):
+            name = root_name(node)
+            if CONFIG_NAME.search(name) and name != 'system_config':
+                add(node.slice, bool(CORE_OPTIONS.search(name)))
+        elif isinstance(node, ast.Dict):
+            # gun and game dependent core options
+            for key, value in zip(node.keys, node.values, strict=True):
+                if key is not None and text_of(key) == 'mapcorekey':
+                    add(value, True)
+    return tuple(writes)
+
+
+def variable(package: str, name: str, text: str) -> str | None:
+    prefix = package.upper().replace('-', '_')
+    match = re.search(rf'^{prefix}_{name}\s*=\s*(.+?)\s*$', text, re.M)
+    return match[1] if match else None
+
+
+def load_packages() -> dict[tuple[str, str | None], set[Path]]:
+    """Return the .mk files of each (emulator, core), found by the yml files beside them."""
+    packages: dict[tuple[str, str | None], set[Path]] = defaultdict(set)
+    aliases = load_aliases()
+    for path in [*PACKAGES.rglob('*.emulator.yml'), *PACKAGES.rglob('*.core.yml')]:
+        *names, emulator, kind = path.stem.split('.')
+        core = names[-1] if kind == 'core' else None
+        makefiles = set(path.parent.glob('*.mk'))
+        packages[(aliases.get(emulator, emulator), core)] |= makefiles
+        if core:
+            packages[(core, None)] |= makefiles
+    return packages
+
+
+def expand(package: str, value: str, text: str) -> str:
+    for _ in range(3):
+        value = re.sub(
+            r'\$\(([A-Z0-9_]+)\)',
+            lambda m: variable(package, m[1].removeprefix(package.upper().replace('-', '_') + '_'), text) or m[0],
+            value,
+        )
+    return value
+
+
+def fetch(makefile: Path, cache_dir: Path) -> Path | None:
+    """Download the source of a package, as its .mk describes it."""
+    package = makefile.stem
+    text = makefile.read_text(encoding='utf-8')
+    version, site = variable(package, 'VERSION', text), variable(package, 'SITE', text)
+    if not version or not site:
+        return None
+    version = expand(package, version, text)
+    target = cache_dir / f'{package}-{version.replace("/", "_")}'
+    if target.is_dir():
+        return target
+    partial = target.with_name(target.name + '.partial')
+    shutil.rmtree(partial, ignore_errors=True)
+    partial.mkdir(parents=True)
+    print(f'fetching {package} {version}', file=sys.stderr)
+
+    try:
+        if match := re.match(r'\$\(call (github|gitlab),([^,]+),([^,]+),(.+)\)$', site):
+            host, owner, repo, ref = match.groups()
+            ref = expand(package, ref, text)
+            middle = 'archive' if host == 'github' else '-/archive'
+            download(f'https://{host}.com/{owner}/{repo}/{middle}/{ref}.tar.gz', partial)
+        elif variable(package, 'SITE_METHOD', text) == 'git' or site.endswith('.git'):
+            git = ['git', '-C', str(partial)]
+            subprocess.run([*git, 'init', '-q'], check=True)
+            subprocess.run([*git, 'fetch', '-q', '--depth=1', expand(package, site, text), version], check=True)
+            subprocess.run([*git, 'checkout', '-q', 'FETCH_HEAD'], check=True)
+            if variable(package, 'GIT_SUBMODULES', text) == 'YES':
+                subprocess.run([*git, 'submodule', 'update', '-q', '--init', '--recursive', '--depth=1'], check=True)
+        else:
+            source = variable(package, 'SOURCE', text) or f'{package}-{version}.tar.gz'
+            download(f'{expand(package, site, text).rstrip("/")}/{expand(package, source, text)}', partial)
+    except (OSError, subprocess.CalledProcessError, tarfile.TarError, ValueError) as error:
+        print(f'{package}: {error}', file=sys.stderr)
+        shutil.rmtree(partial, ignore_errors=True)
+        return None
+    partial.rename(target)
+    return target
+
+
+def download(url: str, directory: Path) -> None:
+    with urllib.request.urlopen(url, timeout=120) as response:
+        with tarfile.open(fileobj=response, mode='r|*') as archive:
+            archive.extractall(directory, filter='data')
+
+
+def build_dir_source(makefile: Path, build_dir: Path) -> Path | None:
+    package = makefile.stem
+    text = makefile.read_text(encoding='utf-8')
+    version = variable(package, 'VERSION', text)
+    if not version:
+        return None
+    path = build_dir / f'{package}-{expand(package, version, text).replace("/", "_")}'
+    return path if path.is_dir() else None
+
+
+@cache
+def source_text(directory: Path) -> str:
+    parts: list[str] = []
+    for path in directory.rglob('*'):
+        if path.suffix.lower() in SOURCE_SUFFIXES and '.git' not in path.parts and path.is_file():
+            parts.append(path.read_text(encoding='utf-8', errors='ignore'))
+    return '\n'.join(parts)
+
+
+@cache
+def patch_text(makefile: Path) -> str:
+    """Return the lines the patches of a package add."""
+    return '\n'.join(
+        line[1:]
+        for patch in makefile.parent.rglob('*.patch')
+        for line in patch.read_text(encoding='utf-8', errors='ignore').splitlines()
+        if line.startswith('+')
+    )
+
+
+def has_word(word: str, text: str) -> bool:
+    return word in text and re.search(rf'(?<![A-Za-z0-9]){re.escape(word)}(?![A-Za-z0-9])', text) is not None
+
+
+def lookup(key: str, texts: list[str]) -> str:
+    """Return found, composed or missing."""
+    # Qt ini files add \default to a key, and join groups with /
+    names = [key, key.split('\\')[0], key.rsplit('/', 1)[-1]]
+    if any(has_word(name, text) for name in names if name for text in texts):
+        return 'found'
+    # the key may be joined from a prefix and a name, or a name and a player number
+    parts = re.split(r'([_\-.])', key)
+    tails = [''.join(parts[i:]) for i in range(2, len(parts), 2)]
+    if re.search(r'\d', key):
+        tails.append(re.split(r'\d+', key)[-1].lstrip('_-.'))
+    for tail in tails:
+        if len(tail) >= 4 and any(re.search(rf'["\'][_\-.]?{re.escape(tail)}["\']', text) for text in texts):
+            return 'composed'
+    return 'missing'
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('names', nargs='*', help='emulators, cores or ports to check (default: all)')
+    parser.add_argument('--build-dir', type=Path, help='Buildroot build directory with the extracted sources')
+    parser.add_argument('--fetch', action='store_true', help='download sources not found elsewhere')
+    parser.add_argument('--cache', type=Path, default=ROOT / 'output/launcher-sources', help='downloads (%(default)s)')
+    parser.add_argument('--source', action='append', default=[], metavar='NAME=DIR', help='source of one launcher')
+    parser.add_argument('--composed', action='store_true', help='list the composed keys too')
+    parser.add_argument('--mame', action='store_true', help='include MAME, which is left out by default')
+    args = parser.parse_args()
+
+    if not (args.build_dir or args.fetch or args.source):
+        parser.error('give --build-dir, --fetch or --source')
+    if args.build_dir and not args.build_dir.is_dir():
+        parser.error(f'{args.build_dir} is not a directory')
+    given: dict[str, list[Path]] = defaultdict(list)
+    for item in args.source:
+        name, _, directory = item.partition('=')
+        if not Path(directory).is_dir():
+            parser.error(f'--source {item}: not a directory')
+        given[name].append(Path(directory))
+
+    emulators, cores = load_launchers()
+    packages = load_packages()
+    libretro = {path for path in python_files(LIBRETRO) if not path.is_relative_to(CORES)}
+    retroarch = next(PACKAGES.rglob('retroarch.mk'))
+
+    def sources(name: str, makefiles: set[Path]) -> list[str]:
+        directories = list(given.get(name, []))
+        if not directories:
+            for makefile in sorted(makefiles):
+                found = build_dir_source(makefile, args.build_dir) if args.build_dir else None
+                if found is None and args.fetch:
+                    found = fetch(makefile, args.cache)
+                if found:
+                    directories.append(found)
+        texts = [source_text(directory) for directory in directories]
+        if texts:
+            texts += [patch_text(makefile) for makefile in makefiles]
+        return [text for text in texts if text]
+
+    # (label, emulator, core, files) with the files libretro cores share under retroarch
+    owners = [(name, name, None, files) for name, files in emulators.items() if name != 'libretro']
+    owners += [(f'libretro/{name}', 'libretro', name, files) for name, files in cores.items()]
+    owners.append(('retroarch', 'libretro', None, libretro))
+
+    missing: list[str] = []
+    composed: list[str] = []
+    unchecked: list[str] = []
+    checked = 0
+    for label, emulator, core, files in sorted(owners, key=lambda owner: owner[0]):
+        name = core or ('retroarch' if emulator == 'libretro' else emulator)
+        if args.names and name not in args.names:
+            continue
+        if not args.names and not args.mame and name in MAME:
+            continue
+
+        # keys for a core go to the core, the rest of its config to retroarch
+        groups: dict[bool, dict[str, str]] = {True: {}, False: {}}
+        for path in sorted(files):
+            for key, line, is_core in writes_in(path):
+                groups[is_core and core is not None].setdefault(key, f'{path.relative_to(ROOT).as_posix()}:{line}')
+
+        for is_core, keys in groups.items():
+            if not keys:
+                continue
+            if core and is_core:
+                texts = sources(core, packages.get(('libretro', core), set()) | packages.get((core, None), set()))
+            elif emulator == 'libretro':
+                texts = sources('retroarch', {retroarch})
+            else:
+                texts = sources(emulator, packages.get((emulator, None), set()))
+            target = label if is_core or emulator != 'libretro' else f'{label} (retroarch)'
+            if not texts:
+                unchecked.append(f'{target}: {len(keys)} keys')
+                continue
+            for key, where in sorted(keys.items()):
+                checked += 1
+                result = lookup(key, texts)
+                if result == 'missing':
+                    missing.append(f'{target}: {key}  ({where})')
+                elif result == 'composed':
+                    composed.append(f'{target}: {key}  ({where})')
+
+    reports = [('missing', missing), ('unchecked', unchecked)]
+    if args.composed:
+        reports.insert(1, ('composed', composed))
+    for title, lines in reports:
+        print(f'\n== {title} ({len(lines)}) ==')
+        print('\n'.join(lines))
+    print(f'\n{checked} keys checked, {len(composed)} composed')
+
+    return 1 if missing else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
