@@ -415,6 +415,10 @@ def lookup(key: str, texts: list[str]) -> str:
     return 'missing'
 
 
+def prefix(key: str) -> str:
+    return re.split(r'[_\-]', key, maxsplit=1)[0]
+
+
 def report_new(found: dict[str, set[str]], accept: bool) -> int:
     """List the options that are not in the known file, or add them to it."""
     lines = KNOWN.read_text(encoding='utf-8').splitlines() if KNOWN.is_file() else []
@@ -440,11 +444,10 @@ def main() -> int:
     parser.add_argument('--source', action='append', default=[], metavar='NAME=DIR', help='source of one launcher')
     parser.add_argument('--composed', action='store_true', help='list the composed keys too')
     parser.add_argument('--new', action='store_true', help='list core options batocera-launch never names')
-    parser.add_argument('--accept', action='store_true', help='with --new, stop reporting the options found')
+    parser.add_argument('--accept', action='store_true', help='as --new, and stop reporting the options found')
     parser.add_argument('--mame', action='store_true', help='include MAME, which is left out by default')
     args = parser.parse_args()
-    if args.accept and not args.new:
-        parser.error('--accept needs --new')
+    args.new |= args.accept
 
     if not (args.build_dir or args.fetch or args.source):
         parser.error('give --build-dir, --fetch or --source')
@@ -495,6 +498,13 @@ def main() -> int:
             options = {key for text in texts for key in DEFINITION.findall(text)}
             if not options:
                 silent.append(f'{core}: no option table recognised')
+                continue
+            # A core names its options alike, and the sources hold many other tables, so
+            # only those starting like one batocera-launch sets, or like the core, count
+            prefixes = {prefix(key) for key in options if is_named(key, files)} or {prefix(core)}
+            options = {key for key in options if prefix(key) in prefixes}
+            if not options:
+                silent.append(f'{core}: cannot tell which strings are its options')
                 continue
             found[core] = {key for key in options if not is_named(key, libretro | files)}
         progress()
