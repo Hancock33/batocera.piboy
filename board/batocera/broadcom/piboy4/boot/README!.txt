@@ -30,12 +30,12 @@ RUNNING ON A STANDALONE RASPBERRY PI 4 OR 5 (no case)
 To go back to the DMG case, copy "config_piboy.txt" over "config.txt" and set "piboy.enabled=1".
 If you have changed "config.txt" yourself, keep a copy of it under another name first.
 
-TESTING THE KMS DISPLAY DRIVER (DMG case, Raspberry Pi 4)
-----------------------------------------------------------
+GOING BACK TO THE FKMS DISPLAY DRIVER (DMG case, Raspberry Pi 4)
+---------------------------------------------------------------
 
-"config_kms.txt" runs the DMG case with the full KMS display driver.
+The DMG case uses the full KMS display driver. "config_fkms.txt" runs it with the older FKMS driver.
 
-1. Copy "config_kms.txt" over "config.txt". Leave "piboy.enabled=1".
-2. If the screen stays black, put the card in a PC and copy "config_piboy.txt" over "config.txt".
+1. Copy "config_fkms.txt" over "config.txt". Leave "piboy.enabled=1".
+2. To return to KMS, copy "config_piboy.txt" over "config.txt".
 
 Have fun!

@@ -1,0 +1,85 @@
+# 64-bit mode
+arm_64bit=1
+kernel=boot/linux
+initramfs boot/initrd.lz4
+cec_osd_name=batocera             # sets the initial CEC name of the device
+start_file=start4.elf
+fixup_file=fixup4.dat
+
+[pi4]
+dtoverlay=vc4-fkms-v3d-pi4
+disable_overscan=1
+max_framebuffers=2
+extra_transpose_buffer=2          # allocates an extra transpose buffer - can help with screen tearing
+
+#Base Settings
+avoid_warnings=2                  # removes the warning overlay and allows turbo when low-voltage is present.
+boot_delay=0                      # no wait before loading the kernel
+initial_turbo=60                  # turbo clocks from boot for the first 60 seconds
+force_eeprom_read=0               # don't probe for an I2C HAT EEPROM
+disable_splash=1                  # rainbow splash screen will not be shown on boot
+
+#Enable DPI gpio
+gpio=0-9,12-17,20-25=a2
+
+#Audio Settings
+dtparam=audio=on
+audio_pwm_mode=2
+dtoverlay=audremap,pins_18_19
+
+# Enable bluetooth
+dtparam=krnbt=on
+
+# HDMI Settings
+hdmi_group:1=2                    # 1=CEA (TVs), 2=DMT (monitors)
+hdmi_mode:1=82                    # DMT 82=1080p@60hz, 85=720p@60hz
+                                  # CEA 97=2160p@60Hz, 16=1080p@60Hz, 4=720p@60Hz
+hdmi_drive:1=2                    # 1=Normal DVI mode (no sound), 2=Normal HDMI mode and sound
+hdmi_force_hotplug:1=1            # pretend an HDMI display is attached
+#hdmi_safe=1                      # uncomment if you get no picture on HDMI
+#hdmi_enable_4kp60=1              # only enable if you actually output 4K60; it raises clocks/heat
+
+### DPI LCD settings
+hvs_set_dither=0x210
+dpi_group=2
+dpi_mode=87
+dpi_output_format=0x070016
+#dpi_timings=640 1 30 30 30 480 1 13 13 13 0 0 0 85 0 32200000 1        # 85Hz maximum refresh allowed by Pi4 firmware
+#dpi_timings=640 1 40 40 40 480 1 13 13 13 0 0 0 80 0 31600000 1        # 80Hz
+#dpi_timings=640 1 60 60 60 480 1 13 13 13 0 0 0 75 0 32000000 1        # 75Hz
+#dpi_timings=640 1 80 80 80 480 1 13 13 13 0 0 0 70 0 32000000 1        # 70Hz
+#dpi_timings=640 1 100 100 100 480 1 13 13 13 0 0 0 65 0 31800000 1     # 65Hz
+dpi_timings=640 1 130 130 130 480 1 13 13 13 0 0 0 60 0 32000000 1      # 60Hz
+#dpi_timings=640 1 56 4 42 480 1 16 4 12 0 0 0 60 0 22800000 1          # alternate 60Hz setting for Pi4 only.
+enable_dpi_lcd=1
+
+### Power saving options
+# Disable Bluetooth (uncomment, and remove dtparam=krnbt=on, if unused)
+#dtoverlay=disable-bt
+
+# Disable WiFi
+#dtoverlay=disable-wifi
+
+#Disable SD Card Activity LED
+dtparam=act_led_trigger=none
+dtparam=act_led_activelow=off
+
+#Disable Power LED
+dtparam=pwr_led_trigger=none
+dtparam=pwr_led_activelow=off
+
+#Turn off ethernet port LEDs
+dtparam=eth_led0=4
+dtparam=eth_led1=4
+
+### Overclock
+# Run as fast as firmware / board allows
+arm_boost=1
+over_voltage=5
+arm_freq=1950
+v3d_freq=650
+
+### Auto detect HDMI
+# The Piboy Screen and HDMI cannot be displayed at the same time, disable the Piboy Screen when HDMI is connected.
+[edid=*]
+enable_dpi_lcd=0
