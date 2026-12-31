@@ -59,7 +59,6 @@ define XENIA_EDGE_ADD_DATA
 	$(INSTALL) -d $(XENIA_EDGE_DATA_DIR)/game-patches
 	ln -sfn $(STAGING_DIR)/usr/share/xenia-edge/patches $(XENIA_EDGE_DATA_DIR)/game-patches/patches
 	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/sdlcontrollerdb/gamecontrollerdb.txt $(XENIA_EDGE_DATA_DIR)/SDL_GameControllerDB/gamecontrollerdb.txt
-	$(INSTALL) -D -m 0644 $(@D)/assets/game-compatibility/master.json $(XENIA_EDGE_DATA_DIR)/game-compatibility/master.json
 	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/x360db/games.json $(XENIA_EDGE_DATA_DIR)/x360db/games.json
 	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/xenia-edge/xstorage.json $(XENIA_EDGE_DATA_DIR)/xstorage/xstorage.json
 endef
