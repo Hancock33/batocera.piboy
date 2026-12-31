@@ -378,7 +378,7 @@ index 568845b2e..7d173a10e 100644
  
  	std::vector<evdev_gun> m_devices;
 diff --git a/rpcs3/Emu/Io/usio.cpp b/rpcs3/Emu/Io/usio.cpp
-index 28d779460..db819f342 100644
+index 28d779460..822d0e8e7 100644
 --- a/rpcs3/Emu/Io/usio.cpp
 +++ b/rpcs3/Emu/Io/usio.cpp
 @@ -7,9 +7,81 @@
@@ -496,7 +496,7 @@ index 28d779460..db819f342 100644
  	load_backup();
  }
  
-@@ -316,6 +396,227 @@ void usb_device_usio::translate_input_taiko()
+@@ -316,6 +396,231 @@ void usb_device_usio::translate_input_taiko()
  	std::memcpy(response.data() + 16, &m_io_status[0].coin_counter, sizeof(u16));
  }
  
@@ -548,9 +548,13 @@ index 28d779460..db819f342 100644
 +						break;
 +					case usio_btn::coin:
 +						// No coin2 game exists, so either player's coin button inserts a coin.
-+						if (value.pressed && !status.coin_key_pressed)
-+							status.coin_counter++;
-+						status.coin_key_pressed = value.pressed;
++						// Both pads of a board share the counter, but each needs its own debounce
++						{
++							auto& coin_key_pressed = p1 ? status.coin_key_pressed : status.coin_key_pressed2;
++							if (value.pressed && !coin_key_pressed)
++								status.coin_counter++;
++							coin_key_pressed = value.pressed;
++						}
 +						break;
 +					case usio_btn::service:
 +						if (value.pressed)
@@ -724,7 +728,7 @@ index 28d779460..db819f342 100644
  void usb_device_usio::translate_input_tekken()
  {
  	std::lock_guard lock(pad::g_pad_mutex);
-@@ -337,7 +638,7 @@ void usb_device_usio::translate_input_tekken()
+@@ -337,7 +642,7 @@ void usb_device_usio::translate_input_tekken()
  		}
  
  		const usz player_index = player % 2;
@@ -733,7 +737,7 @@ index 28d779460..db819f342 100644
  		const usz io_index = player / 2;
  		auto& status = m_io_status[io_index];
  		auto& input = digital_input[io_index];
-@@ -355,11 +656,21 @@ void usb_device_usio::translate_input_tekken()
+@@ -355,11 +660,21 @@ void usb_device_usio::translate_input_tekken()
  					status.test_key_pressed = value.pressed;
  					break;
  				case usio_btn::coin:
@@ -760,7 +764,7 @@ index 28d779460..db819f342 100644
  					break;
  				case usio_btn::service:
  					if (player_index == 0 && value.pressed)
-@@ -368,7 +679,7 @@ void usb_device_usio::translate_input_tekken()
+@@ -368,7 +683,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::enter:
  					if (value.pressed)
  					{
@@ -769,7 +773,7 @@ index 28d779460..db819f342 100644
  						if (player == 0)
  							digital_input_lm |= 0x800;
  					}
-@@ -376,7 +687,7 @@ void usb_device_usio::translate_input_tekken()
+@@ -376,7 +691,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::up:
  					if (value.pressed)
  					{
@@ -778,7 +782,7 @@ index 28d779460..db819f342 100644
  						if (player == 0)
  							digital_input_lm |= 0x200;
  					}
-@@ -384,7 +695,7 @@ void usb_device_usio::translate_input_tekken()
+@@ -384,7 +699,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::down:
  					if (value.pressed)
  					{
@@ -787,7 +791,7 @@ index 28d779460..db819f342 100644
  						if (player == 0)
  							digital_input_lm |= 0x400;
  					}
-@@ -392,7 +703,7 @@ void usb_device_usio::translate_input_tekken()
+@@ -392,7 +707,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::left:
  					if (value.pressed)
  					{
@@ -796,7 +800,7 @@ index 28d779460..db819f342 100644
  						if (player == 0)
  							digital_input_lm |= 0x2000;
  					}
-@@ -400,7 +711,7 @@ void usb_device_usio::translate_input_tekken()
+@@ -400,7 +715,7 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::right:
  					if (value.pressed)
  					{
@@ -805,7 +809,7 @@ index 28d779460..db819f342 100644
  						if (player == 0)
  							digital_input_lm |= 0x4000;
  					}
-@@ -408,26 +719,26 @@ void usb_device_usio::translate_input_tekken()
+@@ -408,26 +723,26 @@ void usb_device_usio::translate_input_tekken()
  				case usio_btn::tekken_button1: // or "2D / 3D Switch" button for shooter games
  					if (value.pressed)
  					{
@@ -837,7 +841,20 @@ index 28d779460..db819f342 100644
  					break;
  				case usio_btn::card_tapping:
  					if (value.pressed)
-@@ -506,8 +817,14 @@ void usb_device_usio::translate_input_tekken()
+@@ -441,9 +756,9 @@ void usb_device_usio::translate_input_tekken()
+ 		const auto write_gun_data = [&](u16 x, u16 y)
+ 		{
+ 			const le_t<u16> positions[2] = {x, y};
+-			std::memcpy(response.data() - io_index * 0x80 + 0x100 + 32 + player_index * sizeof(u32), &positions, sizeof(u32));
+-			std::memcpy(response.data() - io_index * 0x80 + 0x100 + 41 + player_index * sizeof(s16), &status.vital_sensors[player_index], sizeof(s8));
+-			std::memcpy(response.data() - io_index * 0x80 + 0x100 + 48, &status.wheel_rotation, sizeof(s8));
++			std::memcpy(response.data() + 0x80 + io_index * 0x80 + 32 + player_index * sizeof(u32), &positions, sizeof(u32));
++			std::memcpy(response.data() + 0x80 + io_index * 0x80 + 41 + player_index * sizeof(s16), &status.vital_sensors[player_index], sizeof(s8));
++			std::memcpy(response.data() + 0x80 + io_index * 0x80 + 48, &status.wheel_rotation, sizeof(s8));
+ 		};
+ 
+ 		if (const auto& pad = ::at32(handler->GetPads(), player); pad->is_connected() && !pad->is_copilot())
+@@ -506,8 +821,14 @@ void usb_device_usio::translate_input_tekken()
  
  	for (usz i = 0; i < 2; i++)
  	{
@@ -854,7 +871,7 @@ index 28d779460..db819f342 100644
  	}
  
  	std::memcpy(response.data(), &digital_input_lm, sizeof(u16));
-@@ -595,6 +912,9 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
+@@ -595,6 +916,9 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
  		case usio_reg::set_expansion_mode:
  		{
  			usio_log.trace("SetExpansionMode: 0x%04X", get_u16("SetExpansionMode"));
@@ -864,7 +881,7 @@ index 28d779460..db819f342 100644
  			break;
  		}
  		case usio_reg::set_hopper_request_0:
-@@ -603,6 +923,7 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
+@@ -603,6 +927,7 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
  		case usio_reg::set_hopper_request_3:
  		{
  			usio_log.trace("SetHopperRequest(Hopper: %d, Request: 0x%04X)", (reg - static_cast<u16>(usio_reg::set_hopper_request_0)) / usio_hopper_stride, get_u16("SetHopperRequest"));
@@ -872,7 +889,7 @@ index 28d779460..db819f342 100644
  			break;
  		}
  		case usio_reg::set_hopper_limit_0:
-@@ -613,6 +934,12 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
+@@ -613,6 +938,12 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
  			usio_log.trace("SetHopperLimit(Hopper: %d, Limit: 0x%04X)", (reg - static_cast<u16>(usio_reg::set_hopper_limit_0)) / usio_hopper_stride, get_u16("SetHopperLimit"));
  			break;
  		}
@@ -885,7 +902,7 @@ index 28d779460..db819f342 100644
  		case usio_reg::card_reader_0_status:
  		case usio_reg::card_reader_0_unk:
  		case usio_reg::card_reader_1_status:
-@@ -637,7 +964,10 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
+@@ -637,7 +968,10 @@ void usb_device_usio::usio_write(u8 channel, u16 reg, std::vector<u8>& data)
  		auto& memory = g_fxo->get<usio_memory>().backup_memory;
  		const usz addr_end = reg + data.size();
  		if (data.size() > 0 && page < usio_memory::page_count && addr_end <= usio_memory::page_size)
@@ -896,7 +913,7 @@ index 28d779460..db819f342 100644
  		else
  			usio_log.error("Usio sram invalid write operation(page: 0x%02X, addr: 0x%04X, size: 0x%04X, data: %s)", page, reg, data.size(), fmt::buf_to_hexstring(data.data(), data.size()));
  	}
-@@ -662,6 +992,88 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
+@@ -662,6 +996,88 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
  			// Purpose seems related to connectivity check
  			response = {0x00, 0x00, 0x00, 0x00, 0x74, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x7E, 0x00, 0x7E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
  			write_to_ptr<le_t<u16>>(response, 0, static_cast<u16>(get_timestamp() / 1000));
@@ -985,7 +1002,7 @@ index 28d779460..db819f342 100644
  			break;
  		}
  		case usio_reg::card_reader_0_status:
-@@ -674,8 +1086,13 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
+@@ -674,8 +1090,13 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
  		}
  		case usio_reg::input_tekken:
  		{
@@ -1001,7 +1018,7 @@ index 28d779460..db819f342 100644
  			break;
  		}
  		case usio_reg::input_taiko:
-@@ -687,9 +1104,11 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
+@@ -687,9 +1108,11 @@ void usb_device_usio::usio_read(u8 channel, u16 reg, u16 size)
  		case usio_reg::firmware_info_0:
  		case usio_reg::firmware_info_1:
  		{
@@ -1014,7 +1031,7 @@ index 28d779460..db819f342 100644
  			constexpr std::array<u8, 0x180> info {0x4E, 0x42, 0x47, 0x49, 0x2E, 0x3B, 0x55, 0x53, 0x49, 0x4F, 0x30, 0x31, 0x3B, 0x56, 0x65, 0x72, 0x31, 0x2E, 0x30, 0x30, 0x3B, 0x4A, 0x50, 0x4E, 0x2C, 0x4D, 0x75, 0x6C, 0x74, 0x69, 0x70, 0x75, 0x72, 0x70, 0x6F, 0x73, 0x65, 0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x50, 0x50, 0x47, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4E, 0x42, 0x47, 0x49, 0x31, 0x3B, 0x55, 0x53, 0x49, 0x4F, 0x30, 0x31, 0x3B, 0x56, 0x65, 0x72, 0x31, 0x2E, 0x30, 0x30, 0x3B, 0x4A, 0x50, 0x4E, 0x2C, 0x4D, 0x75, 0x6C, 0x74, 0x69, 0x70, 0x75, 0x72, 0x70, 0x6F, 0x73, 0x65, 0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x50, 0x50, 0x47, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x13, 0x00, 0x30, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03, 0x02, 0x00, 0x08, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x03, 0x00, 0x75, 0x6C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4E, 0x42, 0x47, 0x49, 0x32, 0x3B, 0x55, 0x53, 0x49, 0x4F, 0x30, 0x31, 0x3B, 0x56, 0x65, 0x72, 0x31, 0x2E, 0x30, 0x30, 0x3B, 0x4A, 0x50, 0x4E, 0x2C, 0x4D, 0x75, 0x6C, 0x74, 0x69, 0x70, 0x75, 0x72, 0x70, 0x6F, 0x73, 0x65, 0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x50, 0x50, 0x47, 0x2E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x13, 0x00, 0x30, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03, 0x02, 0x00, 0x08, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x03, 0x00, 0x75, 0x6C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
  			response = {info.begin() + (reg - static_cast<u16>(usio_reg::firmware_info_0)), info.end()};
  			break;
-@@ -768,6 +1187,17 @@ void usb_device_usio::interrupt_transfer(u32 buf_size, u8* buf, u32 endpoint, Us
+@@ -768,6 +1191,17 @@ void usb_device_usio::interrupt_transfer(u32 buf_size, u8* buf, u32 endpoint, Us
  
  	is_used = true;
  

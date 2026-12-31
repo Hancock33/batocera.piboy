@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Martin <dmanlfc@gmail.com>
+Date: Tue, 25 Jan 2022 17:18:38 +1000
+Subject: [PATCH] screenshots: use /userdata/screenshots
+
+Save screenshots in the Batocera screenshots folder and look for them there.
+---
+ rpcs3/Emu/system_utils.cpp                  | 2 +-
+ rpcs3/rpcs3qt/gs_frame.cpp                  | 3 ++-
+ rpcs3/rpcs3qt/screenshot_manager_dialog.cpp | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/rpcs3/Emu/system_utils.cpp b/rpcs3/Emu/system_utils.cpp
+index d27350494..6fdb94fae 100644
+--- a/rpcs3/Emu/system_utils.cpp
++++ b/rpcs3/Emu/system_utils.cpp
+@@ -315,7 +315,7 @@ namespace rpcs3::utils
+ 
+ 	std::string get_screenshots_dir()
+ 	{
+-		return fs::get_config_dir() + "screenshots/";
++		return "/userdata/screenshots/";
+ 	}
+ 
+ 	std::string get_commerce_dir()
+diff --git a/rpcs3/rpcs3qt/gs_frame.cpp b/rpcs3/rpcs3qt/gs_frame.cpp
+index 24ae3d20e..1b5d6b098 100644
+--- a/rpcs3/rpcs3qt/gs_frame.cpp
++++ b/rpcs3/rpcs3qt/gs_frame.cpp
+@@ -10,6 +10,7 @@
+ #include "Emu/System.h"
+ #include "Emu/system_config.h"
+ #include "Emu/system_progress.hpp"
++#include "Emu/system_utils.hpp"
+ #include "Emu/savestate_utils.hpp"
+ #include "Emu/IdManager.h"
+ #include "Emu/Audio/audio_utils.h"
+@@ -885,7 +886,7 @@ void gs_frame::take_screenshot(std::vector<u8>&& data, u32 sshot_width, u32 ssho
+ 			screenshot_log.notice("Taking screenshot (%dx%d)", sshot_width, sshot_height);
+ 
+ 			const std::string& id = Emu.GetTitleID();
+-			std::string screen_path = fs::get_config_dir() + "screenshots/";
++			std::string screen_path = rpcs3::utils::get_screenshots_dir();
+ 			if (!id.empty())
+ 			{
+ 				screen_path += id + "/";
+diff --git a/rpcs3/rpcs3qt/screenshot_manager_dialog.cpp b/rpcs3/rpcs3qt/screenshot_manager_dialog.cpp
+index a03192190..1531bfc43 100644
+--- a/rpcs3/rpcs3qt/screenshot_manager_dialog.cpp
++++ b/rpcs3/rpcs3qt/screenshot_manager_dialog.cpp
+@@ -112,7 +112,7 @@ void screenshot_manager_dialog::reload()
+ 	const sort_filter s_filter = static_cast<sort_filter>(m_combo_sort_filter->currentData().toInt());
+ 	const QString game_filter = m_combo_game_filter->currentData().toString();
+ 
+-	const std::string screenshot_path_rpcs3 = fs::get_config_dir() + "screenshots/";
++	const std::string screenshot_path_rpcs3 = rpcs3::utils::get_screenshots_dir();
+ 	const std::string screenshot_path_cell  = rpcs3::utils::get_hdd0_dir() + "/photo/";
+ 
+ 	std::vector<std::string> folders;
