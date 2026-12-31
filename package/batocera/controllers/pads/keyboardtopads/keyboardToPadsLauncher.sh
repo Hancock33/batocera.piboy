@@ -30,8 +30,10 @@ reportOnceConfigurationAvailable "${PHYSDEV}"
 
 # get the name / vid / pid
 PHYSNAME=$(evtest --info "${PHYSDEV}" | grep -E '^Input device name:' | sed -e s+"^Input device name: \"\(.*\)\"$"+"\1"+)
-PHYSVID=$( evtest --info "${PHYSDEV}" | grep -E '^Input device ID:'   | sed -e s+"^Input device ID: bus.*vendor 0x\([a-f0-9]*\) product .*$"+"\1"+  | sed -e s+'^\(...\)$'+'0\1'+)
-PHYSPID=$( evtest --info "${PHYSDEV}" | grep -E '^Input device ID:'   | sed -e s+"^Input device ID: bus.*product 0x\([a-f0-9]*\) version .*$"+"\1"+ | sed -e s+'^\(...\)$'+'0\1'+)
+PHYSVID=$( evtest --info "${PHYSDEV}" | grep -E '^Input device ID:'   | sed -e s+"^Input device ID: bus.*vendor 0x\([a-f0-9]*\) product .*$"+"\1"+)
+PHYSVID=$(printf '%04x' "0x${PHYSVID}")
+PHYSPID=$( evtest --info "${PHYSDEV}" | grep -E '^Input device ID:'   | sed -e s+"^Input device ID: bus.*product 0x\([a-f0-9]*\) version .*$"+"\1"+)
+PHYSPID=$(printf '%04x' "0x${PHYSPID}")
 
 CONFIGNAME=$(getConfigName "${PHYSNAME}" "${PHYSVID}" "${PHYSPID}")
 CONFIGFILE=""
