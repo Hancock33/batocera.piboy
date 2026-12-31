@@ -65,6 +65,14 @@ custom_features:
     choices:
       Disabled (Default): "false"
       Enabled: "true"
+  duckstation_gfxbackend:
+    submenu: DISPLAY
+    prompt: GRAPHICS API
+    description: Choose which graphics API library to use.
+    choices:
+      Vulkan: Vulkan
+      OpenGL: OpenGL
+      Software: Software
   duckstation_vsync:
     submenu: DISPLAY
     prompt: VSYNC
@@ -315,6 +323,10 @@ custom_features:
     choices:
       'Off': "false"
       On (Default): "true"
+cores:
+  duckstation:
+    systems:
+      - psx
 file_extensions:
   - cbn
   - ccd

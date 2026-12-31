@@ -15,9 +15,7 @@ DUCKSTATION_DEPENDENCIES += fontconfig freetype harfbuzz jpeg libbacktrace libcu
 DUCKSTATION_DEPENDENCIES += libsoundtouch libxcb libzip noto-cjk-fonts plutosvg plutovg qt6base
 DUCKSTATION_DEPENDENCIES += qt6tools sdl3 spirv-cross sqlite stenzek-shaderc
 DUCKSTATION_DEPENDENCIES += udev wayland webp xlib_libX11 zlib zstd
-$(eval $(call register,duckstation.emulator.yml))
-$(eval $(call register,duckstation.duckstation.core.yml))
-$(eval $(call register-if-kconfig,BR2_PACKAGE_BATOCERA_VULKAN,gfxbackend.duckstation.emulator.yml))
+DUCKSTATION_EMULATOR_INFO = duckstation.emulator.yml
 
 DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
 
