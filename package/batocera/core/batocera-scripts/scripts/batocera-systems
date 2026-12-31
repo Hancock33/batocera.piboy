@@ -1893,7 +1893,7 @@ systems = {
     # https://github.com/libretro/xmil-libretro/blob/master/README.MD
     "x1": { "name": "Sharp X1", "biosFiles": [
         { "md5": "eeeea1cd29c6e0e8b094790ae969bfa7", "file": "bios/xmil/IPLROM.X1" },
-        { "md5": "56c28adcf1f3a2f87cf3d57c378013f5", "file": "bios/xmil/iplrom.x1t" }
+        { "md5": "56c28adcf1f3a2f87cf3d57c378013f5", "file": "bios/xmil/IPLROM.X1T" }
     ] },
 
     # https://github.com/libretro/libretro-super/blob/master/dist/info/px68k_libretro.info
