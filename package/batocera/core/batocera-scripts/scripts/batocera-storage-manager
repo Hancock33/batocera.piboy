@@ -234,6 +234,11 @@ mount_partition() {
         log_msg "MOUNT: [$PART_DEV] Success at $MOUNT_POINT"
     fi
 
+    # /userdata/roms is where the pool is mounted, it cannot be one of its own branches
+    if [ "$MOUNT_POINT" = "/userdata" ]; then
+        return 0
+    fi
+
     # Check Content & Merge
     if [ -d "$MOUNT_POINT/roms" ]; then
         log_msg "VALID: [$PART_DEV] /roms found at $MOUNT_POINT"
@@ -401,9 +406,9 @@ handle_partition_event() {
     local part_dev="/dev/$devname"
     local props=$(udevadm info --query=property --name="$part_dev")
 
-    # Check for 'Hidden' or 'No Automount'
-    local attrs=$(echo "$props" | grep 'ID_PART_ENTRY_ATTRIBUTES=' | cut -d= -f2)
-    if [[ "$attrs" =~ ^0x[456789abcdefABCDEF] ]]; then
+    # Check for 'Hidden' (bit 62) or 'No Automount' (bit 63), GPT only: 0x80 is the DOS boot flag
+    local attrs=$(echo "$props" | grep '^ID_PART_ENTRY_FLAGS=' | cut -d= -f2)
+    if [[ "$attrs" =~ ^0x[4-9a-fA-F][0-9a-fA-F]{15}$ ]]; then
         log_msg "SKIP: [$devname] Hidden or No-Automount attribute detected ($attrs)."
         exit 0
     fi
@@ -693,7 +698,7 @@ case "$COMMAND" in
     VALID_BRANCHES="$BASE_DIR"
 
     while read -r branch; do
-        if [ -n "$branch" ]; then
+        if [ -n "$branch" ] && [ "$branch" != "$POOL_PATH" ]; then
             if [ -d "$branch" ]; then
                 VALID_BRANCHES="${VALID_BRANCHES}:${branch}"
             else
@@ -874,7 +879,7 @@ case "$COMMAND" in
         move_internal_roms
     fi
 
-    FULL_BRANCHES=$(batocera-settings-get -f "$BOOT_CONF_FILE" "$CONFIG_KEY" | cut -d'@' -f2)
+    FULL_BRANCHES=$(batocera-settings-get -f "$BOOT_CONF_FILE" "$CONFIG_KEY" | cut -d'@' -f2 | tr ':' '\n' | grep -vxF "$POOL_PATH" | paste -sd: -)
     # Ensure BASE_DIR is first in the list
     BRANCHES_CMD="$BASE_DIR:$FULL_BRANCHES"
 
@@ -940,7 +945,8 @@ case "$COMMAND" in
 
     # Check the configuration to see what is left
     CURRENT_CONFIG=$(batocera-settings-get -f "$BOOT_CONF_FILE" "$CONFIG_KEY")
-    CLEAN_CONFIG=$(echo "$CURRENT_CONFIG" | cut -d'@' -f2) # Remove the key part if present
+    # Remove the key part if present, and the mountpoint if it was saved as a branch
+    CLEAN_CONFIG=$(echo "$CURRENT_CONFIG" | cut -d'@' -f2 | tr ':' '\n' | grep -vxF "$POOL_PATH" | paste -sd: -)
 
     BASE_DIR="/userdata/.roms_base"
 
