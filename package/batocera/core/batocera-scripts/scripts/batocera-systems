@@ -1378,11 +1378,10 @@ systems = {
 
     # https://github.com/RetroPie/RetroPie-Setup/wiki/PC-9800#bios
     "pc98": { "name": "NEC PC-9800", "biosFiles": [
-        # np2kai only opens bios.rom, sound.rom and itf.rom in lower case
-        { "md5": "e246140dec5124c5e404869a84caefce", "file": "bios/np2kai/bios.rom" },
-        { "md5": "2af6179d7de4893ea0b705c00e9a98d6", "file": "bios/np2kai/FONT.ROM" },
-        { "md5": "caf90f22197aed6f14c471c21e64658d", "file": "bios/np2kai/sound.rom" },
-        { "md5": "e9fc3890963b12cf15d0a2eea5815b72", "file": "bios/np2kai/itf.rom" },
+        # np2kai only opens bios.rom and sound.rom in lower case, and has its own itf.rom built in
+        { "md5": [ "e246140dec5124c5e404869a84caefce", "cd237e16e7e77c06bb58540e9e9fca68" ], "file": "bios/np2kai/bios.rom" },
+        { "md5": [ "2af6179d7de4893ea0b705c00e9a98d6", "38d32748ae49d1815b0614970849fd40" ], "file": "bios/np2kai/FONT.ROM" },
+        { "md5": [ "caf90f22197aed6f14c471c21e64658d", "524473c1a5a03b17e21d86a0408ff827" ], "file": "bios/np2kai/sound.rom" },
         { "md5": "7da1e5b7c482d4108d22a5b09631d967", "file": "bios/np2kai/font.bmp" },
         { "md5": "d94546e70f17fd899be8df3544ab6cbb", "file": "bios/np2kai/2608_BD.WAV" },
         { "md5": "d71004351c8bbfdad53b18222c061d49", "file": "bios/np2kai/2608_SD.WAV" },
