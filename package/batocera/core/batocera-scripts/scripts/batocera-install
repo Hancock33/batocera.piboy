@@ -33,12 +33,12 @@ determine_part_prefix() {
     # /dev/sda1      => /dev/sda
 
     # sometimes, it's pX, sometimes just an X : http://www.tldp.org/HOWTO/Partition-Mass-Storage-Definitions-Naming-HOWTO/x160.html
-    if echo "${1}" | grep -qE 'p[0-9]$'
+    if echo "${1}" | grep -qE '[0-9]p[0-9]+$'
     then
-	echo "$1" | sed -e s+'p[0-9]$'+''+
+	echo "$1" | sed -e s+'p[0-9]*$'+''+
 	return 0
     fi
-    echo "$1" | sed -e s+'[0-9]$'++
+    echo "$1" | sed -e s+'[0-9]*$'++
 }
 
 disks_to_keep() {

@@ -9,6 +9,9 @@ UBOOT_ANBERNIC_H700_SOURCE = u-boot-$(UBOOT_ANBERNIC_H700_VERSION).tar.bz2
 UBOOT_ANBERNIC_H700_SITE = https://u-boot.osuosl.org
 UBOOT_ANBERNIC_H700_LICENSE = GPL-2.0+
 UBOOT_ANBERNIC_H700_LICENSE_FILES = Licenses/README
+UBOOT_ANBERNIC_H700_DEPENDENCIES = host-bison host-dtc host-flex host-gnutls host-openssl
+UBOOT_ANBERNIC_H700_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
+UBOOT_ANBERNIC_H700_USE_GCC = YES
 
 UBOOT_ANBERNIC_H700_INSTALL_IMAGES = YES
 
@@ -21,9 +24,6 @@ UBOOT_ANBERNIC_H700_EXTRA_DOWNLOADS = \
 UBOOT_ANBERNIC_H700_STUB_VERSION = 712653d11230b2450061ddb8e25f31e072da7a48
 UBOOT_ANBERNIC_H700_EXTRA_DOWNLOADS += \
 	https://github.com/Jacob-Matthew-Cook/h700-suspend-stub/archive/$(UBOOT_ANBERNIC_H700_STUB_VERSION).tar.gz
-
-UBOOT_ANBERNIC_H700_DEPENDENCIES = host-bison host-dtc host-flex host-gnutls host-openssl
-UBOOT_ANBERNIC_H700_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
 
 # Extract Arm Trusted Firmware
 define UBOOT_ANBERNIC_H700_EXTRACT_TFA

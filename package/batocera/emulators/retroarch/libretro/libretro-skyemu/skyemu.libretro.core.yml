@@ -38,11 +38,11 @@ systems:
   - name: gba
     file_extensions:
       add:
-        - gbx
+        - gba
   - name: gbc
     file_extensions:
       add:
-        - gbx
+        - gbc
   - name: nds
     file_extensions:
       add:

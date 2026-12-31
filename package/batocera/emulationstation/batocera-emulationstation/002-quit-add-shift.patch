@@ -13,10 +13,10 @@ interface.
  4 files changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/es-app/src/main.cpp b/es-app/src/main.cpp
-index eed0ce2..b5c85d7 100644
+index 74d7f6b..c1718a9 100644
 --- a/es-app/src/main.cpp
 +++ b/es-app/src/main.cpp
-@@ -818,8 +818,9 @@ int main(int argc, char* argv[])
+@@ -819,8 +819,9 @@ int main(int argc, char* argv[])
  					}
  				}				
  
@@ -60,10 +60,10 @@ index 83d4f19..4f2a2d5 100644
  		return true;
  
 diff --git a/es-core/src/utils/Platform.cpp b/es-core/src/utils/Platform.cpp
-index 55ad292..16b1278 100644
+index efe3fb4..ae5d744 100644
 --- a/es-core/src/utils/Platform.cpp
 +++ b/es-core/src/utils/Platform.cpp
-@@ -34,6 +34,8 @@ namespace Utils
+@@ -35,6 +35,8 @@ namespace Utils
  {
  	namespace Platform
  	{
@@ -72,7 +72,7 @@ index 55ad292..16b1278 100644
  		ProcessStartInfo::ProcessStartInfo()
  		{
  			window = nullptr;
-@@ -232,6 +234,8 @@ namespace Utils
+@@ -233,6 +235,8 @@ namespace Utils
  				break;
  			}
  

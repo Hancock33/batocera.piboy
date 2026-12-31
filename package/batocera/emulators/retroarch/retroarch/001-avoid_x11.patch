@@ -5,14 +5,14 @@ Subject: [PATCH] x11_common: do not look up strings with the X input context
 
 Remove the UTF-8 text input code.
 ---
- gfx/common/x11_common.c |   21 ++++-----------------
+ gfx/common/x11_common.c | 21 ++++-----------------
  1 file changed, 4 insertions(+), 17 deletions(-)
 
 diff --git a/gfx/common/x11_common.c b/gfx/common/x11_common.c
-index f04be02..ebd7ed7 100644
+index 891fc56..3ef4e01 100644
 --- a/gfx/common/x11_common.c
 +++ b/gfx/common/x11_common.c
-@@ -1324,22 +1324,10 @@ static void x11_handle_key_event(unsigned keycode, XEvent *event,
+@@ -1347,22 +1347,10 @@ static void x11_handle_key_event(unsigned keycode, XEvent *event,
           char keybuf[32];
  
           keybuf[0] = '\0';
@@ -35,7 +35,7 @@ index f04be02..ebd7ed7 100644
        }
        else
           keysym = XLookupKeysym(&event->xkey,
-@@ -3001,12 +2989,13 @@ bool x11_presentable(void *data)
+@@ -3032,12 +3020,13 @@ bool x11_presentable(void *data)
  
  bool x11_has_focus(void *data)
  {
@@ -51,7 +51,7 @@ index f04be02..ebd7ed7 100644
  }
  
  bool x11_connect(void)
-@@ -3099,9 +3088,7 @@ void x11_update_title(void *data)
+@@ -3131,9 +3120,7 @@ void x11_update_title(void *data)
  
  bool x11_input_ctx_new(bool true_full)
  {

@@ -6,31 +6,31 @@ Subject: [PATCH] config: use the SDL gamepad layout by default
 Default controls for pads SDL knows the layout of, instead of raw button
 numbers that differ between pads.
 ---
- src/joystick.c |   94 ++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ src/joystick.c |    94 ++++++++++++++++++++++++++++++++++++++++++++++++++---
  1 file changed, 90 insertions(+), 4 deletions(-)
 
 diff --git a/src/joystick.c b/src/joystick.c
-index 25a853f..b5605fb 100644
+index 3f87d46..5d16fa3 100644
 --- a/src/joystick.c
 +++ b/src/joystick.c
-@@ -28,6 +28,7 @@
- #include "varz.h"
- #include "video.h"
+@@ -26,6 +26,7 @@
+ #include "nortsong.h"
+ #include "opentyr.h"
  
 +#include <SDL_gamecontroller.h>
  #include <assert.h>
  #include <ctype.h>
- #include <string.h>
-@@ -262,7 +263,7 @@ void init_joysticks(void)
+ #include <math.h>
+@@ -261,7 +262,7 @@ void init_joysticks(void)
  	if (ignore_joystick)
  		return;
  	
--	if (SDL_InitSubSystem(SDL_INIT_JOYSTICK))
-+	if (SDL_InitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER))
+-	if (SDL_InitSubSystem(SDL_INIT_JOYSTICK) != 0)
++	if (SDL_InitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) != 0)
  	{
- 		fprintf(stderr, "warning: failed to initialize joystick system: %s\n", SDL_GetError());
+ 		logWarn("Failed to initialize SDL joystick: %s", SDL_GetError());
  		ignore_joystick = true;
-@@ -313,13 +314,98 @@ void deinit_joysticks(void)
+@@ -312,13 +313,98 @@ void deinit_joysticks(void)
  	
  	free(joystick);
  	
@@ -130,7 +130,7 @@ index 25a853f..b5605fb 100644
  	// defaults: first 2 axes, first hat, first 6 buttons
  	for (uint a = 0; a < COUNTOF(joystick[j].assignment); a++)
  	{
-@@ -375,7 +461,7 @@ static const char* const assignment_names[] =
+@@ -374,7 +460,7 @@ static const char* const assignment_names[] =
  
  bool load_joystick_assignments(Config *config, int j)
  {
@@ -139,7 +139,7 @@ index 25a853f..b5605fb 100644
  	if (section == NULL)
  		return false;
  	
-@@ -409,7 +495,7 @@ bool load_joystick_assignments(Config *config, int j)
+@@ -408,7 +494,7 @@ bool load_joystick_assignments(Config *config, int j)
  
  bool save_joystick_assignments(Config *config, int j)
  {

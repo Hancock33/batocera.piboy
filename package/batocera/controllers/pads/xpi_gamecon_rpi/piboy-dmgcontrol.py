@@ -200,7 +200,7 @@ def load_fan_config():
                     t, d = chunk.split(":")
                     pairs.append((int(t), _clamp(int(d))))
                 custom_curve = sorted(pairs) or None
-    except (OSError, KeyError, ValueError) as e:
+    except (OSError, KeyError, ValueError, configparser.Error) as e:
         log("fan config unreadable (%s), using '%s'" % (e, FAN_DEFAULT_PROFILE))
         profile = FAN_DEFAULT_PROFILE
 

@@ -9,7 +9,7 @@ Allow the system to be shut down from the network.
  1 file changed, 9 insertions(+)
 
 diff --git a/es-app/src/services/HttpServerThread.cpp b/es-app/src/services/HttpServerThread.cpp
-index f42f377..d5a1291 100644
+index d9fff3d..294de74 100644
 --- a/es-app/src/services/HttpServerThread.cpp
 +++ b/es-app/src/services/HttpServerThread.cpp
 @@ -41,6 +41,7 @@ Misc APIS

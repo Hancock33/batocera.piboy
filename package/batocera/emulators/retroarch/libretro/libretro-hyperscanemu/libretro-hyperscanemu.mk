@@ -3,8 +3,8 @@
 # libretro-hyperscanemu
 #
 ################################################################################
-# Version: Commits on Dec 26, 2026
-LIBRETRO_HYPERSCANEMU_VERSION = 107eec31cd4abd5b24dac30bc9b8387755fdff90
+# Version: Commits on Dec 29, 2026
+LIBRETRO_HYPERSCANEMU_VERSION = a9e138673b94999f2946516ed2f5bd12bb42a388
 LIBRETRO_HYPERSCANEMU_SITE = $(call github,AloysHF,HyperScanEmu,$(LIBRETRO_HYPERSCANEMU_VERSION))
 LIBRETRO_HYPERSCANEMU_LICENSE = BSD-3-Clause
 LIBRETRO_HYPERSCANEMU_LICENSE_FILES = LICENSE

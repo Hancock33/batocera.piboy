@@ -48,7 +48,9 @@ while [ -z "$win" ] && [ $n -lt 20 ]; do
 done
 [ -n "$win" ] || exit 0
 set -- $(xdotool getdisplaygeometry)
-while geometry=$(xdotool getwindowgeometry --shell "$win" 2>/dev/null); do
+# X may give the number of a closed window to another one, so look for the name as well
+while xdotool search --name gpuDX11 2>/dev/null | grep -qx "$win"; do
+    geometry=$(xdotool getwindowgeometry --shell "$win" 2>/dev/null) || break
     eval "$geometry"
     x=$((($1 - WIDTH) / 2))
     y=$(($2 - HEIGHT))
@@ -57,13 +59,6 @@ while geometry=$(xdotool getwindowgeometry --shell "$win" 2>/dev/null); do
     sleep 1
 done
 """
-
-
-def _sync_directories(source_dir: Path, dest_dir: Path, /) -> None:
-    dcmp = filecmp.dircmp(source_dir, dest_dir)
-    # Files that are only in the source directory or are different
-    for name in [*dcmp.diff_files, *dcmp.left_only]:
-        shutil.copy2(source_dir / name, dest_dir / name)
 
 
 @cached_dataclass
@@ -97,12 +92,9 @@ class Demul(Emulator):
         # Create dir & copy demul binary to wine bottle as necessary
         source_emu = Path('/usr/bin/demul')
 
-        if not emupath.exists():
-            shutil.copytree(source_emu, emupath)
-
-        # Check binary then copy updated files as necessary
-        if not filecmp.cmp(source_emu / 'demul.exe', emupath / 'demul.exe'):
-            _sync_directories(source_emu, emupath)
+        # also when the binary changed, with the subfolders as the plugins have to match it
+        if not (emupath / 'demul.exe').is_file() or not filecmp.cmp(source_emu / 'demul.exe', emupath / 'demul.exe'):
+            shutil.copytree(source_emu, emupath, dirs_exist_ok=True)
 
         wine_runner.install_wine_trick('d3dcompiler_47', environment={'WINEARCH': 'win32'})
 
@@ -123,8 +115,7 @@ class Demul(Emulator):
         config_file = emupath / 'Demul.ini'
         config = CaseSensitiveRawConfigParser()
         if config_file.exists():
-            with config_file.open(encoding='utf_8_sig') as fp:
-                config.read_file(fp)
+            config.read_or_reset(config_file, encoding='utf_8_sig')
 
         plugins = SAVES / 'demul' / 'demul' / 'plugins'
         if not plugins.exists():
@@ -155,8 +146,7 @@ class Demul(Emulator):
         gpu_config_file = emupath / 'gpuDX11old.ini'
         gpu_config = CaseSensitiveRawConfigParser()
         if gpu_config_file.exists():
-            with gpu_config_file.open(encoding='utf_8_sig') as fp:
-                gpu_config.read_file(fp)
+            gpu_config.read_or_reset(gpu_config_file, encoding='utf_8_sig')
 
         if not gpu_config.has_section('main'):
             gpu_config.add_section('main')

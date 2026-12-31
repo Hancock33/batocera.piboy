@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] ram: make room for the display start address
+
+It is added to the XRAM address, so a game that sets it wrote up to 255
+bytes past the 124 of a bank and corrupted the heap.
+---
+ ram.cpp | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/ram.cpp b/ram.cpp
+index ad7354f..8554c96 100644
+--- a/ram.cpp
++++ b/ram.cpp
+@@ -25,9 +25,9 @@ VE_VMS_RAM::VE_VMS_RAM()
+ 
+    data      = new byte[1024];
+    wram      = new byte[512];
+-   xram0     = new byte[0x7C];
+-   xram1     = new byte[0x7C];
+-   xram2     = new byte[0x7C];
++   xram0     = new byte[0x200];
++   xram1     = new byte[0x200];
++   xram2     = new byte[0x200];
+ 
+    T1RL_data = 0;
+    T1RH_data = 0;

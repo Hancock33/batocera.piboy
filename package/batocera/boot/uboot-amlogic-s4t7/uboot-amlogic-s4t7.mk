@@ -8,6 +8,10 @@ UBOOT_AMLOGIC_S4T7_VERSION = a7b06ca0498f2da0faf14e75148b5075c84d7381
 UBOOT_AMLOGIC_S4T7_SITE = $(call github,khadas,u-boot,$(UBOOT_AMLOGIC_S4T7_VERSION))
 UBOOT_AMLOGIC_S4T7_BRANCH = khadas-vims-v2019.01-mainline
 UBOOT_AMLOGIC_S4T7_LICENSE = GPL-2.0+
+UBOOT_AMLOGIC_S4T7_DEPENDENCIES = host-bison host-flex host-openssl
+UBOOT_AMLOGIC_S4T7_DEPENDENCIES += host-toolchain-optional-linaro-aarch64-elf
+UBOOT_AMLOGIC_S4T7_DEPENDENCIES += host-toolchain-optional-xpack-riscv-none-embed host-xxd host-zip
+UBOOT_AMLOGIC_S4T7_USE_GCC = YES
 
 UBOOT_AMLOGIC_S4T7_BOARDS = kvim4
 
@@ -16,10 +20,6 @@ UBOOT_AMLOGIC_S4T7_INSTALL_TARGET = NO
 
 # U-Boot and FIP use the bare-metal toolchains listed below.
 UBOOT_AMLOGIC_S4T7_ADD_TOOLCHAIN_DEPENDENCY = NO
-
-UBOOT_AMLOGIC_S4T7_DEPENDENCIES = host-bison host-flex host-openssl
-UBOOT_AMLOGIC_S4T7_DEPENDENCIES += host-toolchain-optional-linaro-aarch64-elf
-UBOOT_AMLOGIC_S4T7_DEPENDENCIES += host-toolchain-optional-xpack-riscv-none-embed host-xxd host-zip
 
 define UBOOT_AMLOGIC_S4T7_BUILD_CMDS
 	set -e; \

@@ -238,7 +238,7 @@ fi
 
 if [ "$command" = "tz" ]; then
     if test "$mode" = ""; then
-        at /usr/share/batocera/tz
+        cat /usr/share/batocera/tz
     else
         if test -f "/usr/share/zoneinfo/${mode}"; then
             echo "${mode}" > /etc/timezone

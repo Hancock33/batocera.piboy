@@ -186,6 +186,8 @@ class Moonlight(Emulator):
         # find the real game name
         with game_list.open() as f:
             for line in f:
+                if not line.strip():
+                    continue
                 try:
                     gfe_rom, gfe_game, conf_file_string = line.rstrip().split(';')
                     conf_file = Path(conf_file_string)

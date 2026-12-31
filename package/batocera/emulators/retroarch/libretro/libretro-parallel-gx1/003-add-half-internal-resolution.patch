@@ -5,19 +5,19 @@ Subject: [PATCH] libretro: add half internal resolution
 
 Allow rendering at 320x264 on slower boards.
 ---
- Source/Core/DolphinLibretro/Common/Options.c |    3 +-
- Source/Core/DolphinLibretro/Main.c           |   14 +++++-----
- Source/Core/DolphinLibretro/OutputD3D11.c    |    6 ++--
- Source/Core/DolphinLibretro/OutputD3D12.c    |    6 ++--
- Source/Core/DolphinLibretro/Video.c          |   20 +++++++++-----
- Source/Core/DolphinLibretro/Video.h          |    2 +
- Source/Core/VideoCommon/FramebufferManager.c |   36 +++++++++++++++++++-------
- Source/Core/VideoCommon/FramebufferManager.h |    7 ++++-
- Source/Core/VideoCommon/PixelShaderGen.c     |    7 ++++-
- Source/Core/VideoCommon/Present.c            |   12 ++++-----
- Source/Core/VideoCommon/TextureCache.c       |    8 +++++-
- Source/Core/VideoCommon/VideoConfigC.h       |    5 +++-
- 12 files changed, 83 insertions(+), 43 deletions(-)
+ Source/Core/DolphinLibretro/Common/Options.c |  3 ++-
+ Source/Core/DolphinLibretro/Main.c           | 14 +++++++-------
+ Source/Core/DolphinLibretro/OutputD3D11.c    |  6 +++---
+ Source/Core/DolphinLibretro/OutputD3D12.c    |  6 +++---
+ Source/Core/DolphinLibretro/Video.c          | 16 +++++++++++-----
+ Source/Core/DolphinLibretro/Video.h          |  2 ++
+ Source/Core/VideoCommon/FramebufferManager.c | 36 ++++++++++++++++++++++++++----------
+ Source/Core/VideoCommon/FramebufferManager.h |  7 +++++--
+ Source/Core/VideoCommon/PixelShaderGen.c     |  7 +++++--
+ Source/Core/VideoCommon/Present.c            | 12 ++++++------
+ Source/Core/VideoCommon/TextureCache.c       |  8 +++++++-
+ Source/Core/VideoCommon/VideoConfigC.h       |  5 ++++-
+ 12 files changed, 81 insertions(+), 41 deletions(-)
 
 diff --git a/Source/Core/DolphinLibretro/Common/Options.c b/Source/Core/DolphinLibretro/Common/Options.c
 index 895ccec..5686380 100644
@@ -34,7 +34,7 @@ index 895ccec..5686380 100644
          {"3", "3x Native (1920x1584) for 1080p"},
          {"4", "4x Native (2560x2112) for 1440p"},
 diff --git a/Source/Core/DolphinLibretro/Main.c b/Source/Core/DolphinLibretro/Main.c
-index e38f04f..32a3929 100644
+index 6326a57..b0a9a7b 100644
 --- a/Source/Core/DolphinLibretro/Main.c
 +++ b/Source/Core/DolphinLibretro/Main.c
 @@ -176,7 +176,7 @@ static double frame_rate(void)
@@ -76,10 +76,10 @@ index e38f04f..32a3929 100644
     info->geometry.aspect_ratio = s_told.is_vr ? s_told.aspect * 2.0f : s_told.aspect;
  
 diff --git a/Source/Core/DolphinLibretro/OutputD3D11.c b/Source/Core/DolphinLibretro/OutputD3D11.c
-index aa36076..a591a6f 100644
+index 2a20d3c..eac0b36 100644
 --- a/Source/Core/DolphinLibretro/OutputD3D11.c
 +++ b/Source/Core/DolphinLibretro/OutputD3D11.c
-@@ -196,7 +196,7 @@ static libretro_output_t *make_output(uint32_t width, uint32_t height)
+@@ -211,7 +211,7 @@ static libretro_output_t *make_output(uint32_t width, uint32_t height)
  /* ---- The context */
  
  /* With the context lock held */
@@ -88,7 +88,7 @@ index aa36076..a591a6f 100644
  {
     libretro_output_t *output;
     struct gfx_device *gfx;
-@@ -219,7 +219,7 @@ static bool start_backend(const d3d11_interface_t *d3d, int scale)
+@@ -235,7 +235,7 @@ static bool start_backend(const d3d11_interface_t *d3d, int scale)
  
     /* made in this order, each taken by video_backend_init_shared */
     gfx = gfx_device_new();
@@ -97,7 +97,7 @@ index aa36076..a591a6f 100644
     {
        /* which takes the output with it */
        gfx_device_delete(gfx);
-@@ -252,7 +252,7 @@ bool libretro_d3d11_context_reset(void)
+@@ -268,7 +268,7 @@ bool libretro_d3d11_context_reset(void)
     s_v2 = d3d->interface_version >= RETRO_HW_RENDER_INTERFACE_D3D11_VERSION_2 ? d3d : NULL;
     s_depth = 0;
     libretro_d3d11_lock();
@@ -107,10 +107,10 @@ index aa36076..a591a6f 100644
     return started;
  }
 diff --git a/Source/Core/DolphinLibretro/OutputD3D12.c b/Source/Core/DolphinLibretro/OutputD3D12.c
-index 64f37b0..a13f84a 100644
+index 036de12..b0045bd 100644
 --- a/Source/Core/DolphinLibretro/OutputD3D12.c
 +++ b/Source/Core/DolphinLibretro/OutputD3D12.c
-@@ -291,7 +291,7 @@ static bool has_device1(void)
+@@ -307,7 +307,7 @@ static bool has_device1(void)
  }
  
  /* The context is there */
@@ -119,7 +119,7 @@ index 64f37b0..a13f84a 100644
  {
     const bool threaded = config_get_bool(&MAIN_CPU_THREAD);
     libretro_output_t *output;
-@@ -323,7 +323,7 @@ static bool start_backend(const d3d12_interface_t *d3d, int scale)
+@@ -340,7 +340,7 @@ static bool start_backend(const d3d12_interface_t *d3d, int scale)
  
     /* made in this order, each taken by video_backend_init_shared */
     gfx = gfx_device_new();
@@ -128,7 +128,7 @@ index 64f37b0..a13f84a 100644
     perf_query = gfx_perf_query_new();
     if (!video_backend_init_shared(gfx, perf_query, bounding_box_new()))
     {
-@@ -360,7 +360,7 @@ bool libretro_d3d12_context_reset(void)
+@@ -377,7 +377,7 @@ bool libretro_d3d12_context_reset(void)
              "Failed to create the D3D12 context on the frontend's device");
        return false;
     }
@@ -138,7 +138,7 @@ index 64f37b0..a13f84a 100644
     dx12_context_destroy();
     return false;
 diff --git a/Source/Core/DolphinLibretro/Video.c b/Source/Core/DolphinLibretro/Video.c
-index 325da0b..284ad3b 100644
+index 4923279..e0aaa2a 100644
 --- a/Source/Core/DolphinLibretro/Video.c
 +++ b/Source/Core/DolphinLibretro/Video.c
 @@ -78,6 +78,12 @@ int libretro_video_efb_scale(void)
@@ -154,7 +154,16 @@ index 325da0b..284ad3b 100644
  void libretro_video_set_upscaler_scale(int scale)
  {
     s_upscaler_scale = scale;
-@@ -169,7 +175,7 @@ static void context_destroy(void)
+@@ -106,7 +112,7 @@ int libretro_video_base_height(void)
+ 
+ void libretro_video_output_size(uint32_t *width, uint32_t *height)
+ {
+-   const int scale = libretro_video_efb_scale();
++   const float scale = libretro_video_frame_scale();
+    *width  = (uint32_t)(libretro_video_base_width() * scale);
+    *height = (uint32_t)(libretro_video_base_height() * scale);
+    libretro_output_set_size(*width, *height);
+@@ -201,7 +207,7 @@ static void context_destroy(void)
  
  #ifdef HAVE_DEKO3D
  /* The deko3d backend on the frontend's device, on a queue of its own */
@@ -163,7 +172,7 @@ index 325da0b..284ad3b 100644
  {
     const struct retro_hw_render_interface_deko3d *iface = NULL;
     struct deko_gfx_links links;
-@@ -209,7 +215,7 @@ static bool start_backend(void)
+@@ -242,7 +248,7 @@ static bool start_backend(void)
           if (!libretro_vulkan_take_interface())
              return false;
           libretro_video_attach_upscaler();
@@ -172,7 +181,7 @@ index 325da0b..284ad3b 100644
  #endif
  #ifdef _WIN32
        case RETRO_HW_CONTEXT_D3D11:
-@@ -219,7 +225,7 @@ static bool start_backend(void)
+@@ -252,7 +258,7 @@ static bool start_backend(void)
  #endif
  #ifdef HAVE_DEKO3D
        case RETRO_HW_CONTEXT_DEKO3D:
@@ -181,7 +190,7 @@ index 325da0b..284ad3b 100644
  #endif
  #ifdef HAVE_METAL
        case RETRO_HW_CONTEXT_METAL:
-@@ -231,7 +237,7 @@ static bool start_backend(void)
+@@ -264,7 +270,7 @@ static bool start_backend(void)
     /* the backend fills its info and brings itself up, where it needs no device of the
      * frontend's */
     return g_video_backend && g_video_backend->init
@@ -190,28 +199,11 @@ index 325da0b..284ad3b 100644
  }
  
  void libretro_video_context_reset(void)
-@@ -422,13 +428,13 @@ void libretro_video_init(void)
- 
- bool libretro_gl_context(gl_context_t *context)
- {
--   const int scale = libretro_video_efb_scale();
-+   const float scale = libretro_video_frame_scale();
-    const enum retro_hw_context_type type = libretro_hw_render.context_type;
- 
-    context->get_proc_address  = libretro_hw_render.get_proc_address;
-    context->video_cb          = libretro_video_cb;
--   context->backbuffer_width  = libretro_video_base_width() * scale;
--   context->backbuffer_height = libretro_video_base_height() * scale;
-+   context->backbuffer_width  = (unsigned)(libretro_video_base_width() * scale);
-+   context->backbuffer_height = (unsigned)(libretro_video_base_height() * scale);
-    context->is_gles           = type == RETRO_HW_CONTEXT_OPENGLES_VERSION
-          || type == RETRO_HW_CONTEXT_OPENGLES3;
-    return libretro_context_is_ready();
 diff --git a/Source/Core/DolphinLibretro/Video.h b/Source/Core/DolphinLibretro/Video.h
-index 4f4fa29..4aa7ade 100644
+index 039b6f4..a3eea9f 100644
 --- a/Source/Core/DolphinLibretro/Video.h
 +++ b/Source/Core/DolphinLibretro/Video.h
-@@ -19,6 +19,8 @@ int libretro_video_base_height(void);
+@@ -21,6 +21,8 @@ void libretro_video_output_size(uint32_t *width, uint32_t *height);
  /* The EFB scale the pictures are drawn and handed over at: the temporal upscaler's while it asks
   * for frames (libretro_video_set_upscaler_scale), else the option's */
  int libretro_video_efb_scale(void);
@@ -221,10 +213,10 @@ index 4f4fa29..4aa7ade 100644
  void libretro_video_set_upscaler_scale(int scale);
  /* Lets the video code know the frontend's temporal upscaler for the context just made, if it has
 diff --git a/Source/Core/VideoCommon/FramebufferManager.c b/Source/Core/VideoCommon/FramebufferManager.c
-index 8c5330a..69475a1 100644
+index 4cbef4c..ba94019 100644
 --- a/Source/Core/VideoCommon/FramebufferManager.c
 +++ b/Source/Core/VideoCommon/FramebufferManager.c
-@@ -129,8 +129,14 @@ float fbm_scale_yf(float y)
+@@ -133,8 +133,14 @@ float fbm_scale_yf(float y)
  
  struct gfx_rect fbm_scale_rect(const struct gfx_rect *rect)
  {
@@ -241,7 +233,7 @@ index 8c5330a..69475a1 100644
  }
  
  /* What utility drawing over the EFB, or over a texture of a format, is done with */
-@@ -181,9 +187,9 @@ static void set_scale(int efb_scale, u32 *width, u32 *height)
+@@ -185,9 +191,9 @@ static void set_scale(int efb_scale, u32 *width, u32 *height)
     const u32 scale = efb_scale == EFB_SCALE_AUTO_INTEGRAL
        ? presenter_auto_integral_scale() : (u32)MAX(efb_scale, 1);
  
@@ -254,7 +246,7 @@ index 8c5330a..69475a1 100644
  }
  
  /* The ring the depth and motion vectors are lent from: the EFB's own pair its first, and as many
-@@ -737,7 +743,7 @@ static bool create_cache(struct fbm_cache *cache, u32 format, bool drawn,
+@@ -755,7 +761,7 @@ static bool create_cache(struct fbm_cache *cache, u32 format, bool drawn,
  
  static bool create_caches(void)
  {
@@ -263,7 +255,7 @@ index 8c5330a..69475a1 100644
  
     g_fbm.tiles_wide = 1;
     g_fbm.num_tiles = 1;
-@@ -826,7 +832,8 @@ static void populate_tile(struct fbm_cache *cache, u32 tile, bool async)
+@@ -844,7 +850,8 @@ static void populate_tile(struct fbm_cache *cache, u32 tile, bool async)
        gfx_set_viewport_and_scissor(drawn);
        gfx_set_pipeline(cache->copy_pipeline);
        gfx_set_texture(0, src);
@@ -273,7 +265,7 @@ index 8c5330a..69475a1 100644
        gfx_draw(0, 3);
  
        /* The copy makes the texture ready to be read itself. */
-@@ -1004,10 +1011,19 @@ static void set_poke_vertex(struct fbm_poke_vertex *vertex, float x, float y, fl
+@@ -1022,10 +1029,19 @@ static void set_poke_vertex(struct fbm_poke_vertex *vertex, float x, float y, fl
  static void add_poke(struct fbm_pokes *pokes, u32 x, u32 y, float z, u32 color)
  {
     /* a texel in clip space */
@@ -295,7 +287,7 @@ index 8c5330a..69475a1 100644
     if (pokes->count + 6 > MAX_POKE_VERTICES)
        fbm_flush_pokes();
  
-@@ -1024,7 +1040,7 @@ static void add_poke(struct fbm_pokes *pokes, u32 x, u32 y, float z, u32 color)
+@@ -1042,7 +1058,7 @@ static void add_poke(struct fbm_pokes *pokes, u32 x, u32 y, float z, u32 color)
     {
        /* GPU will expand the point to a quad. */
        set_poke_vertex(out, ((float)x + 0.5f) * width - 1.0f, 1.0f - ((float)y + 0.5f) * height, z,
@@ -305,7 +297,7 @@ index 8c5330a..69475a1 100644
     }
     else
 diff --git a/Source/Core/VideoCommon/FramebufferManager.h b/Source/Core/VideoCommon/FramebufferManager.h
-index 1c3b8df..f596220 100644
+index 711e7f0..162816c 100644
 --- a/Source/Core/VideoCommon/FramebufferManager.h
 +++ b/Source/Core/VideoCommon/FramebufferManager.h
 @@ -67,7 +67,7 @@ struct framebuffer_manager
@@ -317,7 +309,7 @@ index 1c3b8df..f596220 100644
     /* the EFB's format as the game last set it */
     PixelFormat             pixel_format;
  
-@@ -142,9 +142,12 @@ static INLINE u32 fbm_layers(void)
+@@ -144,9 +144,12 @@ static INLINE u32 fbm_layers(void)
  /* A framebuffer state for what draws into it */
  FramebufferState fbm_framebuffer_state(void);
  
@@ -332,10 +324,10 @@ index 1c3b8df..f596220 100644
  }
  
 diff --git a/Source/Core/VideoCommon/PixelShaderGen.c b/Source/Core/VideoCommon/PixelShaderGen.c
-index 8280315..3f8fe4c 100644
+index 1375678..366a842 100644
 --- a/Source/Core/VideoCommon/PixelShaderGen.c
 +++ b/Source/Core/VideoCommon/PixelShaderGen.c
-@@ -399,8 +399,11 @@ static void pc_bounding_box(const struct shader_build *sb, struct ps_common *c)
+@@ -415,8 +415,11 @@ static void pc_bounding_box(const struct shader_build *sb, struct ps_common *c)
      * For a more detailed explanation, see https://dolp.in/pr9801 */
     scale = rslc_b_local(sb->b, "int_efb_scale", sb->i[2],
           pc_call(sb, c->iround[2], 1,
@@ -350,10 +342,10 @@ index 8280315..3f8fe4c 100644
  #define PC_OFF_CENTER(axis)                                                                        \
     sb_bin(sb, RSLC_B_NE,                                                                           \
 diff --git a/Source/Core/VideoCommon/Present.c b/Source/Core/VideoCommon/Present.c
-index d47792b..d0c5e4d 100644
+index 603aa18..ac1a743 100644
 --- a/Source/Core/VideoCommon/Present.c
 +++ b/Source/Core/VideoCommon/Present.c
-@@ -145,7 +145,7 @@ static void closest_integer_size(
+@@ -146,7 +146,7 @@ static void closest_integer_size(
   * the aspect ratio would change too much. */
  static void snap_to_xfb_size(int *width, int *height, int xfb_width, int xfb_height)
  {
@@ -362,7 +354,7 @@ index d47792b..d0c5e4d 100644
     const unsigned difference_x = abs(*width - xfb_width);
     const unsigned difference_y = abs(*height - xfb_height);
  
-@@ -164,15 +164,15 @@ static struct gfx_rect custom_crop(const struct gfx_rect *rect)
+@@ -165,15 +165,15 @@ static struct gfx_rect custom_crop(const struct gfx_rect *rect)
  {
     const int width = gfx_rect_width(rect);
     const int height = gfx_rect_height(rect);
@@ -384,10 +376,10 @@ index d47792b..d0c5e4d 100644
           rect->left + left, rect->top + top, rect->right - right, rect->bottom - bottom);
  }
 diff --git a/Source/Core/VideoCommon/TextureCache.c b/Source/Core/VideoCommon/TextureCache.c
-index ffc73a8..240bfb5 100644
+index 465ee39..b611148 100644
 --- a/Source/Core/VideoCommon/TextureCache.c
 +++ b/Source/Core/VideoCommon/TextureCache.c
-@@ -2374,7 +2374,7 @@ static void get_copy_source(struct copy_source *source, const struct efb_copy *c
+@@ -2506,7 +2506,7 @@ static void get_copy_source(struct copy_source *source, const struct efb_copy *c
      * TODO: This only produces perfect downsampling for 2x IR, other resolutions will need more
      *       complex down filtering to average all pixels and produce the correct result. */
     source->linear = !copy->is_depth
@@ -396,7 +388,7 @@ index ffc73a8..240bfb5 100644
  
     /* Without the clamp bits the hardware reads on beyond the EFB, and gets random garbage from the
      * empty bus (confirmed by hardware tests). Here the garbage just so happens to be the top or
-@@ -2648,6 +2648,12 @@ void texture_cache_copy_efb(const struct efb_copy *copy)
+@@ -2795,6 +2795,12 @@ void texture_cache_copy_efb(const struct efb_copy *copy)
        height /= 2;
        scaled_width /= 2;
        scaled_height /= 2;

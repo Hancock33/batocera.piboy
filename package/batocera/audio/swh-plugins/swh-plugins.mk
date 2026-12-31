@@ -3,8 +3,8 @@
 # swh-plugins
 #
 ################################################################################
-# Version: Commits on Oct 17, 2016
-SWH_PLUGINS_VERSION = v0.4.17
+# Version: Commits on May 24, 2024
+SWH_PLUGINS_VERSION = 0f54d2430febb4d5f02d13132dd91d7345e080b5
 SWH_PLUGINS_SITE = $(call github,swh,ladspa,$(SWH_PLUGINS_VERSION))
 SWH_PLUGINS_LICENSE = GPL-2.0+
 SWH_PLUGINS_LICENSE_FILES = COPYING

@@ -24,7 +24,7 @@ import asyncio
 import json
 import os
 import re
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 
 from batocera_common.paths import existing_files_in_directories
 
@@ -167,6 +167,18 @@ def get_device_mapping_path(device: evdev.InputDevice[str] | None, debug: bool) 
     return None
 
 
+def _read_config_file(path: Path, /) -> dict[str, Any] | None:
+    """Read a config file, or None if it is damaged: these are edited by hand and must not stop the daemon."""
+    try:
+        data = json.loads(path.read_text())
+        if not isinstance(data, dict):
+            raise ValueError('not a JSON object')
+        return cast('dict[str, Any]', data)
+    except (OSError, ValueError) as e:
+        print(f'ignoring {path} : {e}')
+        return None
+
+
 def _load_mapping(data: dict[str, str]) -> dict[int, str]:
     try:
         from evdev import ecodes
@@ -184,23 +196,27 @@ def _load_mapping(data: dict[str, str]) -> dict[int, str]:
 
 
 def get_device_mapping(device: evdev.InputDevice[str] | None, debug: bool) -> dict[int, str]:
-    mapping_path = get_device_mapping_path(device, debug)
+    if device is not None:
+        filename = get_device_config_filename(device)
 
-    if mapping_path is not None:
-        if debug:
-            print(f'using mapping {mapping_path}')
+        for mapping_path in existing_files_in_directories(filename, (CONFIG_USERDIR, CONFIG_SYSTEMDIR)):
+            if (data := _read_config_file(mapping_path)) is None:
+                continue
 
-        return _load_mapping(json.loads(mapping_path.read_text()))
+            if debug:
+                print(f'using mapping {mapping_path}')
 
-    data: dict[str, str] = {}
+            return _load_mapping(data)
+
+    mapping: dict[int, str] = {}
 
     for mapping_file in existing_files_in_directories('default_mapping.conf', (CONFIG_DEFAULTDIR, CONFIG_USERDIR)):
         if debug:
             print(f'use mapping file {mapping_file}')
 
-        data |= json.loads(mapping_file.read_text())
+        mapping |= _load_mapping(_read_config_file(mapping_file) or {})
 
-    return _load_mapping(data)
+    return mapping
 
 
 async def reset_pointer_position(target_device: evdev.UInput, /) -> None:
@@ -226,7 +242,10 @@ def get_common_context_keys() -> KeysDict:
     keys: KeysDict = {}
 
     for common_file in existing_files_in_directories('common_context.conf', (CONFIG_DEFAULTDIR, CONFIG_USERDIR)):
-        keys |= get_keys_dict(json.loads(common_file.read_text()))
+        try:
+            keys |= get_keys_dict(_read_config_file(common_file) or {})
+        except Exception as e:
+            print(f'ignoring {common_file} : {e}')
 
     return keys
 

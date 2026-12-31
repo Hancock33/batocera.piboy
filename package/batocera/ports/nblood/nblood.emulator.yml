@@ -12,6 +12,12 @@ shared_features:
   - bezel.tattoo_corner
   - bezel.tattoo_file
   - bezel.resize_tattoo
+custom_features:
+  nologo:
+    prompt: SKIP INTRO VIDEOS
+    choices:
+      Skip: 1
+      Show (Default): 0
 file_extensions:
   - nblood
 systems:

@@ -3,8 +3,8 @@
 # yquake2-zaero
 #
 ################################################################################
-# Version: Commits on Nov 11, 2026
-YQUAKE2_ZAERO_VERSION = 57062e62fef6e7aeebb470ba0e104d48c73d530c
+# Version: Commits on Dec 30, 2026
+YQUAKE2_ZAERO_VERSION = 05e15dfd996ee4c67d22b33b97dba8b84e10bbad
 YQUAKE2_ZAERO_SITE = $(call github,yquake2,zaero,$(YQUAKE2_ZAERO_VERSION))
 YQUAKE2_ZAERO_LICENSE = Quake II SDK LICENSE
 YQUAKE2_ZAERO_LICENSE_FILES = LICENSE

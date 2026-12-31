@@ -1,0 +1,31 @@
+Fix build with clang
+
+IList::Entry is a type, so a using declaration that names it in a template
+needs typename. GCC accepts it without, but clang stops:
+
+  TextListComponent.h:61:32: error: dependent using declaration resolved to type without 'typename'
+
+Upstream: not submitted
+
+--- a/es-core/src/components/ImageGridComponent.h
++++ b/es-core/src/components/ImageGridComponent.h
+@@ -104,7 +104,7 @@ protected:
+ 	using IList<ImageGridData, T>::mCursor;
+ 	using IList<ImageGridData, T>::mShowing;
+ 	using IList<ImageGridData, T>::mVisible;
+-	using IList<ImageGridData, T>::Entry;
++	using typename IList<ImageGridData, T>::Entry;
+ 	using IList<ImageGridData, T>::mWindow;
+ 
+ public:
+--- a/es-core/src/components/TextListComponent.h
++++ b/es-core/src/components/TextListComponent.h
+@@ -58,7 +58,7 @@ protected:
+ 	using IList<TextListData, T>::mIsMouseOver;
+ 	using IList<TextListData, T>::mScrollVelocity;
+ 	using IList<TextListData, T>::mWindow;
+-	using IList<TextListData, T>::Entry;
++	using typename IList<TextListData, T>::Entry;
+ 
+ public:
+ 	using IList<TextListData, T>::size;

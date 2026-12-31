@@ -11,10 +11,10 @@ when the values were not passed with -D.
  1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index fee2357..c9bce3a 100644
+index c9776fb..6f2d8c5 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -149,8 +149,12 @@ if(GIT_FOUND AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.git")
+@@ -166,8 +166,12 @@ if(GIT_FOUND AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.git")
  		OUTPUT_STRIP_TRAILING_WHITESPACE
  	)
  else()

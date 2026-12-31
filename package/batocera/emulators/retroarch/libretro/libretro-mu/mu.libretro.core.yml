@@ -1,3 +1,5 @@
+shared_features:
+  - autosave
 custom_features:
   # System
   palm_emu_os_version:

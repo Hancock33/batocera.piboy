@@ -9,9 +9,16 @@ LIBRETRO_BSNES_HD_SITE = $(call github,DerKoun,bsnes-hd,$(LIBRETRO_BSNES_HD_VERS
 LIBRETRO_BSNES_HD_LICENSE = GPL-3.0
 LIBRETRO_BSNES_HD_EMULATOR_INFO = bsnes_hd.libretro.core.yml
 
+# clang uses the OpenMP runtime of LLVM instead of libgomp
+ifeq ($(BR2_PACKAGE_LLVM_OPENMP),y)
+LIBRETRO_BSNES_HD_DEPENDENCIES += llvm-openmp
+endif
+
+# -fopenmp already links the right OpenMP runtime
 define LIBRETRO_BSNES_HD_BUILD_CMDS
 	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION)|g" $(@D)/nall/GNUmakefile
 	$(SED) "s|options += -lX11 -lXext|#options += -lX11 -lXext|g" $(@D)/bsnes/GNUmakefile
+	$(SED) "s| -lgomp||g" $(@D)/bsnes/target-libretro/GNUmakefile
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) -C $(@D)/bsnes -f GNUmakefile target="libretro" platform=linux compiler="$(TARGET_CXX)" local=false
 endef
 

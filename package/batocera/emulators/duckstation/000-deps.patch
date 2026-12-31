@@ -5,15 +5,40 @@ Subject: [PATCH] cmake: use the system libraries
 
 Do not require the prebuilt dependencies of DuckStation.
 ---
+ CMakeLists.txt                             |   11 ++---------
  CMakeModules/DuckStationDependencies.cmake |   99 ++++++----------------------
  CMakeModules/FindLibbacktrace.cmake        |    2 -
  dep/imgui/CMakeLists.txt                   |    4 +
  src/core/CMakeLists.txt                    |    6 +-
  src/util/CMakeLists.txt                    |   14 ++--
- 5 files changed, 35 insertions(+), 90 deletions(-)
+ 6 files changed, 37 insertions(+), 99 deletions(-)
 
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 2ed6e8a..1e6c890 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -88,17 +88,10 @@ endif()
+ # Write binaries to a seperate directory.
+ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+ 
+-# Locate the prebuilt dependencies relative to the binary, instead of using the absolute
+-# paths that CMake adds to the RUNPATH by default, which leak the source directory.
++# Batocera: the libraries are in the default search path, so no RPATH is needed.
++# Without this, CMake would add the path of the staging directory.
+ if(LINUX)
+-  get_origin_relative_path(deps_rpath "${DEPS_PATH}/lib")
+   set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+-  set(CMAKE_INSTALL_RPATH "${deps_rpath}")
+-
+-  # Use DT_RPATH instead of DT_RUNPATH. dlopen() only searches the RUNPATH of the calling object, so a preloaded
+-  # library that interposes dlopen() (e.g. NoMachine's libnxegl.so) stops us from finding our own libraries.
+-  # The executable's RPATH is searched regardless of the caller.
+-  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--disable-new-dtags")
+ endif()
+ 
+ # Enable large file support on Linux 32-bit platforms.
 diff --git a/CMakeModules/DuckStationDependencies.cmake b/CMakeModules/DuckStationDependencies.cmake
-index 460fb3ab9..aaee84249 100644
+index 460fb3a..aaee842 100644
 --- a/CMakeModules/DuckStationDependencies.cmake
 +++ b/CMakeModules/DuckStationDependencies.cmake
 @@ -1,32 +1,7 @@
@@ -138,7 +163,7 @@ index 460fb3ab9..aaee84249 100644
  find_package(CURL REQUIRED)
  if(LINUX)
 diff --git a/CMakeModules/FindLibbacktrace.cmake b/CMakeModules/FindLibbacktrace.cmake
-index 09c47c197..39f3efddc 100644
+index 09c47c1..39f3efd 100644
 --- a/CMakeModules/FindLibbacktrace.cmake
 +++ b/CMakeModules/FindLibbacktrace.cmake
 @@ -8,14 +8,12 @@ FIND_PATH(
@@ -157,7 +182,7 @@ index 09c47c197..39f3efddc 100644
  
  include(FindPackageHandleStandardArgs)
 diff --git a/dep/imgui/CMakeLists.txt b/dep/imgui/CMakeLists.txt
-index 66e5c5fc5..6d0a66a4b 100644
+index 66e5c5f..6d0a66a 100644
 --- a/dep/imgui/CMakeLists.txt
 +++ b/dep/imgui/CMakeLists.txt
 @@ -19,12 +19,14 @@ set(SRCS
@@ -177,10 +202,10 @@ index 66e5c5fc5..6d0a66a4b 100644
  )
  target_include_directories(imgui INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
-index 29e55076d..f40ce30e5 100644
+index 668299a..9946d77 100644
 --- a/src/core/CMakeLists.txt
 +++ b/src/core/CMakeLists.txt
-@@ -233,6 +233,8 @@ function(add_core_resources target)
+@@ -241,6 +241,8 @@ function(add_core_resources target)
      add_resources(${target} "." ${CMAKE_SOURCE_DIR}/data)
    endif()
  
@@ -192,7 +217,7 @@ index 29e55076d..f40ce30e5 100644
 +  endif()
  endfunction()
 diff --git a/src/util/CMakeLists.txt b/src/util/CMakeLists.txt
-index d246f32d5..c27d14378 100644
+index d246f32..c27d143 100644
 --- a/src/util/CMakeLists.txt
 +++ b/src/util/CMakeLists.txt
 @@ -109,8 +109,8 @@ add_library(util

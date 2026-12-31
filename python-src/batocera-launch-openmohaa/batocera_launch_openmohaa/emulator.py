@@ -91,18 +91,19 @@ _PAD_BINDS: Final[dict[str, str]] = {
 
 def _add_missing_options(file_path: Path, options: dict[str, str], /) -> None:
     # unlike the other options these can be changed in the game
-    content = file_path.read_text()
+    # the game does not write UTF-8, so keep any other bytes as they are
+    content = file_path.read_text(errors='surrogateescape')
     keys = {' '.join(line.split()[:2]).lower() for line in content.splitlines()}
     missing = [f'{key} "{value}"\n' for key, value in options.items() if key.lower() not in keys]
     if missing:
         if content and not content.endswith('\n'):
             content += '\n'
-        file_path.write_text(content + ''.join(missing))
+        file_path.write_text(content + ''.join(missing), errors='surrogateescape')
 
 
 def _update_config_file(file_path: Path, options_to_set: dict[str, str], /) -> None:
     if file_path.is_file():
-        lines = file_path.read_text().splitlines(keepends=True)
+        lines = file_path.read_text(errors='surrogateescape').splitlines(keepends=True)
         options_in_file: set[str] = set()
         for i, line in enumerate(lines):
             stripped_line = line.strip()
@@ -112,7 +113,7 @@ def _update_config_file(file_path: Path, options_to_set: dict[str, str], /) -> N
                     options_in_file.add(key)
                     break
         lines.extend(f'{key} "{value}"\n' for key, value in options_to_set.items() if key not in options_in_file)
-        file_path.write_text(''.join(lines))
+        file_path.write_text(''.join(lines), errors='surrogateescape')
     else:
         file_path.write_text(''.join(f'{key} "{value}"\n' for key, value in options_to_set.items()))
 

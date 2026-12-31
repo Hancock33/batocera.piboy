@@ -106,6 +106,15 @@ async def test_defaults(pcsx2: Pcsx2) -> None:
     assert ini['GameList']['RecursivePaths'] == str(pcsx2.roms_dir)
 
 
+async def test_repeated_keys(pcsx2: Pcsx2) -> None:
+    _INI_PATH.parent.mkdir(parents=True)
+    _INI_PATH.write_text('[GameList]\nRecursivePaths = /a\nRecursivePaths = /b\n')
+
+    _, ini = await _configure(pcsx2)
+
+    assert ini['GameList']['RecursivePaths'] == str(pcsx2.roms_dir)
+
+
 async def test_existing_files(pcsx2: Pcsx2) -> None:
     _INI_PATH.parent.mkdir(parents=True)
     _INI_PATH.write_text(

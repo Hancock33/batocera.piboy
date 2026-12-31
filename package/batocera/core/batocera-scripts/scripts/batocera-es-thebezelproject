@@ -9,15 +9,15 @@
 #
 # 20190801 Initial release
 # 20191120 Rewrote whole script for incremental runtime
-# 20200410 Fix : Support for daphne did not work
-# 20200708 Fix : Default bezel was never copied
-# 20200709 Add : Progress count (started from Terminal/SSH vs ES)
-# 20210130 Add : Take bezels by systems from TheBezelProject GitHub (Batocera 30+)
-# 20211010 Fix : Recursive search in roms directory
-# 20220524 Fix : Properly URL encode bezel file names
-# 20220524 Add : Support symlinks to roms directories and roms themselves
-# 20220524 Add : Output unmatched ROMs when requested
-# 20220606 Add : Support installing all available systems
+# 20200410 Fix: Support for daphne did not work
+# 20200708 Fix: Default bezel was never copied
+# 20200709 Add: Progress count (started from Terminal/SSH vs ES)
+# 20210130 Add: Take bezels by systems from TheBezelProject GitHub (Batocera 30+)
+# 20211010 Fix: Recursive search in roms directory
+# 20220524 Fix: Properly URL encode bezel file names
+# 20220524 Add: Support symlinks to roms directories and roms themselves
+# 20220524 Add: Output unmatched ROMs when requested
+# 20220606 Add: Support installing all available systems
 #
 
 readonly VERSION="20220606"
@@ -156,7 +156,7 @@ function git_name() {
 # return the number of files in a directory
 function files_count() {
 		# we want only files and not those starting with '.' or '_' or "gamelist*"
-		# support for daphne : there is a sub-folder called roms we want to parse
+		# support for daphne: there is a sub-folder called roms we want to parse
 		[[ $(grep "daphne" <<< "$1") && -d "$1"/roms ]] && echo `find "$1"/roms  \( -type f -or -type l \) -iname "[!._]*" | wc -l` || echo `find "$1"  \( -type f -or -type l \) -iname "[!._]*" -and ! -iname "gamelist*" -and ! -regex ".*\.\($BADEXT\)" | wc -l`
 }
 
@@ -165,7 +165,7 @@ function files_count() {
 function download_list() {
 		local error
 		if ! error=$(curl -sfSL "$1" -o "$2" 2>&1); then
-				record "Error : $1: $error" "1"
+				record "Error: $1: $error" "1"
 				return 1
 		fi
 }
@@ -288,7 +288,7 @@ function install() {
 				# check if url is valid and return [A] else [?]
 				ia=$(check_url "$url")
 				if [ "$ia" != "[A]" ]; then
-						record "Error : invalid bezels URL $url" "1"
+						record "Error: invalid bezels URL $url" "1"
 						return 1
 				else
 						record "Found system #$systems_count $system_name"
@@ -300,14 +300,14 @@ function install() {
 
 		# In case TheBezelProject doesn't provide the system we want to install
 		if [ "$system_found" -eq 0 ]; then
-				record  "Error : system $system_to_install could not be found" "1"
+				record  "Error: system $system_to_install could not be found" "1"
 				return 1
 		fi
 
 		# check if roms/<system_name> directory exists
 		dir=$(readlink -f "$ROMS_DIR/$system_to_install")
 		if [ ! -d "$dir" ]; then
-				record "Error : ROMs directory for system $system_to_install could not be found" "1"
+				record "Error: ROMs directory for system $system_to_install could not be found" "1"
 				return 1
 		fi
 
@@ -315,7 +315,7 @@ function install() {
 		roms_filescount=$(files_count "$dir")
 		record "Found $roms_filescount ROMs in $ROMS_DIR/$system_to_install"
 		if [ "$roms_filescount" -eq 0 ]; then
-				record "Error : ROMs directory for system $system_to_install is empty" "1"
+				record "Error: ROMs directory for system $system_to_install is empty" "1"
 				return 1
 		fi
 
@@ -353,13 +353,13 @@ function install() {
 
 		# extract git_name from the url
 		git_name=$(git_name "$url")
-		record "URL : $url"
-		record "Git repository : $git_name"
-		record "Git bezels path : $git_path"
-		record "Git default bezel file : $file"
+		record "URL: $url"
+		record "Git repository: $git_name"
+		record "Git bezels path: $git_path"
+		record "Git default bezel file: $file"
 		record "[$system_to_install] $roms_filescount ROMs found" "1"
 
-		# support for daphne : there is a sub-folder called roms we want to parse
+		# support for daphne: there is a sub-folder called roms we want to parse
 		[[ $(grep "daphne" <<< "$system_to_install") && -d "$dir/roms" ]] && daphne="/roms"
 
 		# debug purpose (started from Terminal/SSH vs ES)
@@ -404,11 +404,11 @@ function install() {
 								# new bezel, or MD5 changed (modified/updated) ?
 								bezel_file="$DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_to_install/$rom_no_ext.$index_ext"
 								if [ ! -f "$bezel_file" ]; then
-										record "COPIED : $index_bezel_name"
+										record "COPIED: $index_bezel_name"
 								elif [ "$(md5sum "$bezel_file" | cut -d ' ' -f 1)" != "$index_bezel_md5" ]; then
-										record "MODIFIED : $index_bezel_name"
+										record "MODIFIED: $index_bezel_name"
 								else
-										record "SKIPPED : $index_bezel_name"
+										record "SKIPPED: $index_bezel_name"
 										break
 								fi
 
@@ -416,7 +416,7 @@ function install() {
 								if error=$(curl -sfSL "$bezel_url" -o "$bezel_file" 2>&1); then
 										let bezels_installed+=1
 								else
-										record "Warning : $bezel_url: $error"
+										record "Warning: $bezel_url: $error"
 										let NB_WARNING+=1
 								fi
 
@@ -429,13 +429,13 @@ function install() {
 
 				# NOT MATCHING
 				if [ "$matching_rom" -eq 0 ]; then
-						record "NOT MATCHING : $rom_name"
+						record "NOT MATCHING: $rom_name"
 						[[ -n "$show_unmatched" ]] && unmatched+=("$rom_name")
 				fi
 
 				# are there too many warnings?
 				if [ "$NB_WARNING" -gt "$MAX_NB_WARNING" ]; then
-						record "Error : too many warnings ("$MAX_NB_WARNING") while downloading files, exiting..." "1"
+						record "Error: too many warnings ("$MAX_NB_WARNING") while downloading files, exiting..." "1"
 						break
 				fi
 
@@ -467,7 +467,7 @@ function install() {
 		if [ -d "$DECORATION_DIR/$BEZELPROJECT_SYSTEMS_DIR" ]; then
 				git_path="/raw/master/retroarch/overlay/"
 				if ! error=$(curl -sfSL "$url$git_path$file" -o "$DECORATION_DIR/$BEZELPROJECT_SYSTEMS_DIR/$system_to_install.png" 2>&1); then
-						record "Warning : $url$git_path$file: $error"
+						record "Warning: $url$git_path$file: $error"
 				fi
 		fi
 
@@ -476,7 +476,7 @@ function install() {
 		if [ -d "$DECORATION_DIR/$BEZELPROJECT_DIR" ]; then
 				for url2 in "$DEFAULT_BEZEL_URL"/default.{png,info}; do
 						if ! error=$(curl -sfSL "$url2" -o "$DECORATION_DIR/$BEZELPROJECT_DIR/$(basename "$url2")" 2>&1); then
-								record "Warning : $url2: $error"
+								record "Warning: $url2: $error"
 						fi
 				done
 		fi
@@ -530,27 +530,27 @@ function remove() {
 						if [[ "$yn" = "y" || "$yn" = "Y" ]]; then
 								# all TheBezelProject sub-directories
 								rm -rf "$DECORATION_DIR/$BEZELPROJECT_DIR"
-								record "Deleting directory : $DECORATION_DIR/$BEZELPROJECT_DIR"
+								record "Deleting directory: $DECORATION_DIR/$BEZELPROJECT_DIR"
 						fi
 				else
-								record "Error : bezels directory $DECORATION_DIR/$BEZELPROJECT_DIR is not valid" "1"
+								record "Error: bezels directory $DECORATION_DIR/$BEZELPROJECT_DIR is not valid" "1"
 								return 1
 				fi
 		else
 				# check if games/<system> directory exists
 				if [ ! -d "$DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_name" ]; then
-						record "Error : bezels for system $system_name could not be found" "1"
+						record "Error: bezels for system $system_name could not be found" "1"
 						return 1
 				else
 						# games bezels
 						rm -rf "$DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_name"
-						record "Deleting directory : $DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_name"
+						record "Deleting directory: $DECORATION_DIR/$BEZELPROJECT_GAMES_DIR/$system_name"
 						# system bezels
 						rm -f "$DECORATION_DIR/$BEZELPROJECT_SYSTEMS_DIR/$system_name.png"
-						record "Deleting file : $DECORATION_DIR/$BEZELPROJECT_SYSTEMS_DIR/$system_name.png"
+						record "Deleting file: $DECORATION_DIR/$BEZELPROJECT_SYSTEMS_DIR/$system_name.png"
 						# default bezel
  						rm -f "$DECORATION_DIR/$BEZELPROJECT_DIR/default.*"
- 						record "Deleting files : $DECORATION_DIR/$BEZELPROJECT_DIR/default.*"
+ 						record "Deleting files: $DECORATION_DIR/$BEZELPROJECT_DIR/default.*"
 				fi
 		fi
 
@@ -570,7 +570,7 @@ trap do_clean EXIT
 record "Starting script v$VERSION"
 
 if [ ! -d "$DECORATION_DIR" ]; then
-		record "Error : decorations directory $DECORATION_DIR is not valid" "1"
+		record "Error: decorations directory $DECORATION_DIR is not valid" "1"
 		exit 1
 fi
 
@@ -578,7 +578,7 @@ if [[ "$command" = "list" ]]; then
 		list
 elif [[ "$command" = "install" && -n "$system" ]]; then
         if [[ -n "$3" && "$3" != "--show-unmatched" ]]; then
-        	record "Error : unknown argument for install: $3" "1"
+        	record "Error: unknown argument for install: $3" "1"
             record "" "1"
             usage
         elif [[ "$system" = "all" ]]; then

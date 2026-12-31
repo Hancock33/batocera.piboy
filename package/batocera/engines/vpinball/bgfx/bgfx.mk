@@ -41,7 +41,7 @@ endif
 
 # vpinball builds bgfx (and shaderc) from vbousquet's fork, see
 # platforms/config.sh in vpinball: BGFX_CMAKE_VERSION and BGFX_PATCH_SHA
-BGFX_FORK_SHA = 2c811ed55e4f2ff3dcbc939beebf4051ec7dffac
+BGFX_FORK_SHA = 48cbbdabdae59abbb7c78d96b6ccb7e70d920965
 BGFX_EXTRA_DOWNLOADS = https://github.com/vbousquet/bgfx/archive/$(BGFX_FORK_SHA).tar.gz
 HOST_BGFX_EXTRA_DOWNLOADS = $(BGFX_EXTRA_DOWNLOADS)
 

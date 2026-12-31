@@ -151,7 +151,7 @@ class Hatari(Emulator):
         self.config_dir.mkdir(parents=True, exist_ok=True)
         config_file = self.config_dir / 'hatari.cfg'
         if config_file.is_file():
-            config.read(config_file)
+            config.read_or_reset(config_file)
 
         for i in range(1, 6):
             section = f'Joystick{i}'

@@ -95,16 +95,16 @@ sync() {
         log "creating moonlight rom entry '$rom' for app '$app'"
         echo "$app" > "$romsdir/$rom"
 
-        if ! echo -e "$glist" | grep "<path>./$(xmlescape "$rom")</path>" &>/dev/null; then
+        if ! printf '%s\n' "$glist" | grep "<path>./$(xmlescape "$rom")</path>" &>/dev/null; then
             log "creating gamelist entry for app '$app'"
-            glist="$(echo -e "$glist" \
+            glist="$(printf '%s\n' "$glist" \
                 | sed "/<\/gameList>/i <game>\n<path>.\/$(xmlescape "$rom")<\/path>\n<name>$(xmlescape "$app")<\/name>\n<\/game>" \
                 | XMLLINT_INDENT="    " xmllint --format --encode UTF-8 -)"
         else
             log "gamelist entry for app '$app' already exists, skipping"
         fi
     done
-    echo -e "$glist" > "$gamelist"
+    printf '%s\n' "$glist" > "$gamelist"
 }
 
 list() {

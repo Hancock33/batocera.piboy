@@ -12,7 +12,7 @@ Remove the Wii Remote and Steam Deck code which needs the library.
 diff --git a/Source/Core/Core/CMakeLists.txt b/Source/Core/Core/CMakeLists.txt
 --- a/Source/Core/Core/CMakeLists.txt
 +++ b/Source/Core/Core/CMakeLists.txt
-@@ -822,15 +822,6 @@ if(CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
+@@ -826,15 +826,6 @@ if(CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
    target_link_options(core PUBLIC -Wl,-zwxneeded)
  endif()
  

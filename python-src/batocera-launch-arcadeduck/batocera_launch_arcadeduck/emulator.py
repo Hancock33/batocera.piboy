@@ -166,7 +166,7 @@ class ArcadeDuck(Emulator):
         settings = CaseSensitiveConfigParser(interpolation=None, strict=False)
         settings_path = self.config_dir / 'settings.ini'
         if settings_path.exists():
-            settings.read(settings_path)
+            settings.read_or_reset(settings_path)
 
         for section in (
             'Main',
@@ -226,7 +226,7 @@ class ArcadeDuck(Emulator):
         )
 
         ## [Folders]
-        # paths are relative to the config directory; ArcadeDuck doesn't create their parents
+        # ArcadeDuck doesn't create their parents
         saves_dir = self.saves_dir / 'arcadeduck'
         for directory in (
             CACHE / 'arcadeduck',
@@ -237,13 +237,12 @@ class ArcadeDuck(Emulator):
             saves_dir / 'prints',
         ):
             directory.mkdir(parents=True, exist_ok=True)
-        settings.set('Folders', 'Cache', '../../cache/arcadeduck')
-        settings.set('Folders', 'Screenshots', '../../../screenshots')
-        saves = f'../../../saves/{self.system}/arcadeduck'
-        settings.set('Folders', 'SaveStates', f'{saves}/states')
-        settings.set('Folders', 'NVRAM', f'{saves}/nvram')
-        settings.set('Folders', 'Prints', f'{saves}/prints')
-        settings.set('Folders', 'Cheats', '../../../cheats/arcadeduck')
+        settings.set('Folders', 'Cache', str(CACHE / 'arcadeduck'))
+        settings.set('Folders', 'Screenshots', str(SCREENSHOTS))
+        settings.set('Folders', 'SaveStates', str(saves_dir / 'states'))
+        settings.set('Folders', 'NVRAM', str(saves_dir / 'nvram'))
+        settings.set('Folders', 'Prints', str(saves_dir / 'prints'))
+        settings.set('Folders', 'Cheats', str(CHEATS / 'arcadeduck'))
 
         ## [Hotkeys]
         for hotkey, key in _HOTKEYS.items():
@@ -314,7 +313,7 @@ class ArcadeDuck(Emulator):
         game_path = self.config_dir / 'gamesettings' / f'{self._set_name}.ini'
         game = CaseSensitiveConfigParser(interpolation=None, strict=False)
         if game_path.exists():
-            game.read(game_path)
+            game.read_or_reset(game_path)
 
         for port in range(1, _PORTS + 1):
             game.remove_section(f'ArcadeControllerPort{port}')

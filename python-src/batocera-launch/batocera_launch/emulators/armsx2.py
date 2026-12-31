@@ -234,8 +234,9 @@ class Armsx2(Emulator):
             with config_file_name.open('w') as f:
                 f.write('[UI]\n')
 
-        pcsx2_ini_config = CaseSensitiveConfigParser(interpolation=None)
-        pcsx2_ini_config.read(config_file_name)
+        # PCSX2 repeats a key that has several values, which a strict parser rejects
+        pcsx2_ini_config = CaseSensitiveConfigParser(interpolation=None, strict=False)
+        pcsx2_ini_config.read_or_reset(config_file_name)
 
         ## [UI]
         if not pcsx2_ini_config.has_section('UI'):
@@ -289,7 +290,7 @@ class Armsx2(Emulator):
 
         # Fastboot
         pcsx2_ini_config.set(
-            'EmuCore', 'EnableFastBoot', self.config.get_bool('armsx2_fastboot', True, return_values=('false', 'true'))
+            'EmuCore', 'EnableFastBoot', self.config.get_bool('armsx2_fastboot', True, return_values=('true', 'false'))
         )
 
         # Cheats

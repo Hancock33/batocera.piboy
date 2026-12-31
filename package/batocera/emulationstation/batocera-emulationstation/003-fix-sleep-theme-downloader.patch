@@ -9,10 +9,10 @@ Wait 1 ms instead of 20 ms between two checks.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/es-app/src/ApiSystem.cpp b/es-app/src/ApiSystem.cpp
-index 2f780bc..72453e7 100644
+index c468277..de448a6 100644
 --- a/es-app/src/ApiSystem.cpp
 +++ b/es-app/src/ApiSystem.cpp
-@@ -1183,7 +1183,7 @@ bool ApiSystem::downloadGitRepository(const std::string& url, const std::string&
+@@ -1192,7 +1192,7 @@ bool ApiSystem::downloadGitRepository(const std::string& url, const std::string&
  			}
  		}
  

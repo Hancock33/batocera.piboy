@@ -73,9 +73,28 @@ class KeyValueConfig:
             encoding = self.encoding
 
         try:
-            self.__config.read_string(path.read_text(encoding=encoding, errors='surrogateescape'), source=str(path))
+            text = path.read_text(encoding=encoding, errors='surrogateescape')
         except OSError:
             _logger.exception('error reading %s', path)
+            return
+
+        # Read line by line rather than with the parser: these files are edited by hand, and a stray word, an
+        # indented line, a [header] or a colon in a rom name must not lose the other settings.
+        for number, line in enumerate(text.split('\n'), start=1):
+            line = line.strip()
+
+            if not line or line.startswith(('#', ';')):
+                continue
+
+            key, separator, value = line.partition('=')
+            key = key.rstrip()
+
+            if not separator or not key:
+                # the line itself is not logged, it may hold a password
+                _logger.warning('ignoring line %d of %s: not a key=value setting', number, path)
+                continue
+
+            self[key] = value.lstrip()
 
     def write(self, path: Path | None = None, /, *, encoding: str | _MISSING | None = _MISSING) -> None:
         path = self.path if path is None else path

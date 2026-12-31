@@ -1,3 +1,6 @@
+shared_features:
+  - autosave
+  - rewind
 custom_features:
   # Controls
   lutro_mouse_input:

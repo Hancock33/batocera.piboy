@@ -17,9 +17,10 @@ else
 LIBRETRO_OPERA_PLATFORM = $(RETROARCH_LIBRETRO_PLATFORM)
 endif
 
+# clang needs -flto for the link too, or the linker rejects its LTO objects
 define LIBRETRO_OPERA_BUILD_CMDS
 	$(SED) "s|\-O[23]|$(TARGET_OPTIMIZATION) -flto=auto|g" $(@D)/Makefile
-	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D)/ platform="$(LIBRETRO_OPERA_PLATFORM)" \
+	$(TARGET_CONFIGURE_OPTS) LDFLAGS="$(TARGET_LDFLAGS) -flto=auto" $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D)/ platform="$(LIBRETRO_OPERA_PLATFORM)" \
 		GIT_VERSION="-$(shell echo $(LIBRETRO_OPERA_VERSION) | cut -c 1-7)"
 endef
 

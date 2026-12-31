@@ -197,9 +197,6 @@ config BR2_PACKAGE_BATOCERA_LITE
 config BR2_PACKAGE_BATOCERA_BCM27XX
     bool "RPI4/5 shared apps / emulators / games / libraries "
 
-config BR2_CMAKE_USE_CLANG
-    bool "use clang for cmake builds"
-
 ##########################################
 config BR2_PACKAGE_BATOCERA_MUSIC_SUPPORT
     bool "batocera.linux music formats support"
@@ -233,6 +230,7 @@ config BR2_PACKAGE_BATOCERA_VULKAN
     select BR2_PACKAGE_MESA3D_VULKAN_DRIVER_AMD             if  BR2_PACKAGE_BATOCERA_TARGET_X86_ANY
     select BR2_PACKAGE_MESA3D_VULKAN_DRIVER_BROADCOM        if  BR2_PACKAGE_BATOCERA_RPI_MESA3D
     select BR2_PACKAGE_MESA3D_VULKAN_DRIVER_FREEDRENO       if  BR2_PACKAGE_BATOCERA_FREEDRENO_MESA3D
+    select BR2_PACKAGE_MESA3D_VULKAN_DRIVER_HASWELL         if  BR2_PACKAGE_BATOCERA_TARGET_X86_ANY
    #select BR2_PACKAGE_MESA3D_VULKAN_DRIVER_IMAGINATION
     select BR2_PACKAGE_MESA3D_VULKAN_DRIVER_INTEL           if  BR2_PACKAGE_BATOCERA_TARGET_X86_ANY
     select BR2_PACKAGE_MESA3D_VULKAN_DRIVER_PANFROST        if  BR2_PACKAGE_BATOCERA_PANFROST_MESA3D
@@ -370,7 +368,8 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
                                                                !BR2_PACKAGE_BATOCERA_TARGET_H700        # lirc (remote control)
     select BR2_PACKAGE_LIBCEC                               # libcec
     select BR2_PACKAGE_LIBCEC_LINUX_API                     # libcec linux api
-    select BR2_PACKAGE_EDID_DECODE                          # edid monitor/tv support
+    select BR2_PACKAGE_LIBV4L                               # edid-decode (monitor/tv support)
+    select BR2_PACKAGE_LIBV4L_UTILS                         # edid-decode (monitor/tv support)
     select BR2_PACKAGE_READ_EDID                            # edid monitor/tv support
     select BR2_SYSTEM_ENABLE_NLS                            # locales
     select BR2_PACKAGE_ACPID                                if  BR2_PACKAGE_BATOCERA_TARGET_X86_ANY
@@ -406,7 +405,6 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
 
     # Controllers
     select BR2_PACKAGE_XONE                                 if !BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_4_4  # xbox receiver (require linux >= 4.15)
-    select BR2_PACKAGE_XPAD_NOONE                           if !BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_4_4  # xbox receiver (require linux >= 4.15)
     select BR2_PACKAGE_XPADNEO                              if !BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_4_4  # xbox receiver (require linux >= 4.18)
     select BR2_PACKAGE_WII_U_GC_ADAPTER                                                                    # wii-u-gc-adapter
     select BR2_PACKAGE_WIIMOTES_RULES                                                                      # wiimotes
@@ -418,7 +416,7 @@ config BR2_PACKAGE_BATOCERA_SYSTEM
     select BR2_PACKAGE_NEW_LG4FF                            if !BR2_PACKAGE_BATOCERA_TARGET_RK3326         && !BR2_PACKAGE_BATOCERA_TARGET_XU4    && \
                                                                !BR2_PACKAGE_BATOCERA_TARGET_RK3128         && !BR2_PACKAGE_BATOCERA_TARGET_SM8250 && \
                                                                !BR2_PACKAGE_BATOCERA_TARGET_SM8550         && !BR2_PACKAGE_BATOCERA_TARGET_T527   && \
-                                                               !BR2_PACKAGE_BATOCERA_TARGET_ODIN           # Improved Linux module driver for Logitech driving wheels (the lg4ff is disabled in kernels)
+                                                               !BR2_PACKAGE_BATOCERA_TARGET_SDM845         # Improved Linux module driver for Logitech driving wheels (the lg4ff is disabled in kernels)
     select BR2_PACKAGE_HID_T150                             if !BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_4_4  # Thrustmaster T150 and TMX Force Feedback Wheel Linux drivers
     select BR2_PACKAGE_HID_TMFF2                            if !BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_4_4  # Thrustmaster T300RS, T248 and (experimental) TX, T128, T-GT II and TS-XW Wheel Linux drivers
     select BR2_PACKAGE_LOGITECH_TRUEFORCE                   if  BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_1         # Logitech RS50 & G PRO direct drive wheels (force feedback + TrueForce)
@@ -1086,14 +1084,6 @@ config BR2_PACKAGE_BATOCERA_SEGADC
                                                                !BR2_PACKAGE_BATOCERA_TARGET_X86         && \
                                                                !BR2_riscv
 
-    select BR2_PACKAGE_LIBRETRO_PARALLEL_DC                 if !BR2_PACKAGE_BATOCERA_TARGET_BCM2836     && \
-                                                               !BR2_PACKAGE_BATOCERA_TARGET_BCM2837     && \
-                                                               !BR2_PACKAGE_BATOCERA_TARGET_H3          && \
-                                                               !BR2_PACKAGE_BATOCERA_TARGET_H5          && \
-                                                               !BR2_PACKAGE_BATOCERA_TARGET_X86         && \
-                                                               !BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  && \
-                                                               !BR2_riscv
-
    #select BR2_PACKAGE_REDREAM                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
 
     help
@@ -1176,8 +1166,7 @@ config BR2_PACKAGE_BATOCERA_HANDHELD_SYSTEMS
     # NDS
     select BR2_PACKAGE_LIBRETRO_DESMUME                     if  BR2_PACKAGE_BATOCERA_TARGET_X86_ANY
 
-    select BR2_PACKAGE_LIBRETRO_MELONDS                     if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
-   #select BR2_PACKAGE_LIBRETRO_MELONDS_DS                  if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
+    select BR2_PACKAGE_LIBRETRO_MELONDS_DS                  if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
     select BR2_PACKAGE_DSPERATE                             if  BR2_aarch64
 
     select BR2_PACKAGE_MELONDS                              if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
@@ -1331,11 +1320,9 @@ config BR2_PACKAGE_BATOCERA_PORTS_SYSTEMS
 
     # EDuke32 requires OpenGL or GLES 3.0
     select BR2_PACKAGE_EDUKE32                              if  BR2_PACKAGE_BATOCERA_GLES3
-    select BR2_PACKAGE_LIBRETRO_EDUKE32                     if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
 
     # UZDoom and Raze require both 64-bit arch (x86,arm,riscv,....) AND OpenGL or GLES 3.0
     select BR2_PACKAGE_UZDOOM                               if  BR2_ARCH_IS_64 && BR2_PACKAGE_BATOCERA_GLES3
-    select BR2_PACKAGE_LIBRETRO_UZDOOM                      if  BR2_ARCH_IS_64 && BR2_PACKAGE_BATOCERA_GLES3
     select BR2_PACKAGE_RAZE                                 if  BR2_ARCH_IS_64 && BR2_PACKAGE_BATOCERA_GLES3
 
     # ZMusic: standalone library used by the raze source port
@@ -1435,7 +1422,6 @@ config BR2_PACKAGE_BATOCERA_COMPUTER_SYSTEMS
 
     # Commodore Amiga
     select BR2_PACKAGE_AMIBERRY                             if !BR2_riscv || !BR2_RISCV_64 # No dynamic recompiler for riscv64
-   #select BR2_PACKAGE_LIBRETRO_AMIBERRY
    #select BR2_PACKAGE_FSUAE                                if  BR2_PACKAGE_BATOCERA_TARGET_X86_ANY
     select BR2_PACKAGE_LIBRETRO_PUAE                        if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_LIBRETRO_PUAE2021                    if !BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  && !BR2_PACKAGE_BATOCERA_TARGET_H3
@@ -1537,6 +1523,7 @@ config BR2_PACKAGE_BATOCERA_CONSOLE_SYSTEMS
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SKY1        || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_S922X       || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_A3GEN2      || \
+                                                                BR2_PACKAGE_BATOCERA_TARGET_BCM2711     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_BCM2712     || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM7675      || \
                                                                 BR2_PACKAGE_BATOCERA_TARGET_SM7750      || \
@@ -1879,7 +1866,6 @@ config BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL
     #Extra libretro-cores
     select BR2_PACKAGE_LIBRETRO_2048
     select BR2_PACKAGE_LIBRETRO_ANYGM
-   #select BR2_PACKAGE_LIBRETRO_BSNES_JG                    if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_LIBRETRO_CANNONBALL
     select BR2_PACKAGE_LIBRETRO_FREEJ2ME                    if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
     select BR2_PACKAGE_LIBRETRO_GONG
@@ -1904,7 +1890,7 @@ config BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL
 
     #Doom
     select BR2_PACKAGE_DOOM3                                if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
-    select BR2_PACKAGE_LIBRETRO_BOOM3                       if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_TARGET_BCM2711 || BR2_PACKAGE_BATOCERA_TARGET_BCM2712
+    select BR2_PACKAGE_LIBRETRO_BOOM3                       if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY
     select BR2_PACKAGE_DOOMRETRO                            if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX
 
     select BR2_PACKAGE_ALEPHONE                             if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Alephone
@@ -1914,6 +1900,7 @@ config BR2_PACKAGE_BATOCERA_CORES_EXPERIMENTAL
     select BR2_PACKAGE_BLUES                                if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Blues Brothers / Prehistorik 2
     select BR2_PACKAGE_F2BGL                                if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Fade To Black
     select BR2_PACKAGE_FREEDROID                            if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Paradroid
+    select BR2_PACKAGE_GOLDENAXE                            if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Golden Axe Recomp HD
     select BR2_PACKAGE_HODE                                 if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Heart of Darkness
     select BR2_PACKAGE_NBLOOD                               if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # NBlood / Rednukem / PCExhumed / Witch Haven
     select BR2_PACKAGE_NUKEM2                               if  BR2_PACKAGE_BATOCERA_TARGET_X86_64_ANY  || BR2_PACKAGE_BATOCERA_BCM27XX    # Duke Nukem II

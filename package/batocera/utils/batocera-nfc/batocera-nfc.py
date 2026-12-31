@@ -56,6 +56,14 @@ def callScripts(name, game):
                 print("script " + str(script) + " failed (" + str(e) + ")")
                 pass # ignore failing scripts
 
+def run_tag_scripts(name, tag):
+    if not tag.ndef:
+        return
+    for record in tag.ndef.records:
+        # other records, such as links, have no text
+        if isinstance(record, ndef.TextRecord):
+            callScripts(name, record.text)
+
 def on_connect(tag):
     global gdebug, gwrite
 
@@ -64,8 +72,8 @@ def on_connect(tag):
 
     if NFC_WRITE_TAG_PATH.exists() and (time.time() - NFC_WRITE_TAG_PATH.stat().st_mtime) < NFC_WRITE_TIME: # ignore the tag if it has more than Xs
         gwrite = True
-        if not tag.ndef.is_writeable:
-            print("read only tag.")
+        if not tag.ndef or not tag.ndef.is_writeable:
+            print("read only or unformatted tag.")
             return True
         record = ndef.TextRecord(NFC_WRITE_TAG_PATH.read_text(), "en")
         tag.ndef.records = [record]
@@ -76,10 +84,7 @@ def on_connect(tag):
 
     # read
     gwrite = False
-    if tag.ndef:
-        if tag.ndef.records:
-            for record in tag.ndef.records:
-                callScripts("on-nfc-connect", record.text)
+    run_tag_scripts("on-nfc-connect", tag)
     return True
 
 def on_disconnect(tag):
@@ -87,10 +92,7 @@ def on_disconnect(tag):
     if gdebug:
         print("tag disconnected")
     if not gwrite:
-        if tag.ndef:
-            if tag.ndef.records:
-                for record in tag.ndef.records:
-                    callScripts("on-nfc-disconnect", record.text)
+        run_tag_scripts("on-nfc-disconnect", tag)
 
 def nfc_write(txt):
     global gdebug

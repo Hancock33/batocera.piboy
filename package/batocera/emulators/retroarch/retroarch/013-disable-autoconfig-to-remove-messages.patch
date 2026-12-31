@@ -6,23 +6,23 @@ Subject: [PATCH] task_autodetect: disable the controller autoconfiguration
 Batocera writes the configuration itself, and this also removes the
 messages.
 ---
- tasks/task_autodetect.c |    3 +++
+ tasks/task_autodetect.c | 3 +++
  1 file changed, 3 insertions(+)
 
 diff --git a/tasks/task_autodetect.c b/tasks/task_autodetect.c
-index 9388d58..655b95d 100644
+index 69b4c70..c2f4b61 100644
 --- a/tasks/task_autodetect.c
 +++ b/tasks/task_autodetect.c
-@@ -1525,6 +1525,8 @@ static void input_autoconfigure_connect_handler(retro_task_t *task)
-       task_set_flags(task, RETRO_TASK_FLG_FINISHED, true);
+@@ -1645,6 +1645,8 @@ static void input_autoconfigure_connect_handler(retro_task_t *task)
        return;
     }
-+   
-+   goto task_finished;
  
-    /* Annoyingly, we have to scan all the autoconfig
-     * files (and in-built configs) in a single shot
-@@ -1664,6 +1666,7 @@ static void input_autoconfigure_connect_handler(retro_task_t *task)
++   goto task_finished;
++
+    /* Finish the sliced external scan first. User profiles take
+     * precedence over packaged mappings and generic fallbacks. */
+    if (!autoconfig_handle->scan_done)
+@@ -1773,6 +1775,7 @@ static void input_autoconfigure_connect_handler(retro_task_t *task)
        RARCH_LOG("[Autoconf] %s.\n", task_title);
     }
  

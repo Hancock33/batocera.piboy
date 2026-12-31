@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING, Any, Final, cast
 import toml
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.fs import keep_damaged_copy
 from batocera_common.paths import BIOS, CHEATS, CONFIGS, ROMS, SAVES
 from batocera_launch import Command, Controller, Emulator, HotkeysContext, configure_windows, find_screen
 
@@ -89,8 +90,10 @@ class MelonDS(Emulator):
 
         config: dict[str, Any] = {}
         if config_file.exists():
-            with config_file.open() as fp:
-                config = toml.load(fp)
+            try:
+                config = toml.loads(config_file.read_text())
+            except Exception as e:  # toml also raises IndexError and others on damaged files
+                keep_damaged_copy(config_file, e)
 
         base_config: dict[str, Any] = {
             'MouseHide': False,

@@ -39,12 +39,14 @@ update_translations() {
 		fi
 
 		target="${locale_dir}/${L}/${po_name}.po"
-		if ! wget -q "${BASE_URL}/po/${po_name}_${L}.po" -O "${target}"
+		# wget empties its output file when the download fails
+		if ! wget -q "${BASE_URL}/po/${po_name}_${L}.po" -O "${target}.tmp" || ! test -s "${target}.tmp"
 		then
 			echo "unable to find file on translations.batocera.org" >&2
-			rm -f "${list_file}"
+			rm -f "${list_file}" "${target}.tmp"
 			return 1
 		fi
+		mv "${target}.tmp" "${target}"
 		printf "\t" >&2
 		dos2unix "${target}" 2>/dev/null
 		msgfmt --statistics "${target}"

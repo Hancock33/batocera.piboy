@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any, Final
 
 from batocera_common.dataclasses import cached_dataclass, cached_property
+from batocera_common.fs import keep_damaged_copy
 from batocera_common.paths import BIOS, CONFIGS
 from batocera_launch import Command, Emulator, HotkeysContext
 
@@ -71,10 +72,14 @@ class Tarvos(Emulator):
         config_file = _CONFIG_DIR / f'{self.rom.name}.config'
         ctrl_config_file = _CONFIG_DIR / 'keymapv2.json'
 
+        config = None
         if config_file.exists():
-            with config_file.open() as f:
-                config = json.load(f)
-        else:
+            try:
+                config = json.loads(config_file.read_text())
+            except ValueError as e:
+                keep_damaged_copy(config_file, e)
+
+        if config is None:
             config = {
                 'Aspect rate': 0,
                 'Resolution': 0,

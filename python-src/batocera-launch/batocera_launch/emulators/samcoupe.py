@@ -40,4 +40,5 @@ class Samcoupe(Emulator):
         }
 
     async def configure(self) -> Command:
-        return Command(['simcoupe', '-fullscreen', '1', self.rom])
+        # the welcome message of a first run cannot be closed with a pad
+        return Command(['simcoupe', '-fullscreen', '1', '-firstrun', '0', self.rom])

@@ -2049,13 +2049,46 @@ def find_existing_archive(root_dir: str, title_id: str) -> Optional[str]:
     return None
 
 
-def merge_layers(archive: Optional["ZArchiveReader"], readers: List["PkgReader"]) -> Dict:
-    """Overlay the existing archive then each package, later layers winning.
+def archive_version(archive: "ZArchiveReader") -> str:
+    """APP_VER of the game inside an existing archive, "" when it has none."""
+    for path, offset, size in archive.walk():
+        if path.lower() == "sce_sys/param.sfo":
+            return str(parse_sfo(b"".join(archive.read_stream(offset, size))).get("APP_VER", ""))
+    return ""
+
+
+def goes_below(source: PkgSource, version: str) -> bool:
+    """Whether a package is older than the archive it is merged into.
+
+    Its files must not replace the ones of the archive: a base game added after
+    its update, or an update older than the one already merged.
+    """
+    if not version:
+        return False
+    own = version_key(source.info.app_version)
+    if source.role == ROLE_BASE:
+        return own <= version_key(version)
+    return own < version_key(version)
+
+
+def merge_layers(archive: Optional["ZArchiveReader"], readers: List["PkgReader"],
+                 below: Optional[List["PkgReader"]] = None) -> Dict:
+    """Overlay below, the existing archive, then readers, later layers winning.
 
     Keyed case-insensitively because ZArchive resolves names that way, so two
     files differing only in case would collide inside the archive.
     """
     merged = {}
+
+    def add(reader: "PkgReader") -> None:
+        for item in reader.files:
+            merged[item.path.lower()] = (
+                item.path, item.size,
+                lambda r=reader, i=item: r.read_file(i),
+            )
+
+    for reader in below or []:
+        add(reader)
     if archive is not None:
         for path, offset, size in archive.walk():
             merged[path.lower()] = (
@@ -2063,11 +2096,7 @@ def merge_layers(archive: Optional["ZArchiveReader"], readers: List["PkgReader"]
                 lambda a=archive, o=offset, s=size: a.read_stream(o, s),
             )
     for reader in readers:
-        for item in reader.files:
-            merged[item.path.lower()] = (
-                item.path, item.size,
-                lambda r=reader, i=item: r.read_file(i),
-            )
+        add(reader)
     return merged
 
 
@@ -2120,7 +2149,16 @@ def process_group(title_id: str, sources: List[PkgSource], root_dir: str,
     existing = find_existing_archive(root_dir, title_id)
 
     named = app_sources[0] if app_sources else dlc_sources[0]
-    version = max((s.info.app_version for s in app_sources), key=version_key, default="")
+
+    old_version = ""
+    if existing and app_sources:
+        try:
+            with ZArchiveReader(existing) as current:
+                old_version = archive_version(current)
+        except Exception as exc:
+            print(f"[error] {title_id}: cannot read {os.path.basename(existing)}: {exc}")
+            return False
+    version = max([old_version, *(s.info.app_version for s in app_sources)], key=version_key)
     out_name = format_archive_name(
         title_id, named.info.title, region_from_content_id(named.info.content_id), version)
     out_path = os.path.join(root_dir, out_name)
@@ -2138,8 +2176,11 @@ def process_group(title_id: str, sources: List[PkgSource], root_dir: str,
         if app_sources:
             if existing:
                 archive = ZArchiveReader(existing)
-            readers = [PkgReader(s.path) for s in app_sources]
-            merged = merge_layers(archive, readers)
+            for source in app_sources:
+                readers.append(PkgReader(source.path))
+            below = [r for r, s in zip(readers, app_sources) if goes_below(s, old_version)]
+            above = [r for r, s in zip(readers, app_sources) if not goes_below(s, old_version)]
+            merged = merge_layers(archive, above, below)
             meter = Progress(sum(size for _path, size, _factory in merged.values()))
             write_archive(out_path, merged, level, jobs, meter)
             consumed += [s.path for s in app_sources]

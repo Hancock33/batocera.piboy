@@ -32,7 +32,7 @@ parser.add_argument('-z', '--deadzone', required=True, type=int)
 parser.add_argument('-c', '--midzone',  required=True, type=int)
 args = parser.parse_args()
 
-midval     = (args.minimum+args.maximum) // 2
+midval     = (args.minimum+args.maximum+1) // 2 # 0 on signed axes, 32768 on 0-65535 ones
 mideadzone = args.deadzone // 2
 mimidzone  = args.midzone  // 2
 
@@ -153,7 +153,7 @@ try:
                 continue
             for event in wheel_events:
                 if event.type == ecodes.EV_ABS and event.code == args.axis:
-                    if event.value >= -mimidzone and event.value <= mimidzone:
+                    if event.value >= midval-mimidzone and event.value <= midval+mimidzone:
                         target.write(event.type, event.code, event.value)
                     else:
                         if event.value >= args.minimum+mideadzone-mimidzone and event.value <= args.maximum-mideadzone+mimidzone:

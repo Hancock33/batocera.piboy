@@ -11,7 +11,7 @@ so pinning another output moved it to the right of the layout.
 
 --- a/src/output.c
 +++ b/src/output.c
-@@ -1005,7 +1005,9 @@
+@@ -1014,7 +1014,9 @@ output_config_apply(struct wlr_output_configuration_v1 *config)
  
  			struct wlr_box pos = {0};
  			wlr_output_layout_get_box(server.output_layout, o, &pos);

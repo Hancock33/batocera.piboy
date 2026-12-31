@@ -3,8 +3,8 @@
 # vcmi
 #
 ################################################################################
-# Version: Commits on Dec 24, 2026
-VCMI_VERSION = 1.8.0
+# Version: Commits on Dec 31, 2026
+VCMI_VERSION = 1.8.1
 VCMI_BRANCH = develop
 VCMI_SITE = https://github.com/vcmi/vcmi.git
 VCMI_SITE_METHOD = git

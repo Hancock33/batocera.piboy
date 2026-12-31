@@ -3,8 +3,8 @@
 # libretro-parallel-gx1
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-LIBRETRO_PARALLEL_GX1_VERSION = d08e8b38eae72570f6d8f59645a9212811813754
+# Version: Commits on Dec 31, 2026
+LIBRETRO_PARALLEL_GX1_VERSION = fdcc8184db86e44b06bdecd2ecb8340215f7f539
 LIBRETRO_PARALLEL_GX1_SITE = $(call github,libretro,parallel-gx1,$(LIBRETRO_PARALLEL_GX1_VERSION))
 LIBRETRO_PARALLEL_GX1_LICENSE = GPL-2.0+
 LIBRETRO_PARALLEL_GX1_LICENSE_FILES = COPYING
@@ -26,7 +26,7 @@ endif
 
 define LIBRETRO_PARALLEL_GX1_BUILD_CMDS
 	CCACHE_COMPILERCHECK="$(TARGET_CLANG_CCACHE_CHECK)" \
-	$(TARGET_CONFIGURE_OPTS) $(MAKE) CC="$(HOST_DIR)/bin/ccache $(TARGET_CLANG)" -C $(@D) \
+	$(TARGET_CONFIGURE_OPTS) $(MAKE) CXX="$(TARGET_CXX)" CC="$(TARGET_CC)" -C $(@D) \
 		platform=unix $(LIBRETRO_PARALLEL_GX1_EXTRA_ARGS)
 endef
 

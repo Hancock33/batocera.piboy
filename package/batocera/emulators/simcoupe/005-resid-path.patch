@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] SID: fix the path of the reSID header
+
+The path uses the folder name of a CMake download. Buildroot fetches
+reSID to subprojects/resid instead.
+---
+ Base/SID.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Base/SID.h b/Base/SID.h
+index 2a4219d..95b9958 100644
+--- a/Base/SID.h
++++ b/Base/SID.h
+@@ -24,7 +24,7 @@
+ 
+ #undef SID  // TODO: fix Win32 name clash using namespace
+ 
+-#include "../resid-src/sid.h"
++#include "../resid/sid.h"
+ #define SID_CLOCK_PAL   985248
+ 
+ class SIDDevice final : public SoundDevice

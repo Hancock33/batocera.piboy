@@ -1,0 +1,33 @@
+#!/bin/sh
+
+# Run by inittab after rcK, before the forced umount.
+# init only kills the processes it started itself. One file left open for
+# writing is enough to keep a volume mounted, and ntfs then stays dirty.
+
+# these are the filesystems, killing them would lose what they didn't write yet
+OMIT=
+for PID in $(pidof ntfs-3g mount.ntfs-3g mount.ntfs mount.exfat mount.exfat-fuse mergerfs)
+do
+    OMIT="${OMIT} -o ${PID}"
+done
+
+killall5 -15 ${OMIT}
+
+# up to 5 seconds to quit, killall5 returns 2 when no process is left
+NTRY=0
+while [ "${NTRY}" -lt 25 ]
+do
+    killall5 -18 ${OMIT}
+    [ "$?" -eq 2 ] && break
+    NTRY=$((NTRY+1))
+    sleep 0.2
+done
+[ "${NTRY}" -eq 25 ] && killall5 -9 ${OMIT} && sleep 0.5
+
+sync
+
+# no -f here: it cuts the connection to the fuse drivers before they close the volume
+umount -a -t fuse.mergerfs
+umount -a -r -t ntfs,ntfs3,fuseblk,exfat,vfat,ext4,btrfs,xfs,f2fs
+
+exit 0

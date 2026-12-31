@@ -5,11 +5,11 @@ Subject: [PATCH] Use configs instead of .config
 
 Change the configuration folder to match Batocera.
 ---
- docs/retroarch.6                         |    4 ++--
- file_path_special.c                      |    4 ++--
- frontend/drivers/platform_unix.c         |    4 ++--
- pkg/sailfishos/retroarch-sailfishos.spec |    4 ++--
- retroarch.c                              |    2 +-
+ docs/retroarch.6                         | 4 ++--
+ file_path_special.c                      | 4 ++--
+ frontend/drivers/platform_unix.c         | 4 ++--
+ pkg/sailfishos/retroarch-sailfishos.spec | 4 ++--
+ retroarch.c                              | 2 +-
  5 files changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/docs/retroarch.6 b/docs/retroarch.6
@@ -35,7 +35,7 @@ index 9e3162f..2c1d443 100644
  If RetroArch creates a new default config file, it will attempt to load the skeleton config file /etc/retroarch.cfg and use that as a basis.
  This allows distributions to set up default paths for libretro cores, and similar things.
 diff --git a/file_path_special.c b/file_path_special.c
-index 057acac..dc98147 100644
+index 52678a0..e76596f 100644
 --- a/file_path_special.c
 +++ b/file_path_special.c
 @@ -167,7 +167,7 @@ bool fill_pathname_application_data(char *s, size_t len)
@@ -57,7 +57,7 @@ index 057acac..dc98147 100644
        return true;
     }
 diff --git a/frontend/drivers/platform_unix.c b/frontend/drivers/platform_unix.c
-index 369a4c2..f48e950 100644
+index 6a3a067..61da508 100644
 --- a/frontend/drivers/platform_unix.c
 +++ b/frontend/drivers/platform_unix.c
 @@ -3331,7 +3331,7 @@ static void frontend_unix_get_env(int *argc,
@@ -69,7 +69,7 @@ index 369a4c2..f48e950 100644
     }
     else
        strlcpy_lit(base_path, "retroarch", sizeof(base_path));
-@@ -4136,7 +4136,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
+@@ -4140,7 +4140,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
     if (xdg && *xdg)
        fill_pathname_join(path, xdg, "retroarch", sizeof(path));
     else if (home && *home)
@@ -94,10 +94,10 @@ index bbdc9ac..42992c5 100644
     s|^# video_fullscreen =.*|video_fullscreen = "true"|;
     s|^# menu_driver =.*|menu_driver = "glui"|;
 diff --git a/retroarch.c b/retroarch.c
-index 75f8f53..f38cb2d 100644
+index f4d67c9..33b5f9a 100644
 --- a/retroarch.c
 +++ b/retroarch.c
-@@ -8483,7 +8483,7 @@ static void retroarch_print_help(const char *arg0)
+@@ -8429,7 +8429,7 @@ static void retroarch_print_help(const char *arg0)
           "                                 "
           "  $XDG_CONFIG_HOME/retroarch/retroarch.cfg,\n"
           "                                 "

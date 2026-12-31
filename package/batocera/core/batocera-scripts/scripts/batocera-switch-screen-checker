@@ -118,7 +118,7 @@ case "$1" in
 	    *)
 		for i in "${!OUTPUTS[@]}"
 		do
-		    echo "OUTPUTS[${i}];OUTPUTS[${i}]"
+		    echo "${OUTPUTS[${i}]};${OUTPUTS[${i}]}"
 		done
 		;;
 	esac

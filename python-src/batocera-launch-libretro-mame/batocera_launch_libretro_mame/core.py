@@ -92,9 +92,6 @@ class MAME(MAMEControllers, MAMECommand, MAMEBase):
         # Enable config reading (for controls)
         core_options.set('mame_read_config', 'enabled')
 
-        # Use CLI (via CMD file) to boot
-        core_options.set('mame_boot_from_cli', 'enabled')
-
         # Activate mouse for Mac & Archimedes
         core_options.set('mame_mouse_enable', 'enabled' if self.system in {'macintosh', 'archimedes'} else 'disabled')
 

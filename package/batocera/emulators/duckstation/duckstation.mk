@@ -3,19 +3,19 @@
 # duckstation
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-DUCKSTATION_VERSION = 224e2867eb1b8c936b643050f3a00ec72d432bc7
+# Version: Commits on Dec 31, 2026
+DUCKSTATION_VERSION = 3c143e0879123e1355a5b03b8885c04d787f6a3c
 # from git describe, update it with the version
 DUCKSTATION_BUILD_NUMBER = 13419
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
 DUCKSTATION_LICENSE = CC-BY-NC-ND-4.0, PolyForm-Strict-1.0.0
 DUCKSTATION_LICENSE_FILES = LICENSE
-DUCKSTATION_DEPENDENCIES += cpuinfo duckstation-common duckstation-patches ecm ffmpeg
+DUCKSTATION_DEPENDENCIES += cpuinfo duckstation-patches ecm ffmpeg
 DUCKSTATION_DEPENDENCIES += fontconfig freetype harfbuzz jpeg libbacktrace libcurl libpng
 DUCKSTATION_DEPENDENCIES += libsoundtouch libxcb libzip noto-cjk-fonts plutosvg plutovg qt6base
 DUCKSTATION_DEPENDENCIES += qt6tools sdl3 spirv-cross sqlite stenzek-shaderc
 DUCKSTATION_DEPENDENCIES += udev wayland webp xlib_libX11 zlib zstd
-DUCKSTATION_EMULATOR_INFO = duckstation.duckstation.core.yml
+DUCKSTATION_EMULATOR_INFO = duckstation.emulator.yml
 
 DUCKSTATION_SUPPORTS_IN_SOURCE_BUILD = NO
 

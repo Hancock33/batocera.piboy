@@ -3,8 +3,8 @@
 # uzdoom
 #
 ################################################################################
-# Version: Commits on Dec 24, 2026
-UZDOOM_VERSION = 0a74dbdfefcdf0b4b83b6fd6ed1f4454ca4a2ea1
+# Version: Commits on Dec 30, 2026
+UZDOOM_VERSION = 85237e7b707954bbbeb05784a9767e0949e78aa5
 UZDOOM_SITE = $(call github,UZDoom,UZDoom,$(UZDOOM_VERSION))
 UZDOOM_LICENSE = GPL-3.0
 UZDOOM_DEPENDENCIES = alsa-lib bzip2 libgles libpng libsndfile libvpx mpg123 openal
@@ -63,6 +63,9 @@ define UZDOOM_INSTALL
 endef
 
 UZDOOM_POST_INSTALL_TARGET_HOOKS += UZDOOM_INSTALL
+
+# The target package uses the build directory of the host package
+HOST_UZDOOM_SDK_STAMPS = NO
 
 $(eval $(cmake-package))
 $(eval $(host-cmake-package))

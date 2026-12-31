@@ -38,9 +38,6 @@ GAELCO_LOADER_CONF_OPTS += -DSDL2_CONFIG=$(STAGING_DIR)/usr/bin/sdl2-config
 # The preload wraps both open and open64, which 64-bit off_t would turn into one symbol
 GAELCO_LOADER_CONF_OPTS += -DCMAKE_C_FLAGS="$(filter-out -D_FILE_OFFSET_BITS=64,$(TARGET_CFLAGS))"
 
-# -mincoming-stack-boundary is GCC-only
-GAELCO_LOADER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
-
 define GAELCO_LOADER_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/gaelco-loader
 	cp -f $(GAELCO_LOADER_BUILDDIR)/gaelco $(TARGET_DIR)/usr/bin/gaelco-loader/

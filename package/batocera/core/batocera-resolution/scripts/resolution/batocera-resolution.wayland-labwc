@@ -228,9 +228,8 @@ _get_available_modes() {
         return 1
     fi
 
-    # Extract modes section and process each mode line
+    # Extract modes section and process each mode line, a disabled screen has no line after its last mode
     echo "${screen_block}" | sed -n '/^  Modes:/,/^  [^[:space:]]/p' | \
-        sed '1d;$d' | \
         grep "^[[:space:]]*[0-9]*x[0-9]*" | \
         grep -viE "i px|\(interlaced\)" | \
         while IFS= read -r mode_line; do
@@ -684,7 +683,7 @@ case "${ACTION}" in
 
         # Check for the specific model
         if [ "${DISPLAY_POSITION}" = "top-bottom" ]; then
-            _log "repositionOutputs: Arranging outputs vertically with centering."
+            _log "repositionOutputs: Arranging outputs vertically with centring."
 
             MAX_WIDTH=0
             for target in "$@"; do

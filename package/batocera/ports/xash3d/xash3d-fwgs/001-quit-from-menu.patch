@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] keys: let a function key quit from the menu
+
+The menu takes all the keys, so the exit hotkey (F10, bound to quit) only
+worked in the game.
+---
+ engine/client/input/in_keys.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/engine/client/input/in_keys.c b/engine/client/input/in_keys.c
+index 82f733b..0993f3a 100644
+--- a/engine/client/input/in_keys.c
++++ b/engine/client/input/in_keys.c
+@@ -837,6 +837,13 @@ void GAME_EXPORT Key_Event( int key, int down )
+ 		}
+ 	}
+ 
++	// a function key bound to quit also works in the menu and the console
++	if( down && cls.key_dest != key_game && key >= K_F1 && key <= K_F12 && kb && !Q_stricmp( kb, "quit" ))
++	{
++		Key_AddKeyCommands( key, kb, down );
++		return;
++	}
++
+ 	if( cls.key_dest == key_menu )
+ 	{
+ 		// classic Xash3D menus don't have an extension that tells engine

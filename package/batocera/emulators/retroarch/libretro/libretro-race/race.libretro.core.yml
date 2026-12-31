@@ -1,5 +1,8 @@
+features:
+  - cheevos
 shared_features:
   - autosave
+  - rewind
 custom_features:
   # System
   race_language:

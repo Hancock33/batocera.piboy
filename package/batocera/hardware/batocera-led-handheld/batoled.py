@@ -354,7 +354,7 @@ class rgvitaproled(object):
 
         # Write the active ES colour so the joysticks pulse the correct colour
         r, g, b = batoconf_color()
-        b_conf = batoconf("led.brightness") or 255
+        b_conf = batoconf_brightness()
         for path in [self.left_path, self.right_path]:
             if path:
                 try:

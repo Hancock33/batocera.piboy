@@ -3,8 +3,8 @@
 # amiberry
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-AMIBERRY_VERSION = v8.6.1
+# Version: Commits on Dec 31, 2026
+AMIBERRY_VERSION = v8.6.2
 AMIBERRY_SITE = $(call github,BlitterStudio,amiberry,$(AMIBERRY_VERSION))
 AMIBERRY_LICENSE = GPL-3.0
 AMIBERRY_DEPENDENCIES += enet flac json-for-modern-cpp libcurl libmpeg2 libpcap libpng
@@ -14,8 +14,6 @@ AMIBERRY_EMULATOR_INFO = amiberry.emulator.yml
 
 AMIBERRY_SUPPORTS_IN_SOURCE_BUILD = NO
 
-AMIBERRY_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
-AMIBERRY_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
 AMIBERRY_CONF_OPTS += -DWITH_LTO=ON
 
 ifeq ($(BR2_PACKAGE_XORG7)$(BR2_PACKAGE_HAS_LIBGL),yy)

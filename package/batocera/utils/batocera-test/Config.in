@@ -1,7 +1,8 @@
 config BR2_PACKAGE_BATOCERA_TEST
 	bool "batocera-test"
-	select BR2_PACKAGE_PYTHON_REQUESTS
+	select BR2_PACKAGE_PYTHON_PYYAML
+	select BR2_PACKAGE_PYTHON_REQUESTS # batocera-es-web-notifier
 
 	help
-	  Script that launches one game per system to test a Batocera
-	  install.
+	  Script that starts every emulator, core and port, checks that
+	  it runs and exits, and writes a report.

@@ -114,7 +114,7 @@
 
                 /*
                     joypad driver is poll-device driver.
-                    poll-device is does not support wakeup-source.
+                    poll-device does not support wakeup-source.
 		*/
                 sw1 {
                         gpios = <&gpio1 RK_PB4 GPIO_ACTIVE_LOW>;

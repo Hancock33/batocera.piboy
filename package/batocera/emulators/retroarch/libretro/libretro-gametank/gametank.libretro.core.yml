@@ -1,3 +1,6 @@
+shared_features:
+  - autosave
+  - rewind
 custom_features:
   # Display
   gametank_libretro_palette:

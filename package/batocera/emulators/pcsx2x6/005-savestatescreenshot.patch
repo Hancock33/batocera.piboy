@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 19 Jul 2026 14:09:43 +1000
+Subject: [PATCH] VMManager: save a screenshot with each save state
+
+Store a PNG file next to the state so that it can be shown in the menus.
+---
+ pcsx2/VMManager.cpp |    3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
+index 8257c53..a726efa 100644
+--- a/pcsx2/VMManager.cpp
++++ b/pcsx2/VMManager.cpp
+@@ -2252,6 +2252,9 @@ void VMManager::DoSaveState(const char* filename, s32 slot_for_message, bool zip
+ 			std::move(elist), std::move(screenshot), filename, slot_for_message, std::move(error_callback));
+ 	}
+ 
++	// screenshot in dirctory
++	MTGS::RunOnGSThread([path = fmt::format("{}.png", filename)]() { GSQueueSnapshot(path); });
++
+ 	Host::OnSaveStateSaved(filename);
+ 	MemcardBusy::CheckSaveStateDependency();
+ 	return;

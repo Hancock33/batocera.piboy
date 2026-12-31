@@ -21,6 +21,9 @@ HOST_OMF2097_CONF_OPTS += -DUSE_MINIUPNPC=OFF
 HOST_OMF2097_CONF_OPTS += -DUSE_NATPMP=OFF
 HOST_OMF2097_CONF_OPTS += -DUSE_TOOLS=ON
 
+# The target package uses the build directory of the host package
+HOST_OMF2097_SDK_STAMPS = NO
+
 $(eval $(cmake-package))
 $(eval $(host-cmake-package))
 $(eval $(emulator-info-package))

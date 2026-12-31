@@ -151,7 +151,7 @@
         */
 
         /*
-        *** MagicX XU10 - layoout ***
+        *** MagicX XU10 - layout ***
         |-------------------------------|
         | sw14  sw17         sw16  sw15 |
         |-----|-------------------|-----|
@@ -175,7 +175,7 @@
 
        /*
            joypad driver is poll-device driver.
-           poll-device is does not support wakeup-source.
+           poll-device does not support wakeup-source.
        */
 
       sw1 {
@@ -419,6 +419,12 @@
         <200000000>, <200000000>,
         <150000000>, <150000000>,
         <100000000>, <200000000>;
+};
+
+/* batocera - enable DDR scaling */
+&dmc {
+    center-supply = <&vdd_logic>;
+    status = "okay";
 };
 
 &display_subsystem {

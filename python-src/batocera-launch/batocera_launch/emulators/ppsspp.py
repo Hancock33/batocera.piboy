@@ -95,6 +95,14 @@ _SDL_JOY_AXIS_MAP: Final = {
     '5': JOYSTICK_AXIS_RTRIGGER,
 }
 
+# SDL reports the sticks on these axes, whatever the pad's own axis numbers are
+_SDL_STICK_AXES: Final = {
+    'joystick1left': JOYSTICK_AXIS_X,
+    'joystick1up': JOYSTICK_AXIS_Y,
+    'joystick2left': JOYSTICK_AXIS_Z,
+    'joystick2up': JOYSTICK_AXIS_RZ,
+}
+
 _PPSSPP_MAPPING: Final = {
     'a': {'button': 'Circle'},
     'b': {'button': 'Cross'},
@@ -154,7 +162,12 @@ def _generate_controller_config(controls_ini: Path, controls_init: Path, control
             config.set(section, var, val)
 
         elif input_.type == 'axis':
-            nk_axis_id = _SDL_JOY_AXIS_MAP[input_.id]
+            nk_axis_id = _SDL_JOY_AXIS_MAP.get(input_.id, _SDL_STICK_AXES.get(input_.name))
+            if nk_axis_id is None:
+                # SDL reports a dpad on any other axis as buttons
+                val = f'{DEVICE_ID_PAD_0}-{_SDL_HAT_MAP[input_.name]}'
+                config.set(section, var, _option_value(config, section, var, val))
+                continue
             pspcode = _axis_to_code(nk_axis_id, int(input_.value))
             val = f'{DEVICE_ID_PAD_0}-{pspcode}'
             val = _option_value(config, section, var, val)

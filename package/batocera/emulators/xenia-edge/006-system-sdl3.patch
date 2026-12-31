@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 31 Dec 2026 12:00:00 +0000
+Subject: [PATCH] Add an option to use the system SDL3
+
+With -DXENIA_SYSTEM_SDL3=ON, link an installed shared SDL3 instead of
+building the bundled submodule. The binary already loads libSDL3.so.0 at
+runtime.
+---
+ third_party/CMakeLists.txt |    8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
+--- a/third_party/CMakeLists.txt
++++ b/third_party/CMakeLists.txt
+@@ -830,6 +830,12 @@
+ # Linux builds shared so the runtime dlopen("libSDL3.so.0") path in
+ # system_gnulinux.cc can resolve and so linuxdeploy can bundle the .so into the
+ # AppImage; Windows/macOS build static.
++if(XENIA_SYSTEM_SDL3)
++  # GLOBAL, as the targets that link SDL3 are outside this directory.
++  find_package(SDL3 REQUIRED CONFIG GLOBAL COMPONENTS SDL3-shared)
++  add_library(SDL3 INTERFACE)
++  target_link_libraries(SDL3 INTERFACE SDL3::SDL3-shared)
++else()
+ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+   set(SDL_SHARED ON CACHE INTERNAL "")
+   set(SDL_STATIC OFF CACHE INTERNAL "")
+@@ -922,6 +928,7 @@
+   add_library(SDL3 ALIAS SDL3-shared)
+ else()
+   add_library(SDL3 ALIAS SDL3-static)
++endif()
+ endif()
+ 
+ # SDL3 explicitly bakes /W3 into its target COMPILE_OPTIONS, which clashes

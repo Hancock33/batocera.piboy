@@ -20,10 +20,17 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+import pytest
+
 from batocera_common.configparser import (
     CaseSensitiveConfigParser,
     CaseSensitiveRawConfigParser,
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 class TestCaseSensitiveRawConfigParser:
@@ -75,3 +82,30 @@ class TestCaseSensitiveConfigParser:
         parser.read_string('[section]\nBase = hello\nGreeting = %(Base)s world\n')
 
         assert parser.get('section', 'Greeting') == 'hello world'
+
+
+class TestReadOrReset:
+    def test_reads_a_valid_file(self, tmp_path: Path) -> None:
+        file = tmp_path / 'settings.ini'
+        file.write_text('[Section]\nKey = value\n')
+        parser = CaseSensitiveConfigParser(interpolation=None)
+
+        assert parser.read_or_reset(file)
+        assert parser.get('Section', 'Key') == 'value'
+        assert not (tmp_path / 'settings.ini.damaged').exists()
+
+    def test_missing_file(self, tmp_path: Path) -> None:
+        parser = CaseSensitiveConfigParser(interpolation=None)
+
+        assert parser.read_or_reset(tmp_path / 'settings.ini')
+        assert parser.sections() == []
+
+    @pytest.mark.parametrize('content', [b'\0' * 64, b'[Section]\nKey = value\nbro', b'[Section]\nKey = \xff\xfe\n'])
+    def test_starts_empty_and_keeps_a_damaged_file(self, tmp_path: Path, content: bytes) -> None:
+        file = tmp_path / 'settings.ini'
+        file.write_bytes(content)
+        parser = CaseSensitiveConfigParser(interpolation=None)
+
+        assert not parser.read_or_reset(file, encoding='utf-8')
+        assert parser.sections() == []
+        assert (tmp_path / 'settings.ini.damaged').read_bytes() == content

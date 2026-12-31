@@ -11,6 +11,7 @@ UBOOT_RK356X_LICENSE = GPL-2.0+
 UBOOT_RK356X_LICENSE_FILES = Licenses/README
 UBOOT_RK356X_DEPENDENCIES = host-batocera-rkbin host-bison host-dtc host-flex host-gnutls host-openssl
 UBOOT_RK356X_DEPENDENCIES += host-pkgconf host-python-pyelftools host-python-setuptools host-swig
+UBOOT_RK356X_USE_GCC = YES
 
 UBOOT_RK356X_DL_SUBDIR = uboot
 UBOOT_RK356X_INSTALL_IMAGES = YES

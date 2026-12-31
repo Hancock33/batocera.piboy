@@ -169,7 +169,7 @@ class Eden(Emulator):
     async def _write_config(self, config_file: Path, /) -> None:
         cfg = CaseSensitiveRawConfigParser()
         if config_file.exists():
-            cfg.read(config_file)
+            cfg.read_or_reset(config_file)
 
         # UI
         for key, value in {

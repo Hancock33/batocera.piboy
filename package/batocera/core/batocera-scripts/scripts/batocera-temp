@@ -8,6 +8,7 @@ TARGET_MODE="$1"
 BEST_CPU=""
 CPU_SUM=0
 CPU_COUNT=0
+CPU_DRIVER=0
 BEST_ANY=""
 BEST_GPU=""
 BEST_BAT=""
@@ -36,7 +37,18 @@ classify_temp() {
     fi
 
     case "$label" in
+        # Intel and AMD CPUs' own sensors, better than a motherboard chip's CPU one
+        coretemp*|k10temp*|k8temp*|zenpower*|x86_pkg_temp*)
+            if [ "$CPU_DRIVER" -eq 0 ]; then
+                CPU_DRIVER=1
+                CPU_SUM=0
+                CPU_COUNT=0
+            fi
+            CPU_SUM=$(( CPU_SUM + c ))
+            CPU_COUNT=$(( CPU_COUNT + 1 ))
+            ;;
         *[Cc][Pp][Uu]*|*[Cc][Ll][Uu][Ss][Tt][Ee][Rr]*)
+            [ "$CPU_DRIVER" -eq 0 ] || return
             CPU_SUM=$(( CPU_SUM + c ))
             CPU_COUNT=$(( CPU_COUNT + 1 ))
             if [ -z "$BEST_CPU" ] || [ "$c" -gt "$BEST_CPU" ]; then

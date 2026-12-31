@@ -69,6 +69,14 @@ mount_ntfs() {
 	KERNELOPT="${NTFSOPT},nls=utf8,errors=remount-ro"
     fi
 
+    # this driver goes read-only by itself when the volume is dirty, hibernated
+    # or has a damaged journal, so a clean volume needs no check
+    if test "${NTFSDRIVER}" = ntfs && ntfs_kernel_mount "${KERNELOPT}"
+    then
+	is_writable && return 0
+	umount "${MOUNTPOINT}" || return 1
+    fi
+
     # ntfsck doesn't check for hibernation, look before repairing. Without a
     # readable volume we can't know, so don't repair
     if ntfs_kernel_mount "ro,${KERNELOPT}" || mount.ntfs-3g "${MOUNTDEVICE}" "${MOUNTPOINT}" -o "ro,${NTFSOPT}"
@@ -122,7 +130,7 @@ case "${FSTYPE}" in
 	exit 1
 esac
 
-### end of script is only for : vfat and exfat
+### end of script is only for: vfat and exfat
 
 # change options
 case "${FSTYPE}" in

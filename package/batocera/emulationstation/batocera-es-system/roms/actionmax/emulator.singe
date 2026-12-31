@@ -230,7 +230,7 @@ function onOverlayUpdate()
 
 	currentFrame = discGetFrame()
 
-	-- Give us a 1 second heartbeat for overlay element timing
+	-- Give us a 1-second heartbeat for overlay element timing
 	thisSeconds = os.time(os.date('*t'))
 	if (thisSeconds ~= lastSeconds) then
 		heartbeat = not heartbeat
@@ -357,7 +357,7 @@ function onOverlayUpdate()
 
 	elseif (currentState == statePlaying) then
 
-		-- Read Sucton Cup Sensor.
+		-- Read Suction Cup Sensor.
 		sensorLastState = sensorState
 		sensorState = getPixelState(sensorX, sensorY)
 		-- Are they firing?

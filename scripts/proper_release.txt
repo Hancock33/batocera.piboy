@@ -8,7 +8,7 @@ cargs.mk
 cdogs.mk
 clk.mk
 d7vk.mk
-db9_gpio_rpi.mk
+devilutionx.mk
 dhewm3.mk
 dosbox-x.mk
 dsp56300.mk
@@ -18,7 +18,6 @@ dxvk.mk
 element14-pi-desktop.mk
 faudio.mk
 fdupes.mk
-gamecon_gpio_rpi.mk
 gxvk.mk
 iir.mk
 kodi-pvr-freebox
@@ -26,7 +25,6 @@ ledspicer.mk
 libdovi.mk
 libfreeaptx.mk
 libgme.mk
-libretro-amiberry.mk
 libretro-armsx2.mk
 libretro-azahar.mk
 libretro-freej2me.mk
@@ -45,7 +43,6 @@ opengoal.mk
 openmsx.mk
 pcsx2.mk
 picom.mk
-pysdl2.mk
 python-glslang.mk
 rapidyaml.mk
 rclone.mk

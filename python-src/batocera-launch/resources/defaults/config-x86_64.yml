@@ -179,8 +179,8 @@ n64:
   options:
     videomode: max-1920x1080
 n64dd:
-  emulator: mupen64plus
-  core:     glide64mk2
+  emulator: libretro
+  core:     parallel_n64
   options:
     videomode: max-1920x1080
 nds:

@@ -8,13 +8,13 @@ MAME_SRC_VERSION = mame0289
 MAME_SRC_SITE = $(call github,mamedev,mame,$(MAME_SRC_VERSION))
 MAME_SRC_LICENSE = MAME
 MAME_SRC_DEPENDENCIES = alsa-lib asio expat flac fontconfig glm
-MAME_SRC_DEPENDENCIES += jpeg libpng libportmidi portaudio pugixml rapidjson
-MAME_SRC_DEPENDENCIES += sdl2 sdl2_ttf sqlite zlib zstd
+MAME_SRC_DEPENDENCIES += jpeg libportmidi portaudio pugixml rapidjson
+MAME_SRC_DEPENDENCIES += sdl3 sdl3_ttf sqlite zlib zstd
 MAME_SRC_DEPENDENCIES += host-python3
 
 MAME_SRC_CROSS_ARCH = unknown
 MAME_SRC_CROSS_OPTS = PRECOMPILE=1
-MAME_SRC_CFLAGS += -I$(@D)/3rdparty/asio/include -pipe -w
+MAME_SRC_CFLAGS += -pipe -w
 
 # Follow BR2_JLEVEL (nproc + 1 when unset)
 MAME_SRC_JOBS = $(PARALLEL_JOBS)
@@ -48,8 +48,19 @@ MAME_SRC_CROSS_OPTS += USE_WAYLAND=0
 endif
 
 # Disable OpenGL if we don't have it
-ifneq ($(BR2_PACKAGE_HAS_LIBGL),y)
+ifeq ($(BR2_PACKAGE_HAS_LIBGL),y)
+MAME_SRC_DEPENDENCIES += libgl
+else
 MAME_SRC_CROSS_OPTS += NO_OPENGL=1 NO_USE_BGFX_KHRONOS=1
+endif
+
+# Lightgun and mouse drivers
+ifeq ($(BR2_PACKAGE_HAS_UDEV),y)
+MAME_SRC_DEPENDENCIES += udev
+endif
+
+ifeq ($(BR2_PACKAGE_XORG7),y)
+MAME_SRC_DEPENDENCIES += xlib_libX11 xlib_libXext xlib_libXi xlib_libXinerama
 endif
 
 # Handle alsa vs pulse/pipewire audio stack
@@ -74,14 +85,13 @@ define MAME_SRC_BUILD_CMDS
 	# First, we need to build genie for host
 	cd $(@D); \
 	PATH="$(HOST_DIR)/bin:$$PATH" \
-	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl genie \
+	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl3 genie \
 	TARGET=mame SUBTARGET=tiny \
 	NO_X11=1 USE_SDL=0 \
 	USE_QTDEBUG=0 DEBUG=0 IGNORE_GIT=1 MPARAM=""
 
 	# Compile emulation target (MAME)
 	cd $(@D); \
-	CCACHE_COMPILERCHECK="$(TARGET_CLANG_CCACHE_CHECK)" \
 	CCACHE_SLOPPINESS="pch_defines,time_macros,include_file_ctime,include_file_mtime" \
 	CFLAGS="--sysroot=$(STAGING_DIR) $(MAME_SRC_CFLAGS)" \
 	CXXFLAGS="--sysroot=$(STAGING_DIR) $(MAME_SRC_CFLAGS)" \
@@ -90,19 +100,17 @@ define MAME_SRC_BUILD_CMDS
 	PKG_CONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
 	PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY) --define-prefix" \
 	SYSROOT="$(STAGING_DIR)" \
-	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl \
+	$(MAKE) -j$(MAME_SRC_JOBS) TARGETOS=linux OSD=sdl3 \
 	$(MAME_SRC_EXTRA_ARGS) \
 	$(MAME_SRC_CROSS_OPTS) \
 	ARCHOPTS=-fuse-ld=mold \
 	LDOPTS="-lasound -lfontconfig $(MAME_SRC_THINLTO_LDOPTS)" \
 	NOWERROR=1 \
 	OPENMP=0 \
-	AR="$(HOST_DIR)/bin/llvm-ar" \
-	CC="$(HOST_DIR)/bin/ccache $(HOST_DIR)/bin/clang" \
-	CXX="$(HOST_DIR)/bin/ccache $(HOST_DIR)/bin/clang++" \
+	AR="$(TARGET_AR)" \
+	CC="$(TARGET_CC)" \
+	CXX="$(TARGET_CXX)" \
 	LD="$(TARGET_LD)" \
-	SDL_INSTALL_ROOT="$(STAGING_DIR)/usr" \
-	SDL_PKGCONFIG_PATH="$(STAGING_DIR)/usr/lib/pkgconfig" \
 	SUBTARGET=mame \
 	TARGET=mame \
 	TOOLS=1 \

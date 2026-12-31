@@ -1,5 +1,8 @@
 features:
   - padtokeyboard
+shared_features:
+  - autosave
+  - rewind
 custom_features:
   px68k_cpuspeed:
     prompt: CPU CLOCK

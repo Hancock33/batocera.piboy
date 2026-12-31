@@ -342,13 +342,25 @@ async def create_ready_task[**P, R](
     The callable receives an `asyncio.Event` as its first argument (followed by
     any additional `*args` / `**kwargs`). It must call `ready.set()` once its
     initialisation is complete. This function returns only after that signal,
-    with the task still running in the background.
+    with the task still running in the background. If the callable ends without
+    signalling, its exception is raised here.
     """
 
     ready = asyncio.Event()
     task = asyncio.create_task(callable(ready, *args, **kwargs))
 
-    await ready.wait()
+    ready_task = asyncio.create_task(ready.wait())
+    try:
+        await asyncio.wait({task, ready_task}, return_when=asyncio.FIRST_COMPLETED)
+    except asyncio.CancelledError:
+        task.cancel()
+        raise
+    finally:
+        ready_task.cancel()
+
+    if not ready.is_set():
+        await task
+        raise RuntimeError('the task ended before it was ready')
 
     return task
 

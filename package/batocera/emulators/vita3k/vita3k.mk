@@ -3,8 +3,8 @@
 # vita3k
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-VITA3K_VERSION = 28e62908b3f19c0b62533480067766b9a8028d97
+# Version: Commits on Dec 31, 2026
+VITA3K_VERSION = 51b2c0be542a3367ff73aa56a885900555b58578
 VITA3K_SITE = https://github.com/vita3k/vita3k
 VITA3K_SITE_METHOD = git
 VITA3K_GIT_SUBMODULES = YES
@@ -27,6 +27,7 @@ endif
 
 VITA3K_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 VITA3K_CONF_OPTS += -DUSE_DISCORD_RICH_PRESENCE=OFF
+VITA3K_CONF_OPTS += -DUSE_LTO=NEVER
 VITA3K_CONF_OPTS += -DVITA3K_FORCE_SYSTEM_BOOST=ON
 VITA3K_CONF_OPTS += -DVITA3K_USE_SYSTEM_SDL=ON
 
@@ -35,6 +36,25 @@ VITA3K_CONF_OPTS += -DXXH_X86DISPATCH_ALLOW_AVX=ON
 else
 VITA3K_CONF_OPTS += -DXXH_X86DISPATCH_ALLOW_AVX=OFF
 endif
+
+# Prebuilt ffmpeg, fetched at the commit of the external/ffmpeg submodule
+VITA3K_FFMPEG_ARCH = $(if $(BR2_aarch64),arm64,x64)
+
+define VITA3K_GET_FFMPEG
+	set -e; \
+	sha=$$(git -C $(VITA3K_DL_DIR)/git rev-parse --verify $(VITA3K_VERSION):external/ffmpeg); \
+	sha=$$(echo $$sha | cut -c 1-7); \
+	zip=$(VITA3K_DL_DIR)/subprojects/ffmpeg-linux-$(VITA3K_FFMPEG_ARCH)-$$sha.zip; \
+	mkdir -p $(VITA3K_DL_DIR)/subprojects; \
+	if ! test -s $$zip; then \
+		curl -fsSL --retry 3 --connect-timeout 30 -o $$zip.tmp \
+			https://github.com/Vita3K/ffmpeg-core/releases/download/$$sha/ffmpeg-linux-$(VITA3K_FFMPEG_ARCH).zip; \
+		mv $$zip.tmp $$zip; \
+	fi; \
+	$(INSTALL) -D -m 0644 $$zip $(@D)/buildroot-build/external/ffmpeg.zip
+endef
+
+VITA3K_PRE_PATCH_HOOKS += VITA3K_GET_FFMPEG
 
 define VITA3K_INSTALL_TARGET_CMDS
 	$(INSTALL) -d $(TARGET_DIR)/usr/bin/vita3k/

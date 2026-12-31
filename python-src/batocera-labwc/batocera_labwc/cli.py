@@ -103,7 +103,7 @@ def main() -> None:
         help='map the touchscreens to these outputs, primary first (give the rule set before this option)',
     )
     parser.add_argument(
-        '--controlcenter', type=str, metavar='OUTPUT', help='output for the control center (it picks its own screen)'
+        '--controlcenter', type=str, metavar='OUTPUT', help='output for the control centre (it picks its own screen)'
     )
     parser.add_argument(
         'rule_set',

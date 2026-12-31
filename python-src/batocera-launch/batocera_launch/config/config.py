@@ -135,7 +135,11 @@ class Config:
         if value is None:
             return default
 
-        return int(value)
+        try:
+            return int(value)
+        except ValueError, TypeError:
+            _logger.error('ignoring %s: %r is not a whole number', key, value)
+            return default
 
     def get_float[D: float | None](self, key: str, /, default: D = None) -> float | D:
         value = self.data.get(key)
@@ -143,7 +147,11 @@ class Config:
         if value is None:
             return default
 
-        return float(value)
+        try:
+            return float(value)
+        except ValueError, TypeError:
+            _logger.error('ignoring %s: %r is not a number', key, value)
+            return default
 
     def items(self, /, *, starts_with: str | None = None) -> Iterator[tuple[str, Any]]:
         if starts_with is None:

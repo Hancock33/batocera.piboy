@@ -94,10 +94,10 @@ index 52c548d..3108426 100644
  #include "IconsFontAwesome5.h"
  #include "imgui_internal.h"
 diff --git a/src/util/input_manager.cpp b/src/util/input_manager.cpp
-index 68e1670..a4dfeef 100644
+index 24c16ee..5f6b102 100644
 --- a/src/util/input_manager.cpp
 +++ b/src/util/input_manager.cpp
-@@ -18,7 +18,7 @@
+@@ -19,7 +19,7 @@
  
  #include "IconsPromptFont.h"
  

@@ -11,10 +11,10 @@ zlib reaches OS_LIB already; libpng did not, leaving png_* undefined.
  1 file changed, 3 insertions(+)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index cd21282..aee9736 100644
+index 4d7feca..321f7e9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -1036,6 +1036,9 @@ if(BUILD_LIBRETRO)
+@@ -1039,6 +1039,9 @@ if(BUILD_LIBRETRO)
  	add_dependencies(${BINARY_NAME}_libretro ${BINARY_NAME}-version-info)
  	set_target_properties(${BINARY_NAME}_libretro PROPERTIES PREFIX "" COMPILE_DEFINITIONS "__LIBRETRO__;COLOR_16_BIT;COLOR_5_6_5;DISABLE_THREADING;MGBA_STANDALONE;${OS_DEFINES};${FUNCTION_DEFINES};ENABLE_VFS;MINIMAL_CORE=2")
  	target_link_libraries(${BINARY_NAME}_libretro ${OS_LIB})

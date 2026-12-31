@@ -282,14 +282,6 @@ systems:
     file_extensions:
       add:
         - v64
-  - name: n64dd
-    as_core:
-      - glide64mk2
-      - gliden64
-      - rice
-    file_extensions:
-      add:
-        - ndd  # d64 : Not supported yet
 
 savestates:
   directory: n64

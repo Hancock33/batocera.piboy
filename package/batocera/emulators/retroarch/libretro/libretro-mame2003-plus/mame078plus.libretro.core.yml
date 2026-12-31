@@ -1,8 +1,6 @@
 features:
   - netplay
 shared_features:
-  - rewind
-  - autosave
   - use_guns
 custom_features:
   mame2003-plus_frameskip:

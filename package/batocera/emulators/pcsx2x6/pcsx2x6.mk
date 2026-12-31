@@ -3,8 +3,8 @@
 # pcsx2x6
 #
 ################################################################################
-# Version: Commits on Dec 22, 2026
-PCSX2X6_VERSION = v0.4.2
+# Version: Commits on Dec 29, 2026
+PCSX2X6_VERSION = v0.4.3
 PCSX2X6_VERSION_PARTS = $(subst ., ,$(patsubst v%,%,$(PCSX2X6_VERSION)))
 PCSX2X6_SITE = $(call github,PS2Homebrew-arcade,pcsx2x6,$(PCSX2X6_VERSION))
 PCSX2X6_LICENSE = GPL-3.0

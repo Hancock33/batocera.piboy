@@ -8,10 +8,10 @@ UBOOT_PS5000_VERSION = e2c76fb6b0f89c5385273b3a83fbd2ce16903396
 #634b85f106c0eb3d5167c989729b564253d60816
 UBOOT_PS5000_SITE = $(call github,rk3128-cfw,caesar-u-boot,$(UBOOT_PS5000_VERSION))
 UBOOT_PS5000_LICENSE = GPL-2.0
+UBOOT_PS5000_DEPENDENCIES = host-batocera-rkbin
 UBOOT_PS5000_BOOT_SRC = idbloader.img uboot.img:uboot-ps5000.img trust.img
 UBOOT_PS5000_BINARIES_SUBDIR =
-
-UBOOT_PS5000_DEPENDENCIES = host-batocera-rkbin
+UBOOT_PS5000_USE_GCC = YES
 
 define UBOOT_PS5000_BUILD_CMDS
 	# FIXME: there should be a better way to build

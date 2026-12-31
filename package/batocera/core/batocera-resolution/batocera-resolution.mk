@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Oct 05, 2025
-BATOCERA_RESOLUTION_VERSION = 1.6
+BATOCERA_RESOLUTION_VERSION = 1.7
 BATOCERA_RESOLUTION_SOURCE =
 BATOCERA_RESOLUTION_LICENSE = GPL
 BATOCERA_RESOLUTION_DEPENDENCIES = pciutils

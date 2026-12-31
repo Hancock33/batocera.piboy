@@ -131,7 +131,7 @@ if grep -q -- '-dev' "${TARGET_DIR}/usr/share/batocera/batocera.version"
 then
     echo "Skip building torrent on -dev versions" >&2
 else
-    for FILE in "${BATOCERA_BINARIES_DIR}/images/"*"/boot.tar.xz"
+    for FILE in "${BATOCERA_BINARIES_DIR}/images/"*"/boot-"*".tar.xz"
     do
     # upper dir
     BOOTDIR=$(dirname "${FILE}")
@@ -141,7 +141,7 @@ else
 
     echo "creating ${TORRENT_UPDATE_BOOT_FILE}.torrent"
     (cd "${BOOTDIR}" || exit 1
-     ln -f "boot.tar.xz" "${TORRENT_UPDATE_BOOT_FILE}" || exit 1
+     ln -f "$(basename "${FILE}")" "${TORRENT_UPDATE_BOOT_FILE}" || exit 1
      mktorrent -a udp://tracker.opentrackr.org:1337/announce \
            -a udp://tracker.openbittorrent.com:6969/announce \
            -a udp://tracker.torrent.eu.org:451/announce \

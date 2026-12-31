@@ -3,8 +3,8 @@
 # pacman
 #
 ################################################################################
-# Version: Commits on Jun 26, 2020
-PACMAN_VERSION = v5.2.2
+# Version: Commits on Nov 01, 2025
+PACMAN_VERSION = v7.1.0
 PACMAN_SITE = https://gitlab.archlinux.org/pacman/pacman.git
 PACMAN_SITE_METHOD = git
 PACMAN_LICENSE = GPL-2.0
@@ -13,6 +13,11 @@ PACMAN_DEPENDENCIES = glibc gnupg libarchive libcurl libgpgme openssl
 
 # otherwise built whenever the build machine has asciidoc
 PACMAN_CONF_OPTS += -Ddoc=disabled
+
+# picked up by meson when present, there is no option to turn it off
+ifeq ($(BR2_PACKAGE_LIBSECCOMP),y)
+PACMAN_DEPENDENCIES += libseccomp
+endif
 
 ifeq ($(BR2_x86_64),y)
 PACMAN_ARCH = x86_64

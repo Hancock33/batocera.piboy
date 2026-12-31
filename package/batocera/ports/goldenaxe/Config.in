@@ -1,0 +1,14 @@
+config BR2_PACKAGE_GOLDENAXE
+	bool "goldenaxe"
+	depends on BR2_GCC_ENABLE_OPENMP
+	select BR2_PACKAGE_LLVM_OPENMP if BR2_TARGET_COMPILER_CLANG
+	select BR2_PACKAGE_SDL2
+
+	help
+	  Golden Axe Recomp HD - native port of the Mega Drive version
+	  of Golden Axe, with optional HD textures
+
+	  https://github.com/Hancock33/Golden-Axe_Recomp_HD
+
+comment "goldenaxe needs a toolchain w/ OpenMP"
+	depends on !BR2_GCC_ENABLE_OPENMP

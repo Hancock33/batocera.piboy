@@ -4,6 +4,7 @@ config BR2_PACKAGE_XONE
 
 	help
 	  Linux kernel driver for Xbox One and
-	  Xbox Series X|S accessories
+	  Xbox Series X|S accessories. Xbox and Xbox 360
+	  pads are handled by the kernel xpad driver.
 
 	  https://github.com/medusalix/xone

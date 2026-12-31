@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Sun, 19 Jul 2026 14:09:43 +1000
+Subject: [PATCH] VMManager: name the save states after the game file
+
+Use the .acgame or disc image file name for the running game, as elsewhere
+in Batocera. Other games keep the serial and CRC.
+---
+diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
+--- a/pcsx2/VMManager.cpp
++++ b/pcsx2/VMManager.cpp
+@@ -2123,8 +2123,32 @@
+ 	return IsOkay();
+ }
+ 
++static std::string GetSaveStatePathForName(std::string_view name, s32 slot, bool backup)
++{
++	std::string filename;
++	if (slot < 0)
++		filename = fmt::format("{}.p2s.auto", name);
++	else if (backup)
++		filename = fmt::format("{}.{:02d}.p2s.backup", name, slot);
++	else
++		filename = fmt::format("{}.{:02d}.p2s", name, slot);
++
++	return Path::Combine(EmuFolders::Savestates, filename);
++}
++
+ std::string VMManager::GetSaveStateFileName(const char* game_serial, u32 game_crc, s32 slot, bool backup)
+ {
++	// Only the running game has a known file. Arcade HDD and DVD games have no disc, so use the .acgame.
++	{
++		std::unique_lock lock(s_info_mutex);
++		if (s_disc_serial == game_serial && s_disc_crc == game_crc)
++		{
++			const std::string path = s_acgame.empty() ? CDVDsys_GetFile(CDVDsys_GetSourceType()) : s_acgame;
++			if (!path.empty())
++				return GetSaveStatePathForName(Path::GetFileName(path), slot, backup);
++		}
++	}
++
+ 	std::string filename;
+ 	if (std::strlen(game_serial) > 0)
+ 	{
+@@ -2145,13 +2169,7 @@
+ {
+ 	pxAssertRel(!HasValidVM(), "Should not have a VM when calling the non-gamelist GetSaveStateFileName()");
+ 
+-	std::string ret;
+-	std::string serial;
+-	u32 crc;
+-	if (GameList::GetSerialAndCRCForFilename(filename, &serial, &crc))
+-		ret = GetSaveStateFileName(serial.c_str(), crc, slot, backup);
+-
+-	return ret;
++	return GetSaveStatePathForName(Path::GetFileName(filename), slot, backup);
+ }
+ 
+ bool VMManager::HasSaveStateInSlot(const char* game_serial, u32 game_crc, s32 slot)

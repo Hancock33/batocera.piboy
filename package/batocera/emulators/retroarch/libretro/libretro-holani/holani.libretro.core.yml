@@ -1,8 +1,9 @@
+shared_features:
+  - autosave
+  - rewind
 file_extensions:
   - 7z
-  - bll
   - lnx
-  - lyx
   - o
   - zip
 systems:

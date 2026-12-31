@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Tue, 29 Dec 2026 12:00:00 +0000
+Subject: [PATCH] Use the any function from List::Util
+
+List::MoreUtils is not a core perl module and may be missing on the
+build host, List::Util is always there and has the same function.
+---
+ makestub.pl |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/makestub.pl b/makestub.pl
+--- a/makestub.pl
++++ b/makestub.pl
+@@ -1,6 +1,6 @@
+ #!/usr/bin/perl -w
+ 
+-use List::MoreUtils qw(any);
++use List::Util qw(any);
+ use XML::Parser;
+ 
+ $xml_line = 1;

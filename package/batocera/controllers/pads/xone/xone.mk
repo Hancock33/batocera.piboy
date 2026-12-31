@@ -3,8 +3,8 @@
 # xone
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-XONE_VERSION = fbabef5c168d4de2d0e6212d60e7279e1a71220b
+# Version: Commits on Dec 30, 2026
+XONE_VERSION = 2177538430140fcf010968931fc2a8b5745da020
 XONE_SITE = $(call github,dlundqvist,xone,$(XONE_VERSION))
 XONE_LICENSE = GPL-2.0
 XONE_LICENSE_FILES = LICENSE
@@ -68,6 +68,8 @@ XONE_PRE_INSTALL_TARGET_HOOKS += XONE_PREPARE_FIRMWARE
 
 define XONE_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/install/modprobe.conf $(TARGET_DIR)/etc/modprobe.d/xone-blacklist.conf
+	# older xone blacklists xpad, load xone first instead so xpad keeps the Xbox 360 pads
+	$(SED) 's/^blacklist xpad$$/softdep xpad pre: xone_wired/' $(TARGET_DIR)/etc/modprobe.d/xone-blacklist.conf
 	$(INSTALL) -d $(TARGET_DIR)/lib/firmware
 	cp -a $(@D)/firmware_files/. $(TARGET_DIR)/lib/firmware/
 endef

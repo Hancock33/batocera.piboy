@@ -32,12 +32,13 @@ from typing import TYPE_CHECKING, Any, Final, cast
 
 import aiohttp
 from ruamel.yaml import YAML
+from ruamel.yaml.error import YAMLError
 
 from batocera_common import vulkan
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
 from batocera_common.dict import merge
-from batocera_common.fs import directory_differences
+from batocera_common.fs import directory_differences, keep_damaged_copy
 from batocera_common.paths import CACHE, CONFIGS
 from batocera_common.yaml import safe_dump_yaml12, safe_load_yaml12
 from batocera_launch import (
@@ -445,8 +446,13 @@ def _merge_patch_config(config_file: Path, data: Mapping[str, Any], /) -> None:
         yaml.dump(data, config_file)  # pyright: ignore
         return
 
-    with config_file.open() as f:
-        existing = cast('dict[str, Any]', yaml.load(f) or {})  # pyright: ignore
+    try:
+        with config_file.open() as f:
+            existing = cast('dict[str, Any]', yaml.load(f) or {})  # pyright: ignore
+    except (YAMLError, UnicodeDecodeError) as e:
+        keep_damaged_copy(config_file, e)
+        yaml.dump(data, config_file)  # pyright: ignore
+        return
 
     if _deep_merge_missing(existing, data):
         yaml.dump(existing, config_file)  # pyright: ignore
@@ -671,7 +677,7 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
         # Generates CurrentSettings.ini with values to disable prompts on first run
         current_settings = CaseSensitiveConfigParser(interpolation=None)
         if current_settings_path.exists():
-            current_settings.read(current_settings_path)
+            current_settings.read_or_reset(current_settings_path)
 
         # Sets Gui Settings to close completely and disables some popups
         if not current_settings.has_section('main_window'):
@@ -689,7 +695,10 @@ class RPCS3(ParallelStartupTaskMixin, Emulator):
         # Generate a default config if it doesn't exist otherwise just open the existing
         rpcs3_yml_config: dict[str, dict[str, Any]] = {}
         if config_file_path.is_file():
-            rpcs3_yml_config = safe_load_yaml12(config_file_path, dict[str, dict[str, Any]]) or {}
+            try:
+                rpcs3_yml_config = safe_load_yaml12(config_file_path, dict[str, dict[str, Any]]) or {}
+            except (YAMLError, UnicodeDecodeError) as e:
+                keep_damaged_copy(config_file_path, e)
 
         # VFS mount points moved to vfs.yml, drop the stale ones but keep the VFS settings RPCS3 still reads here
         if isinstance(vfs := rpcs3_yml_config.get('VFS'), dict):

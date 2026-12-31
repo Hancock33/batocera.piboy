@@ -14,10 +14,10 @@ Download game details and media from the LaunchBox games database.
  create mode 100644 es-app/src/scrapers/LaunchBoxScraper.h
 
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
-index 23ea1f1..88a239e 100644
+index f9f7d38..6ba7e67 100644
 --- a/es-app/CMakeLists.txt
 +++ b/es-app/CMakeLists.txt
-@@ -142,6 +142,7 @@ set(ES_HEADERS
+@@ -152,6 +152,7 @@ set(ES_HEADERS
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/MixedScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsScraper.h
@@ -25,7 +25,7 @@ index 23ea1f1..88a239e 100644
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.h    
  
      # Views
-@@ -278,6 +279,7 @@ set(ES_SOURCES
+@@ -298,6 +299,7 @@ set(ES_SOURCES
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/MixedScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsScraper.cpp

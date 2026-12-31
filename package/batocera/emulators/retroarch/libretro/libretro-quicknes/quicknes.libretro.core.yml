@@ -4,6 +4,7 @@ features:
   - padtokeyboard
 shared_features:
   - autosave
+  - rewind
 custom_features:
   # Display
   quicknes_aspect_ratio_par:
@@ -111,6 +112,7 @@ custom_features:
       'On': enabled
 file_extensions:
   - 7z
+  - nes
   - zip
 systems:
   - nes

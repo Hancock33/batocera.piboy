@@ -129,7 +129,7 @@ class ControllersMixin(Emulator):
                     )
                     _logger.debug('linuxloader pad mapping for player %s', nplayer)
 
-                # some games must be configured for player 1 only (because it uses some buttons of the player 2), so stop after player 1
+                # some games must be configured for player 1 only (because it uses some buttons of player 2), so stop after player 1
                 if nplayer == 1:
                     for input_name in linuxloader_ctrl:
                         if linuxloader_ctrl[input_name].endswith('_ON_PLAYER_2'):

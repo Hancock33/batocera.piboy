@@ -12,10 +12,10 @@ Expose two settings which trade accuracy for speed.
  4 files changed, 37 insertions(+)
 
 diff --git a/Source/Core/DolphinLibretro/Boot.cpp b/Source/Core/DolphinLibretro/Boot.cpp
-index 1940d4a..ef8bdf5 100644
+index 7e5d1ff..bf6156b 100644
 --- a/Source/Core/DolphinLibretro/Boot.cpp
 +++ b/Source/Core/DolphinLibretro/Boot.cpp
-@@ -434,6 +434,8 @@ bool retro_load_game(const struct retro_game_info* game)
+@@ -436,6 +436,8 @@ bool retro_load_game(const struct retro_game_info* game)
      Config::SetBase(Config::MAIN_OVERCLOCK_ENABLE, multiplier != 1.0);
    }
  
@@ -24,7 +24,7 @@ index 1940d4a..ef8bdf5 100644
    Config::SetBase(Config::MAIN_PRECISION_FRAME_TIMING,
      Libretro::GetOption<bool>(core::MAIN_PRECISION_FRAME_TIMING,
                              /*def=*/false)); // true is the standalone default
-@@ -619,6 +621,8 @@ bool retro_load_game(const struct retro_game_info* game)
+@@ -621,6 +623,8 @@ bool retro_load_game(const struct retro_game_info* game)
                         Config::GetBase(Config::GFX_HACK_SKIP_EFB_COPY_TO_RAM));
      Config::SetCurrent(Config::GFX_HACK_VI_SKIP, Config::GetBase(Config::GFX_HACK_VI_SKIP));
    }
@@ -34,7 +34,7 @@ index 1940d4a..ef8bdf5 100644
                   Libretro::GetOption<bool>(gfx_hacks::FAST_TEXTURE_SAMPLING, /*def=*/true));
    #ifdef __APPLE__
 diff --git a/Source/Core/DolphinLibretro/Common/Options.cpp b/Source/Core/DolphinLibretro/Common/Options.cpp
-index c15a862..365631d 100644
+index dc78c4b..1e10f38 100644
 --- a/Source/Core/DolphinLibretro/Common/Options.cpp
 +++ b/Source/Core/DolphinLibretro/Common/Options.cpp
 @@ -147,6 +147,20 @@ static struct retro_core_option_v2_definition option_defs[] = {
@@ -80,10 +80,10 @@ index c15a862..365631d 100644
      Libretro::Options::gfx_hacks::FAST_TEXTURE_SAMPLING,
      "Graphics > Hacks > Fast Texture Sampling",
 diff --git a/Source/Core/DolphinLibretro/Common/Options.h b/Source/Core/DolphinLibretro/Common/Options.h
-index a692c6f..e33c6f6 100644
+index 1cac08b..cc3841f 100644
 --- a/Source/Core/DolphinLibretro/Common/Options.h
 +++ b/Source/Core/DolphinLibretro/Common/Options.h
-@@ -162,6 +162,7 @@ inline std::string CPUCoreToString(PowerPC::CPUCore core)
+@@ -163,6 +163,7 @@ inline std::string CPUCoreToString(PowerPC::CPUCore core)
  namespace core {
    constexpr const char CPU_CORE[] = "dolphin_cpu_core";
    constexpr const char CPU_CLOCK_RATE[] = "dolphin_cpu_clock_rate";
@@ -91,7 +91,7 @@ index a692c6f..e33c6f6 100644
    constexpr const char EMULATION_SPEED[] = "dolphin_emulation_speed";
    constexpr const char MAIN_CPU_THREAD[] = "dolphin_main_cpu_thread";
    constexpr const char MAIN_SYNC_GPU[] = "dolphin_sync_gpu";
-@@ -304,6 +305,7 @@ namespace gfx_hacks {
+@@ -305,6 +306,7 @@ namespace gfx_hacks {
    constexpr const char VERTEX_ROUNDING[] = "dolphin_vertex_rounding";
    constexpr const char VI_SKIP[] = "dolphin_vi_skip";
    constexpr const char OVERRIDE_GAME_HACKS[] = "dolphin_override_game_hacks";

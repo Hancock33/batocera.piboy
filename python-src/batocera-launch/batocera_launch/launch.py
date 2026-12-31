@@ -72,6 +72,14 @@ def launch(args: Arguments, profiler: Profiler, /) -> None:
                 Path('/tmp/launch_error.log').write_text(first_batocera_exception.args[0])
             else:
                 exit_code = base_batocera_exceptions[0].exit_code
+        else:
+            # an error nobody expected: show it rather than returning to the menu as if all went well
+            error = flatten_exception_group(group)[0]
+            launch_error = BatoceraException(
+                f'Unexpected error, see batocera-launch.log: {type(error).__name__}: {error}'
+            )
+            exit_code = launch_error.exit_code
+            Path('/tmp/launch_error.log').write_text(launch_error.args[0], errors='replace')
 
     if exit_code < 0:
         signal_number = exit_code * -1

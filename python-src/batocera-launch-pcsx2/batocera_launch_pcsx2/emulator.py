@@ -233,6 +233,11 @@ class Pcsx2(Emulator):
 
         command_array.extend(state_manager(self.config).boot_args)
 
+        # select the slot ES asked for, so the save and load hotkeys start there
+        state_slot = self.config.get_str('state_slot')
+        if state_slot in [str(slot) for slot in _STATE_SLOTS]:
+            command_array.extend(['-stateindex', state_slot])
+
         return Command(command_array, env=envcmd)
 
     async def _configure_ini(self) -> None:
@@ -245,8 +250,9 @@ class Pcsx2(Emulator):
             with config_file_name.open('w') as f:
                 f.write('[UI]\n')
 
-        pcsx2_ini_config = CaseSensitiveConfigParser(interpolation=None)
-        pcsx2_ini_config.read(config_file_name)
+        # PCSX2 repeats a key that has several values, which a strict parser rejects
+        pcsx2_ini_config = CaseSensitiveConfigParser(interpolation=None, strict=False)
+        pcsx2_ini_config.read_or_reset(config_file_name)
 
         ## [UI]
         if not pcsx2_ini_config.has_section('UI'):
@@ -300,7 +306,7 @@ class Pcsx2(Emulator):
 
         # Fastboot
         pcsx2_ini_config.set(
-            'EmuCore', 'EnableFastBoot', self.config.get_bool('pcsx2_fastboot', True, return_values=('false', 'true'))
+            'EmuCore', 'EnableFastBoot', self.config.get_bool('pcsx2_fastboot', True, return_values=('true', 'false'))
         )
 
         # Cheats
@@ -471,8 +477,12 @@ class Pcsx2(Emulator):
         # TV Shader
         pcsx2_ini_config.set('EmuCore/GS', 'TVShader', self.config.get('pcsx2_shaderset', '0'))
 
-        # the save state manager picks a new slot for each save; incrementing would move its slot hotkeys
-        pcsx2_ini_config.set('EmuCore', 'AutoIncrementSlot', 'false')
+        # only the emulator's own save hotkey increments, the save state manager's slot hotkeys are not moved
+        pcsx2_ini_config.set(
+            'EmuCore',
+            'AutoIncrementSlot',
+            self.config.get_bool('incrementalsavestates', True, return_values=('true', 'false')),
+        )
 
         pcsx2_ini_config.set(
             'EmuCore', 'SaveStateOnShutdown', self.config.get_bool('autosave', return_values=('true', 'false'))

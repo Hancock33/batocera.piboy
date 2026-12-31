@@ -35,7 +35,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from fnmatch import fnmatch
 from pathlib import Path
 
-DEFAULT_SYSTEMS = Path(__file__).parent / 'package/batocera/core/batocera-scripts/scripts/batocera-systems'
+DEFAULT_SYSTEMS = Path(__file__).resolve().parent / '../../../core/batocera-scripts/scripts/batocera-systems'
 DEFAULT_CACHE = Path.home() / '.cache' / 'batocera-check-bios.json'
 
 OK = 'OK'

@@ -37,6 +37,7 @@ BATOCERA_BINARIES_DIR="${BINARIES_DIR}/batocera"
 BOOT_DIR="${BATOCERA_BINARIES_DIR}/boot"
 IMAGES_DIR="${BATOCERA_BINARIES_DIR}/images/${BOARD}"
 GENIMAGE_TMP="${BUILD_DIR}/genimage.tmp"
+GENIMAGE_ROOT="${BUILD_DIR}/genimage.root"
 VERSION_FILE="${TARGET_DIR}/usr/share/batocera/batocera.version"
 SMB_DIR=/mnt/smb
 
@@ -51,7 +52,7 @@ run_genimage() {
     sed -e s+'@files'+"${FILES}"+ "${BOARD_DIR}/$1" | tr '@' '\n' > "${BATOCERA_BINARIES_DIR}/$1"
     # remove the genimage temp path as sometimes genimage fails to start
     rm -rf "${GENIMAGE_TMP}"
-    "${HOST_DIR}/bin/genimage" --rootpath="${TARGET_DIR}" --inputpath="${BOOT_DIR}" --outputpath="${BATOCERA_BINARIES_DIR}" --config="${BATOCERA_BINARIES_DIR}/$1" --tmppath="${GENIMAGE_TMP}"
+    "${HOST_DIR}/bin/genimage" --rootpath="${GENIMAGE_ROOT}" --inputpath="${BOOT_DIR}" --outputpath="${BATOCERA_BINARIES_DIR}" --config="${BATOCERA_BINARIES_DIR}/$1" --tmppath="${GENIMAGE_TMP}"
     rm -rf "${GENIMAGE_TMP}"
 }
 
@@ -79,6 +80,12 @@ mv "${BOOT_DIR}/boot/rufomaculata.update" "${BOOT_DIR}/boot/rufomaculata"
 echo "creating ${IMG}.xz" >&2
 FILES=$(find "${BOOT_DIR}" -type f | sed -e s+"^${BOOT_DIR}/\(.*\)$"+"file \1 \{ image = '\1' }"+ | tr '\n' '@')
 
+# genimage copies its whole rootpath on each run, but the images only use
+# /userdata from it, so don't give it the full target directory
+rm -rf "${GENIMAGE_ROOT}"
+mkdir -p "${GENIMAGE_ROOT}"
+cp -a "${TARGET_DIR}/userdata" "${GENIMAGE_ROOT}/"
+
 # syslinux boards build boot.vfat first so the bootloader can be installed in it
 if br2_enabled BR2_TARGET_SYSLINUX
 then
@@ -87,6 +94,7 @@ then
     "${HOST_DIR}/bin/syslinux" -i "${BATOCERA_BINARIES_DIR}/boot.vfat" -d "/boot/syslinux"
 fi
 run_genimage genimage.cfg
+rm -rf "${GENIMAGE_ROOT}"
 
 rm -f "${BATOCERA_BINARIES_DIR}/boot.vfat" "${BATOCERA_BINARIES_DIR}/userdata.ext4"
 mv "${BATOCERA_BINARIES_DIR}/batocera.img" "${IMG}"

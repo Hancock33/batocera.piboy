@@ -1,232 +1,919 @@
 #!/usr/bin/python
 
-import xml.etree.ElementTree as ET
-import os
-import requests
-import time
-import yaml
-import sys
+"""Starts every emulator, core and port, checks that it runs and exits, and writes a report.
+
+Each emulator/core is launched through batocera-launch with a game found in /userdata/roms, left
+running for a while, captured in a screenshot, then asked to quit with the exit hotkey.
+
+A libretro core with no game to run is only loaded, any other emulator with no game is listed as
+not tested.
+
+The tests are split into groups, which --group selects:
+
+  emulators  standalone emulators, and whatever is in no other group
+  cores      libretro cores, whatever they run
+  ports      games ported to Linux
+  engines    engines and players of game content, such as ScummVM or EasyRPG
+  streaming  clients of game streaming services, such as Moonlight
+
+The games to use can be set per system in /userdata/system/gamesToTest.yml, for example:
+
+fbneo:
+  - /userdata/roms/fbneo/dino.zip
+  - /userdata/roms/fbneo/sfa3.zip
+psx:
+  - /userdata/roms/psx/Road Rash.PBP
+
+The report goes to /userdata/reportTest/<date>/: report.html, report.txt, results.json, and the
+log and the screenshot of each test.
+"""
+
+from __future__ import annotations
+
 import argparse
+import html
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from dataclasses import asdict, dataclass
 from datetime import datetime
-import random
+from pathlib import Path
+from urllib.parse import quote
 
-# input:
-# no input required, one game by system will be tested. you can choose a list if you create a file /userdata/system/gamesToTest.yml, example:
-# fbneo: [
-#     "/userdata/roms/fbneo/dino.zip",
-#     "/userdata/roms/fbneo/sfa3.zip"
-#   ]
-# megadrive: [
-#     "/userdata/roms/megadrive/Sonic The Hedgehog.md",
-#     "/userdata/roms/megadrive/Bonanza Bros.md",
-#     "/userdata/roms/megadrive/Comix Zone.md"
-#   ]
-# psx: [
-#     "/userdata/roms/psx/Road Rash.PBP"
-#   ]
-#
-# output:
-# /userdata/reportTest/batocera-test_22-07-03_18h34.42/report.txt
+REPORTS_DIR = Path('/userdata/reportTest')
+GAMES_FILE = Path('/userdata/system/gamesToTest.yml')
+# the user files last: a system they name replaces the one of the image, as in ES
+ES_DIRS = (Path('/usr/share/emulationstation'), Path('/userdata/system/configs/emulationstation'))
+# the arcade sets, with those that are a BIOS or a device
+ARCADE_LIST = Path('/usr/share/emulationstation/resources/arcaderoms.xml')
+RETROARCH = Path('/usr/bin/retroarch')
+LIBRETRO_DIR = Path('/usr/lib/libretro')
+VERSION_FILE = Path('/usr/share/batocera/batocera.version')
+ES_SERVICE = '/etc/init.d/S31emulationstation'
+ES_RUNNING_GAME_URL = 'http://127.0.0.1:1234/runningGame'
 
-class BatoceraTest():
+LAUNCHER = ['batocera-launch']
+SEND_EXIT = ['hotkeygen', '--send', 'exit']
+SCREENSHOT = ['batocera-screenshot']
 
-    @staticmethod
-    def run(args):
-        timeGame = 15
-        screenshot = True
-        outputDir = "/userdata/reportTest/"
-        configFile = "/userdata/system/gamesToTest.yml"
+GROUPS = ('emulators', 'cores', 'ports', 'engines', 'streaming')
+# as the folders of package/batocera, which are not on the device; keep them in sync
+ENGINES = {
+    *('easyrpg', 'ikemen', 'lexaloffle', 'lightspark', 'mugen', 'pygame', 'pyxel', 'ruffle', 'scummvm', 'solarus'),
+    *('thextech', 'tic80', 'vpinball'),
+}
+STREAMING = {'moonlight', 'xboxcloud'}
+# the other ports are known by the hardware of their system
+PORTS = {'sm64'}
 
-        args = BatoceraTest.parseCommandLine(args)
+# clients that start without a game and that es_systems.cfg does not list: system, emulator and binary
+GAMELESS = (('xboxcloud', 'xboxcloud', Path('/usr/bin/greenlight')),)
 
-        if (args.time):
-            timeGame = args.time[0]
+# set in the environment of the launcher, to find every process it leaves behind
+MARKER = 'BATOCERA_TEST_RUN'
 
-        if (args.screenshot):
-            screenshot = args.screenshot
+PASS = 'PASS'
+CORE_LOADS = 'CORE LOADS'
+START_FAILED = 'START FAILED'
+EXIT_FAILED = 'EXIT FAILED'
+EXIT_CRASH = 'EXIT CRASH'
+INTERRUPTED = 'INTERRUPTED'
+NO_GAME = 'NO GAME'
+RUNNING = 'RUNNING'
 
-        emulators = BatoceraTest.findEmulators()
+# in the order of the report
+STATUSES = {
+    START_FAILED: 'did not start, or stopped by itself',
+    INTERRUPTED: 'the test never ended, the machine may have frozen or rebooted',
+    EXIT_CRASH: 'ran, but crashed on exit',
+    EXIT_FAILED: 'ran, but had to be killed',
+    PASS: 'started, ran and exited',
+    CORE_LOADS: 'no game found, the libretro core loads',
+    NO_GAME: 'not tested, no game found',
+}
+FAILURES = (START_FAILED, INTERRUPTED, EXIT_CRASH, EXIT_FAILED)
+COLOURS = {PASS: '32', CORE_LOADS: '36', NO_GAME: '33'}
 
-        # take randomly some emulators
-        l = list(emulators.keys())
-        random.shuffle(l)
-        l = l[:2]
-        emulators_tmp = {}
-        for e in l:
-            emulators_tmp[e] = emulators[e]
-        emulators = emulators_tmp
-        ###
+CRASH_SIGNALS = {
+    int(getattr(signal, name)): name
+    for name in ('SIGILL', 'SIGTRAP', 'SIGABRT', 'SIGBUS', 'SIGFPE', 'SIGSEGV', 'SIGSYS')
+    if hasattr(signal, name)
+}
 
-        if os.path.exists(configFile):
-            games = BatoceraTest.findGamesForEmulatorsFromFile(emulators, configFile)
-        else:
-            games = BatoceraTest.findGamesForEmulators(emulators)
+LAUNCHER_ERRORS = {
+    200: 'unexpected emulator exit',
+    201: 'bad command line',
+    202: 'invalid configuration',
+    203: 'unknown emulator',
+    204: 'missing emulator',
+    205: 'missing core',
+}
 
-        resultName = "batocera-test_" + datetime.now().strftime('%y-%m-%d_%Hh%M.%S')
-        resultDir = outputDir + resultName
-        try:
-            print(f"creating directory {resultDir}")
-            os.makedirs(resultDir)
-        except Exception:
-            raise Exception(f"unable to create the directory {resultDir}")
+# parts of a disc or a tape that another file of the folder describes
+PART_EXTENSIONS = {'.bin', '.img', '.raw', '.sub'}
+# their scripts control the machine: the fan, the screen...
+IGNORED_SYSTEMS = {'piboy'}
+# dumps an accurate emulator may refuse
+ODD_DUMP = re.compile(r'\((?:Unl|Pirate)\b|\[b', re.IGNORECASE)
+IGNORED_NAMES = {'images', 'videos', 'manuals', 'media', 'downloaded_images', 'gamelist.xml', '_info.txt'}
 
-        results = []
-        for system in games:
-            for game in games[system]:
-                if BatoceraTest.runTest(system, game, resultDir, timeGame, screenshot):
-                    print("Status: \033[01;32mSUCCESS\033[00;37m\n")
-                    results.append({"system": system, "game": game, "status": True})
-                else:
-                    print("Status: \033[01;31mFAILED\033[00;37m\n")
-                    results.append({"system": system, "game": game, "status": False})
+EMULATOR_STARTED = re.compile(r'\(batocera_launch\.command:\w+:\d+\): Running command:')
+EMULATOR_SIGNAL = re.compile(r'\(batocera_launch\.launch:\w+:\d+\): Emulator terminated by signal \((?:.*: )?(\d+)\)')
 
-        # generate report
-        BatoceraTest.gameReport(resultDir, results)
 
-    @staticmethod
-    def gameReport(resultDir, results):
-        with open(resultDir+"/report.txt", "w") as f:
-            f.write("  Status      System            Game\n")
-            f.write("=======================================================================\n")
-            for result in results:
-                if result["status"]:
-                    f.write("[SUCCESS]   {:17} {}\n".format(result["system"], os.path.basename(result["game"])))
-                else:
-                    f.write("[FAILED]    {:17} {}\n".format(result["system"], os.path.basename(result["game"])))
+@dataclass(frozen=True)
+class Entry:
+    """An emulator/core offered for a system."""
 
-    @staticmethod
-    def runTest(system, game, resultDir, timeGame, screenshot):
-        isSuccess = False
-        print("System: {}".format(system))
-        print("Game: {}".format(os.path.basename(game)))
+    system: str
+    path: Path
+    emulator: str
+    core: str
+    default: bool
+    extensions: frozenset[str]
+    group: str
+    needs_game: bool = True
 
-        # start the game
-        # curl http://localhost:1234/launch -d "/userdata/roms/gamecube/Super Mario Sunshine.iso"
-        print(f"launching game '{game}'")
-        x = requests.post("http://localhost:1234/launch", data = game)
-        if not x.ok:
-            raise Exception("fail call es")
-        print(f"waiting {timeGame}s in game")
-        time.sleep(timeGame)
+    @property
+    def label(self) -> str:
+        return self.emulator if self.emulator == self.core else f'{self.emulator}/{self.core}'
 
-        try:
-            print("checking that the game is still running")
-            x = requests.get("http://localhost:1234/runningGame")
-            if not x.ok:
-                raise Exception("fail call es")
 
-            xj = x.json()
-            if "systemName" in xj:
-                stillRunning = (xj["systemName"] == system)
-            else:
-                stillRunning = False
-        except Exception as e:
-            print(e)
-            stillRunning = False
+@dataclass
+class Result:
+    system: str
+    emulator: str
+    core: str
+    group: str = ''
+    game: str = ''
+    status: str = RUNNING
+    detail: str = ''
+    start_time: float | None = None
+    exit_time: float | None = None
+    log: str = ''
+    screenshot: str = ''
 
-        if stillRunning:
-            print("taking a screenshot")
-            if (screenshot):
-                BatoceraTest.screenshot(resultDir, system)
-                isSuccess = True # yep, we managed to take a screenshot of the game
-                time.sleep(2) # delay to take a screenshot
+    @property
+    def key(self) -> tuple[str, str, str, str]:
+        return (self.system, self.emulator, self.core, self.game)
 
-        # stop the game
-        print("exiting the game")
-        os.system("hotkeygen --send exit")
+    @property
+    def label(self) -> str:
+        return self.emulator if self.emulator == self.core else f'{self.emulator}/{self.core}'
 
-        while stillRunning:
-            print("waiting 10 seconds")
-            time.sleep(10) # delay to quit
-            x = requests.get("http://localhost:1234/runningGame")
-            if not x.ok:
-                raise Exception("fail call es")
-            xj = x.json()
-            if "systemName" in xj:
-                stillRunning = (xj["systemName"] == system)
-            else:
-                stillRunning = False
 
-        print("end of test")
+# ---- what to test ----
 
-        return isSuccess
 
-    @staticmethod
-    def findEmulators():
-        emulators = {}
-        if os.path.exists("/userdata/system/configuration/emulationstation/es_systems.cfg"):
-            tree = ET.parse("/userdata/system/configuration/emulationstation/es_systems.cfg")
-        elif os.path.exists("/usr/share/emulationstation/es_systems.cfg"):
-            tree = ET.parse("/usr/share/emulationstation/es_systems.cfg")
-        else:
-            raise Exception("es_system.cfg not found");
-        systemList = tree.getroot()
+def find_group(emulator: str, hardware: str) -> str:
+    if emulator == 'libretro':
+        return 'cores'
+    if emulator in STREAMING:
+        return 'streaming'
+    if emulator in ENGINES:
+        return 'engines'
+    if emulator in PORTS or hardware == 'port':
+        return 'ports'
+    return 'emulators'
 
-        if systemList.tag != "systemList":
-            raise Exception("root tag is not systemList");
-        for system in systemList:
-            if system.tag == "system":
-                infos = {}
-                for systemInfo in system:
-                    if systemInfo.tag in ["name", "path", "extension"]:
-                        infos[systemInfo.tag] = systemInfo.text
-                if "name" in infos and "path" in infos and "extension" in infos:
-                    emulators[infos["name"]] = {"path": infos["path"], "extensions": infos["extension"].split(" ")}
-        return emulators
 
-    @staticmethod
-    def findGamesForEmulators(emulators):
-        games = {}
-        for emulator in emulators:
-            game = BatoceraTest.findGamesForEmulator(emulator, emulators[emulator])
-            if game is not None:
-                games[emulator] = [game]
-        return games
+def load_entries(es_dirs: tuple[Path, ...] = ES_DIRS) -> list[Entry]:
+    systems: dict[str, ET.Element] = {}
+    for es_dir in es_dirs:
+        for cfg in sorted(es_dir.glob('es_systems*.cfg')):
+            try:
+                root = ET.parse(cfg).getroot()
+            except (ET.ParseError, OSError) as e:
+                print(f'ignoring {cfg}: {e}', file=sys.stderr)
+                continue
+            for system in root.iter('system'):
+                if name := system.findtext('name'):
+                    systems[name] = system
 
-    @staticmethod
-    def findGamesForEmulator(emulator, infos):
-        for root, dirs, files in os.walk(infos["path"]):
-            if "/roms/" in root:
-                for file in files:
-                    for extension in infos["extensions"]:
-                        if file.endswith(extension):
-                            return os.path.join(root, file)
+    entries: list[Entry] = []
+    for name, system in sorted(systems.items()):
+        if name in IGNORED_SYSTEMS:
+            continue
+        path = system.findtext('path')
+        extensions = frozenset((system.findtext('extension') or '').lower().split())
+        if not path or not extensions:
+            continue
+        hardware = (system.findtext('hardware') or '').strip()
+        for emulator in system.iterfind('emulators/emulator'):
+            for core in emulator.iterfind('cores/core'):
+                incompatible = (core.get('incompatible_extensions') or '').lower().split()
+                entries.append(
+                    Entry(
+                        system=name,
+                        path=Path(path),
+                        emulator=emulator.get('name', ''),
+                        core=(core.text or '').strip(),
+                        default=core.get('default') == 'true',
+                        extensions=extensions.difference(incompatible),
+                        group=find_group(emulator.get('name', ''), hardware),
+                    )
+                )
+
+    listed = {entry.emulator for entry in entries}
+    entries += [
+        Entry(name, Path(), emulator, emulator, True, frozenset(), find_group(emulator, ''), needs_game=False)
+        for name, emulator, binary in GAMELESS
+        if binary.exists() and emulator not in listed
+    ]
+    return entries
+
+
+def load_listed_games(games_file: Path = GAMES_FILE) -> dict[str, list[str]]:
+    if not games_file.exists():
+        return {}
+
+    import yaml
+
+    games = yaml.safe_load(games_file.read_text()) or {}
+    return {system: [paths] if isinstance(paths, str) else list(paths or []) for system, paths in games.items()}
+
+
+def load_arcade_non_games(path: Path = ARCADE_LIST) -> set[str]:
+    try:
+        roms = ET.parse(path).getroot()
+    except (ET.ParseError, OSError):
+        return set()
+    return {rom.get('id', '').lower() for rom in roms if 'true' in (rom.get('bios'), rom.get('device'))}
+
+
+def is_doom_addon(path: Path) -> bool:
+    """A PWAD, which needs the IWAD of a game."""
+    if path.suffix.lower() != '.wad':
+        return False
+    try:
+        with path.open('rb') as f:
+            return f.read(4) == b'PWAD'
+    except OSError:
+        return False
+
+
+def game_rank(game: Path) -> tuple[bool, bool, bool, str]:
+    """Sorts the games most likely to run first."""
+    return (
+        game.suffix.lower() in PART_EXTENSIONS,
+        is_doom_addon(game),
+        ODD_DUMP.search(game.name) is not None,
+        game.name,
+    )
+
+
+class GameFinder:
+    def __init__(self, listed: dict[str, list[str]], non_games: set[str] | None = None) -> None:
+        self.listed = listed
+        self.non_games = non_games or set()
+        self.cache: dict[tuple[Path, frozenset[str]], Path | None] = {}
+
+    def games(self, entry: Entry) -> list[Path]:
+        if not entry.needs_game:
+            return [Path(entry.system)]  # the launcher requires a name, the client ignores it
+
+        if entry.system in self.listed:
+            return [path for path in map(Path, self.listed[entry.system]) if path.suffix.lower() in entry.extensions]
+
+        key = (entry.path, entry.extensions)
+        if key not in self.cache:
+            self.cache[key] = self.find(*key)
+        game = self.cache[key]
+        return [] if game is None else [game]
+
+    def find(self, directory: Path, extensions: frozenset[str]) -> Path | None:
+        """The first game of the folder closest to the top. A game can be a folder, such as game.pc."""
+        pending = [directory]
+        while pending:
+            subdirs: list[Path] = []
+            for current in pending:
+                try:
+                    children = sorted(current.iterdir())
+                except OSError:
+                    continue
+
+                games: list[Path] = []
+                for child in children:
+                    if child.name.startswith('.') or child.name.lower() in IGNORED_NAMES:
+                        continue
+                    if child.suffix.lower() in extensions:
+                        if child.suffix.lower() not in ('.zip', '.7z') or child.stem.lower() not in self.non_games:
+                            games.append(child)
+                    elif child.is_dir() and not child.is_symlink():
+                        subdirs.append(child)
+
+                if games:
+                    return min(games, key=game_rank)
+            pending = subdirs
         return None
 
-    @staticmethod
-    def findGamesForEmulatorsFromFile(emulators, file):
-        with open(file, 'r') as f:
-            testgames = yaml.load(f, Loader=yaml.CLoader)
-        games = {}
-        for system in testgames:
-            games[system] = testgames[system]
-        return games
 
-    @staticmethod
-    def screenshot(resultDir, name):
-        resultDir = "{}/screenshots/".format(resultDir)
-        if not os.path.exists(resultDir):
-            os.makedirs(resultDir)
+def select_tests(entries: list[Entry], finder: GameFinder, all_systems: bool) -> list[tuple[Entry, list[Path]]]:
+    """Each emulator/core once, on a system there is a game for, or on each of its systems."""
+    if all_systems:
+        return [(entry, finder.games(entry)) for entry in entries]
 
-        name = os.path.splitext(name)[0]
-        pathScreenshot = "batocera-screenshot {}/{}.png".format(resultDir, name)
-        os.system(pathScreenshot)
-        print(f"Screenshot ({pathScreenshot})")
+    groups: dict[tuple[str, str], list[Entry]] = {}
+    for entry in entries:
+        groups.setdefault((entry.emulator, entry.core), []).append(entry)
 
-    @staticmethod
-    def parseCommandLine(args):
+    selected: list[tuple[Entry, list[Path]]] = []
+    for _, group in sorted(groups.items()):
+        # the systems it is the default of are the ones it is best at
+        group.sort(key=lambda entry: not entry.default)
+        for entry in group:
+            if games := finder.games(entry):
+                selected.append((entry, games))
+                break
+        else:
+            selected.append((group[0], []))
+    return selected
 
-        parser = argparse.ArgumentParser(description='Testing Batocera emulation systems.')
 
-        parser.add_argument('-t', '--time', nargs=1, type=int,
-                            help='Time in seconds that the game runs. (default=15)')
+# ---- processes ----
 
-        parser.add_argument('-s', '--screenshot', dest='screenshot', action='store_true',
-                            help='Screenshot of the game running. (default=false)')
 
-        args = parser.parse_args()
+def read_environ(pid: int) -> dict[str, str]:
+    try:
+        data = Path(f'/proc/{pid}/environ').read_bytes()
+    except OSError:
+        return {}
+    pairs = (item.partition(b'=') for item in data.split(b'\0') if b'=' in item)
+    return {os.fsdecode(name): os.fsdecode(value) for name, _, value in pairs}
 
-        return args
+
+def all_pids() -> list[int]:
+    return [int(entry.name) for entry in Path('/proc').iterdir() if entry.name.isdigit()]
+
+
+def find_process(name: str) -> int | None:
+    for pid in all_pids():
+        try:
+            args = Path(f'/proc/{pid}/cmdline').read_bytes().split(b'\0')
+        except OSError:
+            continue
+        # the second one for a script, after its interpreter
+        if any(os.path.basename(os.fsdecode(arg)) == name for arg in args[:2]):
+            return pid
+    return None
+
+
+def marked_processes(run_id: str) -> list[int]:
+    return [pid for pid in all_pids() if pid != os.getpid() and read_environ(pid).get(MARKER) == run_id]
+
+
+def process_name(pid: int) -> str:
+    try:
+        return Path(f'/proc/{pid}/comm').read_text().strip()
+    except OSError:
+        return str(pid)
+
+
+def kill_all(pids: list[int]) -> None:
+    for pid in pids:
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except OSError:
+            pass
+
+
+def wait_for_exit(proc: subprocess.Popen[bytes], timeout: float) -> bool:
+    try:
+        proc.wait(timeout)
+    except subprocess.TimeoutExpired:
+        return False
+    return True
+
+
+def run_quietly(command: list[str], env: dict[str, str], timeout: float = 30) -> bool:
+    try:
+        return (
+            subprocess.run(
+                command,
+                env=env,
+                timeout=timeout,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            ).returncode
+            == 0
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+# ---- EmulationStation ----
+
+
+def es_running_game() -> str | None:
+    try:
+        with urllib.request.urlopen(ES_RUNNING_GAME_URL, timeout=3) as response:
+            return json.load(response).get('path')
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+class Session:
+    """The display session the games are started in, the one of ES as this script often runs from SSH."""
+
+    def __init__(self, stop_es: bool) -> None:
+        self.env = dict(os.environ)
+        self.es_stopped = False
+
+        es_pid = find_process('emulationstation')
+        if es_pid is None:
+            print('EmulationStation is not running, using the environment of this shell', file=sys.stderr)
+            return
+
+        self.env.update(read_environ(es_pid))
+        has_compositor = bool(self.env.get('WAYLAND_DISPLAY') or self.env.get('DISPLAY'))
+        # without a compositor ES keeps the screen for itself
+        if stop_es or not has_compositor:
+            self.__stop_es()
+
+    def __stop_es(self) -> None:
+        print('stopping EmulationStation for the time of the tests')
+        # the D-Bus session of ES ends with it
+        self.env.pop('DBUS_SESSION_BUS_ADDRESS', None)
+        standalone_pid = find_process('emulationstation-standalone')
+        if standalone_pid is not None:
+            address = read_environ(standalone_pid).get('DBUS_SESSION_BUS_ADDRESS')
+            if address:
+                self.env['DBUS_SESSION_BUS_ADDRESS'] = address
+
+        self.es_stopped = True
+        run_quietly([ES_SERVICE, 'suspend'], dict(os.environ))
+        end = time.monotonic() + 30
+        while find_process('emulationstation') is not None:
+            if time.monotonic() > end:
+                self.close()
+                sys.exit('EmulationStation did not stop')
+            time.sleep(0.5)
+
+    def close(self) -> None:
+        if self.es_stopped:
+            print('restarting EmulationStation')
+            self.es_stopped = False
+            if not run_quietly([ES_SERVICE, 'resume'], dict(os.environ)):
+                print(f'could not restart EmulationStation, try: {ES_SERVICE} restart', file=sys.stderr)
+
+
+# ---- tests ----
+
+
+@dataclass(frozen=True)
+class Timings:
+    run: float
+    start: float
+    exit: float
+
+
+def crash_name(exit_code: int, log: str) -> str | None:
+    """The signal the emulator crashed on; the launcher logs it and exits with 0."""
+    number = exit_code - 128  # what a wrapper script returns
+    if match := EMULATOR_SIGNAL.search(log):
+        number = int(match.group(1))
+    return CRASH_SIGNALS.get(number)
+
+
+def describe_exit(exit_code: int, log: str) -> str:
+    if crash := crash_name(exit_code, log):
+        return f'crashed ({crash})'
+    if exit_code == 250:
+        try:
+            return Path('/tmp/launch_error.log').read_text(errors='replace').strip()
+        except OSError:
+            return 'launcher error'
+    if exit_code in LAUNCHER_ERRORS:
+        return LAUNCHER_ERRORS[exit_code]
+    return f'exited by itself with status {exit_code}'
+
+
+def test_game(entry: Entry, game: Path, result: Result, report_dir: Path, session: Session, timings: Timings) -> None:
+    """Fills in the result of a launch, and leaves no process behind even when interrupted."""
+    log_path = report_dir / result.log
+    log_path.parent.mkdir(exist_ok=True)
+    run_id = f'{os.getpid()}-{time.monotonic_ns()}'
+
+    # autosave off: neither resume a state of the user nor replace it
+    command = [
+        *LAUNCHER,
+        *('-system', entry.system, '-rom', str(game), '-emulator', entry.emulator, '-core', entry.core),
+        *('-autosave', '0'),
+    ]
+
+    def read_log() -> str:
+        return log_path.read_text(errors='replace')
+
+    began = time.monotonic()
+    with log_path.open('wb') as log_file:
+        proc = subprocess.Popen(
+            command,
+            env=session.env | {MARKER: run_id},
+            stdin=subprocess.DEVNULL,
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
+            # Ctrl+C is for this script, which then stops the game itself
+            start_new_session=True,
+        )
+
+    try:
+        # the launcher may first mount the game, set up wine...
+        while not EMULATOR_STARTED.search(read_log()):
+            if proc.poll() is not None:
+                result.status, result.detail = START_FAILED, describe_exit(proc.returncode, read_log())
+                return
+            if time.monotonic() - began > timings.start:
+                result.status, result.detail = START_FAILED, f'no emulator started after {timings.start:g}s'
+                return
+            time.sleep(0.2)
+        result.start_time = round(time.monotonic() - began, 1)
+
+        if wait_for_exit(proc, timings.run):
+            result.status, result.detail = START_FAILED, describe_exit(proc.returncode, read_log())
+            return
+
+        if result.screenshot:
+            (report_dir / result.screenshot).parent.mkdir(exist_ok=True)
+            run_quietly([*SCREENSHOT, str(report_dir / result.screenshot)], session.env)
+            if proc.poll() is not None:
+                result.status, result.detail = START_FAILED, describe_exit(proc.returncode, read_log())
+                return
+
+        began = time.monotonic()
+        # sent again half way: some emulators miss a key pressed while they load
+        for _ in range(2):
+            run_quietly(SEND_EXIT, session.env)
+            if wait_for_exit(proc, timings.exit / 2):
+                break
+        else:
+            result.status, result.detail = EXIT_FAILED, f'still running {timings.exit:g}s after the exit hotkey'
+            return
+        result.exit_time = round(time.monotonic() - began, 1)
+
+        if crash := crash_name(proc.returncode, read_log()):
+            result.status, result.detail = EXIT_CRASH, crash
+            return
+
+        result.status = PASS
+        if proc.returncode:
+            result.detail = f'exit status {proc.returncode}'
+    finally:
+        clean_up(proc, run_id, result)
+        if result.screenshot and not (report_dir / result.screenshot).exists():
+            result.screenshot = ''
+            if result.status == PASS:
+                result.detail = ', '.join(filter(None, (result.detail, 'no screenshot')))
+
+
+def clean_up(proc: subprocess.Popen[bytes], run_id: str, result: Result) -> None:
+    if proc.poll() is None:
+        # the launcher kills the emulator, then restores the resolution, the hotkeys...
+        proc.send_signal(signal.SIGINT)
+        if not wait_for_exit(proc, 10):
+            kill_all([pid for pid in marked_processes(run_id) if pid != proc.pid])
+            if not wait_for_exit(proc, 10):
+                proc.kill()
+                proc.wait()
+
+    # wineserver, for one, only leaves a few seconds after the game
+    end = time.monotonic() + 10
+    while leftovers := marked_processes(run_id):
+        if time.monotonic() > end:
+            names = ', '.join(sorted({process_name(pid) for pid in leftovers}))
+            kill_all(leftovers)
+            if result.status == PASS:
+                result.status, result.detail = EXIT_FAILED, f'left running: {names}'
+            break
+        time.sleep(0.5)
+
+
+def retroarch_gl_libraries() -> list[str]:
+    try:
+        binary = RETROARCH.read_bytes()
+    except OSError:
+        return []
+    return [name for name in ('libGL.so.1', 'libGLESv2.so.2') if f'\0{name}\0'.encode() in binary]
+
+
+def test_core(core: str, result: Result) -> None:
+    """Loads a libretro core, in another process as it can crash."""
+    path = LIBRETRO_DIR / f'{core}_libretro.so'
+    if not path.exists():
+        result.status, result.detail = START_FAILED, f'{path} is missing'
+        return
+
+    # a core may use the OpenGL library of RetroArch without linking to it
+    code = (
+        'import ctypes, os, sys\n'
+        'for library in sys.argv[2:]: ctypes.CDLL(library, mode=ctypes.RTLD_GLOBAL)\n'
+        'ctypes.CDLL(sys.argv[1], mode=os.RTLD_NOW).retro_api_version()'
+    )
+    try:
+        proc = subprocess.run(
+            [sys.executable, '-c', code, str(path), *retroarch_gl_libraries()],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        result.status, result.detail = START_FAILED, 'the core takes too long to load'
+        return
+
+    if proc.returncode == 0:
+        result.status = CORE_LOADS
+    else:
+        error = proc.stderr.strip().splitlines()
+        result.status = START_FAILED
+        result.detail = error[-1] if error else f'loading the core ends with status {proc.returncode}'
+
+
+# ---- report ----
+
+
+class Report:
+    def __init__(self, directory: Path) -> None:
+        self.directory = directory
+        self.results: list[Result] = []
+        self.version = VERSION_FILE.read_text().strip() if VERSION_FILE.exists() else 'unknown'
+
+        previous = directory / 'results.json'
+        if previous.exists():
+            self.results = [Result(**result) for result in json.loads(previous.read_text())]
+            for result in self.results:
+                if result.status == RUNNING:
+                    result.status = INTERRUPTED
+
+    def done(self, key: tuple[str, str, str, str]) -> bool:
+        return any(result.key == key for result in self.results)
+
+    def save(self) -> None:
+        # synced, as the next test may freeze the machine
+        data = json.dumps([asdict(result) for result in self.results], indent=1)
+        temporary = self.directory / 'results.json.tmp'
+        with temporary.open('w') as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        temporary.replace(self.directory / 'results.json')
+
+    def sorted_results(self) -> list[Result]:
+        order = list(STATUSES)
+        done = [result for result in self.results if result.status in STATUSES]
+        return sorted(done, key=lambda result: (order.index(result.status), result.group, result.label, result.system))
+
+    def counts(self) -> dict[str, int]:
+        return {
+            status: count
+            for status in STATUSES
+            if (count := sum(result.status == status for result in self.results))
+        }
+
+    def group_counts(self) -> list[tuple[str, int, int, int]]:
+        """The passed, failed and other tests of each group."""
+        rows: list[tuple[str, int, int, int]] = []
+        for group in GROUPS:
+            statuses = [result.status for result in self.sorted_results() if result.group == group]
+            if statuses:
+                passed = statuses.count(PASS)
+                failed = sum(status in FAILURES for status in statuses)
+                rows.append((group, passed, failed, len(statuses) - passed - failed))
+        return rows
+
+    def write(self) -> None:
+        self.save()
+        (self.directory / 'report.txt').write_text(self.text(), encoding='utf-8')
+        (self.directory / 'report.html').write_text(self.html(), encoding='utf-8')
+
+    def text(self) -> str:
+        lines = [f'Batocera {self.version}', '']
+        lines += [f'{count:5}  {status:13} {STATUSES[status]}' for status, count in self.counts().items()]
+        lines += ['', f'{"Group":10} {"Passed":>7} {"Failed":>7} {"Other":>7}']
+        lines += [f'{group:10} {passed:7} {failed:7} {other:7}' for group, passed, failed, other in self.group_counts()]
+        lines += ['', f'{"Status":13} {"Group":10} {"Emulator/core":34} {"System":18} {"Start":>6} {"Exit":>6}  Game / detail']
+        lines.append('=' * 120)
+        for result in self.sorted_results():
+            game = os.path.basename(result.game)
+            info = ' - '.join(filter(None, (game, ' '.join(result.detail.split()))))
+            lines.append(
+                f'{result.status:13} {result.group:10} {result.label:34} {result.system:18} '
+                f'{seconds(result.start_time):>6} {seconds(result.exit_time):>6}  {info}'.rstrip()
+            )
+        return '\n'.join(lines) + '\n'
+
+    def html(self) -> str:
+        rows: list[str] = []
+        for result in self.sorted_results():
+            kind = 'bad' if result.status in FAILURES else 'good' if result.status == PASS else 'other'
+            log = f'<a href="{quote(result.log)}">log</a>' if result.log else ''
+            image = quote(result.screenshot)
+            screenshot = f'<a href="{image}"><img src="{image}" loading="lazy" alt=""></a>' if image else ''
+            cells = (
+                f'<td class="{kind}">{result.status}</td>',
+                *(
+                    f'<td>{html.escape(value)}</td>'
+                    for value in (
+                        result.group,
+                        result.label,
+                        result.system,
+                        os.path.basename(result.game),
+                        result.detail,
+                        seconds(result.start_time),
+                        seconds(result.exit_time),
+                    )
+                ),
+                f'<td>{log}</td>',
+                f'<td>{screenshot}</td>',
+            )
+            rows.append(f'<tr>{"".join(cells)}</tr>')
+
+        summary = ''.join(
+            f'<li><b>{count}</b> {status}: {STATUSES[status]}</li>' for status, count in self.counts().items()
+        )
+        groups = ''.join(
+            f'<tr><td>{group}</td><td>{passed}</td><td>{failed}</td><td>{other}</td></tr>'
+            for group, passed, failed, other in self.group_counts()
+        )
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Batocera emulator test</title>
+<style>
+body {{ font: 14px sans-serif; margin: 1.5em; background: #fff; color: #222; }}
+table {{ border-collapse: collapse; }}
+th, td {{ border: 1px solid #ccc; padding: .3em .6em; text-align: left; }}
+th {{ position: sticky; top: 0; background: #eee; }}
+img {{ width: 160px; display: block; }}
+.bad {{ background: #f6c6c6; }}
+.good {{ background: #c9ebc9; }}
+.other {{ background: #f5eab8; }}
+</style>
+</head>
+<body>
+<h1>Batocera emulator test</h1>
+<p>Version {html.escape(self.version)}</p>
+<ul>{summary}</ul>
+<table>
+<tr><th>Group</th><th>Passed</th><th>Failed</th><th>Other</th></tr>
+{groups}
+</table>
+<br>
+<table>
+<tr><th>Status</th><th>Group</th><th>Emulator/core</th><th>System</th><th>Game</th><th>Detail</th><th>Start</th><th>Exit</th>
+<th>Log</th><th>Screenshot</th></tr>
+{chr(10).join(rows)}
+</table>
+</body>
+</html>
+"""
+
+
+def seconds(value: float | None) -> str:
+    return '' if value is None else f'{value:.1f}s'
+
+
+# ---- main ----
+
+
+def parse_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False
+    )
+    parser.add_argument('-t', '--time', type=float, default=15, help='seconds each game runs (default: 15)')
+    parser.add_argument(
+        '--start-timeout', type=float, default=120, help='seconds the launcher has to start the emulator (default: 120)'
+    )
+    parser.add_argument(
+        '--exit-timeout', type=float, default=20, help='seconds an emulator has to exit (default: 20)'
+    )
+    parser.add_argument('--group', nargs='+', choices=GROUPS, help='only these groups')
+    parser.add_argument('--system', nargs='+', metavar='NAME', help='only these systems')
+    parser.add_argument('--emulator', nargs='+', metavar='NAME', help='only these emulators')
+    parser.add_argument('--core', nargs='+', metavar='NAME', help='only these cores')
+    parser.add_argument('--skip', nargs='+', metavar='NAME', default=[], help='not these systems, emulators or cores')
+    parser.add_argument(
+        '--all-systems', action='store_true', help='test an emulator/core on each of its systems, not only on one'
+    )
+    parser.add_argument('--no-screenshots', action='store_true', help='take no screenshots')
+    parser.add_argument('--stop-es', action='store_true', help='stop EmulationStation while the tests run')
+    parser.add_argument(
+        '--resume', type=Path, metavar='DIR', help='carry on with the tests missing from this report folder'
+    )
+    parser.add_argument('--list', action='store_true', help='only list what would be tested')
+    return parser.parse_args()
+
+
+def wanted(entry: Entry, args: argparse.Namespace) -> bool:
+    return (
+        (not args.group or entry.group in args.group)
+        and (not args.system or entry.system in args.system)
+        and (not args.emulator or entry.emulator in args.emulator)
+        and (not args.core or entry.core in args.core)
+        and not {entry.system, entry.emulator, entry.core}.intersection(args.skip)
+    )
+
+
+def run_tests(
+    tests: list[tuple[Entry, Path | None]], report: Report, session: Session, timings: Timings, screenshots: bool
+) -> None:
+    for number, (entry, game) in enumerate(tests, 1):
+        result = Result(entry.system, entry.emulator, entry.core, entry.group, str(game or ''))
+        if report.done(result.key):
+            continue
+
+        print(f'[{number}/{len(tests)}] {entry.label} ({entry.group}, {entry.system}) {game.name if game else ""}', flush=True)
+        # saved before the test: if the machine freezes, the report still tells on what
+        report.results.append(result)
+
+        if game is None:
+            if entry.emulator == 'libretro':
+                test_core(entry.core, result)
+            else:
+                result.status = NO_GAME
+        else:
+            name = re.sub(r'[^\w.-]+', '_', f'{len(report.results):04}-{entry.system}-{entry.emulator}-{entry.core}')
+            result.log = f'logs/{name}.log'
+            if screenshots:
+                result.screenshot = f'screenshots/{name}.png'
+            report.save()
+            try:
+                test_game(entry, game, result, report.directory, session, timings)
+            except KeyboardInterrupt:
+                # stopped by the user, to be tested again by --resume
+                report.results.remove(result)
+                raise
+
+        colour = COLOURS.get(result.status, '31')
+        print(f'    \033[01;{colour}m{result.status}\033[00m {result.detail}'.rstrip(), flush=True)
+        report.write()
+
+
+def main() -> int:
+    args = parse_arguments()
+
+    entries = [entry for entry in load_entries() if wanted(entry, args)]
+    finder = GameFinder(load_listed_games(), load_arcade_non_games())
+    tests: list[tuple[Entry, Path | None]] = [
+        (entry, game)
+        for entry, games in select_tests(entries, finder, args.all_systems)
+        for game in (games or [None])
+    ]
+    tests.sort(key=lambda test: GROUPS.index(test[0].group))
+    if not tests:
+        sys.exit('nothing to test')
+
+    if args.list:
+        for entry, game in tests:
+            print(f'{entry.group:10} {entry.label:34} {entry.system:18} {game or "(no game)"}')
+        return 0
+
+    if args.resume and not (args.resume / 'results.json').exists():
+        sys.exit(f'no results.json in {args.resume}')
+    if (find_process('batocera-launch') is not None) or es_running_game():
+        sys.exit('a game is running, quit it first')
+
+    directory = args.resume or REPORTS_DIR / datetime.now().strftime('batocera-test_%Y-%m-%d_%Hh%M.%S')
+    directory.mkdir(parents=True, exist_ok=True)
+    report = Report(directory)
+
+    # a closed SSH connection ends the tests as Ctrl+C does, so that no game is left running
+    def interrupt(*_: object) -> None:
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupt)
+    if signal.getsignal(signal.SIGHUP) != signal.SIG_IGN:  # ignored under nohup
+        signal.signal(signal.SIGHUP, interrupt)
+
+    session = Session(args.stop_es)
+    interrupted = False
+    try:
+        run_tests(
+            tests, report, session, Timings(args.time, args.start_timeout, args.exit_timeout), not args.no_screenshots
+        )
+    except KeyboardInterrupt:
+        interrupted = True
+    finally:
+        report.write()
+        session.close()
+
+    print()
+    for status, count in report.counts().items():
+        print(f'{count:5}  {status:13} {STATUSES[status]}')
+    print(f'\nReport: {directory}/report.html')
+    if interrupted:
+        print(f'Interrupted, carry on with: batocera-test --resume {directory}')
+        return 130
+    return int(any(result.status in FAILURES for result in report.results))
+
 
 if __name__ == '__main__':
-   BatoceraTest.run(sys.argv[1:])
+    sys.exit(main())

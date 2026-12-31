@@ -82,7 +82,7 @@ def _write_settings() -> None:
     # Settings.ini also holds what the user changed in the FS-UAE UI, so only add our BIOS folder
     settings_file = FSUAE_CONFIG_DIR / 'Settings.ini'
     settings = CaseSensitiveRawConfigParser()
-    settings.read(settings_file, encoding='utf-8')
+    settings.read_or_reset(settings_file, encoding='utf-8')
     if not settings.has_section('settings'):
         settings.add_section('settings')
 

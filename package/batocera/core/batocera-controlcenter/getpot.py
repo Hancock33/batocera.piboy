@@ -44,7 +44,7 @@ msgstr ""
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        print("takes 2 arguments : input.xml and output.pot", file=sys.stderr)
+        print("takes 2 arguments: input.xml and output.pot", file=sys.stderr)
         exit(1)
     xml_file = sys.argv[1]
     pot_file = sys.argv[2]

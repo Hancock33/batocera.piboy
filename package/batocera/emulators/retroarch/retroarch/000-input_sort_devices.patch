@@ -6,14 +6,14 @@ Subject: [PATCH] udev_joypad: sort the controllers by device number
 List the devices in numerical order of their event node so that the
 controller order is stable.
 ---
- input/drivers_joypad/udev_joypad.c |   84 ++++++++++++++++++++++++++++++++++--
- 1 file changed, 79 insertions(+), 5 deletions(-)
+ input/drivers_joypad/udev_joypad.c | 86 +++++++++++++++++++++++++++---
+ 1 file changed, 80 insertions(+), 6 deletions(-)
 
 diff --git a/input/drivers_joypad/udev_joypad.c b/input/drivers_joypad/udev_joypad.c
-index 57af9d0..07cf103 100644
+index ebc0945..10b3f1f 100644
 --- a/input/drivers_joypad/udev_joypad.c
 +++ b/input/drivers_joypad/udev_joypad.c
-@@ -1880,6 +1880,60 @@ static void udev_joypad_poll(void)
+@@ -1922,6 +1922,60 @@ static void udev_joypad_poll(void)
     }
  }
  
@@ -74,7 +74,16 @@ index 57af9d0..07cf103 100644
  static void *udev_joypad_init(void *data)
  {
     int i;
-@@ -1922,11 +1976,31 @@ static void *udev_joypad_init(void *data)
+@@ -1929,7 +1983,7 @@ static void *udev_joypad_init(void *data)
+    struct udev_list_entry *devs     = NULL;
+    struct udev_list_entry *item     = NULL;
+    struct udev_enumerate *enumerate = NULL;
+-   struct joypad_udev_entry sorted[MAX_USERS];
++   struct joypad_udev_entry sorted[1024];
+ 
+    for (i = 0; i < MAX_USERS; i++)
+    {
+@@ -1964,11 +2018,31 @@ static void *udev_joypad_init(void *data)
     if (!(devs = udev_enumerate_get_list_entry(enumerate)))
        RARCH_DBG("[udev] Couldn't open any joypads. Are permissions set correctly for /dev/input/event* and /run/udev/?\n");
  
@@ -89,7 +98,7 @@ index 57af9d0..07cf103 100644
 +       struct udev_device  *dev = udev_device_new_from_syspath(udev_joypad_fd, name);
 +       const char      *devnode = udev_device_get_devnode(dev);
 +
-+       if (devnode != NULL) {
++       if (devnode != NULL && sorted_count < 1024) {
 +	 sorted[sorted_count].devnode = devnode;
 +	 sorted[sorted_count].item = item;
 +	 sorted_count++;

@@ -3,8 +3,8 @@
 # tomlplusplus
 #
 ################################################################################
-# Version: Commits on Dec 22, 2026
-TOMLPLUSPLUS_VERSION = v3.5.2
+# Version: Commits on Dec 29, 2026
+TOMLPLUSPLUS_VERSION = v3.5.3
 TOMLPLUSPLUS_SITE = $(call github,marzer,tomlplusplus,$(TOMLPLUSPLUS_VERSION))
 TOMLPLUSPLUS_LICENSE = MIT
 TOMLPLUSPLUS_LICENSE_FILES = LICENSE

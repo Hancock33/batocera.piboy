@@ -33,7 +33,6 @@ if TYPE_CHECKING:
 class Pocketsnes(SquashFSMixin, Core):
     squashfs_rom_globs: ClassVar = {
         'snes-msu1': ('*.sfc', '*.smc'),
-        'satellaview': ('*.sfc', '*.smc'),
     }
 
     def set_core_options(self, core_options: LibretroConfig, /) -> None:

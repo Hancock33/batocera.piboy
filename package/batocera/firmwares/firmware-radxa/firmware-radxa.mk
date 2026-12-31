@@ -3,8 +3,8 @@
 # firmware-radxa
 #
 ################################################################################
-# Version: Commits on Nov 13, 2026
-FIRMWARE_RADXA_VERSION = 0.2.44
+# Version: Commits on Dec 28, 2026
+FIRMWARE_RADXA_VERSION = 0.2.45
 FIRMWARE_RADXA_SITE = $(call github,radxa-pkg,radxa-firmware,$(FIRMWARE_RADXA_VERSION))
 FIRMWARE_RADXA_LICENSE = GPL-3.0
 FIRMWARE_RADXA_LICENSE_FILES = LICENSE

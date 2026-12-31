@@ -8,5 +8,5 @@ All files with a .SMK extension
 LOOKUP.DAT
 NLOOKUP.DAT
 
-A beta copy version of the game can be downloaded from here.
+A beta version of the game can be downloaded from here.
 http://www.r-t-c-m.com/knowledge-base/downloads-rtcm/tekwar-shareware/TEKWARBetaDemoCD.7z

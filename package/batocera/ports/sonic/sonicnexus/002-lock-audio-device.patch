@@ -1,0 +1,132 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] Audio: lock the device which is used
+
+SDL_LockAudio() does nothing for a device opened with
+SDL_OpenAudioDevice(), so music and sounds were freed while they were
+still being played.
+---
+ RSDKv2/Audio.cpp | 10 +++-------
+ RSDKv2/Audio.hpp | 23 +++++++++++++++++++----
+ 2 files changed, 22 insertions(+), 11 deletions(-)
+
+diff --git a/RSDKv2/Audio.cpp b/RSDKv2/Audio.cpp
+index 7b1e58b..fab31d2 100644
+--- a/RSDKv2/Audio.cpp
++++ b/RSDKv2/Audio.cpp
+@@ -30,8 +30,6 @@ SDL_AudioSpec audioDeviceFormat;
+ SDL_AudioDeviceID audioDevice;
+ #endif
+ 
+-#define LockAudioDevice()   SDL_LockAudio()
+-#define UnlockAudioDevice() SDL_UnlockAudio()
+ 
+ #define AUDIO_FREQUENCY (44100)
+ #define AUDIO_FORMAT    (AUDIO_S16SYS) /**< Signed 16-bit samples */
+@@ -40,9 +38,6 @@ SDL_AudioDeviceID audioDevice;
+ 
+ #define ADJUST_VOLUME(s, v) (s = (s * v) / MAX_VOLUME)
+ 
+-#else
+-#define LockAudioDevice()   ;
+-#define UnlockAudioDevice() ;
+ #endif
+ 
+ #define MIX_BUFFER_SAMPLES (256)
+@@ -482,6 +477,7 @@ bool PlayMusic(int track)
+     if (track < 0 || track >= TRACK_COUNT) {
+         StopMusic();
+         trackBuffer = -1;
++        UnlockAudioDevice();
+         return false;
+     }
+     trackBuffer = track;
+@@ -513,7 +509,7 @@ void LoadSfx(char *filePath, byte sfxID)
+         }
+ 
+ #if RETRO_USING_SDL1 || RETRO_USING_SDL2
+-        SDL_LockAudio();
++        LockAudioDevice();
+         SDL_RWops *src = SDL_RWFromMem(sfx, info.fileSize);
+         if (src == NULL) {
+             PrintLog("Unable to open sfx: %s", info.fileName);
+@@ -553,7 +549,7 @@ void LoadSfx(char *filePath, byte sfxID)
+                 }
+             }
+         }
+-        SDL_UnlockAudio();
++        UnlockAudioDevice();
+ #endif
+     }
+ }
+diff --git a/RSDKv2/Audio.hpp b/RSDKv2/Audio.hpp
+index d08746c..9293adb 100644
+--- a/RSDKv2/Audio.hpp
++++ b/RSDKv2/Audio.hpp
+@@ -82,6 +82,19 @@ extern MusicPlaybackInfo musInfo;
+ extern SDL_AudioSpec audioDeviceFormat;
+ #endif
+ 
++// SDL_LockAudio() does nothing for a device opened with SDL_OpenAudioDevice()
++#if RETRO_USING_SDL2
++extern SDL_AudioDeviceID audioDevice;
++#define LockAudioDevice()   SDL_LockAudioDevice(audioDevice)
++#define UnlockAudioDevice() SDL_UnlockAudioDevice(audioDevice)
++#elif RETRO_USING_SDL1
++#define LockAudioDevice()   SDL_LockAudio()
++#define UnlockAudioDevice() SDL_UnlockAudio()
++#else
++#define LockAudioDevice()   ;
++#define UnlockAudioDevice() ;
++#endif
++
+ int InitSoundDevice();
+ void LoadGlobalSfx();
+ 
+@@ -94,7 +107,7 @@ void ProcessAudioMixing(Sint32 *dst, const Sint16 *src, int len, int volume, sby
+ inline void freeMusInfo()
+ {
+     if (musInfo.loaded) {
+-        SDL_LockAudio();
++        LockAudioDevice();
+ 
+         if (musInfo.buffer)
+             delete[] musInfo.buffer;
+@@ -111,7 +124,7 @@ inline void freeMusInfo()
+         musInfo.loaded       = false;
+         musicStatus          = MUSIC_STOPPED;
+ 
+-        SDL_UnlockAudio();
++        UnlockAudioDevice();
+     }
+ }
+ #else
+@@ -122,7 +135,7 @@ void ProcessAudioMixing() {}
+ inline void freeMusInfo()
+ {
+     if (musInfo.loaded) {
+-        SDL_LockAudio();
++        LockAudioDevice();
+ 
+         if (musInfo.buffer)
+             delete[] musInfo.buffer;
+@@ -132,7 +145,7 @@ inline void freeMusInfo()
+         musInfo.loaded    = false;
+         musicStatus       = MUSIC_STOPPED;
+ 
+-        SDL_UnlockAudio();
++        UnlockAudioDevice();
+     }
+ }
+ #endif
+@@ -183,7 +196,9 @@ inline void ResumeSound()
+ 
+ inline void StopAllSfx()
+ {
++    LockAudioDevice();
+     for (int i = 0; i < CHANNEL_COUNT; ++i) sfxChannels[i].sfxID = -1;
++    UnlockAudioDevice();
+ }
+ inline void ReleaseGlobalSfx()
+ {

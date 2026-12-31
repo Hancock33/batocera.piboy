@@ -14,10 +14,10 @@ Download the game images from the libretro thumbnail server.
  create mode 100644 es-app/src/scrapers/LibretroThumbnailsScraper.h
 
 diff --git a/es-app/CMakeLists.txt b/es-app/CMakeLists.txt
-index a164494..23ea1f1 100644
+index df51f1d..f9f7d38 100644
 --- a/es-app/CMakeLists.txt
 +++ b/es-app/CMakeLists.txt
-@@ -141,6 +141,7 @@ set(ES_HEADERS
+@@ -151,6 +151,7 @@ set(ES_HEADERS
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LocalLauncherMetadataScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/MixedScraper.h
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.h
@@ -25,7 +25,7 @@ index a164494..23ea1f1 100644
      ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.h    
  
      # Views
-@@ -276,6 +277,7 @@ set(ES_SOURCES
+@@ -296,6 +297,7 @@ set(ES_SOURCES
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LocalLauncherMetadataScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/MixedScraper.cpp
  	${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.cpp

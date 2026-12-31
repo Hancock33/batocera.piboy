@@ -25,6 +25,9 @@ konamigv:
 konamitwinkle:
   emulator: libretro
   core:     mame
+n64dd:
+  emulator: libretro
+  core:     parallel_n64
 namco10:
   emulator: libretro
   core:     mame

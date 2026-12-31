@@ -3,8 +3,9 @@ From: Cyberdyne Systems <model101@skynet.com>
 Date: Sat, 29 Aug 2026 07:55:10 +1000
 Subject: [PATCH] evdevInput: fix the axis and switch detection
 
-Use ABS_MAX for the axes and stop when the maximum number of inputs is
-reached.
+Release both switches of an axis when it returns near the centre, so one
+is not left held after the axis jumps across. Also use ABS_MAX for the
+axes and stop before the maximum number of inputs is exceeded.
 ---
  src/loader/input/evdevInput.c |   73 ++++++++++++++++++++++++++++-------------
  src/loader/input/evdevInput.h |    4 +-
@@ -25,8 +26,8 @@ index ed0807d..2e3e1ba 100644
              {
                  if (test_bit(code, bit[EV_ABS]))
                  {
-+                    if (controllers->controller[i].inputCount >= MAX_INPUTS)
-+                    { // the number of input is limited
++                    if (controllers->controller[i].inputCount + 4 > MAX_INPUTS)
++                    { // each axis adds 4 inputs: the axis, min, max and shake
 +                        fprintf(stderr, "warning, maximum number of inputs reached !\n");
 +                        break;
 +                    }

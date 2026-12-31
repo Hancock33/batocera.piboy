@@ -29,7 +29,6 @@ custom_features:
 file_extensions:
   - 7z
   - bin
-  - gam
   - vec
   - zip
 systems:

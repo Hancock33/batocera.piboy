@@ -44,7 +44,7 @@ GROUPS = {
         "libretro-genesisplusgx-expanded", "libretro-genesisplusgx-wide", "libretro-gpsp",
         "libretro-gw", "libretro-handy", "libretro-hatari", "libretro-hatarib",
         "libretro-imame", "libretro-kronos", "libretro-lowresnx", "libretro-lutro",
-        "libretro-mame", "libretro-mame2003-plus", "libretro-melonds", "libretro-melonds-ds",
+        "libretro-mame", "libretro-mame2003-plus", "libretro-melonds-ds",
         "libretro-mesen", "libretro-mesens", "libretro-mgba", "libretro-minivmac",
         "libretro-mrboom", "libretro-mupen64plus-next", "libretro-neocd", "libretro-nestopia",
         "libretro-nxengine", "libretro-o2em", "libretro-opera", "libretro-parallel-n64",
@@ -100,8 +100,7 @@ GROUPS = {
         "mk_arcade_joystick_rpi", "new-lg4ff", "openfire-guns", "onehit-guns", "qtsixa",
         "qtsixa-shanwan", "retrogame", "retroshooter-guns", "samco-guns", "sinden-guns",
         "sinden-guns-libs", "steamdeckgun", "uinput-joystick", "umtool", "wiimote-3rdparty",
-        "wiimotes-rules", "xgunner-lightguns", "xone", "xpadneo",
-        "xpad-noone"
+        "wiimotes-rules", "xgunner-lightguns", "xone", "xpadneo"
     ],
     "UTILS": [
         "box64", "btop", "mangohud", "moonlight-embedded", "moonlight-qt", "ryzenadj",
@@ -424,6 +423,31 @@ def gitlab_tag_info(repo, tag):
     return ""
 
 
+# --- PLAIN GIT ---
+# For hosts whose web pages and API are behind an anti-bot challenge
+
+def git_ls_remote(url, *args):
+    try:
+        res = subprocess.run(["git", "ls-remote", *args[:-1], url, *args[-1:]],
+                             capture_output=True, text=True, timeout=30,
+                             env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return res.stdout
+
+
+def git_latest_tag(url):
+    """Highest plain release tag, with or without a leading v."""
+    tags = re.findall(r'refs/tags/(v?\d+(?:\.\d+)+)$',
+                      git_ls_remote(url, "--tags", "--refs", "*"), re.M)
+    return max(tags, key=lambda t: [int(x) for x in t.lstrip("v").split(".")], default="")
+
+
+def git_latest_commit(url, branch=None):
+    ref = f"refs/heads/{branch}" if branch else "HEAD"
+    return git_ls_remote(url, ref).partition("\t")[0]
+
+
 # --- SPECIALISED WEBSITES ---
 
 def richwhitehouse_latest():
@@ -587,24 +611,17 @@ def initramfs_latest(url):
     return ""
 
 
-def shim_signed_efi_ia32_latest(url):
-    html = fetch_url(url)
-    if html:
-        links = re.findall(r'_([^\s<>"]+?)_i386\.deb', html)
-        non_deb = [l for l in links if "~deb" not in l]
-        if non_deb:
-            return non_deb[-1]
-    return ""
-
-
-def shim_signed_efi_x64_latest():
-    html = fetch_url("https://packages.ubuntu.com/search?keywords=shim-signed&searchon=names")
-    if html:
-        matches = re.findall(r'<br>([^:]+?):', html)
-        filtered = [m for m in matches if "-0ubuntu1" in m]
-        if filtered:
-            return filtered[-1]
-    return ""
+def debian_latest(source):
+    """Latest version of a .deb named package_version_arch.deb. The shims are
+    taken from bookworm, the last release to ship them for i386."""
+    m = re.match(r'([^_]+)_.*_([^_]+)\.deb$', source or "")
+    if not m:
+        return ""
+    pkg, arch = m.groups()
+    text = fetch_url("https://api.ftp-master.debian.org/madison"
+                     f"?package={pkg}&a={arch}&s=bookworm&text=on")
+    versions = re.findall(rf'^{re.escape(pkg)} \| (\S+)', text or "", re.M)
+    return versions[-1] if versions else ""
 
 
 def hatari_latest(url):
@@ -734,15 +751,6 @@ def cabextract_latest():
     return ""
 
 
-def pacman_latest():
-    html = fetch_url("https://sources.archlinux.org/other/pacman/")
-    if html:
-        matches = re.findall(r'pacman-(.*?)\.tar', html)
-        if matches:
-            return matches[-1]
-    return ""
-
-
 def pmutils_latest():
     html = fetch_url("https://pm-utils.freedesktop.org/releases/")
     if html:
@@ -750,30 +758,6 @@ def pmutils_latest():
         if matches:
             return matches[-1]
     return ""
-
-
-def gitlab_freedesktop_latest_tag(repo):
-    """Uses freedesktop GitLab REST API directly to retrieve tags securely without Cloudflare blocks."""
-    encoded = urllib.parse.quote_plus(repo)
-    api_url = f"https://gitlab.freedesktop.org/api/v4/projects/{encoded}/repository/tags?per_page=1"
-    res = fetch_url(api_url, as_json=True, silent=True)
-    if isinstance(res, dict) and res.get("__blocked__") == "anubis":
-        return "BLOCKED-BY-ANTIBOT", ""
-    if res and isinstance(res, list) and len(res) > 0:
-        tag = res[0].get("name", "")
-        date = res[0].get("commit", {}).get("committed_date", "")
-        if date:
-            date = date.split("T")[0]
-        return tag, date
-
-    # Tier 2: Fallback to HTML parsing
-    html = fetch_url(f"https://gitlab.freedesktop.org/{repo}/-/tags", silent=True)
-    tag = ""
-    if html:
-        m = re.search(r'/-/tags/([^"/#?\s]+)', html)
-        if m:
-            tag = m.group(1)
-    return tag, ""
 
 
 def floodgap_xa_latest():
@@ -797,23 +781,6 @@ def adwaita_icon_theme_latest():
                 if matches_tar:
                     return matches_tar[-1]
     return ""
-
-
-def sourcehut_latest_tag(repo):
-    html = fetch_url(f"https://git.sr.ht/{repo}/refs/")
-    tag = ""
-    if html:
-        m = re.search(r'archive/(.*?)\.tar', html)
-        if m:
-            tag = m.group(1)
-    date = ""
-    if tag:
-        html_t = fetch_url(f"https://git.sr.ht/{repo}/refs/{tag}")
-        if html_t:
-            m_d = re.search(r'datetime="([^"]+?)"[^>]*>.*?UTC', html_t)
-            if m_d:
-                date = m_d.group(1)
-    return tag, date
 
 
 # --- BUILDROOT FILE PARSING LOGIC ---
@@ -884,6 +851,7 @@ def parse_mk_properties(pkg_name):
     version = variables.get(f"{var_prefix}_VERSION")
     site = variables.get(f"{var_prefix}_SITE")
     branch = variables.get(f"{var_prefix}_BRANCH")
+    source = variables.get(f"{var_prefix}_SOURCE")
 
     if version:
         version = resolve_macros(version)
@@ -891,12 +859,15 @@ def parse_mk_properties(pkg_name):
         site = resolve_macros(site)
     if branch:
         branch = resolve_macros(branch)
+    if source:
+        source = resolve_macros(source)
 
     return {
         "file": mk_file,
         "version": version,
         "site": site,
-        "branch": branch
+        "branch": branch,
+        "source": source
     }
 
 
@@ -919,7 +890,7 @@ def get_pkg_versions(pkg, props):
     # Legacy blacklists
     no_site_patterns = [
         "-legacy", "qtsixa", "gpicase", "aml-dtbtools",
-        "img-gpu-powervr", "noto-cjk-fonts", "uboot-powkiddy-a13", "uboot-visionfive2"
+        "img-gpu-powervr", "noto-cjk-fonts", "uboot-powkiddy-a13"
     ]
     is_no_site = any(pat in pkg or pat in props["file"] for pat in no_site_patterns)
 
@@ -963,7 +934,13 @@ def get_pkg_versions(pkg, props):
                 cur_date = github_commit_info(repo, cur_version_raw)
                 cur_version_display = combine_ver_date(cur_version_raw, cur_date)
             else:
-                tag, date = github_latest_tag_filtered(repo, r'proton-wine-[0-9]') if pkg.startswith("wine-proton") else github_latest_tag(repo)
+                if pkg.startswith("wine-proton"):
+                    tag, date = github_latest_tag_filtered(repo, r'proton-wine-[0-9]')
+                elif pkg == "dosbox-x":
+                    # skip the -osfree tags, they have no built-in DOS
+                    tag, date = github_latest_tag_filtered(repo, r'^dosbox-x-v[0-9.]+$')
+                else:
+                    tag, date = github_latest_tag(repo)
                 net_version = combine_ver_date(tag, date)
                 cur_date = github_tag_info(repo, cur_version_raw) or github_tag_info(repo, f"v{cur_version_raw}")
                 cur_version_display = combine_ver_date(cur_version_raw, cur_date)
@@ -993,7 +970,14 @@ def get_pkg_versions(pkg, props):
                 cur_date = github_commit_info(repo, cur_version_raw)
                 cur_version_display = combine_ver_date(cur_version_raw, cur_date)
             else:
-                tag, date = github_latest_tag_filtered(repo, r'proton-wine-[0-9]') if pkg.startswith("wine-proton") else github_latest_tag(repo)
+                if pkg == "uboot-visionfive2":
+                    # one tag per kernel: JH7110_VF2_<kernel>_v<version>
+                    tag, date = github_latest_tag_filtered(repo, r'^JH7110_VF2_[0-9.]+_v[0-9]')
+                    tag = tag.rsplit("_v", 1)[-1]
+                elif pkg.startswith("wine-proton"):
+                    tag, date = github_latest_tag_filtered(repo, r'proton-wine-[0-9]')
+                else:
+                    tag, date = github_latest_tag(repo)
                 net_version = combine_ver_date(tag, date)
                 cur_date = github_tag_info(repo, cur_version_raw) or github_tag_info(repo, f"v{cur_version_raw}")
                 cur_version_display = combine_ver_date(cur_version_raw, cur_date)
@@ -1118,10 +1102,8 @@ def get_pkg_versions(pkg, props):
         net_version = uboot_multiboard_latest(site)
     elif "busybox.net" in site:
         net_version = initramfs_latest(site)
-    elif "ftp.debian.org" in site:
-        net_version = shim_signed_efi_ia32_latest(site)
-    elif "launchpad.net/ubuntu" in site:
-        net_version = shim_signed_efi_x64_latest()
+    elif "snapshot.debian.org" in site:
+        net_version = debian_latest(props["source"])
 
     elif "git.tuxfamily.org" in site:
         tag, date = hatari_latest(site)
@@ -1158,53 +1140,25 @@ def get_pkg_versions(pkg, props):
     elif "cabextract.org.uk" in site:
         net_version = cabextract_latest()
     elif "/pacman" in site:
-        net_version = pacman_latest()
+        net_version = git_latest_tag(site)
     elif "pm-utils.freedesktop.org" in site:
         net_version = pmutils_latest()
 
-    elif "gitlab.freedesktop.org" in site:
-        m = re.search(r'\.org/([^/]+/[^/]+)', site)
+    elif "gitlab.freedesktop.org" in site or "git.sr.ht" in site:
+        m = re.match(r'https://[^/]+/[^/]+/[^/]+', site)
         if m:
-            repo = m.group(1).strip()
-            if _DEBUG:
-                print(f"[DEBUG] {pkg}: gitlab.freedesktop.org repo={repo!r}", file=sys.stderr)
-            tag, date = gitlab_freedesktop_latest_tag(repo)
-            if _DEBUG:
-                print(f"[DEBUG] {pkg}: gitlab_freedesktop_latest_tag -> tag={tag!r} date={date!r}",
-                      file=sys.stderr)
-            net_version = combine_ver_date(tag, date)
-            tag_query = f"v{cur_version_raw}" if pkg == "libliftoff" else cur_version_raw
-            html_t = fetch_url(f"https://gitlab.freedesktop.org/{repo}/-/tags/{tag_query}")
-            cur_date = ""
-            if html_t:
-                m_d = re.search(r'data-container="body">([^<]+)</time>', html_t)
-                if m_d:
-                    cur_date = m_d.group(1)
-            cur_version_display = combine_ver_date(cur_version_raw, cur_date)
+            if is_hash:
+                net_version = git_latest_commit(m.group(0), branch or None)
+            else:
+                net_version = git_latest_tag(m.group(0))
 
     elif "floodgap.com" in site:
         net_version = floodgap_xa_latest()
     elif "adwaita-icon-theme" in site:
         net_version = adwaita_icon_theme_latest()
 
-    elif "git.sr.ht" in site:
-        m = re.search(r'\.ht/([^/]+/[^/]+)', site)
-        if m:
-            repo = m.group(1).strip()
-            tag, date = sourcehut_latest_tag(repo)
-            net_version = combine_ver_date(tag, date)
-            html_t = fetch_url(f"https://git.sr.ht/{repo}/refs/v{cur_version_raw}")
-            cur_date = ""
-            if html_t:
-                m_d = re.search(r'datetime="([^"]+?)"[^>]*>.*?UTC', html_t)
-                if m_d:
-                    cur_date = m_d.group(1)
-            cur_version_display = combine_ver_date(cur_version_raw, cur_date)
-
-    normalized_cur = cur_version_display
-    if normalized_cur.startswith("v"):
-        normalized_cur = normalized_cur[1:]
-    if net_version.startswith("v") and not normalized_cur.startswith("v"):
+    # Keep the "v" when the current version has one, --update writes it back
+    if net_version.startswith("v") and not cur_version_raw.startswith("v"):
         net_version = net_version[1:]
 
     return cur_version_display, net_version
@@ -1303,16 +1257,11 @@ def run_check(packages):
 
     results.sort(key=lambda x: x[0])
 
-    CYAN = "\033[1;36m"
-
     for pkg, cur, net in results:
         cur_v = _version_only(cur)
         net_v = _version_only(net)
 
-        if net.startswith("BLOCKED-BY-ANTIBOT"):
-            msg = "(blocked by anti-bot challenge - check manually)"
-            print(f"| {pkg:<40} | {CYAN}{msg:<60}{RESET} | {cur:<60} |")
-        elif cur.startswith("master"):
+        if cur.startswith("master"):
             print(f"| {pkg:<40} | {net:<60} | {YELLOW}{cur:<60}{RESET} |")
         elif net_v and net_v == cur_v:
             print(f"| {pkg:<40} | {'':<60} | {GREEN}{cur:<60}{RESET} |")
@@ -1382,7 +1331,9 @@ def run_update(packages):
                 print(f"  Ignoring older version: {net_str}")
             elif net_str != cur_str:
                 print(f"  New version found: {net_str}")
-                if base_update(pkg, net_str):
+                if "snapshot.debian.org" in (props["site"] or ""):
+                    print("  Not updated, the snapshot date and hash must be changed by hand too.")
+                elif base_update(pkg, net_str):
                     print("  Updated successfully.")
                 else:
                     print("  Failed to update variable in file.")

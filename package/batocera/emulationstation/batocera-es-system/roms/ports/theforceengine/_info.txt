@@ -28,7 +28,7 @@ A good source of missions to try is available here: https://df-21.net/downloads/
 Notes:
 
 It is important to use the exact directory name above.
-A keyboard and mouse / touchscreen is required to create the initial user profile & game start.
+A keyboard and mouse / touchscreen are required to create the initial user profile & game start.
 
 For more info: https://wiki.batocera.org/systems:theforceengine
 

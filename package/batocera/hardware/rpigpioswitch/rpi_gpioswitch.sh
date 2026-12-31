@@ -35,6 +35,19 @@
 #v3.3 - fix mounting bugs & pironman updates
 #v3.4 - re-added some old shell switches like ONOFFSHIM and MAUSBERRY
 
+# /boot is read-only, only open it for the time of a change
+BOOT_RW=0
+function boot_rw()
+{
+    mount -o remount,rw /boot && BOOT_RW=1
+}
+
+function boot_ro()
+{
+    [ $BOOT_RW -eq 1 ] || return 0
+    mount -o remount,ro /boot && BOOT_RW=0
+}
+
 ### Array for Powerdevices, add/remove entries here
 
 powerdevices=(
@@ -53,7 +66,6 @@ powerdevices=(
               PIN56PUSH "py: Momentary push button for shutdown" \
               PIN356ONOFFRESET "py: Power button and reset button" \
               DESKPIPRO "Fan & power control for RPi4 DeskPi Pro case" \
-              PIBOY "Fan & power & pads for Piboy DMG" \
               PISTATION_LCD "Config.txt tweaks to get the display to work" \
               ELEMENT14_PI_DESKTOP "Adds on/off button support" \
               PIRONMAN "Fan, OLED, RGB case support for the Pironman case with RPi4 devices" \
@@ -173,9 +185,10 @@ function onoffshim_start()
     #Check if dtooverlay is set in /boot/config
     #This is needed to do proper restarts/shutdowns
     if ! grep -q "^dtoverlay=gpio-poweroff,gpiopin=$2,active_low=1,input=1" "/boot/config.txt"; then
-        mount -o remount,rw /boot
+        boot_rw
         echo "dtoverlay=gpio-poweroff,gpiopin=$2,active_low=1,input=1" >> "/boot/config.txt"
     fi
+    boot_ro
     [ $CONF -eq 1 ] && return
     #------ CONFIG SECTION ------
 
@@ -219,17 +232,19 @@ function powerhat_start()
     #This is needed to do proper restarts/shutdowns
     # (GPIO18 default)
     if ! grep -q "^dtoverlay=gpio-poweroff,gpiopin=$1,active_low=0" "/boot/config.txt"; then
-        mount -o remount,rw /boot
+        boot_rw
         echo "" >> "/boot/config.txt"
-        echo "[powerhat]" >> "/boot/config.txt"
+        echo "# powerhat" >> "/boot/config.txt"
+        echo "[all]" >> "/boot/config.txt"
         echo "dtoverlay=gpio-poweroff,gpiopin=$1,active_low=0" >> "/boot/config.txt"
     fi
 
     # This is Button command (GPIO17 default)
     if ! grep -q "^dtoverlay=gpio-shutdown,gpiopin=$2,active_low=1,gpio_pull=up" "/boot/config.txt"; then
-        mount -o remount,rw /boot
+        boot_rw
         echo "dtoverlay=gpio-shutdown,gpiopin=$2,active_low=1,gpio_pull=up" >> "/boot/config.txt"
     fi
+    boot_ro
     [ $CONF -eq 1 ] && return
     #------ CONFIG SECTION ------
 }
@@ -329,10 +344,11 @@ function retroflag_start()
     #------ CONFIG SECTION ------
     #Check if dtoverlay is set in /boot/config -- Do this arch related!
     if ! grep -q "^dtoverlay=RetroFlag_pw_io.dtbo" "/boot/config.txt"; then
-        mount -o remount,rw /boot
+        boot_rw
         echo "# Overlay setup for proper powercut, needed for Retroflag cases" >> "/boot/config.txt"
         echo "dtoverlay=RetroFlag_pw_io.dtbo" >> "/boot/config.txt"
     fi
+    boot_ro
     [ $CONF -eq 1 ] && return
     #------ CONFIG SECTION ------
 
@@ -371,29 +387,30 @@ function argonone_start()
     case "$arch" in
         bcm2711)
 	    if ! grep -q "^dtparam=i2c_arm=on" "/boot/config.txt"; then
-		 mount -o remount,rw /boot
+		 boot_rw
 		 echo "dtparam=i2c_arm=on" >> "/boot/config.txt"
 	    fi
 	    if ! grep -q "^dtparam=i2c-1=on" "/boot/config.txt"; then
-		 mount -o remount,rw /boot
+		 boot_rw
 		 echo "dtparam=i2c-1=on" >> "/boot/config.txt"
 	    fi
 	    if ! grep -q "^enable_uart=1" "/boot/config.txt"; then
-		 mount -o remount,rw /boot
+		 boot_rw
 		 echo "enable_uart=1" >> "/boot/config.txt"
 	    fi
         ;;
         bcm2712)
 	    if ! grep -q "^dtparam=i2c=on" "/boot/config.txt"; then
-		 mount -o remount,rw /boot
+		 boot_rw
 		 echo "dtparam=i2c=on" >> "/boot/config.txt"
 	    fi
 	    if ! grep -q "^dtparam=uart0=on" "/boot/config.txt"; then
-		 mount -o remount,rw /boot
+		 boot_rw
 		 echo "dtparam=uart0=on" >> "/boot/config.txt"
 	    fi
         ;;
     esac
+    boot_ro
     [ $CONF -eq 1 ] && return
     #------ CONFIG SECTION ------
 
@@ -469,23 +486,24 @@ function deskpipro_start()
     # Check config.txt for fan & front USB
     if ! grep -q "^dtoverlay=dwc2,dr_mode=host" "/boot/config.txt"; then
         echo "*** Adding DeskPi Pro Case Fan config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         # Remove other dtoverlay=dwc2 type configs to avoid conflicts
         sed -i '/dtoverlay=dwc2*/d' /boot/config.txt
         echo "" >> "/boot/config.txt"
-        echo "[Deskpi Pro Case]" >> "/boot/config.txt"
+        echo "# Deskpi Pro Case" >> "/boot/config.txt"
+        echo "[all]" >> "/boot/config.txt"
         echo "dtoverlay=dwc2,dr_mode=host" >> "/boot/config.txt"
     fi
     # Check config.txt for Infrared
     if grep -Fxq "#dtoverlay=gpio-ir,gpio_pin=17" "/boot/config.txt"; then
         echo "*** Adding DeskPi Pro Case Infrared config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         sed -i 's/#dtoverlay=gpio-ir,gpio_pin=17/dtoverlay=gpio-ir,gpio_pin=17/g' /boot/config.txt
     fi
     # Add Infrared parameters
     if ! grep -q "driver = default" "/etc/lirc/lirc_options.conf"; then
         echo "*** Adding DeskPi Pro Case Infrared lirc_options.conf parameters ***"
-        mount -o remount,rw /boot
+        boot_rw
         echo "driver = default" >> "/etc/lirc/lirc_options.conf"
         echo "device = /dev/lirc0" >> "/etc/lirc/lirc_options.conf"
     fi
@@ -496,6 +514,7 @@ function deskpipro_start()
         echo "*** loading dwc2 module ***"
         modprobe dwc2
     fi
+    boot_ro
     [ $CONF -eq 1 ] && return
     #------ CONFIG SECTION ------
     echo "*** Starting DeskPi Pro Case Fan ***"
@@ -518,21 +537,21 @@ function pistation_start()
 {
     #------ CONFIG SECTION ------
     # Check config.txt for fkms
-    if ! grep -Fxq "vc4-fkms-v3d-pi4" "/boot/config.txt"; then
+    if ! grep -q "^dtoverlay=vc4-fkms-v3d" "/boot/config.txt"; then
         echo "*** Adding PiStation LCD kms config.txt parameter ***"
-        mount -o remount,rw /boot
-        # Remove default vc4-kms-v3d-pi4 type config to avoid conflict
-        sed -i 's/vc4-kms-v3d-pi4/#vc4-kms-v3d-pi4/g' /boot/config.txt
+        boot_rw
+        # Disable the default vc4-kms-v3d overlay to avoid conflict
+        sed -i 's/^dtoverlay=vc4-kms-v3d/#&/' /boot/config.txt
         echo "" >> "/boot/config.txt"
-        echo "[PiStation LCD]" >> "/boot/config.txt"
-        echo "# we have the use 'fake' kms for the PiStation LCD panel" >> "/boot/config.txt"
-        echo "vc4-fkms-v3d-pi4" >> "/boot/config.txt"
-        mount -o remount, ro /boot
+        echo "# PiStation LCD" >> "/boot/config.txt"
+        echo "[all]" >> "/boot/config.txt"
+        echo "# we have to use 'fake' kms for the PiStation LCD panel" >> "/boot/config.txt"
+        echo "dtoverlay=vc4-fkms-v3d" >> "/boot/config.txt"
     fi
     # Check config.txt for EDID
     if ! grep -Fxq "[EDID=YDK-YD2680]" "/boot/config.txt"; then
         echo "*** Adding PiStation LCD EDID config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         echo "" >> "/boot/config.txt"
         echo "# PiStation LCD EDID" >> "/boot/config.txt"
         echo "# remove the section below if no longer needed" >> "/boot/config.txt"
@@ -541,9 +560,10 @@ function pistation_start()
         echo "hdmi_mode=87" >> "/boot/config.txt"
         echo "hdmi_drive=2" >> "/boot/config.txt"
         echo "hdmi_cvt=800 480 60 6 0 0 0" >> "/boot/config.txt"
+        echo "[all]" >> "/boot/config.txt"
         echo "" >> "/boot/config.txt"
-        mount -o remount, ro /boot
     fi
+    boot_ro
     [ $CONF -eq 1 ] && return
     #------ CONFIG SECTION ------
 }
@@ -556,70 +576,6 @@ function pistation_stop()
 function pistation_config()
 {
     pistation_start $@
-}
-
-#https://www.experimentalpi.com/PiBoy-DMG--Kit_p_18.html
-function piboy_start()
-{
-    PIBOY_CONFIG_FILE=/boot/config.txt
-    PIBOY_CHECK=$(tail "${PIBOY_CONFIG_FILE}" | grep PIBOY | sed 's/PIBOY=//g')
-    PIBOY_CONFIG='
-# ====== PiBoy Case setup section =====
-avoid_warnings=2
-dtoverlay=vc4-fkms-v3d
-hdmi_group=2
-hdmi_mode=85
-hdmi_drive=2
-audio_pwm_mode=2
-dtoverlay=audremap,pins_18_19
-##Enable DPI gpio
-gpio=0-9,12-17,20-25=a2
-audio_pwm_mode=2
-dtoverlay=audremap,pins_18_19
-##DPI LCD settings
-dpi_group=2
-dpi_mode=87
-dpi_output_format=0x070016
-dpi_timings=640 1 44 2 42 480 1 19 2 17 0 0 0 85 0 32000000 1
-enable_dpi_lcd=1
-##Disable ACT LED
-dtparam=act_led_trigger=none
-dtparam=act_led_activelow=off
-##Disable PWR LED
-dtparam=pwr_led_trigger=none
-dtparam=pwr_led_activelow=off
-##Turn off ethernet port LEDs
-dtparam=eth_led0=4
-dtparam=eth_led1=4
-PIBOY=true
-# ====== PiBoy Case toggle section ====='
-
-    if test "${PIBOY_CHECK}" = true
-    then
-        echo "Check Success Piboy is installed"
-        python /usr/bin/piboy_fan_ctrl.py &
-        python /usr/bin/piboy_aud_ctrl.py &
-        python /usr/bin/piboy_power_ctrl.py &
-        modprobe xpi_gamecon.ko
-    else
-        echo "Check Error Piboy is not installed"
-        mount -o remount,rw /boot
-        sed -i 's/dtoverlay=vc4-kms-v3d/#dtoverlay=vc4-kms-v3d/g' /boot/config.txt
-        sed -i 's/dtoverlay=vc4-fkms-v3d/#dtoverlay=vc4-fkms-v3d/g' /boot/config.txt
-        echo -e "${PIBOY_CONFIG}" >> "${PIBOY_CONFIG_FILE}" || exit 1
-        mount -o remount,ro /boot
-        shutdown -h now
-    fi
-}
-
-function piboy_stop()
-{
-    /etc/init.d/S31emulationstation stop && echo 0 > /sys/kernel/xpi_gamecon/flags && /sbin/rmmod xpi_gamecon && shutdown -h now
-}
-
-function piboy_config()
-{
-    true
 }
 
 #https://au.element14.com/element14/pi-desktop/element-14-pi-desktop-hatencl/dp/2687142?ICID=I-HP-STM7REC-RP-1
@@ -653,48 +609,55 @@ function pironman_start()
     # Check config.txt for i2c
     if ! grep -q "^dtparam=i2c_arm=on" "/boot/config.txt"; then
         echo "*** Adding Pironman i2c config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         # Remove other dtparam=i2c_arm type configs to avoid conflicts
         sed -i '/dtparam=i2c_arm*/d' /boot/config.txt
         echo "" >> "/boot/config.txt"
-        echo "[Pironman]" >> "/boot/config.txt"
+        echo "# Pironman" >> "/boot/config.txt"
+        echo "[all]" >> "/boot/config.txt"
         echo "dtparam=i2c_arm=on" >> "/boot/config.txt"
     fi
     # Check config.txt for spi
-    if grep -q "^#\?dtparam=spi=" "/boot/config.txt"; then
+    if grep -q "^dtparam=spi=on" "/boot/config.txt"; then
+        : # already set
+    elif grep -q "^#\?dtparam=spi=" "/boot/config.txt"; then
         echo "*** Enabling Pironman spi config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         # Enable SPI if it's commented out or set to off
         sed -i 's/^#\?dtparam=spi=.*/dtparam=spi=on/' /boot/config.txt
     else
         echo "*** Adding Pironman spi config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         echo "dtparam=spi=on" >> /boot/config.txt
     fi
     # Check config.txt for core_freq
-    if grep -q "core_freq=" "/boot/config.txt"; then
+    if grep -q "^core_freq=500" "/boot/config.txt"; then
+        : # already set
+    elif grep -q "core_freq=" "/boot/config.txt"; then
         echo "*** Setting Pironman core_freq config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         sed -i 's/^\s*#\?\s*\(core_freq=\).*$/\1500/' /boot/config.txt
     else
         echo "*** Adding Pironman core_freq config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         echo "core_freq=500" >> /boot/config.txt
     fi
     # Check config.txt for core_freq_min
-    if grep -q "core_freq_min=" "/boot/config.txt"; then
+    if grep -q "^core_freq_min=500" "/boot/config.txt"; then
+        : # already set
+    elif grep -q "core_freq_min=" "/boot/config.txt"; then
         echo "*** Setting Pironman core_freq_min config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         sed -i 's/^\s*#\?\s*\(core_freq_min=\).*$/\1500/' /boot/config.txt
     else
         echo "*** Adding Pironman core_freq_min config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         echo "core_freq_min=500" >> /boot/config.txt
     fi
     # Check config.txt for power button
     if ! grep -q "^dtoverlay=gpio-poweroff,gpio_pin=26,active_low=0" "/boot/config.txt"; then
         echo "*** Adding Pironman power off config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         # Remove other dtoverlay=gpio-poweroff type configs to avoid conflicts
         sed -i '/dtoverlay=gpio-poweroff*/d' /boot/config.txt
         echo "dtoverlay=gpio-poweroff,gpio_pin=26,active_low=0" >> "/boot/config.txt"
@@ -702,10 +665,11 @@ function pironman_start()
     # Check config.txt for Infrared
     if grep -Fxq "#dtoverlay=gpio-ir,gpio_pin=17" "/boot/config.txt"; then
         echo "*** Adding Pironman infrared config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         #Pironman uses gpio 13 not 17
         sed -i 's/#dtoverlay=gpio-ir,gpio_pin=17/dtoverlay=gpio-ir,gpio_pin=13/g' /boot/config.txt
     fi
+    boot_ro
     [ $CONF -eq 1 ] && return
     #------ CONFIG SECTION ------
     echo "*** Starting Pironman services ***"
@@ -732,24 +696,30 @@ function pironman5_start()
     # Check config.txt for i2c
     if ! grep -q "^dtparam=i2c_arm=on" "/boot/config.txt"; then
         echo "*** Adding Pironman i2c config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         # Remove other dtparam=i2c_arm type configs to avoid conflicts
         sed -i '/dtparam=i2c_arm*/d' /boot/config.txt
         echo "" >> "/boot/config.txt"
-        echo "[Pironman 5]" >> "/boot/config.txt"
+        echo "# Pironman 5" >> "/boot/config.txt"
+        echo "[all]" >> "/boot/config.txt"
         echo "dtparam=i2c_arm=on" >> "/boot/config.txt"
     fi
     # Check config.txt for spi
-    if grep -q "^#\?dtparam=spi=" "/boot/config.txt"; then
+    if grep -q "^dtparam=spi=on" "/boot/config.txt"; then
+        : # already set
+    elif grep -q "^#\?dtparam=spi=" "/boot/config.txt"; then
         echo "*** Enabling Pironman5 SPI config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         # Enable SPI if it's commented out or set to off
         sed -i 's/^#\?dtparam=spi=.*/dtparam=spi=on/' /boot/config.txt
     else
         echo "*** Adding Pironman5 SPI config.txt parameter ***"
-        mount -o remount,rw /boot
+        boot_rw
         echo "dtparam=spi=on" >> /boot/config.txt
     fi
+    boot_ro
+    [ $CONF -eq 1 ] && return
+    #------ CONFIG SECTION ------
     # log location
     mkdir -p /var/log/pironman5
     # ensure i2c is running
@@ -1018,9 +988,6 @@ case "$CONFVALUE" in
     ;;
     "DESKPIPRO")
         deskpipro_$1
-    ;;
-    "PIBOY")
-        piboy_$1
     ;;
     "PISTATION_LCD")
         pistation_$1

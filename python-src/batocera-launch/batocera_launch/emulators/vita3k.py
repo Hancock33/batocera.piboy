@@ -109,7 +109,7 @@ class Vita3k(Emulator):
 
         ini_config = CaseSensitiveConfigParser()
         if ini_file.is_file():
-            ini_config.read(ini_file)
+            ini_config.read_or_reset(ini_file)
         if not ini_config.has_section('MainWindow'):
             ini_config.add_section('MainWindow')
         ini_config.set('MainWindow', 'warnAdminPrivileges', 'false')

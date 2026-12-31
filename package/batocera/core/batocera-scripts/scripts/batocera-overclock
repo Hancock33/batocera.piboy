@@ -86,139 +86,82 @@ doList() {
     esac
 }
 
-setValue_rpiNone() {
+# usage: writeRpiConf <section> <entry[=value]>...
+# Replaces the entries wherever they are; an entry without a value is only removed.
+# Values go at the start of [section], or before the first section when there is no such section,
+# as lines at the end of the file only apply under the conditions of the last section.
+writeRpiConf() {
+    section=$1
+    shift
+
     preBootRWConfig || return 1
-    for entry in arm_freq core_freq sdram_freq force_turbo over_voltage over_voltage_sdram gpu_freq
-    do
-	sed -i "/^${entry}/d" "${GRPICONFFILE}"
-    done
+
+    awk -v section="[${section}]" -v entries="$*" '
+	BEGIN {
+	    n = split(entries, list, " ")
+	    for (i = 1; i <= n; i++) {
+		split(list[i], kv, "=")
+		drop[kv[1]] = 1
+		if (index(list[i], "="))
+		    values = values list[i] "\n"
+	    }
+	}
+	{
+	    line = $0
+	    sub(/\r$/, "", line)
+	    key = line
+	    sub(/[ \t]*=.*/, "", key)
+	    if (index(line, "=") && key in drop)
+		next
+	    lines[++count] = $0
+	    if (!first && line ~ /^\[/)
+		first = count
+	    if (!target && line == section)
+		target = count
+	}
+	END {
+	    if (!target)
+		target = first ? first - 1 : count
+	    if (target == 0)
+		printf "%s", values
+	    for (i = 1; i <= count; i++) {
+		print lines[i]
+		if (i == target)
+		    printf "%s", values
+	    }
+	}' "${GRPICONFFILE}" > "${GRPICONFFILE}.tmp" && mv "${GRPICONFFILE}.tmp" "${GRPICONFFILE}"
+    ret=$?
+
+    rm -f "${GRPICONFFILE}.tmp"
     postBootRWConfig || return 1
+    return ${ret}
+}
+
+setValue_rpiNone() {
+    writeRpiConf "" arm_freq core_freq sdram_freq force_turbo over_voltage over_voltage_sdram gpu_freq
 }
 
 setValue_rpi4None() {
-    preBootRWConfig || return 1
-    for entry in over_voltage arm_freq gpu_freq v3d_freq
-    do
-	sed -i "/^${entry}/d" "${GRPICONFFILE}"
-    done
-    postBootRWConfig || return 1
+    writeRpiConf "pi4" over_voltage arm_freq gpu_freq v3d_freq
 }
 
 setValue_rpi5None() {
-    preBootRWConfig || return 1
-    for entry in over_voltage_delta arm_freq gpu_freq v3d_freq
-    do
-	sed -i "/^${entry}/d" "${GRPICONFFILE}"
-    done
-    postBootRWConfig || return 1
+    writeRpiConf "pi5" over_voltage_delta arm_freq gpu_freq v3d_freq
 }
 
+# arm_freq core_freq sdram_freq force_turbo over_voltage over_voltage_sdram gpu_freq
 setValue_rpiPutVars() {
-    arm_freq=$1
-    core_freq=$2
-    sdram_freq=$3
-    force_turbo=$4
-    over_voltage=$5
-    over_voltage_sdram=$6
-    gpu_freq=$7
-
-    preBootRWConfig || return 1
-
-    # put variable lines if not existing
-	if ! grep -q "Overclock" "${GRPICONFFILE}"
-    then
-        echo >> "${GRPICONFFILE}"
-		echo "[Overclock]" >> "${GRPICONFFILE}"
-    fi
-    for entry in arm_freq core_freq sdram_freq force_turbo over_voltage over_voltage_sdram gpu_freq
-    do
-	if ! grep -q "${entry}" "${GRPICONFFILE}"
-	then
-	    if ! echo "${entry}=" >> "${GRPICONFFILE}"
-	    then
-		return 1
-	    fi
-	fi
-    done
-
-    # put values
-    sed -i "s/#\?arm_freq=.*/arm_freq=${arm_freq}/g"                               "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?core_freq=.*/core_freq=${core_freq}/g"                            "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?sdram_freq=.*/sdram_freq=${sdram_freq}/g"                         "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?force_turbo=.*/force_turbo=${force_turbo}/g"                      "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?over_voltage=.*/over_voltage=${over_voltage}/g"                   "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?over_voltage_sdram=.*/over_voltage_sdram=${over_voltage_sdram}/g" "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?gpu_freq=.*/gpu_freq=${gpu_freq}/g"                               "${GRPICONFFILE}" || return 1
-
-    postBootRWConfig || return 1
+    writeRpiConf "" "arm_freq=$1" "core_freq=$2" "sdram_freq=$3" "force_turbo=$4" "over_voltage=$5" "over_voltage_sdram=$6" "gpu_freq=$7"
 }
 
+# over_voltage arm_freq gpu_freq
 setValue_rpi4PutVars() {
-    over_voltage=$1
-    arm_freq=$2
-    gpu_freq=$3
-    v3d_freq=$3
-
-    preBootRWConfig || return 1
-
-    # put variable lines if not existing
-    if ! grep -q "Overclock" "${GRPICONFFILE}"
-    then
-        echo >> "${GRPICONFFILE}"
-        echo "[Overclock]" >> "${GRPICONFFILE}"
-    fi
-    for entry in over_voltage arm_freq gpu_freq v3d_freq
-    do
-	if ! grep -q "${entry}" "${GRPICONFFILE}"
-	then
-	    if ! echo "${entry}=" >> "${GRPICONFFILE}"
-	    then
-		return 1
-	    fi
-	fi
-    done
-
-    # put values
-    sed -i "s/#\?over_voltage=.*/over_voltage=${over_voltage}/g" "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?arm_freq=.*/arm_freq=${arm_freq}/g"       "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?gpu_freq=.*/gpu_freq=${gpu_freq}/g"       "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?v3d_freq=.*/v3d_freq=${v3d_freq}/g"       "${GRPICONFFILE}" || return 1
-
-    postBootRWConfig || return 1
+    writeRpiConf "pi4" "over_voltage=$1" "arm_freq=$2" "gpu_freq=$3" "v3d_freq=$3"
 }
 
+# over_voltage_delta arm_freq gpu_freq v3d_freq
 setValue_rpi5PutVars() {
-    over_voltage_delta=$1
-    arm_freq=$2
-    gpu_freq=$3
-	v3d_freq=$4
-
-    preBootRWConfig || return 1
-
-    # put variable lines if not existing
-    if ! grep -q "Overclock" "${GRPICONFFILE}"
-    then
-        echo >> "${GRPICONFFILE}"
-        echo "[Overclock]" >> "${GRPICONFFILE}"
-    fi
-    for entry in over_voltage_delta arm_freq gpu_freq v3d_freq
-    do
-	if ! grep -q "${entry}" "${GRPICONFFILE}"
-	then
-	    if ! echo "${entry}=" >> "${GRPICONFFILE}"
-	    then
-		return 1
-	    fi
-	fi
-    done
-
-    # put values
-    sed -i "s/#\?over_voltage_delta=.*/over_voltage_delta=${over_voltage_delta}/g" "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?arm_freq=.*/arm_freq=${arm_freq}/g" "${GRPICONFFILE}" || return 1
-    sed -i "s/#\?gpu_freq=.*/gpu_freq=${gpu_freq}/g" "${GRPICONFFILE}" || return 1
-	sed -i "s/#\?v3d_freq=.*/v3d_freq=${v3d_freq}/g" "${GRPICONFFILE}" || return 1
-
-    postBootRWConfig || return 1
+    writeRpiConf "pi5" "over_voltage_delta=$1" "arm_freq=$2" "gpu_freq=$3" "v3d_freq=$4"
 }
 
 setValue_odroidn2() {

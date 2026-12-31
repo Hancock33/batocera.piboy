@@ -3,8 +3,8 @@
 # xenia-edge
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-XENIA_EDGE_VERSION = 5f0a3a6af3d562aff69e35d9764d16fb013e411c
+# Version: Commits on Dec 31, 2026
+XENIA_EDGE_VERSION = 8cea012315ad6485cdbc849b77b8c912657f4eca
 XENIA_EDGE_SITE = https://github.com/has207/xenia-edge.git
 XENIA_EDGE_SITE_METHOD = git
 XENIA_EDGE_GIT_SUBMODULES = YES
@@ -20,7 +20,7 @@ XENIA_EDGE_LICENSE = BSD-3-Clause
 XENIA_EDGE_LICENSE_FILES = LICENSE
 XENIA_EDGE_DEPENDENCIES += at-spi2-core cairo expat fontconfig gdk-pixbuf libcurl libgl
 XENIA_EDGE_DEPENDENCIES += libglib2 libgtk3 libpng libxcb libxkbcommon lz4 pango
-XENIA_EDGE_DEPENDENCIES += sdl2-gamecontrollerdb sdl3 x360db xenia-edge-patches
+XENIA_EDGE_DEPENDENCIES += sdl2-gamecontrollerdb sdl3 wxwidgets x360db xenia-edge-patches
 XENIA_EDGE_DEPENDENCIES += xenia-edge-xstorage xlib_libSM xlib_libX11 zlib
 XENIA_EDGE_DEPENDENCIES += host-clang host-lld host-python3
 XENIA_EDGE_EMULATOR_INFO = xenia-edge.emulator.yml
@@ -30,6 +30,8 @@ XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_MISC=OFF
 XENIA_EDGE_CONF_OPTS += -DXENIA_BUILD_TESTS=OFF
 XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_LTO=ON
 XENIA_EDGE_CONF_OPTS += -DXENIA_ENABLE_PROFILER=OFF
+XENIA_EDGE_CONF_OPTS += -DXENIA_SYSTEM_SDL3=ON
+XENIA_EDGE_CONF_OPTS += -DXENIA_SYSTEM_WXWIDGETS=ON
 
 XENIA_EDGE_SLANG_VERSION = 2026.8
 XENIA_EDGE_SLANG_SOURCE = slang-$(XENIA_EDGE_SLANG_VERSION)-linux-$(HOSTARCH).tar.gz
@@ -59,7 +61,6 @@ define XENIA_EDGE_ADD_DATA
 	$(INSTALL) -d $(XENIA_EDGE_DATA_DIR)/game-patches
 	ln -sfn $(STAGING_DIR)/usr/share/xenia-edge/patches $(XENIA_EDGE_DATA_DIR)/game-patches/patches
 	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/sdlcontrollerdb/gamecontrollerdb.txt $(XENIA_EDGE_DATA_DIR)/SDL_GameControllerDB/gamecontrollerdb.txt
-	$(INSTALL) -D -m 0644 $(@D)/assets/game-compatibility/master.json $(XENIA_EDGE_DATA_DIR)/game-compatibility/master.json
 	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/x360db/games.json $(XENIA_EDGE_DATA_DIR)/x360db/games.json
 	$(INSTALL) -D -m 0644 $(STAGING_DIR)/usr/share/xenia-edge/xstorage.json $(XENIA_EDGE_DATA_DIR)/xstorage/xstorage.json
 endef

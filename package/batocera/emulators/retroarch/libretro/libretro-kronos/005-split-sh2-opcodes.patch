@@ -1,0 +1,94 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] sh2_kronos: compile the opcode functions in parallel
+
+sh2_functions.inc defines 65536 functions, all compiled in a single job.
+Build them from 16 files instead, one per value of the top 4 bits of the
+opcode. The Makefile generates these files.
+---
+ yabause/src/core/sh2/sh2_kronos/src/sh2_opcodes.c |    9 ++++++++-
+ yabause/src/libretro/Makefile                     |   14 ++++++++++++++
+ yabause/src/libretro/Makefile.common              |    5 +++++
+ 3 files changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/yabause/src/core/sh2/sh2_kronos/src/sh2_opcodes.c b/yabause/src/core/sh2/sh2_kronos/src/sh2_opcodes.c
+index 64a7741..5f14ea0 100644
+--- a/yabause/src/core/sh2/sh2_kronos/src/sh2_opcodes.c
++++ b/yabause/src/core/sh2/sh2_kronos/src/sh2_opcodes.c
+@@ -52,6 +52,10 @@ static void SH2next(SH2_struct * sh)
+ }
+ 
+ //////////////////////////////////////////////////////////////////////////////
++#ifdef SH2_OPCODES_PART
++extern void SH2InfiniteLoop(SH2_struct * sh);
++extern void SH2undecoded(SH2_struct * sh);
++#else
+ void SH2InfiniteLoop(SH2_struct * sh)
+ {
+   sh->cycles = sh->target_cycles;
+@@ -89,6 +93,7 @@ void SH2undecoded(SH2_struct * sh)
+    sh->regs.PC = SH2MappedMemoryReadLong(sh, sh->regs.VBR+(vectnum<<2));
+    sh->cycles++;
+ }
++#endif
+ 
+ //////////////////////////////////////////////////////////////////////////////
+ 
+@@ -2179,5 +2184,7 @@ static void SH2sleep(SH2_struct * sh)
+    sh->cycles += 3;
+ }
+ 
+-#include "sh2_functions.inc"
++#ifndef SH2_OPCODES_PART
++#include "sh2_functions_table.inc"
++#endif
+ 
+diff --git a/yabause/src/libretro/Makefile b/yabause/src/libretro/Makefile
+index d2092d3..9ea0be9 100644
+--- a/yabause/src/libretro/Makefile
++++ b/yabause/src/libretro/Makefile
+@@ -365,6 +365,20 @@ $(C68KEXEC_OBJECT): $(C68KEXEC_SOURCE)
+ 	@echo Compiling $@
+ 	@$(CC) -c -o $@ $< $(FLAGS) -O0
+ 
++# sh2_functions.inc defines a function for each of the 65536 opcodes, which is
++# very slow to compile as a single file. Split it by the top 4 bits of the
++# opcode, and put the prototypes and the table in a separate file.
++$(SH2_OPCODES_PARTS): $(SH2_KRONOS_DIR)/src/sh2_opcodes_%.c: $(SH2_KRONOS_DIR)/include/sh2_functions.inc
++	@echo Generating $@
++	@{ echo '#define SH2_OPCODES_PART'; echo '#include "sh2_opcodes.c"'; \
++	awk '/^opcode_func / { exit } /^#(ifndef|define) init_/ { split($$2, op, "_"); part = (op[2] == $*) } part' $<; } > $@
++
++$(SH2_KRONOS_DIR)/include/sh2_functions_table.inc: $(SH2_KRONOS_DIR)/include/sh2_functions.inc
++	@echo Generating $@
++	@awk '/^opcode_func / { table = 1 } table { print; next } /^void FASTCALL call_/ { print $$0 ";" }' $< > $@
++
++$(SH2_KRONOS_DIR)/src/sh2_opcodes.c.o: $(SH2_KRONOS_DIR)/include/sh2_functions_table.inc
++
+ clean:
+ 	rm -f $(TARGET) $(OBJECTS) $(SOURCE_DIR)/core/m68k/musashi/$(M68KMAKE_EXE)
+ 
+diff --git a/yabause/src/libretro/Makefile.common b/yabause/src/libretro/Makefile.common
+index 9cfc7c9..3f80625 100644
+--- a/yabause/src/libretro/Makefile.common
++++ b/yabause/src/libretro/Makefile.common
+@@ -88,6 +88,10 @@ INCLUDE_DIRS := $(CORE_DIR) \
+ 
+ SOURCES_S :=
+ 
++# Generated from sh2_functions.inc, see the Makefile
++SH2_KRONOS_DIR := $(SOURCE_DIR)/core/sh2/sh2_kronos
++SH2_OPCODES_PARTS := $(foreach n,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15,$(SH2_KRONOS_DIR)/src/sh2_opcodes_$(n).c)
++
+ SOURCES_C := \
+   $(SOURCE_DIR)/core/osd/src/osdcore.c \
+ 	$(SOURCE_DIR)/sys/bios/src/bios.c \
+@@ -116,6 +120,7 @@ SOURCES_C := \
+ 	$(SOURCE_DIR)/core/m68k/m68kcore.c \
+ 	$(SOURCE_DIR)/core/sh2/sh2_kronos/src/sh2int.c \
+ 	$(SOURCE_DIR)/core/sh2/sh2_kronos/src/sh2_opcodes.c \
++	$(SH2_OPCODES_PARTS) \
+ 	$(SOURCE_DIR)/core/video/opengl/core/src/vidogl.c \
+ 	$(SOURCE_DIR)/core/video/opengl/core/src/yglcache.c \
+ 	$(SOURCE_DIR)/core/video/opengl/compute_shader/src/vidcs.c \

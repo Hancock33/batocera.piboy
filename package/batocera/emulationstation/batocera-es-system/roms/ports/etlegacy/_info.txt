@@ -4,7 +4,7 @@ ROM files extensions accepted: ".etl"
 
 Play the multiplayer online game - Wolfenstein: Enemy Territory.
 You need the original game .pk3 data files from your copy purchased from GOG or Steam.
-Alternatively, you can get the game files from :
+Alternatively, you can get the game files from:
 https://www.splashdamage.com/games/wolfenstein-enemy-territory/
 
 Copy the .pk3 files from the folder `etmain` from your installation into this rom folder ensuring they're added to their own `etmain` folder.

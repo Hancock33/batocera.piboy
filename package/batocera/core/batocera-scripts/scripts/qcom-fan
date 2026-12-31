@@ -83,6 +83,10 @@ def load_config(fname: str | Path) -> list[str]:
     return newconfig
 
 
+def find_pwm_path() -> Path | None:
+    return next(Path("/sys/class/hwmon").glob("hwmon*/pwm1"), None)
+
+
 def get_cpu_temp() -> int:
     try:
         out = subprocess.check_output(
@@ -96,7 +100,7 @@ def get_cpu_temp() -> int:
 
 
 # Check the current temperature and adjust fan speed
-def temp_check() -> None:
+def temp_check(pwm_path: Path) -> None:
     # Updated default fan curve: gradual spread from 40-80C, quiet under 60C
     fanconfig = [
         "80=100",
@@ -116,13 +120,11 @@ def temp_check() -> None:
     prevblock = -1
 
     try:
-        pwm_path = next(Path("/sys/class/hwmon").glob("hwmon*/pwm1"))
         enable_path = pwm_path.with_name(f"{pwm_path.name}_enable")
         if enable_path.exists():
             enable_path.write_text("1", encoding="utf-8")
-    except StopIteration:
-        print("Error: no fan control found.")
-        sys.exit(1)
+    except OSError as e:
+        print(f"Could not enable manual fan control: {e}")
 
     start_fan_profile()
 
@@ -149,8 +151,13 @@ def temp_check() -> None:
 def main() -> None:
     if len(sys.argv) > 1:
         if sys.argv[1] == "start":
+            # checked here, an exit from the thread would leave the daemon running
+            pwm_path = find_pwm_path()
+            if pwm_path is None:
+                print("Error: no fan control found.")
+                sys.exit(1)
             try:
-                t = Thread(target=temp_check, daemon=True)
+                t = Thread(target=temp_check, args=(pwm_path,), daemon=True)
                 t.start()
                 # Keep main thread alive while background thread runs
                 while True:

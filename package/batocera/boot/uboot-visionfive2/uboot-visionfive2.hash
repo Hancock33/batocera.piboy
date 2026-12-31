@@ -1,4 +1,4 @@
-# Hashes from: https://github.com/starfive-tech/VisionFive2/releases/download/VF2_v3.6.1/sha256sum.txt
+# Locally calculated from https://github.com/starfive-tech/VisionFive2/releases/download/JH7110_VF2_6.12_v6.0.0/
 
-sha256  61e7a47a7a7838d9ecdea66b8a966168026edd01b3899600fbc7fd7415e0a331  u-boot-spl.bin.normal.out
-sha256  86e0c0eb536e734b200cad0665ba1725e1d8c730698304fd044a0e0c6fe85b4f  visionfive2_fw_payload.img
+sha256  219cd0860f16ffb775b51bdba8bb46543396288ac574a48f23125df7f67392cd  u-boot-spl.bin.normal.out
+sha256  089d190bff4d8edcc55eaf42faa7af2fa7dda36080068490f31bd2544ea918c4  visionfive2_fw_payload.img

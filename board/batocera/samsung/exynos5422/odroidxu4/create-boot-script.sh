@@ -25,7 +25,7 @@ cp "${BINARIES_DIR}/initrd.lz4"         "${BATOCERA_BINARIES_DIR}/boot/boot/init
 cp "${BINARIES_DIR}/rootfs.squashfs"    "${BATOCERA_BINARIES_DIR}/boot/boot/batocera.update"    || exit 1
 cp "${BINARIES_DIR}/rufomaculata"    "${BATOCERA_BINARIES_DIR}/boot/boot/rufomaculata.update" || exit 1
 
-# because otherwise tzw overlapse
+# because otherwise tzw overlaps
 dd if="${BINARIES_DIR}/u-boot.bin" of="${BINARIES_DIR}/u-boot.bin.reduced" bs=512 count=1440
 
 exit 0

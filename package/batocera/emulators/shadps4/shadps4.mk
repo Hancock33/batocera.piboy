@@ -3,8 +3,8 @@
 # shadps4
 #
 ################################################################################
-# Version: Commits on Dec 23, 2026
-SHADPS4_VERSION = v.0.22.0
+# Version: Commits on Dec 30, 2026
+SHADPS4_VERSION = v.0.22.5
 SHADPS4_SITE = https://github.com/shadps4-emu/shadPS4.git
 SHADPS4_SITE_METHOD = git
 SHADPS4_GIT_SUBMODULES = YES
@@ -30,6 +30,9 @@ SHADPS4_CONF_OPTS += -DENABLE_DISCORD_RPC=OFF
 SHADPS4_CONF_OPTS += -DENABLE_SYSTEM_LIBRARIES=ON
 SHADPS4_CONF_OPTS += -DENABLE_TESTS=OFF
 SHADPS4_CONF_OPTS += -DENABLE_UPDATER=OFF
+
+# clang calls libatomic for the std::atomic struct in ime_keyboard.cpp
+SHADPS4_CONF_OPTS += -DCMAKE_CXX_STANDARD_LIBRARIES=-latomic
 
 # Code generators must run on the build machine, not the target:
 # - 002-Allow-using-system-protobuf-and-a-host-protoc.patch

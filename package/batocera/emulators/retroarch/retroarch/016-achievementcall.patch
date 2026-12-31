@@ -5,9 +5,9 @@ Subject: [PATCH] cheevos: run a command when an achievement is unlocked
 
 Add the cheevos_cmd setting.
 ---
- cheevos/cheevos.c |    7 +++++++
- configuration.c   |    1 +
- configuration.h   |    1 +
+ cheevos/cheevos.c | 7 +++++++
+ configuration.c   | 1 +
+ configuration.h   | 1 +
  3 files changed, 9 insertions(+)
 
 diff --git a/cheevos/cheevos.c b/cheevos/cheevos.c
@@ -29,10 +29,10 @@ index 549853d..65db9a0 100644
     /* Play the unlock sound */
     if (settings->bools.cheevos_unlock_sound_enable)
 diff --git a/configuration.c b/configuration.c
-index 1effc5d..2997615 100644
+index 7d75508..c95540d 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -2280,6 +2280,7 @@ static struct config_array_setting *populate_settings_array_into(
+@@ -2312,6 +2312,7 @@ static struct config_array_setting *populate_settings_array_into(
  
  #ifdef HAVE_CHEEVOS
     SETTING_ARRAY("cheevos_custom_host",                   settings->arrays.cheevos_custom_host, false, NULL, true);
@@ -41,10 +41,10 @@ index 1effc5d..2997615 100644
     SETTING_ARRAY_SENSITIVE("cheevos_password",            settings->arrays.cheevos_password, false, NULL, true);
     SETTING_ARRAY_SENSITIVE("cheevos_token",               settings->arrays.cheevos_token, false, NULL, true);
 diff --git a/configuration.h b/configuration.h
-index 73c0370..3ada980 100644
+index d3d7abd..5876d0c 100644
 --- a/configuration.h
 +++ b/configuration.h
-@@ -1477,6 +1477,7 @@ typedef struct settings
+@@ -1501,6 +1501,7 @@ typedef struct settings
        char cheevos_unlock_sound[128];
        char cheevos_token[32];
        char cheevos_leaderboards_enable[32];

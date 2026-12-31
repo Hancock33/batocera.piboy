@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] libretro: look for coleco.rom in the blueMSX folder
+
+Batocera documents the BIOS as Machines/COL - ColecoVision/coleco.rom.
+---
+ libretro/libretro.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/libretro/libretro.c b/libretro/libretro.c
+index c4ddedd..f24af2a 100644
+--- a/libretro/libretro.c
++++ b/libretro/libretro.c
+@@ -698,8 +698,14 @@ bool retro_load_game(const struct retro_game_info *info) {
+         snprintf(biospath, sizeof(biospath), "%s%c%s", sysdir, pss, "coleco.rom");
+ 
+         if (!jcv_bios_load_file(biospath)) {
+-            log_cb(RETRO_LOG_ERROR, "Failed to load bios at: %s\n", biospath);
+-            return false;
++            // Batocera keeps it in the blueMSX folder
++            snprintf(biospath, sizeof(biospath), "%s%c%s", sysdir, pss,
++                "Machines/COL - ColecoVision/coleco.rom");
++
++            if (!jcv_bios_load_file(biospath)) {
++                log_cb(RETRO_LOG_ERROR, "Failed to load bios at: %s\n", biospath);
++                return false;
++            }
+         }
+ 
+         environ_cb(RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS, desc_colecopad);

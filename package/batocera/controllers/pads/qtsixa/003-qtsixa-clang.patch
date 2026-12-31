@@ -1,0 +1,23 @@
+sixad-bin: don't take the address of a temporary
+
+BDADDR_ANY is the address of a compound literal. That is a temporary object
+in C++, and clang doesn't allow taking its address:
+
+  sixad-bin.cpp:84:20: error: taking the address of a temporary object of
+  type 'bdaddr_t' [-Waddress-of-temporary]
+
+BDADDR_ANY is all zeros, so use memset instead.
+
+Upstream: not submitted
+
+--- a/sixad/sixad-bin.cpp
++++ b/sixad/sixad-bin.cpp
+@@ -81,7 +81,7 @@
+ 
+     open_log("sixad-bin");
+     syslog(LOG_INFO, "started");
+-    bacpy(&bdaddr, BDADDR_ANY);
++    memset(&bdaddr, 0, sizeof(bdaddr)); // BDADDR_ANY
+ 
+     ctl = socket(AF_BLUETOOTH, SOCK_RAW, BTPROTO_HIDP);
+     if (ctl < 0) {

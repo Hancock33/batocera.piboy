@@ -81,9 +81,9 @@ extract_archive () {
         *.rar) unrar x -o+ "$FILE" "${files[@]}" "$DEST/" || return 22 ;;
         *.7z)  $bin7z x -y "$FILE" -o"$DEST" "${files[@]}" || return 23 ;;
         *.iso) $bin7z x -y "$FILE" -o"$DEST" "${files[@]}" || return 25 ;;
-        *.tar) tar -xf "$FILE" "${files[@]}" -C "$DEST" || return 26 ;;
-        *.tar.xz|*.txz) tar -xJf "$FILE" "${files[@]}" -C "$DEST" || return 27 ;;
-        *.tar.gz|*.tgz) tar -xzf "$FILE" "${files[@]}" -C "$DEST" || return 28 ;;
+        *.tar) tar -xf "$FILE" -C "$DEST" "${files[@]}" || return 26 ;;
+        *.tar.xz|*.txz) tar -xJf "$FILE" -C "$DEST" "${files[@]}" || return 27 ;;
+        *.tar.gz|*.tgz) tar -xzf "$FILE" -C "$DEST" "${files[@]}" || return 28 ;;
         *.gz)  $bin7z x -y "$FILE" -o"$DEST" "${files[@]}" || return 24 ;;
         *.exe) innoextract -e -L -m "$FILE" -d "$DEST" || return 29 ;;
         *) return 11
@@ -116,7 +116,7 @@ case "$1" in
         [[ -d "$3" ]] || { echo "Error! Destination directory '$3' missing"; exit 1; }
         FILE="$2"; DEST="$3"
         shift 3 #heap file arguments for extraction
-        files="$@"
+        files=("$@")
         extract_archive "${FILE,,}" || ret=$?
     ;;
     --extract)

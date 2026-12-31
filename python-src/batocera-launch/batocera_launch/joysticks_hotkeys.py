@@ -255,7 +255,7 @@ def _update_hotkeys(
         # the key was removed, add it back from default config
         if not found:
             if debug:
-                print(f'key {new_key} is not defined. affecting it.', file=sys.stderr)
+                print(f'key {new_key} is not defined. Assigning it.', file=sys.stderr)
             if new_keys[new_key] != 'none':
                 found = False
                 for key in default_config['actions_player1']:
@@ -267,7 +267,7 @@ def _update_hotkeys(
                             key['target'] = [new_keys[new_key]]
                         config['actions_player1'].append(key)
                 if not found and new_keys[new_key] != 'default':
-                    print(f'key {new_key} has no default value. affect a default mapping.', file=sys.stderr)
+                    print(f'key {new_key} has no default value. Assigning a default mapping.', file=sys.stderr)
                     key = {'trigger': ['hotkey', new_key], 'type': 'key', 'target': [new_keys[new_key]]}
                     config['actions_player1'].append(key)
     # save

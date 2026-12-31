@@ -55,7 +55,8 @@ def _line_key(line: str, /) -> str:
 
 def _update_config_file(file_path: Path, options_to_set: dict[str, str], remove_keys: list[str], /) -> None:
     if file_path.is_file():
-        lines = file_path.read_text().splitlines(keepends=True)
+        # the game does not write UTF-8, so keep any other bytes as they are
+        lines = file_path.read_text(errors='surrogateescape').splitlines(keepends=True)
         lines = [line for line in lines if _line_key(line) not in remove_keys]
 
         for key, value in options_to_set.items():
@@ -65,7 +66,7 @@ def _update_config_file(file_path: Path, options_to_set: dict[str, str], remove_
             else:
                 lines.append(option_line)
 
-        file_path.write_text(''.join(lines))
+        file_path.write_text(''.join(lines), errors='surrogateescape')
     else:
         file_path.write_text(''.join(f'{key} "{value}"\n' for key, value in options_to_set.items()))
 
@@ -134,7 +135,7 @@ class OpenJK(Emulator):
             outcast = True
         else:
             _logger.info("Could not determine which game you're using!")
-            _logger.info('Rename your .jedi file as per the _infot.txt file')
+            _logger.info('Rename your .jedi file as per the _info.txt file')
             raise BatoceraException('Could not determine game')
 
         config_file.parent.mkdir(parents=True, exist_ok=True)

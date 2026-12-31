@@ -1,0 +1,111 @@
+Fix build with Linux 7.4
+
+The add/get/del_key callbacks of cfg80211 take an nl80211_key_type instead
+of a pairwise flag, and ndo_do_ioctl was removed from net_device_ops.
+
+Private ioctls go through ndo_siocdevprivate since Linux 5.15, so use that
+for rtw_ioctl. It also identifies the network devices of this driver.
+
+Upstream: not submitted
+
+--- a/os_dep/linux/ioctl_cfg80211.c
++++ b/os_dep/linux/ioctl_cfg80211.c
+@@ -1667,11 +1667,16 @@
+ 	,int link_id
+ #endif
+ 	, u8 key_index
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
++	, enum nl80211_key_type key_type
++#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
+ 	, bool pairwise
+ #endif
+ 	, const u8 *mac_addr, struct key_params *params)
+ {
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
++	bool pairwise = key_type == NL80211_KEYTYPE_PAIRWISE;
++#endif
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0))
+ 	struct net_device *ndev = wdev->netdev;
+ #endif
+@@ -1826,12 +1831,17 @@
+ 	,int link_id
+ #endif
+ 	, u8 keyid
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
++	, enum nl80211_key_type key_type
++#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
+ 	, bool pairwise
+ #endif
+ 	, const u8 *mac_addr, void *cookie
+ 	, void (*callback)(void *cookie, struct key_params *))
+ {
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
++	bool pairwise = key_type == NL80211_KEYTYPE_PAIRWISE;
++#endif
+ #define GET_KEY_PARAM_FMT_S " keyid=%d"
+ #define GET_KEY_PARAM_ARG_S , keyid
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
+@@ -2001,7 +2011,9 @@
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
+ 	int link_id,
+ #endif
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
++				u8 key_index, enum nl80211_key_type key_type, const u8 *mac_addr)
++#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
+ 				u8 key_index, bool pairwise, const u8 *mac_addr)
+ #else	/* (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) */
+ 				u8 key_index, const u8 *mac_addr)
+--- a/os_dep/linux/os_intfs.c
++++ b/os_dep/linux/os_intfs.c
+@@ -1531,12 +1531,24 @@
+ 
+ #endif
+ 
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 15, 0))
++static int rtw_siocdevprivate(struct net_device *dev, struct ifreq *rq, void __user *data, int cmd)
++{
++	return rtw_ioctl(dev, rq, cmd);
++}
++#endif
++
+ static u8 is_rtw_ndev(struct net_device *ndev)
+ {
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 29))
+ 	return ndev->netdev_ops
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 15, 0))
++		&& ndev->netdev_ops->ndo_siocdevprivate
++		&& ndev->netdev_ops->ndo_siocdevprivate == rtw_siocdevprivate;
++#else
+ 		&& ndev->netdev_ops->ndo_do_ioctl
+ 		&& ndev->netdev_ops->ndo_do_ioctl == rtw_ioctl;
++#endif
+ #else
+ 	return ndev->do_ioctl
+ 		&& ndev->do_ioctl == rtw_ioctl;
+@@ -1634,7 +1646,11 @@
+ #endif
+ 	.ndo_set_mac_address = rtw_net_set_mac_address,
+ 	.ndo_get_stats = rtw_net_get_stats,
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 15, 0))
++	.ndo_siocdevprivate = rtw_siocdevprivate,
++#else
+ 	.ndo_do_ioctl = rtw_ioctl,
++#endif
+ };
+ #endif
+ 
+@@ -2954,7 +2970,11 @@
+ 	.ndo_start_xmit = rtw_xmit_entry,
+ 	.ndo_set_mac_address = rtw_net_set_mac_address,
+ 	.ndo_get_stats = rtw_net_get_stats,
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 15, 0))
++	.ndo_siocdevprivate = rtw_siocdevprivate,
++#else
+ 	.ndo_do_ioctl = rtw_ioctl,
++#endif
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 35))
+ 	.ndo_select_queue	= rtw_select_queue,
+ #endif

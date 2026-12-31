@@ -234,6 +234,11 @@ mount_partition() {
         log_msg "MOUNT: [$PART_DEV] Success at $MOUNT_POINT"
     fi
 
+    # /userdata/roms is where the pool is mounted, it cannot be one of its own branches
+    if [ "$MOUNT_POINT" = "/userdata" ]; then
+        return 0
+    fi
+
     # Check Content & Merge
     if [ -d "$MOUNT_POINT/roms" ]; then
         log_msg "VALID: [$PART_DEV] /roms found at $MOUNT_POINT"
@@ -333,6 +338,53 @@ is_manual_drive() {
     return 1 # False
 }
 
+# move the files of $1 that differ from the ones already in $2 to $3
+keep_conflicts() {
+    local src=$1 dst=$2 conflicts=$3 file rel
+
+    while IFS= read -r -d '' file; do
+        rel="${file#"$src"/}"
+        [ -e "$dst/$rel" ] || [ -L "$dst/$rel" ] || continue
+        cmp -s "$file" "$dst/$rel" && continue
+        mkdir -p "$(dirname "$conflicts/$rel")" && mv "$file" "$conflicts/$rel" || return 1
+    done < <(find "$src" ! -type d -print0)
+    return 0
+}
+
+# move the content of $1 into $2, merging the folders found in both
+# files that differ from the ones already in $2 go to $3
+merge_into() {
+    local src=$1 dst=$2 conflicts=$3 item name target ret=0
+
+    while IFS= read -r -d '' item; do
+        name="${item##*/}"
+        target="$dst/$name"
+        if [ -d "$item" ] && [ ! -L "$item" ] && [ -d "$target" ] && [ ! -L "$target" ]; then
+            merge_into "$item" "$target" "$conflicts/$name" || ret=1
+            rmdir "$item" 2>/dev/null
+        elif [ ! -e "$target" ] && [ ! -L "$target" ]; then
+            mv "$item" "$target" || ret=1
+        elif [ -f "$item" ] && [ -f "$target" ] && cmp -s "$item" "$target"; then
+            rm -f "$item" || ret=1
+        else
+            mkdir -p "$conflicts" && mv "$item" "$conflicts/$name" || ret=1
+        fi
+    done < <(find "$src" -mindepth 1 -maxdepth 1 -print0)
+    return $ret
+}
+
+# move the internal roms out of the pool folder, which the pool is about to cover
+move_internal_roms() {
+    local conflicts="/userdata/roms_conflicts/$(date +%Y%m%d-%H%M%S)"
+
+    if ! merge_into "$POOL_PATH" "$BASE_DIR" "$conflicts" 2>> "$LOG_FILE"; then
+        log_msg "ERROR: Some files of $POOL_PATH could not be moved to $BASE_DIR, the pool hides them."
+        send_notification "NOTIFY:Error: Some internal games are hidden"
+    fi
+    [ -d "$conflicts" ] && log_msg "POOL: Files that differ from the ones in $BASE_DIR were moved to $conflicts."
+    return 0
+}
+
 handle_partition_event() {
     local devname=$1
     local parent=$2
@@ -354,9 +406,9 @@ handle_partition_event() {
     local part_dev="/dev/$devname"
     local props=$(udevadm info --query=property --name="$part_dev")
 
-    # Check for 'Hidden' or 'No Automount'
-    local attrs=$(echo "$props" | grep 'ID_PART_ENTRY_ATTRIBUTES=' | cut -d= -f2)
-    if [[ "$attrs" =~ ^0x[456789abcdefABCDEF] ]]; then
+    # Check for 'Hidden' (bit 62) or 'No Automount' (bit 63), GPT only: 0x80 is the DOS boot flag
+    local attrs=$(echo "$props" | grep '^ID_PART_ENTRY_FLAGS=' | cut -d= -f2)
+    if [[ "$attrs" =~ ^0x[4-9a-fA-F][0-9a-fA-F]{15}$ ]]; then
         log_msg "SKIP: [$devname] Hidden or No-Automount attribute detected ($attrs)."
         exit 0
     fi
@@ -369,7 +421,7 @@ handle_partition_event() {
         exit 0
     fi
 
-    # Label-based filtering
+    # Partition name filtering
     local android_regex=""
     android_regex+="dsp|vm-|modem|bluetooth|qmcs|"      # Connectivity & Virtualization
     android_regex+="persist|metadata|fsc|fsg|cdt|ddr|"  # Hardware & Config
@@ -406,11 +458,9 @@ handle_partition_event() {
         exit 0
     fi
 
-    # Comprehensive Android/Qualcomm check
+    # Comprehensive Android/Qualcomm check, on the GPT name only: users name their own drives "Tools" or "Features"
     shopt -s nocasematch
-    local combined_test="$label $part_label"
-
-    if [[ "$combined_test" =~ $android_regex ]]; then
+    if [[ "$part_label" =~ $android_regex ]]; then
         shopt -u nocasematch
         log_msg "SKIP: [$devname] Android system partition detected (Label: $label, PartLabel: $part_label)."
         exit 0
@@ -640,8 +690,7 @@ case "$COMMAND" in
 
     # Safe to move now â?" pool is confirmed down, POOL_PATH is raw internal only
     if [ -n "$(ls -A "$POOL_PATH" 2>/dev/null)" ]; then
-        mv "$POOL_PATH"/* "$BASE_DIR"/ 2>/dev/null
-        mv "$POOL_PATH"/.[!.]* "$BASE_DIR"/ 2>/dev/null
+        move_internal_roms
     fi
 
     # Build Branch List
@@ -649,7 +698,7 @@ case "$COMMAND" in
     VALID_BRANCHES="$BASE_DIR"
 
     while read -r branch; do
-        if [ -n "$branch" ]; then
+        if [ -n "$branch" ] && [ "$branch" != "$POOL_PATH" ]; then
             if [ -d "$branch" ]; then
                 VALID_BRANCHES="${VALID_BRANCHES}:${branch}"
             else
@@ -827,13 +876,10 @@ case "$COMMAND" in
     # so they can be part of the pool instead of being masked by the mount.
     if [ -n "$(ls -A "$POOL_PATH" 2>/dev/null)" ]; then
         log_msg "MERGE: Moving internal ROMs to base directory ($BASE_DIR) to prevent masking..."
-        # Move visible contents
-        mv "$POOL_PATH"/* "$BASE_DIR"/ 2>/dev/null
-        # Move hidden files (like .scrapers)
-        mv "$POOL_PATH"/.[!.]* "$BASE_DIR"/ 2>/dev/null
+        move_internal_roms
     fi
 
-    FULL_BRANCHES=$(batocera-settings-get -f "$BOOT_CONF_FILE" "$CONFIG_KEY" | cut -d'@' -f2)
+    FULL_BRANCHES=$(batocera-settings-get -f "$BOOT_CONF_FILE" "$CONFIG_KEY" | cut -d'@' -f2 | tr ':' '\n' | grep -vxF "$POOL_PATH" | paste -sd: -)
     # Ensure BASE_DIR is first in the list
     BRANCHES_CMD="$BASE_DIR:$FULL_BRANCHES"
 
@@ -899,7 +945,8 @@ case "$COMMAND" in
 
     # Check the configuration to see what is left
     CURRENT_CONFIG=$(batocera-settings-get -f "$BOOT_CONF_FILE" "$CONFIG_KEY")
-    CLEAN_CONFIG=$(echo "$CURRENT_CONFIG" | cut -d'@' -f2) # Remove the key part if present
+    # Remove the key part if present, and the mountpoint if it was saved as a branch
+    CLEAN_CONFIG=$(echo "$CURRENT_CONFIG" | cut -d'@' -f2 | tr ':' '\n' | grep -vxF "$POOL_PATH" | paste -sd: -)
 
     BASE_DIR="/userdata/.roms_base"
 
@@ -909,6 +956,15 @@ case "$COMMAND" in
         if [ -d "$BASE_DIR" ]; then
             log_msg "POOL: No external drives remaining. Restoring internal ROMs..."
             send_notification "NOTIFY:Restoring Internal Games..."
+
+            # rsync skips the files already in the roms folder, set them aside so they are not deleted with the base dir
+            CONFLICT_DIR="/userdata/roms_conflicts/$(date +%Y%m%d-%H%M%S)"
+            if ! keep_conflicts "$BASE_DIR" "$POOL_PATH" "$CONFLICT_DIR"; then
+                log_msg "ERROR: Could not set the conflicting files aside. BASE_DIR preserved at $BASE_DIR for safety."
+                send_notification "NOTIFY:Error: Restore incomplete, data preserved in .roms_base"
+                exit 1
+            fi
+            [ -d "$CONFLICT_DIR" ] && log_msg "POOL: Files already present in $POOL_PATH were moved to $CONFLICT_DIR."
 
             if rsync -a --ignore-existing "$BASE_DIR"/ "$POOL_PATH"/ >> "$LOG_FILE" 2>&1; then
                 log_msg "POOL: Restoration complete. Cleaning up base dir..."

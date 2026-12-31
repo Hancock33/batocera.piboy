@@ -36,6 +36,11 @@ class ParallelN64(N64ControllerRemapMixin, RACore):
     n64_controller_option: ClassVar = 'parallel-n64'
 
     @property
+    def rewind_buffer_size(self) -> int:
+        # A state is 17 MB, the default only just holds one
+        return 128
+
+    @property
     def gfx_plugin(self) -> str:
         return self.config.get_str('parallel-n64-gfxplugin') or (
             'parallel' if self.config.get('gfxbackend') == 'vulkan' else 'gliden64'

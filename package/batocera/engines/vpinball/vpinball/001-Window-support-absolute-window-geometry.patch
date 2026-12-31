@@ -17,34 +17,34 @@ selected display.
 
 --- a/src/renderer/Window.cpp
 +++ b/src/renderer/Window.cpp
-@@ -122,7 +122,13 @@ Window::Window(const string& title, const Settings& settings, VPXWindowId window
+@@ -209,7 +209,13 @@
     // Both fullscreen and windowed modes are anchored to a user selected display
-    const string configuredDisplay = settings.GetWindow_Display((int)m_windowId);
-    const DisplayConfig selectedDisplay = GetDisplayConfig(configuredDisplay);
+    const string& configuredDisplay = configuration.display;
+    layout.display = GetDisplayConfig(configuredDisplay);
 -   if (configuredDisplay.empty())
 +   // "absolute": WndX/WndY/Width/Height are desktop pixel coordinates, not relative to a display
 +   const bool absolutePosition = (configuredDisplay == "absolute");
 +   if (absolutePosition)
 +   {
-+      PLOGI << "Absolute window position configured. Using display \"" << selectedDisplay.displayId << "\".";
++      PLOGI << "Absolute window position configured. Using display \"" << layout.display.displayId << "\".";
 +   }
 +   else if (configuredDisplay.empty())
     {
-       PLOGI << "No display configured. Using display \"" << selectedDisplay.displayId << "\".";
+       PLOGI << "No display configured. Using display \"" << layout.display.displayId << "\".";
     }
-@@ -220,6 +226,15 @@ Window::Window(const string& title, const Settings& settings, VPXWindowId window
-          if (0 <= yn && yn + m_height <= selectedDisplay.videomode.height)
-             wnd_y = selectedDisplay.top + yn;
-       }
+@@ -331,6 +337,15 @@
+    assert(layout.hasFullscreenMode || configuration.allowOversized || (layout.height > 0 && layout.height <= layout.display.videomode.height));
+    assert(layout.hasFullscreenMode || configuration.allowOversized || (layout.x + layout.width) <= (layout.display.left + layout.display.videomode.width));
+    assert(layout.hasFullscreenMode || configuration.allowOversized || (layout.y + layout.height) <= (layout.display.top + layout.display.videomode.height));
 +
-+      // Use the configured geometry as is: no constraining to, or centring on, the display
-+      if (absolutePosition)
-+      {
-+         m_width = settings.GetWindow_Width(m_windowId);
-+         m_height = settings.GetWindow_Height(m_windowId);
-+         wnd_x = settings.GetWindow_WndX(m_windowId);
-+         wnd_y = settings.GetWindow_WndY(m_windowId);
-+      }
-    }
++   // Use the configured geometry as is: no constraining to, or centring on, the display
++   if (absolutePosition && !layout.hasFullscreenMode)
++   {
++      layout.width = configuration.overridePixelWidth > 0 ? configuration.overridePixelWidth : configuration.width;
++      layout.height = configuration.overridePixelHeight > 0 ? configuration.overridePixelHeight : configuration.height;
++      layout.x = configuration.wndX;
++      layout.y = configuration.wndY;
++   }
+    return layout;
+ }
  
-    if (m_refreshrate <= 0)

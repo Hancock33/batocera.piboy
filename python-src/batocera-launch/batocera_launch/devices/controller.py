@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+import logging
 import xml.etree.ElementTree as ET
 from collections.abc import Container, Iterable, Iterator, Mapping, Sequence
 from dataclasses import InitVar, dataclass, field, replace
@@ -32,6 +33,8 @@ from .input import Input, InputDict, InputMapping
 
 if TYPE_CHECKING:
     from ..cli.arguments import PlayerArguments
+
+_logger = logging.getLogger(__name__)
 
 """Default mapping of Batocera keys to SDL_GAMECONTROLLERCONFIG keys."""
 _DEFAULT_SDL_MAPPING: Final = {
@@ -102,27 +105,22 @@ class _InputConfigRoots:
     def __iter__(self) -> Iterator[ET.Element]:
         for path in self.paths:
             if (root := self._roots.get(path)) is None:
-                root = self._roots[path] = ET.parse(path).getroot()
+                try:
+                    root = ET.parse(path).getroot()
+                except (ET.ParseError, UnicodeError, LookupError, OSError) as e:
+                    _logger.error('skipping damaged controller file %s: %s', path, e)
+                    root = ET.Element('inputList')
+                self._roots[path] = root
             yield root
 
 
 def _find_input_config(roots: Iterable[ET.Element], name: str, guid: str, /) -> ET.Element:
-    path = './inputConfig'
-
-    for root in roots:
-        element = root.find(f'{path}[@deviceGUID="{guid}"][@deviceName="{name}"]')
-        if element is not None:
-            return element
-
-    for root in roots:
-        element = root.find(f'{path}[@deviceGUID="{guid}"]')
-        if element is not None:
-            return element
-
-    for root in roots:
-        element = root.find(f'{path}[@deviceName="{name}"]')
-        if element is not None:
-            return element
+    # compared here rather than in an XPath, which can't hold a name with quotes
+    for wanted in ({'deviceGUID': guid, 'deviceName': name}, {'deviceGUID': guid}, {'deviceName': name}):
+        for root in roots:
+            for element in root.iterfind('./inputConfig'):
+                if all(element.get(key) == value for key, value in wanted.items()):
+                    return element
 
     raise BatoceraException(f'Could not find controller data for "{name}" with GUID "{guid}"')
 
@@ -258,6 +256,26 @@ class Controller:
             if code < evdev.ecodes.ABS_MISC and not (skip_flat and info.max <= info.min)
         )
         return {code: number for number, code in enumerate(codes)}
+
+    def has_motion_sensor(self) -> bool:
+        """Whether a motion sensor device shares this pad's uniq, which is how SDL pairs them."""
+        import evdev
+
+        pad_uniq = ''
+        sensor_uniqs: set[str] = set()
+        for path in {self.device_path, *evdev.list_devices()}:
+            try:
+                input_device = evdev.InputDevice(path)
+            except OSError:
+                continue
+            try:
+                if path == self.device_path:
+                    pad_uniq = input_device.uniq
+                elif evdev.ecodes.INPUT_PROP_ACCELEROMETER in input_device.input_props():
+                    sensor_uniqs.add(input_device.uniq)
+            finally:
+                input_device.close()
+        return pad_uniq != '' and pad_uniq in sensor_uniqs
 
     # Create a controller array with the player id as a key
     @classmethod

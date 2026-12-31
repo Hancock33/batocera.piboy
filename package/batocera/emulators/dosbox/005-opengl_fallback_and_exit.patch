@@ -1,0 +1,78 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] sdlmain: fall back to texture without OpenGL 3.3
+
+output=opengl needs OpenGL 3.3, but the check at startup accepted any
+version. On a GPU without it (Raspberry Pi 4: 3.1) every mode change then
+fell back to surface. Check the version at startup and use texture instead.
+
+Do not set up the output again on exit: an error there is thrown from a
+destructor, which aborts and hides the original error.
+---
+ src/gui/sdlmain.cpp | 32 ++++++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+
+diff --git a/src/gui/sdlmain.cpp b/src/gui/sdlmain.cpp
+index 2870de2..7fee623 100644
+--- a/src/gui/sdlmain.cpp
++++ b/src/gui/sdlmain.cpp
+@@ -1290,7 +1290,12 @@ static void GUI_ShutDown(Section * /*sec*/) {
+ 	GFX_Stop();
+ 	if (sdl.draw.callback) (sdl.draw.callback)( GFX_CallBackStop );
+ 	if (sdl.mouse.locked) GFX_CaptureMouse();
+-	if (sdl.desktop.fullscreen) GFX_SwitchFullScreen();
++	/* Only leave fullscreen: setting up the output again can call E_Exit,
++	 * and an exception aborts here as this runs from a destructor. */
++	if (sdl.desktop.fullscreen) {
++		sdl.desktop.fullscreen = false;
++		if (sdl.window) SDL_SetWindowFullscreen(sdl.window, 0);
++	}
+ }
+ 
+ 
+@@ -1504,16 +1509,25 @@ static void GUI_StartUp(Section * sec) {
+ 
+ #if C_OPENGL
+ 	if(sdl.desktop.want_type==SCREEN_OPENGL) { /* OPENGL is requested */
++		/* Ask for the same version as GFX_SetSize */
++		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
++		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
++		SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
++		SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG);
+ 		if (!GFX_SetSDLOpenGLWindow(640,400)) {
+-			LOG_MSG("Could not create OpenGL window, switching back to surface");
+-			sdl.desktop.want_type=SCREEN_SURFACE;
++			LOG_MSG("Could not create OpenGL window, switching to texture");
++			sdl.desktop.want_type=SCREEN_TEXTURE;
+ 		} else {
+ 			sdl.opengl.context = SDL_GL_CreateContext(sdl.window);
+ 			if (sdl.opengl.context == 0) {
+-				LOG_MSG("Could not create OpenGL context, switching back to surface");
+-				sdl.desktop.want_type=SCREEN_SURFACE;
++				LOG_MSG("Could not create OpenGL 3.3 context, switching to texture");
++				sdl.desktop.want_type=SCREEN_TEXTURE;
+ 			}
+ 		}
++		if (sdl.desktop.want_type==SCREEN_TEXTURE) {
++			SDL_GL_ResetAttributes();
++			SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, sdl.opengl.bilinear ? "linear" : "nearest");
++		}
+ 		sdl.opengl.program_object=0;
+ 		sdl.opengl.vao = 0;
+ 		sdl.opengl.vertex_vbo = 0;
+@@ -1550,9 +1564,11 @@ static void GUI_StartUp(Section * sec) {
+ 			}
+ 		}
+ 		sdl.opengl.texture=0;
+-		glGetIntegerv (GL_MAX_TEXTURE_SIZE, &sdl.opengl.max_texsize);
+-		glewExperimental = GL_TRUE;
+-		glewInit();
++		if (sdl.opengl.context) {
++			glGetIntegerv (GL_MAX_TEXTURE_SIZE, &sdl.opengl.max_texsize);
++			glewExperimental = GL_TRUE;
++			glewInit();
++		}
+ 	} /* OPENGL is requested end */
+ #endif	//OPENGL
+ 	/* Initialize screen for first time */

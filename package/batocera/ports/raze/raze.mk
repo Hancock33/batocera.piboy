@@ -68,6 +68,9 @@ define RAZE_INSTALL
 endef
 RAZE_POST_INSTALL_TARGET_HOOKS += RAZE_INSTALL
 
+# The target package uses the build directory of the host package
+HOST_RAZE_SDK_STAMPS = NO
+
 $(eval $(cmake-package))
 $(eval $(host-cmake-package))
 $(eval $(emulator-info-package))

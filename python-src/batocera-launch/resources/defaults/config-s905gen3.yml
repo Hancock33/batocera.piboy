@@ -4,6 +4,9 @@ flash:
 fmtowns:
   emulator: libretro
   core:     mame
+n64dd:
+  emulator: libretro
+  core:     parallel_n64
 nds:
   emulator: dsperate
   core:     dsperate

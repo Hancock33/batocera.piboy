@@ -9,10 +9,9 @@ Map the old timer functions to their new names on recent kernels.
  1 file changed, 14 insertions(+)
 
 diff --git a/gamecon_gpio_rpi.c b/gamecon_gpio_rpi.c
-index 687d639..37ebbb6 100644
 --- a/gamecon_gpio_rpi.c
 +++ b/gamecon_gpio_rpi.c
-@@ -37,6 +37,20 @@
+@@ -36,6 +36,20 @@
  #include <linux/slab.h>
  #include <linux/ioport.h>
  #include <linux/version.h>
@@ -31,5 +30,5 @@ index 687d639..37ebbb6 100644
 +#endif
 +
  #include <asm/io.h>
- 
- MODULE_AUTHOR("Markus Hiienkari");
+ #include <linux/of.h>
+ #include <linux/of_address.h>

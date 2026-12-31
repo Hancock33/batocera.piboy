@@ -226,6 +226,11 @@ mountDevicesOrNetwork() {
                         "RECORDINGS")
                             CMD_TDIR="/userdata/recordings"
                         ;;
+                        *)
+                            # don't mount it over the whole share
+                            echo "unknown directory ${CMD_TARGET}, ignored" >&2
+                            continue 2
+                        ;;
                     esac
 
                     mkdir -p "${CMD_TDIR}" || return 1

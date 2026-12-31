@@ -59,9 +59,9 @@ class X16emu(Emulator):
             '-fullscreen',
         ]
 
-        if self.rom.suffix == '.img':
+        if self.rom.suffix.lower() == '.img':
             args.extend(['-sdcard', self.rom])
-        elif self.rom.suffix == '.bas':
+        elif self.rom.suffix.lower() == '.bas':
             args.extend(['-bas', self.rom, '-run'])
         else:
             args.extend(['-prg', self.rom, '-run'])

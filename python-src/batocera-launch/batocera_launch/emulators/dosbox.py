@@ -54,7 +54,7 @@ class DosBox(Emulator):
         # Use a separate file from dosbox.conf to avoid overwriting by dosbox
         custom_config_path = self.config_dir / 'dosbox-custom.conf'
         if custom_config_path.exists():
-            ini_settings.read(custom_config_path)
+            ini_settings.read_or_reset(custom_config_path)
 
         if not ini_settings.has_section('sdl'):
             ini_settings.add_section('sdl')

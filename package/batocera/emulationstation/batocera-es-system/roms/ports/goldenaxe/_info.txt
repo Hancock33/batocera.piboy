@@ -1,0 +1,5 @@
+## SYSTEM GOLDEN AXE RECOMP HD ##
+-------------------------------------------------------------------------------
+ROM files extensions accepted: ".bin .md"
+-------------------------------------------------------------------------------
+Extensions des fichiers ROMs permises: ".bin .md"

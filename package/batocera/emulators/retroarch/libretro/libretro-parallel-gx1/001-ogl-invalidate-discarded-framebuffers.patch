@@ -6,9 +6,9 @@ Subject: [PATCH] OGL: invalidate discarded frame buffers
 Tell the driver when the old contents are not needed, which saves
 bandwidth on tile-based GPUs.
 ---
- Source/Core/Common/GL/GLExtensions/GLExtensions.c |    2 ++
- Source/Core/Common/GL/GLExtensions/gl_4_3.h       |    7 +++++
- Source/Core/VideoBackends/OGL/OGLGfx.c            |   28 ++++++++++++++++++++-
+ Source/Core/Common/GL/GLExtensions/GLExtensions.c |  2 ++
+ Source/Core/Common/GL/GLExtensions/gl_4_3.h       |  7 +++++++
+ Source/Core/VideoBackends/OGL/OGLGfx.c            | 28 ++++++++++++++++++++++++++--
  3 files changed, 35 insertions(+), 2 deletions(-)
 
 diff --git a/Source/Core/Common/GL/GLExtensions/GLExtensions.c b/Source/Core/Common/GL/GLExtensions/GLExtensions.c
@@ -47,7 +47,7 @@ index ea40697..85e2972 100644
 +
 +#define glInvalidateFramebuffer dolInvalidateFramebuffer
 diff --git a/Source/Core/VideoBackends/OGL/OGLGfx.c b/Source/Core/VideoBackends/OGL/OGLGfx.c
-index 2c6b5e3..de470da 100644
+index b2130de..7977074 100644
 --- a/Source/Core/VideoBackends/OGL/OGLGfx.c
 +++ b/Source/Core/VideoBackends/OGL/OGLGfx.c
 @@ -19,6 +19,7 @@
@@ -58,7 +58,7 @@ index 2c6b5e3..de470da 100644
  #include "VideoCommon/GfxState.h"
  #include "VideoCommon/VideoBackendKind.h"
  #include "VideoCommon/VideoConfigC.h"
-@@ -651,6 +652,30 @@ static void ogl_set_framebuffer(struct gfx_device *self, struct gfx_framebuffer
+@@ -647,6 +648,30 @@ static void ogl_set_framebuffer(struct gfx_device *self, struct gfx_framebuffer
     *s_gfx.framebuffer      = framebuffer;
  }
  
@@ -89,9 +89,9 @@ index 2c6b5e3..de470da 100644
  static void ogl_set_and_clear_framebuffer(struct gfx_device *self,
        struct gfx_framebuffer *framebuffer, const float *color, float depth)
  {
-@@ -1045,8 +1070,7 @@ static void ogl_gfx_fill_ops(struct gfx_backend_ops *ops)
+@@ -1046,8 +1071,7 @@ static void ogl_gfx_fill_ops(struct gfx_backend_ops *ops)
+    ops->set_scissor_rect                    = ogl_set_scissor_rect;
     ops->set_compute_image_texture           = ogl_set_compute_image_texture;
-    ops->unbind_texture                      = ogl_unbind_texture_op;
     ops->set_framebuffer                     = ogl_set_framebuffer;
 -   /* EXT_discard_framebuffer could save a tiler bandwidth here */
 -   ops->set_and_discard_framebuffer         = ogl_set_framebuffer;

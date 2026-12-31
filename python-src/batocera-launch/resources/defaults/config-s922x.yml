@@ -10,6 +10,9 @@ fmtowns:
 gamecube:
   emulator: libretro
   core:     dolphin
+n64dd:
+  emulator: libretro
+  core:     parallel_n64
 nds:
   emulator: dsperate
   core:     dsperate

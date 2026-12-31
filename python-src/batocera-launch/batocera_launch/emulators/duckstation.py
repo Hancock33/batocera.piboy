@@ -20,10 +20,12 @@
 
 from __future__ import annotations
 
+import logging
+import re
 from io import StringIO
 from os import environ
 from pathlib import Path
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Final, Self
 
 from batocera_common.configparser import CaseSensitiveConfigParser
 from batocera_common.dataclasses import cached_dataclass, cached_property
@@ -32,6 +34,11 @@ from batocera_launch import BatoceraException, Command, Emulator, Gun, HotkeysCo
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
+
+_logger: Final = logging.getLogger(__name__)
+
+# DuckStation's state names, the folder they used to be in is shared with other emulators
+_STATE_NAME: Final = re.compile(r'(savestate_\d+|.+_(\d+|resume))\.sav')
 
 _LANGUAGES: Final = {
     'en_US': 'en',
@@ -196,6 +203,39 @@ def _find_bios() -> dict[str, str]:
     return found
 
 
+def _migrate_saves() -> None:
+    """Copy, once, what DuckStation saved in the psx folders before it read the folders from settings.ini."""
+    new_saves = SAVES / 'duckstation'
+    marker = new_saves / '.psx-migrated'
+    if marker.exists():
+        return
+
+    old_saves = SAVES / 'psx'
+    copies = [
+        *((src, new_saves / 'memcards' / src.name) for src in old_saves.glob('*.mcd')),
+        *((src, new_saves / src.name) for src in old_saves.glob('*.sav') if _STATE_NAME.fullmatch(src.name)),
+        *((src, CHEATS / 'duckstation' / src.name) for src in (CHEATS / 'psx').glob('*.cht')),
+    ]
+
+    try:
+        for src, dest in copies:
+            if dest.exists() or not src.is_file():
+                continue
+
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            # a partial file must not pass for a migrated one
+            partial = dest.with_name(f'{dest.name}.part')
+            src.copy(partial, preserve_metadata=True)
+            partial.replace(dest)
+            _logger.info('copied %s to %s', src, dest)
+
+        new_saves.mkdir(parents=True, exist_ok=True)
+        marker.touch()
+    except OSError:
+        # tried again on the next launch
+        _logger.exception('cannot copy the old DuckStation saves')
+
+
 @cached_dataclass
 class Duckstation(Emulator):
     needs_sdl_game_controller_config = True
@@ -217,6 +257,11 @@ class Duckstation(Emulator):
             },
         }
 
+    async def __aenter__(self) -> Self:
+        # before anything starts the save state manager, or it takes the copies for new states
+        _migrate_saves()
+        return await super().__aenter__()
+
     @cached_property
     def sdl_controller_db_path(self) -> Path:
         return Path('/usr/bin/duckstation/resources/gamecontrollerdb.txt')
@@ -226,7 +271,7 @@ class Duckstation(Emulator):
         settings = CaseSensitiveConfigParser(interpolation=None, strict=False)
         settings_path = self.config_dir / 'settings.ini'
         if settings_path.exists():
-            settings.read(settings_path)
+            settings.read_or_reset(settings_path)
 
         for section in (
             'Main',
@@ -305,7 +350,7 @@ class Duckstation(Emulator):
 
         ## [GPU]
         settings.set('GPU', 'Renderer', self.config.get('duckstation_gfxbackend', 'Vulkan'))
-        # Multisampling force (MSAA or SSAA) - no GUI option anymore...
+        # Multisampling force (MSAA or SSAA) - no GUI option any more...
         settings.set('GPU', 'PerSampleShading', 'false')
         settings.set('GPU', 'Multisamples', '1')
         settings.set('GPU', 'ResolutionScale', self.config.get('duckstation_resolution_scale', '1'))
@@ -413,17 +458,16 @@ class Duckstation(Emulator):
         settings.set('InputSources', 'RawInput', 'true' if self.config.use_guns and self.guns else 'false')
 
         ## [MemoryCards]
-        settings.set('MemoryCards', 'Directory', '../../../saves/duckstation/memcards')
+        settings.set('MemoryCards', 'Directory', str(SAVES / 'duckstation' / 'memcards'))
 
         ## [Folders]
-        # Paths are relative to the config directory
         for directory in (CACHE / 'duckstation', SCREENSHOTS, SAVES / 'duckstation', CHEATS / 'duckstation'):
             directory.mkdir(parents=True, exist_ok=True)
 
-        settings.set('Folders', 'Cache', '../../cache/duckstation')
-        settings.set('Folders', 'Screenshots', '../../../screenshots')
-        settings.set('Folders', 'SaveStates', '../../../saves/duckstation')
-        settings.set('Folders', 'Cheats', '../../../cheats/duckstation')
+        settings.set('Folders', 'Cache', str(CACHE / 'duckstation'))
+        settings.set('Folders', 'Screenshots', str(SCREENSHOTS))
+        settings.set('Folders', 'SaveStates', str(SAVES / 'duckstation'))
+        settings.set('Folders', 'Cheats', str(CHEATS / 'duckstation'))
 
         self._write_pads(settings)
         self._write_guns(settings)
@@ -479,10 +523,10 @@ class Duckstation(Emulator):
                 settings.set(section, option, f'{sdl}/{binding}')
 
             # D-Pad to Joystick
-            digitalmode = self.config.get_str('duckstation_digitalmode')
-            settings.set(section, 'AnalogDPadInDigitalMode', digitalmode or 'false')
+            digitalmode = self.config.get_bool('duckstation_digitalmode')
+            settings.set(section, 'AnalogDPadInDigitalMode', 'true' if digitalmode else 'false')
             if digitalmode and controller_type == 'AnalogController':
-                # the legacy core needs a chord, the current one toggles on Guide alone
+                # toggle analog mode on Guide alone
                 settings.set(section, 'Analog', f'{sdl}/Guide')
 
             if controller_type in ('NeGcon', 'NeGconRumble'):

@@ -1,3 +1,6 @@
+shared_features:
+  - autosave
+  - rewind
 custom_features:
   # System
   jaxe_cpu_requency:

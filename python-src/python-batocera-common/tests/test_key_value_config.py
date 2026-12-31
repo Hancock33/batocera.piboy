@@ -112,6 +112,22 @@ class TestKeyValueConfigReadWrite:
         assert config['from_file'] == 'yes'
         assert config['other'] == 'kept'
 
+    @pytest.mark.parametrize('line', ['stray words', '[header]', '=no key', '# comment', '; comment', ''])
+    def test_read_ignores_other_lines(self, line: str) -> None:
+        path = Path('/config.cfg')
+        path.write_text(f'a=1\n{line}\n  b = 2\n')
+
+        config = KeyValueConfig(path)
+        config.write()
+
+        assert path.read_text() == 'a=1\nb=2\n'
+
+    def test_read_key_with_colon(self) -> None:
+        path = Path('/config.cfg')
+        path.write_text('snes["Foo: Bar.smc"].core=snes9x\n')
+
+        assert KeyValueConfig(path).section('snes["Foo: Bar.smc"]') == {'core': 'snes9x'}
+
     def test_read_utf8_content(self) -> None:
         path = Path('/config.cfg')
         path.write_text('name=café\n', encoding='utf-8')

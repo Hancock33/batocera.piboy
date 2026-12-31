@@ -168,7 +168,7 @@ class Lichii(Emulator):
     def _write_config(self, config_file: Path, /) -> None:
         cfg = CaseSensitiveRawConfigParser()
         if config_file.exists():
-            cfg.read(config_file)
+            cfg.read_or_reset(config_file)
 
         # UI: go straight into the game, with no first-run or update dialogs
         for key, value in {

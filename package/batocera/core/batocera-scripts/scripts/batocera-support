@@ -362,6 +362,8 @@ sed -i -e s+"^.*retroachievements.*$"+""+gI "${DCONFIGS}/batocera.conf"
 sed -i -e s+"^.*password.*$"+""+gI "${DCONFIGS}/batocera.conf"
 sed -i -e s+"^.*token.*$"+""+gI "${DCONFIGS}/batocera.conf"
 sed -i -e s+"^.*wifi.*$"+""+gI "${DCONFIGS}/batocera-boot.conf"
+# the root password can be decoded with the mac address, sharenetwork_ lines hold the logins of the shares
+sed -i -e s+"^.*pass.*$"+""+gI -e s+"^.*sharenetwork_.*$"+""+gI -e s+"^.*token.*$"+""+gI "${DCONFIGS}/batocera-boot.conf"
 if test -d "${DCONFIGS}/lastgame"; then
     find "${DCONFIGS}/lastgame" -type f -exec sed -i -e s+"^.*pass.*$"+""+gI -e s+"^.*token.*$"+""+gI -e s+"^.*username.*$"+""+gI {} +
 fi

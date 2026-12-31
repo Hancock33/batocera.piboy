@@ -5,19 +5,19 @@ Subject: [PATCH] Support all the mouse buttons
 
 Handle buttons 1 to 5 in the configuration and the input drivers.
 ---
- configuration.c                    |   48 ++++++++++++++++++++++++++++++++++--
- input/drivers/udev_input.c         |   43 ++++++++++++++++++++++++++++++++
- input/input_driver.c               |   11 +++++++-
- libretro-common/include/libretro.h |   11 +++++++-
- menu/menu_driver.c                 |    7 +++++
- runahead.c                         |    2 +-
+ configuration.c                    | 48 ++++++++++++++++++++++++++++--
+ input/drivers/udev_input.c         | 43 +++++++++++++++++++++++++-
+ input/input_driver.c               | 11 +++++--
+ libretro-common/include/libretro.h | 11 +++++--
+ menu/menu_driver.c                 |  7 +++++
+ runahead.c                         |  2 +-
  6 files changed, 113 insertions(+), 9 deletions(-)
 
 diff --git a/configuration.c b/configuration.c
-index eaa5154..1effc5d 100644
+index 2d74515..7d75508 100644
 --- a/configuration.c
 +++ b/configuration.c
-@@ -10635,12 +10635,33 @@ static void save_keybind_mbutton(config_file_t *conf,
+@@ -11119,12 +11119,33 @@ static void save_keybind_mbutton(config_file_t *conf,
        case RETRO_DEVICE_ID_MOUSE_MIDDLE:
           config_set_uint64(conf, key, 3);
           break;
@@ -53,7 +53,7 @@ index eaa5154..1effc5d 100644
        case RETRO_DEVICE_ID_MOUSE_WHEELUP:
           config_set_string(conf, key, "wu");
           break;
-@@ -13828,11 +13849,32 @@ static void input_config_set_mouse_button(struct retro_keybind *bind,
+@@ -14449,11 +14470,32 @@ static void input_config_set_mouse_button(struct retro_keybind *bind,
              RETRO_KEYBIND_SET_MBUTTON(bind, RETRO_DEVICE_ID_MOUSE_MIDDLE);
              break;
           case 4:
@@ -160,10 +160,10 @@ index e0c4c44..d6059de 100644
              return mouse->wu;
           case RETRO_DEVICE_ID_MOUSE_WHEELDOWN:
 diff --git a/input/input_driver.c b/input/input_driver.c
-index 640c1c5..52b2fca 100644
+index 22870f2..ee9e387 100644
 --- a/input/input_driver.c
 +++ b/input/input_driver.c
-@@ -2575,7 +2575,7 @@ static void input_port_keys_refresh(input_port_keys_t *k,
+@@ -2588,7 +2588,7 @@ static void input_port_keys_refresh(input_port_keys_t *k,
              k->bind[k->count++] = (uint8_t)i;
              k->live[i >> 5]    |= (1u << (i & 31));
           }
@@ -172,7 +172,7 @@ index 640c1c5..52b2fca 100644
           {
              k->has_mbutton[i >> 5] |= (1u << (i & 31));
              k->mbutton[i]           = (uint8_t)RETRO_KEYBIND_MBUTTON(INPUT_CONFIG_BIND(port, i));
-@@ -5257,8 +5257,15 @@ static int16_t input_state_device(
+@@ -5276,8 +5276,15 @@ static int16_t input_state_device(
  #define CORE_HOLD_MOUSE_IDS ( (1u << RETRO_DEVICE_ID_MOUSE_LEFT) \
                              | (1u << RETRO_DEVICE_ID_MOUSE_RIGHT) \
                              | (1u << RETRO_DEVICE_ID_MOUSE_MIDDLE) \
@@ -190,7 +190,7 @@ index 640c1c5..52b2fca 100644
                              | (1u << RETRO_DEVICE_ID_LIGHTGUN_AUX_A) \
                              | (1u << RETRO_DEVICE_ID_LIGHTGUN_AUX_B) \
 diff --git a/libretro-common/include/libretro.h b/libretro-common/include/libretro.h
-index e7f706f..8d48308 100644
+index d157d7a..b43dee3 100644
 --- a/libretro-common/include/libretro.h
 +++ b/libretro-common/include/libretro.h
 @@ -435,8 +435,15 @@ extern "C" {
@@ -212,10 +212,10 @@ index e7f706f..8d48308 100644
  /* Id values for LIGHTGUN. */
  #define RETRO_DEVICE_ID_LIGHTGUN_SCREEN_X        13 /*Absolute Position*/
 diff --git a/menu/menu_driver.c b/menu/menu_driver.c
-index 297d3e9..4ed9be2 100644
+index 84997c4..45320fc 100644
 --- a/menu/menu_driver.c
 +++ b/menu/menu_driver.c
-@@ -1965,8 +1965,15 @@ static bool menu_bind_find_key_or_mouse(
+@@ -2061,8 +2061,15 @@ static bool menu_bind_find_key_or_mouse(
           case RETRO_DEVICE_ID_MOUSE_LEFT:
           case RETRO_DEVICE_ID_MOUSE_RIGHT:
           case RETRO_DEVICE_ID_MOUSE_MIDDLE:

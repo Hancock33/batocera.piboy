@@ -259,7 +259,8 @@ wine_options() {
     else
         # System is X.org, run as normal
         echo "*** System is X.org. Running in standard X11 mode. ***"
-        setxkbmap "${KEYBOARD}"
+        # no layout set: keep the one of the desktop
+        [[ -n "${KEYBOARD}" ]] && setxkbmap "${KEYBOARD}"
     fi
 
     # ESYNC and FSYNC are deprecated in favour of NTSYNC with modern Wine and kernel.
@@ -271,7 +272,7 @@ wine_options() {
             echo "Removing ntsync module..."
             rmmod ntsync
         else
-            echo "Ntsync module already not loaded"
+            echo "Ntsync module is not loaded"
         fi
         export PROTON_NO_NTSYNC=1
         echo "Ntsync disabled for Wine"

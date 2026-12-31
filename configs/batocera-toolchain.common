@@ -34,8 +34,8 @@ BR2_CCACHE=y
 BR2_CCACHE_DIR="$(HOME)/build-dir/ccache/shared"
 BR2_CCACHE_INITIAL_SETUP="--max-size=100G"
 
-# Experimental, build cmake packages with clang
-BR2_CMAKE_USE_CLANG=y
+# Experimental, build target packages with clang, except those that set _USE_GCC
+BR2_TARGET_COMPILER_CLANG=y
 
 # Experimental PGO builds of host gcc and llvm/clang
 BR2_HOST_COMPILER_JEMALLOC=y

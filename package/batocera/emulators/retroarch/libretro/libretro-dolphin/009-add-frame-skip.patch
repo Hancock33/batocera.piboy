@@ -113,10 +113,10 @@ index 04deefa..685623e 100644
  
  // retroarch hooks
 diff --git a/Source/Core/DolphinLibretro/Boot.cpp b/Source/Core/DolphinLibretro/Boot.cpp
-index ef8bdf5..ebc2e3d 100644
+index bf6156b..33d7893 100644
 --- a/Source/Core/DolphinLibretro/Boot.cpp
 +++ b/Source/Core/DolphinLibretro/Boot.cpp
-@@ -621,6 +621,8 @@ bool retro_load_game(const struct retro_game_info* game)
+@@ -623,6 +623,8 @@ bool retro_load_game(const struct retro_game_info* game)
                         Config::GetBase(Config::GFX_HACK_SKIP_EFB_COPY_TO_RAM));
      Config::SetCurrent(Config::GFX_HACK_VI_SKIP, Config::GetBase(Config::GFX_HACK_VI_SKIP));
    }
@@ -126,7 +126,7 @@ index ef8bdf5..ebc2e3d 100644
                   Libretro::GetOption<bool>(gfx_hacks::CPU_CULL, /*def=*/false));
    Config::SetBase(Config::GFX_HACK_FAST_TEXTURE_SAMPLING,
 diff --git a/Source/Core/DolphinLibretro/Common/Options.cpp b/Source/Core/DolphinLibretro/Common/Options.cpp
-index 18bd3ad..c6f2237 100644
+index 012f4d6..84736a0 100644
 --- a/Source/Core/DolphinLibretro/Common/Options.cpp
 +++ b/Source/Core/DolphinLibretro/Common/Options.cpp
 @@ -1495,6 +1495,22 @@ static struct retro_core_option_v2_definition option_defs[] = {
@@ -153,10 +153,10 @@ index 18bd3ad..c6f2237 100644
      Libretro::Options::gfx_hacks::CPU_CULL,
      "Graphics > Hacks > Cull Vertices on the CPU",
 diff --git a/Source/Core/DolphinLibretro/Common/Options.h b/Source/Core/DolphinLibretro/Common/Options.h
-index e33c6f6..eb939d3 100644
+index cc3841f..5758f94 100644
 --- a/Source/Core/DolphinLibretro/Common/Options.h
 +++ b/Source/Core/DolphinLibretro/Common/Options.h
-@@ -305,6 +305,7 @@ namespace gfx_hacks {
+@@ -306,6 +306,7 @@ namespace gfx_hacks {
    constexpr const char VERTEX_ROUNDING[] = "dolphin_vertex_rounding";
    constexpr const char VI_SKIP[] = "dolphin_vi_skip";
    constexpr const char OVERRIDE_GAME_HACKS[] = "dolphin_override_game_hacks";

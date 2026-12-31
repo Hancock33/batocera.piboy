@@ -1,5 +1,5 @@
 config BR2_PACKAGE_BATOCERA_BEZEL_OVERLAY
-	bool "batocera bezel overlay"
+	bool "batocera-bezel-overlay"
 	select BR2_PACKAGE_GTK_LAYER_SHELL if BR2_PACKAGE_WAYLAND
 	select BR2_PACKAGE_LIBGTK3
 	select BR2_PACKAGE_PYTHON3

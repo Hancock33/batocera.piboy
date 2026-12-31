@@ -54,6 +54,11 @@ class Vitaquake3(GLOverrideMixin, Core):
 
         return _QUAKE3_DIR / game / 'pak0.pk3'
 
+    @property
+    def rewind_buffer_size(self) -> int:
+        # RetroArch records nothing when a whole state does not fit, and these are 24 to 96 MB
+        return 256
+
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
         # Display
         core_options.set_from_config('vitaquakeiii_resolution', default='960x544')

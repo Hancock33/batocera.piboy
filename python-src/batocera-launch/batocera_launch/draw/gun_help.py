@@ -182,7 +182,7 @@ def generate_gun_help(use_guns: bool, guns: Guns, metadata: Mapping[str, str], r
 
     # if we use the image without any customisation, copy the backup
     # cache file to the destination
-    if (use_guns or guns) and not customize_texts and _GUN_HELP_CACHE_PATH.exists():
+    if use_guns and guns and not customize_texts and _GUN_HELP_CACHE_PATH.exists():
         shutil.copyfile(_GUN_HELP_CACHE_PATH, _GUN_HELP_PATH)
         _logger.info('using cache image: %s', _GUN_HELP_CACHE_PATH)
         return

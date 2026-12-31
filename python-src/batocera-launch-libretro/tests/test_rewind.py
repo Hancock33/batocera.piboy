@@ -22,12 +22,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import pytest
+
 from batocera_launch.config.config import Config, SystemConfig
 from batocera_launch.config.libretro import LibretroConfig
 from batocera_launch.types import Resolution
 from batocera_launch_libretro import Libretro, RACore
 from batocera_launch_libretro.core import Core
 from batocera_launch_libretro.cores.anybor import AnyBOR
+from batocera_launch_libretro.cores.dosbox_pure import DosboxPure
+from batocera_launch_libretro.cores.mupen64plus_next import Mupen64PlusNext
+from batocera_launch_libretro.cores.parallel_n64 import ParallelN64
+from batocera_launch_libretro.cores.supermodel import Supermodel
+from batocera_launch_libretro.cores.vitaquake3 import Vitaquake3
 from batocera_launch_libretro.libretro_info import LibretroInfo
 
 if TYPE_CHECKING:
@@ -70,3 +77,22 @@ async def test_rewind_defaults_are_written_for_each_core(tmp_path: Path, mocker:
         assert settings['rewind_enable'] == ('"true"' if enabled else '"false"')
         assert settings['rewind_granularity'] == f'"{granularity}"'
         assert settings['rewind_buffer_size'] == f'"{buffer_size}"'
+
+
+@pytest.mark.parametrize(
+    ('core', 'granularity', 'buffer_size'),
+    [
+        (DosboxPure, 1, 256),
+        (Mupen64PlusNext, 1, 128),
+        (ParallelN64, 1, 128),
+        (Supermodel, 10, 256),
+        (Vitaquake3, 1, 256),
+    ],
+)
+def test_rewind_buffer_holds_big_states(
+    mocker: MockerFixture, core: type[Core], granularity: int, buffer_size: int
+) -> None:
+    lr_core = core(mocker.Mock(spec=Libretro))
+
+    assert lr_core.rewind_granularity == granularity
+    assert lr_core.rewind_buffer_size == buffer_size

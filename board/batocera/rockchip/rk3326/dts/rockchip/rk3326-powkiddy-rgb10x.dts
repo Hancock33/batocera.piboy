@@ -74,7 +74,7 @@
 	io-channels = <&saradc 1>;
 
 	/* adc mux channel count */
-	/* despite there is only left stick, amux-count needs to be 4, */
+	/* although there is only a left stick, amux-count needs to be 4, */
 	/* because amux 0 and 1 are hardcoded as RX and RY in the driver */
 	amux-count = <4>;
 	/* adc mux select(a,b) gpio */
@@ -106,7 +106,7 @@
 
 	/*
 	    joypad driver is poll-device driver.
-	    poll-device is does not support wakeup-source.
+	    poll-device does not support wakeup-source.
 	*/
 	up    { gpios = <&gpio1 RK_PB4 GPIO_ACTIVE_LOW>; };
 	down  { gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_LOW>; };

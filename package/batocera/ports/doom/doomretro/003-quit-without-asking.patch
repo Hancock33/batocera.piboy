@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] i_video: quit when the window is closed
+
+The exit hotkey closes the window. Do not wait for an answer to the quit
+message, as Alt+F4 already does.
+---
+ src/i_video.c | 18 +-----------------
+ 1 file changed, 1 insertion(+), 17 deletions(-)
+
+diff --git a/src/i_video.c b/src/i_video.c
+index f123018..94ebd84 100644
+--- a/src/i_video.c
++++ b/src/i_video.c
+@@ -630,23 +630,7 @@ static void I_GetEvent(void)
+                 break;
+ 
+             case SDL_QUIT:
+-                if (!quitting && !splashscreen)
+-                {
+-                    keydown = 0;
+-                    AM_CancelTextMark();
+-                    C_HideConsoleFast();
+-
+-                    if (paused)
+-                    {
+-                        paused = false;
+-                        waspaused = true;
+-                    }
+-
+-                    M_OpenMainMenu();
+-                    S_StartSound(NULL, sfx_swtchn);
+-                    M_QuitDOOM(0);
+-                }
+-
++                M_QuitResponse('y');
+                 break;
+ 
+             case SDL_WINDOWEVENT:

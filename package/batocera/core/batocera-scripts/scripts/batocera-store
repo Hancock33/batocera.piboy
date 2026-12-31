@@ -100,10 +100,12 @@ case "${ACTION}" in
 		if [ ${RET} -eq 0 ]; then
 			# Install package directly (without Sync)
 			pacman --noconfirm -S "${PKG}" --overwrite 'userdata/*' 2>&1 >/dev/null &
-			PID=$!; RET=$?
+			PID=$!
 			# Loop with an indicator for working state
 			do_bepatient
-
+			# Get background 'pacman' return
+			wait "$PID"
+			RET=$?
 		else
 			echo "Download error!"
 			sleep 5

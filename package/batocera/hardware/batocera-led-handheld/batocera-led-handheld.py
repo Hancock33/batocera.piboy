@@ -279,7 +279,6 @@ if len(sys.argv) > 1:
             t.start()
         except Exception as e:
             print (f"Could not launch daemon: {e}")
-            t.stop()
     elif sys.argv[1] in ["stop", "off"]:
         led.turn_off()
     elif sys.argv[1] in ["retroachievement", "rainbow"]:

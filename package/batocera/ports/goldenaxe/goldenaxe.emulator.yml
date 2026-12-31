@@ -1,0 +1,33 @@
+features:
+  - padtokeyboard
+shared_features:
+  - powermode
+  - tdp
+  - videomode
+  - bezel
+  - bezel_stretch
+  - hud
+  - hud_corner
+  - bezel.tattoo
+  - bezel.tattoo_corner
+  - bezel.tattoo_file
+  - bezel.resize_tattoo
+custom_features:
+  goldenaxe_aspect:
+    prompt:      ASPECT RATIO
+    description: Show more of the stage on a wide screen.
+    choices:
+      "4:3 (Default)": "4:3"
+      "16:10": "16:10"
+      "16:9": "16:9"
+  goldenaxe_integer_scale:
+    prompt:      INTEGER SCALING
+    description: Only scale the picture by whole numbers, which can leave a border around it.
+    choices:
+      "Off (Default)": 0
+      "On": 1
+file_extensions:
+  - bin
+  - md
+systems:
+  - goldenaxe

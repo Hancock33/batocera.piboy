@@ -1,5 +1,5 @@
 This port requires a copy of the original datafiles from the Windows release of Fade to Black (Demo or CD).
-The expected directory structure is :
+The expected directory structure is:
 
 DELPHINE.INI
 TRIGO.DAT    - optional

@@ -10,6 +10,8 @@ WINE_CUSTOM_LICENSE = LGPL-2.1+
 WINE_CUSTOM_LICENSE_FILES = COPYING.LIB LICENSE
 WINE_CUSTOM_DEPENDENCIES = host-bison host-flex host-wine-custom
 WINE_CUSTOM_EMULATOR_INFO = wine-custom.wine.core.yml wine-custom.mugen.core.yml
+# clang does not support -mabi=ms, which wine needs without mingw
+WINE_CUSTOM_USE_GCC = YES
 
 WINE_CUSTOM_SELINUX_MODULES = wine
 HOST_WINE_CUSTOM_DEPENDENCIES = host-bison host-flex
@@ -375,6 +377,9 @@ define WINE_CUSTOM_REMOVE_INCLUDES_HOOK
 endef
 
 WINE_CUSTOM_POST_INSTALL_TARGET_HOOKS += WINE_CUSTOM_REMOVE_INCLUDES_HOOK
+
+# The target package uses the build directory of the host package
+HOST_WINE_CUSTOM_SDK_STAMPS = NO
 
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))

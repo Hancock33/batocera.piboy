@@ -20,7 +20,7 @@ That file will launch the game and allow you to scrape game information via Emul
 
 Do the same for Descent 2 however using a blank file Descent2.d2x in /userdata/roms/ports/dxx-rebirth/Descent2 accordingly.
 
-A mouse & keyboard is required initially but you can configure a controller per user.
+A mouse & keyboard are required initially but you can configure a controller per user.
 
 For more info: https://wiki.batocera.org/systems:dxx-rebirth
 

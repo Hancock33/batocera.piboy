@@ -2,8 +2,8 @@
 
 Conventions for packages under `package/batocera/` and `python-src/`. They
 follow Buildroot's style, with the fork-specific differences listed below. When
-in doubt, copy `package/batocera/emulators/duckstation`, which most of the
-examples come from.
+in doubt, copy `package/batocera/emulators/duckstation`, which the examples come
+from. The few that show something DuckStation does not use name their package.
 
 ## Spelling and grammar (all files)
 
@@ -31,14 +31,14 @@ file type.
 # duckstation
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-DUCKSTATION_VERSION = 224e2867eb1b8c936b643050f3a00ec72d432bc7
+# Version: Commits on Dec 29, 2026
+DUCKSTATION_VERSION = cd07dfb12f76de5ffb3d6f8f4b7f1a4adea7badb
 # from git describe, update it with the version
 DUCKSTATION_BUILD_NUMBER = 13419
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
 DUCKSTATION_LICENSE = CC-BY-NC-ND-4.0, PolyForm-Strict-1.0.0
 DUCKSTATION_LICENSE_FILES = LICENSE
-DUCKSTATION_DEPENDENCIES += cpuinfo duckstation-common duckstation-patches ecm ffmpeg
+DUCKSTATION_DEPENDENCIES += cpuinfo duckstation-patches ecm ffmpeg
 DUCKSTATION_DEPENDENCIES += fontconfig freetype harfbuzz jpeg libbacktrace libcurl libpng
 DUCKSTATION_DEPENDENCIES += libsoundtouch libxcb libzip noto-cjk-fonts plutosvg plutovg qt6base
 DUCKSTATION_DEPENDENCIES += qt6tools sdl3 spirv-cross sqlite stenzek-shaderc
@@ -67,6 +67,7 @@ single space on each side of `=` (no alignment padding):
 4. `_LICENSE`, `_LICENSE_FILES`
 5. `_DEPENDENCIES` (see below)
 6. `_EMULATOR_INFO` for emulators
+7. `_USE_GCC = YES`, only for packages that must be built with GCC (see below)
 
 A helper variable that belongs to the version, such as
 `DUCKSTATION_BUILD_NUMBER`, goes straight after `_VERSION`.
@@ -74,6 +75,32 @@ A helper variable that belongs to the version, such as
 Fetch GitHub sources as a tarball with `$(call github,...)`. Only use
 `_SITE_METHOD = git` for a GitHub repository when the build needs its
 submodules, together with `_GIT_SUBMODULES = YES`.
+
+The exception is a very large repository, where every version bump would
+download a big new archive but the git cache only fetches the changes, or one
+whose submodules are not needed. Leave out `_GIT_SUBMODULES` and say why in a
+comment after `_SITE_METHOD`, as in
+`package/batocera/emulators/retroarch/libretro/libretro-vba-m`:
+
+```make
+LIBRETRO_VBA_M_SITE = https://github.com/visualboyadvance-m/visualboyadvance-m
+LIBRETRO_VBA_M_SITE_METHOD = git
+# No GIT_SUBMODULES: git is only used to avoid a 222MB archive on every version bump
+LIBRETRO_VBA_M_LICENSE = GPL-2.0
+```
+
+Target packages are built with clang by default. `_USE_GCC = YES` switches a
+package back to GCC. It is the last line of the block, straight after
+`_EMULATOR_INFO`, or after whichever earlier variable comes last if the package
+has none, as in `package/batocera/emulators/amiberry`:
+
+```make
+AMIBERRY_DEPENDENCIES += host-pkgconf
+AMIBERRY_EMULATOR_INFO = amiberry.emulator.yml
+AMIBERRY_USE_GCC = YES
+
+AMIBERRY_SUPPORTS_IN_SOURCE_BUILD = NO
+```
 
 Leave a blank line before the next group (build options, conditionals,
 `define` blocks).
@@ -143,8 +170,8 @@ endef
   or `if` is fine.
 - Use `$(@D)`, `$(<PKG>_PKGDIR)`, `$(TARGET_DIR)`, `$(STAGING_DIR)` rather
   than hard-coded paths.
-- Name hooks `<PKG>_<WHAT>` and register them with
-  `<PKG>_POST_INSTALL_TARGET_HOOKS += <PKG>_<WHAT>`.
+- Name hooks `<PKG>_<WHAT>` and register them straight after their `endef`, e.g.
+  `DUCKSTATION_POST_PATCH_HOOKS += DUCKSTATION_SET_SCMVERSION`.
 - Never create symlinks under `/userdata`; copy files or configure paths.
   Links elsewhere in the target that point to `/userdata` are fine.
 
@@ -160,7 +187,8 @@ $(eval $(emulator-info-package))
 Emulators declare their yml with `<PKG>_EMULATOR_INFO` plus
 `$(eval $(emulator-info-package))`. Where a yml depends on a Kconfig option,
 register all of the package's yml files with the helpers from
-`package/batocera/pkg-emulator-info.mk` instead of setting `_EMULATOR_INFO`:
+`package/batocera/pkg-emulator-info.mk` instead of setting `_EMULATOR_INFO`,
+as in `package/batocera/emulators/dolphin-emu`:
 
 ```make
 $(eval $(call register,dolphin.emulator.yml))
@@ -175,7 +203,7 @@ without a conditional yml should not use `register`.
 ### Patches
 
 Name patches `NNN-short-description.patch`, e.g.
-`001-find-active-slot.patch`. Numbering may start at `000`.
+`004-font.patch`. Numbering may start at `000`.
 Patch in this fork only; nothing is sent upstream.
 
 New patches should start with a git-style header and a short description:
@@ -183,15 +211,15 @@ New patches should start with a git-style header and a short description:
 ```
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Cyberdyne Systems <model101@skynet.com>
-Date: Sat, 2 May 2026 09:46:47 +0100
-Subject: [PATCH] Makefile: fix the build with GCC 16
+Date: Thu, 1 Jan 2026 08:52:46 +0000
+Subject: [PATCH] imgui_manager: use fa-solid-900.ttf
 
-Build without the video filters (SUPPORT_VIDEOFILTER).
+Match the name of the installed Font Awesome file.
 ---
- sdl/Makefile.common |    2 +-
+ src/util/imgui_manager.cpp |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sdl/Makefile.common b/sdl/Makefile.common
+diff --git a/src/util/imgui_manager.cpp b/src/util/imgui_manager.cpp
 ```
 
 - The header is recommended, not enforced. Do not report or fix a patch

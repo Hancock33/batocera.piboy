@@ -48,7 +48,7 @@ do_cpu_detail() {
     temp=$(batocera-temp --cpu 2>/dev/null)
     out=""
     [ -n "$mhz" ] && out="$((mhz / 1000)) MHz"
-    [ -n "$temp" ] && out="${out:+$out · }${temp}°C"
+    [ "${temp:-0}" != 0 ] && out="${out:+$out · }${temp}°C"
     echo "$out"
 }
 
@@ -127,7 +127,7 @@ do_gpu_detail() {
     temp=$(batocera-temp --gpu 2>/dev/null)
     out="$mhz MHz"
     [ -z "$(gpu_engine_ns)" ] && ! ls /sys/class/drm/card*/device/gpu_busy_percent >/dev/null 2>&1 && out="$out (clock)"
-    [ -n "$temp" ] && out="$out · ${temp}°C"
+    [ "${temp:-0}" != 0 ] && out="$out · ${temp}°C"
     echo "$out"
 }
 
@@ -213,7 +213,8 @@ do_battery_detail() {
 }
 
 net_bytes() {
-    awk -F'[: ]+' 'NR > 2 && $2 != "lo" { rx += $3; tx += $11 } END { print rx + 0, tx + 0 }' /proc/net/dev
+    # short names are padded with spaces, longer ones are not
+    awk -F'[: ]+' '{ sub(/^ +/, "") } NR > 2 && $1 != "lo" { rx += $2; tx += $10 } END { print rx + 0, tx + 0 }' /proc/net/dev
 }
 
 # rx and tx KB/s since the previous call, per caller ($1)

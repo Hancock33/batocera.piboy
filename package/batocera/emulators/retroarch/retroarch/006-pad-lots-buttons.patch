@@ -5,14 +5,14 @@ Subject: [PATCH] udev_joypad: support up to 512 buttons
 
 Raise the limit of 64 for devices with many buttons.
 ---
- input/drivers_joypad/udev_joypad.c |    2 +-
+ input/drivers_joypad/udev_joypad.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/input/drivers_joypad/udev_joypad.c b/input/drivers_joypad/udev_joypad.c
-index c73a9e9..44ec9a9 100644
+index 9441897..055f819 100644
 --- a/input/drivers_joypad/udev_joypad.c
 +++ b/input/drivers_joypad/udev_joypad.c
-@@ -68,7 +68,7 @@
+@@ -69,7 +69,7 @@
   * Code adapted from SDL 2.0's implementation.
   */
  

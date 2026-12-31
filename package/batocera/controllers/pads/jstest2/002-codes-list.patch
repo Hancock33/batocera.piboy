@@ -10,10 +10,10 @@ details.
  1 file changed, 13 insertions(+)
 
 diff --git a/src/sdl2-jstest.c b/src/sdl2-jstest.c
-index 2f4306a..6c8598c 100644
+index 9c60bb9..157c997 100644
 --- a/src/sdl2-jstest.c
 +++ b/src/sdl2-jstest.c
-@@ -188,6 +188,7 @@ static void print_joystick_info(int joy_idx, SDL_Joystick* joy, SDL_GameControll
+@@ -116,6 +116,7 @@ static void print_joystick_info(int joy_idx, SDL_Joystick* joy, SDL_GameControll
  {
      SDL_JoystickGUID guid = SDL_JoystickGetGUID(joy);
      char guid_str[1024];
@@ -21,7 +21,7 @@ index 2f4306a..6c8598c 100644
      SDL_JoystickGetGUIDString(guid, guid_str, sizeof(guid_str));
  
      printf("Joystick Name:     '%s'\n", SDL_JoystickName(joy));
-@@ -207,6 +208,18 @@ static void print_joystick_info(int joy_idx, SDL_Joystick* joy, SDL_GameControll
+@@ -135,6 +136,18 @@ static void print_joystick_info(int joy_idx, SDL_Joystick* joy, SDL_GameControll
          printf("  Name:    '%s'\n", SDL_GameControllerName(gamepad));
          printf("  Mapping: '%s'\n", SDL_GameControllerMappingForGUID(guid));
      }

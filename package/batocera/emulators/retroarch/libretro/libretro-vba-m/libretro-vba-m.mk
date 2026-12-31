@@ -3,9 +3,11 @@
 # libretro-vba-m
 #
 ################################################################################
-# Version: Commits on Dec 27, 2026
-LIBRETRO_VBA_M_VERSION = 5bac66d0dce0cb972c14da4a6b5f0353e56e7eae
-LIBRETRO_VBA_M_SITE = $(call github,visualboyadvance-m,visualboyadvance-m,$(LIBRETRO_VBA_M_VERSION))
+# Version: Commits on Dec 31, 2026
+LIBRETRO_VBA_M_VERSION = ee99f3fdaae1cf0aa8d86315c9baa43efca2828d
+LIBRETRO_VBA_M_SITE = https://github.com/visualboyadvance-m/visualboyadvance-m
+LIBRETRO_VBA_M_SITE_METHOD = git
+# No GIT_SUBMODULES: git is only used to avoid a 222MB archive on every version bump
 LIBRETRO_VBA_M_LICENSE = GPL-2.0
 LIBRETRO_VBA_M_DEPENDENCIES += host-zip
 LIBRETRO_VBA_M_EMULATOR_INFO = vba-m.libretro.core.yml

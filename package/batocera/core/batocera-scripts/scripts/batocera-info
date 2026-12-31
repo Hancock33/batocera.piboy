@@ -139,7 +139,8 @@ if test "$1" = "--short"; then
     fi
     # PiBoy: one line, the screen is small
     test -d "${PIBOY_DIR}" && exit 0
-    if test -n "${TEMPE}"; then
+    TEMPE=$(batocera-temp --cpu 2>/dev/null)
+    if test -n "${TEMPE}" && test "${TEMPE}" != "0"; then
         echo "Temperature: ${TEMPE}°C"
     fi
     echo "CPU Cores: ${V_CPUNB}/${V_CPUMAXNB}"

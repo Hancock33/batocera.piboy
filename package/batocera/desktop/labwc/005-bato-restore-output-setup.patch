@@ -11,7 +11,7 @@ Remember its state and apply it again when the same screen returns.
  1 file changed, 106 insertions(+), 5 deletions(-)
 
 diff --git a/src/output.c b/src/output.c
-index 67d4e6a..5babc74 100644
+index 3d71f10..e587b02 100644
 --- a/src/output.c
 +++ b/src/output.c
 @@ -39,6 +39,85 @@
@@ -108,7 +108,7 @@ index 67d4e6a..5babc74 100644
  	regions_evacuate_output(output);
  	regions_destroy(seat, &output->regions);
  	if (seat->overlay.active.output == output) {
-@@ -521,15 +601,25 @@ output_test_auto(struct wlr_output *wlr_output, struct wlr_output_state *state,
+@@ -524,15 +604,25 @@ output_test_auto(struct wlr_output *wlr_output, struct wlr_output_state *state,
  }
  
  static void
@@ -137,7 +137,7 @@ index 67d4e6a..5babc74 100644
  		wlr_log(WLR_INFO, "mode test failed for output %s",
  			wlr_output->name);
  		wlr_output_state_set_enabled(&output->pending, false);
-@@ -549,6 +639,10 @@ configure_new_output(struct output *output)
+@@ -552,6 +642,10 @@ configure_new_output(struct output *output)
  	 */
  	server.pending_output_layout_change++;
  	add_output_to_layout(output);
@@ -148,7 +148,7 @@ index 67d4e6a..5babc74 100644
  	server.pending_output_layout_change--;
  
  	/*
-@@ -753,8 +847,10 @@ handle_new_output(struct wl_listener *listener, void *data)
+@@ -762,8 +856,10 @@ handle_new_output(struct wl_listener *listener, void *data)
  	 * it would result in no outputs being enabled at all. This check
  	 * might need tweaking if wlroots adds other output backends.
  	 */
@@ -161,7 +161,7 @@ index 67d4e6a..5babc74 100644
  	}
  
  	do_output_layout_change();
-@@ -806,6 +902,11 @@ output_finish(void)
+@@ -815,6 +911,11 @@ output_finish(void)
  {
  	wl_list_remove(&server.new_output.link);
  	output_manager_finish();

@@ -23,6 +23,13 @@ createOverlayIfNeeded() {
     mkfs.ext4 "${OVERLAYFILE}"                         || return 1
 }
 
+# must be a number, checked before the existing overlay is removed
+if test $# -gt 0 && ! echo "$1" | grep -qE '^[1-9][0-9]*$'
+then
+    echo "$0 [size in MB]" >&2
+    exit 1
+fi
+
 # the overlay is saved on /boot, make it rw
 echo "Making /boot writable..."
 if ! mount -o remount,rw /boot
@@ -33,12 +40,13 @@ fi
 # arg
 if test $# -eq 1
 then
-    if echo "$1" | grep -qE '[1-9][0-9]*' # must be a number
-       then
-	   echo "removing the existing overlay"
-	   rm -f "${OVERLAYFILE}" || exit 1
-	   OVERLAYSIZE=$1
+    echo "removing the existing overlay"
+    if ! rm -f "${OVERLAYFILE}"
+    then
+        mount -o remount,ro /boot
+        exit 1
     fi
+    OVERLAYSIZE=$1
 fi
 
 # create the overlay if needed

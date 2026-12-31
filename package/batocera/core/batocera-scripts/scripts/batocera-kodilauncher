@@ -8,6 +8,7 @@ WAITMODE="$(/usr/bin/batocera-settings-get kodi.network.waitmode)"
 if test "${WAITMODE}" = "required" -o "${WAITMODE}" = "wish"
 then
     WAITTIME="$(/usr/bin/batocera-settings-get kodi.network.waittime)"
+    [[ "${WAITTIME}" =~ ^[0-9]+$ ]] || WAITTIME=10
     WAITHOST="$(/usr/bin/batocera-settings-get kodi.network.waithost)"
 
     DOCONT=1

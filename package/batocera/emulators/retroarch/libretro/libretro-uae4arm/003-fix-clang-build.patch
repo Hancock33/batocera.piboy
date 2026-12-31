@@ -1,0 +1,94 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] Fix the build with clang
+
+gcc accepts this code with -fpermissive, but clang does not:
+- the CD audio thread function has the wrong return type
+- the CDTV SRAM settings are in the wrong struct field, so gcc dropped
+  them and the SRAM size option had no effect
+- narrowing conversions in the trap tables
+- two functions are static, but the headers declare them extern
+---
+ src/blkdev_cdimage.cpp     |    2 +-
+ src/expansion.cpp          |    3 +--
+ src/filesys.cpp            |    4 ++--
+ src/newcpu_common.cpp      |    2 +-
+ src/od-pandora/pandora.cpp |    2 +-
+ 5 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/src/blkdev_cdimage.cpp b/src/blkdev_cdimage.cpp
+index 174dfa2..aba7751 100644
+--- a/src/blkdev_cdimage.cpp
++++ b/src/blkdev_cdimage.cpp
+@@ -455,7 +455,7 @@ static void next_cd_audio_buffer_callback(int bufnum, void *params)
+ }
+ #endif
+ 
+-static int *cdda_play_func (void *v)
++static int cdda_play_func (void *v)
+ {
+ 	int cdda_pos;
+ 	int bufnum;
+diff --git a/src/expansion.cpp b/src/expansion.cpp
+index a46822c..83fb5e2 100644
+--- a/src/expansion.cpp
++++ b/src/expansion.cpp
+@@ -2760,8 +2760,7 @@ const struct expansionromtype expansionroms[] = {
+ 		NULL, cdtvsram_init, NULL, NULL, ROMTYPE_CDTVSRAM | ROMTYPE_NOT, 0, 0, BOARD_NONAUTOCONFIG_BEFORE, true,
+ 		NULL, 0,
+ 		false, EXPANSIONTYPE_INTERNAL,
+-		0, 0, 0, false, NULL,
+-		false, 0, cdtvsram_settings
++		cdtvsram_settings
+ 	},
+ 	//{
+ 	//	_T("cdtvcr"), _T("CDTV-CR"), _T("Commodore"),
+diff --git a/src/filesys.cpp b/src/filesys.cpp
+index 5549314..30065a6 100644
+--- a/src/filesys.cpp
++++ b/src/filesys.cpp
+@@ -3160,7 +3160,7 @@ static uaecptr make_lock (TrapContext *ctx, Unit *unit, uae_u32 uniq, uae_s32 mo
+ 	struct trapmd md2[] =
+ 	{
+ 		{ TRAPCMD_PUT_LONG, { lock + 4, uniq } },
+-		{ TRAPCMD_PUT_LONG, { lock + 8, mode } },
++		{ TRAPCMD_PUT_LONG, { lock + 8, (uae_u32)mode } },
+ 		{ TRAPCMD_PUT_LONG, { lock + 12, unit->port } },
+ 		{ TRAPCMD_PUT_LONG, { lock + 16, unit->volume >> 2 } },
+ 
+@@ -6261,7 +6261,7 @@ static int filesys_iteration(UnitInfo *ui)
+ 		{ TRAPCMD_GET_LONG, { ui->self->locklist }, 2, 1 },
+ 		{ TRAPCMD_PUT_LONG },
+ 		{ TRAPCMD_PUT_LONG, { ui->self->locklist, morelocks }},
+-		{ ui->self->volume ? TRAPCMD_GET_BYTE : TRAPCMD_NOP, { ui->self->volume + 64 }},
++		{ (uae_u16)(ui->self->volume ? TRAPCMD_GET_BYTE : TRAPCMD_NOP), { ui->self->volume + 64 }},
+ 	};
+ 	trap_multi(ctx, md, sizeof md / sizeof(struct trapmd));
+ 
+diff --git a/src/newcpu_common.cpp b/src/newcpu_common.cpp
+index b1af74d..a2dee3f 100644
+--- a/src/newcpu_common.cpp
++++ b/src/newcpu_common.cpp
+@@ -4,7 +4,7 @@
+ #include "memory.h"
+ #include "newcpu.h"
+ 
+-static int movec_illg (int regno)
++int movec_illg (int regno)
+ {
+   int regno2 = regno & 0x7ff;
+ 
+diff --git a/src/od-pandora/pandora.cpp b/src/od-pandora/pandora.cpp
+index 92c6bd0..f442048 100644
+--- a/src/od-pandora/pandora.cpp
++++ b/src/od-pandora/pandora.cpp
+@@ -270,7 +270,7 @@ void target_quit (void)
+ }
+ 
+ 
+-static void fix_apmodes(struct uae_prefs *p)
++void fix_apmodes(struct uae_prefs *p)
+ {
+   if(p->ntscmode)
+   {

@@ -237,7 +237,7 @@ define NVIDIA_OPEN_DRIVER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/nvidia_layers.json $(TARGET_DIR)/usr/share/vulkan/implicit_layer.d/nvidia_production_layers.json
 
 # batocera install files needed by libglvnd etc
-	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json $(TARGET_DIR)/usr/share/glvnd/egl_vendor.d/10_nvidia_production.json
+	$(INSTALL) -D -m 0644 $(@D)/10_nvidia.json $(TARGET_DIR)/usr/lib/nvidia/egl/10_nvidia_production.json
 	$(INSTALL) -D -m 0644 $(@D)/09_nvidia_wayland2.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/09_nvidia_wayland2.json
 	$(INSTALL) -D -m 0644 $(@D)/10_nvidia_wayland.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json
 	$(INSTALL) -D -m 0644 $(@D)/15_nvidia_gbm.json $(TARGET_DIR)/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json

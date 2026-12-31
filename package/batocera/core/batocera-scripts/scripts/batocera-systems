@@ -57,11 +57,13 @@ systems = {
 
     "advision": { "name": "Entex Adventure Vision", "biosFiles": [
         { "md5": "", "file": "bios/advision.zip" },
-        { "md5": "5729638bd856c475678467a353bd921c", "zippedFile": "b225__ins8048-11kdp_n.u5", "file": "bios/advision.zip" },
-        { "md5": "fc5e71445e4947a9d00eedbc66b13a8f", "zippedFile": "b8223__cop411l-kcn_n.u8", "file": "bios/advision.zip" }
+        { "md5": "5729638bd856c475678467a353bd921c", "zippedFile": "ins8048-11kdp_n.u5", "file": "bios/advision.zip" },
+        { "md5": "fc5e71445e4947a9d00eedbc66b13a8f", "zippedFile": "cop411l-kcn_n.u8", "file": "bios/advision.zip" }
     ] },
 
     "amiga1200": { "name": "Amiga 1200", "biosFiles": [
+        # optional: Kickstart 1.1, for the WHDLoad games that want it
+        { "md5": "0b8442c311caa54fb12ec88eaaa9facf", "file": "bios/amiga/kick31034.A1000" },
         { "md5": "b7cc148386aa631136f510cd29e42fc3", "file": "bios/amiga/kick39106.A1200" },
         { "md5": "646773759326fbac3b2311fd8c8793ee", "file": "bios/amiga/kick40068.A1200" },
         { "md5": "9bdedde6a4f33555b4a270c8ca53297d", "file": "bios/amiga/kick40068.A4000" },
@@ -74,7 +76,7 @@ systems = {
         { "md5": "82a21c1890cae844b3df741f2762d48d", "file": "bios/amiga/kick34005.A500", "emulator": "libretro" },
         { "md5": "465646c9b6729f77eea5314d1f057951", "file": "bios/amiga/kick37350.A600", "emulator": "libretro" },
         { "md5": "85ad74194e87c08904327de1a9443b7a", "file": "bios/amiga/kick33180.A500", "emulator": "libretro" },
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext", "emulator": "libretro" },
         { "md5": "dc10d7bdd1b6f450773dfb558477c230", "file": "bios/amiga/kick37175.A500", "emulator": "libretro" },
         { "md5": "e40a5dfb3d017ba8779faba30cbd1c8e", "file": "bios/amiga/kick40063.A600", "emulator": "libretro" },
@@ -86,6 +88,8 @@ systems = {
     # https://github.com/midwan/amiberry/wiki/Kickstart-ROMs-(BIOS)
     # https://fs-uae.net/docs/kickstarts
     "amiga500": { "name": "Amiga 500", "biosFiles": [
+        # optional: Kickstart 1.1, for the WHDLoad games that want it
+        { "md5": "0b8442c311caa54fb12ec88eaaa9facf", "file": "bios/amiga/kick31034.A1000" },
         { "md5": "85ad74194e87c08904327de1a9443b7a", "file": "bios/amiga/kick33180.A500" },
         { "md5": "dc10d7bdd1b6f450773dfb558477c230", "file": "bios/amiga/kick37175.A500" },
         { "md5": "82a21c1890cae844b3df741f2762d48d", "file": "bios/amiga/kick34005.A500" },
@@ -100,7 +104,7 @@ systems = {
         { "md5": "e40a5dfb3d017ba8779faba30cbd1c8e", "file": "bios/amiga/amiga-os-310-a600.rom" },
         { "md5": "646773759326fbac3b2311fd8c8793ee", "file": "bios/amiga/kick40068.A1200", "emulator": "libretro" },
         { "md5": "9bdedde6a4f33555b4a270c8ca53297d", "file": "bios/amiga/kick40068.A4000", "emulator": "libretro" },
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext", "emulator": "libretro" },
         { "md5": "b7cc148386aa631136f510cd29e42fc3", "file": "bios/amiga/kick39106.A1200", "emulator": "libretro" },
         { "md5": "9b8bdd5a3fd32c2a5a6f5b1aefc799a5", "file": "bios/amiga/kick39106.A4000", "emulator": "libretro" },
@@ -108,7 +112,7 @@ systems = {
     ] },
 
     "amigacd32": { "name": "Amiga CD32", "biosFiles": [
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext" },
         # Unlike the CDTV, CD32 does not need the Amiga 1200 kickstart.
         # But, it has its own unique "base" anyway, which is required in addition to its extended.
@@ -136,7 +140,7 @@ systems = {
         { "md5": "646773759326fbac3b2311fd8c8793ee", "file": "bios/amiga/kick40068.A1200", "emulator": "libretro" },
         { "md5": "85ad74194e87c08904327de1a9443b7a", "file": "bios/amiga/kick33180.A500", "emulator": "libretro" },
         { "md5": "9bdedde6a4f33555b4a270c8ca53297d", "file": "bios/amiga/kick40068.A4000", "emulator": "libretro" },
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext", "emulator": "libretro" },
         { "md5": "dc10d7bdd1b6f450773dfb558477c230", "file": "bios/amiga/kick37175.A500", "emulator": "libretro" },
         { "md5": "e40a5dfb3d017ba8779faba30cbd1c8e", "file": "bios/amiga/kick40063.A600", "emulator": "libretro" },
@@ -151,7 +155,7 @@ systems = {
         { "md5": "646773759326fbac3b2311fd8c8793ee", "file": "bios/amiga/kick40068.A1200", "emulator": "libretro" },
         { "md5": "85ad74194e87c08904327de1a9443b7a", "file": "bios/amiga/kick33180.A500", "emulator": "libretro" },
         { "md5": "9bdedde6a4f33555b4a270c8ca53297d", "file": "bios/amiga/kick40068.A4000", "emulator": "libretro" },
-        { "md5": "5f8924d013dd57a89cf349f4cdedc6b1", "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
+        { "md5": [ "5f8924d013dd57a89cf349f4cdedc6b1", "f2f241bf094168cfb9e7805dc2856433" ], "file": "bios/amiga/kick40060.CD32", "emulator": "libretro" },
         { "md5": "bb72565701b1b6faece07d68ea5da639", "file": "bios/amiga/kick40060.CD32.ext", "emulator": "libretro" },
         { "md5": "dc10d7bdd1b6f450773dfb558477c230", "file": "bios/amiga/kick37175.A500", "emulator": "libretro" },
         { "md5": "e40a5dfb3d017ba8779faba30cbd1c8e", "file": "bios/amiga/kick40063.A600", "emulator": "libretro" },
@@ -200,12 +204,11 @@ systems = {
 
     "apple2gs": { "name": "Apple IIgs", "biosFiles": [
         { "md5": "", "file": "bios/apple2gs.zip" },
-        { "md5": "b956c537e7b6b85ffa5c3493b1490d8a", "zippedFile": "341-0132-d.e12", "file": "bios/apple2gs.zip" },
         { "md5": "b9f94f5d1be27dafcb8fe619ca3f4d15", "zippedFile": "341-0728", "file": "bios/apple2gs.zip" },
         { "md5": "e8e632aa592a61ef373b38af10ed54e1", "zippedFile": "341-0748", "file": "bios/apple2gs.zip" },
         { "md5": "c9e0e059faec0393fc429131a3af4ee9", "zippedFile": "341s0632-2.bin", "file": "bios/apple2gs.zip" },
-        { "md5": "68ff96a624237d233e8d4c701f660dd1", "zippedFile": "apple2gs.chr", "file": "bios/apple2gs.zip" },
-        { "md5": "21fd5e524b0cf65907b4c4a3af30d639", "zippedFile": "344s0047.bin", "file": "bios/apple2gs.zip" }
+        { "md5": "21fd5e524b0cf65907b4c4a3af30d639", "zippedFile": "344s0047.bin", "file": "bios/apple2gs.zip" },
+        { "md5": "20a0334c447cb069a040ae5be1d938df", "file": "bios/ROM1", "emulator": "gsplus" }
     ] },
 
     "archimedes": { "name": "Acorn Archimedes", "biosFiles": [
@@ -242,10 +245,6 @@ systems = {
         { "md5": "9dac78cba6034c427d00f78fa94ab63d", "zippedFile": "0296,043-02.rom", "file": "bios/aa310.zip" },
         { "md5": "4c0b2e1fb29c8acd84e94d25c953173c", "zippedFile": "0296,044-01.rom", "file": "bios/aa310.zip" },
         { "md5": "f6bf5f8908a19a9aacf733633b1cd5cf", "zippedFile": "0296,044-02.rom", "file": "bios/aa310.zip" },
-        { "md5": "eec46f5bd4cdb456b760b3cddf16a33c", "zippedFile": "0296,241-01.rom", "file": "bios/aa310.zip" },
-        { "md5": "980e3be0c851a59d0f4602f4a94b2eef", "zippedFile": "0296,242-01.rom", "file": "bios/aa310.zip" },
-        { "md5": "971a49d5c2dbb3fc01c17d1d5615781a", "zippedFile": "0296,243-01.rom", "file": "bios/aa310.zip" },
-        { "md5": "9ce06a4d2a8331bc5b7fadb967d74f4f", "zippedFile": "0296,244-01.rom", "file": "bios/aa310.zip" },
         { "md5": "c74763f720c98e16dc3c6c421db21485", "zippedFile": "cmos_arthur.bin", "file": "bios/aa310.zip" },
         { "md5": "6f564c8917f04594bda7385f6de61061", "zippedFile": "cmos_riscos2.bin", "file": "bios/aa310.zip" },
         { "md5": "232a302efe19278d9df6ecbc8ea3dc6c", "zippedFile": "cmos_riscos3.bin", "file": "bios/aa310.zip" },
@@ -262,7 +261,7 @@ systems = {
         { "md5": "281f20ea4320404ec820fb7ec0693b38", "file": "bios/5200.rom" },
         { "md5": "0bac0c6a50104045d902df4503a4c30b", "file": "bios/ATARIBAS.ROM", "emulator": "libretro", "core": "atari800" },
         { "md5": "eb1f32f5d9f382db1bbfb8d7f9cb343a", "file": "bios/ATARIOSA.ROM", "emulator": "libretro", "core": "atari800" },
-        { "md5": [ "4177f386a3bac989a981d3fe3388cb6c", "a3e8d617c95d08031fe1b20d541434b2" ], "file": "bios/ATARIOSB.ROM", "emulator": "libretro", "core": "atari800" },
+        { "md5": "4177f386a3bac989a981d3fe3388cb6c", "file": "bios/ATARIOSB.ROM", "emulator": "libretro", "core": "atari800" },
         { "md5": "06daac977823773a3eea3422fd26a703", "file": "bios/ATARIXL.ROM", "emulator": "libretro", "core": "atari800" },
         { "md5": "b7a2a04677d34f069eeb643d5238bf86", "file": "bios/BB01R4_OS.ROM", "emulator": "libretro", "core": "atari800" },
         { "md5": "d7eb37aec6960cba36bc500e0e5d00bc", "file": "bios/XEGAME.ROM", "emulator": "libretro", "core": "atari800" }
@@ -339,8 +338,7 @@ systems = {
     "atom": { "name": "Acorn Atom", "biosFiles": [
         { "md5": "", "file": "bios/atom.zip" },
         { "md5": "b7b7f8a608339fa39d44a3bcfa2cc3f0", "zippedFile": "abasic.ic20", "file": "bios/atom.zip" },
-        { "md5": "baa26f458acf5745388177ffc7368124", "zippedFile": "afloat.ic21", "file": "bios/atom.zip" },
-        { "md5": "9627dfb5f8302db8dd5702dbf7c09f72", "zippedFile": "dosrom.u15", "file": "bios/atom.zip" }
+        { "md5": "baa26f458acf5745388177ffc7368124", "zippedFile": "afloat.ic21", "file": "bios/atom.zip" }
     ] },
 
     "atomiswave": { "name": "Atomiswave", "biosFiles": [
@@ -354,7 +352,7 @@ systems = {
         { "md5": "7a11bfe0cc72886d032e386db68f890c", "file": "bios/dc/airlbios.zip", "emulator": "libretro" }
     ] },
 
-    "bbc": { "name": "BBC Micro", "biosFiles": [
+    "bbcmicro": { "name": "BBC Micro", "biosFiles": [
         { "md5": "", "file": "bios/bbcb.zip" },
         { "md5": "521a197d3623682825f1042c1350feb4", "zippedFile": "basic1.rom", "file": "bios/bbcb.zip" },
         { "md5": "2cc67be4624df4dc66617742571a8e3d", "zippedFile": "basic2.rom", "file": "bios/bbcb.zip" },
@@ -362,7 +360,6 @@ systems = {
         { "md5": "46f920a170e88bab7faa96cf80b84324", "zippedFile": "os092.rom", "file": "bios/bbcb.zip" },
         { "md5": "0199bac73f1dbca291582834a3e61122", "zippedFile": "os10.rom", "file": "bios/bbcb.zip" },
         { "md5": "0a59a5ba15fe8557b5f7fee32bbd393a", "zippedFile": "os12.rom", "file": "bios/bbcb.zip" },
-        { "md5": "35e9ab10bcf016bd24b4c716add009b9", "zippedFile": "phroma.bin", "file": "bios/bbcb.zip" },
         { "md5": "", "file": "bios/bbc_acorn8271.zip" },
         { "md5": "803530149c274994fabc6d28cbe03679", "zippedFile": "dfs090.rom", "file": "bios/bbc_acorn8271.zip" },
         { "md5": "5a3ddfae96178e025f27bf1f69bfa629", "zippedFile": "dfs098.rom", "file": "bios/bbc_acorn8271.zip" },
@@ -442,7 +439,8 @@ systems = {
         { "md5": "be09394f0576cf81fa8bacf634daf9a2", "file": "bios/vice/JiffyDOS_C64.bin", "emulator": "libretro" },
         { "md5": "1b1e985ea5325a1f46eb7fd9681707bf", "file": "bios/vice/JiffyDOS_1541-II.bin", "emulator": "libretro" },
         { "md5": "41c6cc528e9515ffd0ed9b180f8467c0", "file": "bios/vice/JiffyDOS_1571_repl310654.bin", "emulator": "libretro" },
-        { "md5": "20b6885c6dc2d42c38754a365b043d71", "file": "bios/vice/JiffyDOS_1581.bin", "emulator": "libretro" }
+        { "md5": "20b6885c6dc2d42c38754a365b043d71", "file": "bios/vice/JiffyDOS_1581.bin", "emulator": "libretro" },
+        { "md5": "f0d3aa7c5a81d1e1d3e8eeda84e9dbbe", "file": "bios/vice/JiffyDOS_SX-64.bin", "emulator": "libretro" }
     ] },
 
     "camplynx": { "name": "Camputers Lynx", "biosFiles": [
@@ -476,7 +474,14 @@ systems = {
         { "md5": "2969341396aa61e0143dc2351aaa6ef6", "file": "bios/cdi200.rom", "emulator": "libretro", "core": "zcdi" },
         { "md5": "ac0d468be366779c9df633be98da250a", "file": "bios/cdi220b.rom", "emulator": "libretro", "core": "zcdi" },
         { "md5": "53ba3bf7443187a657baa272d01d3771", "file": "bios/vmpega.rom", "emulator": "libretro", "core": "zcdi" },
-        { "md5": "53ba3bf7443187a657baa272d01d3771", "file": "bios/vmpega.rom", "emulator": "opencdi" }
+        { "md5": "53ba3bf7443187a657baa272d01d3771", "file": "bios/vmpega.rom", "emulator": "opencdi" },
+        # cdi220.rom is a truncated dump opencdi only falls back on, so any other system ROM will do
+        { "md5": "ac80a92c988ce07fbd6a8f21ded34cf1", "file": "bios/cdi220.rom", "anyOf": [
+            "bios/cdi220b.rom", "bios/cdi200.rom", "bios/cdimono1.zip", "bios/cdibios.zip", "bios/cdi.rom"
+        ], "emulator": "libretro", "core": "opencdi" },
+        # optional: the CD-i 490 (core option "CD-i 490 BIOS") and its Digital Video cartridge
+        { "md5": [ "f0f4e0bf948930b50be8f97730463e34", "0e341073c04879b8dfb690c1b9568275" ], "file": "bios/cdi490a.rom", "emulator": "libretro", "core": "opencdi" },
+        { "md5": "05130da2e9fbb72d6e761534973d09fc", "file": "bios/impega.rom", "emulator": "libretro", "core": "opencdi" }
     ] },
 
     "cgenie": { "name": "Colour Genie", "biosFiles": [
@@ -506,13 +511,13 @@ systems = {
         { "md5": "21070aa0496142b886c562bf76d7c113", "zippedFile": "extbas11.rom", "file": "bios/coco2.zip" },
         { "md5": "", "file": "bios/coco2b.zip" },
         { "md5": "c2fc43556eb6b7b25bdf5955bd9df825", "zippedFile": "bas13.rom", "file": "bios/coco2b.zip" },
-        { "md5": "21070aa0496142b886c562bf76d7c113", "zippedFile": "extbas11.rom", "file": "bios/coco2.zip" },
+        { "md5": "21070aa0496142b886c562bf76d7c113", "zippedFile": "extbas11.rom", "file": "bios/coco2b.zip" },
         { "md5": "", "file": "bios/coco3.zip" },
         { "md5": "7233c6c429f3ce1c7392f28a933e0b6f", "zippedFile": "coco3.rom", "file": "bios/coco3.zip" },
         { "md5": "", "file": "bios/coco3p.zip" },
         { "md5": "4ae57e5a8e7494e5485446fefedb580b", "zippedFile": "coco3p.rom", "file": "bios/coco3p.zip" },
-        { "md5": "", "file": "bios/coco_fdc_v11.zip" },
-        { "md5": "8cab28f4b7311b8df63c07bb3b59bfd5", "zippedFile": "disk11.rom", "file": "bios/coco_fdc_v11.zip" },
+        { "md5": "", "file": "bios/coco_fdc.zip" },
+        { "md5": "8cab28f4b7311b8df63c07bb3b59bfd5", "zippedFile": "disk11.rom", "file": "bios/coco_fdc.zip" },
         # XRoar uses extracted ROMs (https://colorcomputerarchive.com/repo/ROMs/XRoar)
         { "md5": "a74f3d95b395dad7cdca19d560eeea74", "file": "bios/xroar/bas10.rom" },
         { "md5": "c933316c7d939532a13648850c1c2aa6", "file": "bios/xroar/bas12.rom" },
@@ -525,15 +530,19 @@ systems = {
 
     "colecovision": { "name": "ColecoVision", "biosFiles": [
         { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/Machines/COL - ColecoVision/coleco.rom" },
+        # gearcoleco only looks in bios and bios/gearcoleco, and takes any of these names
+        { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/colecovision.rom", "anyOf": [
+            "bios/coleco.rom", "bios/os7.u2",
+            "bios/gearcoleco/colecovision.rom", "bios/gearcoleco/coleco.rom", "bios/gearcoleco/os7.u2"
+        ], "emulator": "libretro", "core": "gearcoleco" },
         { "md5": "", "file": "bios/eos.rom", "emulator": "libretro", "core": "gearcoleco" },
-        { "md5": "4fe4f6800076ea3d897d4285653447bd", "file": "bios/writer.rom", "emulator": "libretro", "core": "gearcoleco" },
-        { "md5": "3b1ef759d8e3fb4071582efd33dd05f9", "file": "bios/bioscv.rom", "emulator": "libretro", "core": "jollycv" }
+        { "md5": "4fe4f6800076ea3d897d4285653447bd", "file": "bios/writer.rom", "emulator": "libretro", "core": "gearcoleco" }
     ] },
 
     "crvision": { "name": "VTech CreatiVision", "biosFiles": [
         { "md5": "", "file": "bios/crvision.zip" },
         { "md5": "3b1ef759d8e3fb4071582efd33dd05f9", "zippedFile": "crvision.u20", "file": "bios/crvision.zip" },
-        { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/Machines/COL - ColecoVision/coleco.rom", "emulator": "libretro", "core": "jollycv" }
+        { "md5": "3b1ef759d8e3fb4071582efd33dd05f9", "file": "bios/bioscv.rom", "emulator": "libretro", "core": "jollycv" }
     ] },
 
     "dragon64": { "name": "Dragon 64", "biosFiles": [
@@ -541,7 +550,8 @@ systems = {
         { "md5": "5f0bee59710e55f5880e74890912ed78", "zippedFile": "d64_1.rom", "file": "bios/dragon64.zip" },
         { "md5": "fd91edce7be5e7c2d88e46b76956a8aa", "zippedFile": "d64_2.rom", "file": "bios/dragon64.zip" },
         { "md5": "", "file": "bios/dragon32.zip" },
-        { "md5": "", "zippedFile": "d32.rom", "file": "bios/dragon32.zip" },
+        { "md5": "", "zippedFile": "dragon_data_ltd_1-0.ic18", "file": "bios/dragon32.zip" },
+        { "md5": "", "zippedFile": "dragon_data_ltd_1-1.ic17", "file": "bios/dragon32.zip" },
         # XRoar uses extracted ROMs (https://colorcomputerarchive.com/repo/ROMs/XRoar)
         { "md5": "3420b96031078a4ef408cad7bf21a33f", "file": "bios/xroar/d32.rom" },
         { "md5": "5f0bee59710e55f5880e74890912ed78", "file": "bios/xroar/d64_1.rom" },
@@ -652,14 +662,10 @@ systems = {
         { "md5": "1a15f6c1b58ec7e5f850118610a787a7", "zippedFile": "mytownsux.rom", "file": "bios/fmtownsux.zip" }
     ] },
 
-    "freej2me": { "name": "Java ME", "biosFiles": [
-        { "md5": "cc32a17ba36c81172d6f54ab52fa6e6d", "file": "bios/freej2me_plus-lr.jar" }
-    ] },
-
     # Gaelco 3D games on Odin
     "gaelco": { "name": "Gaelco", "biosFiles": [
-        { "md5": "", "file": "bios/tms32031.zip" },
-        { "md5": "2060f3f2b5c11679d5cf7ea00894d1f2", "zippedFile": "c31boot.bin", "file": "bios/tms32031.zip" },
+        { "md5": "", "file": "bios/tms320c31.zip" },
+        { "md5": "2060f3f2b5c11679d5cf7ea00894d1f2", "zippedFile": "c31boot.bin", "file": "bios/tms320c31.zip" },
         { "md5": "040f9b37a1f802d450379aaec106ec69", "file": "bios/hikaru.zip", "emulator": "libretro", "core": "odin" },
         { "md5": "e95415b161121bef35ade12367138c63", "file": "bios/mie.zip", "emulator": "libretro", "core": "odin" }
     ] },
@@ -808,10 +814,6 @@ systems = {
         { "md5": "f78092f15f6ffe15975901ee4e92c680", "file": "bios/gp32166m.bin" }
     ] },
 
-    "gsplus": { "name": "Apple 2 GS", "biosFiles": [
-        { "md5": "20a0334c447cb069a040ae5be1d938df", "file": "bios/ROM1" }
-    ] },
-
     "hikaru": { "name": "Hikaru", "biosFiles": [
         { "md5": "040f9b37a1f802d450379aaec106ec69", "file": "bios/hikaru.zip" },
         { "md5": "e95415b161121bef35ade12367138c63", "file": "bios/mie.zip" }
@@ -827,6 +829,10 @@ systems = {
     "intellivision": { "name": "Mattel Intellivision", "biosFiles": [
         { "md5": "62e761035cb657903761800f4437b8af", "file": "bios/exec.bin" },
         { "md5": "0cd5946c6473e42e8e4c2137785e427f", "file": "bios/grom.bin" }
+    ] },
+
+    "j2me": { "name": "Java ME", "biosFiles": [
+        { "md5": "cc32a17ba36c81172d6f54ab52fa6e6d", "file": "bios/freej2me_plus-lr.jar" }
     ] },
 
     "jaguar": { "name": "Jaguar", "biosFiles": [
@@ -962,7 +968,7 @@ systems = {
 
     "megacd": { "name": "Sega CD", "biosFiles": [
         { "md5": "e66fa1dc5820d254611fdcdba0662372", "file": "bios/bios_CD_E.bin" },
-        { "md5": "854b9150240a198070150e4566ae1290", "file": "bios/bios_CD_U.bin" },
+        { "md5": [ "854b9150240a198070150e4566ae1290", "2efd74e3232ff260e371b99f84024f7f" ], "file": "bios/bios_CD_U.bin" },
         { "md5": "278a9397d192149e84e820ac621a8edd", "file": "bios/bios_CD_J.bin" },
         { "md5": "d3293ebaaa7f4eb2a6766b68a0fb4609", "file": "bios/bios_MD.bin", "emulator": "libretro" },
         { "md5": "840481177270d5642a14ca71ee72844c", "file": "bios/bios_E.sms", "emulator": "libretro" },
@@ -999,7 +1005,7 @@ systems = {
     # https://docs.libretro.com/library/genesis_plus_gx/#bios
     "megadrive-msu": { "name": "MSU-MD", "biosFiles": [
         { "md5": "e66fa1dc5820d254611fdcdba0662372", "file": "bios/bios_CD_E.bin" },
-        { "md5": "854b9150240a198070150e4566ae1290", "file": "bios/bios_CD_U.bin" },
+        { "md5": [ "854b9150240a198070150e4566ae1290", "2efd74e3232ff260e371b99f84024f7f" ], "file": "bios/bios_CD_U.bin" },
         { "md5": "278a9397d192149e84e820ac621a8edd", "file": "bios/bios_CD_J.bin" },
         { "md5": "d3293ebaaa7f4eb2a6766b68a0fb4609", "file": "bios/bios_MD.bin", "emulator": "libretro" },
         { "md5": "840481177270d5642a14ca71ee72844c", "file": "bios/bios_E.sms", "emulator": "libretro" },
@@ -1146,7 +1152,8 @@ systems = {
     ] },
 
     "n64dd": { "name": "Nintendo 64DD", "biosFiles": [
-        { "md5": "8d3d9f294b6e174bc7b1d2fd1c727530", "file": "bios/64DD_IPL.bin" }
+        { "md5": "8d3d9f294b6e174bc7b1d2fd1c727530", "file": "bios/Mupen64plus/IPL.n64", "emulator": "libretro", "core": "mupen64plus-next" },
+        { "md5": "8d3d9f294b6e174bc7b1d2fd1c727530", "file": "bios/64DD_IPL.bin", "emulator": "libretro", "core": "parallel_n64" }
     ] },
 
     "namco11": { "name": "Namco System 11", "biosFiles": [
@@ -1168,7 +1175,7 @@ systems = {
 
     # https://github.com/libretro/libretro-super/blob/master/dist/info/flycast_libretro.info
     "naomi": { "name": "Naomi", "biosFiles": [
-        { "md5": "eb4099aeb42ef089cfe94f8fe95e51f6", "file": "bios/dc/naomi.zip" },
+        { "md5": [ "eb4099aeb42ef089cfe94f8fe95e51f6", "526eda1e2a7920c92c88178789d71d84" ], "file": "bios/dc/naomi.zip" },
         { "md5": "", "file": "bios/dc/hod2bios.zip" },
         { "md5": "", "file": "bios/dc/f355bios.zip" },
         { "md5": "", "file": "bios/dc/f355dlx.zip" },
@@ -1241,7 +1248,7 @@ systems = {
         { "md5": "87b665fce118f76251271c3732532777", "file": "bios/dsi_bios9.bin" },
         { "md5": "", "file": "bios/dsi_firmware.bin" }, # ideally - 74f23348012d7b3e1cc216c47192ffeb
         { "md5": "", "file": "bios/dsi_nand.bin" }, # ideally - d71edf897ddd06bf335feeb68edeb272
-        { "md5": "", "file": "bios/dsi_sd_card.bin", "emulator": "libretro", "core": "melonds" },
+        { "md5": "", "file": "bios/dsi_sd_card.bin", "emulator": "libretro", "core": "melondsds" },
         { "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6", "file": "bios/gba_bios.bin", "emulator": "libretro" },
         { "md5": "", "file": "bios/nds_sd_card.bin", "emulator": "libretro", "core": "noods" },
         { "md5": "dbfce9db9deaa2567f6a84fde55f9680", "file": "bios/cgb_boot.bin", "emulator": "libretro", "core": "skyemu" },
@@ -1364,10 +1371,10 @@ systems = {
 
     # https://github.com/RetroPie/RetroPie-Setup/wiki/PC-9800#bios
     "pc98": { "name": "NEC PC-9800", "biosFiles": [
-        { "md5": "e246140dec5124c5e404869a84caefce", "file": "bios/np2kai/BIOS.ROM" },
-        { "md5": "2af6179d7de4893ea0b705c00e9a98d6", "file": "bios/np2kai/FONT.ROM" },
-        { "md5": "caf90f22197aed6f14c471c21e64658d", "file": "bios/np2kai/SOUND.ROM" },
-        { "md5": "e9fc3890963b12cf15d0a2eea5815b72", "file": "bios/np2kai/ITF.ROM" },
+        # np2kai only opens bios.rom and sound.rom in lower case, and has its own itf.rom built in
+        { "md5": [ "e246140dec5124c5e404869a84caefce", "cd237e16e7e77c06bb58540e9e9fca68" ], "file": "bios/np2kai/bios.rom" },
+        { "md5": [ "2af6179d7de4893ea0b705c00e9a98d6", "38d32748ae49d1815b0614970849fd40" ], "file": "bios/np2kai/FONT.ROM" },
+        { "md5": [ "caf90f22197aed6f14c471c21e64658d", "524473c1a5a03b17e21d86a0408ff827" ], "file": "bios/np2kai/sound.rom" },
         { "md5": "7da1e5b7c482d4108d22a5b09631d967", "file": "bios/np2kai/font.bmp" },
         { "md5": "d94546e70f17fd899be8df3544ab6cbb", "file": "bios/np2kai/2608_BD.WAV" },
         { "md5": "d71004351c8bbfdad53b18222c061d49", "file": "bios/np2kai/2608_SD.WAV" },
@@ -1436,6 +1443,11 @@ systems = {
         { "md5": "21038400dc633070a78ad53090c53017", "file": "bios/ps2/ps2-0230a-20080220.bin" }
     ] },
 
+    # https://www.playstation.com/en-us/support/hardware/ps3/system-software/
+    "ps3": { "name": "PlayStation 3", "biosFiles": [
+        { "md5": "", "file": "bios/PS3UPDAT.PUP", "emulator": "rpcs3" }
+    ] },
+
     # https://www.playstation.com/en-us/support/hardware/psvita/system-software/
     # http://dus01.psp2.update.playstation.net/update/psp2/image/2022_0209/sd_59dcf059d3328fb67be7e51f8aa33418/PSP2UPDAT.PUP?dest=us
     "psvita": { "name": "PS Vita", "biosFiles": [
@@ -1470,7 +1482,7 @@ systems = {
 
     # https://docs.libretro.com/library/snes9x/#bios
     "satellaview": { "name": "Satellaview", "biosFiles": [
-        { "md5": "96cf17bf589fcbfa6f8de2dc84f19fa2", "file": "bios/BS-X.bin" },
+        { "md5": [ "96cf17bf589fcbfa6f8de2dc84f19fa2", "fed4d8242cfbed61343d53d48432aced" ], "file": "bios/BS-X.bin" },
         { "md5": "3d81b45fa0c2aa8b852dfb1ece7c0971", "file": "bios/dsp1.data.rom", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "ae209fbe789fbf11a48aea5ab1197321", "file": "bios/dsp1.program.rom", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "1e3f568634a7d8284020dddc0ae905bc", "file": "bios/dsp1b.data.rom", "emulator": "libretro", "core": "mesen-s" },
@@ -1503,6 +1515,13 @@ systems = {
         { "md5": "1cd19988d1d72a3e7caa0b73234c96b4", "file": "bios/mpr-19367-mx.ic1" },
         { "md5": "af5828fdff51384f99b3c4926be27762", "file": "bios/saturn_bios.bin" },
         { "md5": "af5828fdff51384f99b3c4926be27762", "file": "bios/kronos/saturn_bios.bin", "emulator": "libretro", "core": "kronos" },
+        # optional: Video CD card, any version
+        { "md5": [
+            "b3841bb91201eee6c0db229b2c66d54c", "3fee63d472f171e42220549768b6040a",
+            "80179c493258d4ebbfc1091910bbbcd9", "b74508128abcc2aea6e449e90044740f",
+            "b60e88665fe63a49ce2629e8a3a01e4c", "821af2bdf04d9016a4149245f3bed058",
+            "ee821d3f07b4af6168876bc64673e6cb", "ef9de84552b8ade7fc727c200ace8d46"
+        ], "file": "bios/mpeg_card.bin", "emulator": "libretro", "core": "beetle-saturn" },
         { "md5": "2acf0ded355fc197bd52b6f6d2c638ec", "file": "bios/kronos/stvbios.zip", "emulator": "libretro", "core": "kronos" }
     ] },
 
@@ -1698,6 +1717,10 @@ systems = {
         { "md5": "da6cebe6b22a91a34a67074adbbec3a3", "file": "bios/umc6650.zip" }
     ] },
 
+    "switch": { "name": "Nintendo Switch", "biosFiles": [
+        { "md5": "", "file": "bios/switch/prod.keys", "emulator": "ryujinx" }
+    ] },
+
     # https://github.com/WizzardSK/eka2l1-libretro
     "symbian": { "name": "Symbian", "emulator": "libretro", "core": "eka2l1", "biosFiles": [
         # any firmware will do, or a phone the core has already installed
@@ -1735,7 +1758,7 @@ systems = {
         { "md5": "eb4cbbfc73f607105732961440ca79e4", "zippedFile": "flash.u30", "file": "bios/coh3002t.zip" },
         { "md5": "eec734f08bf40b058a596fc359629680", "zippedFile": "m534002c-60.ic353", "file": "bios/coh3002t.zip" },
         { "md5": "880ebdf47722bfaebb2d78531ce0edb9", "zippedFile": "tt10.ic652", "file": "bios/coh3002t.zip" },
-        { "md5": "688d7a29f9e9686b4a5dc0e14d355f77", "zippedFile": "tt16", "file": "bios/coh3002t.zip" }
+        { "md5": "688d7a29f9e9686b4a5dc0e14d355f77", "zippedFile": "tt16.u17", "file": "bios/coh3002t.zip" }
     ] },
 
     "tecmotps": { "name": "Tecmo TPS", "biosFiles": [
@@ -1785,7 +1808,8 @@ systems = {
         { "md5": "", "zippedFile": "level1.rom", "file": "bios/trs80.zip" },
         { "md5": "", "file": "bios/trs80m3.zip" },
         { "md5": "", "file": "bios/trs80m4.zip" },
-        { "md5": "", "zippedFile": "8043216.u11", "file": "bios/trs80m4.zip" },
+        { "md5": "", "zippedFile": "trs80m4.rom", "file": "bios/trs80m4.zip" },
+        { "md5": "", "zippedFile": "8044316a.u36", "file": "bios/trs80m4.zip" },
         { "md5": "", "file": "bios/trs80m4p.zip" }
     ] },
 
@@ -1872,7 +1896,7 @@ systems = {
     # https://github.com/libretro/xmil-libretro/blob/master/README.MD
     "x1": { "name": "Sharp X1", "biosFiles": [
         { "md5": "eeeea1cd29c6e0e8b094790ae969bfa7", "file": "bios/xmil/IPLROM.X1" },
-        { "md5": "56c28adcf1f3a2f87cf3d57c378013f5", "file": "bios/xmil/iplrom.x1t" }
+        { "md5": "56c28adcf1f3a2f87cf3d57c378013f5", "file": "bios/xmil/IPLROM.X1T" }
     ] },
 
     # https://github.com/libretro/libretro-super/blob/master/dist/info/px68k_libretro.info

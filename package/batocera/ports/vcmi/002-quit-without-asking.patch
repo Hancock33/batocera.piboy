@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] InputHandler: quit without asking
+
+The exit hotkey sends Alt+F4, which opened a yes or no question instead
+of closing the game.
+---
+ clientsdl3/events/InputHandler.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/clientsdl3/events/InputHandler.cpp b/clientsdl3/events/InputHandler.cpp
+index bcc443f..6bbaeef 100644
+--- a/clientsdl3/events/InputHandler.cpp
++++ b/clientsdl3/events/InputHandler.cpp
+@@ -311,7 +311,7 @@ void InputHandler::preprocessEvent(const SDL_Event & ev)
+ #ifdef VCMI_ANDROID
+ 		ENGINE->user().onShutdownRequested(false);
+ #else
+-		ENGINE->user().onShutdownRequested(true);
++		ENGINE->user().onShutdownRequested(false);
+ #endif
+ 		return;
+ 	}
+@@ -327,7 +327,7 @@ void InputHandler::preprocessEvent(const SDL_Event & ev)
+ 		{
+ 			// FIXME: dead code? Looks like intercepted by OS/SDL and delivered as SDL_Quit instead?
+ 			std::scoped_lock interfaceLock(ENGINE->interfaceMutex);
+-			ENGINE->user().onShutdownRequested(true);
++			ENGINE->user().onShutdownRequested(false);
+ 			return;
+ 		}
+ 

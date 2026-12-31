@@ -12,10 +12,10 @@ config BR2_PACKAGE_XENIA_EDGE
 	select BR2_PACKAGE_LIBXKBCOMMON
 	select BR2_PACKAGE_LZ4
 	select BR2_PACKAGE_SDL2_GAMECONTROLLERDB
-	# Runtime only: the binary uses the system libSDL3.so.0 and
-	# dlopen()s libvulkan
 	select BR2_PACKAGE_SDL3
+	# Runtime only: the binary dlopen()s libvulkan
 	select BR2_PACKAGE_VULKAN_LOADER
+	select BR2_PACKAGE_WXWIDGETS
 	select BR2_PACKAGE_X360DB
 	select BR2_PACKAGE_XENIA_EDGE_PATCHES
 	select BR2_PACKAGE_XENIA_EDGE_XSTORAGE

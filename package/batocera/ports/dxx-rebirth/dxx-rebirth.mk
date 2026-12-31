@@ -3,8 +3,8 @@
 # dxx-rebirth
 #
 ################################################################################
-# Version: Commits on Dec 14, 2026
-DXX_REBIRTH_VERSION = 5bdea2b5a41e71a9e5315ed559f1b2021e1c0a98
+# Version: Commits on Dec 27, 2026
+DXX_REBIRTH_VERSION = 3701664cf381e2ddef28c79ee9aa304b3d08d293
 DXX_REBIRTH_SITE = $(call github,dxx-rebirth,dxx-rebirth,$(DXX_REBIRTH_VERSION))
 DXX_REBIRTH_LICENSE = GPL-3.0
 DXX_REBIRTH_LICENSE_FILES = COPYING.txt

@@ -19,6 +19,6 @@
  - `ports` Contains the makefiles and `git` information required for including [ports](https://wiki.batocera.org/systems#port) in Batocera. This is the preferred location to apply per-port [patches](https://wiki.batocera.org/coding_rules#patches).
  - `sources` Source-only packages that hand pre-patched upstream sources to other packages.
  - `streaming` Clients that stream games from a PC or the cloud, such as Moonlight and Xbox Cloud Gaming.
- - `utils` Various utilities used by Batocera, such as [Syncthing](https://wiki.batocera.org/syncthing), [batocera-steam](https://wiki.batocera.org/systems:steam), etc.
+ - `utils` Various utilities used by Batocera, such as [Syncthing](https://wiki.batocera.org/syncthing), [batocera-steam](https://wiki.batocera.org/systems:steam), etc. [`batocera-test`](utils/batocera-test/README.md) starts every emulator, core and port and reports which ones fail.
  - `utils-host` Utilities that are only built for the build host.
  - `wine` Wine, Proton, DXVK/VKD3D and other Windows compatibility layers.

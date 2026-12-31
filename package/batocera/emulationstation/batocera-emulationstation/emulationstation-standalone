@@ -414,11 +414,8 @@ while [ -e "${REBOOT_FLAG}" ]; do
                 setxkbmap "${map_name}"
             fi
         else
-            map_name=$(echo $settings_lang | cut -c 1-2)
-            if [ "$map_name" = "en" ]; then
-                map_name=$(echo $settings_lang | cut -c 4- | tr '[:upper:]' '[:lower:]')
-            fi
-            setxkbmap "${map_name}"
+            map_name="$(batocera-keyboard default-layout "${settings_lang}")"
+            setxkbmap "${map_name:-us}"
         fi
         ###################
 

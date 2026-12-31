@@ -645,12 +645,12 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
             # in case there is a border, force it
             if bezel_info.top is not None and bezel_info.top / bezel_height > max_cover:
                 _logger.debug(
-                    'bezel top covers too much the game image : %s / %s > %s', bezel_info.top, bezel_height, max_cover
+                    'bezel top covers too much of the game image: %s / %s > %s', bezel_info.top, bezel_height, max_cover
                 )
                 return None
             if bezel_info.bottom is not None and bezel_info.bottom / bezel_height > max_cover:
                 _logger.debug(
-                    'bezel bottom covers too much the game image : %s / %s > %s',
+                    'bezel bottom covers too much of the game image: %s / %s > %s',
                     bezel_info.bottom,
                     bezel_height,
                     max_cover,
@@ -672,7 +672,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 and abs((infos_left - ((bezel_width - img_width) / 2.0)) / img_width) > max_cover
             ):
                 _logger.debug(
-                    'bezel left covers too much the game image : %s / %s > %s',
+                    'bezel left covers too much of the game image: %s / %s > %s',
                     infos_left - ((bezel_width - img_width) / 2.0),
                     img_width,
                     max_cover,
@@ -688,7 +688,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 and abs((infos_right - ((bezel_width - img_width) / 2.0)) / img_width) > max_cover
             ):
                 _logger.debug(
-                    'bezel right covers too much the game image : %s / %s > %s',
+                    'bezel right covers too much of the game image: %s / %s > %s',
                     infos_right - ((bezel_width - img_width) / 2.0),
                     img_width,
                     max_cover,
@@ -701,7 +701,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 and abs((bezel_info.left - ((bezel_width - img_width) / 2.0)) / img_width) > max_cover
             ):
                 _logger.debug(
-                    'bezel left covers too much the game image : %s / %s > %s',
+                    'bezel left covers too much of the game image: %s / %s > %s',
                     bezel_info.left - ((bezel_width - img_width) / 2.0),
                     img_width,
                     max_cover,
@@ -713,7 +713,7 @@ class Emulator(AbstractAsyncContextManager['Emulator', bool | None], ABC):
                 and abs((bezel_info.right - ((bezel_width - img_width) / 2.0)) / img_width) > max_cover
             ):
                 _logger.debug(
-                    'bezel right covers too much the game image : %s / %s > %s',
+                    'bezel right covers too much of the game image: %s / %s > %s',
                     bezel_info.right - ((bezel_width - img_width) / 2.0),
                     img_width,
                     max_cover,

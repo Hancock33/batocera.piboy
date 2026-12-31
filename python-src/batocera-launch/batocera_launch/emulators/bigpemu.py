@@ -324,12 +324,15 @@ class BigPEmu(Emulator):
             bindings: _Bindings = []
             device_section['Bindings'] = bindings
 
+            # copies, as the values are changed below and the pad is still needed for its SDL mapping
+            inputs = {name: pad_input.replace() for name, pad_input in pad.inputs.items()}
+
             # Loop through the bindings sequence to maintain the specific order of bindings
             bindings_sequence = P1_BINDINGS_SEQUENCE if pad.player_number == 1 else P2_BINDINGS_SEQUENCE
 
             for binding_info in bindings_sequence.values():
                 if 'button' in binding_info:
-                    if input := pad.inputs.get(binding_info['button']):
+                    if input := inputs.get(binding_info['button']):
                         # workaround values for SDL2
                         if input.type == 'button':
                             input.value = '0'
@@ -370,7 +373,7 @@ class BigPEmu(Emulator):
                 elif 'buttons' in binding_info:
                     button1_name, button2_name = binding_info['buttons']
 
-                    if (button1 := pad.inputs.get(button1_name)) and (button2 := pad.inputs.get(button2_name)):
+                    if (button1 := inputs.get(button1_name)) and (button2 := inputs.get(button2_name)):
                         for button_input in [button1, button2]:
                             # workaround values for SDL2
                             if button_input.type == 'button':

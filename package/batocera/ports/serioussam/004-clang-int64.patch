@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Wed, 30 Dec 2026 12:00:00 +0000
+Subject: [PATCH] Types: fix the build with clang
+
+With -fms-extensions, __int64 is a keyword in clang, so it cannot be a
+typedef. Skip the typedef, as is already done for FreeBSD and macOS.
+---
+ SamTFE/Sources/Engine/Base/Types.h |    4 ++--
+ SamTSE/Sources/Engine/Base/Types.h |    4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/SamTFE/Sources/Engine/Base/Types.h b/SamTFE/Sources/Engine/Base/Types.h
+index 339b10d..108947a 100644
+--- a/SamTFE/Sources/Engine/Base/Types.h
++++ b/SamTFE/Sources/Engine/Base/Types.h
+@@ -302,9 +302,9 @@ MY_STATIC_ASSERT(size_tSize, sizeof(size_t) == sizeof(void*));
+     }
+ 
+     typedef uint64_t __uint64;
+-    #if (!defined __INTEL_COMPILER) && (!defined PLATFORM_FREEBSD) && (!defined PLATFORM_MACOSX)
++    #if (!defined __INTEL_COMPILER) && (!defined __clang__) && (!defined PLATFORM_FREEBSD) && (!defined PLATFORM_MACOSX)
+       typedef int64_t __int64;
+-    #elif (!defined PLATFORM_FREEBSD) && (!defined PLATFORM_MACOSX)
++    #elif (!defined __clang__) && (!defined PLATFORM_FREEBSD) && (!defined PLATFORM_MACOSX)
+       typedef long long int // #define __INT64_TYPE__ long long int
+     #endif
+ 
+diff --git a/SamTSE/Sources/Engine/Base/Types.h b/SamTSE/Sources/Engine/Base/Types.h
+index 339b10d..108947a 100644
+--- a/SamTSE/Sources/Engine/Base/Types.h
++++ b/SamTSE/Sources/Engine/Base/Types.h
+@@ -302,9 +302,9 @@ MY_STATIC_ASSERT(size_tSize, sizeof(size_t) == sizeof(void*));
+     }
+ 
+     typedef uint64_t __uint64;
+-    #if (!defined __INTEL_COMPILER) && (!defined PLATFORM_FREEBSD) && (!defined PLATFORM_MACOSX)
++    #if (!defined __INTEL_COMPILER) && (!defined __clang__) && (!defined PLATFORM_FREEBSD) && (!defined PLATFORM_MACOSX)
+       typedef int64_t __int64;
+-    #elif (!defined PLATFORM_FREEBSD) && (!defined PLATFORM_MACOSX)
++    #elif (!defined __clang__) && (!defined PLATFORM_FREEBSD) && (!defined PLATFORM_MACOSX)
+       typedef long long int // #define __INT64_TYPE__ long long int
+     #endif
+ 

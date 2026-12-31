@@ -20,6 +20,7 @@
 - Initial support for the Avaota A1
 - Initial support for the Radxa Cubie A5E
 - Initial support for the Orange Pi 6 and Orange Pi 6 Plus (Needs user testing). Boots through the factory UEFI firmware, which must be set to ACPI with Secure Boot disabled
+- Initial support for the XiFan R36Max2 / XF45V / DC45V (Needs user testing). Boots by renaming extlinux.conf.r36max2 to extlinux.conf
 ### Added
 - Amlogic A311D2 Vulkan support through PanVK
 - Vulkan 1.4 on Mali-G52 and G31 (Bifrost) devices through PanVK
@@ -45,6 +46,7 @@
 - GXVK option for Windows games (3dfx Glide rendered with Vulkan). Also offered in GTA2 with D7VK on
 - Half-Life 1: Counter-Strike 1.6 support
 - Handheld LED battery mode: the joystick LEDs show the battery level, with levels, colours and effects set in EmulationStation, and LED colour presets
+- Hotkey action to start and stop the screen recording with the same button
 - Ikemen GO options for VSync, stretch to screen, scaling filter and match aspect ratio
 - Install Batocera to the internal Android storage from the install menu
 - Loading screen for games that take a while to start, with an option to turn it off
@@ -55,6 +57,7 @@
 - Libretro core options: MelonDS-DS rumble, PS2 multitap, EyeToy, system memory and analog button combo, Hatari floppy sound, drive LEDs and virtual keyboard, Cap32 tape loading speed and 464 DDI / 664 models, PUAE A500 ECS and A600 models, Gearsystem Game Gear link cable, Opera CEL engine speed, PCSX ReARMed width or height only enhanced resolution
 - Libretro-ColorTVGame for the new Nintendo Color TV-Game system, games built in so no ROMs are needed
 - Libretro-ZEsarPCW for the Amstrad PCW, default as it needs no BIOS
+- Lightguns in libretro-Cap32: Amstrad CPC Magnum Phaser and Gun-Stick games, and the GX4000 Trojan Phazer games, are set up automatically
 - OpenCDI as the default Philips CD-i emulator, with Digital Video Cartridge (FMV) support and save states
 - OpenRaven for Halo: Fireteam Raven on x86_64, in the new Raw Thrills system, with light gun support
 - Peel-3DS 3DS core on RK3568, RK3576 and S922X devices with its Panfrost patches, and a Separate Windows layout that puts the bottom screen on the second display (default on the RG DS)
@@ -223,7 +226,7 @@
 - Ikemen GO to v1.0.0
 - IOQuake3 to Nov 4, 2026 build
 - Jazz2 to 3.9.0
-- Keisho (formerly SM2-Emu) to v0.9.65
+- Keisho (formerly SM2-Emu) to v0.9.66
 - Libretro-Arduous to Sep 20, 2026 build
 - Libretro-Atari800 to Nov 28, 2026 build
 - Libretro-Beetle-PCE to Nov 22, 2026 build
@@ -359,9 +362,10 @@
 - Qualcomm SM6115 device kernel updated to 7.4
 - Qualcomm SM8250 device kernel updated to 7.4
 - Qualcomm SM8550 device kernel updated to 7.4
-- Qualcomm SM8650 device kernel updated to 7.3.7
+- Qualcomm SM8650 device kernel updated to 7.4
 - Qualcomm SM8750 device kernel updated to 7.4
 - Rockchip RK3326 device kernel updated to 7.4
+- RK3326 memory now scales up to 666MHz under load instead of staying at 333MHz (all except the GKD Pixel2)
 - Rockchip RK3328 device kernel updated to 7.4
 - Rockchip RK3562 device kernel updated to 7.4
 - Rockchip RK3568 device kernel updated to 7.4

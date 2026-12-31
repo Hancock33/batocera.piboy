@@ -79,7 +79,7 @@ class Dolphin(Emulator):
     @cached_property
     def in_game_ratio(self) -> float:
         gfx = CaseSensitiveConfigParser(interpolation=None)
-        gfx.read(DOLPHIN_GFX_INI)
+        gfx.read_or_reset(DOLPHIN_GFX_INI)
         aspect_ratio = gfx.get('Settings', 'AspectRatio', fallback='0')
 
         try:
@@ -107,7 +107,7 @@ class Dolphin(Emulator):
         ## [ Qt.ini ] ##
         qt_ini = CaseSensitiveConfigParser(interpolation=None)
         if DOLPHIN_QT_INI.exists():
-            qt_ini.read(DOLPHIN_QT_INI)
+            qt_ini.read_or_reset(DOLPHIN_QT_INI)
 
         if not qt_ini.has_section('Emulation'):
             qt_ini.add_section('Emulation')
@@ -119,7 +119,7 @@ class Dolphin(Emulator):
         ## [ dolphin.ini ] ##
         settings = CaseSensitiveConfigParser(interpolation=None)
         if DOLPHIN_INI.exists():
-            settings.read(DOLPHIN_INI)
+            settings.read_or_reset(DOLPHIN_INI)
 
         for section in ('General', 'Core', 'DSP', 'Interface', 'Analytics', 'Display', 'GBA'):
             if not settings.has_section(section):
@@ -232,7 +232,7 @@ class Dolphin(Emulator):
 
         ## [ gfx.ini ] ##
         gfx = CaseSensitiveConfigParser(interpolation=None)
-        gfx.read(DOLPHIN_GFX_INI)
+        gfx.read_or_reset(DOLPHIN_GFX_INI)
 
         for section in ('Settings', 'Hacks', 'Enhancements', 'Hardware'):
             if not gfx.has_section(section):

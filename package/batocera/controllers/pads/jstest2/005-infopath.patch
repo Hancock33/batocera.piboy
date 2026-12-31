@@ -4,59 +4,135 @@ Date: Sat, 30 Jan 2021 12:58:37 +0000
 Subject: [PATCH] sdl2-jstest: add a command to list the device paths
 
 Print one line per controller with its path and index, for use in
-scripts.
+scripts. Only start the video subsystem for the window modes.
 ---
- src/sdl2-jstest.c |   26 +++++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ src/common/cli.c  |    6 +++++-
+ src/common/cli.h  |    4 +++-
+ src/sdl2-jstest.c |   33 ++++++++++++++++++++++++++++++++-
+ 3 files changed, 40 insertions(+), 3 deletions(-)
 
+diff --git a/src/common/cli.c b/src/common/cli.c
+index 635d572..2d01554 100644
+--- a/src/common/cli.c
++++ b/src/common/cli.c
+@@ -22,7 +22,7 @@ typedef struct OptSpec {
+ enum {
+     OPT_HELP, OPT_VERSION, OPT_SHOW_PATHS, OPT_LIST, OPT_TEST, OPT_GAMECONTROLLER,
+     OPT_EVENT, OPT_RUMBLE, OPT_GUI, OPT_DATA_DIR, OPT_FULLSCREEN, OPT_WINDOWED,
+-    OPT_GEOMETRY
++    OPT_GEOMETRY, OPT_INFOPATH
+ };
+ 
+ static const OptSpec kOptions[] = {
+@@ -30,6 +30,7 @@ static const OptSpec kOptions[] = {
+     { 'v', "version", ARG_NONE, OPT_VERSION, 0 },
+     { 0, "show-paths", ARG_NONE, OPT_SHOW_PATHS, 0 },
+     { 'l', "list", ARG_NONE, OPT_LIST, 0 },
++    { 0, "infopath", ARG_NONE, OPT_INFOPATH, JSTEST_CLI_INFOPATH },
+     { 't', "test", ARG_REQUIRED, OPT_TEST, 0 },
+     { 'g', "gamecontroller", ARG_REQUIRED, OPT_GAMECONTROLLER, JSTEST_CLI_GAMECONTROLLER },
+     { 'e', "event", ARG_REQUIRED, OPT_EVENT, 0 },
+@@ -96,6 +97,7 @@ static bool apply(JstestOptions* opts, const OptSpec* o, const char* name, const
+     case OPT_VERSION: return set_mode(opts, JSTEST_MODE_VERSION, name);
+     case OPT_SHOW_PATHS: return set_mode(opts, JSTEST_MODE_SHOW_PATHS, name);
+     case OPT_LIST: return set_mode(opts, JSTEST_MODE_LIST, name);
++    case OPT_INFOPATH: return set_mode(opts, JSTEST_MODE_INFOPATH, name);
+     case OPT_TEST: case OPT_GAMECONTROLLER: case OPT_EVENT: case OPT_RUMBLE: case OPT_GUI: {
+         static const JstestMode modes[] = {
+             [OPT_TEST] = JSTEST_MODE_TEST, [OPT_GAMECONTROLLER] = JSTEST_MODE_GAMECONTROLLER,
+@@ -223,6 +225,8 @@ void cli_print_usage(const char* prg, unsigned features, bool has_terminal_ui)
+            has_terminal_ui ? " in the terminal" : " in a window");
+     printf("\nModes:\n");
+     printf("  -l, --list               List the joysticks and their properties\n");
++    if (features & JSTEST_CLI_INFOPATH)
++        printf("      --infopath           Print the device path and index of each joystick\n");
+     if (has_terminal_ui) {
+         printf("  -t, --test JOYNUM        Show the joystick's state in the terminal\n");
+         if (features & JSTEST_CLI_GAMECONTROLLER)
+diff --git a/src/common/cli.h b/src/common/cli.h
+index 7ee5470..da68aba 100644
+--- a/src/common/cli.h
++++ b/src/common/cli.h
+@@ -16,6 +16,7 @@ typedef enum JstestMode {
+     JSTEST_MODE_VERSION,
+     JSTEST_MODE_SHOW_PATHS,
+     JSTEST_MODE_LIST,
++    JSTEST_MODE_INFOPATH,      /* device path and index of each joystick */
+     JSTEST_MODE_TEST,          /* terminal joystick view */
+     JSTEST_MODE_GAMECONTROLLER,/* terminal gamecontroller view */
+     JSTEST_MODE_EVENT,
+@@ -26,7 +27,8 @@ typedef enum JstestMode {
+ /* Modes a binary offers beyond the common ones (sdl1-jstest has neither). */
+ enum {
+     JSTEST_CLI_GAMECONTROLLER = 1 << 0,
+-    JSTEST_CLI_RUMBLE = 1 << 1
++    JSTEST_CLI_RUMBLE = 1 << 1,
++    JSTEST_CLI_INFOPATH = 1 << 2
+ };
+ 
+ typedef struct JstestOptions {
 diff --git a/src/sdl2-jstest.c b/src/sdl2-jstest.c
-index 8153263..6b61a77 100644
+index 48b3d88..f3d4bad 100644
 --- a/src/sdl2-jstest.c
 +++ b/src/sdl2-jstest.c
-@@ -279,6 +279,26 @@ static void list_joysticks(void)
+@@ -183,6 +183,24 @@ static void list_joysticks(void)
      }
  }
  
-+void infopath()
++static void infopath(void)
 +{
-+  int num_joysticks = SDL_NumJoysticks();
-+
-+  for(int joy_idx = 0; joy_idx < num_joysticks; ++joy_idx) {
-+    SDL_Joystick* joy = SDL_JoystickOpen(joy_idx);
-+    if (!joy) {
-+        fprintf(stderr, "Unable to open joystick %d\n", joy_idx);
-+    } else {
-+      SDL_GameController* gamepad = SDL_GameControllerOpen(joy_idx);
-+      printf("%s %i\n", SDL_JoystickDevicePathById(joy_idx), joy_idx);
-+      if (gamepad)
++    int num_joysticks = SDL_NumJoysticks();
++    for (int joy_idx = 0; joy_idx < num_joysticks; ++joy_idx)
++    {
++        SDL_Joystick* joy = SDL_JoystickOpen(joy_idx);
++        if (!joy)
 +        {
-+          SDL_GameControllerClose(gamepad);
++            fprintf(stderr, "Unable to open joystick %d\n", joy_idx);
 +        }
-+      SDL_JoystickClose(joy);
++        else
++        {
++            printf("%s %d\n", SDL_JoystickDevicePathById(joy_idx), joy_idx);
++            SDL_JoystickClose(joy);
++        }
 +    }
-+  }
 +}
 +
+ #if defined(SDL_JSTEST_NCURSES)
  static void test_joystick(int joy_idx)
  {
-     SDL_Joystick* joy = SDL_JoystickOpen(joy_idx);
-@@ -1062,7 +1082,7 @@ int main(int argc, char** argv)
-     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
+@@ -1406,6 +1424,8 @@ static bool init_sdl(JstestMode mode)
+         fprintf(stderr, "error: unable to init SDL: %s\n", SDL_GetError());
+         return false;
+     }
++    /* Leave the display alone unless a window is wanted. */
++    if (mode != JSTEST_MODE_GUI) return true;
+     if (SDL_InitSubSystem(SDL_INIT_VIDEO) < 0) {
+         if (mode == JSTEST_MODE_GUI) {
+             fprintf(stderr, "error: unable to init SDL video: %s\n", SDL_GetError());
+@@ -1425,7 +1445,7 @@ int main(int argc, char** argv)
+ {
+     platform_attach_console();
+     platform_log_to_logcat("sdl2-jstest");
+-    unsigned features = JSTEST_CLI_GAMECONTROLLER | JSTEST_CLI_RUMBLE;
++    unsigned features = JSTEST_CLI_GAMECONTROLLER | JSTEST_CLI_RUMBLE | JSTEST_CLI_INFOPATH;
+     JstestOptions opts;
+     if (!cli_parse(argc, argv, features, &opts)) {
+         fprintf(stderr, "Try '%s --help' for more information.\n", argv[0]);
+@@ -1455,6 +1475,17 @@ int main(int argc, char** argv)
+         return EXIT_SUCCESS;
+     }
  
-     // FIXME: We don't need video, but without it SDL will fail to work in SDL_WaitEvent()
--    if (SDL_Init(SDL_INIT_TIMER | SDL_INIT_VIDEO | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER | SDL_INIT_HAPTIC) < 0)
-+    if(SDL_Init(SDL_INIT_JOYSTICK) < 0)
-     {
-         fprintf(stderr, "Unable to init SDL: %s\n", SDL_GetError());
-         exit(1);
-@@ -1104,6 +1124,10 @@ int main(int argc, char** argv)
-         {
-             list_joysticks();
-         }
-+        else if (argc == 2 && (strcmp(argv[1], "--infopath") == 0))
-+        {
-+            infopath();
++    /* For scripts: joysticks only, no startup report. */
++    if (opts.mode == JSTEST_MODE_INFOPATH) {
++        if (SDL_Init(SDL_INIT_JOYSTICK) < 0) {
++            fprintf(stderr, "error: unable to init SDL: %s\n", SDL_GetError());
++            return EXIT_FAILURE;
 +        }
-         else if (argc == 3 && (strcmp(argv[1], "--gamecontroller") == 0 ||
-             strcmp(argv[1], "-g") == 0))
-         {
++        infopath();
++        SDL_Quit();
++        return EXIT_SUCCESS;
++    }
++
+     /* Android starts main() again in the same process. */
+     g_app_quit = 0;
+ 

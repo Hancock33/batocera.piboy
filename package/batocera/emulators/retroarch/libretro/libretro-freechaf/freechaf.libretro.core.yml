@@ -1,6 +1,7 @@
 features:
   - cheevos
 shared_features:
+  - autosave
   - rewind
 custom_features:
   # Advanced Options

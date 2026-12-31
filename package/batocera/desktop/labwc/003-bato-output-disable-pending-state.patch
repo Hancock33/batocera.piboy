@@ -11,10 +11,10 @@ disable commit carries it and wlroots rejects the commit.
  1 file changed, 5 insertions(+)
 
 diff --git a/src/output.c b/src/output.c
-index 1308f56..6b98206 100644
+index dc5949c..3d71f10 100644
 --- a/src/output.c
 +++ b/src/output.c
-@@ -836,6 +836,11 @@ output_config_apply(struct wlr_output_configuration_v1 *config)
+@@ -845,6 +845,11 @@ output_config_apply(struct wlr_output_configuration_v1 *config)
  		struct wlr_output_state *os = &output->pending;
  		bool output_enabled = head->state.enabled;
  

@@ -5,11 +5,11 @@ Subject: [PATCH] oga_gfx: include the RGA header
 
 Fix the build with the Rockchip library.
 ---
- gfx/drivers/oga_gfx.c |    1 +
+ gfx/drivers/oga_gfx.c | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/gfx/drivers/oga_gfx.c b/gfx/drivers/oga_gfx.c
-index d38f88e526..5add845cec 100644
+index b2d38f9..7f409d5 100644
 --- a/gfx/drivers/oga_gfx.c
 +++ b/gfx/drivers/oga_gfx.c
 @@ -25,6 +25,7 @@

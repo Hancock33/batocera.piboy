@@ -15,8 +15,5 @@ STALKER_EMULATOR_INFO = stalker.emulator.yml
 
 STALKER_SUPPORTS_IN_SOURCE_BUILD = NO
 
-STALKER_CONF_OPTS += -DCMAKE_CXX_COMPILER=$(TARGET_CXX)
-STALKER_CONF_OPTS += -DCMAKE_C_COMPILER=$(TARGET_CC)
-
 $(eval $(cmake-package))
 $(eval $(emulator-info-package))

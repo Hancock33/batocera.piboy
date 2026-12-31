@@ -3,8 +3,8 @@
 # openxr-sdk
 #
 ################################################################################
-# Version: Commits on Oct 16, 2026
-OPENXR_SDK_VERSION = release-1.1.65
+# Version: Commits on Dec 27, 2026
+OPENXR_SDK_VERSION = release-1.1.67
 OPENXR_SDK_SITE = $(call github,KhronosGroup,OpenXR-SDK-Source,$(OPENXR_SDK_VERSION))
 OPENXR_SDK_LICENSE = Apache-2.0
 OPENXR_SDK_LICENSE_FILES = LICENSE

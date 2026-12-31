@@ -1,3 +1,8 @@
+features:
+  - cheevos
+shared_features:
+  - autosave
+  - rewind
 custom_features:
   # System
   geargrafx_console_type:

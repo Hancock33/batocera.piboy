@@ -5,37 +5,20 @@ Subject: [PATCH] wayland: do not use the Wayland input driver
 
 Leave the input to the configured driver, such as udev.
 ---
- gfx/drivers_context/wayland_ctx.c    |    4 ++++
- gfx/drivers_context/wayland_vk_ctx.c |    4 ++++
- 2 files changed, 8 insertions(+)
+ input/input_driver_choice.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/gfx/drivers_context/wayland_ctx.c b/gfx/drivers_context/wayland_ctx.c
-index f587894..d76ffd8 100644
---- a/gfx/drivers_context/wayland_ctx.c
-+++ b/gfx/drivers_context/wayland_ctx.c
-@@ -705,6 +705,10 @@ error:
- static void gfx_ctx_wl_input_driver(void *data,
-       const char *joypad_name)
- {
-+   *input      = NULL;
-+   *input_data = NULL;
+diff --git a/input/input_driver_choice.c b/input/input_driver_choice.c
+index 14aeb36..161eb87 100644
+--- a/input/input_driver_choice.c
++++ b/input/input_driver_choice.c
+@@ -150,6 +150,9 @@ void input_driver_init_wayland(const char *joypad_name, void *window_data,
+    *input      = NULL;
+    *input_data = NULL;
+ 
++   /* Batocera: leave the input to the configured driver, such as udev */
 +   return;
 +
-    gfx_ctx_wayland_data_t *wl = (gfx_ctx_wayland_data_t*)data;
-    /* On Wayland the seat's state lives with the surface, here. The
-     * frontend starts the input driver; it is handed that state. */
-diff --git a/gfx/drivers_context/wayland_vk_ctx.c b/gfx/drivers_context/wayland_vk_ctx.c
-index 5fe6c05..a7edd15 100644
---- a/gfx/drivers_context/wayland_vk_ctx.c
-+++ b/gfx/drivers_context/wayland_vk_ctx.c
-@@ -233,6 +233,10 @@ error:
- static void gfx_ctx_wl_input_driver(void *data,
-       const char *joypad_name)
- {
-+   *input      = NULL;
-+   *input_data = NULL;
-+   return;
-+
-    gfx_ctx_wayland_data_t *wl = (gfx_ctx_wayland_data_t*)data;
-    /* On Wayland the seat's state lives with the surface, here. The
-     * frontend starts the input driver; it is handed that state. */
+    if (!window_data || !input_wl_init(window_data, joypad_name))
+       return;
+ 

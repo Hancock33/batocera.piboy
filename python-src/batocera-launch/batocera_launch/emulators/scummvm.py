@@ -66,7 +66,7 @@ class ScummVM(Emulator):
         config_file = self.config_dir / 'scummvm.ini'
         config = CaseSensitiveConfigParser(interpolation=None)
         if config_file.exists():
-            config.read(config_file)
+            config.read_or_reset(config_file)
 
         if not config.has_section('scummvm'):
             config.add_section('scummvm')

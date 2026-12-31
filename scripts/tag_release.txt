@@ -2,7 +2,6 @@
 aic8800.mk
 alllinuxfirmwares.mk
 alsa-topology.mk
-alsa-ucm-conf.mk
 appstream.mk
 ares.mk
 asio.mk
@@ -23,9 +22,11 @@ firmware-radxa.mk
 flatpak.mk
 fsuae.mk
 glslang.mk
+goldenaxe.mk
 gopher64.mk
 gtk-layer-shell.mk
 hcl.mk
+hexagonrpc.mk
 ikemen.mk
 kddockwidgets.mk
 keisho.mk
@@ -86,7 +87,6 @@ sonic3-air.mk
 spirv-cross.mk
 spirv-llvm-translator.mk
 spirv-reflect.mk
-swh-plugins.mk
 tarvos.mk
 tekwar.mk
 theforceengine.mk

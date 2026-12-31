@@ -232,6 +232,29 @@ custom_features:
       Dual Joy-Cons: 1
       Left Joy-Con: 2
       Right Joy-Con: 3
+  eden_cpuaccuracy:
+    group: ADVANCED OPTIONS
+    prompt: CPU ACCURACY
+    description: Unsafe is faster but can cause glitches or crashes. Paranoid is very slow and only for debugging.
+    choices:
+      Auto (Default): 0
+      Accurate: 1
+      Unsafe: 2
+      Paranoid: 3
+  eden_async_gpu:
+    group: ADVANCED OPTIONS
+    prompt: ASYNCHRONOUS GPU EMULATION
+    description: Run GPU emulation on its own thread. Faster, turn it off if a game glitches.
+    choices:
+      'Off': 0
+      On (Default): 1
+  eden_single_window:
+    group: ADVANCED OPTIONS
+    prompt: SINGLE WINDOW MODE
+    description: Show the game in the main emulator window instead of a separate one.
+    choices:
+      'Off': 0
+      On (Default): 1
 file_extensions:
   - nsp
   - xci

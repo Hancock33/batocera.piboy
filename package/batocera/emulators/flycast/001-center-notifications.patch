@@ -10,10 +10,10 @@ bottom of the screen instead of in the bottom-left corner.
  1 file changed, 18 insertions(+), 6 deletions(-)
 
 diff --git a/core/ui/gui_achievements.cpp b/core/ui/gui_achievements.cpp
-index cf55fa7..830cf35 100644
+index 34fce19..4e6e183 100644
 --- a/core/ui/gui_achievements.cpp
 +++ b/core/ui/gui_achievements.cpp
-@@ -180,7 +180,7 @@ bool Notification::draw()
+@@ -197,7 +197,7 @@ bool Notification::draw()
  		const float hspacing = ImGui::GetStyle().ItemSpacing.x;
  		ImVec2 totalSize = padding * 2 + size;
  		totalSize.x += (size.x + hspacing) * (challenges.size() - 1);
@@ -22,7 +22,7 @@ index cf55fa7..830cf35 100644
  		dl->AddRectFilled(pos, pos + totalSize, bg_col, 0.f);
  		dl->AddRect(pos, pos + totalSize, borderCol, 0.f);
  
-@@ -195,19 +195,31 @@ bool Notification::draw()
+@@ -212,19 +212,31 @@ bool Notification::draw()
  		ImFont *font = ImGui::GetFont();
  		const float fontSize = ImGui::GetStyle().FontSizeBase;
  		const ImVec2 padding = ImGui::GetStyle().FramePadding;
@@ -58,7 +58,7 @@ index cf55fa7..830cf35 100644
  		}
  	}
  	else
-@@ -248,7 +260,7 @@ bool Notification::draw()
+@@ -265,7 +277,7 @@ bool Notification::draw()
  		// border
  		totalSize += ImVec2(2.f, 2.f);
  		// draw background, border

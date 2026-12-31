@@ -65,7 +65,7 @@ class Ikemen(Emulator):
 
     def read_config(self) -> CaseSensitiveConfigParser:
         config = CaseSensitiveConfigParser(interpolation=None, strict=False)
-        config.read(self.config_path)
+        config.read_or_reset(self.config_path)
         return config
 
     @cached_property
