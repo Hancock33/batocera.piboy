@@ -149,6 +149,9 @@ def reads_in(path: Path) -> tuple[tuple[str, int], ...]:
     for node in ast.walk(parse(path)):
         key: ast.expr | None = None
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.args:
+            # es_settings are EmulationStation's own, not options offered per emulator
+            if getattr(node.func.value, 'attr', getattr(node.func.value, 'id', None)) == 'es_settings':
+                continue
             if node.func.attr in TYPED_GETTERS or (node.func.attr == 'get' and is_config(node.func.value)):
                 key = node.args[0]
             elif node.func.attr == 'set_from_config' and len(node.args) > 1:
@@ -310,6 +313,9 @@ def main() -> int:
     if not args.no_undeclared:
         owners = [(name, None) for name in emulators if name != 'libretro'] + [('libretro', name) for name in cores]
         for emulator, core in sorted(owners, key=lambda owner: label(*owner)):
+            # other names for the MAME launcher, ES offers their options under mame
+            if (core or emulator) in MAME - {'mame'}:
+                continue
             # without a yml every read would be listed, "missing" reports those
             if not wanted(emulator, core) or (core is None and emulator not in declared_emulators):
                 continue
