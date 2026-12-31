@@ -525,15 +525,19 @@ systems = {
 
     "colecovision": { "name": "ColecoVision", "biosFiles": [
         { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/Machines/COL - ColecoVision/coleco.rom" },
+        # gearcoleco only looks in bios and bios/gearcoleco, and takes any of these names
+        { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/colecovision.rom", "anyOf": [
+            "bios/coleco.rom", "bios/os7.u2",
+            "bios/gearcoleco/colecovision.rom", "bios/gearcoleco/coleco.rom", "bios/gearcoleco/os7.u2"
+        ], "emulator": "libretro", "core": "gearcoleco" },
         { "md5": "", "file": "bios/eos.rom", "emulator": "libretro", "core": "gearcoleco" },
-        { "md5": "4fe4f6800076ea3d897d4285653447bd", "file": "bios/writer.rom", "emulator": "libretro", "core": "gearcoleco" },
-        { "md5": "3b1ef759d8e3fb4071582efd33dd05f9", "file": "bios/bioscv.rom", "emulator": "libretro", "core": "jollycv" }
+        { "md5": "4fe4f6800076ea3d897d4285653447bd", "file": "bios/writer.rom", "emulator": "libretro", "core": "gearcoleco" }
     ] },
 
     "crvision": { "name": "VTech CreatiVision", "biosFiles": [
         { "md5": "", "file": "bios/crvision.zip" },
         { "md5": "3b1ef759d8e3fb4071582efd33dd05f9", "zippedFile": "crvision.u20", "file": "bios/crvision.zip" },
-        { "md5": "2c66f5911e5b42b8ebe113403548eee7", "file": "bios/Machines/COL - ColecoVision/coleco.rom", "emulator": "libretro", "core": "jollycv" }
+        { "md5": "3b1ef759d8e3fb4071582efd33dd05f9", "file": "bios/bioscv.rom", "emulator": "libretro", "core": "jollycv" }
     ] },
 
     "dragon64": { "name": "Dragon 64", "biosFiles": [
@@ -1365,10 +1369,11 @@ systems = {
 
     # https://github.com/RetroPie/RetroPie-Setup/wiki/PC-9800#bios
     "pc98": { "name": "NEC PC-9800", "biosFiles": [
-        { "md5": "e246140dec5124c5e404869a84caefce", "file": "bios/np2kai/BIOS.ROM" },
+        # np2kai only opens bios.rom, sound.rom and itf.rom in lower case
+        { "md5": "e246140dec5124c5e404869a84caefce", "file": "bios/np2kai/bios.rom" },
         { "md5": "2af6179d7de4893ea0b705c00e9a98d6", "file": "bios/np2kai/FONT.ROM" },
-        { "md5": "caf90f22197aed6f14c471c21e64658d", "file": "bios/np2kai/SOUND.ROM" },
-        { "md5": "e9fc3890963b12cf15d0a2eea5815b72", "file": "bios/np2kai/ITF.ROM" },
+        { "md5": "caf90f22197aed6f14c471c21e64658d", "file": "bios/np2kai/sound.rom" },
+        { "md5": "e9fc3890963b12cf15d0a2eea5815b72", "file": "bios/np2kai/itf.rom" },
         { "md5": "7da1e5b7c482d4108d22a5b09631d967", "file": "bios/np2kai/font.bmp" },
         { "md5": "d94546e70f17fd899be8df3544ab6cbb", "file": "bios/np2kai/2608_BD.WAV" },
         { "md5": "d71004351c8bbfdad53b18222c061d49", "file": "bios/np2kai/2608_SD.WAV" },
