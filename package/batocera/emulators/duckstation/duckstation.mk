@@ -4,7 +4,7 @@
 #
 ################################################################################
 # Version: Commits on Dec 31, 2026
-DUCKSTATION_VERSION = c3d9e030cfa96f68d0798fc6d25c6b2cc4548fed
+DUCKSTATION_VERSION = 3c143e0879123e1355a5b03b8885c04d787f6a3c
 # from git describe, update it with the version
 DUCKSTATION_BUILD_NUMBER = 13419
 DUCKSTATION_SITE = $(call github,stenzek,duckstation,$(DUCKSTATION_VERSION))
