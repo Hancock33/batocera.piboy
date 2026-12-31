@@ -200,7 +200,6 @@ Emulators|[libretro-fceumm](http://github.com/libretro/libretro-fceumm)|dac51b8e
 Emulators|[libretro-gearlynx](http://github.com/drhelius/Gearlynx)|29913f8ea1da785de835a60028a5d169e9700699|Dec 29, 2026
 Emulators|[libretro-hyperscanemu](http://github.com/AloysHF/HyperScanEmu)|a9e138673b94999f2946516ed2f5bd12bb42a388|Dec 29, 2026
 Emulators|[libretro-nuance](https://github.com/andkrau/NuanceResurrection.git)|8646db58e05e8be638e3731ccd25f720a7134668|Dec 29, 2026
-Emulators|[libretro-parallel-dc](http://github.com/libretro/parallel-dc)|5695678b0cff81e62d272eee8d9e8c36645c08e1|Dec 29, 2026
 Emulators|[libretro-puae](http://github.com/sonninnos/libretro-uae)|5f08f5b3f54f30417d88485f37a9bccb2cb2201c|Dec 29, 2026
 Emulators|[libretro-puae2021](http://github.com/sonninnos/libretro-uae)|7a985e9314a97a27b300c87f5b609ccca14a8785|Dec 29, 2026
 Emulators|[libretro-quicknes](http://github.com/libretro/QuickNES_Core)|a3bcb8f7f30a4480d2ca20ecfcf1ab2fea995ee6|Dec 29, 2026

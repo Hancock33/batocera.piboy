@@ -213,7 +213,6 @@ Emulators|[libretro-opencdi](http://github.com/sigsantilio/opencdi)|v0.4.6|Dec 1
 Emulators|[libretro-opera](http://github.com/libretro/opera-libretro)|ad9d717a44076282f059830ddf52f716bbd844d2|Dec 16, 2026
 Emulators|[libretro-p2000t](http://github.com/p2000t/M2000)|dd0e04b12526e79ffd4dec27ba8969f36a627e9d|Oct 31, 2026
 Emulators|[libretro-panda3ds](https://github.com/wheremyfoodat/Panda3DS.git)|0e9550ec072e9236edb883349f97b96d60a24822|Dec 11, 2026
-Emulators|[libretro-parallel-dc](http://github.com/libretro/parallel-dc)|5695678b0cff81e62d272eee8d9e8c36645c08e1|Dec 29, 2026
 Emulators|[libretro-parallel-gx1](http://github.com/libretro/parallel-gx1)|7247550a4307f6dfca026d232bb2d48a16efb293|Dec 30, 2026
 Emulators|[libretro-parallel-n64](http://github.com/libretro/parallel-n64)|288a7abfff79496763e15c154846d5269e7279a9|Dec 30, 2026
 Emulators|[libretro-pc88](http://github.com/libretro/quasi88-libretro)|f1a4c794db12206c8b399e95b3a4285ca3a05443|Dec 14, 2026
