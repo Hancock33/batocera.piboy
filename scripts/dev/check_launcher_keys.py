@@ -70,6 +70,16 @@ KNOWN = Path(__file__).with_suffix('.known')
 DEFINITION = re.compile(
     r'\{\s*"([A-Za-z0-9]+[_\-][\w\-]+)"\s*,\s*(?:"(?:[^"\\\n]|\\.)*"\s*,|"[^"\n]*;[^"\n]*")'
 )
+# Cores which do not write the key in a table hold it in a constant, or build it from a macro
+COMMENT = re.compile(r'/\*.*?\*/', re.DOTALL)
+CONSTANT = re.compile(
+    r'(?:\bchar\b[\s\*]*(?:const\s+)?\w+\s*(?:\[\s*\])?\s*=|\.key\s*=|#[ \t]*define[ \t]+\w+[ \t])'
+    r'\s*"([A-Za-z0-9]+[_\-][\w\-]+)"'
+)
+STRING_MACRO = re.compile(r'#[ \t]*define[ \t]+([A-Z][A-Z0-9_]+)[ \t]+"([\w\-]+)"')
+CALL_MACRO = re.compile(r'#[ \t]*define[ \t]+([A-Z]\w+)\((\w+)\)[ \t]+"([\w\-]+)"[ \t]*\2\b')
+# Azahar: citra_setting(BaseKeys::name) is "citra_name"
+HANA_FUNCTION = re.compile(r'\b(\w+)\(HanaString \w+\)\s*\{\s*return \(BOOST_HANA_STRING\("(\w+)"\)')
 SETTERS = {'set', 'set_from_config', 'set_bool_from_config', 'set_int_from_config', 'set_float_from_config'}
 # Objects holding settings, as opposed to environment variables, events and images
 CONFIG_NAME = re.compile(r'conf|cfg|ini|settings|options|toml|yml|yaml|json|hotkeys|^gfx$', re.I)
@@ -415,6 +425,32 @@ def lookup(key: str, texts: list[str]) -> str:
     return 'missing'
 
 
+def option_keys(texts: list[str]) -> set[str]:
+    """Return the strings in a core's sources which may be option keys."""
+    texts = [COMMENT.sub(' ', text) for text in texts]
+    strings = {name: value for text in texts for name, value in STRING_MACRO.findall(text)}
+    calls = {name: value for text in texts for name, _, value in CALL_MACRO.findall(text)}
+    builders = {name: value for text in texts for name, value in HANA_FUNCTION.findall(text)}
+
+    keys: set[str] = set()
+    starts: set[str] = set()  # macros which only begin a key
+    for text in texts:
+        if strings:
+            starts.update(strings[name] for name in re.findall(rf'(?<!define )\b({"|".join(strings)})\b[ \t]*"', text))
+            # NAME "_region" -> "reicast_region"
+            text = re.sub(
+                rf'(?<!define )\b({"|".join(strings)})\b[ \t]*"([\w\-]*)"', lambda m: f'"{strings[m[1]]}{m[2]}"', text
+            )
+        if calls:
+            text = re.sub(
+                rf'\b({"|".join(calls)})\(\s*"([\w\-]*)"\s*\)', lambda m: f'"{calls[m[1]]}{m[2]}"', text
+            )
+        keys.update(DEFINITION.findall(text), CONSTANT.findall(text))
+        for name, start in builders.items():
+            keys.update(start + key for key in re.findall(rf'\b{name}\(\s*(?:\w+::)+(\w+)\s*\)', text))
+    return keys - starts
+
+
 def prefix(key: str) -> str:
     return re.split(r'[_\-]', key, maxsplit=1)[0]
 
@@ -495,7 +531,7 @@ def main() -> int:
             if not texts:
                 silent.append(f'{core}: no source')
                 continue
-            options = {key for text in texts for key in DEFINITION.findall(text)}
+            options = option_keys(texts)
             if not options:
                 silent.append(f'{core}: no option table recognised')
                 continue
