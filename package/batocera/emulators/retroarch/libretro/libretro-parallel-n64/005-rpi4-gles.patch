@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hancock33 <63157658+Hancock33@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 00:00:00 +0000
+Subject: [PATCH] Makefile: add the 64-bit Raspberry Pi 4 with OpenGL ES
+
+The rpi4_64 platform has no OpenGL, so it cannot use GLideN64.
+---
+ Makefile |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -65,6 +65,8 @@
+ else ifneq (,$(findstring odroid,$(platform)))
+    override platform += unix
+ else ifneq (,$(findstring rockpro64,$(platform)))
++   override platform += unix
++else ifneq (,$(findstring bcm2711,$(platform)))
+    override platform += unix
+ else ifneq (,$(findstring rk3588,$(platform)))
+    override platform += unix
+@@ -271,6 +273,15 @@
+ 
+    endif
+    
++   # Raspberry Pi 4, the CPU options come from the CFLAGS as it has no crypto instructions
++   ifneq (,$(findstring bcm2711,$(platform)))
++      GLES = 1
++      GL_LIB := -lGLESv2
++      CPUFLAGS += -DNO_ASM -DARM -DARM_ASM -DDONT_WANT_ARM_OPTIMIZATIONS -DARM_FIX -DCLASSIC -DARM64 -D__NEON_OPT
++      HAVE_NEON = 1
++      WITH_DYNAREC=aarch64
++   endif
++
+    # RockPro64
+    ifneq (,$(findstring rockpro64,$(platform)))
+       GLES = 1

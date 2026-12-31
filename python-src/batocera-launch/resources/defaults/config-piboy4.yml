@@ -48,6 +48,9 @@ model3:
 n64:
   emulator: libretro
   core:     mupen64plus-next
+n64dd:
+  emulator: libretro
+  core:     parallel_n64
 nds:
   emulator: dsperate
   core:     dsperate
