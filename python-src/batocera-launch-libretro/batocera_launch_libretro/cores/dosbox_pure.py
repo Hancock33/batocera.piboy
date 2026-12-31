@@ -33,6 +33,11 @@ if TYPE_CHECKING:
 
 @cached_dataclass
 class DosboxPure(Core):
+    @property
+    def rewind_buffer_size(self) -> int:
+        # RetroArch records nothing when a whole state does not fit, and these hold the memory of the PC
+        return 256
+
     @cached_property
     def player1_device_type(self) -> str | None:
         return self.config.get_str('controller1_dosbox_pure') or None
@@ -87,7 +92,10 @@ class DosboxPure(Core):
         core_options.set_from_config('dosbox_pure_memory_size', 'pure_memory_size', default='16')
 
         # Save state
-        core_options.set_from_config('dosbox_pure_savestate', 'pure_savestate', default='on')
+        # rewind needs states of a constant size, which the core only makes in its rewind mode
+        core_options.set_from_config(
+            'dosbox_pure_savestate', 'pure_savestate', default='rewind' if self.can_rewind else 'on'
+        )
 
         # Keyboard Layout
         core_options.set_from_config('dosbox_pure_keyboard_layout', 'pure_keyboard_layout', default='us')

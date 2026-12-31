@@ -31,6 +31,15 @@ if TYPE_CHECKING:
 
 @cached_dataclass
 class Supermodel(RACore):
+    @property
+    def rewind_granularity(self) -> int:
+        return 10
+
+    @property
+    def rewind_buffer_size(self) -> int:
+        # RetroArch records nothing when a whole state does not fit, and these are over 26 MB
+        return 256
+
     def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
         # New3D makes RetroArch switch to glcore, which draws black with a glslp shader
         if default_gfx_backend == 'gl' and self.config.get_str('supermodel_renderer_3d', 'new3d') != 'legacy3d':

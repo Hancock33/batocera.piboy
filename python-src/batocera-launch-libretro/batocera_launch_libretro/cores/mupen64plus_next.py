@@ -62,6 +62,11 @@ class Mupen64PlusNext(GLCoreOverrideMixin, N64ControllerRemapMixin, RACore):
     force_slang_shaders: ClassVar = True
     n64_controller_option: ClassVar = 'mupen64plus'
 
+    @property
+    def rewind_buffer_size(self) -> int:
+        # A state is 17 MB, the default only just holds one
+        return 128
+
     @cached_property
     def _is_disk(self) -> bool:
         return self.rom.suffix.lower() == '.ndd'
