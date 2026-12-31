@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Cyberdyne Systems <model101@skynet.com>
+Date: Thu, 31 Dec 2026 12:00:00 +0000
+Subject: [PATCH] memory: give PhysMemRegionInfo a user-provided constructor
+
+libstdc++ 16 only offers std::atomic<T>() when T is default constructible.
+PhysMemRegionInfo is nested in MemorySystem and has default member
+initializers, so a defaulted constructor does not count as one until
+MemorySystem is complete.
+
+---
+ src/core/memory.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/core/memory.h b/src/core/memory.h
+--- a/src/core/memory.h
++++ b/src/core/memory.h
+@@ -700,7 +700,7 @@ public:
+         PAddr region_start{};
+         PAddr region_end{};
+
+-        PhysMemRegionInfo() = default;
++        PhysMemRegionInfo() noexcept {}
+
+         PhysMemRegionInfo(const std::shared_ptr<BackingMem>* mem, PAddr reg_start, size_t reg_size)
+             : backing_mem(mem), region_start{reg_start},
