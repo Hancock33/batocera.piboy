@@ -12,7 +12,7 @@ diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
 index db47f78..90b8c41 100644
 --- a/pcsx2/VMManager.cpp
 +++ b/pcsx2/VMManager.cpp
-@@ -3654,14 +3654,14 @@ void VMManager::WarnAboutUnsafeSettings()
+@@ -3671,14 +3671,14 @@ void VMManager::WarnAboutUnsafeSettings()
  				TRANSLATE_SV("VMManager", "Integer scaling is enabled. This may shrink the image."));
  		}
  		static bool render_change_warn = false;

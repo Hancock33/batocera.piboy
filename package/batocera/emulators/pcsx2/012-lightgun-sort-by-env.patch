@@ -10,7 +10,7 @@ player.
  1 file changed, 49 insertions(+), 2 deletions(-)
 
 diff --git a/pcsx2/USB/usb-lightgun/guncon2.cpp b/pcsx2/USB/usb-lightgun/guncon2.cpp
-index 702cb52..123eca5 100644
+index 2632fb8..39b7046 100644
 --- a/pcsx2/USB/usb-lightgun/guncon2.cpp
 +++ b/pcsx2/USB/usb-lightgun/guncon2.cpp
 @@ -25,6 +25,8 @@
@@ -22,7 +22,7 @@ index 702cb52..123eca5 100644
  namespace usb_lightgun
  {
  	enum : u32
-@@ -619,6 +621,48 @@ namespace usb_lightgun
+@@ -617,6 +619,48 @@ namespace usb_lightgun
  	  }
  	}
  
@@ -71,7 +71,7 @@ index 702cb52..123eca5 100644
  	/* Used for sorting devnodes to appear in the correct order */
  	int sort_devnodes(const void *a, const void *b)
  	{
-@@ -632,7 +676,7 @@ namespace usb_lightgun
+@@ -630,7 +674,7 @@ namespace usb_lightgun
  	  struct udev_list_entry     *devs = NULL;
  	  struct udev_list_entry     *item = NULL;
  	  unsigned sorted_count = 0;
@@ -80,7 +80,7 @@ index 702cb52..123eca5 100644
  	  unsigned int i;
  	  struct udev *udev;
  	  int fd = -1;
-@@ -653,7 +697,7 @@ namespace usb_lightgun
+@@ -651,7 +695,7 @@ namespace usb_lightgun
  	      struct udev_device  *dev = udev_device_new_from_syspath(udev, name);
  	      const char      *devnode = udev_device_get_devnode(dev);
  
@@ -88,8 +88,8 @@ index 702cb52..123eca5 100644
 +	      if (devnode != NULL && sorted_count < MAX_LIGHTGUNS) {
  		sorted[sorted_count].devnode = devnode;
  		sorted[sorted_count].item = item;
- 		sorted_count++;
-@@ -667,6 +711,9 @@ namespace usb_lightgun
+ 		sorted[sorted_count].dev = dev;
+@@ -666,6 +710,9 @@ namespace usb_lightgun
  	    qsort(sorted, sorted_count,
  		  sizeof(struct event_udev_entry), sort_devnodes);
  

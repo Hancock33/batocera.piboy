@@ -9,7 +9,7 @@ Do not bind the keyboard to the controller automatically.
  1 file changed, 24 insertions(+), 24 deletions(-)
 
 diff --git a/pcsx2/Input/InputManager.cpp b/pcsx2/Input/InputManager.cpp
-index 282790771..e11178dc8 100644
+index 2827907..674933d 100644
 --- a/pcsx2/Input/InputManager.cpp
 +++ b/pcsx2/Input/InputManager.cpp
 @@ -1959,30 +1959,30 @@ std::vector<InputBindingKey> InputManager::EnumerateMotors()
@@ -54,10 +54,10 @@ index 282790771..e11178dc8 100644
 +	mapping->emplace_back(GenericInputBinding::RightStickLeft, "SDL-0/-RightX");
 +	mapping->emplace_back(GenericInputBinding::Start, "SDL-0/Start");
 +	mapping->emplace_back(GenericInputBinding::Select, "SDL-0/Back");
-+	mapping->emplace_back(GenericInputBinding::Triangle, "SDL-0/Y");
-+	mapping->emplace_back(GenericInputBinding::Circle, "SDL-0/B");
-+	mapping->emplace_back(GenericInputBinding::Cross, "SDL-0/A");
-+	mapping->emplace_back(GenericInputBinding::Square, "SDL-0/X");
++	mapping->emplace_back(GenericInputBinding::Triangle, "SDL-0/FaceNorth");
++	mapping->emplace_back(GenericInputBinding::Circle, "SDL-0/FaceEast");
++	mapping->emplace_back(GenericInputBinding::Cross, "SDL-0/FaceSouth");
++	mapping->emplace_back(GenericInputBinding::Square, "SDL-0/FaceWest");
 +	mapping->emplace_back(GenericInputBinding::L1, "SDL-0/LeftShoulder");
 +	mapping->emplace_back(GenericInputBinding::L2, "SDL-0/+LeftTrigger");
 +	mapping->emplace_back(GenericInputBinding::L3, "SDL-0/LeftStick");

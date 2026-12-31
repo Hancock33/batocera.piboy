@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
+Date: Sun, 18 Aug 2024 14:11:50 +0000
+Subject: [PATCH] VMManager: name the save states after the game file
+
+Use the ROM file name instead of the serial number, as elsewhere in
+Batocera.
+---
+ pcsx2/VMManager.cpp |   32 +++++++++++++++++++++++++-------
+ 1 file changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
+index b42c87b..a47b275 100644
+--- a/pcsx2/VMManager.cpp
++++ b/pcsx2/VMManager.cpp
+@@ -1893,8 +1893,32 @@ bool SaveStateBase::vmFreeze()
+ 	return IsOkay();
+ }
+ 
++static std::string GetSaveStatePathForName(std::string_view name, s32 slot, bool backup)
++{
++	std::string filename;
++	if (slot < 0)
++		filename = fmt::format("{}.p2s.auto", name);
++	else if (backup)
++		filename = fmt::format("{}.{:02d}.p2s.backup", name, slot);
++	else
++		filename = fmt::format("{}.{:02d}.p2s", name, slot);
++
++	return Path::Combine(EmuFolders::Savestates, filename);
++}
++
+ std::string VMManager::GetSaveStateFileName(const char* game_serial, u32 game_crc, s32 slot, bool backup)
+ {
++	// Only the running game has a known file.
++	{
++		std::unique_lock lock(s_info_mutex);
++		if (s_disc_serial == game_serial && s_disc_crc == game_crc)
++		{
++			const std::string path = GetDiscPath();
++			if (!path.empty())
++				return GetSaveStatePathForName(Path::GetFileName(path), slot, backup);
++		}
++	}
++
+ 	std::string filename;
+ 	if (std::strlen(game_serial) > 0)
+ 	{
+@@ -1915,13 +1939,7 @@ std::string VMManager::GetSaveStateFileName(const char* filename, s32 slot, bool
+ {
+ 	pxAssertRel(!HasValidVM(), "Should not have a VM when calling the non-gamelist GetSaveStateFileName()");
+ 
+-	std::string ret;
+-	std::string serial;
+-	u32 crc;
+-	if (GameList::GetSerialAndCRCForFilename(filename, &serial, &crc))
+-		ret = GetSaveStateFileName(serial.c_str(), crc, slot, backup);
+-
+-	return ret;
++	return GetSaveStatePathForName(Path::GetFileName(filename), slot, backup);
+ }
+ 
+ bool VMManager::HasSaveStateInSlot(const char* game_serial, u32 game_crc, s32 slot)

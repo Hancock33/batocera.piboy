@@ -3,18 +3,13 @@ From: Nicolas Adenis-Lamarre <nicolas.adenis.lamarre@gmail.com>
 Date: Tue, 27 Aug 2024 19:12:38 +0000
 Subject: [PATCH] Add an option to increment the save state slot
 
-Select the next slot before saving when AutoIncrementSlot is set.
+Select the next slot before the save hotkey saves when AutoIncrementSlot
+is set. Saves to a numbered slot keep that slot.
 ---
- pcsx2/Config.h        |    1 +
- pcsx2/Pcsx2Config.cpp |    2 ++
- pcsx2/VMManager.cpp   |    6 ++++++
- 3 files changed, 9 insertions(+)
-
 diff --git a/pcsx2/Config.h b/pcsx2/Config.h
-index 21adcf1f1..0853b28f0 100644
 --- a/pcsx2/Config.h
 +++ b/pcsx2/Config.h
-@@ -1372,6 +1372,7 @@ struct Pcsx2Config
+@@ -1372,6 +1372,7 @@
  		UseSavestateSelector : 1,
  		InhibitScreensaver : 1,
  		BackupSavestate : 1,
@@ -22,11 +17,24 @@ index 21adcf1f1..0853b28f0 100644
  		ManuallySetRealTimeClock : 1, // passes user-set real-time clock information to cdvd at startup
  		UseSystemLocaleFormat : 1, // presents OS time format instead of yyyy-MM-dd HH:mm:ss for manual RTC
  
+diff --git a/pcsx2/ImGui/ImGuiOverlays.cpp b/pcsx2/ImGui/ImGuiOverlays.cpp
+--- a/pcsx2/ImGui/ImGuiOverlays.cpp
++++ b/pcsx2/ImGui/ImGuiOverlays.cpp
+@@ -1760,6 +1760,10 @@
+ 
+ void SaveStateSelectorUI::SaveCurrentSlot()
+ {
++	// Only the save hotkey increments: numbered saves and an open selector name their slot.
++	if (EmuConfig.AutoIncrementSlot && !s_open)
++		SelectNextSlot(false);
++
+ 	Host::RunOnCPUThread([slot = GetCurrentSlot()]() {
+ 		VMManager::SaveStateToSlot(slot, true, [slot](const std::string& error) {
+ 			FullscreenUI::ReportStateSaveError(error, slot);
 diff --git a/pcsx2/Pcsx2Config.cpp b/pcsx2/Pcsx2Config.cpp
-index 26fefa7c0..c01053da3 100644
 --- a/pcsx2/Pcsx2Config.cpp
 +++ b/pcsx2/Pcsx2Config.cpp
-@@ -1974,6 +1974,7 @@ Pcsx2Config::Pcsx2Config()
+@@ -1974,6 +1974,7 @@
  	EnableDiscordPresence = false;
  	ManuallySetRealTimeClock = false;
  	UseSystemLocaleFormat = false;
@@ -34,7 +42,7 @@ index 26fefa7c0..c01053da3 100644
  
  	// To be moved to FileMemoryCard pluign (someday)
  	for (uint slot = 0; slot < 8; ++slot)
-@@ -2016,6 +2017,7 @@ void Pcsx2Config::LoadSaveCore(SettingsWrapper& wrap)
+@@ -2016,6 +2017,7 @@
  	SettingsWrapBitBool(EnableDiscordPresence);
  	SettingsWrapBitBool(InhibitScreensaver);
  	SettingsWrapBitBool(HostFs);
@@ -42,20 +50,3 @@ index 26fefa7c0..c01053da3 100644
  
  	SettingsWrapBitBool(BackupSavestate);
  
-diff --git a/pcsx2/VMManager.cpp b/pcsx2/VMManager.cpp
-index e40cfe0be..99ae109a7 100644
---- a/pcsx2/VMManager.cpp
-+++ b/pcsx2/VMManager.cpp
-@@ -2178,6 +2178,12 @@ void VMManager::SaveState(
- 
- void VMManager::SaveStateToSlot(s32 slot, bool zip_on_thread, std::function<void(const std::string&)> error_callback)
- {
-+	//increment the slot before saving
-+	if(EmuConfig.AutoIncrementSlot) {
-+	  SaveStateSelectorUI::SelectNextSlot(false);
-+	  slot = SaveStateSelectorUI::GetCurrentSlot();
-+	}
-+
- 	const std::string filename(GetCurrentSaveStateFileName(slot));
- 	if (filename.empty())
- 	{

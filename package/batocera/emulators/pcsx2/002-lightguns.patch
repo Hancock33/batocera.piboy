@@ -5,26 +5,38 @@ Subject: [PATCH] Support light guns on Linux
 
 Read the guns through evdev, with one software cursor for each of them.
 ---
- pcsx2/ImGui/ImGuiManager.cpp       |    8 +
+ pcsx2/ImGui/ImGuiManager.cpp       |   16 ++
  pcsx2/Input/InputManager.h         |    2 
- pcsx2/USB/usb-lightgun/guncon2.cpp |  266 ++++++++++++++++++++++++++++++++++++
+ pcsx2/USB/usb-lightgun/guncon2.cpp |  271 ++++++++++++++++++++++++++++++++++++
  pcsx2/USB/usb-lightgun/guncon2.h   |    5 +
- 4 files changed, 276 insertions(+), 5 deletions(-)
+ 4 files changed, 289 insertions(+), 5 deletions(-)
 
 diff --git a/pcsx2/ImGui/ImGuiManager.cpp b/pcsx2/ImGui/ImGuiManager.cpp
-index 53abe0f3f..66be5af8b 100644
+index 53abe0f..ddd0796 100644
 --- a/pcsx2/ImGui/ImGuiManager.cpp
 +++ b/pcsx2/ImGui/ImGuiManager.cpp
-@@ -1415,12 +1415,14 @@ void ImGuiManager::DrawSoftwareCursor(const SoftwareCursor& sc, const std::pair<
+@@ -51,6 +51,7 @@ namespace ImGuiManager
+ 		float extent_x;
+ 		float extent_y;
+ 		std::pair<float, float> pos;
++		bool has_pos;
+ 	};
+ 
+ 	static void UpdateScale();
+@@ -1415,12 +1416,18 @@ void ImGuiManager::DrawSoftwareCursor(const SoftwareCursor& sc, const std::pair<
  
  void ImGuiManager::DrawSoftwareCursors()
  {
 -	// This one's okay to race, worst that happens is we render the wrong number of cursors for a frame.
-+	// Use stored position for all cursors (lightguns update via SetSoftwareCursorPosition)
++	// This one's okay to race, worst that happens is a stale position for a frame.
  	const u32 pointer_count = InputManager::MAX_POINTER_DEVICES;
  	for (u32 i = 0; i < pointer_count; i++)
 -		DrawSoftwareCursor(s_software_cursors[i], InputManager::GetPointerAbsolutePosition(i));
-+		DrawSoftwareCursor(s_software_cursors[i], s_software_cursors[i].pos);
++	{
++		// Follow the mouse unless a lightgun has set a position.
++		const SoftwareCursor& sc = s_software_cursors[i];
++		DrawSoftwareCursor(sc, sc.has_pos ? sc.pos : InputManager::GetPointerAbsolutePosition(0));
++	}
  
 -	for (u32 i = InputManager::MAX_POINTER_DEVICES; i < InputManager::MAX_SOFTWARE_CURSORS; i++)
 +	// USB devices with relative positioning use indices after pointer devices
@@ -33,8 +45,25 @@ index 53abe0f3f..66be5af8b 100644
  		DrawSoftwareCursor(s_software_cursors[i], s_software_cursors[i].pos);
  }
  
+@@ -1436,6 +1443,8 @@ void ImGuiManager::SetSoftwareCursor(u32 index, std::string image_path, float im
+ 		const bool is_hiding_or_showing = (image_path.empty() != sc.image_path.empty());
+ 		sc.image_path = std::move(image_path);
+ 		sc.scale = image_scale;
++		if (sc.image_path.empty())
++			sc.has_pos = false;
+ 		if (MTGS::IsOpen())
+ 			UpdateSoftwareCursorTexture(index);
+ 
+@@ -1461,6 +1470,7 @@ void ImGuiManager::SetSoftwareCursorPosition(u32 index, float pos_x, float pos_y
+ 	SoftwareCursor& sc = s_software_cursors[index];
+ 	sc.pos.first = pos_x;
+ 	sc.pos.second = pos_y;
++	sc.has_pos = true;
+ }
+ 
+ std::string ImGuiManager::StripIconCharacters(std::string_view str)
 diff --git a/pcsx2/Input/InputManager.h b/pcsx2/Input/InputManager.h
-index fb6601246..3b1e06238 100644
+index fb66012..3b1e062 100644
 --- a/pcsx2/Input/InputManager.h
 +++ b/pcsx2/Input/InputManager.h
 @@ -167,7 +167,7 @@ namespace InputManager
@@ -47,7 +76,7 @@ index fb6601246..3b1e06238 100644
  
  	/// Maximum number of software cursors. We allocate an extra two for USB devices with
 diff --git a/pcsx2/USB/usb-lightgun/guncon2.cpp b/pcsx2/USB/usb-lightgun/guncon2.cpp
-index ad40a8deb..702cb52c8 100644
+index ad40a8d..2632fb8 100644
 --- a/pcsx2/USB/usb-lightgun/guncon2.cpp
 +++ b/pcsx2/USB/usb-lightgun/guncon2.cpp
 @@ -19,6 +19,12 @@
@@ -92,20 +121,21 @@ index ad40a8deb..702cb52c8 100644
  		// 0..1, not -1..1.
  		std::pair<float, float> GetAbsolutePositionFromRelativeAxes() const;
  		u32 GetSoftwarePointerIndex() const;
-@@ -231,6 +245,12 @@ namespace usb_lightgun
+@@ -231,6 +245,13 @@ namespace usb_lightgun
  		0x08, // Polling interval (frame counts)
  	};
  
 +	struct event_udev_entry
 +	{
 +	  const char *devnode;
++	  struct udev_device *dev; // owns devnode
 +	  struct udev_list_entry *item;
 +	};
 +
  	static void guncon2_handle_control(
  		USBDevice* dev, USBPacket* p, int request, int value, int index, int length, uint8_t* data)
  	{
-@@ -260,9 +280,93 @@ namespace usb_lightgun
+@@ -260,9 +281,93 @@ namespace usb_lightgun
  		p->status = USB_RET_STALL;
  	}
  
@@ -199,7 +229,7 @@ index ad40a8deb..702cb52c8 100644
  
  		switch (p->pid)
  		{
-@@ -271,6 +375,8 @@ namespace usb_lightgun
+@@ -271,6 +376,8 @@ namespace usb_lightgun
  				if (p->ep->nr == 1)
  				{
  					const auto [pos_x, pos_y] = us->CalculatePosition();
@@ -208,7 +238,7 @@ index ad40a8deb..702cb52c8 100644
  
  					// Time Crisis games do a "calibration" by displaying a black frame for a single frame,
  					// waiting for the gun to report (0, 0), and then computing an offset on the first non-zero
-@@ -341,8 +447,16 @@ namespace usb_lightgun
+@@ -341,8 +448,16 @@ namespace usb_lightgun
  	GunCon2State::GunCon2State(u32 port_)
  		: port(port_)
  	{
@@ -225,21 +255,18 @@ index ad40a8deb..702cb52c8 100644
  	void GunCon2State::AutoConfigure()
  	{
  		const std::string serial = VMManager::GetDiscSerial();
-@@ -375,6 +489,13 @@ namespace usb_lightgun
+@@ -375,6 +490,10 @@ namespace usb_lightgun
  			(has_relative_binds) ? GetAbsolutePositionFromRelativeAxes() : InputManager::GetPointerAbsolutePosition(0);
  		GSTranslateWindowToDisplayCoordinates(window_x, window_y, &pointer_x, &pointer_y);
  
 +		if(udev_has(this)) {
 +		  GSTranslateWindowToDisplayCoordinates(udev_internalGunX, udev_internalGunY, &pointer_x, &pointer_y);
-+		} else {
-+		  // basic mouse position
-+		  GSTranslateWindowToDisplayCoordinates(window_x, window_y, &pointer_x, &pointer_y);
 +		}
 +
  		s16 pos_x, pos_y;
  		if (pointer_x < 0.0f || pointer_y < 0.0f)
  		{
-@@ -426,7 +547,8 @@ namespace usb_lightgun
+@@ -426,7 +545,8 @@ namespace usb_lightgun
  
  	u32 GunCon2State::GetSoftwarePointerIndex() const
  	{
@@ -249,7 +276,7 @@ index ad40a8deb..702cb52c8 100644
  	}
  
  	void GunCon2State::UpdateSoftwarePointerPosition()
-@@ -453,9 +575,151 @@ namespace usb_lightgun
+@@ -453,9 +573,158 @@ namespace usb_lightgun
  		return ICON_PF_GUNCON2;
  	}
  
@@ -334,6 +361,7 @@ index ad40a8deb..702cb52c8 100644
 +	      if (devnode != NULL && sorted_count < 8) {
 +		sorted[sorted_count].devnode = devnode;
 +		sorted[sorted_count].item = item;
++		sorted[sorted_count].dev = dev;
 +		sorted_count++;
 +	      } else {
 +		udev_device_unref(dev);
@@ -366,6 +394,8 @@ index ad40a8deb..702cb52c8 100644
 +		udev_device_unref(dev);
 +	      }
 +	    }
++	    for (i = 0; i < sorted_count; i++)
++	      udev_device_unref(sorted[i].dev);
 +	    udev_enumerate_unref(enumerate);
 +	  }
 +	  if (udev != NULL) udev_unref(udev);
@@ -379,14 +409,18 @@ index ad40a8deb..702cb52c8 100644
 +
 +  	void GunCon2Device::udev_configure_gun(GunCon2State* us) {
 +	  struct input_absinfo absx, absy;
-+	  if(ioctl(us->udev_fd, EVIOCGABS(ABS_X), &absx) >= 0) {
-+	    if(ioctl(us->udev_fd, EVIOCGABS(ABS_Y), &absy) >= 0) {
-+	      us->udev_gunMinx = absx.minimum;
-+	      us->udev_gunMaxx = absx.maximum;
-+	      us->udev_gunMiny = absy.minimum;
-+	      us->udev_gunMaxy = absy.maximum;
-+	    }
++	  if(ioctl(us->udev_fd, EVIOCGABS(ABS_X), &absx) >= 0 && ioctl(us->udev_fd, EVIOCGABS(ABS_Y), &absy) >= 0 &&
++	     absx.maximum > absx.minimum && absy.maximum > absy.minimum) {
++	    us->udev_gunMinx = absx.minimum;
++	    us->udev_gunMaxx = absx.maximum;
++	    us->udev_gunMiny = absy.minimum;
++	    us->udev_gunMaxy = absy.maximum;
++	    return;
 +	  }
++
++	  // no usable axes, fall back to the mouse
++	  close(us->udev_fd);
++	  us->udev_fd = -1;
 +	}
 +
  	USBDevice* GunCon2Device::CreateDevice(SettingsInterface& si, u32 port, u32 subtype) const
@@ -402,7 +436,7 @@ index ad40a8deb..702cb52c8 100644
  		s->desc.str = desc_strings;
  
 diff --git a/pcsx2/USB/usb-lightgun/guncon2.h b/pcsx2/USB/usb-lightgun/guncon2.h
-index c8be52208..957f667f3 100644
+index c8be522..957f667 100644
 --- a/pcsx2/USB/usb-lightgun/guncon2.h
 +++ b/pcsx2/USB/usb-lightgun/guncon2.h
 @@ -6,6 +6,8 @@

@@ -5,11 +5,11 @@ Subject: [PATCH] ImGuiFullscreen: centre the notifications
 
 Show the messages in the middle of the screen instead of at the side.
 ---
- pcsx2/ImGui/ImGuiFullscreen.cpp |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pcsx2/ImGui/ImGuiFullscreen.cpp |   15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pcsx2/ImGui/ImGuiFullscreen.cpp b/pcsx2/ImGui/ImGuiFullscreen.cpp
-index a9275217b..ba9b71a0a 100644
+index a927521..b30d2fb 100644
 --- a/pcsx2/ImGui/ImGuiFullscreen.cpp
 +++ b/pcsx2/ImGui/ImGuiFullscreen.cpp
 @@ -3314,6 +3314,10 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
@@ -23,15 +23,28 @@ index a9275217b..ba9b71a0a 100644
  	for (u32 index = 0; index < static_cast<u32>(s_notifications.size());)
  	{
  		Notification& notif = s_notifications[index];
-@@ -3341,7 +3345,10 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
+@@ -3341,7 +3345,8 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
  			min_width);
  		const float box_height =
  			std::max((vertical_padding * 2.0f) + ImCeil(title_size.y) + vertical_spacing + ImCeil(text_size.y), min_height);
 -
 +		
-+		// Centre the notification horizontally
-+		position.x = (screen_width - box_width) / 2.0f;
 +		
  		u8 opacity;
  		if (time_passed < NOTIFICATION_FADE_IN_TIME)
  			opacity = static_cast<u8>((time_passed / NOTIFICATION_FADE_IN_TIME) * 255.0f);
+@@ -3376,12 +3381,8 @@ void ImGuiFullscreen::DrawNotifications(ImVec2& position, float spacing)
+ 			}
+ 		}
+ 
+-		// Adjust horizontal position based on alignment
+-		float final_x = position.x;
+-		if (s_notification_horizontal_position >= 1.0f)
+-			final_x = position.x - box_width;
+-		else if (s_notification_horizontal_position > 0.0f && s_notification_horizontal_position < 1.0f)
+-			final_x = position.x - (box_width * 0.5f);
++		// Always centred, whatever the configured alignment
++		const float final_x = (screen_width - box_width) * 0.5f;
+ 
+ 		const ImVec2 box_min(final_x, actual_y);
+ 		const ImVec2 box_max(box_min.x + box_width, box_min.y + box_height);

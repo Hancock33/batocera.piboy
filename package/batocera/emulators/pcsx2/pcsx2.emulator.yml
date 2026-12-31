@@ -343,7 +343,7 @@ savestates:
   firstslot: 1
   autosave: true
   autosave_file: '{{romfilename}}.p2s.auto'
-  autosave_image: '{{romfilename}}.p2s.auto.jpg'
+  autosave_image: '{{romfilename}}.p2s.auto.png'
   incremental: true
   slots: [1, 10]
   keys:
