@@ -277,6 +277,10 @@ def lookup(key: str, texts: list[str]) -> str:
     tails = [''.join(parts[i:]) for i in range(2, len(parts), 2)]
     if re.search(r'\d', key):
         tails.append(re.split(r'\d+', key)[-1].lstrip('_-.'))
+    # a short end only counts with its separator, as in PREFIX "_rom"
+    end = ''.join(parts[-2:])
+    if len(parts) > 2 and any(re.search(rf'["\']{re.escape(end)}["\']', text) for text in texts):
+        return 'composed'
     for tail in tails:
         if len(tail) >= 4 and any(re.search(rf'["\'][_\-.]?{re.escape(tail)}["\']', text) for text in texts):
             return 'composed'
