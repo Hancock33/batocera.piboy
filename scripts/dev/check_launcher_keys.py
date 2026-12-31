@@ -86,6 +86,17 @@ SOURCE_SUFFIXES = frozenset(
 )
 
 
+def progress(text: str = '') -> None:
+    """Show what is being checked on one line of a terminal, or clear that line."""
+    if sys.stderr.isatty():
+        print(f'\r\033[K{text[: shutil.get_terminal_size().columns - 1]}', end='', file=sys.stderr, flush=True)
+
+
+def note(text: str) -> None:
+    progress()
+    print(text, file=sys.stderr)
+
+
 def root_name(node: ast.expr) -> str:
     """Return the name of the object in an expression such as self.config['a']['b']."""
     while isinstance(node, ast.Subscript):
@@ -182,7 +193,7 @@ def fetch(makefile: Path, cache_dir: Path) -> Path | None:
     partial = target.with_name(target.name + '.partial')
     shutil.rmtree(partial, ignore_errors=True)
     partial.mkdir(parents=True)
-    print(f'fetching {package} {version}', file=sys.stderr)
+    note(f'fetching {package} {version}')
 
     try:
         if match := re.match(r'\$\(call (github|gitlab),([^,]+),([^,]+),(.+)\)$', site):
@@ -201,7 +212,7 @@ def fetch(makefile: Path, cache_dir: Path) -> Path | None:
             source = variable(package, 'SOURCE', text) or f'{package}-{version}.tar.gz'
             download(f'{expand(package, site, text).rstrip("/")}/{expand(package, source, text)}', partial)
     except (OSError, subprocess.CalledProcessError, tarfile.TarError, ValueError) as error:
-        print(f'{package}: {error}', file=sys.stderr)
+        note(f'{package}: {error}')
         shutil.rmtree(partial, ignore_errors=True)
         return None
     partial.rename(target)
@@ -233,7 +244,7 @@ def build_dir_source(makefile: Path, build_dir: Path) -> Path | None:
     if not others:
         return None
     newest = max(others, key=lambda p: p.stat().st_mtime)
-    print(f'{package}: the .mk has {version}, checking {newest.name}', file=sys.stderr)
+    note(f'{package}: the .mk has {version}, checking {newest.name}')
     return newest
 
 
@@ -388,7 +399,8 @@ def main() -> int:
     if args.new:
         found: dict[str, set[str]] = {}
         silent: list[str] = []
-        for core, files in sorted(cores.items()):
+        for number, (core, files) in enumerate(sorted(cores.items()), 1):
+            progress(f'[{number}/{len(cores)}] {core}')
             if (args.names and core not in args.names) or (not args.names and not args.mame and core in MAME):
                 continue
             texts = sources(core, packages.get(('libretro', core), set()) | packages.get((core, None), set()))
@@ -400,6 +412,7 @@ def main() -> int:
                 silent.append(f'{core}: no option table recognised')
                 continue
             found[core] = {key for key in options if not is_named(key, libretro | files)}
+        progress()
         print(f'\n== not checked ({len(silent)}) ==')
         print('\n'.join(silent))
         print(f'\n{len(found)} cores checked')
@@ -414,7 +427,8 @@ def main() -> int:
     composed: list[str] = []
     unchecked: list[str] = []
     checked = 0
-    for label, emulator, core, files in sorted(owners, key=lambda owner: owner[0]):
+    for number, (label, emulator, core, files) in enumerate(sorted(owners, key=lambda owner: owner[0]), 1):
+        progress(f'[{number}/{len(owners)}] {label}')
         name = core or ('retroarch' if emulator == 'libretro' else emulator)
         if args.names and name not in args.names:
             continue
@@ -448,6 +462,7 @@ def main() -> int:
                 elif result == 'composed':
                     composed.append(f'{target}: {key}  ({where})')
 
+    progress()
     if not checked:
         print('no sources found, so nothing was checked', file=sys.stderr)
         if args.build_dir:
