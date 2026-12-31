@@ -78,6 +78,8 @@ CONSTANT = re.compile(
 )
 STRING_MACRO = re.compile(r'#[ \t]*define[ \t]+([A-Z][A-Z0-9_]+)[ \t]+"([\w\-]+)"')
 CALL_MACRO = re.compile(r'#[ \t]*define[ \t]+([A-Z]\w+)\((\w+)\)[ \t]+"([\w\-]+)"[ \t]*\2\b')
+JOINED = re.compile(r'(?<!define )\b([A-Z][A-Z0-9_]+)\b[ \t]*"([\w\-]*)"')
+CALLED = re.compile(r'\b([A-Z]\w+)\(\s*"([\w\-]*)"\s*\)')
 # Azahar: citra_setting(BaseKeys::name) is "citra_name"
 HANA_FUNCTION = re.compile(r'\b(\w+)\(HanaString \w+\)\s*\{\s*return \(BOOST_HANA_STRING\("(\w+)"\)')
 SETTERS = {'set', 'set_from_config', 'set_bool_from_config', 'set_int_from_config', 'set_float_from_config'}
@@ -434,17 +436,23 @@ def option_keys(texts: list[str]) -> set[str]:
 
     keys: set[str] = set()
     starts: set[str] = set()  # macros which only begin a key
+
+    # One pass over the text each: an emulator has thousands of macros
+    def join(match: re.Match[str]) -> str:
+        if match[1] not in strings:
+            return match[0]
+        starts.add(strings[match[1]])
+        return f'"{strings[match[1]]}{match[2]}"'
+
+    def call(match: re.Match[str]) -> str:
+        return f'"{calls[match[1]]}{match[2]}"' if match[1] in calls else match[0]
+
     for text in texts:
         if strings:
-            starts.update(strings[name] for name in re.findall(rf'(?<!define )\b({"|".join(strings)})\b[ \t]*"', text))
             # NAME "_region" -> "reicast_region"
-            text = re.sub(
-                rf'(?<!define )\b({"|".join(strings)})\b[ \t]*"([\w\-]*)"', lambda m: f'"{strings[m[1]]}{m[2]}"', text
-            )
+            text = JOINED.sub(join, text)
         if calls:
-            text = re.sub(
-                rf'\b({"|".join(calls)})\(\s*"([\w\-]*)"\s*\)', lambda m: f'"{calls[m[1]]}{m[2]}"', text
-            )
+            text = CALLED.sub(call, text)
         keys.update(DEFINITION.findall(text), CONSTANT.findall(text))
         for name, start in builders.items():
             keys.update(start + key for key in re.findall(rf'\b{name}\(\s*(?:\w+::)+(\w+)\s*\)', text))
