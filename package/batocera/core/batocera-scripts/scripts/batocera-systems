@@ -209,7 +209,8 @@ systems = {
         { "md5": "e8e632aa592a61ef373b38af10ed54e1", "zippedFile": "341-0748", "file": "bios/apple2gs.zip" },
         { "md5": "c9e0e059faec0393fc429131a3af4ee9", "zippedFile": "341s0632-2.bin", "file": "bios/apple2gs.zip" },
         { "md5": "68ff96a624237d233e8d4c701f660dd1", "zippedFile": "apple2gs.chr", "file": "bios/apple2gs.zip" },
-        { "md5": "21fd5e524b0cf65907b4c4a3af30d639", "zippedFile": "344s0047.bin", "file": "bios/apple2gs.zip" }
+        { "md5": "21fd5e524b0cf65907b4c4a3af30d639", "zippedFile": "344s0047.bin", "file": "bios/apple2gs.zip" },
+        { "md5": "20a0334c447cb069a040ae5be1d938df", "file": "bios/ROM1", "emulator": "gsplus" }
     ] },
 
     "archimedes": { "name": "Acorn Archimedes", "biosFiles": [
@@ -358,7 +359,7 @@ systems = {
         { "md5": "7a11bfe0cc72886d032e386db68f890c", "file": "bios/dc/airlbios.zip", "emulator": "libretro" }
     ] },
 
-    "bbc": { "name": "BBC Micro", "biosFiles": [
+    "bbcmicro": { "name": "BBC Micro", "biosFiles": [
         { "md5": "", "file": "bios/bbcb.zip" },
         { "md5": "521a197d3623682825f1042c1350feb4", "zippedFile": "basic1.rom", "file": "bios/bbcb.zip" },
         { "md5": "2cc67be4624df4dc66617742571a8e3d", "zippedFile": "basic2.rom", "file": "bios/bbcb.zip" },
@@ -518,7 +519,7 @@ systems = {
         { "md5": "21070aa0496142b886c562bf76d7c113", "zippedFile": "extbas11.rom", "file": "bios/coco2.zip" },
         { "md5": "", "file": "bios/coco2b.zip" },
         { "md5": "c2fc43556eb6b7b25bdf5955bd9df825", "zippedFile": "bas13.rom", "file": "bios/coco2b.zip" },
-        { "md5": "21070aa0496142b886c562bf76d7c113", "zippedFile": "extbas11.rom", "file": "bios/coco2.zip" },
+        { "md5": "21070aa0496142b886c562bf76d7c113", "zippedFile": "extbas11.rom", "file": "bios/coco2b.zip" },
         { "md5": "", "file": "bios/coco3.zip" },
         { "md5": "7233c6c429f3ce1c7392f28a933e0b6f", "zippedFile": "coco3.rom", "file": "bios/coco3.zip" },
         { "md5": "", "file": "bios/coco3p.zip" },
@@ -666,10 +667,6 @@ systems = {
         { "md5": "b91300e55b70227ce98b59c5f02fa8dd", "zippedFile": "fmt_fnt.rom", "file": "bios/fmtownsux.zip" },
         { "md5": "90b5e01d42aaa93e8f4503a5e94e120b", "zippedFile": "fmt_sys_a.rom", "file": "bios/fmtownsux.zip" },
         { "md5": "1a15f6c1b58ec7e5f850118610a787a7", "zippedFile": "mytownsux.rom", "file": "bios/fmtownsux.zip" }
-    ] },
-
-    "freej2me": { "name": "Java ME", "biosFiles": [
-        { "md5": "cc32a17ba36c81172d6f54ab52fa6e6d", "file": "bios/freej2me_plus-lr.jar" }
     ] },
 
     # Gaelco 3D games on Odin
@@ -824,10 +821,6 @@ systems = {
         { "md5": "f78092f15f6ffe15975901ee4e92c680", "file": "bios/gp32166m.bin" }
     ] },
 
-    "gsplus": { "name": "Apple 2 GS", "biosFiles": [
-        { "md5": "20a0334c447cb069a040ae5be1d938df", "file": "bios/ROM1" }
-    ] },
-
     "hikaru": { "name": "Hikaru", "biosFiles": [
         { "md5": "040f9b37a1f802d450379aaec106ec69", "file": "bios/hikaru.zip" },
         { "md5": "e95415b161121bef35ade12367138c63", "file": "bios/mie.zip" }
@@ -843,6 +836,10 @@ systems = {
     "intellivision": { "name": "Mattel Intellivision", "biosFiles": [
         { "md5": "62e761035cb657903761800f4437b8af", "file": "bios/exec.bin" },
         { "md5": "0cd5946c6473e42e8e4c2137785e427f", "file": "bios/grom.bin" }
+    ] },
+
+    "j2me": { "name": "Java ME", "biosFiles": [
+        { "md5": "cc32a17ba36c81172d6f54ab52fa6e6d", "file": "bios/freej2me_plus-lr.jar" }
     ] },
 
     "jaguar": { "name": "Jaguar", "biosFiles": [
@@ -978,7 +975,7 @@ systems = {
 
     "megacd": { "name": "Sega CD", "biosFiles": [
         { "md5": "e66fa1dc5820d254611fdcdba0662372", "file": "bios/bios_CD_E.bin" },
-        { "md5": "854b9150240a198070150e4566ae1290", "file": "bios/bios_CD_U.bin" },
+        { "md5": [ "854b9150240a198070150e4566ae1290", "2efd74e3232ff260e371b99f84024f7f" ], "file": "bios/bios_CD_U.bin" },
         { "md5": "278a9397d192149e84e820ac621a8edd", "file": "bios/bios_CD_J.bin" },
         { "md5": "d3293ebaaa7f4eb2a6766b68a0fb4609", "file": "bios/bios_MD.bin", "emulator": "libretro" },
         { "md5": "840481177270d5642a14ca71ee72844c", "file": "bios/bios_E.sms", "emulator": "libretro" },
@@ -1015,7 +1012,7 @@ systems = {
     # https://docs.libretro.com/library/genesis_plus_gx/#bios
     "megadrive-msu": { "name": "MSU-MD", "biosFiles": [
         { "md5": "e66fa1dc5820d254611fdcdba0662372", "file": "bios/bios_CD_E.bin" },
-        { "md5": "854b9150240a198070150e4566ae1290", "file": "bios/bios_CD_U.bin" },
+        { "md5": [ "854b9150240a198070150e4566ae1290", "2efd74e3232ff260e371b99f84024f7f" ], "file": "bios/bios_CD_U.bin" },
         { "md5": "278a9397d192149e84e820ac621a8edd", "file": "bios/bios_CD_J.bin" },
         { "md5": "d3293ebaaa7f4eb2a6766b68a0fb4609", "file": "bios/bios_MD.bin", "emulator": "libretro" },
         { "md5": "840481177270d5642a14ca71ee72844c", "file": "bios/bios_E.sms", "emulator": "libretro" },
@@ -1185,7 +1182,7 @@ systems = {
 
     # https://github.com/libretro/libretro-super/blob/master/dist/info/flycast_libretro.info
     "naomi": { "name": "Naomi", "biosFiles": [
-        { "md5": "eb4099aeb42ef089cfe94f8fe95e51f6", "file": "bios/dc/naomi.zip" },
+        { "md5": [ "eb4099aeb42ef089cfe94f8fe95e51f6", "526eda1e2a7920c92c88178789d71d84" ], "file": "bios/dc/naomi.zip" },
         { "md5": "", "file": "bios/dc/hod2bios.zip" },
         { "md5": "", "file": "bios/dc/f355bios.zip" },
         { "md5": "", "file": "bios/dc/f355dlx.zip" },
@@ -1454,6 +1451,11 @@ systems = {
         { "md5": "21038400dc633070a78ad53090c53017", "file": "bios/ps2/ps2-0230a-20080220.bin" }
     ] },
 
+    # https://www.playstation.com/en-us/support/hardware/ps3/system-software/
+    "ps3": { "name": "PlayStation 3", "biosFiles": [
+        { "md5": "", "file": "bios/PS3UPDAT.PUP", "emulator": "rpcs3" }
+    ] },
+
     # https://www.playstation.com/en-us/support/hardware/psvita/system-software/
     # http://dus01.psp2.update.playstation.net/update/psp2/image/2022_0209/sd_59dcf059d3328fb67be7e51f8aa33418/PSP2UPDAT.PUP?dest=us
     "psvita": { "name": "PS Vita", "biosFiles": [
@@ -1488,7 +1490,7 @@ systems = {
 
     # https://docs.libretro.com/library/snes9x/#bios
     "satellaview": { "name": "Satellaview", "biosFiles": [
-        { "md5": "96cf17bf589fcbfa6f8de2dc84f19fa2", "file": "bios/BS-X.bin" },
+        { "md5": [ "96cf17bf589fcbfa6f8de2dc84f19fa2", "fed4d8242cfbed61343d53d48432aced" ], "file": "bios/BS-X.bin" },
         { "md5": "3d81b45fa0c2aa8b852dfb1ece7c0971", "file": "bios/dsp1.data.rom", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "ae209fbe789fbf11a48aea5ab1197321", "file": "bios/dsp1.program.rom", "emulator": "libretro", "core": "mesen-s" },
         { "md5": "1e3f568634a7d8284020dddc0ae905bc", "file": "bios/dsp1b.data.rom", "emulator": "libretro", "core": "mesen-s" },
@@ -1721,6 +1723,10 @@ systems = {
     "supracan": { "name": "Supr'A'can", "biosFiles": [
         { "md5": "53c4343e062bb3b337370bbb58e64d16", "zippedFile": "internal_68k.bin", "file": "bios/supracan.zip" },
         { "md5": "da6cebe6b22a91a34a67074adbbec3a3", "file": "bios/umc6650.zip" }
+    ] },
+
+    "switch": { "name": "Nintendo Switch", "biosFiles": [
+        { "md5": "", "file": "bios/switch/prod.keys", "emulator": "ryujinx" }
     ] },
 
     # https://github.com/WizzardSK/eka2l1-libretro
