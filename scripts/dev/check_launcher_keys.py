@@ -147,6 +147,37 @@ def writes_in(path: Path) -> tuple[tuple[str, int, bool], ...]:
     return tuple(writes)
 
 
+def replaced_lines(files: set[Path]) -> set[tuple[Path, int]]:
+    """Return the lines of parent methods that a subclass replaces without calling them.
+
+    A core built on another one, as DoubleCherryGB is on TGBDual, does not write
+    the keys of the methods it replaces.
+    """
+    classes = {node.name: (path, node) for path in files for node in ast.walk(parse(path)) if isinstance(node, ast.ClassDef)}
+    parents = {base.id for _, node in classes.values() for base in node.bases if isinstance(base, ast.Name)}
+    lines: set[tuple[Path, int]] = set()
+    for name, (child, node) in classes.items():
+        # only a class nothing else here builds on is the one that runs
+        if name in parents:
+            continue
+        own = {
+            method.name
+            for method in node.body
+            if isinstance(method, ast.FunctionDef)
+            and not any(isinstance(n, ast.Name) and n.id == 'super' for n in ast.walk(method))
+        }
+        for base in node.bases:
+            if isinstance(base, ast.Name) and base.id in classes:
+                path, parent = classes[base.id]
+                # in one file, the parent can be a core of its own
+                if path == child:
+                    continue
+                for method in parent.body:
+                    if isinstance(method, ast.FunctionDef) and method.name in own:
+                        lines |= {(path, n) for n in range(method.lineno, (method.end_lineno or method.lineno) + 1)}
+    return lines
+
+
 def variable(package: str, name: str, text: str) -> str | None:
     prefix = package.upper().replace('-', '_')
     match = re.search(rf'^{prefix}_{name}\s*=\s*(.+?)\s*$', text, re.M)
@@ -320,9 +351,9 @@ def lookup(key: str, texts: list[str]) -> str:
     tails = [''.join(parts[i:]) for i in range(2, len(parts), 2)]
     if re.search(r'\d', key):
         tails.append(re.split(r'\d+', key)[-1].lstrip('_-.'))
-    # a short end only counts with its separator, as in PREFIX "_rom"
+    # a short end only counts with its separator, as in PREFIX "_rom" or "{}_subtype"
     end = ''.join(parts[-2:])
-    if len(parts) > 2 and is_quoted(end, texts):
+    if len(parts) > 2 and is_quoted(end, texts, ('', '{}', '%s')):
         return 'composed'
     for tail in tails:
         if len(tail) >= 4 and is_quoted(tail, texts, ('', '_', '-', '.')):
@@ -437,8 +468,11 @@ def main() -> int:
 
         # keys for a core go to the core, the rest of its config to retroarch
         groups: dict[bool, dict[str, str]] = {True: {}, False: {}}
+        replaced = replaced_lines(files)
         for path in sorted(files):
             for key, line, is_core in writes_in(path):
+                if (path, line) in replaced:
+                    continue
                 groups[is_core and core is not None].setdefault(key, f'{path.relative_to(ROOT).as_posix()}:{line}')
 
         for is_core, keys in groups.items():
