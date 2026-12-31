@@ -82,7 +82,7 @@ Emulationstation|[es-theme-carbon](http://github.com/hancock33/es-theme-carbon)|
 Emulators|[amiberry](http://github.com/BlitterStudio/amiberry)|v8.6.2|Dec 31, 2026
 Emulators|[applewin](https://github.com/audetto/AppleWin.git)|71a0a425dc68420f77a9d563fa649659742a7290|Dec 31, 2026
 Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|1bb12d9330589184965e71e370751a0c1a0854c0|Dec 23, 2026
-Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261230|Dec 30, 2026
+Emulators|[armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261231|Dec 31, 2026
 Emulators|[azahar](https://github.com/azahar-emu/azahar.git)|2128.0-alpha2|Dec 31, 2026
 Emulators|[batocera-bezel](http://github.com/batocera-linux/batocera-bezel)|96c8f8650ff8c8d324c611621643751c1226de68|Sept 25, 2026
 Emulators|[bigpemu](https://www.richwhitehouse.com/jaguar/builds)|v1221|May 10, 2026
@@ -114,7 +114,7 @@ Emulators|[libretro-81](http://github.com/libretro/81-libretro)|23d3c04f6b0ad608
 Emulators|[libretro-anybor](http://github.com/retrodiv/AnyBOR-libretro)|3cc487009306f7ebc299b3b8ffe951f86ab3343d|Dec 31, 2026
 Emulators|[libretro-anygm](http://github.com/retrodiv/AnyGM-libretro)|959649bd1849c39c3641c5d04da9272629785818|Nov 28, 2026
 Emulators|[libretro-arduous](https://github.com/libretro/arduous.git)|831b83e67ad46e8c86b8165649ff81bc6fc6c157|Sept 20, 2026
-Emulators|[libretro-armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261230|Dec 30, 2026
+Emulators|[libretro-armsx2](https://github.com/ARMSX2/ARMSX2.git)|nightly-20261231|Dec 31, 2026
 Emulators|[libretro-atari800](http://github.com/libretro/libretro-atari800)|976efff635e8b9f5503e340964181321d4dba578|Dec 28, 2026
 Emulators|[libretro-azahar](https://github.com/azahar-emu/azahar.git)|2128.0-alpha2|Dec 31, 2026
 Emulators|[libretro-beetle-lynx](http://github.com/libretro/beetle-lynx-libretro)|fcdefcfb3c11d6d2e71be076a5d3df2e88ab73ed|Apr 20, 2026
@@ -163,11 +163,11 @@ Emulators|[libretro-freej2me](http://github.com/TASEmulators/freej2me-plus)|1.53
 Emulators|[libretro-fuse](http://github.com/libretro/fuse-libretro)|17dc5532aa29448a764a922a1b99f57d5e308dde|Dec 02, 2026
 Emulators|[libretro-gambatte](http://github.com/libretro/gambatte-libretro)|5ab5012179b54dd2f8c142f324d3e714c98cecac|Dec 25, 2026
 Emulators|[libretro-gametank](http://github.com/SundownerSport/gametank-libretro)|v1.0.2|Nov 02, 2026
-Emulators|[libretro-gearboy](http://github.com/drhelius/Gearboy)|c3251bd6763efe93872582c8ecd6ea518eff0b8c|Dec 31, 2026
-Emulators|[libretro-gearcoleco](http://github.com/drhelius/Gearcoleco)|7bc42be333f2c77561f1fa1ae53d36ff7f4fe4da|Dec 31, 2026
-Emulators|[libretro-geargrafx](http://github.com/drhelius/Geargrafx)|6bf5b3f61d143c3d8a2741403d71274d49751cea|Dec 31, 2026
-Emulators|[libretro-gearlynx](http://github.com/drhelius/Gearlynx)|84cbfb86afdcd1ffe3fb6f798e04b6476f2a7b2c|Dec 31, 2026
-Emulators|[libretro-gearsystem](http://github.com/drhelius/Gearsystem)|8011ea6f6b9b5092205b861a0a08f6bde001189b|Dec 31, 2026
+Emulators|[libretro-gearboy](http://github.com/drhelius/Gearboy)|4b2e5b6875aae6677532955e6e97493134d21359|Dec 31, 2026
+Emulators|[libretro-gearcoleco](http://github.com/drhelius/Gearcoleco)|9e006414ffe0c25b9036591e22d824d98ccde606|Dec 31, 2026
+Emulators|[libretro-geargrafx](http://github.com/drhelius/Geargrafx)|97eacd12a0235f6d44817fc2980c3875de361eb2|Dec 31, 2026
+Emulators|[libretro-gearlynx](http://github.com/drhelius/Gearlynx)|f5adf717c3f0e708f353789d8a74f95f235bd36c|Dec 31, 2026
+Emulators|[libretro-gearsystem](http://github.com/drhelius/Gearsystem)|46bb2be331105f0d27bbc854866a672034063a5b|Dec 31, 2026
 Emulators|[libretro-genesisplusgx-expanded](http://github.com/RapidEdwin08/Genesis-Plus-GX-Expanded-Rom-Size)|181e8f93440b11d26e305eb42198fdfae3c8d237|Mar 30, 2026
 Emulators|[libretro-genesisplusgx-wide](http://github.com/libretro/Genesis-Plus-GX-Wide)|b7ad005431f5f0b55e559f6d598d1ed2479bf13b|Jul 28, 2026
 Emulators|[libretro-genesisplusgx](http://github.com/ekeeke/Genesis-Plus-GX)|6f6d34f43e4bb691588361f99f0733b78424c698|Dec 20, 2026
@@ -204,7 +204,7 @@ Emulators|[libretro-noods](http://github.com/jonian/libretro-noods)|9a2665306927
 Emulators|[libretro-nuance](https://github.com/andkrau/NuanceResurrection.git)|8646db58e05e8be638e3731ccd25f720a7134668|Dec 29, 2026
 Emulators|[libretro-nxengine](http://github.com/libretro/nxengine-libretro)|fd1c0686f8b4c0aea9b5addbc077e3ad7da23bb7|Aug 22, 2026
 Emulators|[libretro-o2em](http://github.com/libretro/libretro-o2em)|14629e951febf3ff15d3ecb47cc8b4d010e8f535|Dec 13, 2026
-Emulators|[libretro-odin](https://github.com/WizzardSK/odin-libretro.git)|4fe651b5a7ed4b976f4b327e092349ecfe67d41e|Dec 17, 2026
+Emulators|[libretro-odin](https://github.com/WizzardSK/odin-libretro.git)|66f36254481a202da4902eeaee6774722d436a3c|Dec 31, 2026
 Emulators|[libretro-opencdi](http://github.com/sigsantilio/opencdi)|v0.4.6|Dec 18, 2026
 Emulators|[libretro-opera](http://github.com/libretro/opera-libretro)|ad9d717a44076282f059830ddf52f716bbd844d2|Dec 16, 2026
 Emulators|[libretro-p2000t](http://github.com/p2000t/M2000)|dd0e04b12526e79ffd4dec27ba8969f36a627e9d|Oct 31, 2026
@@ -287,7 +287,7 @@ Emulators|[opencdi](http://github.com/sigsantilio/opencdi)|v0.4.6|Dec 18, 2026
 Emulators|[openmsx](http://github.com/openMSX/openMSX)|RELEASE_22_0|Oct 28, 2026
 Emulators|[openraven](http://github.com/wuzzy450/OpenRaven)|v1.1.5|Dec 09, 2026
 Emulators|[pcsx2-patches](http://github.com/PCSX2/pcsx2_patches)|1b2f9080d45ea626df84b818bcedf23c6edd635b|Dec 18, 2026
-Emulators|[pcsx2](http://github.com/pcsx2/pcsx2)|v2.9.276|Dec 30, 2026
+Emulators|[pcsx2](http://github.com/pcsx2/pcsx2)|v2.9.277|Dec 31, 2026
 Emulators|[pcsx2x6-patches](http://github.com/PS2Homebrew-arcade/pcsx2x6_patches)|940ecc4c2e7ee3bc6a7a9ca55be576775871b5fe|Sept 01, 2026
 Emulators|[pcsx2x6](http://github.com/PS2Homebrew-arcade/pcsx2x6)|v0.4.3|Dec 29, 2026
 Emulators|[ppsspp](https://github.com/hrydgard/ppsspp.git)|v2.0.2|Dec 22, 2026
@@ -310,12 +310,12 @@ Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46552|Dec 23, 2026
 Emulators|[vita3k](https://github.com/vita3k/vita3k)|51b2c0be542a3367ff73aa56a885900555b58578|Dec 31, 2026
 Emulators|[x16emu](http://github.com/X16Community/x16-emulator)|r49|Nov 19, 2025
 Emulators|[x360db](https://raw.githubusercontent.com/xenia-manager/x360db/)|3a673638ca22bd78a4768f3d7730dceb40e9ec32|Nov 5, 2026
-Emulators|[xbased](http://github.com/crazyriddler/xbased)|v1.4.13|Dec 31, 2026
+Emulators|[xbased](http://github.com/crazyriddler/xbased)|v1.4.14|Dec 31, 2026
 Emulators|[xemu-chihiro](https://github.com/Tovarichtch/xemu.git)|e66fe47cdaa781966ffd9a7112200ade04c1a531|Oct 03, 2026
 Emulators|[xemu](https://github.com/xemu-project/xemu.git)|v0.8.141|Nov 26, 2026
 Emulators|[xenia-edge-patches](http://github.com/xenia-canary/game-patches)|d8d5817a7ab6972664eb99cefea566d2357799a8|Dec 23, 2026
 Emulators|[xenia-edge-xstorage](http://github.com/AdrianCassar/TitleManagedStorageArchiveXbox360)|f7f5c72f2a9f41d28fef2b927639eaf3102111c3|Dec 12, 2026
-Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|2ea7065ece17bbd6f6176b7690c3d6babf3976e4|Dec 31, 2026
+Emulators|[xenia-edge](https://github.com/has207/xenia-edge.git)|8cea012315ad6485cdbc849b77b8c912657f4eca|Dec 31, 2026
 Emulators|[xroar](https://www.6809.org.uk/xroar/dl)|1.13.1|Nov 15, 2026
 Emulators|[ymir](https://github.com/ymir-emu/Ymir)|v0.4.3|Dec 14, 2026
 Engines|[bgfx](http://github.com/bkaradzic/bgfx.cmake)|v1.178.9699-627|Dec 17, 2026
@@ -453,7 +453,7 @@ Ports|[bloodmod](http://github.com/dhewm/dhewm3-sdk)|67bc24c623232efd947f9005026
 Ports|[blues](http://github.com/twojstaryzdomu/blues)|a12e0a8cc4b3a8ce9d9f411592037b1ee27fc751|Dec 28, 2024
 Ports|[bstone](http://github.com/bibendovsky/bstone)|v1.3.4|May 27, 2026
 Ports|[cannonball](http://github.com/djyt/cannonball)|27493ebf62be3498dff93ed6a45e8e2db819bae1|Jan 30, 2022
-Ports|[catacombgl](http://github.com/ArnoAnsems/CatacombGL)|32727c7a5d05a79cb6b7ca979220e0c9b90fa366|Dec 30, 2026
+Ports|[catacombgl](http://github.com/ArnoAnsems/CatacombGL)|684f0dc78daff810bdc064a4240643c84e55b446|Dec 31, 2026
 Ports|[cdogs](http://github.com/cxong/cdogs-sdl)|2.5.0|Oct 16, 2026
 Ports|[cdoom](http://github.com/dhewm/dhewm3-sdk)|60f24e4fe4bf758fe92010654f633572fcbcec9d|Jun 07, 2026
 Ports|[cgenius](https://github.com/gerstrong/Commander-Genius)|58a3c4fd0782fa2a087e38a039599b2ecf69ccc9|Sept 30, 2026
@@ -510,9 +510,9 @@ Ports|[serioussam](http://github.com/tx00100xt/SeriousSamClassic-VK)|510d36f901c
 Ports|[sikkmod](http://github.com/dhewm/dhewm3-sdk)|8dd804c33eed764ef96887dd7f1f42f64eebd7f8|Jun 07, 2026
 Ports|[sm64port](http://github.com/sm64pc/sm64ex)|d7ca2c04364a6dd0dac58b47151e04e26887e6f0|Dec 17, 2024
 Ports|[sonic-mania](https://github.com/RSDKModding/Sonic-Mania-Decompilation)|a6daef9262660291bcb52571c52eb57bf19ee60c|Dec 10, 2026
-Ports|[sonic2013](http://github.com/RSDKModding/RSDKv4-Decompilation)|2abc06cb3bef32c77a7cacdb4e9ebb3a59459401|Dec 28, 2026
+Ports|[sonic2013](http://github.com/RSDKModding/RSDKv4-Decompilation)|daa8f0bdf107a59e9edd0c9202f51c96ab35b054|Dec 31, 2026
 Ports|[sonic3-air](http://github.com/Eukaryot/sonic3air)|v26.08.15.0-test|Aug 15, 2026
-Ports|[soniccd](http://github.com/RSDKModding/RSDKv3-Decompilation)|2fb3457e4e53abd53a9efb0b37e7d57de1fd0623|Dec 28, 2026
+Ports|[soniccd](http://github.com/RSDKModding/RSDKv3-Decompilation)|6be9c0a2f8c753e9a1256e9dbe1867f4d274eb04|Dec 31, 2026
 Ports|[sonicnexus](http://github.com/RSDKModding/RSDKv2-Decompilation)|cc411106137dca8d3936c709d6a1875aa788fd9c|Jul 01, 2026
 Ports|[spacecadetpinball-hd](http://github.com/Abzac/Space-Cadet-HD-Remastered)|v7.6.2|Dec 25, 2026
 Ports|[spacecadetpinball](http://github.com/k4zmu2a/SpaceCadetPinball)|cb9b7b886244a27773f66b0b19fdc2998392565e|Aug 21, 2024
@@ -528,7 +528,7 @@ Ports|[theforceengine](http://github.com/TheForceEngine/TheForceEngine)|v.1.30.1
 Ports|[trx](http://github.com/LostArtefacts/TRX)|trx-1.13|Dec 24, 2026
 Ports|[uqm](https://git.code.sf.net/p/sc2/uqm)|3ec5f474b366d7ecc72bec6dfe23367520a1918d|Nov 21, 2026
 Ports|[uzdoom](http://github.com/UZDoom/UZDoom)|85237e7b707954bbbeb05784a9767e0949e78aa5|Dec 30, 2026
-Ports|[vcmi](https://github.com/vcmi/vcmi.git)|1.8.0|Dec 24, 2026
+Ports|[vcmi](https://github.com/vcmi/vcmi.git)|1.8.1|Dec 31, 2026
 Ports|[vkquake](http://github.com/Novum/vkQuake)|1.38.0|Dec 15, 2026
 Ports|[vkquake2](http://github.com/kondrak/vkQuake2)|1.5.10|Aug 04, 2026
 Ports|[vkquake3](http://github.com/suijingfeng/vkQuake3)|650bd625eb725446279c6176804b554e2e1c98f3|Jun 14, 2026
