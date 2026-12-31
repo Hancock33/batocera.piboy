@@ -57,6 +57,10 @@ SETTERS = {'set', 'set_from_config', 'set_bool_from_config', 'set_int_from_confi
 # Objects holding settings, as opposed to environment variables, events and images
 CONFIG_NAME = re.compile(r'conf|cfg|ini|settings|options|toml|yml|yaml|json|hotkeys|^gfx$', re.I)
 CORE_OPTIONS = re.compile(r'core_?(options|settings)', re.I)
+# Shipped as binaries, there is no source to check against
+BINARY_ONLY = {'bigpemu', 'demul'}
+# Emulators built from more packages than the one beside their yml
+MORE_PACKAGES = {'mupen64plus': 'mupen64plus-*.mk'}
 SOURCE_SUFFIXES = frozenset(
     '.c .cc .cpp .cxx .h .hh .hpp .hxx .inc .inl .m .mm .java .kt .rs .go .cs .py .js .ts .lua .sh .nim .d .zig '
     '.pas .qml .ui .xml .json .ini .cfg .toml .yml .yaml .info .def .in .txt'.split()
@@ -83,6 +87,8 @@ def writes_in(path: Path) -> tuple[tuple[str, int, bool], ...]:
 
     def add(node: ast.expr, is_core: bool) -> None:
         if key := text_of(node):
+            # id Tech config lines are written as "seta name"
+            key = re.sub(r'^seta? ', '', key)
             writes.append((key, node.lineno, is_core))
 
     for node in ast.walk(parse(path)):
@@ -128,6 +134,8 @@ def load_packages() -> dict[tuple[str, str | None], set[Path]]:
         packages[(aliases.get(emulator, emulator), core)] |= makefiles
         if core:
             packages[(core, None)] |= makefiles
+    for emulator, pattern in MORE_PACKAGES.items():
+        packages[(emulator, None)] |= set(PACKAGES.rglob(pattern))
     return packages
 
 
@@ -187,6 +195,7 @@ def download(url: str, directory: Path) -> None:
             archive.extractall(directory, filter='data')
 
 
+@cache
 def build_dir_source(makefile: Path, build_dir: Path) -> Path | None:
     package = makefile.stem
     text = makefile.read_text(encoding='utf-8')
@@ -194,7 +203,24 @@ def build_dir_source(makefile: Path, build_dir: Path) -> Path | None:
     if not version:
         return None
     path = build_dir / f'{package}-{expand(package, version, text).replace("/", "_")}'
-    return path if path.is_dir() else None
+    if path.is_dir():
+        return path
+
+    # the build may be older than the .mk, take its version of the package
+    def owner(name: str) -> str:
+        return max((p for p in package_names() if name.startswith(f'{p}-')), key=len, default='')
+
+    others = [p for p in build_dir.glob(f'{package}-*') if p.is_dir() and owner(p.name) == package]
+    if not others:
+        return None
+    newest = max(others, key=lambda p: p.stat().st_mtime)
+    print(f'{package}: the .mk has {version}, checking {newest.name}', file=sys.stderr)
+    return newest
+
+
+@cache
+def package_names() -> frozenset[str]:
+    return frozenset(path.stem for path in PACKAGES.rglob('*.mk'))
 
 
 @cache
@@ -227,6 +253,10 @@ def lookup(key: str, texts: list[str]) -> str:
     names = [key, key.split('\\')[0], key.rsplit('/', 1)[-1]]
     if any(has_word(name, text) for name in names if name for text in texts):
         return 'found'
+    # numbered keys such as ISOPath0 are often written as "ISOPath{}"
+    if (stem := key.rstrip('0123456789')) != key and len(stem) >= 4:
+        if any(re.search(rf'["\']{re.escape(stem)}(?![A-Za-z0-9])', text) for text in texts):
+            return 'composed'
     # the key may be joined from a prefix and a name, or a name and a player number
     parts = re.split(r'([_\-.])', key)
     tails = [''.join(parts[i:]) for i in range(2, len(parts), 2)]
@@ -270,6 +300,8 @@ def main() -> int:
 
     def sources(name: str, makefiles: set[Path]) -> list[str]:
         directories = list(given.get(name, []))
+        if not directories and name in BINARY_ONLY:
+            return []
         if not directories:
             for makefile in sorted(makefiles):
                 found = build_dir_source(makefile, args.build_dir) if args.build_dir else None
