@@ -24,7 +24,6 @@ ledspicer.mk
 libdovi.mk
 libfreeaptx.mk
 libgme.mk
-libretro-amiberry.mk
 libretro-armsx2.mk
 libretro-azahar.mk
 libretro-freej2me.mk

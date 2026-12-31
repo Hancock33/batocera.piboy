@@ -111,7 +111,6 @@ Emulators|[hypseus-singe](http://github.com/DirtBagXon/hypseus-singe)|a16e2521ee
 Emulators|[keisho](https://github.com/Keisho-Emu/Keisho.git)|v0.9.66|Dec 28, 2026
 Emulators|[libretro-2048](http://github.com/libretro/libretro-2048)|39333f7b13dc4daea7c151d9c38d22b961246343|Aug 19, 2026
 Emulators|[libretro-81](http://github.com/libretro/81-libretro)|23d3c04f6b0ad608a70a6a958aa2164952a35444|Dec 14, 2026
-Emulators|[libretro-amiberry](https://github.com/BlitterStudio/amiberry.git)|v8.6.1|Dec 27, 2026
 Emulators|[libretro-anybor](http://github.com/retrodiv/AnyBOR-libretro)|0f96124a6c3593905e1e593db8b4c297187e6de7|Dec 30, 2026
 Emulators|[libretro-anygm](http://github.com/retrodiv/AnyGM-libretro)|959649bd1849c39c3641c5d04da9272629785818|Nov 28, 2026
 Emulators|[libretro-arduous](https://github.com/libretro/arduous.git)|831b83e67ad46e8c86b8165649ff81bc6fc6c157|Sept 20, 2026
@@ -134,7 +133,6 @@ Emulators|[libretro-blastem](http://github.com/libretro/blastem)|efdf9c9018ad8cb
 Emulators|[libretro-bluemsx](http://github.com/libretro/blueMSX-libretro)|75de53a3c851e1e951f09add6b59314cdf06b46b|Nov 25, 2026
 Emulators|[libretro-boom3](http://github.com/libretro/boom3)|28b8e5e4b985c4a7b1776fb9757bb53717a45716|Dec 31, 2026
 Emulators|[libretro-bsnes-hd](http://github.com/DerKoun/bsnes-hd)|fc26b25ea236f0f877f0265d2a2c37dfd93dfde9|Dec 05, 2025
-Emulators|[libretro-bsnes-jg](http://github.com/libretro/bsnes-jg)|83d5d097490cfc16be7d4d9025d62bdcf6a652a4|Dec 28, 2026
 Emulators|[libretro-bsnes](http://github.com/libretro/bsnes-libretro)|8bed8ea19c7b052daba8dd78cb456d29a4718988|Dec 28, 2026
 Emulators|[libretro-cannonball](http://github.com/libretro/cannonball)|2e3aa8b7cc447e803be93b2222eacdfacd4e5ddc|Dec 19, 2026
 Emulators|[libretro-cap32](http://github.com/libretro/libretro-cap32)|53ad3c3757fb8a7db1e77188248414be21ae20a0|Dec 09, 2026
@@ -192,7 +190,6 @@ Emulators|[libretro-lutro](http://github.com/libretro/libretro-lutro)|7784e02033
 Emulators|[libretro-mame](https://github.com/Hancock33/batocera-mame-builds/releases)|mame0289|Jul 31, 2026
 Emulators|[libretro-mame2003-plus](http://github.com/libretro/mame2003-plus-libretro)|d97e113e5b8ed624716ac837b77d8cc3ff68e96c|Dec 31, 2026
 Emulators|[libretro-melonds-ds](http://github.com/JesseTG/melonds-ds)|f394adbacb5722ee97c1b37c8064da9a25818310|Sept 27, 2026
-Emulators|[libretro-melonds](http://github.com/libretro/melonds)|e67278ed388452bce6d41b54180d26065fd65e21|Dec 24, 2026
 Emulators|[libretro-mesen](http://github.com/libretro/Mesen)|db07fcfce64cb09e95b4c61bff39d94c457eeddb|Nov 25, 2026
 Emulators|[libretro-mesens](http://github.com/libretro/Mesen-S)|9e4fdeb9b336470bc96beb8765b2e79c86a2da1e|Aug 23, 2026
 Emulators|[libretro-mgba](http://github.com/mgba-emu/mgba)|1bc75c169125bd3114a5487fd93e4fd871282c2b|Dec 30, 2026

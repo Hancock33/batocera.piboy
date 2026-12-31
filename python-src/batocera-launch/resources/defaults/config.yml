@@ -673,7 +673,7 @@ nblood:
   core:     nblood
 nds:
   emulator: libretro
-  core:     melonds
+  core:     melondsds
 neogeo:
   emulator: libretro
   core:     fbneo

@@ -44,7 +44,7 @@ GROUPS = {
         "libretro-genesisplusgx-expanded", "libretro-genesisplusgx-wide", "libretro-gpsp",
         "libretro-gw", "libretro-handy", "libretro-hatari", "libretro-hatarib",
         "libretro-imame", "libretro-kronos", "libretro-lowresnx", "libretro-lutro",
-        "libretro-mame", "libretro-mame2003-plus", "libretro-melonds", "libretro-melonds-ds",
+        "libretro-mame", "libretro-mame2003-plus", "libretro-melonds-ds",
         "libretro-mesen", "libretro-mesens", "libretro-mgba", "libretro-minivmac",
         "libretro-mrboom", "libretro-mupen64plus-next", "libretro-neocd", "libretro-nestopia",
         "libretro-nxengine", "libretro-o2em", "libretro-opera", "libretro-parallel-n64",

@@ -1248,7 +1248,7 @@ systems = {
         { "md5": "87b665fce118f76251271c3732532777", "file": "bios/dsi_bios9.bin" },
         { "md5": "", "file": "bios/dsi_firmware.bin" }, # ideally - 74f23348012d7b3e1cc216c47192ffeb
         { "md5": "", "file": "bios/dsi_nand.bin" }, # ideally - d71edf897ddd06bf335feeb68edeb272
-        { "md5": "", "file": "bios/dsi_sd_card.bin", "emulator": "libretro", "core": "melonds" },
+        { "md5": "", "file": "bios/dsi_sd_card.bin", "emulator": "libretro", "core": "melondsds" },
         { "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6", "file": "bios/gba_bios.bin", "emulator": "libretro" },
         { "md5": "", "file": "bios/nds_sd_card.bin", "emulator": "libretro", "core": "noods" },
         { "md5": "dbfce9db9deaa2567f6a84fde55f9680", "file": "bios/cgb_boot.bin", "emulator": "libretro", "core": "skyemu" },

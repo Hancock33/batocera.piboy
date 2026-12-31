@@ -217,7 +217,6 @@ Ports|[sonic2013](http://github.com/RSDKModding/RSDKv4-Decompilation)|2abc06cb3b
 Ports|[soniccd](http://github.com/RSDKModding/RSDKv3-Decompilation)|2fb3457e4e53abd53a9efb0b37e7d57de1fd0623|Dec 28, 2026
 Emulators|[libretro-atari800](http://github.com/libretro/libretro-atari800)|976efff635e8b9f5503e340964181321d4dba578|Dec 28, 2026
 Emulators|[libretro-bsnes](http://github.com/libretro/bsnes-libretro)|8bed8ea19c7b052daba8dd78cb456d29a4718988|Dec 28, 2026
-Emulators|[libretro-bsnes-jg](http://github.com/libretro/bsnes-jg)|83d5d097490cfc16be7d4d9025d62bdcf6a652a4|Dec 28, 2026
 Emulators|[libretro-gearboy](http://github.com/drhelius/Gearboy)|cb251628146d40d4c493c61ef8ad21dd9826ddda|Dec 28, 2026
 Emulators|[libretro-gearsystem](http://github.com/drhelius/Gearsystem)|5df4bb34d4ff665960cc7a824ec2de55c13089ee|Dec 28, 2026
 Emulators|[libretro-gpsp](http://github.com/libretro/gpsp)|e887ade1761fbd7622ad0f41e7966741b8e7e8ba|Dec 28, 2026
@@ -232,7 +231,6 @@ Ports|[dxx-rebirth](http://github.com/dxx-rebirth/dxx-rebirth)|3701664cf381e2dde
 Controllers|[sdl2-gamecontrollerdb](http://github.com/mdqinc/SDL_GameControllerDB)|ad9777100860e892d4970b7061e0efddd08f9f8a|Dec 27, 2026
 Controllers|[xpi_gamecon_rpi](http://github.com/hancock33/piboycontrols)|8b2ec9b36c0c7aee7a51edd88388b145594ae0d7|Dec 27, 2026
 Engines|[openxr-sdk](http://github.com/KhronosGroup/OpenXR-SDK-Source)|release-1.1.67|Dec 27, 2026
-Emulators|[libretro-amiberry](https://github.com/BlitterStudio/amiberry.git)|v8.6.1|Dec 27, 2026
 Emulators|[libretro-beetle-pce](http://github.com/libretro/beetle-pce-libretro)|9d29fc8ba166da895ea883bf70eba8cfc9b759d1|Dec 27, 2026
 Emulators|[libretro-flycast](https://github.com/flyinghead/flycast.git)|fca27f0acddac84e997ecf4bfb2e6e12a8df8ecc|Dec 27, 2026
 Emulators|[libretro-swanstation](http://github.com/libretro/swanstation)|b3ba8349cb284da25ee05404818bfc533711fa47|Dec 27, 2026
@@ -263,7 +261,6 @@ Python|[python-pygame2](http://github.com/pygame-community/pygame-ce)|2.5.9|Dec 
 Ports|[trx](http://github.com/LostArtefacts/TRX)|trx-1.13|Dec 24, 2026
 Emulators|[libretro-beetle-saturn](http://github.com/libretro/beetle-saturn-libretro)|863e8760cc0a5017419b693821b18b1279f52272|Dec 24, 2026
 Emulators|[libretro-blastem](http://github.com/libretro/blastem)|efdf9c9018ad8cba7700cd19b9b706da12aa9f0a|Dec 24, 2026
-Emulators|[libretro-melonds](http://github.com/libretro/melonds)|e67278ed388452bce6d41b54180d26065fd65e21|Dec 24, 2026
 Emulators|[arcadeduck](http://github.com/StillJC/ArcadeDuck)|1bb12d9330589184965e71e370751a0c1a0854c0|Dec 23, 2026
 Emulators|[sugarbox](https://github.com/Tom1975/SugarboxV2.git)|f311717d4faddd8de189600c4357f7ce6ef80ca3|Dec 23, 2026
 Emulators|[vice](http://github.com/VICE-Team/svn-mirror)|r46552|Dec 23, 2026
