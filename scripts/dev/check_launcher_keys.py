@@ -253,6 +253,9 @@ def main() -> int:
         parser.error('give --build-dir, --fetch or --source')
     if args.build_dir and not args.build_dir.is_dir():
         parser.error(f'{args.build_dir} is not a directory')
+    # also accept the output directory that holds build/
+    if args.build_dir and (args.build_dir / 'build').is_dir():
+        args.build_dir /= 'build'
     given: dict[str, list[Path]] = defaultdict(list)
     for item in args.source:
         name, _, directory = item.partition('=')
@@ -322,6 +325,11 @@ def main() -> int:
                 elif result == 'composed':
                     composed.append(f'{target}: {key}  ({where})')
 
+    if not checked:
+        print('no sources found, so nothing was checked', file=sys.stderr)
+        if args.build_dir:
+            print(f'expected directories such as <package>-<version> in {args.build_dir}', file=sys.stderr)
+
     reports = [('missing', missing), ('unchecked', unchecked)]
     if args.composed:
         reports.insert(1, ('composed', composed))
@@ -330,7 +338,7 @@ def main() -> int:
         print('\n'.join(lines))
     print(f'\n{checked} keys checked, {len(composed)} composed')
 
-    return 1 if missing else 0
+    return 1 if missing or not checked else 0
 
 
 if __name__ == '__main__':
