@@ -23,6 +23,15 @@ Reports:
 A key that is found may still be ignored: short names such as "width" match
 almost any source. Values are not checked, and neither are keys built at run
 time.
+
+--new works the other way round, for libretro cores only: it lists the core
+options in the source that batocera-launch never names.
+
+    check_launcher_keys.py --build-dir DIR --new             not yet accepted
+    check_launcher_keys.py --build-dir DIR --new --accept    accept them all
+
+Accepted options are kept in check_launcher_keys.known, so that later runs only
+report what a core has added. Keys a core builds from macros are not seen.
 """
 
 from __future__ import annotations
@@ -46,6 +55,7 @@ from check_launcher_options import (  # noqa: E402
     LIBRETRO,
     MAME,
     ROOT,
+    is_named,
     load_aliases,
     load_launchers,
     parse,
@@ -53,6 +63,11 @@ from check_launcher_options import (  # noqa: E402
 )
 
 PACKAGES = ROOT / 'package'
+KNOWN = Path(__file__).with_suffix('.known')
+# { "key", "Description", ... in the option tables, or { "key", "Description; a|b" }
+DEFINITION = re.compile(
+    r'\{\s*"([A-Za-z0-9]+[_\-][\w\-]+)"\s*,\s*(?:"(?:[^"\\\n]|\\.)*"\s*,|"[^"\n]*;[^"\n]*")'
+)
 SETTERS = {'set', 'set_from_config', 'set_bool_from_config', 'set_int_from_config', 'set_float_from_config'}
 # Objects holding settings, as opposed to environment variables, events and images
 CONFIG_NAME = re.compile(r'conf|cfg|ini|settings|options|toml|yml|yaml|json|hotkeys|^gfx$', re.I)
@@ -268,6 +283,22 @@ def lookup(key: str, texts: list[str]) -> str:
     return 'missing'
 
 
+def report_new(found: dict[str, set[str]], accept: bool) -> int:
+    """List the options that are not in the known file, or add them to it."""
+    lines = KNOWN.read_text(encoding='utf-8').splitlines() if KNOWN.is_file() else []
+    known = {line for line in lines if line and not line.startswith('#')}
+    current = {f'{core}: {key}' for core, keys in found.items() for key in keys}
+    new = sorted(current - known)
+    if accept:
+        header = '# Core options batocera-launch leaves alone, see check_launcher_keys.py --new'
+        KNOWN.write_text('\n'.join([header, *sorted(known | current)]) + '\n', encoding='utf-8', newline='\n')
+        print(f'accepted {len(new)} options in {KNOWN.name}')
+        return 0
+    print(f'\n== new ({len(new)}) ==')
+    print('\n'.join(new))
+    return 1 if new else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('names', nargs='*', help='emulators, cores or ports to check (default: all)')
@@ -276,8 +307,12 @@ def main() -> int:
     parser.add_argument('--cache', type=Path, default=ROOT / 'output/launcher-sources', help='downloads (%(default)s)')
     parser.add_argument('--source', action='append', default=[], metavar='NAME=DIR', help='source of one launcher')
     parser.add_argument('--composed', action='store_true', help='list the composed keys too')
+    parser.add_argument('--new', action='store_true', help='list core options batocera-launch never names')
+    parser.add_argument('--accept', action='store_true', help='with --new, stop reporting the options found')
     parser.add_argument('--mame', action='store_true', help='include MAME, which is left out by default')
     args = parser.parse_args()
+    if args.accept and not args.new:
+        parser.error('--accept needs --new')
 
     if not (args.build_dir or args.fetch or args.source):
         parser.error('give --build-dir, --fetch or --source')
@@ -313,6 +348,26 @@ def main() -> int:
         if texts:
             texts += [patch_text(makefile) for makefile in makefiles]
         return [text for text in texts if text]
+
+    if args.new:
+        found: dict[str, set[str]] = {}
+        silent: list[str] = []
+        for core, files in sorted(cores.items()):
+            if (args.names and core not in args.names) or (not args.names and not args.mame and core in MAME):
+                continue
+            texts = sources(core, packages.get(('libretro', core), set()) | packages.get((core, None), set()))
+            if not texts:
+                silent.append(f'{core}: no source')
+                continue
+            options = {key for text in texts for key in DEFINITION.findall(text)}
+            if not options:
+                silent.append(f'{core}: no option table recognised')
+                continue
+            found[core] = {key for key in options if not is_named(key, libretro | files)}
+        print(f'\n== not checked ({len(silent)}) ==')
+        print('\n'.join(silent))
+        print(f'\n{len(found)} cores checked')
+        return report_new(found, args.accept) if found else 1
 
     # (label, emulator, core, files) with the files libretro cores share under retroarch
     owners = [(name, name, None, files) for name, files in emulators.items() if name != 'libretro']
