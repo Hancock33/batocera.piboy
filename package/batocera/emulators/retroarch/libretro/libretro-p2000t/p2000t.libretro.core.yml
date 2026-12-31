@@ -1,3 +1,5 @@
+shared_features:
+  - autosave
 custom_features:
   # Controls
   m2000_keyboard_mapping:

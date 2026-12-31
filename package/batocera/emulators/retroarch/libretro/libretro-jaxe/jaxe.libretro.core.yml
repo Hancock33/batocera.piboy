@@ -1,3 +1,5 @@
+shared_features:
+  - autosave
 custom_features:
   # System
   jaxe_cpu_requency:

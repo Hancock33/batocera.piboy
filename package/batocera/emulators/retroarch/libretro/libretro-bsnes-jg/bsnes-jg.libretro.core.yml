@@ -1,5 +1,7 @@
 features:
   - cheevos
+shared_features:
+  - autosave
 custom_features:
   # System
   bsnes_jg_hotfixes:

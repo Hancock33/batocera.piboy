@@ -1,5 +1,7 @@
 features:
   - padtokeyboard
+shared_features:
+  - autosave
 file_extensions:
   - 7z
   - a52

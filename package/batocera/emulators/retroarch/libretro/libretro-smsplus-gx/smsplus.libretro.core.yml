@@ -1,5 +1,7 @@
 features:
   - cheevos
+shared_features:
+  - autosave
 custom_features:
   # System
   smsplus_sms_bios:

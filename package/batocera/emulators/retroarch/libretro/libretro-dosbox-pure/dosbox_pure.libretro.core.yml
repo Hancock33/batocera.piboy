@@ -1,5 +1,7 @@
 features:
   - padtokeyboard
+shared_features:
+  - autosave
 custom_features:
   pure_cpu_type:
     group: ADVANCED OPTIONS

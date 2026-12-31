@@ -1,3 +1,5 @@
+shared_features:
+  - autosave
 custom_features:
   # Display
   gong_refresh:

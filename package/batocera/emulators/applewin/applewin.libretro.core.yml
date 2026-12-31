@@ -1,3 +1,5 @@
+shared_features:
+  - autosave
 file_extensions:
   - 2mg
   - 7z

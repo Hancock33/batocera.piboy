@@ -1,3 +1,5 @@
+shared_features:
+  - autosave
 file_extensions:
   - vaporbin
 systems:

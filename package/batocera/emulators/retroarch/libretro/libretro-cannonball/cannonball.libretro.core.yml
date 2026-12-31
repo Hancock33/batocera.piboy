@@ -1,3 +1,5 @@
+shared_features:
+  - autosave
 custom_features:
   # System
   cannonball_menu_enabled:
