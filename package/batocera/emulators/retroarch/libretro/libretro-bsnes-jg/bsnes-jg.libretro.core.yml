@@ -1,3 +1,5 @@
+features:
+  - cheevos
 custom_features:
   # System
   bsnes_jg_hotfixes:

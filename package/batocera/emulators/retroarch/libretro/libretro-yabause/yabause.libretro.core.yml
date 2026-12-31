@@ -1,3 +1,5 @@
+features:
+  - cheevos
 custom_features:
   # System
   yabause_force_hle_bios:
