@@ -64,20 +64,28 @@ file_extensions:
   - zip
 systems:
   - name: gamegear
+    shared_features:
+      - rewind
     file_extensions:
       add:
         - gg
   - name: mastersystem
+    shared_features:
+      - rewind
     file_extensions:
       add:
         - sms
   - name: megacd
+    shared_features:
+      - rewind
     file_extensions:
       - chd
       - cue
       - iso
       - m3u
   - name: megadrive
+    shared_features:
+      - rewind
     file_extensions:
       add:
         - gen
@@ -85,6 +93,8 @@ systems:
         - sg
         - smd
   - name: pico
+    shared_features:
+      - rewind
     file_extensions:
       add:
         - md

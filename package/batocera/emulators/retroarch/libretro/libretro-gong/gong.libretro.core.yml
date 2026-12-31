@@ -1,5 +1,6 @@
 shared_features:
   - autosave
+  - rewind
 custom_features:
   # Display
   gong_refresh:

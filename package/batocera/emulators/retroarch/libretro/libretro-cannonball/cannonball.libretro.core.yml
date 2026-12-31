@@ -1,5 +1,6 @@
 shared_features:
   - autosave
+  - rewind
 custom_features:
   # System
   cannonball_menu_enabled:

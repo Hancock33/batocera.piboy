@@ -2,6 +2,7 @@ features:
   - cheevos
 shared_features:
   - autosave
+  - rewind
 custom_features:
   # System
   bsnes_jg_hotfixes:

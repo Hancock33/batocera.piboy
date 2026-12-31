@@ -3,6 +3,7 @@ features:
   - cheevos
 shared_features:
   - autosave
+  - rewind
 custom_features:
   usefastblitter:
     group: ADVANCED OPTIONS

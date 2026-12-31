@@ -1,5 +1,6 @@
 shared_features:
   - autosave
+  - rewind
 custom_features:
   # DIP switches
   anybor_system_type:

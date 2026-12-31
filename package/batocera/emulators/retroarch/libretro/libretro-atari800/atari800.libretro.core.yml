@@ -2,6 +2,7 @@ features:
   - padtokeyboard
 shared_features:
   - autosave
+  - rewind
 file_extensions:
   - 7z
   - a52

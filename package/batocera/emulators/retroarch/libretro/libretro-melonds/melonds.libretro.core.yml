@@ -2,6 +2,7 @@ features:
   - cheevos
 shared_features:
   - autosave
+  - rewind
 custom_features:
   melonds_console_mode:
     prompt: NDS VERSION

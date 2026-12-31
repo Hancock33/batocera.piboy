@@ -2,6 +2,7 @@ features:
   - padtokeyboard
 shared_features:
   - autosave
+  - rewind
 custom_features:
   hatarib_machine:
     prompt: ATARI MACHINE TYPE

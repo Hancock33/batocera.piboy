@@ -2,6 +2,7 @@ features:
   - padtokeyboard
 shared_features:
   - autosave
+  - rewind
 custom_features:
   fuse_machine:
     prompt: MODEL

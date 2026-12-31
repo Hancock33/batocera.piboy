@@ -2,6 +2,7 @@ features:
   - padtokeyboard
 shared_features:
   - autosave
+  - rewind
 custom_features:
   pure_cpu_type:
     group: ADVANCED OPTIONS

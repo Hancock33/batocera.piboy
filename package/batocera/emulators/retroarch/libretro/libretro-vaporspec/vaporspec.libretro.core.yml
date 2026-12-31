@@ -1,5 +1,6 @@
 shared_features:
   - autosave
+  - rewind
 file_extensions:
   - vaporbin
 systems:

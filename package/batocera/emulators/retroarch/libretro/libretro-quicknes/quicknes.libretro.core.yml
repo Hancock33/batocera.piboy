@@ -4,6 +4,7 @@ features:
   - padtokeyboard
 shared_features:
   - autosave
+  - rewind
 custom_features:
   # Display
   quicknes_aspect_ratio_par:
