@@ -290,7 +290,7 @@ class Armsx2(Emulator):
 
         # Fastboot
         pcsx2_ini_config.set(
-            'EmuCore', 'EnableFastBoot', self.config.get_bool('armsx2_fastboot', True, return_values=('false', 'true'))
+            'EmuCore', 'EnableFastBoot', self.config.get_bool('armsx2_fastboot', True, return_values=('true', 'false'))
         )
 
         # Cheats
