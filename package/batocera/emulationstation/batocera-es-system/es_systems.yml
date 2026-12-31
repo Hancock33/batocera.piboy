@@ -4271,7 +4271,6 @@ eduke32:
                         CON and DEF files are found there. Add -game_dir <folder> to choose another one.
                         An RTS file with the same name as the -gamegrp file is loaded automatically.
 
-                        The libretro eduke32 core only loads the -gamegrp file and skips add-ons.
 
 etekwar:
   name:                 TekWar

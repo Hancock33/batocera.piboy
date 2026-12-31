@@ -151,7 +151,6 @@ Emulators|[libretro-dosbox-pure](https://codeberg.org/schelling/dosbox-pure.git)
 Emulators|[libretro-doublecherrygb](http://github.com/TimOelrichs/doublecherryGB-libretro)|77c9cb499eba6ad133c03cbc74a3583325a3d1ab|Dec 30, 2026
 Emulators|[libretro-easyrpg](https://github.com/EasyRPG/Player.git)|49822362ff4fa3c9cae17d52625fdd8096e83498|Dec 23, 2026
 Emulators|[libretro-ecwolf](http://github.com/libretro/ecwolf)|0cccd9a85d7ffa33fb695691a8a5db246606518c|Aug 20, 2026
-Emulators|[libretro-eduke32](https://github.com/cscd98/eduke32-libretro.git)|4dad47a7bdcf2765323559783e4d78f388e87707|Dec 29, 2026
 Emulators|[libretro-eka2l1](https://github.com/WizzardSK/eka2l1-libretro.git)|1afc5f9d4c5cb83bd988e1da70c62886ff3850c0|Dec 23, 2026
 Emulators|[libretro-emuscv](http://gitlab.com/MaaaX-EPOCH84/libretro-emuscv)|33900ce24f45c429b533fdae7844e04d64a9a1b9|Oct 14, 2026
 Emulators|[libretro-ep128emu-core](http://github.com/libretro/ep128emu-core)|6af5d03de220e6effcd0ffcd99e0fb8e8c77cc9e|Jul 22, 2026
@@ -252,7 +251,6 @@ Emulators|[libretro-theodore](https://github.com/Zlika/theodore.git)|68206f580cf
 Emulators|[libretro-tic80](https://github.com/nesbox/TIC-80.git)|3f80fb39cdb07e1d4d71ec631edae0b6dc94dd21|Dec 13, 2026
 Emulators|[libretro-tyrquake](http://github.com/libretro/tyrquake)|f35f34ea60f0e20a4b31715ede011c78eee7f249|Dec 30, 2026
 Emulators|[libretro-uae4arm](http://github.com/chips-fr/uae4arm-rpi)|fc1cb90afd6b5c6d9bb933d111c4c99c90f37688|Sept 06, 2026
-Emulators|[libretro-uzdoom](https://github.com/cscd98/UZDoom-libretro.git)|a1b4c5f09288a30881d88c592e6f1b6263c581e1|Dec 01, 2026
 Emulators|[libretro-uzem](http://github.com/libretro/libretro-uzem)|d991ee94547c8294abc1c4cb73d63116aa58b5bc|Aug 23, 2026
 Emulators|[libretro-vaporspec](https://github.com/minkcv/vm.git)|11f63848a592644722ea1240b4b96785db9b009f|Aug 15, 2026
 Emulators|[libretro-vba-m](https://github.com/visualboyadvance-m/visualboyadvance-m)|fdd801a16605b0461fc6599db03e1c856df105cd|Dec 30, 2026

@@ -195,7 +195,6 @@ Utils|[syncthing](http://github.com/syncthing/syncthing)|v2.2.1-rc.3|Dec 29, 202
 Controllers|[logi-wheel](http://github.com/mescon/logitech-trueforce-linux-driver)|v0.43.8|Dec 29, 2026
 Controllers|[logitech-trueforce](http://github.com/mescon/logitech-trueforce-linux-driver)|v0.43.8|Dec 29, 2026
 Ports|[yquake2](http://github.com/yquake2/yquake2remaster)|e2e65680b9d20c3b8f62c6128c95ed7b8eb3a773|Dec 29, 2026
-Emulators|[libretro-eduke32](https://github.com/cscd98/eduke32-libretro.git)|4dad47a7bdcf2765323559783e4d78f388e87707|Dec 29, 2026
 Emulators|[libretro-fceumm](http://github.com/libretro/libretro-fceumm)|dac51b8e48afffb0532190972b94e4a5aea7d6f1|Dec 29, 2026
 Emulators|[libretro-gearlynx](http://github.com/drhelius/Gearlynx)|29913f8ea1da785de835a60028a5d169e9700699|Dec 29, 2026
 Emulators|[libretro-hyperscanemu](http://github.com/AloysHF/HyperScanEmu)|a9e138673b94999f2946516ed2f5bd12bb42a388|Dec 29, 2026
@@ -390,7 +389,6 @@ Emulators|[dosbox-x](http://github.com/joncampbell123/dosbox-x)|dosbox-x-v2026.1
 Ports|[openjk](http://github.com/JACoders/OpenJK)|e0d2d8ed1901bd274dfff43bfd8ec293e069714b|Dec 01, 2026
 Gpu|[glslang](http://github.com/KhronosGroup/glslang)|vulkan-sdk-1.4.370.0|Dec 01, 2026
 Emulators|[libretro-geolith](http://github.com/libretro/geolith-libretro)|b165a0dfbfcb3b048f6da3f61cbeab2cc57f9a43|Dec 01, 2026
-Emulators|[libretro-uzdoom](https://github.com/cscd98/UZDoom-libretro.git)|a1b4c5f09288a30881d88c592e6f1b6263c581e1|Dec 01, 2026
 Emulators|[libretro-hatari](http://github.com/libretro/hatari)|97182f74909036b99ac898f9fc6b6f420a6a7941|Nov 29, 2026
 Libraries|[libchdr](http://github.com/rtissera/libchdr)|72db197125ab29f1ef3bec4066884ec0e10851c8|Nov 28, 2026
 Libraries|[libgme](http://github.com/libgme/game-music-emu)|0.6.6|Nov 28, 2026
