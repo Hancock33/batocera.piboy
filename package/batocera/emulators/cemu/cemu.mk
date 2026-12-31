@@ -10,11 +10,13 @@ CEMU_SITE_METHOD = git
 CEMU_GIT_SUBMODULES = YES
 CEMU_LICENSE = MPL-2.0
 CEMU_LICENSE_FILES = LICENSE.txt
-CEMU_DEPENDENCIES = bluez5_utils boost cemu-common cubeb fmt glm glslang libcurl
+CEMU_DEPENDENCIES = bluez5_utils boost cubeb fmt glm glslang libcurl
 CEMU_DEPENDENCIES += libglib2 libgtk3 libpng libusb libzip openssl pugixml rapidjson
 CEMU_DEPENDENCIES += sdl3 wxwidgets xlib_libX11 zlib zstd
 
 CEMU_SUPPORTS_IN_SOURCE_BUILD = NO
+
+$(eval $(call register,cemu.emulator.yml))
 
 CEMU_CONF_OPTS += -DBUILD_SHARED_LIBS=OFF
 CEMU_CONF_OPTS += -DENABLE_DISCORD_RPC=OFF
@@ -65,3 +67,4 @@ define CEMU_INSTALL_TARGET_CMDS
 endef
 
 $(eval $(cmake-package))
+$(eval $(emulator-info-package))
