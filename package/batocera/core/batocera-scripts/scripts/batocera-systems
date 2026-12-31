@@ -57,8 +57,8 @@ systems = {
 
     "advision": { "name": "Entex Adventure Vision", "biosFiles": [
         { "md5": "", "file": "bios/advision.zip" },
-        { "md5": "5729638bd856c475678467a353bd921c", "zippedFile": "b225__ins8048-11kdp_n.u5", "file": "bios/advision.zip" },
-        { "md5": "fc5e71445e4947a9d00eedbc66b13a8f", "zippedFile": "b8223__cop411l-kcn_n.u8", "file": "bios/advision.zip" }
+        { "md5": "5729638bd856c475678467a353bd921c", "zippedFile": "ins8048-11kdp_n.u5", "file": "bios/advision.zip" },
+        { "md5": "fc5e71445e4947a9d00eedbc66b13a8f", "zippedFile": "cop411l-kcn_n.u8", "file": "bios/advision.zip" }
     ] },
 
     "amiga1200": { "name": "Amiga 1200", "biosFiles": [
@@ -204,11 +204,9 @@ systems = {
 
     "apple2gs": { "name": "Apple IIgs", "biosFiles": [
         { "md5": "", "file": "bios/apple2gs.zip" },
-        { "md5": "b956c537e7b6b85ffa5c3493b1490d8a", "zippedFile": "341-0132-d.e12", "file": "bios/apple2gs.zip" },
         { "md5": "b9f94f5d1be27dafcb8fe619ca3f4d15", "zippedFile": "341-0728", "file": "bios/apple2gs.zip" },
         { "md5": "e8e632aa592a61ef373b38af10ed54e1", "zippedFile": "341-0748", "file": "bios/apple2gs.zip" },
         { "md5": "c9e0e059faec0393fc429131a3af4ee9", "zippedFile": "341s0632-2.bin", "file": "bios/apple2gs.zip" },
-        { "md5": "68ff96a624237d233e8d4c701f660dd1", "zippedFile": "apple2gs.chr", "file": "bios/apple2gs.zip" },
         { "md5": "21fd5e524b0cf65907b4c4a3af30d639", "zippedFile": "344s0047.bin", "file": "bios/apple2gs.zip" },
         { "md5": "20a0334c447cb069a040ae5be1d938df", "file": "bios/ROM1", "emulator": "gsplus" }
     ] },
@@ -247,10 +245,6 @@ systems = {
         { "md5": "9dac78cba6034c427d00f78fa94ab63d", "zippedFile": "0296,043-02.rom", "file": "bios/aa310.zip" },
         { "md5": "4c0b2e1fb29c8acd84e94d25c953173c", "zippedFile": "0296,044-01.rom", "file": "bios/aa310.zip" },
         { "md5": "f6bf5f8908a19a9aacf733633b1cd5cf", "zippedFile": "0296,044-02.rom", "file": "bios/aa310.zip" },
-        { "md5": "eec46f5bd4cdb456b760b3cddf16a33c", "zippedFile": "0296,241-01.rom", "file": "bios/aa310.zip" },
-        { "md5": "980e3be0c851a59d0f4602f4a94b2eef", "zippedFile": "0296,242-01.rom", "file": "bios/aa310.zip" },
-        { "md5": "971a49d5c2dbb3fc01c17d1d5615781a", "zippedFile": "0296,243-01.rom", "file": "bios/aa310.zip" },
-        { "md5": "9ce06a4d2a8331bc5b7fadb967d74f4f", "zippedFile": "0296,244-01.rom", "file": "bios/aa310.zip" },
         { "md5": "c74763f720c98e16dc3c6c421db21485", "zippedFile": "cmos_arthur.bin", "file": "bios/aa310.zip" },
         { "md5": "6f564c8917f04594bda7385f6de61061", "zippedFile": "cmos_riscos2.bin", "file": "bios/aa310.zip" },
         { "md5": "232a302efe19278d9df6ecbc8ea3dc6c", "zippedFile": "cmos_riscos3.bin", "file": "bios/aa310.zip" },
@@ -344,8 +338,7 @@ systems = {
     "atom": { "name": "Acorn Atom", "biosFiles": [
         { "md5": "", "file": "bios/atom.zip" },
         { "md5": "b7b7f8a608339fa39d44a3bcfa2cc3f0", "zippedFile": "abasic.ic20", "file": "bios/atom.zip" },
-        { "md5": "baa26f458acf5745388177ffc7368124", "zippedFile": "afloat.ic21", "file": "bios/atom.zip" },
-        { "md5": "9627dfb5f8302db8dd5702dbf7c09f72", "zippedFile": "dosrom.u15", "file": "bios/atom.zip" }
+        { "md5": "baa26f458acf5745388177ffc7368124", "zippedFile": "afloat.ic21", "file": "bios/atom.zip" }
     ] },
 
     "atomiswave": { "name": "Atomiswave", "biosFiles": [
@@ -367,7 +360,6 @@ systems = {
         { "md5": "46f920a170e88bab7faa96cf80b84324", "zippedFile": "os092.rom", "file": "bios/bbcb.zip" },
         { "md5": "0199bac73f1dbca291582834a3e61122", "zippedFile": "os10.rom", "file": "bios/bbcb.zip" },
         { "md5": "0a59a5ba15fe8557b5f7fee32bbd393a", "zippedFile": "os12.rom", "file": "bios/bbcb.zip" },
-        { "md5": "35e9ab10bcf016bd24b4c716add009b9", "zippedFile": "phroma.bin", "file": "bios/bbcb.zip" },
         { "md5": "", "file": "bios/bbc_acorn8271.zip" },
         { "md5": "803530149c274994fabc6d28cbe03679", "zippedFile": "dfs090.rom", "file": "bios/bbc_acorn8271.zip" },
         { "md5": "5a3ddfae96178e025f27bf1f69bfa629", "zippedFile": "dfs098.rom", "file": "bios/bbc_acorn8271.zip" },
@@ -524,8 +516,8 @@ systems = {
         { "md5": "7233c6c429f3ce1c7392f28a933e0b6f", "zippedFile": "coco3.rom", "file": "bios/coco3.zip" },
         { "md5": "", "file": "bios/coco3p.zip" },
         { "md5": "4ae57e5a8e7494e5485446fefedb580b", "zippedFile": "coco3p.rom", "file": "bios/coco3p.zip" },
-        { "md5": "", "file": "bios/coco_fdc_v11.zip" },
-        { "md5": "8cab28f4b7311b8df63c07bb3b59bfd5", "zippedFile": "disk11.rom", "file": "bios/coco_fdc_v11.zip" },
+        { "md5": "", "file": "bios/coco_fdc.zip" },
+        { "md5": "8cab28f4b7311b8df63c07bb3b59bfd5", "zippedFile": "disk11.rom", "file": "bios/coco_fdc.zip" },
         # XRoar uses extracted ROMs (https://colorcomputerarchive.com/repo/ROMs/XRoar)
         { "md5": "a74f3d95b395dad7cdca19d560eeea74", "file": "bios/xroar/bas10.rom" },
         { "md5": "c933316c7d939532a13648850c1c2aa6", "file": "bios/xroar/bas12.rom" },
@@ -558,7 +550,8 @@ systems = {
         { "md5": "5f0bee59710e55f5880e74890912ed78", "zippedFile": "d64_1.rom", "file": "bios/dragon64.zip" },
         { "md5": "fd91edce7be5e7c2d88e46b76956a8aa", "zippedFile": "d64_2.rom", "file": "bios/dragon64.zip" },
         { "md5": "", "file": "bios/dragon32.zip" },
-        { "md5": "", "zippedFile": "d32.rom", "file": "bios/dragon32.zip" },
+        { "md5": "", "zippedFile": "dragon_data_ltd_1-0.ic18", "file": "bios/dragon32.zip" },
+        { "md5": "", "zippedFile": "dragon_data_ltd_1-1.ic17", "file": "bios/dragon32.zip" },
         # XRoar uses extracted ROMs (https://colorcomputerarchive.com/repo/ROMs/XRoar)
         { "md5": "3420b96031078a4ef408cad7bf21a33f", "file": "bios/xroar/d32.rom" },
         { "md5": "5f0bee59710e55f5880e74890912ed78", "file": "bios/xroar/d64_1.rom" },
@@ -671,8 +664,8 @@ systems = {
 
     # Gaelco 3D games on Odin
     "gaelco": { "name": "Gaelco", "biosFiles": [
-        { "md5": "", "file": "bios/tms32031.zip" },
-        { "md5": "2060f3f2b5c11679d5cf7ea00894d1f2", "zippedFile": "c31boot.bin", "file": "bios/tms32031.zip" },
+        { "md5": "", "file": "bios/tms320c31.zip" },
+        { "md5": "2060f3f2b5c11679d5cf7ea00894d1f2", "zippedFile": "c31boot.bin", "file": "bios/tms320c31.zip" },
         { "md5": "040f9b37a1f802d450379aaec106ec69", "file": "bios/hikaru.zip", "emulator": "libretro", "core": "odin" },
         { "md5": "e95415b161121bef35ade12367138c63", "file": "bios/mie.zip", "emulator": "libretro", "core": "odin" }
     ] },
@@ -1765,7 +1758,7 @@ systems = {
         { "md5": "eb4cbbfc73f607105732961440ca79e4", "zippedFile": "flash.u30", "file": "bios/coh3002t.zip" },
         { "md5": "eec734f08bf40b058a596fc359629680", "zippedFile": "m534002c-60.ic353", "file": "bios/coh3002t.zip" },
         { "md5": "880ebdf47722bfaebb2d78531ce0edb9", "zippedFile": "tt10.ic652", "file": "bios/coh3002t.zip" },
-        { "md5": "688d7a29f9e9686b4a5dc0e14d355f77", "zippedFile": "tt16", "file": "bios/coh3002t.zip" }
+        { "md5": "688d7a29f9e9686b4a5dc0e14d355f77", "zippedFile": "tt16.u17", "file": "bios/coh3002t.zip" }
     ] },
 
     "tecmotps": { "name": "Tecmo TPS", "biosFiles": [
@@ -1815,7 +1808,8 @@ systems = {
         { "md5": "", "zippedFile": "level1.rom", "file": "bios/trs80.zip" },
         { "md5": "", "file": "bios/trs80m3.zip" },
         { "md5": "", "file": "bios/trs80m4.zip" },
-        { "md5": "", "zippedFile": "8043216.u11", "file": "bios/trs80m4.zip" },
+        { "md5": "", "zippedFile": "trs80m4.rom", "file": "bios/trs80m4.zip" },
+        { "md5": "", "zippedFile": "8044316a.u36", "file": "bios/trs80m4.zip" },
         { "md5": "", "file": "bios/trs80m4p.zip" }
     ] },
 

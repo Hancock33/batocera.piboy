@@ -4744,7 +4744,7 @@ gaelco:
                         You can now play Gaelco games using Odin or Mame.
                         The emulators are still work in progress for Gaelco games so mileage will vary.
                         Zipped roms should be stored in the appropriate gaelco directory compatible with MAME 0.284 or later.
-                        Radikal Bikers, Football Power, Speed Up and Surf Planet need the tms32031.zip BIOS set in /userdata/bios.
+                        Radikal Bikers, Football Power, Speed Up and Surf Planet need the tms320c31.zip BIOS set in /userdata/bios.
                         Rolling Extreme needs MAME's roe.ic17 (CRC 30f51686): the older dump (CRC a52bf5a1) fails the game's own check.
 
                         Performance depends on your system hardware.
