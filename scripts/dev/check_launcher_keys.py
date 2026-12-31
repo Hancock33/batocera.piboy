@@ -137,7 +137,8 @@ def writes_in(path: Path) -> tuple[tuple[str, int, bool], ...]:
                 add(node.args[0], is_core)
         elif isinstance(node, ast.Subscript) and isinstance(node.ctx, ast.Store):
             name = root_name(node)
-            if CONFIG_NAME.search(name) and name != 'system_config':
+            # self.config is batocera-launch's own config, no emulator reads it
+            if CONFIG_NAME.search(name) and name != 'system_config' and ast.unparse(node.value) != 'self.config':
                 add(node.slice, bool(CORE_OPTIONS.search(name)))
         elif isinstance(node, ast.Dict):
             # gun and game dependent core options
@@ -237,7 +238,10 @@ def load_packages() -> dict[tuple[str, str | None], set[Path]]:
         makefiles = set(path.parent.glob('*.mk'))
         packages[(aliases.get(emulator, emulator), core)] |= makefiles
         if core:
-            core_only[core] |= makefiles
+            if emulator == 'libretro':
+                core_only[core] |= makefiles
+            else:
+                packages[(core, None)] |= makefiles
     for emulator, pattern in MORE_PACKAGES.items():
         packages[(emulator, None)] |= set(PACKAGES.rglob(pattern))
     # a standalone emulator can share its name with a core, as amiberry does, and
