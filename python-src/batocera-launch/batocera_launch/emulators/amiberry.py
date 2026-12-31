@@ -323,17 +323,12 @@ class Amiberry(Emulator):
         retroconfig.set('input_pause_toggle', 'p')
         retroconfig.set('input_save_state', 'f3')
         retroconfig.set('input_load_state', 'f4')
-        retroconfig.set('input_state_slot_decrease', 'f5')
-        retroconfig.set('input_state_slot_increase', 'f6')
-        retroconfig.set('input_ai_service', 'f9')
         retroconfig.set('input_reset', 'f10')
-        retroconfig.set('input_rewind', 'f11')
 
         # See if FF is toggle or hold
         ff_action = 'toggle_fast_forward' if self.config.get_bool('toggle_fast_forward') else 'hold_fast_forward'
         retroconfig.set(f'input_{ff_action}', 'f12')
         retroconfig.set('input_screenshot', 'nul')
-        retroconfig.set('input_audio_mute', 'nul')
         retroconfig.set('input_grab_mouse_toggle', 'nul')
 
         for controller in self.controllers:

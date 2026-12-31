@@ -29,13 +29,6 @@ custom_features:
       Biquintic: '1'
       Bilinear (Default): '2'
       Bicubic: '3'
-  supermodel_renderer_3d:
-    group: DISPLAY
-    prompt: 3D RENDERER
-    description: Legacy3D is only available on desktop OpenGL builds.
-    choices:
-      New3D (Default): new3d
-      Legacy3D (Experimental): legacy3d
   supermodel_crt_colors:
     group: DISPLAY
     prompt: CRT COLOUR
@@ -135,13 +128,6 @@ custom_features:
       160%: '160'
       180%: '180'
       200%: '200'
-  supermodel_scsp_dsp:
-    group: AUDIO
-    prompt: SCSP DSP ENGINE
-    description: Legacy can fix audio issues in some games.
-    choices:
-      New MAME (Default): new
-      Legacy ElSemi: legacy
   # Controls
   supermodel_service_buttons:
     group: CONTROLS
@@ -293,12 +279,6 @@ custom_features:
     group: ADVANCED OPTIONS
     prompt: QUAD RENDERING
     description: New3D on desktop OpenGL only.
-    choices:
-      Disabled (Default): disabled
-      Enabled: enabled
-  supermodel_legacy_multi_texture:
-    group: ADVANCED OPTIONS
-    prompt: LEGACY3D MULTI-TEXTURE
     choices:
       Disabled (Default): disabled
       Enabled: enabled

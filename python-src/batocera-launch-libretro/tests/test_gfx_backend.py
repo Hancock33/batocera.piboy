@@ -44,8 +44,6 @@ def test_armsx2_forces_vulkan(mocker: MockerFixture, backend: str) -> None:
     ('settings', 'backend', 'forced'),
     [
         ({}, 'gl', 'glcore'),
-        ({'supermodel_renderer_3d': 'new3d'}, 'gl', 'glcore'),
-        ({'supermodel_renderer_3d': 'legacy3d'}, 'gl', None),
         ({}, 'glcore', None),
         ({}, 'vulkan', None),
     ],

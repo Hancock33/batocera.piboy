@@ -52,7 +52,8 @@ class Bsnes(SquashFSMixin, RACore):
     }
 
     def set_core_options(self, core_options: LibretroConfig, /) -> None:
-        if self.config.use_guns and self.guns:
+        # bsnes_hd has no option for reversed Super Scope buttons
+        if self.config.core == 'bsnes' and self.config.use_guns and self.guns:
             core_options.set('bsnes_touchscreen_lightgun_superscope_reverse', 'OFF')
 
         # Video Filters (bsnes only)

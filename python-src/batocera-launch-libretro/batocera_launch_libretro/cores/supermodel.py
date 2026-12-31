@@ -41,8 +41,8 @@ class Supermodel(RACore):
         return 256
 
     def force_gfx_backend(self, default_gfx_backend: str, /) -> str | None:
-        # New3D makes RetroArch switch to glcore, which draws black with a glslp shader
-        if default_gfx_backend == 'gl' and self.config.get_str('supermodel_renderer_3d', 'new3d') != 'legacy3d':
+        # The core makes RetroArch switch to glcore, which draws black with a glslp shader
+        if default_gfx_backend == 'gl':
             return 'glcore'
 
         return super().force_gfx_backend(default_gfx_backend)
@@ -54,7 +54,6 @@ class Supermodel(RACore):
         # Display
         core_options.set_from_config('supermodel_resolution', default='native')
         core_options.set_from_config('supermodel_upscale_mode', default='2')
-        core_options.set_from_config('supermodel_renderer_3d', default='new3d')
         core_options.set_from_config('supermodel_crt_colors', default='0')
         core_options.set_from_config('supermodel_supersampling', default='1')
         core_options.set_from_config('supermodel_aspect_ratio', default='auto')
@@ -67,7 +66,6 @@ class Supermodel(RACore):
         core_options.set_from_config('supermodel_sound_enable', default='enabled')
         core_options.set_from_config('supermodel_sound_volume', default='100')
         core_options.set_from_config('supermodel_music_volume', default='100')
-        core_options.set_from_config('supermodel_scsp_dsp', default='new')
 
         # Controls
         core_options.set_from_config('supermodel_service_buttons', default='sticks')
@@ -89,4 +87,3 @@ class Supermodel(RACore):
         core_options.set_from_config('supermodel_emulation_threading', default='multi_gpu')
         core_options.set_from_config('supermodel_jit_enable', default='enabled')
         core_options.set_from_config('supermodel_quad_rendering', default='disabled')
-        core_options.set_from_config('supermodel_legacy_multi_texture', default='disabled')
